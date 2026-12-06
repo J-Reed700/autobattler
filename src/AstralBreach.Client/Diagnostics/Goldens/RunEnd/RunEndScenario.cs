@@ -17,6 +17,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.RunEnd;
 internal sealed class RunEndScenario
 {
     private const string NewExpedition = "NEW EXPEDITION";
+    private const string Leaderboard = "LEADERBOARD";
     private const string ReturnToTitle = "RETURN TO TITLE";
     private const string EquipOnHero = "EQUIP ON HERO";
     private const string Equipped = "EQUIPPED ✓";
@@ -101,7 +102,8 @@ internal sealed class RunEndScenario
         () => RoomSteps.Call(PutOnTrophy, "the trophy put on from another screen: GameApp redraws it worn"),
         () => _steps.Show(
             RunEndSnapshots.AtDepth(RunEndSnapshots.Won(Snapshot(), null), DeeperBreach), "made: the run won at Breach Depth 3, no trophy"),
-        () => _steps.Show(Snapshot(), "the lost run shown after the wins: the post-mortem back"));
+        () => _steps.Show(Snapshot(), "the lost run shown after the wins: the post-mortem back"),
+        () => _pointer.Click(Button(Leaderboard), "LEADERBOARD: asks GameApp to open the Breach Leaderboard on this run"));
 
     // GameApp showing the run's end after a battle whose log differs from the lost one's.
     private void ShowWithLog(string? killingBlow, IReadOnlyList<string> blows)

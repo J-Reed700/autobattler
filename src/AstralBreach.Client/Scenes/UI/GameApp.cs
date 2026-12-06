@@ -124,6 +124,26 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
         }
     }
 
+    /// <summary>Opens the Breach Leaderboard overlay, optionally highlighting <paramref name="highlightRunId"/>.</summary>
+    internal void OpenLeaderboard(RunId? highlightRunId)
+    {
+        _sfx.PlayUiClick();
+        _screens.Leaderboard.ShowLeaderboard(_metaProgression.GetSnapshot(), _catalog, highlightRunId);
+    }
+
+    internal void OnCloseLeaderboardRequested()
+    {
+        _sfx.PlayUiClick();
+        _screens.Leaderboard.Visible = false;
+    }
+
+    internal void OnReplaySeedRequested(CommanderDefId commanderId, BattleModeKind mode, ulong seed, int breachDepth)
+    {
+        _sfx.PlayUiClick();
+        ShowTitleScreen();
+        _screens.Title.ApplyRunSetup(commanderId, mode, seed, breachDepth);
+    }
+
     internal void OnCloseDeckRequested()
     {
         _sfx.PlayUiClick();
@@ -233,8 +253,9 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
     {
         _metaProgression.RecordFinishedRun(session, DateTimeOffset.UtcNow);
         ShowMetaProgress();
+        int? leaderboardRank = _metaProgression.RankOf(snap.Settings.RunId);
         ShowScreen(_screens.RunEnd, () => _screens.RunEnd.ShowSummary(
-            snap, _catalog, HeroCosmetics, _screens.Battle.LastKillingBlowSummary, _screens.Battle.LastCommanderDamageEvents));
+            snap, _catalog, HeroCosmetics, _screens.Battle.LastKillingBlowSummary, _screens.Battle.LastCommanderDamageEvents, leaderboardRank));
     }
 
     private void ShowTitleScreen()
@@ -264,5 +285,5 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
     };
 
     /// <summary>Shows every screen the player's progress as it now stands.</summary>
-    private void ShowMetaProgress() => _screens.RefreshMeta(_metaProgression.GetSnapshot(), OpenDeckViewer);
+    private void ShowMetaProgress() => _screens.RefreshMeta(_metaProgression.GetSnapshot(), _catalog, OpenDeckViewer);
 }

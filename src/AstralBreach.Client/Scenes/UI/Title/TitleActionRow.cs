@@ -4,17 +4,17 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI.Title;
 
 /// <summary>
-/// The title's launch row, under a hairline: EMBARK, CONTINUE SAVED RUN (only while a run is saved), RUN CODEX and
+/// The title's launch row, under a hairline: EMBARK, CONTINUE SAVED RUN (only while a run is saved), LEADERBOARD and
 /// WARDROBE.
 /// </summary>
 internal sealed class TitleActionRow
 {
     private readonly Button _continue;
-    private readonly Button _codex;
+    private readonly Button _leaderboard;
     private readonly Button _wardrobe;
 
     /// <summary>Builds the row into the configuration panel's <paramref name="column"/>; each button calls its action.</summary>
-    public TitleActionRow(VBoxContainer column, Action embark, Action continueRun, Action openCodex, Action openWardrobe)
+    public TitleActionRow(VBoxContainer column, Action embark, Action continueRun, Action openLeaderboard, Action openWardrobe)
     {
         ArgumentNullException.ThrowIfNull(column);
 
@@ -43,7 +43,7 @@ internal sealed class TitleActionRow
         _continue.Pressed += continueRun;
         actionRow.AddChild(_continue);
 
-        _codex = AddGhostButton(actionRow, "RUN CODEX", openCodex);
+        _leaderboard = AddGhostButton(actionRow, "LEADERBOARD", openLeaderboard);
         _wardrobe = AddGhostButton(actionRow, "WARDROBE", openWardrobe);
     }
 
@@ -54,8 +54,8 @@ internal sealed class TitleActionRow
         _continue.Disabled = !savedRun;
     }
 
-    /// <summary>Puts <paramref name="text"/> on the RUN CODEX button.</summary>
-    public void ShowCodex(string text) => _codex.Text = text;
+    /// <summary>Puts <paramref name="text"/> on the LEADERBOARD button.</summary>
+    public void ShowLeaderboard(string text) => _leaderboard.Text = text;
 
     /// <summary>Puts <paramref name="text"/> on the WARDROBE button.</summary>
     public void ShowWardrobe(string text) => _wardrobe.Text = text;

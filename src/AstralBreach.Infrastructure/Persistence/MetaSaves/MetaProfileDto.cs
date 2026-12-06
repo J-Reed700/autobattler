@@ -10,10 +10,9 @@ namespace AstralBreach.Infrastructure.Persistence.MetaSaves;
 /// </summary>
 internal sealed class MetaProfileDto
 {
-    public required IReadOnlyDictionary<string, int> HighestDepthByCommander { get; init; }
-    public required int TotalRuns { get; init; }
-    public required int TotalVictories { get; init; }
-    public required IReadOnlyList<RunHistoryEntryDto> RecentRuns { get; init; }
+    public required IReadOnlyDictionary<string, CommanderRecordDto?> CommanderRecords { get; init; }
+    public required WinStreaksDto Streaks { get; init; }
+    public required IReadOnlyList<RunHistoryEntryDto> RecordedRuns { get; init; }
     public required IReadOnlyList<CosmeticDefId> UnlockedCosmeticIds { get; init; }
     public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, CosmeticDefId>> EquippedCosmeticsByCommander { get; init; }
 
@@ -22,34 +21,52 @@ internal sealed class MetaProfileDto
         ArgumentNullException.ThrowIfNull(profile);
         return new MetaProfileDto
         {
-            HighestDepthByCommander = profile.HighestDepthByCommander.ToDictionary(static byCommander => byCommander.Key.Value, static byCommander => byCommander.Value),
-            TotalRuns = profile.TotalRuns,
-            TotalVictories = profile.TotalVictories,
-            RecentRuns = [.. profile.RecentRuns.Select(RunHistoryEntryDto.FromDomain)],
+            CommanderRecords = profile.CommanderRecords
+                .OrderBy(static byCommander => byCommander.Key.Value, StringComparer.Ordinal)
+                .ToDictionary(
+                    static byCommander => byCommander.Key.Value,
+                    static byCommander => (CommanderRecordDto?)CommanderRecordDto.FromDomain(byCommander.Value)),
+            Streaks = WinStreaksDto.FromDomain(profile.Streaks),
+            RecordedRuns = [.. profile.RecordedRuns.Select(RunHistoryEntryDto.FromDomain)],
             UnlockedCosmeticIds = profile.UnlockedCosmeticIds,
-            EquippedCosmeticsByCommander = profile.EquippedCosmeticsByCommander.ToDictionary(
-                static byCommander => byCommander.Key.Value,
-                static byCommander => (IReadOnlyDictionary<string, CosmeticDefId>)byCommander.Value.ToDictionary(
-                    static bySlot => bySlot.Key.ToString(),
-                    static bySlot => bySlot.Value))
+            EquippedCosmeticsByCommander = profile.EquippedCosmeticsByCommander
+                .OrderBy(static byCommander => byCommander.Key.Value, StringComparer.Ordinal)
+                .ToDictionary(
+                    static byCommander => byCommander.Key.Value,
+                    static byCommander => (IReadOnlyDictionary<string, CosmeticDefId>)byCommander.Value
+                        .OrderBy(static bySlot => bySlot.Key.ToString(), StringComparer.Ordinal)
+                        .ToDictionary(static bySlot => bySlot.Key.ToString(), static bySlot => bySlot.Value))
         };
     }
 
     /// <summary>Rebuilds the profile through <see cref="MetaProfile.Restore"/>.</summary>
     /// <exception cref="InvalidDataException">
-    /// The history holds a null entry, or a commander's cosmetic slots are null or name something that isn't a slot.
+    /// The history or commander records hold a null entry, or a commander's cosmetic slots are null or name something that isn't a slot.
     /// </exception>
     /// <exception cref="InvalidIdException">A commander key is blank.</exception>
     /// <exception cref="UnreachableStateException">The profile is not one the game can produce.</exception>
     /// <exception cref="UnknownContentException">The profile refers to content <paramref name="content"/> doesn't define.</exception>
     public MetaProfile ToDomain(IContentDefinitions content) => MetaProfile.Restore(
-        HighestDepthByCommander.ToDictionary(static byCommander => new CommanderDefId(byCommander.Key), static byCommander => byCommander.Value),
-        TotalRuns,
-        TotalVictories,
-        SaveDtoLists.ToDomain(RecentRuns, static entry => entry.ToDomain(), "run history"),
+        RecordsByCommander(CommanderRecords),
+        Streaks.ToDomain(),
+        SaveDtoLists.ToDomain(RecordedRuns, static entry => entry.ToDomain(), "recorded runs"),
         UnlockedCosmeticIds,
         EquippedByCommander(EquippedCosmeticsByCommander),
         content);
+
+    private static Dictionary<CommanderDefId, CommanderRecord> RecordsByCommander(
+        IReadOnlyDictionary<string, CommanderRecordDto?> commanderRecords)
+    {
+        var restored = new Dictionary<CommanderDefId, CommanderRecord>(commanderRecords.Count);
+        foreach ((string commanderKey, CommanderRecordDto? record) in commanderRecords)
+        {
+            restored[new CommanderDefId(commanderKey)] = record is null
+                ? throw new InvalidDataException($"Meta profile has null commander record for '{commanderKey}'.")
+                : record.ToDomain();
+        }
+
+        return restored;
+    }
 
     private static Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> EquippedByCommander(
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, CosmeticDefId>> equippedByCommander)

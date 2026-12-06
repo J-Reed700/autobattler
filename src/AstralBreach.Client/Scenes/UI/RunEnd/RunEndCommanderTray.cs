@@ -59,8 +59,8 @@ internal sealed class RunEndCommanderTray
         var cmdMargin = new MarginContainer();
         cmdMargin.AddThemeConstantOverride("margin_left", 16);
         cmdMargin.AddThemeConstantOverride("margin_right", 16);
-        cmdMargin.AddThemeConstantOverride("margin_top", 12);
-        cmdMargin.AddThemeConstantOverride("margin_bottom", 12);
+        cmdMargin.AddThemeConstantOverride("margin_top", 8);
+        cmdMargin.AddThemeConstantOverride("margin_bottom", 8);
         commanderTray.AddChild(cmdMargin);
 
         var cmdRow = new HBoxContainer();
@@ -73,7 +73,7 @@ internal sealed class RunEndCommanderTray
     {
         var portraitFrame = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(72f, 72f),
+            CustomMinimumSize = new Vector2(60f, 60f),
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
         };
         portraitFrame.AddThemeStyleboxOverride(

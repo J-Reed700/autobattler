@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
 /// Title &amp; New-Run setup screen with Commander selection, clickable GlossaryRichText descriptions,
-/// Battle Mode toggle, Seed entry, Breach Depth selector, Run Codex modal, and Continue Save support.
+/// Battle Mode toggle, Seed entry, Breach Depth selector, Leaderboard overlay, and Continue Save support.
 /// </summary>
 public sealed partial class TitleScreen : Control
 {
@@ -27,6 +27,7 @@ public sealed partial class TitleScreen : Control
 
     public event Action<CommanderDefId, BattleModeKind, ulong, int>? StartRunRequested;
     public event Action? ContinueRunRequested;
+    public event Action? OpenLeaderboardRequested;
     /// <summary>Asks to dress a commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
@@ -59,7 +60,7 @@ public sealed partial class TitleScreen : Control
         Live.ShowConfigured();
     }
 
-    /// <summary>Redraws the codex and wardrobe from the player's progress as it now stands.</summary>
+    /// <summary>Redraws the wardrobe and leaderboard tally from the player's progress as it now stands.</summary>
     public void RefreshMeta(MetaSnapshot meta)
     {
         ArgumentNullException.ThrowIfNull(meta);
@@ -67,11 +68,19 @@ public sealed partial class TitleScreen : Control
         _live?.ShowMeta();
     }
 
+    /// <summary>Loads an expedition setup (commander, mode, seed, depth) onto the Title Screen controls.</summary>
+    public void ApplyRunSetup(CommanderDefId commanderId, BattleModeKind mode, ulong seed, int breachDepth)
+    {
+        _state.ApplySetup(commanderId, mode, seed, breachDepth);
+        _live?.ShowAppliedSetup();
+    }
+
     private void EnsureSceneBuilt() => _live ??= new LiveTitle(_art, this, _state, Signals());
 
     private TitleSignals Signals() => new(
         (commander, mode, seed, depth) => StartRunRequested?.Invoke(commander, mode, seed, depth),
         () => ContinueRunRequested?.Invoke(),
+        () => OpenLeaderboardRequested?.Invoke(),
         (commander, slot, cosmetic) => EquipCosmeticRequested?.Invoke(commander, slot, cosmetic));
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.

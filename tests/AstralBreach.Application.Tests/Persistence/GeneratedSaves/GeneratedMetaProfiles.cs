@@ -7,10 +7,7 @@ using AstralBreach.Infrastructure.Catalogs;
 namespace AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 
 /// <summary>
-/// The meta profiles whose saves are generated, built only through <see cref="MetaProfile"/>'s own operations so each is
-/// a state the game can reach: a new profile, one run, a run lost in its first fight, a victory shallower than the
-/// commander's best, and a long-played profile with a full run history, unlocked cosmetics and cosmetics equipped on
-/// several commanders.
+/// The meta profiles whose saves are generated, built only through <see cref="MetaProfile"/>'s own operations.
 /// </summary>
 internal static class GeneratedMetaProfiles
 {
@@ -26,7 +23,11 @@ internal static class GeneratedMetaProfiles
             ("empty", MetaProfile.Empty),
             ("oneRun", MetaProfile.Empty.RecordRun(HistoryEntry(0, commanders))),
             ("firstFightLoss", MetaProfile.Empty.RecordRun(
-                HistoryEntry(0, commanders) with { Outcome = new RunOutcome(Victory: false, ActReached: 1, BattlesWon: 0, ElitesDefeated: 0) })),
+                HistoryEntry(0, commanders) with
+                {
+                    Outcome = new RunOutcome(Victory: false, ActReached: 1, BattlesWon: 0, ElitesDefeated: 0, FloorsCleared: 0),
+                    Performance = HistoryEntry(0, commanders).Performance with { RemainingHp = 0 }
+                })),
             ("shallowerVictory", MetaProfile.Empty
                 .RecordRun(AtBreachDepth(HistoryEntry(0, commanders), 4))
                 .RecordRun(AtBreachDepth(HistoryEntry(commanders.Length, commanders), 2))),
@@ -34,7 +35,6 @@ internal static class GeneratedMetaProfiles
         ];
     }
 
-    /// <summary>Records one more run than the history keeps, so the oldest has been dropped.</summary>
     private static MetaProfile FullHistory(CommanderDefinition[] commanders)
     {
         MetaProfile profile = MetaProfile.Empty;
@@ -56,7 +56,6 @@ internal static class GeneratedMetaProfiles
         HeroCosmeticDefinition[] cosmetics = [.. catalog.Cosmetics.Values.OrderBy(static c => c.Id.Value, StringComparer.Ordinal)];
         for (int c = 0; c < CommandersWithCosmetics; c++)
         {
-            // Each commander takes a different cosmetic per slot, and later commanders fill fewer slots.
             foreach (IGrouping<CosmeticSlot, HeroCosmeticDefinition> slot in cosmetics.GroupBy(static d => d.Slot).Skip(c))
             {
                 HeroCosmeticDefinition[] options = [.. slot];
@@ -75,8 +74,8 @@ internal static class GeneratedMetaProfiles
         CommanderDefinition commander = commanders[index % commanders.Length];
         ulong seed = 0xF1C5_0000UL + (ulong)index;
         bool victory = index % 3 == 0;
-        // One entry carries a non-UTC offset so the round trip covers how offsets are written.
         TimeSpan offset = index == 1 ? TimeSpan.FromHours(2) : TimeSpan.Zero;
+        int battles = 3 + index;
         return new RunHistoryEntry(
             new RunIdentity(
                 RunId: RunIds.For(seed, commander.Id, TestHelpers.RunStamp),
@@ -87,8 +86,20 @@ internal static class GeneratedMetaProfiles
             new RunOutcome(
                 Victory: victory,
                 ActReached: victory ? RunActs.Total : 1 + (index % 2),
-                BattlesWon: 3 + index,
-                ElitesDefeated: index % 4),
+                BattlesWon: battles,
+                ElitesDefeated: index % 4,
+                FloorsCleared: battles + 2),
+            new RunPerformance(
+                RemainingHp: victory ? 60 : 0,
+                MaxHp: 75,
+                FinalSalvage: 80 + (index * 5),
+                DeckSize: commander.StartingKit.DeckCardIds.Count,
+                UpgradedCards: index % 4,
+                EnchantedCards: index % 2,
+                EquippedGearCount: index % 3),
+            new RunBuildSummary(
+                [commander.StartingKit.RelicId],
+                commander.StartingKit.DeckCardIds),
             new DateTimeOffset(FirstRunCompletedAt.DateTime.AddHours(index * 7), offset));
     }
 }

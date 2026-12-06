@@ -78,7 +78,7 @@ public sealed class CommanderCardMapperTests
         CommanderCardMapper.Card(_catalog.Commanders[new CommanderDefId(commander)], _catalog, records);
 
     private static RunRecordsSnapshot Records(IReadOnlyDictionary<CommanderDefId, int>? cleared = null) =>
-        new(0, 0, null, cleared ?? new Dictionary<CommanderDefId, int>());
+        new(0, 0, null, cleared ?? new Dictionary<CommanderDefId, int>(), 0, null, new WinStreakSnapshot(0, 0));
 
     // A commander the catalog doesn't know, on the unit and with the starting relic given.
     private static CommanderDefinition Stranger(string unit, string relic) => new(

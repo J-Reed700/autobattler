@@ -6,6 +6,7 @@ using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Traits;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -20,12 +21,14 @@ namespace AstralBreach.Application.Rules;
 /// <param name="Traits">The trait synergy figures.</param>
 /// <param name="Combat">Figures of the combat rules.</param>
 /// <param name="Run">Figures of a run's shape and its Breach Depths.</param>
+/// <param name="Score">Figures of expedition scoring, feats, depth multipliers, and grades.</param>
 public sealed record RuleFigures(
     StatusFigures Statuses,
     PromotionFigures Promotion,
     TraitFigures Traits,
     CombatFigures Combat,
-    RunFigures Run)
+    RunFigures Run,
+    ScoreFigures Score)
 {
     /// <summary>The figures of the rules as they stand.</summary>
     public static RuleFigures Current { get; } = new(
@@ -58,7 +61,45 @@ public sealed record RuleFigures(
                 ThreatTuning.BulwarkThreatMultiplier,
                 ThreatTuning.MeleePullMultiplier,
                 ThreatTuning.RangedPullMultiplier)),
-        new RunFigures(RunActs.First, RunActs.Total, BreachFiguresNow()));
+        new RunFigures(RunActs.First, RunActs.Total, BreachFiguresNow()),
+        ScoreFiguresNow());
+
+    private static ScoreFigures ScoreFiguresNow() => new(
+        new ScoreBaseFigures(
+            RunScoreTuning.PointsPerFloorCleared,
+            RunScoreTuning.PointsPerBattleWon,
+            RunScoreTuning.PointsPerEliteDefeated,
+            RunScoreTuning.PointsPerBossDefeated,
+            RunScoreTuning.VictoryBonus,
+            RunScoreTuning.MaxHullIntegrityBonus),
+        new ScoreMasteryFigures(
+            RunScoreTuning.PointsPerRelic,
+            RunScoreTuning.PointsPerUpgradedCard,
+            RunScoreTuning.PointsPerEnchantedCard,
+            RunScoreTuning.PointsPerEquippedGear,
+            RunScoreTuning.SalvagePerPoint),
+        new ScoreFeatFigures(
+            RunScoreTuning.ApexDepthClearBonus,
+            RunScoreTuning.UnbrokenHullBonus,
+            RunScoreTuning.EliteHunterThreshold,
+            RunScoreTuning.EliteHunterBonus,
+            RunScoreTuning.LeanDoctrineMaxDeckSize,
+            RunScoreTuning.LeanDoctrineBonus),
+        new ScoreBonusFeatFigures(
+            RunScoreTuning.RelicSovereignThreshold,
+            RunScoreTuning.RelicSovereignBonus,
+            RunScoreTuning.MasterForgedThreshold,
+            RunScoreTuning.MasterForgedBonus,
+            RunScoreTuning.BlitzCommanderBonus,
+            RunScoreTuning.VaultTycoonThreshold,
+            RunScoreTuning.VaultTycoonBonus),
+        new ScoreGradeFigures(
+            RunScoreTuning.GradeSPlusMin,
+            RunScoreTuning.GradeSMin,
+            RunScoreTuning.GradeAMin,
+            RunScoreTuning.GradeBMin,
+            RunScoreTuning.GradeCMin),
+        RunScoreTuning.DepthMultiplierPercents);
 
     private static BreachFigures BreachFiguresNow()
     {

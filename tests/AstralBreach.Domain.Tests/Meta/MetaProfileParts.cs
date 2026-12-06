@@ -12,21 +12,29 @@ namespace AstralBreach.Domain.Tests.Meta;
 /// <see cref="Content"/>.
 /// </summary>
 internal sealed record MetaProfileParts(
-    IReadOnlyDictionary<CommanderDefId, int> HighestDepthByCommander,
-    int TotalRuns,
-    int TotalVictories,
-    IReadOnlyList<RunHistoryEntry> RecentRuns,
+    IReadOnlyDictionary<CommanderDefId, CommanderRecord> CommanderRecords,
+    WinStreaks Streaks,
+    IReadOnlyList<RunHistoryEntry> RecordedRuns,
     IReadOnlyList<CosmeticDefId> UnlockedCosmeticIds,
     IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> EquippedCosmeticsByCommander)
 {
     public static readonly CommanderDefId Commander = new("cmd_vanguard");
+    public static readonly RelicDefId StarterRelic = new("relic_starter");
+    public static readonly RelicDefId BonusRelic = new("relic_bonus");
+    public static readonly CardDefId StrikeCard = new("card_strike");
     public static readonly CosmeticDefId Crown = new("cos_crown");
     public static readonly CosmeticDefId Aura = new("cos_aura");
 
-    /// <summary>The content the profiles are restored against: the commander, a crown and an aura.</summary>
     public static TestContent Content => new(
-        new CommanderDefinition(Commander, 0, new UnitDefId("unit_cmd_vanguard"), "Kael", "vanguard", new CommanderBlurb("Breach Captain", "Test commander."), new StartingKit(new RelicDefId("relic_starter"), [])))
+        new CommanderDefinition(Commander, 0, new UnitDefId("unit_cmd_vanguard"), "Kael", "vanguard", new CommanderBlurb("Breach Captain", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])))
     {
+        Relics = new[] { StarterRelic, BonusRelic }.ToDictionary(
+            static id => id,
+            static id => new RelicDefinition(id, id.Value, "Test relic.", "vanguard")),
+        Cards = new Dictionary<CardDefId, CardDefinition>
+        {
+            [StrikeCard] = new(StrikeCard, "Strike", "Test card.", "vanguard", new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None))
+        },
         Cosmetics = new[] { CosmeticOf(Crown, CosmeticSlot.Crown), CosmeticOf(Aura, CosmeticSlot.Aura) }.ToDictionary(static cosmetic => cosmetic.Id)
     };
 
@@ -37,15 +45,34 @@ internal sealed record MetaProfileParts(
     public static RunHistoryEntry Defeat => Entry(seed: 2, victory: false, actReached: 2);
 
     /// <summary>The defeat, then the victory, recorded newest first.</summary>
-    public static MetaProfileParts Recorded => new(
-        new Dictionary<CommanderDefId, int> { [Commander] = Victory.Identity.BreachDepth },
-        TotalRuns: 2,
-        TotalVictories: 1,
-        [Victory, Defeat],
-        [Crown],
-        Wearing(Commander, CosmeticSlot.Crown, Crown));
+    public static MetaProfileParts Recorded => FromRuns([Victory, Defeat]) with
+    {
+        Streaks = new WinStreaks(Current: 1, Best: 1),
+        UnlockedCosmeticIds = [Crown],
+        EquippedCosmeticsByCommander = Wearing(Commander, CosmeticSlot.Crown, Crown)
+    };
 
-    /// <summary>The commander wearing <paramref name="cosmetic"/> in <paramref name="slot"/>, and nothing else.</summary>
+    /// <summary>Builds consistent commander records and streaks for the given <paramref name="runs"/> (newest first).</summary>
+    public static MetaProfileParts FromRuns(IReadOnlyList<RunHistoryEntry> runs)
+    {
+        Dictionary<CommanderDefId, CommanderRecord> records = [];
+        foreach (RunHistoryEntry run in runs)
+        {
+            int score = RunScoreCalculator.Evaluate(run).TotalScore;
+            records[run.Identity.CommanderId] = records.TryGetValue(run.Identity.CommanderId, out CommanderRecord? existing)
+                ? existing.WithRun(run, score)
+                : CommanderRecord.FromFirstRun(run, score);
+        }
+
+        int wins = runs.Count(static r => r.Outcome.Victory);
+        return new MetaProfileParts(
+            records,
+            new WinStreaks(Current: wins > 0 ? 1 : 0, Best: wins),
+            runs,
+            [],
+            new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>());
+    }
+
     public static IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> Wearing(
         CommanderDefId commander, CosmeticSlot slot, CosmeticDefId cosmetic) =>
         new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>
@@ -53,17 +80,17 @@ internal sealed record MetaProfileParts(
             [commander] = new Dictionary<CosmeticSlot, CosmeticDefId> { [slot] = cosmetic }
         };
 
-    /// <summary>The stamp the history's runs are named with, beside their seeds.</summary>
     public static Guid Stamp { get; } = new("5eed0000-0000-4000-8000-0000000000e1");
 
-    /// <summary>A run of the commander, named for its seed as a finished run is.</summary>
     public static RunHistoryEntry Entry(ulong seed, bool victory, int actReached, int breachDepth = 0) => new(
         new RunIdentity(RunIds.For(seed, Commander, Stamp), seed, Commander, BattleModeKind.TacticalClash, breachDepth),
-        new RunOutcome(victory, actReached, BattlesWon: 4, ElitesDefeated: 1),
+        new RunOutcome(victory, actReached, BattlesWon: 4, ElitesDefeated: 1, FloorsCleared: 8),
+        new RunPerformance(victory ? 60 : 0, MaxHp: 80, FinalSalvage: 100, DeckSize: 4, UpgradedCards: 1, EnchantedCards: 0, EquippedGearCount: 1),
+        new RunBuildSummary([StarterRelic], [StrikeCard, StrikeCard, StrikeCard, StrikeCard]),
         new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
 
     public MetaProfile Restore() => MetaProfile.Restore(
-        HighestDepthByCommander, TotalRuns, TotalVictories, RecentRuns, UnlockedCosmeticIds, EquippedCosmeticsByCommander, Content);
+        CommanderRecords, Streaks, RecordedRuns, UnlockedCosmeticIds, EquippedCosmeticsByCommander, Content);
 
     private static HeroCosmeticDefinition CosmeticOf(CosmeticDefId id, CosmeticSlot slot) =>
         new(id, id.Value, "Test cosmetic.", slot, CosmeticRarity.Uncommon, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop");
