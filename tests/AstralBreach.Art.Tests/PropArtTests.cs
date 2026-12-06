@@ -49,4 +49,19 @@ public sealed class PropArtTests
         Assert.Equal(MapEmblemRenderer.Render("map_icon_elite").ToRgbaBytes(), MapEmblemRenderer.Render("map_icon_unknown").ToRgbaBytes());
         Assert.Equal(CardArtRenderer.Render("card_art_relic_cache").ToRgbaBytes(), CardArtRenderer.Render("card_art_unknown").ToRgbaBytes());
     }
+
+    [Fact]
+    public void UnknownEmblemKindThrows()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => MapEmblemModels.Build((MapEmblemKind)999));
+    }
+
+    [Theory]
+    [InlineData("map_icon_elite", 64)]
+    [InlineData("map_icon_armory", 40)]
+    public void EmblemRendersAtScaledCustomSize(string key, int size)
+    {
+        PixelCanvas emblem = MapEmblemRenderer.Render(key, size);
+        Assert.Equal((size, size), (emblem.Width, emblem.Height));
+    }
 }
