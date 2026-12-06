@@ -12,8 +12,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 internal sealed class CommandScenario
 {
     private const int FirstBattleNode = 2;
-    private const int SecondBattleNode = 5;
-    private const string Hero = "card_forge_hyperion_dreadnought";
+    private const int SecondBattleNode = 6;
+    private const string DraftedCard = "card_forge_star_barrage";
 
     private readonly BattleStage _stage;
     private readonly GreedyHand _greedy;
@@ -43,8 +43,8 @@ internal sealed class CommandScenario
     private IEnumerable<GoldenCue> FirstSpoils() => RoomSteps.InOrder(
         () => In.Hover(In.Button("CLAIM GEAR"), "hovering the gear spoil's claim"),
         () => In.Click(In.Button("CLAIM GEAR"), "the gear claimed"),
-        () => In.Hover(_stage.DraftButton(Hero), "hovering the hero's draft"),
-        () => In.Click(_stage.DraftButton(Hero), "the hero drafted, spoils done"));
+        () => In.Hover(_stage.DraftButton(DraftedCard), "hovering the card's draft"),
+        () => In.Click(_stage.DraftButton(DraftedCard), "the card drafted, spoils done"));
 
     private IEnumerable<GoldenCue> SecondBattle() => RoomSteps.InOrder(
         () => BattleWatch.Entered(_stage, SecondBattleNode, "the second battle bound"),
@@ -52,18 +52,18 @@ internal sealed class CommandScenario
         () => BattleWatch.End(_stage, "the second battle lost"),
         () => _stage.Readouts("the second battle's readouts"));
 
-    // The battle played out greedily, the hero clicked the first time it is in hand with the energy but not the
-    // stars to pay for it: the battle must show that refusal.
+    // The battle played out greedily, a star-paid card clicked the first time it is in hand with the energy but not
+    // the stars to pay for it: the battle must show that refusal.
     private IEnumerable<GoldenCue> ShortOfStars(string label)
     {
         bool refused = false;
         while (_stage.Run.ActiveBattle?.GetSnapshot() is { Flow.Outcome: BattleOutcome.InProgress } snapshot)
         {
-            if (!refused && snapshot.Deck.Hand.FirstOrDefault(card => card.DefId.Value == Hero) is
-                { Cost: { HasEnoughEnergy: true, HasEnoughStars: false } } hero)
+            if (!refused && snapshot.Deck.Hand.FirstOrDefault(card =>
+                card.Cost is { HasEnoughEnergy: true, HasEnoughStars: false }) is { } starCard)
             {
                 refused = true;
-                foreach (GoldenCue cue in In.Click(In.Card(hero), $"{label}: the hero clicked without the stars"))
+                foreach (GoldenCue cue in In.Click(In.Card(starCard), $"{label}: {starCard.Profile.Name} clicked without the stars"))
                 {
                     yield return cue;
                 }
@@ -77,7 +77,7 @@ internal sealed class CommandScenario
 
         if (!refused)
         {
-            throw new InvalidOperationException($"{label} never dealt the hero short of stars.");
+            throw new InvalidOperationException($"{label} never dealt a star-paid card short of stars.");
         }
     }
 

@@ -1542,51 +1542,49 @@ log text lines: 38
 -- checkpoint 32 at frame 33: #3488aa67e136b337 over 18 blocks
 -- checkpoint 33 at frame 34: #3488aa67e136b337 over 18 blocks
 -- checkpoint 34 at frame 35: #9ca2fc701b613c8e over 18 blocks
--- checkpoint 35 at frame 36: #c7d5127e0852652f over 18 blocks
--- checkpoint 36 at frame 37: #c7d5127e0852652f over 18 blocks
--- checkpoint 37 at frame 38: #c7d5127e0852652f over 18 blocks
--- checkpoint 38 at frame 39: #c7d5127e0852652f over 18 blocks
--- checkpoint 39 at frame 40: #c7d5127e0852652f over 18 blocks
--- checkpoint 40 at frame 41: #c7d5127e0852652f over 18 blocks
--- checkpoint 41 at frame 42: #c7d5127e0852652f over 18 blocks
--- checkpoint 42 at frame 43: #c7d5127e0852652f over 18 blocks
--- checkpoint 43 at frame 44: #aa265db118965ccc over 18 blocks
--- checkpoint 44 at frame 45: #aa265db118965ccc over 18 blocks
--- checkpoint 45 at frame 46: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 46 at frame 47: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 47 at frame 48: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 48 at frame 49: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 49 at frame 50: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 50 at frame 51: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 51 at frame 52: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 52 at frame 53: #4b6e90fe787bf86e over 18 blocks
--- checkpoint 53 at frame 54: #6cbcca5c30d0701d over 18 blocks
--- checkpoint 54 at frame 55: #cadf1c0ed6a16dde over 18 blocks
--- checkpoint 55 at frame 56: #9638ae3f8d0d4070 over 18 blocks
--- checkpoint 56 at frame 57: #9638ae3f8d0d4070 over 18 blocks
--- checkpoint 57 at frame 58: #9638ae3f8d0d4070 over 18 blocks
--- checkpoint 58 at frame 59: #9638ae3f8d0d4070 over 18 blocks
--- checkpoint 59 at frame 60: #9638ae3f8d0d4070 over 18 blocks
--- checkpoint 60 at frame 61: #9638ae3f8d0d4070 over 18 blocks
--- checkpoint 61 at frame 62: #9638ae3f8d0d4070 over 18 blocks
--- checkpoint 62 at frame 63: #271ec323012e9912 over 18 blocks
--- checkpoint 63 at frame 64: #271ec323012e9912 over 18 blocks
--- checkpoint 64 at frame 65: #53b12931e939d613 over 18 blocks
--- checkpoint 65 at frame 66: #d24f6e5c61fae54f over 18 blocks
--- checkpoint 66 at frame 67: #d24f6e5c61fae54f over 18 blocks
--- checkpoint 67 at frame 68: #d24f6e5c61fae54f over 18 blocks
--- checkpoint 68 at frame 69: #d24f6e5c61fae54f over 18 blocks
--- checkpoint 69 at frame 70: #d24f6e5c61fae54f over 18 blocks
--- checkpoint 70 at frame 71: #d24f6e5c61fae54f over 18 blocks
--- checkpoint 71 at frame 72: #d24f6e5c61fae54f over 18 blocks
--- checkpoint 72 at frame 73: #e9f3b777a1b54cb1 over 18 blocks
--- checkpoint 73 at frame 74: #a5b513cc25db337a over 18 blocks
--- checkpoint 74 at frame 75: #a5b513cc25db337a over 18 blocks
--- checkpoint 75 at frame 76: #7a9d54a050f21c62 over 18 blocks
--- checkpoint 76 at frame 77: #c3d267fec7c2afe2 over 18 blocks
--- checkpoint 77 at frame 78: #6e1ca523ea56a4b2 over 18 blocks
--- checkpoint 78 at frame 79: #6e1ca523ea56a4b2 over 18 blocks
-== checkpoint 79 at frame 80: Vaelis overrun: pulse 1 over after 50 steps, InProgress
+-- checkpoint 35 at frame 36: #da34442db727cb8d over 18 blocks
+-- checkpoint 36 at frame 37: #da34442db727cb8d over 18 blocks
+-- checkpoint 37 at frame 38: #da34442db727cb8d over 18 blocks
+-- checkpoint 38 at frame 39: #da34442db727cb8d over 18 blocks
+-- checkpoint 39 at frame 40: #da34442db727cb8d over 18 blocks
+-- checkpoint 40 at frame 41: #da34442db727cb8d over 18 blocks
+-- checkpoint 41 at frame 42: #da34442db727cb8d over 18 blocks
+-- checkpoint 42 at frame 43: #da34442db727cb8d over 18 blocks
+-- checkpoint 43 at frame 44: #ab41bb665fbd806a over 18 blocks
+-- checkpoint 44 at frame 45: #ab41bb665fbd806a over 18 blocks
+-- checkpoint 45 at frame 46: #ea7beed39eedb5a4 over 18 blocks
+-- checkpoint 46 at frame 47: #ea7beed39eedb5a4 over 18 blocks
+-- checkpoint 47 at frame 48: #ea7beed39eedb5a4 over 18 blocks
+-- checkpoint 48 at frame 49: #ea7beed39eedb5a4 over 18 blocks
+-- checkpoint 49 at frame 50: #ea7beed39eedb5a4 over 18 blocks
+-- checkpoint 50 at frame 51: #7d37aade000912a5 over 18 blocks
+-- checkpoint 51 at frame 52: #7d37aade000912a5 over 18 blocks
+-- checkpoint 52 at frame 53: #7d37aade000912a5 over 18 blocks
+-- checkpoint 53 at frame 54: #1335501c19cae7c4 over 18 blocks
+-- checkpoint 54 at frame 55: #5907ffb53705b423 over 18 blocks
+-- checkpoint 55 at frame 56: #a81890dc107af5fe over 18 blocks
+-- checkpoint 56 at frame 57: #a81890dc107af5fe over 18 blocks
+-- checkpoint 57 at frame 58: #a81890dc107af5fe over 18 blocks
+-- checkpoint 58 at frame 59: #a81890dc107af5fe over 18 blocks
+-- checkpoint 59 at frame 60: #a81890dc107af5fe over 18 blocks
+-- checkpoint 60 at frame 61: #ef77febc7a25f30b over 18 blocks
+-- checkpoint 61 at frame 62: #ef77febc7a25f30b over 18 blocks
+-- checkpoint 62 at frame 63: #48247146b87b0994 over 18 blocks
+-- checkpoint 63 at frame 64: #48247146b87b0994 over 18 blocks
+-- checkpoint 64 at frame 65: #48247146b87b0994 over 18 blocks
+-- checkpoint 65 at frame 66: #22081f8e03eec02b over 18 blocks
+-- checkpoint 66 at frame 67: #22081f8e03eec02b over 18 blocks
+-- checkpoint 67 at frame 68: #22081f8e03eec02b over 18 blocks
+-- checkpoint 68 at frame 69: #22081f8e03eec02b over 18 blocks
+-- checkpoint 69 at frame 70: #22081f8e03eec02b over 18 blocks
+-- checkpoint 70 at frame 71: #60d6e2a8e064d84c over 18 blocks
+-- checkpoint 71 at frame 72: #60d6e2a8e064d84c over 18 blocks
+-- checkpoint 72 at frame 73: #79d3fc4b597b7abb over 18 blocks
+-- checkpoint 73 at frame 74: #79d3fc4b597b7abb over 18 blocks
+-- checkpoint 74 at frame 75: #79d3fc4b597b7abb over 18 blocks
+-- checkpoint 75 at frame 76: #b64b2a39a6ebcadb over 18 blocks
+-- checkpoint 76 at frame 77: #43902d7573a265ba over 18 blocks
+== checkpoint 77 at frame 78: Vaelis overrun: pulse 1 over after 48 steps, Defeat
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (190.0000, 4.0000)
   size = (12.0000, 14.0000)
@@ -1595,7 +1593,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "78"
+  text = "75"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
@@ -1614,23 +1612,24 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[12292] #4eb2d39fed0d47b9
+  text = text[11808] #5be770aa9d29d065
   scroll_following = true
   selection_enabled = true
+killing blow summary: "[4.8s] FATAL BLOW: Commander Vaelis was slain by Blight Stalker!"
 recent commander events: 12
-  "[3.6s] Rift Hound hit Commander Vaelis for 4 HP (Kinetic)"
-  "[3.6s] Commander Vaelis took 4 HP damage (Remaining HP: 33)"
-  "[3.7s] Void Assassin hit Commander Vaelis for 6 HP (Kinetic)"
-  "[3.7s] Commander Vaelis took 6 HP damage (Remaining HP: 27)"
+  "[3.4s] Commander Vaelis took 4 HP damage (Remaining HP: 27)"
+  "[3.7s] Blight Stalker hit Commander Vaelis for 7 HP (Kinetic)"
+  "[3.7s] Commander Vaelis took 7 HP damage (Remaining HP: 20)"
+  "[4.2s] Void Assassin hit Commander Vaelis for 6 HP (Kinetic)"
+  "[4.2s] Commander Vaelis took 6 HP damage (Remaining HP: 14)"
   "[4.4s] Rift Hound hit Commander Vaelis for 4 HP (Kinetic)"
-  "[4.4s] Commander Vaelis took 4 HP damage (Remaining HP: 23)"
-  "[4.5s] Rift Hound hit Commander Vaelis for 4 HP (Kinetic)"
-  "[4.5s] Commander Vaelis took 4 HP damage (Remaining HP: 19)"
-  "[4.7s] Void Assassin hit Commander Vaelis for 6 HP (Kinetic)"
-  "[4.7s] Commander Vaelis took 6 HP damage (Remaining HP: 13)"
-  "[4.9s] Void Assassin hit Commander Vaelis for 11 HP (Kinetic)"
-  "[4.9s] Commander Vaelis took 11 HP damage (Remaining HP: 2)"
-log text lines: 78
+  "[4.4s] Commander Vaelis took 4 HP damage (Remaining HP: 10)"
+  "[4.7s] Blight Stalker hit Commander Vaelis for 7 HP (Kinetic)"
+  "[4.7s] Commander Vaelis took 7 HP damage (Remaining HP: 3)"
+  "[4.8s] Blight Stalker hit Commander Vaelis for 3 HP (Flux)"
+  "[4.8s] Commander Vaelis took 3 HP damage (Remaining HP: 0)"
+  "[4.8s] FATAL BLOW: Commander Vaelis was slain by Blight Stalker!"
+log text lines: 75
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][20.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
   "[color=#636E80][20.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Assassin[/color]"
@@ -1672,313 +1671,42 @@ log text lines: 78
   "[color=#636E80][0.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](84 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](73 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](11)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](69 left)[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -13 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](71 left)[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](13)[/color]"
   "[color=#636E80][1.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-12 HP[/color]"
   "[color=#636E80][1.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](65 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](59 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](55 left)[/color]"
+  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](67 left)[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](60 left)[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](54 left)[/color]"
   "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](51 left)[/color]"
-  "[color=#636E80][2.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-18 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color] [color=#E6BE78](18)[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](47 left)[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](41 left)[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](50 left)[/color]"
+  "[color=#636E80][2.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Blight Stalker[/color]: [color=#C85360]-11 HP[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -13 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](37 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](13)[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](31 left)[/color]"
   "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](37 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](33 left)[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](27 left)[/color]"
-  "[color=#636E80][3.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](27 left)[/color]"
+  "[color=#636E80][3.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][3.7s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](20 left)[/color]"
+  "[color=#636E80][3.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Blight Stalker[/color]: [color=#C85360]-11 HP[/color]"
+  "[color=#636E80][4.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][4.2s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](14 left)[/color]"
   "[color=#636E80][4.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](23 left)[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](19 left)[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](13 left)[/color]"
-  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][4.9s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]·[/color] [color=#9EAABB]Executioner's Cut[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](2 left)[/color]"
-== checkpoint 80 at frame 81: Vaelis overrun: pulse 2 started
-node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (190.0000, 4.0000)
-  size = (12.0000, 14.0000)
-  minimum_size = (12.0000, 14.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 10
-  text = "82"
-  horizontal_alignment = 2
-  vertical_alignment = 1
-node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
-  position = (0.0000, 35.0000)
-  size = (286.0000, 200.0000)
-  minimum_size = (1.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  focus_mode = 2
-  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_fonts/normal_font = FontFile#acd9ab5f92756a64
-  theme_override_fonts/bold_font = FontFile#bf31b866a38f2505
-  theme_override_fonts/bold_italics_font = FontFile#bf31b866a38f2505
-  theme_override_fonts/italics_font = FontFile#acd9ab5f92756a64
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  bbcode_enabled = true
-  text = text[12653] #c4c3e1d83143e372
-  scroll_following = true
-  selection_enabled = true
-log text lines: 82
-  "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
-  "[color=#636E80][20.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
-  "[color=#636E80][20.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Assassin[/color]"
-  "[color=#636E80][0.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][20.1s][/color] [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#9EAABB]→ T2[/color]"
-  "[color=#636E80][20.2s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#E6BE78](31)[/color]"
-  "[color=#636E80][20.2s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](27)[/color]"
-  "[color=#636E80][20.2s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
-  "[color=#636E80][20.2s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]·[/color] [color=#9EAABB]Executioner's Cut[/color]"
-  "[color=#636E80][20.3s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#7CB5D1]-6 shd[/color] [color=#C85360]-9 HP[/color]"
-  "[color=#636E80][20.3s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-2 shd[/color] [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#7CB5D1]-7 shd[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Hazard[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][20.4s][/color] [b][color=#C85360]CMD -9 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](41 left)[/color]"
-  "[color=#636E80][20.4s][/color] [b][color=#C85360]CMD -41 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](0 left)[/color]"
-  "[color=#636E80][20.4s][/color] [b][color=#C85360]CMD -12 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](-12 left)[/color]"
-  "[color=#636E80][20.6s][/color] [color=#7CB5D1]STASIS[/color] [color=#ECEFF4]Void Assassin[/color] [color=#7CB5D1]frozen[/color]"
-  "[color=#636E80][20.6s][/color] [b][color=#D2A65A]── PULSE 9 ──[/color][/b]"
-  "[color=#636E80][20.7s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](99 left)[/color]"
-  "[color=#636E80][20.7s][/color] [b][color=#C85360]CMD -2 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](98 left)[/color]"
-  "[color=#636E80][20.8s][/color] [b][color=#C85360]CMD -3 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](97 left)[/color]"
-  "[color=#636E80][20.8s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](96 left)[/color]"
-  "[color=#636E80][20.9s][/color] [b][color=#C85360]CMD -5 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](95 left)[/color]"
-  "[color=#636E80][20.9s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](94 left)[/color]"
-  "[color=#636E80][21.0s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](93 left)[/color]"
-  "[color=#636E80][21.0s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](92 left)[/color]"
-  "[color=#636E80][21.1s][/color] [b][color=#C85360]CMD -9 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](91 left)[/color]"
-  "[color=#636E80][21.1s][/color] [b][color=#C85360]CMD -10 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](90 left)[/color]"
-  "[color=#636E80][21.2s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](89 left)[/color]"
-  "[color=#636E80][21.2s][/color] [b][color=#C85360]CMD -12 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](88 left)[/color]"
-  "[color=#636E80][21.3s][/color] [b][color=#C85360]CMD -13 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](87 left)[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]by[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#C85360]KILL[/color][/b] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]by[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]by[/color] [color=#ECEFF4]DoT[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
-  "[color=#636E80][0.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][0.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][0.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](84 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](73 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](11)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](69 left)[/color]"
-  "[color=#636E80][1.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](65 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](59 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](55 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](51 left)[/color]"
-  "[color=#636E80][2.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-18 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color] [color=#E6BE78](18)[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](47 left)[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](41 left)[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](37 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](33 left)[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](27 left)[/color]"
-  "[color=#636E80][3.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][4.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](23 left)[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](19 left)[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](13 left)[/color]"
-  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][4.9s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]·[/color] [color=#9EAABB]Executioner's Cut[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](2 left)[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Inquisitor[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][5.0s][/color] [b][color=#D2A65A]── PULSE 2 ──[/color][/b]"
--- checkpoint 81 at frame 82: #6cb3c7ce43d6a0be over 18 blocks
--- checkpoint 82 at frame 83: #6cb3c7ce43d6a0be over 18 blocks
--- checkpoint 83 at frame 84: #6cb3c7ce43d6a0be over 18 blocks
--- checkpoint 84 at frame 85: #11b43b36ca7ebfa6 over 18 blocks
--- checkpoint 85 at frame 86: #11b43b36ca7ebfa6 over 18 blocks
--- checkpoint 86 at frame 87: #11b43b36ca7ebfa6 over 18 blocks
--- checkpoint 87 at frame 88: #11b43b36ca7ebfa6 over 18 blocks
--- checkpoint 88 at frame 89: #11b43b36ca7ebfa6 over 18 blocks
--- checkpoint 89 at frame 90: #915c7014272d6d4c over 18 blocks
--- checkpoint 90 at frame 91: #915c7014272d6d4c over 18 blocks
--- checkpoint 91 at frame 92: #915c7014272d6d4c over 18 blocks
--- checkpoint 92 at frame 93: #915c7014272d6d4c over 18 blocks
--- checkpoint 93 at frame 94: #6c2340609bf35f7d over 18 blocks
--- checkpoint 94 at frame 95: #33cce36bdfd8ad84 over 18 blocks
-== checkpoint 95 at frame 96: Vaelis overrun: pulse 2 over after 14 steps, Defeat
-node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (190.0000, 4.0000)
-  size = (12.0000, 14.0000)
-  minimum_size = (12.0000, 14.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 10
-  text = "94"
-  horizontal_alignment = 2
-  vertical_alignment = 1
-node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
-  position = (0.0000, 35.0000)
-  size = (286.0000, 200.0000)
-  minimum_size = (1.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  focus_mode = 2
-  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_fonts/normal_font = FontFile#acd9ab5f92756a64
-  theme_override_fonts/bold_font = FontFile#bf31b866a38f2505
-  theme_override_fonts/bold_italics_font = FontFile#bf31b866a38f2505
-  theme_override_fonts/italics_font = FontFile#acd9ab5f92756a64
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  bbcode_enabled = true
-  text = text[14685] #fc599234fddb29a9
-  scroll_following = true
-  selection_enabled = true
-killing blow summary: "[6.4s] FATAL BLOW: Commander Vaelis was slain by Rift Hound!"
-recent commander events: 12
-  "[4.4s] Commander Vaelis took 4 HP damage (Remaining HP: 23)"
-  "[4.5s] Rift Hound hit Commander Vaelis for 4 HP (Kinetic)"
-  "[4.5s] Commander Vaelis took 4 HP damage (Remaining HP: 19)"
-  "[4.7s] Void Assassin hit Commander Vaelis for 6 HP (Kinetic)"
-  "[4.7s] Commander Vaelis took 6 HP damage (Remaining HP: 13)"
-  "[4.9s] Void Assassin hit Commander Vaelis for 11 HP (Kinetic)"
-  "[4.9s] Commander Vaelis took 11 HP damage (Remaining HP: 2)"
-  "[6.3s] Rift Hound hit Commander Vaelis for 9 (8 shd, 1 HP) (Kinetic)"
-  "[6.3s] Commander Vaelis took 1 HP damage (Remaining HP: 1)"
-  "[6.4s] Rift Hound hit Commander Vaelis for 1 HP (Kinetic)"
-  "[6.4s] Commander Vaelis took 1 HP damage (Remaining HP: 0)"
-  "[6.4s] FATAL BLOW: Commander Vaelis was slain by Rift Hound!"
-log text lines: 94
-  "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
-  "[color=#636E80][20.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
-  "[color=#636E80][20.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Assassin[/color]"
-  "[color=#636E80][0.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][20.1s][/color] [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#9EAABB]→ T2[/color]"
-  "[color=#636E80][20.2s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#E6BE78](31)[/color]"
-  "[color=#636E80][20.2s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](27)[/color]"
-  "[color=#636E80][20.2s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
-  "[color=#636E80][20.2s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]·[/color] [color=#9EAABB]Executioner's Cut[/color]"
-  "[color=#636E80][20.3s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#7CB5D1]-6 shd[/color] [color=#C85360]-9 HP[/color]"
-  "[color=#636E80][20.3s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-2 shd[/color] [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#7CB5D1]-7 shd[/color]"
-  "[color=#636E80][20.3s][/color] [color=#ECEFF4]Hazard[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][20.4s][/color] [b][color=#C85360]CMD -9 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](41 left)[/color]"
-  "[color=#636E80][20.4s][/color] [b][color=#C85360]CMD -41 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](0 left)[/color]"
-  "[color=#636E80][20.4s][/color] [b][color=#C85360]CMD -12 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](-12 left)[/color]"
-  "[color=#636E80][20.6s][/color] [color=#7CB5D1]STASIS[/color] [color=#ECEFF4]Void Assassin[/color] [color=#7CB5D1]frozen[/color]"
-  "[color=#636E80][20.6s][/color] [b][color=#D2A65A]── PULSE 9 ──[/color][/b]"
-  "[color=#636E80][20.7s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](99 left)[/color]"
-  "[color=#636E80][20.7s][/color] [b][color=#C85360]CMD -2 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](98 left)[/color]"
-  "[color=#636E80][20.8s][/color] [b][color=#C85360]CMD -3 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](97 left)[/color]"
-  "[color=#636E80][20.8s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](96 left)[/color]"
-  "[color=#636E80][20.9s][/color] [b][color=#C85360]CMD -5 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](95 left)[/color]"
-  "[color=#636E80][20.9s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](94 left)[/color]"
-  "[color=#636E80][21.0s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](93 left)[/color]"
-  "[color=#636E80][21.0s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](92 left)[/color]"
-  "[color=#636E80][21.1s][/color] [b][color=#C85360]CMD -9 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](91 left)[/color]"
-  "[color=#636E80][21.1s][/color] [b][color=#C85360]CMD -10 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](90 left)[/color]"
-  "[color=#636E80][21.2s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](89 left)[/color]"
-  "[color=#636E80][21.2s][/color] [b][color=#C85360]CMD -12 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](88 left)[/color]"
-  "[color=#636E80][21.3s][/color] [b][color=#C85360]CMD -13 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](87 left)[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]by[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#C85360]KILL[/color][/b] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]by[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]by[/color] [color=#ECEFF4]DoT[/color]"
-  "[color=#636E80][20.5s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
-  "[color=#636E80][0.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][0.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][0.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](84 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](73 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](11)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](69 left)[/color]"
-  "[color=#636E80][1.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](65 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](59 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](55 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](51 left)[/color]"
-  "[color=#636E80][2.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-18 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color] [color=#E6BE78](18)[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](47 left)[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](41 left)[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](37 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](33 left)[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](27 left)[/color]"
-  "[color=#636E80][3.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][4.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](23 left)[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](19 left)[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](13 left)[/color]"
-  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][4.9s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]·[/color] [color=#9EAABB]Executioner's Cut[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](2 left)[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Inquisitor[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][5.0s][/color] [b][color=#D2A65A]── PULSE 2 ──[/color][/b]"
-  "[color=#636E80][5.4s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
-  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][5.9s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][6.3s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#7CB5D1]-8 shd[/color] [color=#C85360]-1 HP[/color]"
-  "[color=#636E80][6.3s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](1 left)[/color]"
-  "[color=#636E80][6.3s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](9)[/color]"
-  "[color=#636E80][6.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-1 HP[/color]"
-  "[color=#636E80][6.4s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](0 left)[/color]"
-  "[color=#636E80][6.4s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
--- checkpoint 96 at frame 97: #33cce36bdfd8ad84 over 18 blocks
-== checkpoint 97 at frame 98: CMD clicked after the overrun: pressed
+  "[color=#636E80][4.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](10 left)[/color]"
+  "[color=#636E80][4.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][4.7s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](3 left)[/color]"
+  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Blight Stalker[/color]: [color=#C85360]-11 HP[/color]"
+  "[color=#636E80][4.8s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]·[/color] [color=#9EAABB]Spore Blink[/color]"
+  "[color=#636E80][4.8s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][4.8s][/color] [b][color=#C85360]CMD -3 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](0 left)[/color]"
+  "[color=#636E80][4.8s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Blight Stalker[/color]"
+-- checkpoint 78 at frame 79: #43902d7573a265ba over 18 blocks
+== checkpoint 79 at frame 80: CMD clicked after the overrun: pressed
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button visible
   position = (250.0000, 0.0000)
   size = (36.0000, 22.0000)
@@ -1998,8 +1726,8 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button vis
   theme_override_styles/hover = StyleBoxFlat#d31b65763d809041
   button_pressed = true
   text = "CMD"
--- checkpoint 98 at frame 99: #149582de927820f9 over 18 blocks
-== checkpoint 99 at frame 100: CMD clicked after the overrun: released, the pointer gone
+-- checkpoint 80 at frame 81: #0c38ff9a130fa0ce over 18 blocks
+== checkpoint 81 at frame 82: CMD clicked after the overrun: released, the pointer gone
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -2040,7 +1768,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "70/94"
+  text = "58/75"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[2]~ Button visible
@@ -2095,10 +1823,10 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[10922] #2152136e47ef4d12
+  text = text[9209] #0da14503f5a55265
   scroll_following = true
   selection_enabled = true
-log text lines: 70
+log text lines: 58
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][20.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Assassin[/color]"
   "[color=#636E80][20.2s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](27)[/color]"
@@ -2128,48 +1856,36 @@ log text lines: 70
   "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](84 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](73 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](11)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](69 left)[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -13 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](71 left)[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](13)[/color]"
   "[color=#636E80][1.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](65 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](59 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](55 left)[/color]"
+  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](67 left)[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](60 left)[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](54 left)[/color]"
   "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](51 left)[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](47 left)[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](41 left)[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](50 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -13 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](37 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](13)[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](31 left)[/color]"
   "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](37 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](33 left)[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][3.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](27 left)[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](27 left)[/color]"
+  "[color=#636E80][3.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][3.7s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](20 left)[/color]"
+  "[color=#636E80][4.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][4.2s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](14 left)[/color]"
   "[color=#636E80][4.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](23 left)[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][4.5s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](19 left)[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][4.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](13 left)[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][4.9s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](2 left)[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Inquisitor[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][5.0s][/color] [b][color=#D2A65A]── PULSE 2 ──[/color][/b]"
-  "[color=#636E80][6.3s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#7CB5D1]-8 shd[/color] [color=#C85360]-1 HP[/color]"
-  "[color=#636E80][6.3s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](1 left)[/color]"
-  "[color=#636E80][6.3s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#E6BE78](9)[/color]"
-  "[color=#636E80][6.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-1 HP[/color]"
-  "[color=#636E80][6.4s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](0 left)[/color]"
-  "[color=#636E80][6.4s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
-== checkpoint 100 at frame 101: boss beaten: the log reset as the battle opens
+  "[color=#636E80][4.4s][/color] [b][color=#C85360]CMD -4 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](10 left)[/color]"
+  "[color=#636E80][4.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][4.7s][/color] [b][color=#C85360]CMD -7 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](3 left)[/color]"
+  "[color=#636E80][4.8s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][4.8s][/color] [b][color=#C85360]CMD -3 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](0 left)[/color]"
+  "[color=#636E80][4.8s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Blight Stalker[/color]"
+== checkpoint 82 at frame 83: boss beaten: the log reset as the battle opens
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -2236,10 +1952,10 @@ killing blow summary: none
 recent commander events: 0
 log text lines: 1
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
--- checkpoint 101 at frame 102: #c2f184e7b757b922 over 18 blocks
--- checkpoint 102 at frame 103: #9ebaab73f6199e06 over 18 blocks
--- checkpoint 103 at frame 104: #9ebaab73f6199e06 over 18 blocks
-== checkpoint 104 at frame 105: boss beaten: the hand played before pulse 1
+-- checkpoint 83 at frame 84: #c2f184e7b757b922 over 18 blocks
+-- checkpoint 84 at frame 85: #9ebaab73f6199e06 over 18 blocks
+-- checkpoint 85 at frame 86: #9ebaab73f6199e06 over 18 blocks
+== checkpoint 86 at frame 87: boss beaten: the hand played before pulse 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (184.0000, 4.0000)
   size = (18.0000, 14.0000)
@@ -2251,7 +1967,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   text = "1/3"
   horizontal_alignment = 2
   vertical_alignment = 1
-== checkpoint 105 at frame 106: boss beaten: pulse 1 started
+== checkpoint 87 at frame 88: boss beaten: pulse 1 started
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (184.0000, 4.0000)
   size = (18.0000, 14.0000)
@@ -2285,57 +2001,57 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
 log text lines: 2
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
+-- checkpoint 88 at frame 89: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 89 at frame 90: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 90 at frame 91: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 91 at frame 92: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 92 at frame 93: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 93 at frame 94: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 94 at frame 95: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 95 at frame 96: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 96 at frame 97: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 97 at frame 98: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 98 at frame 99: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 99 at frame 100: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 100 at frame 101: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 101 at frame 102: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 102 at frame 103: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 103 at frame 104: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 104 at frame 105: #763cfbfb3f721532 over 18 blocks
+-- checkpoint 105 at frame 106: #763cfbfb3f721532 over 18 blocks
 -- checkpoint 106 at frame 107: #763cfbfb3f721532 over 18 blocks
 -- checkpoint 107 at frame 108: #763cfbfb3f721532 over 18 blocks
--- checkpoint 108 at frame 109: #763cfbfb3f721532 over 18 blocks
--- checkpoint 109 at frame 110: #763cfbfb3f721532 over 18 blocks
--- checkpoint 110 at frame 111: #763cfbfb3f721532 over 18 blocks
--- checkpoint 111 at frame 112: #763cfbfb3f721532 over 18 blocks
--- checkpoint 112 at frame 113: #763cfbfb3f721532 over 18 blocks
--- checkpoint 113 at frame 114: #763cfbfb3f721532 over 18 blocks
--- checkpoint 114 at frame 115: #763cfbfb3f721532 over 18 blocks
--- checkpoint 115 at frame 116: #763cfbfb3f721532 over 18 blocks
--- checkpoint 116 at frame 117: #763cfbfb3f721532 over 18 blocks
--- checkpoint 117 at frame 118: #763cfbfb3f721532 over 18 blocks
--- checkpoint 118 at frame 119: #763cfbfb3f721532 over 18 blocks
--- checkpoint 119 at frame 120: #763cfbfb3f721532 over 18 blocks
--- checkpoint 120 at frame 121: #763cfbfb3f721532 over 18 blocks
--- checkpoint 121 at frame 122: #763cfbfb3f721532 over 18 blocks
--- checkpoint 122 at frame 123: #763cfbfb3f721532 over 18 blocks
--- checkpoint 123 at frame 124: #763cfbfb3f721532 over 18 blocks
--- checkpoint 124 at frame 125: #763cfbfb3f721532 over 18 blocks
--- checkpoint 125 at frame 126: #763cfbfb3f721532 over 18 blocks
--- checkpoint 126 at frame 127: #bf355d75cf73b581 over 18 blocks
--- checkpoint 127 at frame 128: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 128 at frame 129: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 129 at frame 130: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 130 at frame 131: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 131 at frame 132: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 132 at frame 133: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 133 at frame 134: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 134 at frame 135: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 135 at frame 136: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 136 at frame 137: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 137 at frame 138: #aa598a9e01e42d3f over 18 blocks
--- checkpoint 138 at frame 139: #ed7efc973116f496 over 18 blocks
--- checkpoint 139 at frame 140: #ed7efc973116f496 over 18 blocks
--- checkpoint 140 at frame 141: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 141 at frame 142: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 142 at frame 143: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 143 at frame 144: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 144 at frame 145: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 145 at frame 146: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 146 at frame 147: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 147 at frame 148: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 148 at frame 149: #97dfb03798bcfc5d over 18 blocks
--- checkpoint 149 at frame 150: #37447d031c5a63b8 over 18 blocks
--- checkpoint 150 at frame 151: #37447d031c5a63b8 over 18 blocks
--- checkpoint 151 at frame 152: #37447d031c5a63b8 over 18 blocks
--- checkpoint 152 at frame 153: #37447d031c5a63b8 over 18 blocks
--- checkpoint 153 at frame 154: #3887d6468234f919 over 18 blocks
--- checkpoint 154 at frame 155: #3887d6468234f919 over 18 blocks
--- checkpoint 155 at frame 156: #3887d6468234f919 over 18 blocks
-== checkpoint 156 at frame 157: boss beaten: pulse 1 over after 50 steps, InProgress
+-- checkpoint 108 at frame 109: #bf355d75cf73b581 over 18 blocks
+-- checkpoint 109 at frame 110: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 110 at frame 111: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 111 at frame 112: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 112 at frame 113: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 113 at frame 114: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 114 at frame 115: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 115 at frame 116: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 116 at frame 117: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 117 at frame 118: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 118 at frame 119: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 119 at frame 120: #aa598a9e01e42d3f over 18 blocks
+-- checkpoint 120 at frame 121: #ed7efc973116f496 over 18 blocks
+-- checkpoint 121 at frame 122: #ed7efc973116f496 over 18 blocks
+-- checkpoint 122 at frame 123: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 123 at frame 124: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 124 at frame 125: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 125 at frame 126: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 126 at frame 127: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 127 at frame 128: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 128 at frame 129: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 129 at frame 130: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 130 at frame 131: #97dfb03798bcfc5d over 18 blocks
+-- checkpoint 131 at frame 132: #37447d031c5a63b8 over 18 blocks
+-- checkpoint 132 at frame 133: #37447d031c5a63b8 over 18 blocks
+-- checkpoint 133 at frame 134: #37447d031c5a63b8 over 18 blocks
+-- checkpoint 134 at frame 135: #37447d031c5a63b8 over 18 blocks
+-- checkpoint 135 at frame 136: #3887d6468234f919 over 18 blocks
+-- checkpoint 136 at frame 137: #3887d6468234f919 over 18 blocks
+-- checkpoint 137 at frame 138: #3887d6468234f919 over 18 blocks
+== checkpoint 138 at frame 139: boss beaten: pulse 1 over after 50 steps, InProgress
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -2379,8 +2095,8 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   text = "2/12"
   horizontal_alignment = 2
   vertical_alignment = 1
--- checkpoint 157 at frame 158: #3887d6468234f919 over 18 blocks
-== checkpoint 158 at frame 159: ALL clicked a pulse into the boss fight: pressed
+-- checkpoint 139 at frame 140: #3887d6468234f919 over 18 blocks
+== checkpoint 140 at frame 141: ALL clicked a pulse into the boss fight: pressed
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[2]~ Button visible
   position = (208.0000, 0.0000)
   size = (36.0000, 22.0000)
@@ -2400,8 +2116,8 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[2]~ Button vis
   theme_override_styles/hover = StyleBoxFlat#d31b65763d809041
   button_pressed = true
   text = "ALL"
--- checkpoint 159 at frame 160: #3f36de0ce0fbd901 over 18 blocks
-== checkpoint 160 at frame 161: ALL clicked a pulse into the boss fight: released, the pointer gone
+-- checkpoint 141 at frame 142: #3f36de0ce0fbd901 over 18 blocks
+== checkpoint 142 at frame 143: ALL clicked a pulse into the boss fight: released, the pointer gone
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -2513,11 +2229,11 @@ log text lines: 12
   "[color=#636E80][4.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
   "[color=#636E80][4.8s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
   "[color=#636E80][4.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Hardlight Pylon[/color]: [color=#C85360]-1 HP[/color]"
--- checkpoint 161 at frame 162: #3f36de0ce0fbd901 over 18 blocks
--- checkpoint 162 at frame 163: #3f36de0ce0fbd901 over 18 blocks
--- checkpoint 163 at frame 164: #3f36de0ce0fbd901 over 18 blocks
--- checkpoint 164 at frame 165: #dfdcb5cc8c78b022 over 18 blocks
-== checkpoint 165 at frame 166: boss beaten: the hand played before pulse 2
+-- checkpoint 143 at frame 144: #3f36de0ce0fbd901 over 18 blocks
+-- checkpoint 144 at frame 145: #3f36de0ce0fbd901 over 18 blocks
+-- checkpoint 145 at frame 146: #3f36de0ce0fbd901 over 18 blocks
+-- checkpoint 146 at frame 147: #dfdcb5cc8c78b022 over 18 blocks
+== checkpoint 147 at frame 148: boss beaten: the hand played before pulse 2
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (190.0000, 4.0000)
   size = (12.0000, 14.0000)
@@ -2562,7 +2278,7 @@ log text lines: 13
   "[color=#636E80][4.8s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
   "[color=#636E80][4.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Hardlight Pylon[/color]: [color=#C85360]-1 HP[/color]"
   "[color=#636E80][5.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Spore Skitterer[/color]"
-== checkpoint 166 at frame 167: boss beaten: pulse 2 started
+== checkpoint 148 at frame 149: boss beaten: pulse 2 started
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (190.0000, 4.0000)
   size = (12.0000, 14.0000)
@@ -2611,57 +2327,57 @@ log text lines: 17
   "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Assassin[/color]"
   "[color=#636E80][5.0s][/color] [b][color=#D2A65A]── PULSE 2 ──[/color][/b]"
   "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
--- checkpoint 167 at frame 168: #8b3050e813623dbb over 18 blocks
--- checkpoint 168 at frame 169: #8b3050e813623dbb over 18 blocks
--- checkpoint 169 at frame 170: #8b3050e813623dbb over 18 blocks
--- checkpoint 170 at frame 171: #3447a4fa7ecc9705 over 18 blocks
--- checkpoint 171 at frame 172: #7c56b6984fd6900f over 18 blocks
--- checkpoint 172 at frame 173: #7c56b6984fd6900f over 18 blocks
--- checkpoint 173 at frame 174: #7c56b6984fd6900f over 18 blocks
--- checkpoint 174 at frame 175: #7c56b6984fd6900f over 18 blocks
--- checkpoint 175 at frame 176: #7c56b6984fd6900f over 18 blocks
--- checkpoint 176 at frame 177: #7c56b6984fd6900f over 18 blocks
--- checkpoint 177 at frame 178: #7c56b6984fd6900f over 18 blocks
--- checkpoint 178 at frame 179: #9f16a0250d16af7e over 18 blocks
--- checkpoint 179 at frame 180: #9f16a0250d16af7e over 18 blocks
--- checkpoint 180 at frame 181: #5e4d798886b74dfd over 18 blocks
--- checkpoint 181 at frame 182: #5e4d798886b74dfd over 18 blocks
--- checkpoint 182 at frame 183: #15c2304aa6593127 over 18 blocks
--- checkpoint 183 at frame 184: #0a2179298197ca85 over 18 blocks
--- checkpoint 184 at frame 185: #0a2179298197ca85 over 18 blocks
--- checkpoint 185 at frame 186: #0a2179298197ca85 over 18 blocks
--- checkpoint 186 at frame 187: #0a2179298197ca85 over 18 blocks
--- checkpoint 187 at frame 188: #0a2179298197ca85 over 18 blocks
--- checkpoint 188 at frame 189: #0a2179298197ca85 over 18 blocks
--- checkpoint 189 at frame 190: #5ff44f58b6ece51f over 18 blocks
--- checkpoint 190 at frame 191: #5ff44f58b6ece51f over 18 blocks
--- checkpoint 191 at frame 192: #b14ebb6ec2d8fbb8 over 18 blocks
--- checkpoint 192 at frame 193: #aaf45a769937d3ea over 18 blocks
--- checkpoint 193 at frame 194: #5a4a3222af416bd9 over 18 blocks
--- checkpoint 194 at frame 195: #5a4a3222af416bd9 over 18 blocks
--- checkpoint 195 at frame 196: #5a4a3222af416bd9 over 18 blocks
--- checkpoint 196 at frame 197: #5a4a3222af416bd9 over 18 blocks
--- checkpoint 197 at frame 198: #5a4a3222af416bd9 over 18 blocks
--- checkpoint 198 at frame 199: #36ed730f560eeb09 over 18 blocks
--- checkpoint 199 at frame 200: #36ed730f560eeb09 over 18 blocks
--- checkpoint 200 at frame 201: #36ed730f560eeb09 over 18 blocks
--- checkpoint 201 at frame 202: #36ed730f560eeb09 over 18 blocks
--- checkpoint 202 at frame 203: #36ed730f560eeb09 over 18 blocks
--- checkpoint 203 at frame 204: #36ed730f560eeb09 over 18 blocks
--- checkpoint 204 at frame 205: #4d576ad4440a37f4 over 18 blocks
--- checkpoint 205 at frame 206: #a1303336709e2011 over 18 blocks
--- checkpoint 206 at frame 207: #a1303336709e2011 over 18 blocks
--- checkpoint 207 at frame 208: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 208 at frame 209: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 209 at frame 210: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 210 at frame 211: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 211 at frame 212: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 212 at frame 213: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 213 at frame 214: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 214 at frame 215: #f3641bfe99127aa6 over 18 blocks
--- checkpoint 215 at frame 216: #59c8cdc090198998 over 18 blocks
--- checkpoint 216 at frame 217: #8a5187f72e8e1660 over 18 blocks
-== checkpoint 217 at frame 218: boss beaten: pulse 2 over after 50 steps, InProgress
+-- checkpoint 149 at frame 150: #8b3050e813623dbb over 18 blocks
+-- checkpoint 150 at frame 151: #8b3050e813623dbb over 18 blocks
+-- checkpoint 151 at frame 152: #8b3050e813623dbb over 18 blocks
+-- checkpoint 152 at frame 153: #3447a4fa7ecc9705 over 18 blocks
+-- checkpoint 153 at frame 154: #7c56b6984fd6900f over 18 blocks
+-- checkpoint 154 at frame 155: #7c56b6984fd6900f over 18 blocks
+-- checkpoint 155 at frame 156: #7c56b6984fd6900f over 18 blocks
+-- checkpoint 156 at frame 157: #7c56b6984fd6900f over 18 blocks
+-- checkpoint 157 at frame 158: #7c56b6984fd6900f over 18 blocks
+-- checkpoint 158 at frame 159: #7c56b6984fd6900f over 18 blocks
+-- checkpoint 159 at frame 160: #7c56b6984fd6900f over 18 blocks
+-- checkpoint 160 at frame 161: #9f16a0250d16af7e over 18 blocks
+-- checkpoint 161 at frame 162: #9f16a0250d16af7e over 18 blocks
+-- checkpoint 162 at frame 163: #5e4d798886b74dfd over 18 blocks
+-- checkpoint 163 at frame 164: #5e4d798886b74dfd over 18 blocks
+-- checkpoint 164 at frame 165: #15c2304aa6593127 over 18 blocks
+-- checkpoint 165 at frame 166: #0a2179298197ca85 over 18 blocks
+-- checkpoint 166 at frame 167: #0a2179298197ca85 over 18 blocks
+-- checkpoint 167 at frame 168: #0a2179298197ca85 over 18 blocks
+-- checkpoint 168 at frame 169: #0a2179298197ca85 over 18 blocks
+-- checkpoint 169 at frame 170: #0a2179298197ca85 over 18 blocks
+-- checkpoint 170 at frame 171: #0a2179298197ca85 over 18 blocks
+-- checkpoint 171 at frame 172: #5ff44f58b6ece51f over 18 blocks
+-- checkpoint 172 at frame 173: #5ff44f58b6ece51f over 18 blocks
+-- checkpoint 173 at frame 174: #b14ebb6ec2d8fbb8 over 18 blocks
+-- checkpoint 174 at frame 175: #aaf45a769937d3ea over 18 blocks
+-- checkpoint 175 at frame 176: #5a4a3222af416bd9 over 18 blocks
+-- checkpoint 176 at frame 177: #5a4a3222af416bd9 over 18 blocks
+-- checkpoint 177 at frame 178: #5a4a3222af416bd9 over 18 blocks
+-- checkpoint 178 at frame 179: #5a4a3222af416bd9 over 18 blocks
+-- checkpoint 179 at frame 180: #5a4a3222af416bd9 over 18 blocks
+-- checkpoint 180 at frame 181: #36ed730f560eeb09 over 18 blocks
+-- checkpoint 181 at frame 182: #36ed730f560eeb09 over 18 blocks
+-- checkpoint 182 at frame 183: #36ed730f560eeb09 over 18 blocks
+-- checkpoint 183 at frame 184: #36ed730f560eeb09 over 18 blocks
+-- checkpoint 184 at frame 185: #36ed730f560eeb09 over 18 blocks
+-- checkpoint 185 at frame 186: #36ed730f560eeb09 over 18 blocks
+-- checkpoint 186 at frame 187: #4d576ad4440a37f4 over 18 blocks
+-- checkpoint 187 at frame 188: #a1303336709e2011 over 18 blocks
+-- checkpoint 188 at frame 189: #a1303336709e2011 over 18 blocks
+-- checkpoint 189 at frame 190: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 190 at frame 191: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 191 at frame 192: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 192 at frame 193: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 193 at frame 194: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 194 at frame 195: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 195 at frame 196: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 196 at frame 197: #f3641bfe99127aa6 over 18 blocks
+-- checkpoint 197 at frame 198: #59c8cdc090198998 over 18 blocks
+-- checkpoint 198 at frame 199: #8a5187f72e8e1660 over 18 blocks
+== checkpoint 199 at frame 200: boss beaten: pulse 2 over after 50 steps, InProgress
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (190.0000, 4.0000)
   size = (12.0000, 14.0000)
@@ -2748,11 +2464,11 @@ log text lines: 55
   "[color=#636E80][9.9s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color] [color=#E6BE78](18)[/color]"
   "[color=#636E80][10.0s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
   "[color=#636E80][10.0s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
--- checkpoint 218 at frame 219: #8a5187f72e8e1660 over 18 blocks
--- checkpoint 219 at frame 220: #8a5187f72e8e1660 over 18 blocks
--- checkpoint 220 at frame 221: #784e3acbe1c4cc8c over 18 blocks
--- checkpoint 221 at frame 222: #784e3acbe1c4cc8c over 18 blocks
-== checkpoint 222 at frame 223: boss beaten: the hand played before pulse 3
+-- checkpoint 200 at frame 201: #8a5187f72e8e1660 over 18 blocks
+-- checkpoint 201 at frame 202: #8a5187f72e8e1660 over 18 blocks
+-- checkpoint 202 at frame 203: #784e3acbe1c4cc8c over 18 blocks
+-- checkpoint 203 at frame 204: #784e3acbe1c4cc8c over 18 blocks
+== checkpoint 204 at frame 205: boss beaten: the hand played before pulse 3
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (190.0000, 4.0000)
   size = (12.0000, 14.0000)
@@ -2840,7 +2556,7 @@ log text lines: 56
   "[color=#636E80][10.0s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
   "[color=#636E80][10.0s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
   "[color=#636E80][10.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Flux Battery[/color]"
-== checkpoint 223 at frame 224: boss beaten: pulse 3 started
+== checkpoint 205 at frame 206: boss beaten: pulse 3 started
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (190.0000, 4.0000)
   size = (12.0000, 14.0000)
@@ -2931,57 +2647,57 @@ log text lines: 59
   "[color=#636E80][10.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Breach Trooper[/color]"
   "[color=#636E80][10.0s][/color] [b][color=#D2A65A]── PULSE 3 ──[/color][/b]"
   "[color=#636E80][10.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
--- checkpoint 224 at frame 225: #23fdffb5ac2e61d3 over 18 blocks
--- checkpoint 225 at frame 226: #a417760752db6ed1 over 18 blocks
--- checkpoint 226 at frame 227: #a417760752db6ed1 over 18 blocks
--- checkpoint 227 at frame 228: #a417760752db6ed1 over 18 blocks
--- checkpoint 228 at frame 229: #a417760752db6ed1 over 18 blocks
--- checkpoint 229 at frame 230: #a417760752db6ed1 over 18 blocks
--- checkpoint 230 at frame 231: #a417760752db6ed1 over 18 blocks
--- checkpoint 231 at frame 232: #a417760752db6ed1 over 18 blocks
--- checkpoint 232 at frame 233: #6418a19cd3ac3461 over 18 blocks
--- checkpoint 233 at frame 234: #ce21ab3594e57bf8 over 18 blocks
--- checkpoint 234 at frame 235: #ce21ab3594e57bf8 over 18 blocks
--- checkpoint 235 at frame 236: #ce21ab3594e57bf8 over 18 blocks
--- checkpoint 236 at frame 237: #ce21ab3594e57bf8 over 18 blocks
--- checkpoint 237 at frame 238: #c290eaf919c48c03 over 18 blocks
--- checkpoint 238 at frame 239: #c290eaf919c48c03 over 18 blocks
--- checkpoint 239 at frame 240: #9843a9d9b81b62f4 over 18 blocks
--- checkpoint 240 at frame 241: #9843a9d9b81b62f4 over 18 blocks
--- checkpoint 241 at frame 242: #7d8c5beb055a9890 over 18 blocks
--- checkpoint 242 at frame 243: #7d8c5beb055a9890 over 18 blocks
--- checkpoint 243 at frame 244: #7d8c5beb055a9890 over 18 blocks
--- checkpoint 244 at frame 245: #cca60e9ce8946d12 over 18 blocks
--- checkpoint 245 at frame 246: #cca60e9ce8946d12 over 18 blocks
--- checkpoint 246 at frame 247: #cca60e9ce8946d12 over 18 blocks
--- checkpoint 247 at frame 248: #cca60e9ce8946d12 over 18 blocks
--- checkpoint 248 at frame 249: #7fe1e6a10f6f17f1 over 18 blocks
--- checkpoint 249 at frame 250: #b557160b4c440549 over 18 blocks
--- checkpoint 250 at frame 251: #250057515c8fd743 over 18 blocks
--- checkpoint 251 at frame 252: #be00ca54da529aaf over 18 blocks
--- checkpoint 252 at frame 253: #2a3468dcfd92376d over 18 blocks
--- checkpoint 253 at frame 254: #2a3468dcfd92376d over 18 blocks
--- checkpoint 254 at frame 255: #2a3468dcfd92376d over 18 blocks
--- checkpoint 255 at frame 256: #9e0b9977adc68dd5 over 18 blocks
--- checkpoint 256 at frame 257: #9e0b9977adc68dd5 over 18 blocks
--- checkpoint 257 at frame 258: #9e0b9977adc68dd5 over 18 blocks
--- checkpoint 258 at frame 259: #9e0b9977adc68dd5 over 18 blocks
--- checkpoint 259 at frame 260: #a5146c0ed0877f03 over 18 blocks
--- checkpoint 260 at frame 261: #f749f592948ccc81 over 18 blocks
--- checkpoint 261 at frame 262: #f749f592948ccc81 over 18 blocks
--- checkpoint 262 at frame 263: #f749f592948ccc81 over 18 blocks
--- checkpoint 263 at frame 264: #f749f592948ccc81 over 18 blocks
--- checkpoint 264 at frame 265: #f749f592948ccc81 over 18 blocks
--- checkpoint 265 at frame 266: #f749f592948ccc81 over 18 blocks
--- checkpoint 266 at frame 267: #f9aa6dbbf3876596 over 18 blocks
--- checkpoint 267 at frame 268: #f9aa6dbbf3876596 over 18 blocks
--- checkpoint 268 at frame 269: #ec284197881149f3 over 18 blocks
--- checkpoint 269 at frame 270: #ec284197881149f3 over 18 blocks
--- checkpoint 270 at frame 271: #ec284197881149f3 over 18 blocks
--- checkpoint 271 at frame 272: #7f1a9b81525ddaf9 over 18 blocks
--- checkpoint 272 at frame 273: #7f1a9b81525ddaf9 over 18 blocks
--- checkpoint 273 at frame 274: #7f1a9b81525ddaf9 over 18 blocks
-== checkpoint 274 at frame 275: boss beaten: pulse 3 over after 50 steps, InProgress
+-- checkpoint 206 at frame 207: #23fdffb5ac2e61d3 over 18 blocks
+-- checkpoint 207 at frame 208: #a417760752db6ed1 over 18 blocks
+-- checkpoint 208 at frame 209: #a417760752db6ed1 over 18 blocks
+-- checkpoint 209 at frame 210: #a417760752db6ed1 over 18 blocks
+-- checkpoint 210 at frame 211: #a417760752db6ed1 over 18 blocks
+-- checkpoint 211 at frame 212: #a417760752db6ed1 over 18 blocks
+-- checkpoint 212 at frame 213: #a417760752db6ed1 over 18 blocks
+-- checkpoint 213 at frame 214: #a417760752db6ed1 over 18 blocks
+-- checkpoint 214 at frame 215: #6418a19cd3ac3461 over 18 blocks
+-- checkpoint 215 at frame 216: #ce21ab3594e57bf8 over 18 blocks
+-- checkpoint 216 at frame 217: #ce21ab3594e57bf8 over 18 blocks
+-- checkpoint 217 at frame 218: #ce21ab3594e57bf8 over 18 blocks
+-- checkpoint 218 at frame 219: #ce21ab3594e57bf8 over 18 blocks
+-- checkpoint 219 at frame 220: #c290eaf919c48c03 over 18 blocks
+-- checkpoint 220 at frame 221: #c290eaf919c48c03 over 18 blocks
+-- checkpoint 221 at frame 222: #9843a9d9b81b62f4 over 18 blocks
+-- checkpoint 222 at frame 223: #9843a9d9b81b62f4 over 18 blocks
+-- checkpoint 223 at frame 224: #7d8c5beb055a9890 over 18 blocks
+-- checkpoint 224 at frame 225: #7d8c5beb055a9890 over 18 blocks
+-- checkpoint 225 at frame 226: #7d8c5beb055a9890 over 18 blocks
+-- checkpoint 226 at frame 227: #cca60e9ce8946d12 over 18 blocks
+-- checkpoint 227 at frame 228: #cca60e9ce8946d12 over 18 blocks
+-- checkpoint 228 at frame 229: #cca60e9ce8946d12 over 18 blocks
+-- checkpoint 229 at frame 230: #cca60e9ce8946d12 over 18 blocks
+-- checkpoint 230 at frame 231: #7fe1e6a10f6f17f1 over 18 blocks
+-- checkpoint 231 at frame 232: #b557160b4c440549 over 18 blocks
+-- checkpoint 232 at frame 233: #250057515c8fd743 over 18 blocks
+-- checkpoint 233 at frame 234: #be00ca54da529aaf over 18 blocks
+-- checkpoint 234 at frame 235: #2a3468dcfd92376d over 18 blocks
+-- checkpoint 235 at frame 236: #2a3468dcfd92376d over 18 blocks
+-- checkpoint 236 at frame 237: #2a3468dcfd92376d over 18 blocks
+-- checkpoint 237 at frame 238: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 238 at frame 239: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 239 at frame 240: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 240 at frame 241: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 241 at frame 242: #a5146c0ed0877f03 over 18 blocks
+-- checkpoint 242 at frame 243: #f749f592948ccc81 over 18 blocks
+-- checkpoint 243 at frame 244: #f749f592948ccc81 over 18 blocks
+-- checkpoint 244 at frame 245: #f749f592948ccc81 over 18 blocks
+-- checkpoint 245 at frame 246: #f749f592948ccc81 over 18 blocks
+-- checkpoint 246 at frame 247: #f749f592948ccc81 over 18 blocks
+-- checkpoint 247 at frame 248: #f749f592948ccc81 over 18 blocks
+-- checkpoint 248 at frame 249: #f9aa6dbbf3876596 over 18 blocks
+-- checkpoint 249 at frame 250: #f9aa6dbbf3876596 over 18 blocks
+-- checkpoint 250 at frame 251: #ec284197881149f3 over 18 blocks
+-- checkpoint 251 at frame 252: #ec284197881149f3 over 18 blocks
+-- checkpoint 252 at frame 253: #ec284197881149f3 over 18 blocks
+-- checkpoint 253 at frame 254: #7f1a9b81525ddaf9 over 18 blocks
+-- checkpoint 254 at frame 255: #7f1a9b81525ddaf9 over 18 blocks
+-- checkpoint 255 at frame 256: #7f1a9b81525ddaf9 over 18 blocks
+== checkpoint 256 at frame 257: boss beaten: pulse 3 over after 50 steps, InProgress
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -3169,11 +2885,11 @@ log text lines: 124
   "[color=#636E80][14.8s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-6 HP[/color]"
   "[color=#636E80][14.8s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
   "[color=#636E80][14.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
--- checkpoint 275 at frame 276: #9280b74653c68d18 over 18 blocks
--- checkpoint 276 at frame 277: #9280b74653c68d18 over 18 blocks
--- checkpoint 277 at frame 278: #9280b74653c68d18 over 18 blocks
--- checkpoint 278 at frame 279: #9280b74653c68d18 over 18 blocks
-== checkpoint 279 at frame 280: boss beaten: the hand played before pulse 4
+-- checkpoint 257 at frame 258: #9280b74653c68d18 over 18 blocks
+-- checkpoint 258 at frame 259: #9280b74653c68d18 over 18 blocks
+-- checkpoint 259 at frame 260: #9280b74653c68d18 over 18 blocks
+-- checkpoint 260 at frame 261: #9280b74653c68d18 over 18 blocks
+== checkpoint 261 at frame 262: boss beaten: the hand played before pulse 4
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (184.0000, 4.0000)
   size = (18.0000, 14.0000)
@@ -3330,7 +3046,7 @@ log text lines: 125
   "[color=#636E80][14.8s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
   "[color=#636E80][14.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][15.0s][/color] [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Flux Battery[/color] [color=#9EAABB]→ T2[/color]"
-== checkpoint 280 at frame 281: boss beaten: pulse 4 started
+== checkpoint 262 at frame 263: boss beaten: pulse 4 started
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (184.0000, 4.0000)
   size = (18.0000, 14.0000)
@@ -3489,22 +3205,22 @@ log text lines: 127
   "[color=#636E80][15.0s][/color] [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Flux Battery[/color] [color=#9EAABB]→ T2[/color]"
   "[color=#636E80][15.0s][/color] [b][color=#D2A65A]── PULSE 4 ──[/color][/b]"
   "[color=#636E80][15.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
--- checkpoint 281 at frame 282: #66f42b10c233e65a over 18 blocks
--- checkpoint 282 at frame 283: #66f42b10c233e65a over 18 blocks
--- checkpoint 283 at frame 284: #66f42b10c233e65a over 18 blocks
--- checkpoint 284 at frame 285: #c8e3ad49c0a6553f over 18 blocks
--- checkpoint 285 at frame 286: #c8e3ad49c0a6553f over 18 blocks
--- checkpoint 286 at frame 287: #4e7b8eeed8d01c2f over 18 blocks
--- checkpoint 287 at frame 288: #4e7b8eeed8d01c2f over 18 blocks
--- checkpoint 288 at frame 289: #4e7b8eeed8d01c2f over 18 blocks
--- checkpoint 289 at frame 290: #4e7b8eeed8d01c2f over 18 blocks
--- checkpoint 290 at frame 291: #ae6bb4c6b5439cd2 over 18 blocks
--- checkpoint 291 at frame 292: #8c8639194515c2a2 over 18 blocks
--- checkpoint 292 at frame 293: #8c8639194515c2a2 over 18 blocks
--- checkpoint 293 at frame 294: #cf770979e9be4078 over 18 blocks
--- checkpoint 294 at frame 295: #cf770979e9be4078 over 18 blocks
--- checkpoint 295 at frame 296: #4d9c5af38b7b6a51 over 18 blocks
-== checkpoint 296 at frame 297: boss beaten: pulse 4 over after 15 steps, Victory
+-- checkpoint 263 at frame 264: #66f42b10c233e65a over 18 blocks
+-- checkpoint 264 at frame 265: #66f42b10c233e65a over 18 blocks
+-- checkpoint 265 at frame 266: #66f42b10c233e65a over 18 blocks
+-- checkpoint 266 at frame 267: #c8e3ad49c0a6553f over 18 blocks
+-- checkpoint 267 at frame 268: #c8e3ad49c0a6553f over 18 blocks
+-- checkpoint 268 at frame 269: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 269 at frame 270: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 270 at frame 271: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 271 at frame 272: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 272 at frame 273: #ae6bb4c6b5439cd2 over 18 blocks
+-- checkpoint 273 at frame 274: #8c8639194515c2a2 over 18 blocks
+-- checkpoint 274 at frame 275: #8c8639194515c2a2 over 18 blocks
+-- checkpoint 275 at frame 276: #cf770979e9be4078 over 18 blocks
+-- checkpoint 276 at frame 277: #cf770979e9be4078 over 18 blocks
+-- checkpoint 277 at frame 278: #4d9c5af38b7b6a51 over 18 blocks
+== checkpoint 278 at frame 279: boss beaten: pulse 4 over after 15 steps, Victory
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (184.0000, 4.0000)
   size = (18.0000, 14.0000)
@@ -3676,7 +3392,7 @@ log text lines: 140
   "[color=#636E80][16.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-12 HP[/color]"
   "[color=#636E80][16.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]by[/color] [color=#ECEFF4]Commander Vaelis[/color]"
   "[color=#636E80][16.5s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](14)[/color]"
-== checkpoint 297 at frame 298: Kaelen overrun: the log reset as the battle opens
+== checkpoint 279 at frame 280: Kaelen overrun: the log reset as the battle opens
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -3741,7 +3457,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   selection_enabled = true
 log text lines: 1
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
-== checkpoint 298 at frame 299: Kaelen overrun: pulse 1 started
+== checkpoint 280 at frame 281: Kaelen overrun: pulse 1 started
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (196.0000, 4.0000)
   size = (6.0000, 14.0000)
@@ -3775,43 +3491,41 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
 log text lines: 2
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
--- checkpoint 299 at frame 300: #03546b094fce9b04 over 18 blocks
--- checkpoint 300 at frame 301: #03546b094fce9b04 over 18 blocks
--- checkpoint 301 at frame 302: #03546b094fce9b04 over 18 blocks
--- checkpoint 302 at frame 303: #5eb2936cf2de8ffc over 18 blocks
--- checkpoint 303 at frame 304: #5eb2936cf2de8ffc over 18 blocks
--- checkpoint 304 at frame 305: #18ceeed16c61c007 over 18 blocks
--- checkpoint 305 at frame 306: #f2b8de3f188150ea over 18 blocks
--- checkpoint 306 at frame 307: #f2b8de3f188150ea over 18 blocks
--- checkpoint 307 at frame 308: #f2b8de3f188150ea over 18 blocks
--- checkpoint 308 at frame 309: #f2b8de3f188150ea over 18 blocks
--- checkpoint 309 at frame 310: #f2b8de3f188150ea over 18 blocks
--- checkpoint 310 at frame 311: #f2b8de3f188150ea over 18 blocks
--- checkpoint 311 at frame 312: #f2b8de3f188150ea over 18 blocks
--- checkpoint 312 at frame 313: #f2b8de3f188150ea over 18 blocks
--- checkpoint 313 at frame 314: #fc461c95a944268c over 18 blocks
--- checkpoint 314 at frame 315: #a50ec315646fad4b over 18 blocks
--- checkpoint 315 at frame 316: #a39853c283c66d10 over 18 blocks
--- checkpoint 316 at frame 317: #a39853c283c66d10 over 18 blocks
--- checkpoint 317 at frame 318: #a39853c283c66d10 over 18 blocks
--- checkpoint 318 at frame 319: #a39853c283c66d10 over 18 blocks
--- checkpoint 319 at frame 320: #a39853c283c66d10 over 18 blocks
--- checkpoint 320 at frame 321: #a39853c283c66d10 over 18 blocks
--- checkpoint 321 at frame 322: #a39853c283c66d10 over 18 blocks
--- checkpoint 322 at frame 323: #a39853c283c66d10 over 18 blocks
--- checkpoint 323 at frame 324: #c12bbf59a5b982fb over 18 blocks
--- checkpoint 324 at frame 325: #ae81091ace06077f over 18 blocks
--- checkpoint 325 at frame 326: #2919367f1198cb7f over 18 blocks
--- checkpoint 326 at frame 327: #d3a9bcf505ced98a over 18 blocks
--- checkpoint 327 at frame 328: #d3a9bcf505ced98a over 18 blocks
--- checkpoint 328 at frame 329: #d3a9bcf505ced98a over 18 blocks
--- checkpoint 329 at frame 330: #d3a9bcf505ced98a over 18 blocks
--- checkpoint 330 at frame 331: #d3a9bcf505ced98a over 18 blocks
--- checkpoint 331 at frame 332: #d3a9bcf505ced98a over 18 blocks
--- checkpoint 332 at frame 333: #503dac6cfea1a1b2 over 18 blocks
--- checkpoint 333 at frame 334: #503dac6cfea1a1b2 over 18 blocks
--- checkpoint 334 at frame 335: #49f93747835e6934 over 18 blocks
-== checkpoint 335 at frame 336: Kaelen overrun: pulse 1 over after 36 steps, Defeat
+-- checkpoint 281 at frame 282: #03546b094fce9b04 over 18 blocks
+-- checkpoint 282 at frame 283: #03546b094fce9b04 over 18 blocks
+-- checkpoint 283 at frame 284: #03546b094fce9b04 over 18 blocks
+-- checkpoint 284 at frame 285: #5eb2936cf2de8ffc over 18 blocks
+-- checkpoint 285 at frame 286: #5eb2936cf2de8ffc over 18 blocks
+-- checkpoint 286 at frame 287: #18ceeed16c61c007 over 18 blocks
+-- checkpoint 287 at frame 288: #af37b57642b9f066 over 18 blocks
+-- checkpoint 288 at frame 289: #af37b57642b9f066 over 18 blocks
+-- checkpoint 289 at frame 290: #af37b57642b9f066 over 18 blocks
+-- checkpoint 290 at frame 291: #af37b57642b9f066 over 18 blocks
+-- checkpoint 291 at frame 292: #af37b57642b9f066 over 18 blocks
+-- checkpoint 292 at frame 293: #af37b57642b9f066 over 18 blocks
+-- checkpoint 293 at frame 294: #af37b57642b9f066 over 18 blocks
+-- checkpoint 294 at frame 295: #af37b57642b9f066 over 18 blocks
+-- checkpoint 295 at frame 296: #444fc8c2c2a9be6b over 18 blocks
+-- checkpoint 296 at frame 297: #b00228458d573702 over 18 blocks
+-- checkpoint 297 at frame 298: #4a0ad64e1ffe89bc over 18 blocks
+-- checkpoint 298 at frame 299: #4a0ad64e1ffe89bc over 18 blocks
+-- checkpoint 299 at frame 300: #4a0ad64e1ffe89bc over 18 blocks
+-- checkpoint 300 at frame 301: #4a0ad64e1ffe89bc over 18 blocks
+-- checkpoint 301 at frame 302: #4a0ad64e1ffe89bc over 18 blocks
+-- checkpoint 302 at frame 303: #36c4041522cb53d3 over 18 blocks
+-- checkpoint 303 at frame 304: #36c4041522cb53d3 over 18 blocks
+-- checkpoint 304 at frame 305: #36c4041522cb53d3 over 18 blocks
+-- checkpoint 305 at frame 306: #2523af931893213d over 18 blocks
+-- checkpoint 306 at frame 307: #2523af931893213d over 18 blocks
+-- checkpoint 307 at frame 308: #2308e0aa234cf5f9 over 18 blocks
+-- checkpoint 308 at frame 309: #0542699f0171de7d over 18 blocks
+-- checkpoint 309 at frame 310: #0542699f0171de7d over 18 blocks
+-- checkpoint 310 at frame 311: #0542699f0171de7d over 18 blocks
+-- checkpoint 311 at frame 312: #0542699f0171de7d over 18 blocks
+-- checkpoint 312 at frame 313: #3e4c84e912905bdb over 18 blocks
+-- checkpoint 313 at frame 314: #3e4c84e912905bdb over 18 blocks
+-- checkpoint 314 at frame 315: #2101e00d3be6118a over 18 blocks
+== checkpoint 315 at frame 316: Kaelen overrun: pulse 1 over after 34 steps, Defeat
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -3852,7 +3566,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "34"
+  text = "30"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
@@ -3871,24 +3585,24 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[5845] #e26c008b4ff5b274
+  text = text[5157] #757c31d1f385462a
   scroll_following = true
   selection_enabled = true
-killing blow summary: "[3.6s] FATAL BLOW: Kaelen, The Reef Symbiont was slain by Rift Hound!"
+killing blow summary: "[3.4s] FATAL BLOW: Kaelen, The Reef Symbiont was slain by Rift Hound!"
 recent commander events: 12
-  "[1.7s] Kaelen, The Reef Symbiont took 6 HP damage (Remaining HP: 34)"
-  "[2.5s] Rift Hound hit Kaelen, The Reef Symbiont for 11 HP (Kinetic)"
-  "[2.5s] Kaelen, The Reef Symbiont took 11 HP damage (Remaining HP: 23)"
-  "[2.6s] Rift Hound hit Kaelen, The Reef Symbiont for 6 HP (Kinetic)"
-  "[2.6s] Kaelen, The Reef Symbiont took 6 HP damage (Remaining HP: 17)"
-  "[2.7s] Void Assassin hit Kaelen, The Reef Symbiont for 8 HP (Kinetic)"
-  "[2.7s] Kaelen, The Reef Symbiont took 8 HP damage (Remaining HP: 9)"
-  "[3.4s] Rift Hound hit Kaelen, The Reef Symbiont for 6 HP (Kinetic)"
-  "[3.4s] Kaelen, The Reef Symbiont took 6 HP damage (Remaining HP: 3)"
-  "[3.6s] Rift Hound hit Kaelen, The Reef Symbiont for 3 HP (Kinetic)"
-  "[3.6s] Kaelen, The Reef Symbiont took 3 HP damage (Remaining HP: 0)"
-  "[3.6s] FATAL BLOW: Kaelen, The Reef Symbiont was slain by Rift Hound!"
-log text lines: 34
+  "[1.7s] Kaelen, The Reef Symbiont took 15 HP damage (Remaining HP: 38)"
+  "[2.2s] Void Assassin hit Kaelen, The Reef Symbiont for 8 HP (Kinetic)"
+  "[2.2s] Kaelen, The Reef Symbiont took 8 HP damage (Remaining HP: 30)"
+  "[2.5s] Rift Hound hit Kaelen, The Reef Symbiont for 6 HP (Kinetic)"
+  "[2.5s] Kaelen, The Reef Symbiont took 6 HP damage (Remaining HP: 24)"
+  "[2.7s] Blight Stalker hit Kaelen, The Reef Symbiont for 15 HP (Kinetic)"
+  "[2.7s] Kaelen, The Reef Symbiont took 15 HP damage (Remaining HP: 9)"
+  "[3.2s] Void Assassin hit Kaelen, The Reef Symbiont for 8 HP (Kinetic)"
+  "[3.2s] Kaelen, The Reef Symbiont took 8 HP damage (Remaining HP: 1)"
+  "[3.4s] Rift Hound hit Kaelen, The Reef Symbiont for 1 HP (Kinetic)"
+  "[3.4s] Kaelen, The Reef Symbiont took 1 HP damage (Remaining HP: 0)"
+  "[3.4s] FATAL BLOW: Kaelen, The Reef Symbiont was slain by Rift Hound!"
+log text lines: 30
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
   "[color=#636E80][0.4s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-15 HP[/color]"
@@ -3897,34 +3611,30 @@ log text lines: 34
   "[color=#636E80][0.4s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](74 left)[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](68 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](60 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](54 left)[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-9 HP[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -9 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](59 left)[/color]"
   "[color=#636E80][1.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](48 left)[/color]"
-  "[color=#636E80][1.6s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-15 HP[/color]"
-  "[color=#636E80][1.6s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color] [color=#E6BE78](15)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](40 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](34 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](23 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](11)[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](17 left)[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](9 left)[/color]"
-  "[color=#636E80][2.8s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-10 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](3 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]CMD -3 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](0 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][3.6s][/color] [color=#ECEFF4]Hazard[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-5 HP[/color]"
--- checkpoint 336 at frame 337: #49f93747835e6934 over 18 blocks
-== checkpoint 337 at frame 338: CMD clicked after Kaelen's overrun: pressed
+  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](53 left)[/color]"
+  "[color=#636E80][1.6s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-10 HP[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-15 HP[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -15 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](38 left)[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](15)[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](30 left)[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](24 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-15 HP[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -15 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](9 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](15)[/color]"
+  "[color=#636E80][2.8s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Blight Stalker[/color]: [color=#C85360]-9 HP[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](1 left)[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-1 HP[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](0 left)[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
+  "[color=#636E80][3.4s][/color] [color=#ECEFF4]Hazard[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-5 HP[/color]"
+-- checkpoint 316 at frame 317: #2101e00d3be6118a over 18 blocks
+== checkpoint 317 at frame 318: CMD clicked after Kaelen's overrun: pressed
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button visible
   position = (250.0000, 0.0000)
   size = (36.0000, 22.0000)
@@ -3944,8 +3654,8 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button vis
   theme_override_styles/hover = StyleBoxFlat#d31b65763d809041
   button_pressed = true
   text = "CMD"
--- checkpoint 338 at frame 339: #af05c114582f78f1 over 18 blocks
-== checkpoint 339 at frame 340: CMD clicked after Kaelen's overrun: released, the pointer gone
+-- checkpoint 318 at frame 319: #4315f7384d3851ce over 18 blocks
+== checkpoint 319 at frame 320: CMD clicked after Kaelen's overrun: released, the pointer gone
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -3986,7 +3696,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "28/34"
+  text = "25/30"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[2]~ Button visible
@@ -4041,40 +3751,37 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[4781] #7563bbde230df8d5
+  text = text[4291] #fea59d38c906215f
   scroll_following = true
   selection_enabled = true
-log text lines: 28
+log text lines: 25
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
   "[color=#636E80][0.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
   "[color=#636E80][0.4s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](74 left)[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](68 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](60 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](54 left)[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-9 HP[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -9 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](59 left)[/color]"
   "[color=#636E80][1.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](48 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](40 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](34 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](23 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](11)[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](17 left)[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](9 left)[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](3 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]CMD -3 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](0 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
--- checkpoint 340 at frame 341: #af05c114582f78f1 over 18 blocks
-== checkpoint 341 at frame 342: CMD clicked again, with it on: pressed
+  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](53 left)[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-15 HP[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -15 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](38 left)[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](15)[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](30 left)[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](24 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-15 HP[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -15 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](9 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](15)[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](1 left)[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-1 HP[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](0 left)[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
+-- checkpoint 320 at frame 321: #4315f7384d3851ce over 18 blocks
+== checkpoint 321 at frame 322: CMD clicked again, with it on: pressed
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button visible
   position = (250.0000, 0.0000)
   size = (36.0000, 22.0000)
@@ -4094,8 +3801,8 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button vis
   theme_override_styles/hover = StyleBoxFlat#4cf66703ea1a9654
   button_pressed = true
   text = "CMD"
--- checkpoint 342 at frame 343: #af05c114582f78f1 over 18 blocks
-== checkpoint 343 at frame 344: CMD clicked again, with it on: released, the pointer gone
+-- checkpoint 322 at frame 323: #4315f7384d3851ce over 18 blocks
+== checkpoint 323 at frame 324: CMD clicked again, with it on: released, the pointer gone
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button visible
   position = (250.0000, 0.0000)
   size = (36.0000, 22.0000)
@@ -4114,8 +3821,8 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[3]~ Button vis
   theme_override_styles/pressed = StyleBoxFlat#e67216efb600d2bb
   theme_override_styles/hover = StyleBoxFlat#4cf66703ea1a9654
   text = "CMD"
--- checkpoint 344 at frame 345: #af05c114582f78f1 over 18 blocks
-== checkpoint 345 at frame 346: ALL clicked after Kaelen's overrun: pressed
+-- checkpoint 324 at frame 325: #4315f7384d3851ce over 18 blocks
+== checkpoint 325 at frame 326: ALL clicked after Kaelen's overrun: pressed
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[2]~ Button visible
   position = (208.0000, 0.0000)
   size = (36.0000, 22.0000)
@@ -4135,8 +3842,8 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[2]~ Button vis
   theme_override_styles/hover = StyleBoxFlat#d31b65763d809041
   button_pressed = true
   text = "ALL"
--- checkpoint 346 at frame 347: #49f93747835e6934 over 18 blocks
-== checkpoint 347 at frame 348: ALL clicked after Kaelen's overrun: released, the pointer gone
+-- checkpoint 326 at frame 327: #2101e00d3be6118a over 18 blocks
+== checkpoint 327 at frame 328: ALL clicked after Kaelen's overrun: released, the pointer gone
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 251.0000)
@@ -4177,7 +3884,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "34"
+  text = "30"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[2]~ Button visible
@@ -4232,10 +3939,10 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[5845] #e26c008b4ff5b274
+  text = text[5157] #757c31d1f385462a
   scroll_following = true
   selection_enabled = true
-log text lines: 34
+log text lines: 30
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
   "[color=#636E80][0.4s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-15 HP[/color]"
@@ -4244,37 +3951,33 @@ log text lines: 34
   "[color=#636E80][0.4s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](74 left)[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
   "[color=#636E80][0.6s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](68 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](60 left)[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](54 left)[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-9 HP[/color]"
+  "[color=#636E80][0.7s][/color] [b][color=#C85360]CMD -9 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](59 left)[/color]"
   "[color=#636E80][1.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](48 left)[/color]"
-  "[color=#636E80][1.6s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-15 HP[/color]"
-  "[color=#636E80][1.6s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color] [color=#E6BE78](15)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](40 left)[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](34 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-11 HP[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -11 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](23 left)[/color]"
-  "[color=#636E80][2.5s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](11)[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][2.6s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](17 left)[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](9 left)[/color]"
-  "[color=#636E80][2.8s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-10 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](3 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]CMD -3 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](0 left)[/color]"
-  "[color=#636E80][3.6s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
-  "[color=#636E80][3.6s][/color] [color=#ECEFF4]Hazard[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-5 HP[/color]"
--- checkpoint 348 at frame 349: #49f93747835e6934 over 18 blocks
-== checkpoint 349 at frame 350: the title clicked: pressed
--- checkpoint 350 at frame 351: #49f93747835e6934 over 18 blocks
-== checkpoint 351 at frame 352: the title clicked: released, the pointer gone
--- checkpoint 352 at frame 353: #49f93747835e6934 over 18 blocks
-== checkpoint 353 at frame 354: the text clicked: pressed
--- checkpoint 354 at frame 355: #49f93747835e6934 over 18 blocks
-== checkpoint 355 at frame 356: the text clicked: released, the pointer gone
+  "[color=#636E80][1.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](53 left)[/color]"
+  "[color=#636E80][1.6s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-10 HP[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-15 HP[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#C85360]CMD -15 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](38 left)[/color]"
+  "[color=#636E80][1.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](15)[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][2.2s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](30 left)[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][2.5s][/color] [b][color=#C85360]CMD -6 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](24 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-15 HP[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#C85360]CMD -15 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](9 left)[/color]"
+  "[color=#636E80][2.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Blight Stalker[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#E6BE78](15)[/color]"
+  "[color=#636E80][2.8s][/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#636E80]→[/color] [color=#ECEFF4]Blight Stalker[/color]: [color=#C85360]-9 HP[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][3.2s][/color] [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](1 left)[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-1 HP[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]CMD -1 HP[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#9EAABB](0 left)[/color]"
+  "[color=#636E80][3.4s][/color] [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]"
+  "[color=#636E80][3.4s][/color] [color=#ECEFF4]Hazard[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color]: [color=#C85360]-5 HP[/color]"
+-- checkpoint 328 at frame 329: #2101e00d3be6118a over 18 blocks
+== checkpoint 329 at frame 330: the title clicked: pressed
+-- checkpoint 330 at frame 331: #2101e00d3be6118a over 18 blocks
+== checkpoint 331 at frame 332: the title clicked: released, the pointer gone
+-- checkpoint 332 at frame 333: #2101e00d3be6118a over 18 blocks
+== checkpoint 333 at frame 334: the text clicked: pressed
+-- checkpoint 334 at frame 335: #2101e00d3be6118a over 18 blocks
+== checkpoint 335 at frame 336: the text clicked: released, the pointer gone

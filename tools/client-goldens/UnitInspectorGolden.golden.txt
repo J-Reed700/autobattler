@@ -25241,7 +25241,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[161] #fb0f98cc9e9babad
+  text = text[170] #b5dcb8f12bd5df4c
   fit_content = true
   scroll_active = false
   meta_underlined = false

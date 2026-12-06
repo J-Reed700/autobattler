@@ -760,15 +760,15 @@ resource Image#8667a22193e9c4a9
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #1648cd398b3d4e61}
 resource ImageTexture#33fb729a391ec571
   image = Image#8667a22193e9c4a9
-resource Image#80b87bbc42a8278a
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #400c21afcba9bdfe}
-resource Image#53dbfca2b106e2fa
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #79fc1f783cd21313}
-resource ImageTexture#a9216b9953669c4d
-  image = Image#53dbfca2b106e2fa
-resource ImageTexture#8490b4bf2cc7d73f
-  image = Image#80b87bbc42a8278a
-  metadata/pixelforge_strip = ImageTexture#a9216b9953669c4d
+resource Image#fba3ca9f795c9679
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #d3b3a0da8f2ae5df}
+resource Image#afa98fe6eaa951e8
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d523c0b867cc763b}
+resource ImageTexture#69a10f7e634cfb26
+  image = Image#afa98fe6eaa951e8
+resource ImageTexture#d92cf8b541825d5e
+  image = Image#fba3ca9f795c9679
+  metadata/pixelforge_strip = ImageTexture#69a10f7e634cfb26
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -3545,7 +3545,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8490b4bf2cc7d73f
+  texture = ImageTexture#d92cf8b541825d5e
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -3565,7 +3565,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "HP 105  ·  ATK 13"
+  text = "HP 155  ·  ATK 14"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (221.0000, 13.0000)
@@ -3574,7 +3574,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 9
-  text = "FLX 22  ·  ARM 2  ·  RNG 3"
+  text = "FLX 18  ·  ARM 6  ·  RNG 1"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 86.0000)
   size = (287.0000, 20.0000)
@@ -3583,7 +3583,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 15
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 113.0000)
@@ -3603,7 +3603,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3630,13 +3630,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "NO GEAR MOUNTED"
--- checkpoint 5 at frame 6: #4b4fbf07cdcf3631 over 305 blocks
+-- checkpoint 5 at frame 6: #7a7e9049ce2dfda3 over 305 blocks
 == checkpoint 6 at frame 7: a click on the backdrop beside the drawer, which the drawer swallows
--- checkpoint 7 at frame 8: #af3c56e5c03cba0d over 305 blocks
+-- checkpoint 7 at frame 8: #22684ccfdadb7f3c over 305 blocks
 event unhandled input: WheelDown release at (720.0000, 511.5000)
--- checkpoint 8 at frame 9: #9d49391bc87af581 over 305 blocks
+-- checkpoint 8 at frame 9: #45513f5afa049f61 over 305 blocks
 event unhandled input: WheelDown release at (720.0000, 511.5000)
--- checkpoint 9 at frame 10: #06872a057078a70e over 305 blocks
+-- checkpoint 9 at frame 10: #3d167fec8b5f018d over 305 blocks
 event unhandled input: WheelDown release at (720.0000, 511.5000)
 == checkpoint 10 at frame 11: the deck three notches down
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ ScrollContainer visible
@@ -3655,11 +3655,11 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
--- checkpoint 11 at frame 12: #4b7abc93583f7296 over 305 blocks
+-- checkpoint 11 at frame 12: #be634d96d98abd39 over 305 blocks
 event unhandled input: WheelUp release at (720.0000, 511.5000)
--- checkpoint 12 at frame 13: #38342ba82bbd3666 over 305 blocks
+-- checkpoint 12 at frame 13: #0d58c993a8bfed89 over 305 blocks
 event unhandled input: WheelUp release at (720.0000, 511.5000)
--- checkpoint 13 at frame 14: #4b4fbf07cdcf3631 over 305 blocks
+-- checkpoint 13 at frame 14: #7a7e9049ce2dfda3 over 305 blocks
 event unhandled input: WheelUp release at (720.0000, 511.5000)
 == checkpoint 14 at frame 15: and back up
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ ScrollContainer visible
@@ -3677,7 +3677,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
--- checkpoint 15 at frame 16: #9e33d6185e9defe6 over 305 blocks
+-- checkpoint 15 at frame 16: #d414306ded829712 over 305 blocks
 == checkpoint 16 at frame 17: the units filter
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[0]~ Button visible
   position = (0.0000, 0.0000)
@@ -4882,7 +4882,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8490b4bf2cc7d73f
+  texture = ImageTexture#d92cf8b541825d5e
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -4902,7 +4902,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "HP 105  ·  ATK 13"
+  text = "HP 155  ·  ATK 14"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (222.0000, 13.0000)
@@ -4911,7 +4911,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 9
-  text = "FLX 22  ·  ARM 2  ·  RNG 3"
+  text = "FLX 18  ·  ARM 6  ·  RNG 1"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 86.0000)
   size = (288.0000, 20.0000)
@@ -4920,7 +4920,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 15
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 113.0000)
@@ -4940,7 +4940,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5064,7 +5064,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 17 at frame 18: #83a56330bf828eb3 over 217 blocks
+-- checkpoint 17 at frame 18: #7b2da0549385b27e over 217 blocks
 == checkpoint 18 at frame 19: the banners filter
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[1]~ Button visible
   position = (94.0000, 0.0000)
@@ -8491,7 +8491,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8490b4bf2cc7d73f
+  texture = ImageTexture#d92cf8b541825d5e
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -8511,7 +8511,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "HP 105  ·  ATK 13"
+  text = "HP 155  ·  ATK 14"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (221.0000, 13.0000)
@@ -8520,7 +8520,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 9
-  text = "FLX 22  ·  ARM 2  ·  RNG 3"
+  text = "FLX 18  ·  ARM 6  ·  RNG 1"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 86.0000)
   size = (287.0000, 20.0000)
@@ -8529,7 +8529,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 15
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 113.0000)
@@ -8549,7 +8549,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8576,9 +8576,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "NO GEAR MOUNTED"
--- checkpoint 27 at frame 28: #affd6e4fb13deb46 over 305 blocks
+-- checkpoint 27 at frame 28: #6417d3cb87236fb6 over 305 blocks
 == checkpoint 28 at frame 29: the deck tab again, which changes nothing
--- checkpoint 29 at frame 30: #b1f63786ddc7fd80 over 305 blocks
+-- checkpoint 29 at frame 30: #ee9d6247622ceac9 over 305 blocks
 == checkpoint 30 at frame 31: the armory tab: a bare commander, three modules and eight deployables
 resource StyleBoxFlat#e88f6a148b54ab13
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -9336,7 +9336,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1294.0000, 290.0000)
-  minimum_size = (672.0000, 290.0000)
+  minimum_size = (662.0000, 290.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -9933,14 +9933,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 225.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -9957,7 +9957,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -9967,27 +9967,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -10254,7 +10254,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 31 at frame 32: #f26d03b86f6d6458 over 195 blocks
+-- checkpoint 31 at frame 32: #1dde39fc6dfad11d over 195 blocks
 == checkpoint 32 at frame 33: the first module armed: the commander and every deployable offer it a slot
 resource StyleBoxFlat#0db80561232e76d5
   content_margin_left = 14.0000
@@ -11028,7 +11028,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -11702,14 +11702,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -11726,7 +11726,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -11736,27 +11736,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -11780,7 +11780,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[76] #3cc742b8392dec41
+  tooltip_text = text[76] #ea3d588dc47890a8
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -11794,7 +11794,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 33 at frame 34: #45fb2ad4d78ddb6a over 200 blocks
+-- checkpoint 33 at frame 34: #dc8aca0478c91544 over 200 blocks
 == checkpoint 34 at frame 35: the second module armed instead
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (136.0000, 6.0000)
@@ -12153,7 +12153,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[134] #258c76fbd607a944
+  tooltip_text = text[134] #5004863865d81d7e
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -12168,7 +12168,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~
--- checkpoint 35 at frame 36: #7a593a3c87e338f8 over 200 blocks
+-- checkpoint 35 at frame 36: #be8e9ed20732f3df over 200 blocks
 == checkpoint 36 at frame 37: put down from its own card
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -12767,7 +12767,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1294.0000, 290.0000)
-  minimum_size = (672.0000, 290.0000)
+  minimum_size = (662.0000, 290.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -13364,14 +13364,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 225.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -13388,7 +13388,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -13398,27 +13398,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -13450,7 +13450,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~
--- checkpoint 37 at frame 38: #1fbac4928ceec3d3 over 195 blocks
+-- checkpoint 37 at frame 38: #89c713f0fbc1756a over 195 blocks
 == checkpoint 38 at frame 39: the first module armed again
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -14129,7 +14129,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -14803,14 +14803,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -14827,7 +14827,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -14837,27 +14837,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -14881,7 +14881,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[76] #3cc742b8392dec41
+  tooltip_text = text[76] #ea3d588dc47890a8
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -14895,7 +14895,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 39 at frame 40: #553e0fb28ac10342 over 200 blocks
+-- checkpoint 39 at frame 40: #e7c079665b551950 over 200 blocks
 == checkpoint 40 at frame 41: put down from the banner
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -15494,7 +15494,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1294.0000, 290.0000)
-  minimum_size = (672.0000, 290.0000)
+  minimum_size = (662.0000, 290.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -16091,14 +16091,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 225.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -16115,7 +16115,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -16125,27 +16125,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -16177,7 +16177,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~
--- checkpoint 41 at frame 42: #e7c3d6b3eb3eedbf over 195 blocks
+-- checkpoint 41 at frame 42: #c8c1a31ad38cca91 over 195 blocks
 == checkpoint 42 at frame 43: the third module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -16856,7 +16856,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -17530,14 +17530,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -17554,7 +17554,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -17564,27 +17564,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -17608,7 +17608,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[110] #645ecc305394fb15
+  tooltip_text = text[110] #34b00885f5695eff
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -17622,7 +17622,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 43 at frame 44: #0b86a7b8ceffa3e0 over 200 blocks
+-- checkpoint 43 at frame 44: #06b26ef1d4025a8f over 200 blocks
 == checkpoint 44 at frame 45: the deck tab, armed: every unit and banner tile offers a slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -20154,7 +20154,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8490b4bf2cc7d73f
+  texture = ImageTexture#d92cf8b541825d5e
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -20174,7 +20174,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "HP 105  ·  ATK 13"
+  text = "HP 155  ·  ATK 14"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (221.0000, 13.0000)
@@ -20183,7 +20183,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 9
-  text = "FLX 22  ·  ARM 2  ·  RNG 3"
+  text = "FLX 18  ·  ARM 6  ·  RNG 1"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 86.0000)
   size = (287.0000, 20.0000)
@@ -20192,7 +20192,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 15
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 113.0000)
@@ -20212,7 +20212,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20244,7 +20244,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[110] #645ecc305394fb15
+  tooltip_text = text[110] #34b00885f5695eff
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -20389,7 +20389,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~/[0]~
--- checkpoint 45 at frame 46: #10a08c30b583dcfb over 317 blocks
+-- checkpoint 45 at frame 46: #5a7fbe0994810c8c over 317 blocks
 event CloseRequested()
 == checkpoint 46 at frame 47: closed by its button while armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -20410,7 +20410,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 == checkpoint 48 at frame 49: the first tile's free slot in view
--- checkpoint 49 at frame 50: #7494063399a59176 over 317 blocks
+-- checkpoint 49 at frame 50: #379b39ef1c51c50e over 317 blocks
 event EquipItemOnCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 50 at frame 51: the armed module mounted on the first card from its tile
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -21097,7 +21097,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21135,7 +21135,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~/[0]~
--- checkpoint 51 at frame 52: #eec79b306278c4f4 over 306 blocks
+-- checkpoint 51 at frame 52: #220400350d969f67 over 306 blocks
 == checkpoint 52 at frame 53: the armory tab: the first card's row carries the module
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -21661,7 +21661,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -22269,14 +22269,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -22293,7 +22293,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -22303,27 +22303,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -22591,7 +22591,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 53 at frame 54: #1f7ff9ecca74f64b over 184 blocks
+-- checkpoint 53 at frame 54: #dce7d608e98b9fb7 over 184 blocks
 == checkpoint 54 at frame 55: the first module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -23148,7 +23148,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -23822,14 +23822,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -23846,7 +23846,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -23856,27 +23856,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -23900,7 +23900,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[76] #3cc742b8392dec41
+  tooltip_text = text[76] #ea3d588dc47890a8
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -23914,7 +23914,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 55 at frame 56: #d51cfcb8a750c91a over 190 blocks
+-- checkpoint 55 at frame 56: #f7d95b53b9a55d4b over 190 blocks
 event EquipItemOnCommanderRequested(item_vampiric_fang)
 == checkpoint 56 at frame 57: mounted on the commander
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -24307,7 +24307,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -24895,14 +24895,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -24919,7 +24919,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -24929,27 +24929,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -24993,7 +24993,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~
--- checkpoint 57 at frame 58: #a9f578ec8d5da88a over 173 blocks
+-- checkpoint 57 at frame 58: #9afa8d669bfca9bb over 173 blocks
 == checkpoint 58 at frame 59: the last module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -25428,7 +25428,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -26102,14 +26102,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -26126,7 +26126,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -26136,27 +26136,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -26180,7 +26180,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[134] #258c76fbd607a944
+  tooltip_text = text[134] #5004863865d81d7e
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -26194,7 +26194,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 59 at frame 60: #748fe2f3a3d4d949 over 180 blocks
+-- checkpoint 59 at frame 60: #3c9c99fa81733420 over 180 blocks
 event EquipItemOnCommanderRequested(item_phase_cloak)
 == checkpoint 60 at frame 61: the commander's second slot filled, and the stash empty
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -26485,7 +26485,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 276.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -27073,14 +27073,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -27097,7 +27097,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -27107,27 +27107,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -27170,7 +27170,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~
 == checkpoint 61 at frame 62: the first card's mounted module in view
--- checkpoint 62 at frame 63: #b9b0c2ff8285f5f6 over 165 blocks
+-- checkpoint 62 at frame 63: #2c9cf936d5aa7c0a over 165 blocks
 event UnequipItemFromCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 63 at frame 64: the first card's module taken off from its row, back in the stash
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -27359,7 +27359,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 332.0000)
   size = (1294.0000, 290.0000)
-  minimum_size = (672.0000, 290.0000)
+  minimum_size = (662.0000, 290.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -27474,11 +27474,11 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 225.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
--- checkpoint 64 at frame 65: #f2a4d4e8dac48c2b over 174 blocks
+-- checkpoint 64 at frame 65: #39168a5184dabae6 over 174 blocks
 == checkpoint 65 at frame 66: armed with the commander full: only the deployables offer a slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -27893,7 +27893,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 332.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -28567,14 +28567,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -28591,7 +28591,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -28601,27 +28601,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -28645,7 +28645,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[110] #645ecc305394fb15
+  tooltip_text = text[110] #34b00885f5695eff
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -28660,7 +28660,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 == checkpoint 66 at frame 67: the first row's free slot in view
--- checkpoint 67 at frame 68: #29d64a4323b70408 over 179 blocks
+-- checkpoint 67 at frame 68: #a0e0672ca95da84c over 179 blocks
 event EquipItemOnCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 68 at frame 69: mounted on the first card from its row
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -28931,7 +28931,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 276.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -29539,14 +29539,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -29563,7 +29563,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -29573,27 +29573,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -29635,7 +29635,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 69 at frame 70: the commander's modules in view
--- checkpoint 70 at frame 71: #35974d341730ece6 over 165 blocks
+-- checkpoint 70 at frame 71: #c15e326893daab24 over 165 blocks
 event UnequipItemFromCommanderRequested(item_vampiric_fang)
 == checkpoint 71 at frame 72: the commander's first module taken off
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -29861,14 +29861,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 332.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 10
   columns = 2
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[1]~
--- checkpoint 72 at frame 73: #0d5682f5a807a39b over 173 blocks
+-- checkpoint 72 at frame 73: #0295526b1d27717d over 173 blocks
 == checkpoint 73 at frame 74: that module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -30303,7 +30303,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 332.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -30977,14 +30977,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -31001,7 +31001,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -31011,27 +31011,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -31055,7 +31055,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[76] #3cc742b8392dec41
+  tooltip_text = text[76] #ea3d588dc47890a8
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -31070,7 +31070,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 == checkpoint 74 at frame 75: the first row's last free slot in view
--- checkpoint 75 at frame 76: #b35b4f6d507cdb5c over 180 blocks
+-- checkpoint 75 at frame 76: #3b00f4efa743e35b over 180 blocks
 event EquipItemOnCardRequested(1, item_vampiric_fang)
 == checkpoint 76 at frame 77: the first card's second slot filled from its row
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -31341,7 +31341,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 276.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -31949,14 +31949,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -31973,7 +31973,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -31983,27 +31983,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -32046,7 +32046,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 77 at frame 78: the commander's last module in view
--- checkpoint 78 at frame 79: #cf6ce55a1cdfcf70 over 165 blocks
+-- checkpoint 78 at frame 79: #4efddc438f267735 over 165 blocks
 event UnequipItemFromCommanderRequested(item_phase_cloak)
 == checkpoint 79 at frame 80: the commander's last module taken off: the commander is bare
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -32269,13 +32269,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 10
   columns = 2
--- checkpoint 80 at frame 81: #8c213d940c46b208 over 174 blocks
+-- checkpoint 80 at frame 81: #e76dce1882b53677 over 174 blocks
 == checkpoint 81 at frame 82: armed with the first card full: its row offers no slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -32710,7 +32710,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 347.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -33364,14 +33364,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -33388,7 +33388,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -33398,27 +33398,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -33442,7 +33442,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[134] #258c76fbd607a944
+  tooltip_text = text[134] #5004863865d81d7e
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -33456,7 +33456,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 82 at frame 83: #4f0c43445ac1b1ac over 179 blocks
+-- checkpoint 82 at frame 83: #da6dd57a0f07da5e over 179 blocks
 == checkpoint 83 at frame 84: the deck tab, armed: the full first card's tile offers no slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -36008,7 +36008,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8490b4bf2cc7d73f
+  texture = ImageTexture#d92cf8b541825d5e
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -36028,7 +36028,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "HP 105  ·  ATK 13"
+  text = "HP 155  ·  ATK 14"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (221.0000, 13.0000)
@@ -36037,7 +36037,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 9
-  text = "FLX 22  ·  ARM 2  ·  RNG 3"
+  text = "FLX 18  ·  ARM 6  ·  RNG 1"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 86.0000)
   size = (287.0000, 20.0000)
@@ -36046,7 +36046,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 15
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 113.0000)
@@ -36066,7 +36066,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -36098,7 +36098,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[134] #258c76fbd607a944
+  tooltip_text = text[134] #5004863865d81d7e
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -36223,7 +36223,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~/[0]~
 == checkpoint 84 at frame 85: the first tile's modules in view
--- checkpoint 85 at frame 86: #88b0a7a9d9308732 over 318 blocks
+-- checkpoint 85 at frame 86: #b9ea42d511aa7497 over 318 blocks
 event UnequipItemFromCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 86 at frame 87: a module taken off the first card from its tile: still armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -36705,7 +36705,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#a9e1ce9a06cafd20
 == checkpoint 87 at frame 88: the first tile's freed slot in view
--- checkpoint 88 at frame 89: #e7a1901ee5a08192 over 318 blocks
+-- checkpoint 88 at frame 89: #5e70b04f0f40a031 over 318 blocks
 event EquipItemOnCardRequested(1, item_phase_cloak)
 == checkpoint 89 at frame 90: the armed module mounted on the first card from its tile
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -37507,7 +37507,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -37545,7 +37545,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~/[0]~
--- checkpoint 90 at frame 91: #2d1006d259fe9787 over 307 blocks
+-- checkpoint 90 at frame 91: #c27433a3d33a6c53 over 307 blocks
 == checkpoint 91 at frame 92: the wardrobe tab: three trophies unlocked, none worn
 resource StyleBoxFlat#cef48edbf4721ca9
   content_margin_left = 14.0000
@@ -41765,7 +41765,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 332.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -42393,14 +42393,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -42417,7 +42417,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -42427,27 +42427,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -42474,7 +42474,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "OPEN SLOTS"
--- checkpoint 114 at frame 115: #63d1d635865c75ae over 174 blocks
+-- checkpoint 114 at frame 115: #8039ca72ad3a381d over 174 blocks
 == checkpoint 115 at frame 116: made: the empty relics tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -45503,7 +45503,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8490b4bf2cc7d73f
+  texture = ImageTexture#d92cf8b541825d5e
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -45523,7 +45523,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "HP 105  ·  ATK 13"
+  text = "HP 155  ·  ATK 14"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (221.0000, 13.0000)
@@ -45532,7 +45532,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 9
-  text = "FLX 22  ·  ARM 2  ·  RNG 3"
+  text = "FLX 18  ·  ARM 6  ·  RNG 1"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 86.0000)
   size = (287.0000, 20.0000)
@@ -45541,7 +45541,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 15
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 113.0000)
@@ -45561,7 +45561,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[269] #c1500d3a9ba13773
+  text = text[374] #82feecd7c34b7c27
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -46029,7 +46029,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[7]~
--- checkpoint 120 at frame 121: #1028d50bb48a2d2e over 307 blocks
+-- checkpoint 120 at frame 121: #f1622a243e58e898 over 307 blocks
 == checkpoint 121 at frame 122: made: both copies on the armory tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -46555,7 +46555,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 332.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -47183,14 +47183,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -47207,7 +47207,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -47217,27 +47217,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -47506,7 +47506,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 122 at frame 123: #e052078831a2af15 over 185 blocks
+-- checkpoint 122 at frame 123: #64693ae273572fc6 over 185 blocks
 == checkpoint 123 at frame 124: made: the second copy armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -48063,7 +48063,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 332.0000)
   size = (1288.0000, 346.0000)
-  minimum_size = (672.0000, 346.0000)
+  minimum_size = (662.0000, 346.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -48717,14 +48717,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (650.0000, 267.0000)
   size = (638.0000, 79.0000)
-  minimum_size = (369.0000, 79.0000)
+  minimum_size = (359.0000, 79.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#b46cf004edd6adaf
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 77.0000)
-  minimum_size = (367.0000, 77.0000)
+  minimum_size = (357.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -48741,7 +48741,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (636.0000, 75.0000)
-  minimum_size = (367.0000, 75.0000)
+  minimum_size = (357.0000, 75.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -48751,27 +48751,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 55.0000)
-  minimum_size = (343.0000, 55.0000)
+  minimum_size = (333.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (612.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (479.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (487.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -48795,7 +48795,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[110] #645ecc305394fb15
+  tooltip_text = text[110] #34b00885f5695eff
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
@@ -48999,7 +48999,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 125 at frame 126: opened on the run again, still armed
--- checkpoint 126 at frame 127: #ba78b5684781cd3b over 179 blocks
+-- checkpoint 126 at frame 127: #a6a225002b486032 over 179 blocks
 event CloseRequested()
 == checkpoint 127 at frame 128: closed by its button
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -49130,7 +49130,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
--- checkpoint 130 at frame 131: #44bbc3263c263225 over 179 blocks
+-- checkpoint 130 at frame 131: #eef15dd94143931b over 179 blocks
 event EquipItemOnCommanderRequested(item_bulwark_exoskeleton)
 == checkpoint 131 at frame 132: the armed module mounted on the commander in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -49421,7 +49421,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~ GridContainer visible
   position = (0.0000, 276.0000)
   size = (1294.0000, 304.0000)
-  minimum_size = (672.0000, 304.0000)
+  minimum_size = (662.0000, 304.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -50009,14 +50009,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~ PanelContainer visible
   position = (653.0000, 239.0000)
   size = (641.0000, 65.0000)
-  minimum_size = (369.0000, 65.0000)
+  minimum_size = (359.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (639.0000, 63.0000)
-  minimum_size = (367.0000, 63.0000)
+  minimum_size = (357.0000, 63.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -50033,7 +50033,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (639.0000, 61.0000)
-  minimum_size = (367.0000, 61.0000)
+  minimum_size = (357.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 12
@@ -50043,27 +50043,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (615.0000, 41.0000)
-  minimum_size = (343.0000, 41.0000)
+  minimum_size = (333.0000, 41.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (615.0000, 19.0000)
-  minimum_size = (343.0000, 19.0000)
+  minimum_size = (333.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (482.0000, 19.0000)
-  minimum_size = (210.0000, 19.0000)
+  minimum_size = (200.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "CHRONOS-4, Time Architect"
+  text = "Seraphina, Solar Vanguard"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (490.0000, 2.0000)
   size = (125.0000, 14.0000)
@@ -50105,7 +50105,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 event CloseRequested()
--- checkpoint 132 at frame 133: #96b74b6fed694406 over 165 blocks
+-- checkpoint 132 at frame 133: #c7e9d77af6cd460c over 165 blocks
 event unhandled input: "Escape"
 == checkpoint 133 at frame 134: closed by Escape in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
