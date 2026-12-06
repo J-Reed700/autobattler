@@ -30,6 +30,13 @@ public static class RunScoreCalculator
     public static int DepthMultiplierPercent(int breachDepth) =>
         BreachDepthModifiers.ForDepth(breachDepth).ScoreMultiplierPercent;
 
+    /// <summary>
+    /// The total a breakdown's points come to: feats are multiplied by the depth's multiplier with the base and mastery
+    /// points, so a feat is worth more at a deeper breach.
+    /// </summary>
+    internal static int TotalScore(int baseAndMasteryPoints, int featPoints, int depthMultiplierPercent) =>
+        ((baseAndMasteryPoints + featPoints) * depthMultiplierPercent) / PercentBase;
+
     /// <summary>Grade band awarded for <paramref name="totalScore"/>.</summary>
     public static RunGrade GradeFor(int totalScore)
     {
@@ -61,7 +68,7 @@ public static class RunScoreCalculator
         int baseAndMastery = lines.Sum(static line => line.Points);
         int featPoints = feats.Sum(static feat => feat.Points);
         int multiplierPercent = DepthMultiplierPercent(identity.BreachDepth);
-        int totalScore = ((baseAndMastery + featPoints) * multiplierPercent) / PercentBase;
+        int totalScore = TotalScore(baseAndMastery, featPoints, multiplierPercent);
 
         return new RunScoreBreakdown(
             baseAndMastery,

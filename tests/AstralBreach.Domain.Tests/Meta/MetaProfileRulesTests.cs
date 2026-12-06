@@ -99,8 +99,51 @@ public sealed class MetaProfileRulesTests
             static () => WithDefeat(static defeat => defeat with { Score = defeat.Score with { BaseAndMasteryPoints = defeat.Score.BaseAndMasteryPoints + 10 } })),
         ("stored total score breakdown mismatch", "from its stored breakdown.",
             static () => WithDefeat(static defeat => defeat with { Score = defeat.Score with { TotalScore = defeat.Score.TotalScore + 5 } })),
+        ("stored feat sum mismatch", "do not equal feat sum",
+            static () => WithVictory(static victory => victory with { Score = victory.Score with { FeatPoints = victory.Score.FeatPoints + 10 } })),
+        ("stored depth multiplier below one", "has depth multiplier 0; it is never below 1.",
+            static () => WithDefeat(static defeat => defeat with { Score = defeat.Score with { DepthMultiplierPercent = 0 } })),
+        ("stored score line twice", "has invalid or duplicate score line",
+            static () => WithDefeat(static defeat => defeat with { Score = defeat.Score with { Lines = [.. defeat.Score.Lines, defeat.Score.Lines[0]] } })),
+        ("stored score line worth nothing", "score line 'CardEnchantments' has points 0; it is never below 1.",
+            static () => WithDefeat(static defeat => defeat with
+            {
+                Score = defeat.Score with { Lines = [.. defeat.Score.Lines, new RunScoreLine(RunScoreLineKind.CardEnchantments, 0, 0)] }
+            })),
+        ("stored unknown grade", "has unknown grade '99'.",
+            static () => WithDefeat(static defeat => defeat with { Score = defeat.Score with { Grade = (RunGrade)99 } })),
+        ("stored feat twice", "has invalid or duplicate feat",
+            static () => WithVictory(static victory => victory with { Score = victory.Score with { Feats = [.. victory.Score.Feats, victory.Score.Feats[0]] } })),
         ("commander record best score below run score", "below recorded run score",
             static () => WithRecord(r => r with { Best = r.Best with { Score = 10 } })),
+        ("more cleared depths than victories", "with 2 cleared depths across 1 victories.",
+            static () => WithRecord(r => r with { ClearedDepths = [1, 2] })),
+        ("commander best grade below a retained run's", "best grade below a retained run's grade.",
+            static () => WithRecord(r => r with { Best = r.Best with { Grade = RunGrade.D } })),
+        ("mode best score above every commander's", "mode best score does not match commander best score.",
+            static () => WithMode(m => m with { BestScore = m.BestScore + 1 })),
+        ("mode depth below a retained win in that mode", "TacticalClash depth below a retained win's depth.",
+            static () => WinsInBothModes(m => m with { HighestDepthCleared = 1 })),
+        ("milestone naming a commander without a record", "names cmd_removed inconsistently with its commander record.",
+            static () => WithRecords(r => r with { MostElites = r.MostElites! with { CommanderId = Removed } })),
+        ("milestone scored above its commander's best", "names cmd_rival inconsistently with its commander record.",
+            static () => HighestScoreNamingTheRival()),
+        ("cleanest victory below an empty hull", "missing a valid cleanest victory milestone.",
+            static () => WithRecords(r => r with { CleanestVictory = r.CleanestVictory! with { Value = -1 } })),
+        ("cleanest victory above a full hull", "missing a valid cleanest victory milestone.",
+            static () => WithRecords(r => r with { CleanestVictory = r.CleanestVictory! with { Value = FullHullPercent + 1 } })),
+        ("leanest victory with no deck", "missing a valid leanest victory milestone.",
+            static () => WithRecords(r => r with { LeanestVictory = r.LeanestVictory! with { Value = 0 } })),
+        ("cleanest victory below a retained win's hull", "victory milestones conflict with retained win",
+            static () => WithRecords(r => r with { CleanestVictory = r.CleanestVictory! with { Value = r.CleanestVictory!.Value - 1 } })),
+        ("leanest victory above a retained win's deck", "victory milestones conflict with retained win",
+            static () => WithRecords(r => r with { LeanestVictory = r.LeanestVictory! with { Value = r.LeanestVictory!.Value + 1 } })),
+        ("no elites milestone though a retained run defeated elites", "elites milestone is below retained run",
+            static () => WithRecords(r => r with { MostElites = null })),
+        ("no relic milestone though a retained run holds a relic", "relic milestone is below retained run",
+            static () => WithRecords(r => r with { BiggestRelicHoard = null })),
+        ("salvage milestone below a retained run's", "salvage milestone is below retained run",
+            static () => WithRecords(r => r with { HighestSalvage = r.HighestSalvage! with { Value = r.HighestSalvage!.Value - 1 } })),
         ("cosmetic unlocked twice", "unlocks a cosmetic twice",
             static () => MetaProfileParts.Recorded with { UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Crown] }),
         ("cosmetic worn in wrong slot", "wearing cos_crown in its Aura slot",
@@ -125,16 +168,7 @@ public sealed class MetaProfileRulesTests
                 }
             }),
         ("commander in run history", "commander in the run history cmd_removed",
-            static () => MetaProfileParts.FromRuns([
-                MetaProfileParts.Defeat with
-                {
-                    Identity = MetaProfileParts.Defeat.Identity with
-                    {
-                        CommanderId = Removed,
-                        RunId = RunIds.For(MetaProfileParts.Defeat.Identity.Seed, Removed, MetaProfileParts.Stamp)
-                    }
-                }
-            ])),
+            static () => MetaProfileParts.FromRuns([PlayedBy(Removed, MetaProfileParts.Defeat)])),
         ("relic in run build", "relic in run build relic_removed",
             static () => WithDefeat(static defeat => defeat with { Build = defeat.Build with { RelicIds = [RemovedRelic] } })),
         ("card in run deck", "card in run deck card_removed",
@@ -245,6 +279,69 @@ public sealed class MetaProfileRulesTests
                 }
             }
         };
+
+    private static MetaProfileParts WithMode(Func<ModeRecord, ModeRecord> change) =>
+        MetaProfileParts.Recorded with
+        {
+            Career = MetaProfileParts.Recorded.Career with
+            {
+                Modes = new Dictionary<BattleModeKind, ModeRecord>
+                {
+                    [BattleModeKind.TacticalClash] = change(MetaProfileParts.Recorded.Career.Modes[BattleModeKind.TacticalClash])
+                }
+            }
+        };
+
+    private static MetaProfileParts WithRecords(Func<CareerRecords, CareerRecords> change) =>
+        MetaProfileParts.Recorded with
+        {
+            Career = MetaProfileParts.Recorded.Career with { Records = change(MetaProfileParts.Recorded.Career.Records) }
+        };
+
+    /// <summary>
+    /// The victory and a Blitz win at the same depth, with the Tactical Clash record changed: the deepest mode still
+    /// matches the deepest commander, so only the per-mode check can catch a lowered depth.
+    /// </summary>
+    private static MetaProfileParts WinsInBothModes(Func<ModeRecord, ModeRecord> changeTactical)
+    {
+        RunHistoryEntry blitzWin = MetaProfileParts.Entry(
+            seed: 3, victory: true, RunActs.Total, MetaProfileParts.Victory.Identity.BreachDepth, BattleModeKind.RealtimeBlitz);
+        MetaProfileParts parts = MetaProfileParts.FromRuns([blitzWin, MetaProfileParts.Victory]);
+        return parts with
+        {
+            Career = parts.Career with
+            {
+                Modes = new Dictionary<BattleModeKind, ModeRecord>(parts.Career.Modes)
+                {
+                    [BattleModeKind.TacticalClash] = changeTactical(parts.Career.Modes[BattleModeKind.TacticalClash])
+                }
+            }
+        };
+    }
+
+    /// <summary>The hull integrity a victory ends with when it takes no damage, the most a run can keep.</summary>
+    private static int FullHullPercent => RunScoreCalculator.HullIntegrityPercent(
+        MetaProfileParts.Victory.Performance with { RemainingHp = MetaProfileParts.Victory.Performance.MaxHp });
+
+    /// <summary>
+    /// The victory and a rival's defeat, with the highest score milestone naming the rival: its score is the profile's
+    /// best, so only the rival's own best can show that the rival never scored it.
+    /// </summary>
+    private static MetaProfileParts HighestScoreNamingTheRival()
+    {
+        MetaProfileParts parts = MetaProfileParts.FromRuns([MetaProfileParts.Victory, PlayedBy(MetaProfileParts.Rival, MetaProfileParts.Defeat)]);
+        CareerRecords records = parts.Career.Records;
+        return parts with
+        {
+            Career = parts.Career with { Records = records with { HighestScore = records.HighestScore! with { CommanderId = MetaProfileParts.Rival } } }
+        };
+    }
+
+    /// <summary><paramref name="entry"/> as <paramref name="commander"/> played it, named for its seed and that commander.</summary>
+    private static RunHistoryEntry PlayedBy(CommanderDefId commander, RunHistoryEntry entry) => entry with
+    {
+        Identity = entry.Identity with { CommanderId = commander, RunId = RunIds.For(entry.Identity.Seed, commander, MetaProfileParts.Stamp) }
+    };
 
     private static MetaProfileParts WithVictory(Func<RunHistoryEntry, RunHistoryEntry> change) =>
         MetaProfileParts.Recorded with { RecordedRuns = [change(MetaProfileParts.Victory), MetaProfileParts.Defeat] };

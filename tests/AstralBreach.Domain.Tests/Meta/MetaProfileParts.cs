@@ -18,13 +18,16 @@ internal sealed record MetaProfileParts(
     IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> EquippedCosmeticsByCommander)
 {
     public static readonly CommanderDefId Commander = new("cmd_vanguard");
+
+    /// <summary>A second commander, for a profile whose records must agree across commanders.</summary>
+    public static readonly CommanderDefId Rival = new("cmd_rival");
     public static readonly RelicDefId StarterRelic = new("relic_starter");
     public static readonly RelicDefId BonusRelic = new("relic_bonus");
     public static readonly CardDefId StrikeCard = new("card_strike");
     public static readonly CosmeticDefId Crown = new("cos_crown");
     public static readonly CosmeticDefId Aura = new("cos_aura");
 
-    public static TestContent Content => new(
+    public static TestContent Content => new TestContent(
         new CommanderDefinition(Commander, 0, new UnitDefId("unit_cmd_vanguard"), "Kael", "vanguard", new CommanderBlurb("Breach Captain", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])))
     {
         Relics = new[] { StarterRelic, BonusRelic }.ToDictionary(
@@ -35,7 +38,7 @@ internal sealed record MetaProfileParts(
             [StrikeCard] = new(StrikeCard, "Strike", "Test card.", "vanguard", new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None))
         },
         Cosmetics = new[] { CosmeticOf(Crown, CosmeticSlot.Crown), CosmeticOf(Aura, CosmeticSlot.Aura) }.ToDictionary(static cosmetic => cosmetic.Id)
-    };
+    }.WithCommander(new CommanderDefinition(Rival, 1, new UnitDefId("unit_cmd_rival"), "Rhea", "vanguard", new CommanderBlurb("Breach Rival", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])));
 
     /// <summary>A victory at breach depth 2, which unlocked and dressed the commander in a crown.</summary>
     public static RunHistoryEntry Victory => Entry(seed: 1, victory: true, actReached: RunActs.Total, breachDepth: 2);
@@ -90,8 +93,13 @@ internal sealed record MetaProfileParts(
 
     public static Guid Stamp { get; } = new("5eed0000-0000-4000-8000-0000000000e1");
 
-    public static RunHistoryEntry Entry(ulong seed, bool victory, int actReached, int breachDepth = 0) => RunHistoryEntry.Create(
-        new RunIdentity(RunIds.For(seed, Commander, Stamp), seed, Commander, BattleModeKind.TacticalClash, breachDepth),
+    public static RunHistoryEntry Entry(
+        ulong seed,
+        bool victory,
+        int actReached,
+        int breachDepth = 0,
+        BattleModeKind mode = BattleModeKind.TacticalClash) => RunHistoryEntry.Create(
+        new RunIdentity(RunIds.For(seed, Commander, Stamp), seed, Commander, mode, breachDepth),
         new RunOutcome(victory, actReached, BattlesWon: 4, ElitesDefeated: 1, FloorsCleared: 8),
         new RunPerformance(victory ? 60 : 0, MaxHp: 80, FinalSalvage: 100, DeckSize: 4, UpgradedCards: 1, EnchantedCards: 0, EquippedGearCount: 1),
         new RunBuildSummary([StarterRelic], [StrikeCard, StrikeCard, StrikeCard, StrikeCard]),
