@@ -22,7 +22,7 @@ public sealed class TokenRenderTests
     private const string BoardKey = "board_96";
     private static readonly ImmutableArray<string> Tiers = ["standard", "elite", "champion"];
 
-    /// <summary>With procedural tweaks saved, each tier's Studio composite is the baked token, byte for byte.</summary>
+    /// <summary>With procedural tweaks saved, each tier's Studio composite equals its baked token and its final sprite equals its baked cutout, byte for byte.</summary>
     [Fact]
     public async Task StudioCompositeEqualsBakedTokenForEveryTier()
     {
@@ -36,10 +36,15 @@ public sealed class TokenRenderTests
             RgbaImage baked = Baked(host, tier);
             Assert.Equal((baked.Width, baked.Height), (studio.Width, studio.Height));
             Assert.True(baked.Data.AsSpan().SequenceEqual(studio.Data), $"The Studio's {tier} composite differs from its baked token.");
+
+            RgbaImage studioCutout = await RenderAsync(host, tier, "final");
+            RgbaImage bakedCutout = BakedCutout(host, tier);
+            Assert.Equal((bakedCutout.Width, bakedCutout.Height), (studioCutout.Width, studioCutout.Height));
+            Assert.True(bakedCutout.Data.AsSpan().SequenceEqual(studioCutout.Data), $"The Studio's {tier} sprite differs from its baked cutout.");
         }
     }
 
-    /// <summary>A pixel painted on each tier's own canvas lands on that tier's Studio render and in its baked token, and in no other tier's.</summary>
+    /// <summary>A pixel painted on each tier's own canvas lands on that tier's Studio render, baked token, and baked cutout, and in no other tier's.</summary>
     [Fact]
     public async Task OverridesPaintedOnEachTokenCanvasShowInRenderAndBake()
     {
@@ -59,6 +64,7 @@ public sealed class TokenRenderTests
             (int r, int g, int b) = PaintOf(tier);
             Assert.Equal((r, g, b, 0xff), StudioRenders.Pixel(await RenderAsync(host, tier, "final"), PaintX, PaintY));
             Assert.Equal((r, g, b, 0xff), StudioRenders.Pixel(Baked(host, tier), PaintX, PaintY));
+            Assert.Equal((r, g, b, 0xff), StudioRenders.Pixel(BakedCutout(host, tier), PaintX, PaintY));
         }
     }
 
@@ -194,4 +200,7 @@ public sealed class TokenRenderTests
 
     private static RgbaImage Baked(StudioTestHost host, string tier) =>
         RawPngCodec.Decode(File.ReadAllBytes(Path.Combine(host.Paths.DefaultGodotUnitsDir, $"{UnitId}_{tier}.png")));
+
+    private static RgbaImage BakedCutout(StudioTestHost host, string tier) =>
+        RawPngCodec.Decode(File.ReadAllBytes(Path.Combine(host.Paths.DefaultGodotUnitsDir, $"{UnitId}_cutout_{tier}.png")));
 }

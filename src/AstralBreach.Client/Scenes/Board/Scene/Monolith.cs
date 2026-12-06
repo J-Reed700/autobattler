@@ -79,7 +79,7 @@ internal sealed class Monolith
             AlbedoColor = runeCol.Darkened(0.3f),
             EmissionEnabled = true,
             Emission = runeCol,
-            EmissionEnergyMultiplier = 1.9f
+            EmissionEnergyMultiplier = 0.55f
         };
         pillar.AddChild(new MeshInstance3D
         {

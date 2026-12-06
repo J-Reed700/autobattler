@@ -37,7 +37,7 @@ public sealed class BakedUnitArtTests
     }
 
     [Fact]
-    public void PortraitAndStripResolveCanonicalPathsAndRejectInvalidTiers()
+    public void PortraitCutoutAndStripResolveCanonicalPathsAndRejectInvalidTiers()
     {
         var loaded = new List<string>();
         var baked = new BakedUnitArt(
@@ -51,6 +51,9 @@ public sealed class BakedUnitArtTests
         baked.Portrait("forge_unit", 1);
         baked.Portrait("forge_unit", 2);
         baked.Portrait("forge_unit", 3);
+        baked.Cutout("forge_unit", 1);
+        baked.Cutout("forge_unit", 2);
+        baked.Cutout("forge_unit", 3);
         baked.Strip("forge_unit");
 
         Assert.Equal(
@@ -58,11 +61,16 @@ public sealed class BakedUnitArtTests
                 "res://Assets/Units/forge_unit_standard.png",
                 "res://Assets/Units/forge_unit_elite.png",
                 "res://Assets/Units/forge_unit_champion.png",
+                "res://Assets/Units/forge_unit_cutout_standard.png",
+                "res://Assets/Units/forge_unit_cutout_elite.png",
+                "res://Assets/Units/forge_unit_cutout_champion.png",
                 "res://Assets/Units/forge_unit_strip.png",
             ],
             loaded);
         Assert.Throws<ArgumentOutOfRangeException>(() => baked.Portrait("forge_unit", 0));
         Assert.Throws<ArgumentOutOfRangeException>(() => baked.Portrait("forge_unit", 4));
+        Assert.Throws<ArgumentOutOfRangeException>(() => baked.Cutout("forge_unit", 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => baked.Cutout("forge_unit", 4));
     }
 
     [Fact]

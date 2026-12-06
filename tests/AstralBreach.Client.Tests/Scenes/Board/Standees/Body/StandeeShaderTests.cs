@@ -3,9 +3,8 @@ using AstralBreach.TestSupport;
 namespace AstralBreach.Client.Tests.Scenes.Board.Standees.Body;
 
 /// <summary>
-/// The standee card's hexagon is cut by its mesh's triangle edges, which the board's MSAA smooths. A discard in the shader
-/// would throw away a whole edge pixel whose centre falls just outside the hexagon, and with it the samples MSAA had
-/// covered, so the edge would step instead of blend.
+/// The cutout standee uses smooth <c>depth_prepass_alpha</c> transparency rather than hard alpha clipping, so semi-opaque
+/// halo/ink fringes blend cleanly against MSAA edges without stepping.
 /// </summary>
 public sealed class StandeeShaderTests
 {

@@ -27,6 +27,15 @@ public sealed class VitalBarsTests
         Assert.Equal(VitalBars.Plate(unit, Anchor).Position + shift, VitalBars.Plate(unit, Anchor + shift).Position);
     }
 
+    [Theory]
+    [InlineData(80, 25)]
+    [InlineData(250, 25)]
+    [InlineData(251, 50)]
+    [InlineData(600, 50)]
+    [InlineData(601, 100)]
+    public void SegmentTicksScaleWithUnitCapacity(int scaleMax, int expectedStep) =>
+        Assert.Equal(expectedStep, VitalBars.SegmentStep(scaleMax));
+
     private static UnitSnapshot WithMana(int maxMana)
     {
         UnitSnapshot unit = StandeeUnits.Of(Faction.Player);

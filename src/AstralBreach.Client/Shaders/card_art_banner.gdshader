@@ -12,9 +12,12 @@ void fragment() {
 	float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
 	vec3 rgb = mix(tex.rgb, vec3(luma * 0.78), clamp(desaturate, 0.0, 1.0));
 
-	// Subtle horizontal side darkening to seat art cleanly inside card border.
+	// Subtle horizontal & corner darkening so unit backdrops blend sleekly into the dark card frame.
 	float edge_x = abs(UV.x - 0.5) * 2.0;
-	rgb *= 1.0 - smoothstep(0.68, 1.0, edge_x) * 0.28;
+	float edge_y = abs(UV.y - 0.42) * 1.9;
+	float corner_vig = clamp(dot(vec2(edge_x, edge_y), vec2(edge_x, edge_y)) * 0.42, 0.0, 1.0);
+	rgb *= 1.0 - smoothstep(0.62, 1.0, edge_x) * 0.36;
+	rgb *= 1.0 - corner_vig * 0.32;
 
 	// Smooth bottom blend into the card body background so text reads cleanly.
 	float fade_t = smoothstep(1.0 - bottom_fade, 1.0, UV.y);

@@ -12,7 +12,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 internal sealed class MantleCosmetic
 {
     // Where behind the card the mantle spreads from: this high, and this far back.
-    private const float Height = 0.92f;
+    private const float Height = 1.00f;
     private const float Back = -0.28f;
 
     // How far the mantle leans back, as a share of the card's tilt.
@@ -36,8 +36,8 @@ internal sealed class MantleCosmetic
     {
         int tiers = TiersOf(style);
         root.AddChild(_pivot);
-        StandardMaterial3D primary = paint.PrimaryMetal(1.85f);
-        StandardMaterial3D secondary = paint.SecondaryMetal(1.65f);
+        StandardMaterial3D primary = paint.PrimaryMetal(0.90f);
+        StandardMaterial3D secondary = paint.SecondaryMetal(0.75f);
         for (int side = -1; side <= 1; side += 2)
         {
             for (int t = 0; t < tiers; t++)

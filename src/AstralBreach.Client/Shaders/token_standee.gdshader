@@ -1,7 +1,7 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode unshaded, cull_disabled, depth_prepass_alpha;
 
-uniform sampler2D portrait_tex : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D portrait_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform vec4 rim_color : source_color = vec4(0.18, 0.85, 0.98, 1.0);
 uniform vec4 inner_glow_color : source_color = vec4(0.18, 0.85, 0.98, 0.4);
 uniform float hit_flash : hint_range(0.0, 1.0) = 0.0;
@@ -14,19 +14,49 @@ uniform float overload_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float tier_glow : hint_range(0.0, 1.0) = 0.0;
 uniform float shield_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float is_commander : hint_range(0.0, 1.0) = 0.0;
-// Mirrors the portrait left to right: unit art faces left, and the player's units face right, toward the enemy.
+// Mirrors the sprite left to right: unit art faces left, and the player's units face right, toward the enemy.
 uniform bool mirrored = false;
-// The hexagon's circumradius on the card's texture, which the card's mesh is cut to. It has no default, so a material that forgets to set it is plainly broken.
-uniform float hex_radius;
 
-float sdHexagon(vec2 p, float r) {
-	// Pointy-top hexagon signed distance field (r = circumradius).
-	const vec3 k = vec3(-0.866025404, 0.5, 0.577350269);
-	float inradius = r * 0.866025404;
-	p = abs(p.yx);
-	p -= 2.0 * min(dot(k.xy, p), 0.0) * k.xy;
-	p -= vec2(clamp(p.x, -k.z * inradius, k.z * inradius), inradius);
-	return length(p) * sign(p.y);
+float sampleAlpha(vec2 uv) {
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+		return 0.0;
+	}
+	return texture(portrait_tex, uv).a;
+}
+
+vec4 sampleTex(vec2 uv) {
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+		return vec4(0.0);
+	}
+	return texture(portrait_tex, uv);
+}
+
+float maxNeighborAlpha(vec2 uv, vec2 radius) {
+	float m = 0.0;
+	m = max(m, sampleAlpha(uv + vec2( radius.x,  0.0)));
+	m = max(m, sampleAlpha(uv + vec2(-radius.x,  0.0)));
+	m = max(m, sampleAlpha(uv + vec2( 0.0,  radius.y)));
+	m = max(m, sampleAlpha(uv + vec2( 0.0, -radius.y)));
+	vec2 diag = radius * 0.70710678;
+	m = max(m, sampleAlpha(uv + vec2( diag.x,  diag.y)));
+	m = max(m, sampleAlpha(uv + vec2(-diag.x,  diag.y)));
+	m = max(m, sampleAlpha(uv + vec2( diag.x, -diag.y)));
+	m = max(m, sampleAlpha(uv + vec2(-diag.x, -diag.y)));
+	return m;
+}
+
+float minNeighborAlpha(vec2 uv, vec2 radius) {
+	float m = 1.0;
+	m = min(m, sampleAlpha(uv + vec2( radius.x,  0.0)));
+	m = min(m, sampleAlpha(uv + vec2(-radius.x,  0.0)));
+	m = min(m, sampleAlpha(uv + vec2( 0.0,  radius.y)));
+	m = min(m, sampleAlpha(uv + vec2( 0.0, -radius.y)));
+	vec2 diag = radius * 0.70710678;
+	m = min(m, sampleAlpha(uv + vec2( diag.x,  diag.y)));
+	m = min(m, sampleAlpha(uv + vec2(-diag.x,  diag.y)));
+	m = min(m, sampleAlpha(uv + vec2( diag.x, -diag.y)));
+	m = min(m, sampleAlpha(uv + vec2(-diag.x, -diag.y)));
+	return m;
 }
 
 float hash21(vec2 p) {
@@ -35,176 +65,104 @@ float hash21(vec2 p) {
 	return fract(p.x * p.y);
 }
 
-float frostFacet(vec2 p) {
-	vec2 g = floor(p);
-	vec2 f = fract(p);
-	float min_dist = 1.0;
-	for (int y = -1; y <= 1; y++) {
-		for (int x = -1; x <= 1; x++) {
-			vec2 neighbor = vec2(float(x), float(y));
-			float h = hash21(g + neighbor);
-			vec2 pt = neighbor + vec2(h, fract(h * 17.31)) - f;
-			min_dist = min(min_dist, dot(pt, pt));
-		}
-	}
-	return sqrt(min_dist);
-}
-
 void fragment() {
-	vec2 centered = UV - 0.5;
-	float d = sdHexagon(centered, hex_radius);
-
-	float aa = max(fwidth(d), 0.0015);
-	vec2 p_uv = (centered / 0.96) + 0.5;
+	vec2 p_uv = (UV - 0.5) / 0.96 + 0.5;
 	if (mirrored) {
 		p_uv.x = 1.0 - p_uv.x;
 	}
-	vec3 portrait = texture(portrait_tex, clamp(p_uv, 0.002, 0.998)).rgb;
 
-	// Real-time 3x3 Sobel luminance gradient for armor/highlight relief normal mapping.
-	const vec3 luma_w = vec3(0.299, 0.587, 0.114);
-	vec2 texel = (1.0 / vec2(textureSize(portrait_tex, 0))) * 1.15;
+	vec2 texel = 1.0 / vec2(textureSize(portrait_tex, 0));
+	vec4 tex = sampleTex(p_uv);
 
-	float tl = dot(texture(portrait_tex, clamp(p_uv + vec2(-texel.x, -texel.y), 0.002, 0.998)).rgb, luma_w);
-	float tc = dot(texture(portrait_tex, clamp(p_uv + vec2(0.0,      -texel.y), 0.002, 0.998)).rgb, luma_w);
-	float tr = dot(texture(portrait_tex, clamp(p_uv + vec2( texel.x, -texel.y), 0.002, 0.998)).rgb, luma_w);
-	float ml = dot(texture(portrait_tex, clamp(p_uv + vec2(-texel.x,  0.0),      0.002, 0.998)).rgb, luma_w);
-	float mr = dot(texture(portrait_tex, clamp(p_uv + vec2( texel.x,  0.0),      0.002, 0.998)).rgb, luma_w);
-	float bl = dot(texture(portrait_tex, clamp(p_uv + vec2(-texel.x,  texel.y), 0.002, 0.998)).rgb, luma_w);
-	float bc = dot(texture(portrait_tex, clamp(p_uv + vec2(0.0,       texel.y), 0.002, 0.998)).rgb, luma_w);
-	float br = dot(texture(portrait_tex, clamp(p_uv + vec2( texel.x,  texel.y), 0.002, 0.998)).rgb, luma_w);
+	float near_a = maxNeighborAlpha(p_uv, texel * 1.8);
+	float outer_a = maxNeighborAlpha(p_uv, texel * 3.0);
+	float inner_edge = clamp(1.0 - minNeighborAlpha(p_uv, texel * 2.6), 0.0, 1.0);
 
-	float sobel_x = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
-	float sobel_y = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
+	float foil_active = max(tier_glow, is_commander > 0.5 ? 0.75 : 0.0);
+	vec2 centered = UV - 0.5;
 
-	float border_mask = smoothstep(-0.036 - aa, -0.036 + aa, d);
-	float inner_rim_band = smoothstep(-0.068, -0.036, d) * (1.0 - border_mask);
+	vec3 out_rgb = vec3(0.0);
+	float out_alpha = 0.0;
 
-	// Outward hex gradient for beveled metallic frame normal.
-	vec2 hex_grad = normalize(vec2(dFdx(d), dFdy(d)) + vec2(1e-5));
-	float bevel_profile = sin(clamp((d + 0.036) / 0.036, 0.0, 1.0) * 3.14159265);
-	vec2 portrait_grad = vec2(-sobel_x, -sobel_y) * 0.10;
-	vec2 frame_grad = -hex_grad * bevel_profile * 0.85;
-	vec2 combined_grad = mix(portrait_grad, frame_grad, border_mask);
+	if (tex.a > 0.25) {
+		// Keep true pixel-art colors with subtle top-lit grounding toward the feet.
+		vec3 base_col = tex.rgb * mix(0.88, 1.05, 1.0 - UV.y);
 
-	vec3 tangent_normal = normalize(vec3(combined_grad, 1.0));
-	NORMAL_MAP = tangent_normal * 0.5 + 0.5;
-	NORMAL_MAP_DEPTH = 1.0;
+		// Subtle faction contour catch-light along the inner edge of the silhouette.
+		base_col = mix(base_col, rim_color.rgb, inner_edge * inner_glow_color.a * 0.22);
 
-	// Portrait base + subtle inner rim aura + bioluminescent highlights.
-	float luma = dot(portrait, luma_w);
-	float sat = max(portrait.r, max(portrait.g, portrait.b)) - min(portrait.r, min(portrait.g, portrait.b));
-	float biolum_mask = smoothstep(0.55, 0.92, luma) * smoothstep(0.12, 0.45, sat);
+		if (frozen_amount > 0.001) {
+			vec3 frost_col = vec3(0.56, 0.88, 1.0);
+			float frost_mix = frozen_amount * (0.28 + 0.42 * inner_edge);
+			base_col = mix(base_col, frost_col, clamp(frost_mix, 0.0, 0.78));
+		}
 
-	vec3 body_col = mix(portrait, inner_glow_color.rgb, inner_rim_band * inner_glow_color.a * 0.35);
+		if (blight_amount > 0.001) {
+			float pulse = 0.75 + 0.25 * sin(TIME * 4.2 + UV.y * 8.0);
+			vec3 venom_col = vec3(0.24, 0.94, 0.34);
+			base_col = mix(base_col, venom_col, clamp(blight_amount * inner_edge * pulse * 0.72, 0.0, 0.75));
+		}
 
-	// Frost crystalline tint (Stasis).
-	if (frozen_amount > 0.001) {
-		float crystal = frostFacet(centered * 16.0);
-		float ice_vein = smoothstep(0.45, 0.85, crystal);
-		vec3 frost_col = mix(vec3(0.46, 0.84, 0.98), vec3(0.86, 0.96, 1.0), ice_vein);
-		float frost_weight = frozen_amount * (0.45 + 0.35 * smoothstep(-0.22, -0.04, d));
-		body_col = mix(body_col, frost_col, clamp(frost_weight, 0.0, 0.85));
+		if (burn_amount > 0.001) {
+			float wave = 0.65 + 0.35 * sin(TIME * 10.0 - UV.y * 16.0);
+			vec3 ember_col = mix(vec3(1.0, 0.42, 0.10), vec3(1.0, 0.82, 0.28), wave);
+			float b_mix = burn_amount * (0.25 + 0.65 * inner_edge) * wave;
+			base_col = mix(base_col, ember_col, clamp(b_mix, 0.0, 0.78));
+		}
+
+		if (bleed_amount > 0.001) {
+			float pulse = 0.68 + 0.32 * pow(max(0.0, sin(TIME * 5.2)), 2.0);
+			vec3 bleed_col = vec3(0.96, 0.16, 0.30);
+			base_col = mix(base_col, bleed_col, clamp(bleed_amount * inner_edge * pulse * 0.75, 0.0, 0.78));
+		}
+
+		if (overload_amount > 0.001) {
+			float crackle = 0.5 + 0.5 * sin(TIME * 22.0 + UV.y * 28.0 + hash21(floor(UV * 24.0)) * 6.28);
+			vec3 over_col = mix(vec3(0.76, 0.38, 1.0), vec3(0.36, 0.94, 1.0), crackle);
+			base_col = mix(base_col, over_col, clamp(overload_amount * (0.20 + 0.65 * inner_edge), 0.0, 0.82));
+		}
+
+		if (shield_amount > 0.001) {
+			float wave = 0.78 + 0.22 * sin(TIME * 5.0 - atan(centered.y, centered.x) * 4.0);
+			vec3 shield_col = vec3(0.24, 0.92, 1.0);
+			base_col = mix(base_col, shield_col, clamp(shield_amount * inner_edge * wave * 0.82, 0.0, 0.86));
+		}
+
+		if (foil_active > 0.001) {
+			float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+			float diag = (UV.x * 1.25 + UV.y * 0.95) * 8.5 - TIME * 2.4;
+			float shimmer = pow(max(0.0, sin(diag)), 6.0) * smoothstep(0.42, 0.88, luma);
+			vec3 gold_col = vec3(1.0, 0.84, 0.32);
+			base_col = mix(base_col, gold_col, clamp(foil_active * (shimmer * 0.42 + inner_edge * 0.22), 0.0, 0.55));
+		}
+
+		out_rgb = mix(base_col, hit_flash_color * 1.45, hit_flash);
+		out_alpha = clamp(tex.a * 1.15, 0.0, 1.0);
+	} else {
+		float ink_mask = smoothstep(0.18, 0.55, near_a);
+		float halo_mask = smoothstep(0.16, 0.60, outer_a) * (1.0 - ink_mask);
+
+		vec3 ink_col = vec3(0.025, 0.035, 0.06);
+		vec3 halo_col = rim_color.rgb;
+		float halo_alpha = 0.36;
+
+		if (shield_amount > 0.001) {
+			halo_col = mix(halo_col, vec3(0.24, 0.92, 1.0), 0.78);
+			halo_alpha = max(halo_alpha, 0.72 * shield_amount);
+		} else if (overload_amount > 0.001) {
+			halo_col = vec3(0.76, 0.42, 1.0);
+			halo_alpha = max(halo_alpha, 0.75 * overload_amount);
+		} else if (foil_active > 0.001) {
+			halo_col = mix(halo_col, vec3(1.0, 0.82, 0.30), 0.55);
+			halo_alpha = max(halo_alpha, 0.62);
+		}
+
+		float total_a = max(ink_mask * 0.94, halo_mask * halo_alpha);
+		vec3 border_col = mix(halo_col, ink_col, clamp(ink_mask * 1.3, 0.0, 1.0));
+		out_rgb = mix(border_col, hit_flash_color * 1.35, hit_flash);
+		out_alpha = total_a < 0.02 ? 0.0 : total_a;
 	}
 
-	// Pulsing emerald venom vignette (Blight).
-	vec3 blight_emit = vec3(0.0);
-	if (blight_amount > 0.001) {
-		float blight_pulse = 0.72 + 0.28 * sin(TIME * 4.2 + centered.y * 8.0);
-		float edge_vignette = smoothstep(-0.24, -0.045, d);
-		vec3 venom_col = vec3(0.24, 0.94, 0.32);
-		float v_mix = blight_amount * edge_vignette * blight_pulse;
-		body_col = mix(body_col, venom_col, clamp(v_mix * 0.68, 0.0, 0.78));
-		blight_emit = venom_col * v_mix * 0.95;
-	}
-
-	// Flickering rising molten orange-gold ember aura along inner bevel & bottom rim (PlasmaBurn).
-	vec3 burn_emit = vec3(0.0);
-	if (burn_amount > 0.001) {
-		float edge_band = smoothstep(-0.23, -0.045, d);
-		float bottom_bias = smoothstep(-0.22, 0.36, centered.y);
-		float flame_wave = 0.60 + 0.40 * sin(TIME * 10.5 - centered.y * 20.0 + centered.x * 11.0);
-		float ember_spark = smoothstep(0.62, 0.92, hash21(floor((centered + vec2(0.0, TIME * 0.45)) * 22.0)));
-		vec3 ember_col = mix(vec3(1.0, 0.42, 0.10), vec3(1.0, 0.80, 0.26), clamp(flame_wave * 0.65 + ember_spark * 0.45, 0.0, 1.0));
-		float b_strength = burn_amount * edge_band * (0.45 + 0.75 * bottom_bias) * (0.72 + 0.28 * flame_wave + ember_spark * 0.35);
-		body_col = mix(body_col, ember_col, clamp(b_strength * 0.62, 0.0, 0.80));
-		burn_emit = ember_col * b_strength * 1.35;
-	}
-
-	// Pulsing crimson rift-bleed veins along the inner rim (RiftBleed).
-	vec3 bleed_emit = vec3(0.0);
-	if (bleed_amount > 0.001) {
-		float angle = atan(centered.y, centered.x);
-		float vein_wave = pow(0.5 + 0.5 * sin(angle * 8.0 + sin(length(centered) * 16.0 - TIME * 3.5) * 1.6), 2.2);
-		float heartbeat = 0.65 + 0.35 * pow(max(0.0, sin(TIME * 5.2)), 2.0);
-		float rim_band = smoothstep(-0.21, -0.045, d);
-		vec3 bleed_col = vec3(0.95, 0.14, 0.28);
-		float r_strength = bleed_amount * rim_band * (0.45 + 0.75 * vein_wave) * heartbeat;
-		body_col = mix(body_col, bleed_col, clamp(r_strength * 0.68, 0.0, 0.82));
-		bleed_emit = bleed_col * r_strength * 1.25;
-	}
-
-	// Rapid crackling electric violet-cyan energy arcs pulsing around the hex frame (Overload).
-	vec3 overload_emit = vec3(0.0);
-	if (overload_amount > 0.001) {
-		float angle = atan(centered.y, centered.x);
-		float frame_band = smoothstep(0.036, 0.0, abs(d + 0.036));
-		float arc_a = abs(sin(angle * 13.0 + TIME * 24.0 + sin(TIME * 11.0) * 2.0));
-		float arc_b = abs(cos(angle * 7.0 - TIME * 19.0));
-		float crackle = smoothstep(0.45, 0.96, arc_a * arc_b + 0.25 * hash21(vec2(floor(angle * 6.0), floor(TIME * 22.0))));
-		vec3 overload_col = mix(vec3(0.76, 0.36, 1.0), vec3(0.32, 0.94, 1.0), crackle * 0.55);
-		float o_strength = overload_amount * frame_band * (0.40 + 0.95 * crackle);
-		body_col = mix(body_col, overload_col, clamp(o_strength * 0.72, 0.0, 0.85));
-		overload_emit = overload_col * o_strength * 1.85;
-	}
-
-	// Crystalline cyan shield energy ring inside the bevel.
-	vec3 shield_emit = vec3(0.0);
-	if (shield_amount > 0.001) {
-		float ring_dist = abs(d + 0.048);
-		float ring = smoothstep(0.018, 0.002, ring_dist);
-		float wave = 0.78 + 0.22 * sin(TIME * 5.0 - atan(centered.y, centered.x) * 6.0);
-		vec3 shield_col = vec3(0.22, 0.92, 1.0);
-		float s_strength = ring * shield_amount * wave;
-		body_col = mix(body_col, shield_col, clamp(s_strength * 0.8, 0.0, 0.9));
-		shield_emit = shield_col * s_strength * 2.1;
-	}
-
-	// Forged dark-iron metallic bevel border + rim color + gold foil shimmer for tiered/commander tokens.
-	float border_t = clamp((d + 0.036) / 0.036, 0.0, 1.0);
-	float inner_ridge = smoothstep(0.18, 0.0, abs(border_t - 0.14));
-	float outer_ridge = smoothstep(0.20, 0.0, abs(border_t - 0.86));
-	vec3 forged_iron = vec3(0.075, 0.09, 0.13);
-	vec3 bevel_col = mix(forged_iron, rim_color.rgb, 0.35 + 0.55 * (inner_ridge + outer_ridge));
-
-	float foil_active = max(tier_glow, is_commander > 0.5 ? 0.9 : 0.0);
-	vec3 gold_emit = vec3(0.0);
-	if (foil_active > 0.001) {
-		float diag = (UV.x * 1.25 + UV.y * 0.95) * 8.5 - TIME * 2.4;
-		float shimmer = pow(max(0.0, sin(diag)), 6.0);
-		float gold_band = smoothstep(0.25, 0.0, abs(border_t - 0.52)) + shimmer * 0.85;
-		vec3 gold_col = vec3(1.0, 0.82, 0.28);
-		bevel_col = mix(bevel_col, gold_col, clamp(foil_active * (0.42 + 0.55 * shimmer), 0.0, 0.95));
-		gold_emit = gold_col * foil_active * (0.22 + 0.65 * gold_band) * border_mask;
-	}
-
-	// Outer anti-aliased edge darkening so hex cuts cleanly against the 3D scene.
-	float edge_aa = smoothstep(0.0, -aa * 1.5, d);
-	vec3 final_albedo = mix(body_col, bevel_col, border_mask) * mix(0.6, 1.0, edge_aa);
-
-	// HDR Emission: rim glow, bioluminescent portrait highlights, status & shield accents.
-	vec3 rim_emit = rim_color.rgb * border_mask * (0.30 + 0.70 * (inner_ridge + outer_ridge));
-	vec3 inner_emit = inner_glow_color.rgb * inner_rim_band * inner_glow_color.a * 0.32;
-	vec3 portrait_emit = portrait * biolum_mask * (1.0 - border_mask) * 0.12;
-	vec3 frost_emit = vec3(0.32, 0.78, 1.0) * frozen_amount * border_mask * 0.45;
-	vec3 final_emit = rim_emit + inner_emit + portrait_emit + gold_emit + shield_emit + blight_emit + burn_emit + bleed_emit + overload_emit + frost_emit;
-
-	// Hit flash overrides albedo & boosts crisp white/gold emission.
-	final_albedo = mix(final_albedo, hit_flash_color, hit_flash);
-	final_emit = mix(final_emit, hit_flash_color * 2.4, hit_flash);
-
-	ALBEDO = final_albedo;
-	METALLIC = mix(0.04, 0.86, border_mask) * (1.0 - hit_flash * 0.8);
-	ROUGHNESS = mix(0.78, 0.24, border_mask);
-	EMISSION = final_emit;
+	ALBEDO = out_rgb;
+	ALPHA = out_alpha;
 }

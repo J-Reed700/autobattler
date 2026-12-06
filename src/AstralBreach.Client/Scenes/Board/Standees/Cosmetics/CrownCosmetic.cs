@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 internal sealed class CrownCosmetic
 {
     // Where over the standee the crown floats before it bobs: this high, and this far back.
-    private const float Height = 1.78f;
+    private const float Height = 1.88f;
     private const float Back = -0.36f;
 
     // How far the crown bobs and how fast, in radians a second.
@@ -24,8 +24,8 @@ internal sealed class CrownCosmetic
     {
         CrownShape shape = ShapeOf(style);
         root.AddChild(_pivot);
-        StandardMaterial3D primary = paint.PrimaryMetal(2.3f);
-        StandardMaterial3D secondary = paint.SecondaryMetal(2.0f);
+        StandardMaterial3D primary = paint.PrimaryMetal(1.15f);
+        StandardMaterial3D secondary = paint.SecondaryMetal(0.95f);
         switch (shape)
         {
             case CrownShape.Spires:

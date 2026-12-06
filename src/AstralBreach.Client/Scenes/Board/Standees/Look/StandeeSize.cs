@@ -2,7 +2,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 
 /// <summary>
 /// How big a standee stands, which its unit's <see cref="StandeeRank"/> picks: large units are largest, then legendary
-/// heroes, then apex units, then the rest. An apex unit's card rests and its head anchors as high as a plain unit's.
+/// heroes, then apex units, then the rest.
 /// </summary>
 /// <param name="PedestalScale">The pedestal's width, as a scale of its built size.</param>
 /// <param name="CardSize">The card's width and height.</param>
@@ -11,16 +11,13 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 /// <param name="HaloScale">The apex halo's width, as a scale of its built size, before it pulses.</param>
 internal sealed record StandeeSize(float PedestalScale, float CardSize, float CardRestHeight, float HeadHeight, float HaloScale)
 {
-    // The card's width and height at the plain size, which the hero and apex sizes scale up.
-    private const float PlainCard = 1.40f;
+    public static StandeeSize Plain { get; } = new(1.0f, 1.68f, 0.78f, 1.58f, 1.08f);
 
-    public static StandeeSize Plain { get; } = new(1.0f, PlainCard, 0.84f, 1.48f, 1.08f);
+    public static StandeeSize Apex { get; } = new(1.07f, 1.78f, 0.82f, 1.68f, 1.08f);
 
-    public static StandeeSize Apex { get; } = new(1.07f, PlainCard * 1.07f, 0.84f, 1.48f, 1.08f);
+    public static StandeeSize Hero { get; } = new(1.12f, 1.86f, 0.85f, 1.74f, 1.12f);
 
-    public static StandeeSize Hero { get; } = new(1.12f, PlainCard * 1.12f, 0.90f, 1.62f, 1.12f);
-
-    public static StandeeSize Large { get; } = new(1.18f, 1.68f, 0.94f, 1.76f, 1.18f);
+    public static StandeeSize Large { get; } = new(1.18f, 2.00f, 0.91f, 1.84f, 1.18f);
 
     public static StandeeSize Of(StandeeRank rank) =>
         rank.Large ? Large

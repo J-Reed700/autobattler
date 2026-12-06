@@ -47,6 +47,7 @@ public sealed class ArtLibrary
     private readonly Dictionary<string, BackdropTextures> _backdrops = new(StringComparer.Ordinal);
     private readonly BakedUnitArt _bakedUnitArt;
     private readonly Func<string, Texture2D> _renderUnitPortrait;
+    private readonly Func<string, Texture2D> _renderUnitCutout;
     private readonly Action<Texture2D, Texture2D> _attachStrip;
     private readonly Func<string, BackdropTextures> _renderBackdrop;
 
@@ -59,13 +60,36 @@ public sealed class ArtLibrary
         BakedUnitArt bakedUnitArt,
         Func<string, Texture2D>? renderUnitPortrait = null,
         Action<Texture2D, Texture2D>? attachStrip = null,
-        Func<string, BackdropTextures>? renderBackdrop = null)
+        Func<string, BackdropTextures>? renderBackdrop = null,
+        Func<string, Texture2D>? renderUnitCutout = null)
     {
         ArgumentNullException.ThrowIfNull(bakedUnitArt);
         _bakedUnitArt = bakedUnitArt;
         _renderUnitPortrait = renderUnitPortrait ?? RenderedPortrait;
+        _renderUnitCutout = renderUnitCutout ?? RenderedCutout;
         _attachStrip = attachStrip ?? ((portrait, strip) => portrait.SetMeta(StripMeta, strip));
         _renderBackdrop = renderBackdrop ?? RenderBackdropTextures;
+    }
+
+    /// <summary>Returns the cached transparent cutout sprite for a domain <see cref="UnitDefId"/> at <paramref name="stage"/>.</summary>
+    public Texture2D GetUnitCutout(UnitDefId unitDefId, PromotionStage stage) => GetUnitCutout(unitDefId.Value, stage);
+
+    /// <summary>
+    /// Returns the cached transparent cutout sprite for a raw unit definition id at <paramref name="stage"/>, with no
+    /// background disc, for 2.5D board standees. A blank id throws.
+    /// </summary>
+    public Texture2D GetUnitCutout(string unitDefId, PromotionStage stage)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(unitDefId);
+        string id = unitDefId.Trim();
+        int bakedTier = UnitForgeAssetPaths.TierNumber(stage);
+        string? bakedId = _bakedUnitArt.BakedId(id);
+        if (bakedId is null)
+        {
+            return GetOrGenerateTexture($"pixelforge:cutout:{id}", () => _renderUnitCutout(id));
+        }
+
+        return GetOrGenerateTexture($"unitforge:cutout:{bakedId}:t{bakedTier}", () => _bakedUnitArt.Cutout(bakedId, bakedTier));
     }
 
     /// <summary>Returns the cached portrait for a domain <see cref="UnitDefId"/> at its base stage.</summary>
@@ -184,6 +208,9 @@ public sealed class ArtLibrary
         portrait.SetMeta(StripMeta, PixelArtTexture.Mipmapped(UnitPortraitRenderer.RenderStrip(unitDefId), BannerUpscale));
         return portrait;
     }
+
+    private static Texture2D RenderedCutout(string unitDefId) =>
+        PixelArtTexture.Mipmapped(UnitPortraitRenderer.RenderSprite(unitDefId), PortraitUpscale);
 
     private static Texture2D MapEmblem(string key)
     {
