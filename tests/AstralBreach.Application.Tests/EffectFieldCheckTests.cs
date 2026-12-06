@@ -46,7 +46,11 @@ public sealed class EffectFieldCheckTests
     [InlineData(Part.Selector, """{ "kind": "hexLine", "side": "Enemies", "reach": 0 }""", "Reach", Range, "0")]
     // Each range an action's numbers must lie in, the execute threshold's bounds among them.
     [InlineData(Part.Action, """{ "kind": "applyStatus", "status": "Stasis", "stacks": 0 }""", "Stacks", Range, "0")]
+    [InlineData(Part.Action, """{ "kind": "drainMana", "amount": 0 }""", "Amount", Range, "0")]
     [InlineData(Part.Action, """{ "kind": "grantMana", "mana": 0 }""", "Mana", Range, "0")]
+    [InlineData(Part.Action, """{ "kind": "relocate", "strategy": "TargetHex" }""", "Destination", ContentProblemKind.MissingEffectField, "")]
+    [InlineData(Part.Action, """{ "kind": "relocate", "strategy": "DensestEnemyRow", "destination": """ + Here + " }", "Destination", Unknown, "destination")]
+    [InlineData(Part.Action, """{ "kind": "relocate", "strategy": "sideways" }""", "Strategy", WrongType, "\"sideways\"")]
     [InlineData(Part.Action, """{ "kind": "execute", "healthThreshold": -0.1 }""", "HealthThreshold", Range, "-0.1")]
     [InlineData(Part.Action, """{ "kind": "execute", "healthThreshold": 1.5 }""", "HealthThreshold", Range, "1.5")]
     [InlineData(Part.Action, """{ "kind": "burstBlight", "damagePerStack": 0, "damageType": "Flux" }""", "DamagePerStack", Range, "0")]
@@ -100,11 +104,11 @@ public sealed class EffectFieldCheckTests
     // Empty lists, where a list must hold something.
     [InlineData(Part.Step, """{ "kind": "targeted", "targets": { "kind": "self" }, "actions": [] }""", "Actions", TooFew, NoneOfOne)]
     [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": [] }, "distance": 1 }""", "Toward.FirstOf", TooFew, NoneOfOne)]
-    // The fallback hex must lie on the battlefield, 7 columns by 6 rows.
+    // The fallback hex must lie within the largest supported battlefield layout (9 columns by 7 rows).
     [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": -1, "row": 0 } }, "distance": 1 }""", "Toward.Fallback.Col", Range, "-1")]
-    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 7, "row": 0 } }, "distance": 1 }""", "Toward.Fallback.Col", Range, "7")]
+    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 9, "row": 0 } }, "distance": 1 }""", "Toward.Fallback.Col", Range, "9")]
     [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 0, "row": -1 } }, "distance": 1 }""", "Toward.Fallback.Row", Range, "-1")]
-    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 0, "row": 6 } }, "distance": 1 }""", "Toward.Fallback.Row", Range, "6")]
+    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 0, "row": 7 } }, "distance": 1 }""", "Toward.Fallback.Row", Range, "7")]
     // Empty text names nothing: a kind or a unit ID that is empty or only spaces.
     [InlineData(Part.Step, """{ "kind": "" }""", "Kind", Range, "\"\"")]
     [InlineData(Part.Amount, """{ "kind": "  ", "value": 1 }""", "Kind", Range, "\"  \"")]

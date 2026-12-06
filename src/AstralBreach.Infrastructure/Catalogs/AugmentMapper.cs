@@ -47,12 +47,18 @@ internal static class AugmentMapper
             kind,
             fields.Stated(nameof(augment.Priority), augment.Priority),
             fields.Stated(nameof(augment.Scope), augment.Scope),
-            effects.ReadSteps(augment.Effects, fields.At(nameof(augment.Effects)), minCount: 1));
+            effects.ReadSteps(augment.Effects, fields.At(nameof(augment.Effects)), minCount: 1),
+            AfterActivations: augment.AfterActivations ?? 1,
+            FireOnce: augment.FireOnce);
     }
 
     private static void ReportReactionWithoutEvent(AugmentDto augment, EntryFields fields, EffectJsonReader effects)
     {
-        if (augment.Effects.ValueKind == JsonValueKind.Undefined && augment.Priority is null && augment.Scope is null)
+        if (augment.Effects.ValueKind == JsonValueKind.Undefined &&
+            augment.Priority is null &&
+            augment.Scope is null &&
+            augment.AfterActivations is null &&
+            !augment.FireOnce)
         {
             return;
         }
@@ -110,6 +116,8 @@ internal static class AugmentMapper
         public string? EventKind { get; init; }
         public TriggerPriority? Priority { get; init; }
         public TriggerScope? Scope { get; init; }
+        public int? AfterActivations { get; init; }
+        public bool FireOnce { get; init; }
 
         [JsonConverter(typeof(EffectJsonConverter))]
         public JsonElement Effects { get; init; }

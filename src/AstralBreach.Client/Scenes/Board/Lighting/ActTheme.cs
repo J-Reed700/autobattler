@@ -39,6 +39,15 @@ internal sealed record ActTheme(
         BoardPalette.SanctumLeftRunes,
         BoardPalette.SanctumRightRunes);
 
+    /// <summary>Act 4: Mythic Breach.</summary>
+    public static readonly ActTheme MythicBreach = new(
+        new SkyPalette(BoardPalette.MythicSkyIndigo, BoardPalette.MythicSkyViolet, BoardPalette.MythicSkyCyan),
+        BoardPalette.MythicKey,
+        BoardPalette.MythicPlayerRim,
+        BoardPalette.MythicEnemyRim,
+        BoardPalette.MythicLeftRunes,
+        BoardPalette.MythicRightRunes);
+
     /// <summary>The theme of act <paramref name="actNumber"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="actNumber"/> is not an act of a run.</exception>
     public static ActTheme For(int actNumber) => actNumber switch
@@ -46,6 +55,7 @@ internal sealed record ActTheme(
         1 => AstralPerimeter,
         2 => SunkenForgeSpire,
         3 => SingularitySanctum,
+        4 => MythicBreach,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, "No act of a run has this number.")
     };
 }

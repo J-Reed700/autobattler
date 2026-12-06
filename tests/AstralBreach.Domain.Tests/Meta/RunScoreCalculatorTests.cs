@@ -76,7 +76,7 @@ public sealed class RunScoreCalculatorTests
         Assert.Equal((18, 18 * RunScoreTuning.PointsPerFloorCleared), (lines[RunScoreLineKind.FloorsCleared].Count, lines[RunScoreLineKind.FloorsCleared].Points));
         Assert.Equal((10, 10 * RunScoreTuning.PointsPerBattleWon), (lines[RunScoreLineKind.BattlesWon].Count, lines[RunScoreLineKind.BattlesWon].Points));
         Assert.Equal((2, 2 * RunScoreTuning.PointsPerEliteDefeated), (lines[RunScoreLineKind.ElitesDefeated].Count, lines[RunScoreLineKind.ElitesDefeated].Points));
-        Assert.Equal((RunActs.Total, RunActs.Total * RunScoreTuning.PointsPerBossDefeated), (lines[RunScoreLineKind.BossesDefeated].Count, lines[RunScoreLineKind.BossesDefeated].Points));
+        Assert.Equal((RunActs.StandardFinal, RunActs.StandardFinal * RunScoreTuning.PointsPerBossDefeated), (lines[RunScoreLineKind.BossesDefeated].Count, lines[RunScoreLineKind.BossesDefeated].Points));
         Assert.Equal((1, RunScoreTuning.VictoryBonus), (lines[RunScoreLineKind.VictoryClear].Count, lines[RunScoreLineKind.VictoryClear].Points));
         Assert.Equal(75, lines[RunScoreLineKind.HullIntegrity].Count);
         Assert.Equal((2, 2 * RunScoreTuning.PointsPerRelic), (lines[RunScoreLineKind.RelicHoard].Count, lines[RunScoreLineKind.RelicHoard].Points));
@@ -144,6 +144,18 @@ public sealed class RunScoreCalculatorTests
         Assert.DoesNotContain(breakdown.Lines, static l => l.Kind == RunScoreLineKind.HullIntegrity);
         Assert.Equal(1, breakdown.Lines.Single(static l => l.Kind == RunScoreLineKind.BossesDefeated).Count);
         Assert.Empty(breakdown.Feats);
+    }
+
+    [Fact]
+    public void CountsStandardExtractionAsThreeBossesAndMythicClearAsFour()
+    {
+        var act3Win = new RunOutcome(Victory: true, ActReached: RunActs.StandardFinal, BattlesWon: 10, ElitesDefeated: 2, FloorsCleared: 36);
+        var act4Win = new RunOutcome(Victory: true, ActReached: RunActs.Total, BattlesWon: 12, ElitesDefeated: 3, FloorsCleared: 39);
+        var act4Loss = new RunOutcome(Victory: false, ActReached: RunActs.Total, BattlesWon: 11, ElitesDefeated: 3, FloorsCleared: 38);
+
+        Assert.Equal(RunActs.StandardFinal, RunScoreCalculator.BossesDefeated(act3Win));
+        Assert.Equal(RunActs.Total, RunScoreCalculator.BossesDefeated(act4Win));
+        Assert.Equal(RunActs.StandardFinal, RunScoreCalculator.BossesDefeated(act4Loss));
     }
 
     [Theory]

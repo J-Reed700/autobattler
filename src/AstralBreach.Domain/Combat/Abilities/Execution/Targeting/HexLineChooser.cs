@@ -28,9 +28,13 @@ internal sealed class HexLineChooser : TargetChooser<HexLineSelector>
 
     private static IEnumerable<Unit> Along(StepRun run, HexCoord from, HexCoord to, int reach, Faction faction)
     {
+        var seen = new HashSet<UnitId>();
+        UnitId? sourceId = run.Context.SourceId;
         foreach (HexCoord hex in from.GetLineTo(to).Where(hex => hex != from && from.DistanceTo(hex) <= reach))
         {
             if (run.Battle.Grid.GetOccupant(hex) is UnitId id &&
+                id != sourceId &&
+                seen.Add(id) &&
                 run.Battle.GetUnit(id) is { IsAlive: true } unit && unit.Faction == faction)
             {
                 yield return unit;

@@ -46,4 +46,20 @@ internal static class ActTransitions
             ? RunChange.To(state with { Position = RunPosition.StartOf(nextActMap) })
             : RunChange.Refused(RunOperationError.InvalidNextAct);
     }
+
+    /// <summary>
+    /// Extracts at the Breach Threshold (after completing <see cref="RunActs.StandardFinal"/>) to claim a standard
+    /// victory, preserving the boss's cosmetic drop. Refuses outside an act transition or on acts that don't allow extraction.
+    /// </summary>
+    public static RunChange Extract(RunState state)
+    {
+        if (state.Position.Room is not ActTransitionRoom { Transition: var transition })
+        {
+            return RunChange.Refused(RunOperationError.NoActTransition);
+        }
+
+        return transition.CanExtract
+            ? RunChange.To(state.In(new VictoryRoom(transition.CosmeticReward, IsMythicVictory: false)))
+            : RunChange.Refused(RunOperationError.ExtractionNotAllowed);
+    }
 }

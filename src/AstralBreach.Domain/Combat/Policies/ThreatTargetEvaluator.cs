@@ -49,7 +49,7 @@ internal static class ThreatTargetEvaluator
         foreach (PositionedUnit candidate in eligible)
         {
             double eff = EffectiveThreat(actor, candidate, threat);
-            int dist = actor.Pos.DistanceTo(candidate.Pos);
+            int dist = actor.DistanceTo(candidate);
             if (eff > bestEff + ThreatTuning.ThreatTieEpsilon ||
                 (Math.Abs(eff - bestEff) <= ThreatTuning.ThreatTieEpsilon &&
                  (dist < bestDist || (dist == bestDist && candidate.Unit.Id < best!.Value.Unit.Id))))
@@ -99,7 +99,7 @@ internal static class ThreatTargetEvaluator
             return 0.0;
         }
 
-        int dist = actor.Pos.DistanceTo(candidate.Pos);
+        int dist = actor.DistanceTo(candidate);
         int range = actor.Unit.Stats.Range;
         double proximityScale = dist <= range
             ? 1.0

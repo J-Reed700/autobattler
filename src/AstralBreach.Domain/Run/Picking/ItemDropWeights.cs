@@ -15,7 +15,7 @@ internal static class ItemDropWeights
         ? HighRarityWeight(rarity, draw.ActNumber) + (draw.BoostsMythic && rarity == ItemRarity.Mythic ? MythicBoost : 0)
         : Act1Weight(rarity);
 
-    /// <summary>A high-rarity draw's weights by act: a mythic's grows each act and a rare's eases in act 3, so later draws lean mythic.</summary>
+    /// <summary>A high-rarity draw's weights by act: a mythic's grows each act and a rare's eases in later acts, so deeper draws lean mythic.</summary>
     private static int HighRarityWeight(ItemRarity rarity, int actNumber) => rarity switch
     {
         ItemRarity.Mythic => actNumber switch
@@ -23,15 +23,17 @@ internal static class ItemDropWeights
             1 => 3,
             2 => 5,
             3 => 7,
+            4 => 10,
             _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights.")
         },
         ItemRarity.Rare => actNumber switch
         {
             1 or 2 => 5,
             3 => 4,
+            4 => 3,
             _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights.")
         },
-        ItemRarity.Common => actNumber is 1 or 2 or 3
+        ItemRarity.Common => actNumber is 1 or 2 or 3 or 4
             ? 1
             : throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights."),
         _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown item rarity.")

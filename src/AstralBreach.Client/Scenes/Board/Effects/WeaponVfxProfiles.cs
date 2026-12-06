@@ -40,7 +40,17 @@ internal static class WeaponVfxProfiles
             "neutral_scrap_brawler",
             "neutral_flux_mechanic",
             "neutral_void_ronin",
-            "neutral_tactician_standard"
+            "neutral_tactician_standard",
+            "neutral_bastion_sentinel",
+            "neutral_field_medic",
+            "neutral_shred_sapper",
+            "neutral_drill_sergeant",
+            "neutral_mana_siphon_adept",
+            "neutral_siege_ballista",
+            "neutral_aether_duelist",
+            "neutral_astral_paragon",
+            "aegis_bastion_cleric",
+            "aegis_solaris_colossus"
         ]),
         (WeaponVfxProfile.Forge,
         [
@@ -66,7 +76,19 @@ internal static class WeaponVfxProfiles
             "enemy_scrap_mender_drone",
             "enemy_forge_tesla_pylon",
             "enemy_slag_casting_furnace",
-            "enemy_slag_cinder_drone"
+            "enemy_slag_cinder_drone",
+            "forge_slag_artificer",
+            "forge_starfire_behemoth",
+            "boss_sol_maw",
+            "mythic_clutch_egg",
+            "mythic_ember_whelp",
+            "mythic_dragonspawn",
+            "mythic_wyrmkin",
+            "enemy_ironclad_bulwark",
+            "enemy_ironclad_welder",
+            "enemy_ironclad_ram",
+            "enemy_ironclad_mortar",
+            "enemy_ironclad_centurion"
         ]),
         (WeaponVfxProfile.Eclipse,
         [
@@ -86,7 +108,9 @@ internal static class WeaponVfxProfiles
             "eclipse_twin_moon_totem",
             "eclipse_helios_prism",
             "enemy_eclipse_dawn_oracle",
-            "enemy_eclipse_penumbra_sentinel"
+            "enemy_eclipse_penumbra_sentinel",
+            "eclipse_penumbra_lancer",
+            "eclipse_celestial_seraph"
         ]),
         (WeaponVfxProfile.Kinetic,
         [
@@ -106,7 +130,9 @@ internal static class WeaponVfxProfiles
             "kinetic_slipstream_beacon",
             "enemy_kinetic_mortar",
             "enemy_kinetic_railgun_sniper",
-            "boss_kinetic_dreadnought"
+            "boss_kinetic_dreadnought",
+            "kinetic_shock_lancer",
+            "kinetic_orbital_vanguard"
         ]),
         (WeaponVfxProfile.OssuaryBio,
         [
@@ -123,7 +149,14 @@ internal static class WeaponVfxProfiles
             "ossuary_brood_hive",
             "enemy_blight_hive_totem",
             "enemy_chitin_scuttler",
-            "boss_chitin_brood_queen"
+            "boss_chitin_brood_queen",
+            "ossuary_rot_alchemist",
+            "ossuary_plague_tyrant",
+            "enemy_brood_spark",
+            "enemy_brood_conduit",
+            "enemy_brood_mantis",
+            "enemy_brood_matron",
+            "enemy_brood_overmind"
         ]),
         (WeaponVfxProfile.BlightBio,
         [
@@ -133,7 +166,17 @@ internal static class WeaponVfxProfiles
             "nanite_wisp",
             "void_leech",
             "enemy_blight_spitter",
-            "enemy_plague_reaper"
+            "enemy_plague_reaper",
+            "boss_malakor",
+            "mythic_risen_ghoul",
+            "mythic_ritual_acolyte",
+            "mythic_blight_cultist",
+            "mythic_flesh_abomination",
+            "enemy_blight_acolyte",
+            "enemy_blight_stalker",
+            "enemy_blight_censor",
+            "enemy_blight_harbinger",
+            "enemy_blight_archon"
         ]),
         (WeaponVfxProfile.Chrono,
         [
@@ -153,7 +196,14 @@ internal static class WeaponVfxProfiles
             "chrono_dilation_spire",
             "enemy_chrono_stasis_weaver",
             "enemy_chrono_temporal_acolyte",
-            "enemy_chrono_slip_stalker"
+            "enemy_chrono_slip_stalker",
+            "chrono_rift_warden",
+            "chrono_aeon_sentinel",
+            "enemy_vector_skirmisher",
+            "enemy_vector_blinker",
+            "enemy_vector_lancer",
+            "enemy_vector_sniper",
+            "enemy_vector_executioner"
         ]),
         (WeaponVfxProfile.EnemyBeam,
         [
@@ -168,7 +218,11 @@ internal static class WeaponVfxProfiles
             "enemy_hardlight_arc_sentinel",
             "enemy_singularity_bulwark",
             "enemy_horizon_gravity_obelisk",
-            "enemy_horizon_rift_weaver"
+            "enemy_horizon_rift_weaver",
+            "mythic_deep_caller",
+            "enemy_null_warden",
+            "enemy_null_siphon",
+            "enemy_null_inquisitor"
         ]),
         (WeaponVfxProfile.EnemyNeedle,
         [
@@ -177,13 +231,18 @@ internal static class WeaponVfxProfiles
             "enemy_swarm_mite",
             "enemy_rift_phantom",
             "enemy_rift_ravager",
-            "enemy_horizon_void_wisp"
+            "enemy_horizon_void_wisp",
+            "mythic_abyssal_tendril",
+            "mythic_tide_spawn",
+            "enemy_null_zealot",
+            "enemy_null_reaver"
         ]),
         (WeaponVfxProfile.BossBeam,
         [
             "obsidian_warden",
             "singularity_core",
-            "boss_void_harvester"
+            "boss_void_harvester",
+            "boss_charybdis"
         ])
     );
 

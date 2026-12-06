@@ -69,6 +69,36 @@ internal static class BossPhaseTaunts
             [
                 "SOUL ECLIPSE! NO MORE ESCAPE — DIE BY THE SCYTHE!",
                 "Every drop spills into the rift. Your Commander falls last!"
+            ],
+            [("boss_sol_maw", 2)] =
+            [
+                "WINGS WIDE! Scatter their ranks and wake the brood clutch!",
+                "Back off my scales! Hatchlings, feast on the scorched!"
+            ],
+            [("boss_sol_maw", 3)] =
+            [
+                "SOLAR CATACLYSM! THE ENTIRE BREACH BURNS WITH ME!",
+                "No shelter, no shade — turn their Commander to cinder!"
+            ],
+            [("boss_malakor", 2)] =
+            [
+                "Phylactery ward raised! Acolytes, seal the altar and break the weak!",
+                "Strike my ward all you want — the ritual is already complete."
+            ],
+            [("boss_malakor", 3)] =
+            [
+                "MASS NECROMANCY! RISE FROM THE ASH AND DROWN THEIR CASTERS!",
+                "Every corpse on this field belongs to the Arch-Lich now!"
+            ],
+            [("boss_charybdis", 2)] =
+            [
+                "Undertow rising! Drag their casters down and let the tendrils feast!",
+                "The trench splits open — nowhere on this grid stays dry!"
+            ],
+            [("boss_charybdis", 3)] =
+            [
+                "ABYSSAL SUBMERGE! I RISE RIGHT BENEATH YOUR FORMATION!",
+                "The deep swallows your line whole — sink into the void!"
             ]
         }.ToFrozenDictionary(new PhaseKeyComparer());
 

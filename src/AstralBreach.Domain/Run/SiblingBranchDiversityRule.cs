@@ -15,9 +15,12 @@ public sealed class SiblingBranchDiversityRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
+        int lastCheckedFloor = RunActs.IsMythicBreach(map.ActNumber)
+            ? ActMapLayout.MythicVanguardFloor - 1
+            : ActMapLayout.PreBossForgeFloor - 1;
         foreach (MapNode parent in map.Nodes)
         {
-            if (parent.NextNodeIds.Count >= 2 && parent.Placement.Floor < ActMapLayout.PreBossForgeFloor - 1)
+            if (parent.NextNodeIds.Count >= 2 && parent.Placement.Floor < lastCheckedFloor)
             {
                 CheckBranch(map, parent, violations);
             }

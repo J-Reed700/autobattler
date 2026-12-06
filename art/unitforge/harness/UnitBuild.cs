@@ -37,6 +37,9 @@ public sealed class UnitBuild
 
     public float Scale { get; private set; } = 1f;
 
+    /// <summary>The native token width and height in pixels (256 by default, 512 for Colossal bosses).</summary>
+    public int TokenSize { get; private set; } = TokenFraming.Size;
+
     public Rgb Energy { get; private set; }
 
     public Rgb Backdrop { get; private set; }
@@ -139,6 +142,13 @@ public sealed class UnitBuild
     public UnitBuild Scaled(float scale)
     {
         Scale = scale;
+        return this;
+    }
+
+    /// <summary>Marks this unit as a Colossal boss rendered natively at <see cref="TokenFraming.ColossalSize"/> (512×512).</summary>
+    public UnitBuild Colossal()
+    {
+        TokenSize = TokenFraming.ColossalSize;
         return this;
     }
 

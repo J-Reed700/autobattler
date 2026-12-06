@@ -8,4 +8,5 @@ internal sealed record MapScenario(
     string Name,
     IReadOnlyList<EncounterDefinition> Encounters,
     IReadOnlyList<AnomalyEventDefinition> Events,
+    ImmutableArray<int> Acts,
     ImmutableArray<ulong> Seeds);

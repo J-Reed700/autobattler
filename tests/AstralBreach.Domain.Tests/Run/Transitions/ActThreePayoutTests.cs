@@ -26,12 +26,20 @@ public sealed class ActThreePayoutTests
     }
 
     [Fact]
-    public void AnActThreeBossVictoryWinsTheRun()
+    public void AnActThreeBossVictoryOpensTheBreachThresholdAndAllowsExtractionToVictory()
     {
         PlayEliteThroughTheBoss();
 
+        Assert.Equal(RunPhase.ActTransition, _run.Phase);
+        Assert.NotNull(_run.PendingActTransition);
+        Assert.Equal(3, _run.PendingActTransition!.CompletedActNumber);
+        Assert.Equal(4, _run.PendingActTransition.NextActNumber);
+        Assert.True(_run.PendingActTransition.CanExtract);
+
+        Assert.Equal(RunOperationError.None, _run.ExtractFromBreachThreshold());
         Assert.Equal(RunPhase.Victory, _run.Phase);
         Assert.Null(_run.PendingActTransition);
+        Assert.False(_run.IsMythicVictory);
     }
 
     [Fact]

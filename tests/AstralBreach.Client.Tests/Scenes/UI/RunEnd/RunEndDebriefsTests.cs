@@ -2,6 +2,7 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.RunEnd;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.RunEnd;
 
@@ -20,7 +21,7 @@ public sealed class RunEndDebriefsTests
             new RunEndDebriefModel(
                 true,
                 "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE",
-                $"Commander {_runs.Content.Commander.Name} completed all 3 sectors at Breach Depth 0 (Standard Breach), " +
+                $"Commander {_runs.Content.Commander.Name} completed all {RunActs.Total} sectors at Breach Depth 0 (Standard Breach), " +
                 "surviving with 60/75 HP across 7 engagements and 2 elite eliminations.",
                 BreachDepthText.ActiveModifiers(depth)),
             debrief);
@@ -54,7 +55,7 @@ public sealed class RunEndDebriefsTests
     {
         RunEndDebriefModel debrief = RunEndDebriefs.PostMortem(_runs.Ended(RunPhase.Defeat, 2), fatalSummary, []);
 
-        Assert.Equal("Commander fell during Act 2 of 3. Telemetry archive sealed.", debrief.Summary);
+        Assert.Equal($"Commander fell during Act 2 of {RunActs.Total}. Telemetry archive sealed.", debrief.Summary);
         Assert.Null(debrief.Events);
     }
 

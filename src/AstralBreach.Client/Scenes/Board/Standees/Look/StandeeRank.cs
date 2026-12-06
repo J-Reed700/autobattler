@@ -4,11 +4,15 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 
 /// <summary>
-/// Where a standee's unit ranks, which picks how big it stands and how it glows: large for a commander or boss, a
-/// legendary hero or not, and its promotion stage, a veteran's from the Veteran stage and an apex unit's from Apex.
+/// Where a standee's unit ranks, which picks how big it stands and how it glows: colossal for multi-hex bosses, large
+/// for a commander or boss, a legendary hero or not, and its promotion stage, a veteran's from the Veteran stage and an
+/// apex unit's from Apex.
 /// </summary>
-internal readonly record struct StandeeRank(bool Large, bool Hero, PromotionStage Stage)
+internal readonly record struct StandeeRank(bool Large, bool Hero, PromotionStage Stage, UnitFootprint Footprint)
 {
+    /// <summary>True when the unit occupies more than one board hex.</summary>
+    public bool Colossal => Footprint != UnitFootprint.Single;
+
     /// <summary>True from the Veteran stage.</summary>
     public bool Veteran => Stage.IsPromoted();
 
@@ -18,5 +22,6 @@ internal readonly record struct StandeeRank(bool Large, bool Hero, PromotionStag
     public static StandeeRank Of(UnitSnapshot unit) => new(
         unit.Profile.UnitClass is UnitClass.Commander or UnitClass.Boss,
         unit.Profile.IsLegendaryHero,
-        unit.Loadout.Stage);
+        unit.Loadout.Stage,
+        unit.Footprint);
 }

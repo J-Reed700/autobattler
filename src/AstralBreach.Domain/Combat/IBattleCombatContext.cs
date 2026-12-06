@@ -60,5 +60,7 @@ public interface IBattleCombatContext
         StatusType? collisionStatus = null,
         int collisionStatusStacks = 0);
     bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance);
+    bool DespawnUnit(UnitId targetId);
+    bool TryRelocateUnit(UnitId targetId, RelocateStrategy strategy, HexCoord? destination = null);
     void ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus);
 }

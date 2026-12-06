@@ -21,13 +21,14 @@ internal static class TrialEncounters
     public static BattleEncounterSetup AtTierFloor(EncounterDefinition encounter, int breachDepth)
     {
         ArgumentNullException.ThrowIfNull(encounter);
-        return BattleEncounterSetup.AtFloor(encounter, TierFloor(encounter.Tier), breachDepth);
+        return BattleEncounterSetup.AtFloor(encounter, TierFloor(encounter.ActNumber, encounter.Tier), breachDepth);
     }
 
-    private static int TierFloor(EncounterTier tier) => tier switch
+    private static int TierFloor(int actNumber, EncounterTier tier) => tier switch
     {
-        EncounterTier.Boss => ActMapLayout.BossFloor,
-        EncounterTier.Elite => EliteFloor,
-        _ => SkirmishFloor
+        EncounterTier.Boss => ActMapLayout.ForAct(actNumber).BossFloor,
+        EncounterTier.Elite => RunActs.IsMythicBreach(actNumber) ? ActMapLayout.MythicVanguardFloor : EliteFloor,
+        EncounterTier.Skirmish => SkirmishFloor,
+        _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Unknown encounter tier.")
     };
 }

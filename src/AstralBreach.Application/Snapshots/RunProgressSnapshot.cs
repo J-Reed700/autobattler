@@ -11,4 +11,5 @@ public sealed record RunProgressSnapshot(
     int FloorsCleared,
     int BattlesWon,
     int ElitesDefeated,
-    RoomOutcomeSnapshot? LastOutcome);
+    RoomOutcomeSnapshot? LastOutcome,
+    bool IsMythicVictory);

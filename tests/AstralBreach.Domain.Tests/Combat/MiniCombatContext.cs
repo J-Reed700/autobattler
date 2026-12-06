@@ -176,6 +176,29 @@ internal sealed class MiniCombatContext : IBattleCombatContext
 
     public bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => throw MovesNoUnits();
 
+    public bool DespawnUnit(UnitId targetId)
+    {
+        Unit target = GetUnit(targetId);
+        if (!target.IsAlive)
+        {
+            return false;
+        }
+
+        target.MarkDespawned();
+        _grid.Remove(targetId);
+        return true;
+    }
+
+    public bool TryRelocateUnit(UnitId targetId, RelocateStrategy strategy, HexCoord? destination = null)
+    {
+        if (strategy == RelocateStrategy.TargetHex && destination.HasValue)
+        {
+            return _grid.TryMove(targetId, destination.Value);
+        }
+
+        return false;
+    }
+
     public void ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus) =>
         throw new NotSupportedException("MiniCombatContext forges no constructs.");
 

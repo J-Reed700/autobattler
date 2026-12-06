@@ -1,5 +1,4 @@
 using AstralBreach.Client.Scenes.Board;
-using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -40,7 +39,7 @@ internal sealed class BoardPointer
         Camera3D camera = _board.FindChild(CameraName, recursive: true, owned: false) as Camera3D
             ?? throw new InvalidOperationException($"The board has no {CameraName} to aim the pointer with.");
         Vector2 viewportSize = camera.GetViewport().GetVisibleRect().Size;
-        Vector2 onCamera = camera.UnprojectPosition(BoardGeometry.HexToWorld3D(hex));
+        Vector2 onCamera = camera.UnprojectPosition(_board.Space.HexToWorld3D(hex));
         return _board.GlobalPosition + (onCamera * (_board.Size / viewportSize));
     }
 

@@ -23,10 +23,11 @@ internal static class BossVictory
         // A boss victory resets the rare-card pity timer.
         RunState paid = state.Earning(salvage) with { Offers = state.Offers.WithPityReset() };
         (RunState stepped, DeterministicRng rng) = paid.Step(TransitionSalt);
-        bool lastAct = !RunActs.HasNext(actNumber);
-        CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic: lastAct, isBoss: true);
+        bool lastAct = RunActs.IsLast(actNumber);
+        bool preferMythic = RunActs.CanWinIn(actNumber);
+        CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic, isBoss: true);
         return lastAct
-            ? stepped.In(new VictoryRoom(cosmetic))
+            ? stepped.In(new VictoryRoom(cosmetic, IsMythicVictory: true))
             : TowardsNextAct(stepped, content, rng, salvage, cosmetic);
     }
 

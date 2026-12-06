@@ -62,6 +62,24 @@ internal static class BossTaunts
             "Step back all you like. The sweep brings you to me.",
             "Every blade-mark bleeds the rift. Nothing leaves whole.",
             "Friend or foe, every soul that falls feeds the harvest."
+        ],
+        ["boss_sol_maw"] =
+        [
+            "A star died to kindle my throat. Step closer and turn to ash.",
+            "My scales remember the first furnace. Your armor will melt in seconds.",
+            "You descended into the Breach to warm my clutch. Kneel and burn."
+        ],
+        ["boss_malakor"] =
+        [
+            "Your dead already answer to my bell. Stand still while I claim the rest.",
+            "Flesh is an insult to bone. Let the Ossuary correct you.",
+            "Every fallen champion becomes another servant at my altar."
+        ],
+        ["boss_charybdis"] =
+        [
+            "The tide pulls inward. Nothing that sinks into the abyss climbs back.",
+            "Feel the pressure? Your formation is already cracking beneath the trench.",
+            "Swim against the undertow if you like. Every lane feeds the maw."
         ]
     }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
