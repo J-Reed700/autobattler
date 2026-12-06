@@ -114,7 +114,9 @@ internal sealed class LeaderboardState
         }
 
         RunHistorySnapshot? recent = Meta.RecentRuns.FirstOrDefault(run => run.Settings.RunId == runId);
-        return recent is not null ? (recent, null) : null;
+        return recent is not null
+            ? (recent, null)
+            : throw new InvalidOperationException($"Selected run '{runId}' was not found in the leaderboard or recent runs.");
     }
 
     private void EnsureValidSelection()

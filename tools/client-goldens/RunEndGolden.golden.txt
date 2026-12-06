@@ -3174,6 +3174,16 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   text = "Expedition signal lost in Act 1 of 3. Telemetry archive sealed."
   horizontal_alignment = 1
   autowrap_mode = 3
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 36.0000)
+  size = (696.0000, 16.0000)
+  minimum_size = (1.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
+  theme_override_font_sizes/font_size = 11
+  text = "AEGIS DIRECTORATE  ·  HP 0/98  ·  D0 STANDARD BREACH  ·  0 ELITES SLAIN"
+  autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 209.0000)
   size = (806.0000, 67.0000)
@@ -3213,7 +3223,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 18
-  text = "864"
+  text = "569"
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~ Label visible
   position = (179.0000, 4.0000)
@@ -3283,6 +3293,16 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 18.0000)
   size = (227.0000, 27.0000)
+  minimum_size = (12.0000, 27.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 20
+  text = "0"
+  horizontal_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (226.0000, 27.0000)
   minimum_size = (12.0000, 27.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -3365,6 +3385,16 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/font_size = 14
   text = "Expedition signal lost in Act 3 of 3. Telemetry archive sealed."
   horizontal_alignment = 1
+  autowrap_mode = 3
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 36.0000)
+  size = (696.0000, 16.0000)
+  minimum_size = (1.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
+  theme_override_font_sizes/font_size = 11
+  text = "AEGIS DIRECTORATE  ·  HP 0/98  ·  D0 STANDARD BREACH  ·  1 ELITES SLAIN"
   autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 209.0000)
@@ -3481,6 +3511,16 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "24"
+  horizontal_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (226.0000, 27.0000)
+  minimum_size = (12.0000, 27.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 20
+  text = "7"
   horizontal_alignment = 1
 == checkpoint 20 at frame 21: made: no relic recovered
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -5809,7 +5849,7 @@ gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~
 -- checkpoint 31 at frame 32: #fc81d593c2282a19 over 132 blocks
-event OpenLeaderboardRequested(golden-runend-vaelis-loss)
+event OpenLeaderboardRequested(run-0000000000000007-vaelis-c3000000000040008000000000000001)
 == checkpoint 32 at frame 33: LEADERBOARD: asks GameApp to open the Breach Leaderboard on this run
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)

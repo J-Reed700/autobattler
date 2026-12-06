@@ -45,7 +45,7 @@ internal static class LeaderboardRowMapper
                 BreachDepthText.Badge(run.Settings.BreachDepth),
                 BattleModeText.Badge(run.Settings.Mode),
                 run.Outcome.Victory,
-                run.Outcome.Victory ? "WIN" : "LOSS",
+                RunScoreText.OutcomeShort(run.Outcome.Victory),
                 string.Create(CultureInfo.InvariantCulture, $"{run.Outcome.BattlesWon}W/{run.Outcome.ElitesDefeated}E")));
     }
 }

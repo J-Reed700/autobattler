@@ -1,5 +1,4 @@
 using System.Globalization;
-using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
@@ -18,17 +17,19 @@ internal static class RunEndMapper
     public const string BreachBackdropKey = "bg_astral_breach";
 
     /// <summary>
-    /// What the run end shows of <paramref name="run"/>. A lost run's post-mortem shows <paramref name="fatalSummary"/>
-    /// (null when no killing blow was recorded) and the last entries of <paramref name="fatalLog"/>.
+    /// What the run end shows of <paramref name="run"/> and its recorded <paramref name="standing"/>. A lost run's
+    /// post-mortem shows <paramref name="fatalSummary"/> (null when no killing blow was recorded) and the last entries of
+    /// <paramref name="fatalLog"/>.
     /// </summary>
     public static RunEndModel Map(
         RunSnapshot run,
         string? fatalSummary,
         IReadOnlyList<string> fatalLog,
-        int? leaderboardRank)
+        RunStandingSnapshot standing)
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(fatalLog);
+        ArgumentNullException.ThrowIfNull(standing);
         bool victory = run.Phase == RunPhase.Victory;
         RunEndTone accent = victory ? RunEndTone.AccentBrass : RunEndTone.EnemyAccent;
         BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(run.Settings.BreachDepth);
@@ -37,23 +38,23 @@ internal static class RunEndMapper
             BackdropKey(run, victory),
             Outcome(run, victory, accent),
             Commander(run, depth),
-            new RunEndTelemetryModel(Score(run, leaderboardRank), RunEndStats.For(run, accent)),
+            new RunEndTelemetryModel(Score(standing), RunEndStats.For(run, accent)),
             victory ? RunEndDebriefs.Commendation(run, depth) : RunEndDebriefs.PostMortem(run, fatalSummary, fatalLog),
             run.PhaseState.VictoryCosmeticReward,
             Relics(run.Inventory.Relics));
     }
 
-    private static RunEndScoreModel Score(RunSnapshot run, int? leaderboardRank)
+    private static RunEndScoreModel Score(RunStandingSnapshot standing)
     {
-        RunScoreSnapshot evaluated = RunScoreEvaluator.Evaluate(run);
-        string? rankText = leaderboardRank is int rank ? RunScoreText.RankStanding(rank) : null;
+        RunScoreSnapshot evaluated = standing.Score;
+        string? rankText = standing.LeaderboardRank is int rank ? RunScoreText.RankStanding(rank) : null;
         return new RunEndScoreModel(
-            run.Settings.RunId,
+            standing.RunId,
             evaluated.Grade,
             RunScoreText.FormatScore(evaluated.TotalScore),
-            RunScoreText.FormatMultiplier(evaluated.DepthMultiplierPercent),
+            RunScoreText.DepthMultiplierBadge(evaluated.DepthMultiplierPercent),
             rankText,
-            leaderboardRank == 1,
+            standing.LeaderboardRank == 1,
             [.. evaluated.Feats.Select(static f => (RunScoreText.FeatName(f.Kind), RunScoreText.FeatDescription(f.Kind)))]);
     }
 

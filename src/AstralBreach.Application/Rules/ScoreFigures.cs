@@ -6,5 +6,5 @@ public sealed record ScoreFigures(
     ScoreMasteryFigures Mastery,
     ScoreFeatFigures Feats,
     ScoreBonusFeatFigures BonusFeats,
-    ScoreGradeFigures Grades,
-    IReadOnlyList<int> DepthMultiplierPercents);
+    IReadOnlyList<ScoreGradeBandFigure> GradeBands,
+    IReadOnlyList<DepthScoreMultiplierFigure> DepthMultipliers);

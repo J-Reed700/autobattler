@@ -9,18 +9,26 @@ namespace AstralBreach.Domain.Content;
 /// <param name="Enemies">How much tougher and sooner the enemies come.</param>
 /// <param name="Start">How much less a run starts with.</param>
 /// <param name="ShopPriceMultiplier">What the Void Market's prices are multiplied by.</param>
+/// <param name="ScoreMultiplierPercent">Expedition score multiplier in percent for this depth.</param>
 /// <param name="ActiveRules">The rules in force at the depth, in depth order; their figures are the modifiers above.</param>
 public sealed record BreachDepthModifiers(
     int Depth,
     BreachEnemyModifiers Enemies,
     BreachStartModifiers Start,
     double ShopPriceMultiplier,
+    int ScoreMultiplierPercent,
     IReadOnlyList<BreachDepthRuleKind> ActiveRules)
 {
     public const int MinBreachDepth = 0;
     public const int MaxBreachDepth = 5;
 
     private static readonly ImmutableArray<BreachDepthModifiers> Presets = BuildPresets();
+
+    /// <summary>Every playable breach depth in ascending order.</summary>
+    public static ImmutableArray<BreachDepthModifiers> All => Presets;
+
+    /// <summary>Every playable breach depth number in ascending order.</summary>
+    public static ImmutableArray<int> AllDepths { get; } = [.. Presets.Select(static preset => preset.Depth)];
 
     /// <summary>The depths a run is played at, in words, for a refusal of any other depth to give as its reason.</summary>
     public static string PlayedRange { get; } = $"a run is played at breach depth {MinBreachDepth} to {MaxBreachDepth}";

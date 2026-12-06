@@ -94,8 +94,8 @@ internal sealed class LeaderboardDossierView
         info.AddThemeConstantOverride("separation", 2);
         row.AddChild(info);
 
-        string rankTag = header.Rank > 0 ? $"RANK {RunScoreText.RankBadge(header.Rank)}  ·  " : "RECENT  ·  ";
-        var topTag = new Label { Text = $"{rankTag}{meta.OutcomeBadge}  ·  {meta.ModeBadge}" };
+        string rankTag = RunScoreText.DossierRankTag(header.Rank);
+        var topTag = new Label { Text = $"{rankTag}  ·  {meta.OutcomeBadge}  ·  {meta.ModeBadge}" };
         AstralUiKit.StyleMonoLabel(topTag, 10, meta.Victory ? AstralPalette.HpGreen : AstralPalette.EnemyAccent, bold: true);
         info.AddChild(topTag);
 
@@ -143,7 +143,7 @@ internal sealed class LeaderboardDossierView
 
     private void AddScoreLedger(IReadOnlyList<LeaderboardScoreLineModel> lines, LeaderboardDossierMetaModel meta)
     {
-        AddSectionLabel($"SCORE LEDGER  ({meta.Multiplier} DEPTH)");
+        AddSectionLabel($"SCORE LEDGER  ({meta.Multiplier})");
         VBoxContainer tray = LeaderboardChrome.AddTray(_content, AstralPalette.Hairline, padX: 10, padY: 8, separation: 4);
         if (lines.Count == 0)
         {

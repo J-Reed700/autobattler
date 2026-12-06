@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Meta;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Infrastructure.Persistence.MetaSaves;
 
@@ -7,8 +8,9 @@ internal sealed class CommanderRecordDto
 {
     public required int Runs { get; init; }
     public required int Victories { get; init; }
-    public required int? HighestDepthCleared { get; init; }
+    public required IReadOnlyList<int> ClearedDepths { get; init; }
     public required int BestScore { get; init; }
+    public required RunGrade BestGrade { get; init; }
     public required int TotalBattlesWon { get; init; }
     public required int TotalElitesDefeated { get; init; }
 
@@ -19,8 +21,9 @@ internal sealed class CommanderRecordDto
         {
             Runs = record.Runs,
             Victories = record.Victories,
-            HighestDepthCleared = record.HighestDepthCleared,
-            BestScore = record.BestScore,
+            ClearedDepths = record.ClearedDepths,
+            BestScore = record.Best.Score,
+            BestGrade = record.Best.Grade,
             TotalBattlesWon = record.TotalBattlesWon,
             TotalElitesDefeated = record.TotalElitesDefeated
         };
@@ -29,8 +32,8 @@ internal sealed class CommanderRecordDto
     public CommanderRecord ToDomain() => new(
         Runs,
         Victories,
-        HighestDepthCleared,
-        BestScore,
+        [.. ClearedDepths],
+        new CommanderScoreBest(BestScore, BestGrade),
         TotalBattlesWon,
         TotalElitesDefeated);
 }

@@ -1,3 +1,4 @@
+using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Primitives;
@@ -94,7 +95,7 @@ public sealed class TitleStateTests
     {
         var state = new TitleState();
         state.Configure(ShippedContent.Catalog, hasSavedRun: false, FreshMeta());
-        MetaSnapshot later = FreshMeta() with { Limits = new MetaLimitsSnapshot(20, 50, 4) };
+        MetaSnapshot later = FreshMeta() with { Limits = new MetaLimitsSnapshot(20, 40) };
 
         state.RefreshMeta(later);
 
@@ -116,11 +117,5 @@ public sealed class TitleStateTests
         Assert.Throws<ArgumentOutOfRangeException>(() => state.ApplySetup(new CommanderDefId("selene"), BattleModeKind.TacticalClash, 1UL, 6));
     }
 
-    private static MetaSnapshot FreshMeta() => new(
-        new RunRecordsSnapshot(0, 0, null, new Dictionary<CommanderDefId, int>(), 0, null, new WinStreakSnapshot(0, 0)),
-        [],
-        [],
-        [],
-        new MetaLimitsSnapshot(20, 50, 3),
-        HeroCosmeticsSnapshot.Empty);
+    private static MetaSnapshot FreshMeta() => MetaProgression.Unsaved(ShippedContent.Catalog).GetSnapshot();
 }

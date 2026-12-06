@@ -1,4 +1,3 @@
-using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 
 namespace AstralBreach.Client.Scenes.UI.Leaderboard;
@@ -77,8 +76,8 @@ internal static class LeaderboardFilterEngine
             LeaderboardSortKind.Depth => right.Run.Settings.BreachDepth.CompareTo(left.Run.Settings.BreachDepth),
             LeaderboardSortKind.Elites => right.Run.Outcome.ElitesDefeated.CompareTo(left.Run.Outcome.ElitesDefeated),
             LeaderboardSortKind.HullPercent =>
-                RunScoreEvaluator.HullIntegrityPercent(right.Run.Telemetry.Performance)
-                    .CompareTo(RunScoreEvaluator.HullIntegrityPercent(left.Run.Telemetry.Performance)),
+                right.Run.Telemetry.Performance.Hull.IntegrityPercent
+                    .CompareTo(left.Run.Telemetry.Performance.Hull.IntegrityPercent),
             LeaderboardSortKind.Recent => right.Run.CompletedAtUtc.CompareTo(left.Run.CompletedAtUtc),
             _ => throw new ArgumentOutOfRangeException(nameof(sort), sort, "Not a leaderboard sort kind.")
         };
@@ -93,9 +92,9 @@ internal static class LeaderboardFilterEngine
     {
         int primary = sort switch
         {
-            LeaderboardCommanderSortKind.BestScore => right.Best.Score.CompareTo(left.Best.Score),
+            LeaderboardCommanderSortKind.BestScore => (right.Best.Score ?? -1).CompareTo(left.Best.Score ?? -1),
             LeaderboardCommanderSortKind.WinRate => WinRatio(right).CompareTo(WinRatio(left)),
-            LeaderboardCommanderSortKind.BestDepth => (right.HighestDepthCleared ?? -1).CompareTo(left.HighestDepthCleared ?? -1),
+            LeaderboardCommanderSortKind.BestDepth => (right.Depths.HighestCleared ?? -1).CompareTo(left.Depths.HighestCleared ?? -1),
             LeaderboardCommanderSortKind.Runs => right.Runs.CompareTo(left.Runs),
             _ => throw new ArgumentOutOfRangeException(nameof(sort), sort, "Not a commander sort kind.")
         };
@@ -105,7 +104,7 @@ internal static class LeaderboardFilterEngine
             return primary;
         }
 
-        int scoreTie = right.Best.Score.CompareTo(left.Best.Score);
+        int scoreTie = (right.Best.Score ?? -1).CompareTo(left.Best.Score ?? -1);
         return scoreTie != 0 ? scoreTie : string.CompareOrdinal(left.CommanderName, right.CommanderName);
     }
 

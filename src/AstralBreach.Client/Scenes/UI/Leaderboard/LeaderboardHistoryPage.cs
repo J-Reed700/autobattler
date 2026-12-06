@@ -1,4 +1,5 @@
 using System.Globalization;
+using AstralBreach.Application.Rules;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
@@ -64,9 +65,10 @@ internal sealed class LeaderboardHistoryPage
             return;
         }
 
+        int lastAct = RuleFigures.Current.Run.LastAct;
         foreach (RunHistorySnapshot run in state.Meta.RecentRuns)
         {
-            AddHistoryRow(run, state.Meta.Limits.TotalActs);
+            AddHistoryRow(run, lastAct);
         }
     }
 
@@ -82,7 +84,7 @@ internal sealed class LeaderboardHistoryPage
         HBoxContainer row = LeaderboardChrome.AddHorizontalTray(_recentList, AstralPalette.Hairline, padX: 10, padY: 6, separation: 10);
         row.AddChild(AstralUiKit.CreateAccentStrip(accent, 2.0f, vertical: true));
 
-        Label outcomeLbl = LeaderboardChrome.CreateColumnLabel(run.Outcome.Victory ? "VICTORY" : "DEFEAT", 62.0f, HorizontalAlignment.Left, accent, 10);
+        Label outcomeLbl = LeaderboardChrome.CreateColumnLabel(RunScoreText.OutcomeBadge(run.Outcome.Victory), 62.0f, HorizontalAlignment.Left, accent, 10);
         AstralUiKit.StyleMonoLabel(outcomeLbl, 10, accent, bold: true);
         row.AddChild(outcomeLbl);
 
