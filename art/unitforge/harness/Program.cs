@@ -46,6 +46,19 @@ if (args[3] == "proto")
     File.WriteAllBytes(outFile, PngEncoder.Encode(ContactSheet.Build(tiles, 3)));
     return;
 }
+if (args[3] == "token")
+{
+    var tiles = new List<PixelCanvas>();
+    foreach (string spec in args.Skip(5))
+    {
+        var src = Source.Parse(spec);
+        var tris = src.Pose(src.Phase);
+        var cam = TokenFraming.Fit(tris, src.TokenSize);
+        tiles.Add(Token.Compose(src, tris, cam, src.Marks(src.Phase)).Upscale(scale));
+    }
+    File.WriteAllBytes(outFile, PngEncoder.Encode(ContactSheet.Build(tiles, Math.Min(int.Parse(args[4]), tiles.Count))));
+    return;
+}
 if (args[3] == "mesh")
 {
     var margins = new PixelForge.Rendering.FrameMargins(Left: 6, Top: 6, Right: 6, Bottom: 6);

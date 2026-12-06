@@ -55,7 +55,7 @@ internal static class EnchantmentContent
         new(
             id,
             id.Value,
-            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
+            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: [], Footprint: UnitFootprint.Single),
             stats,
             reforming,
             new UnitKit(InnateTriggers: []));

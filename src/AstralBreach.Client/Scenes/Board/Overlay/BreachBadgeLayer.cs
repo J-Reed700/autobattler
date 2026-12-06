@@ -61,7 +61,7 @@ internal sealed class BreachBadgeLayer : IOverlayLayer
                 : null;
         }
 
-        return frame.TryProject(Above(HexToWorld3D(breach.Position), HexTopY + 0.08f), out Vector2 pt)
+        return frame.TryProject(Above(frame.Space.HexToWorld3D(breach.Position), HexTopY + 0.08f), out Vector2 pt)
             ? new Rect2(pt + new Vector2(-Width * 0.5f, -Rise), new Vector2(Width, Height))
             : null;
     }

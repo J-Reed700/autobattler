@@ -191,6 +191,9 @@ public sealed class RunSession
         return ExecuteAndPersist(() => Run.AdvanceToNextAct(nextMap));
     }
 
+    public RunOperationResult ExtractFromBreachThreshold() =>
+        ExecuteAndPersist(Run.ExtractFromBreachThreshold);
+
     public RunOperationResult UseForgeRest() =>
         ExecuteAndPersist(Run.UseForgeRest);
 

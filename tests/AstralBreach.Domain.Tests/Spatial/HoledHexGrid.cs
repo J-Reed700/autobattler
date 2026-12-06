@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 
@@ -43,6 +44,19 @@ internal sealed class HoledHexGrid : IHexGridReadOnly
 
     public HexCoord? GetUnitPosition(UnitId unitId) => throw new NotSupportedException("A pathfinder grid holds no units.");
 
+    public UnitFootprint FootprintOf(UnitId unitId) => throw new NotSupportedException("A pathfinder grid holds no units.");
+
+    public ImmutableArray<HexCoord> OccupiedHexesOf(UnitId unitId) => throw new NotSupportedException("A pathfinder grid holds no units.");
+
+    public bool CanPlace(HexCoord anchor, UnitFootprint footprint) =>
+        throw new NotSupportedException("A pathfinder grid does not place units.");
+
+    public int DistanceBetween(UnitId a, UnitId b) => throw new NotSupportedException("A pathfinder grid holds no units.");
+
+    public int DistanceFromHexToUnit(HexCoord hex, UnitId unit) => throw new NotSupportedException("A pathfinder grid holds no units.");
+
+    public IReadOnlyList<HexCoord> NeighborsOf(UnitId unit) => throw new NotSupportedException("A pathfinder grid holds no units.");
+
     public bool IsInStartingZone(Faction faction, HexCoord coord) =>
         throw new NotSupportedException("A pathfinder grid has no starting zones.");
 
@@ -50,5 +64,8 @@ internal sealed class HoledHexGrid : IHexGridReadOnly
         throw new NotSupportedException("A pathfinder grid has no frontline.");
 
     public HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null) =>
+        throw new NotSupportedException("A pathfinder grid does not place units.");
+
+    public HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint, HexCoord? preferCloserTo = null) =>
         throw new NotSupportedException("A pathfinder grid does not place units.");
 }

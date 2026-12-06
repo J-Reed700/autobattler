@@ -80,7 +80,7 @@ internal static class RunEndSnapshots
             run.Settings.Mode,
             run.Settings.BreachDepth,
             new RecordedRunDetailsInput(
-                new RunOutcomeSnapshot(
+                new RunOutcomeInput(
                     run.Phase == RunPhase.Victory,
                     run.Progress.ActNumber,
                     run.Progress.BattlesWon,

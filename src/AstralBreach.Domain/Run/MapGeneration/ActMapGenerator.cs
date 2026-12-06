@@ -72,6 +72,11 @@ public sealed class ActMapGenerator : IActMapGenerator
         IReadOnlyList<AnomalyEventDefinition> events,
         DeterministicRng rng)
     {
+        if (RunActs.IsMythicBreach(actNumber))
+        {
+            return MythicBreachMapBuilder.Build(actNumber, pools, rng);
+        }
+
         MapDraft draft = DraftPlacement.Place(RandomWalkCarver.Carve(rng), rng);
         NodeTypeAssigner.Assign(draft, rng);
         SectorModifierAssigner.Assign(actNumber, draft, rng);

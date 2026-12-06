@@ -27,7 +27,7 @@ internal sealed class RouteWalker
 
         while (session.GetSnapshot().Phase == RunPhase.ActTransition)
         {
-            MoveOnToNextAct(session);
+            LeaveActTransition(session);
 
             List<MapNodeId> nextActPath = RoutePlanner.FindAnyPathToBoss(session.GetSnapshot().Map);
             Assert.NotEmpty(nextActPath);
@@ -35,7 +35,7 @@ internal sealed class RouteWalker
         }
     }
 
-    private static void MoveOnToNextAct(RunSession session)
+    private static void LeaveActTransition(RunSession session)
     {
         ActTransitionSnapshot? transition = session.GetSnapshot().PhaseState.PendingActTransition;
         Assert.NotNull(transition);

@@ -135,6 +135,16 @@ public sealed class WeaponVfxProfilesTests
         [new UnitDefId("enemy_chrono_stasis_weaver")] = WeaponVfxProfile.Chrono,
         [new UnitDefId("enemy_chrono_temporal_acolyte")] = WeaponVfxProfile.Chrono,
         [new UnitDefId("enemy_chrono_slip_stalker")] = WeaponVfxProfile.Chrono,
+        [new UnitDefId("boss_sol_maw")] = WeaponVfxProfile.Forge,
+        [new UnitDefId("mythic_clutch_egg")] = WeaponVfxProfile.Forge,
+        [new UnitDefId("mythic_ember_whelp")] = WeaponVfxProfile.Forge,
+        [new UnitDefId("mythic_dragonspawn")] = WeaponVfxProfile.Forge,
+        [new UnitDefId("mythic_wyrmkin")] = WeaponVfxProfile.Forge,
+        [new UnitDefId("boss_malakor")] = WeaponVfxProfile.BlightBio,
+        [new UnitDefId("mythic_risen_ghoul")] = WeaponVfxProfile.BlightBio,
+        [new UnitDefId("mythic_ritual_acolyte")] = WeaponVfxProfile.BlightBio,
+        [new UnitDefId("mythic_blight_cultist")] = WeaponVfxProfile.BlightBio,
+        [new UnitDefId("mythic_flesh_abomination")] = WeaponVfxProfile.BlightBio,
     }.ToFrozenDictionary();
 
     private static bool FiresAsAnEnemy(UnitDefId unit) =>

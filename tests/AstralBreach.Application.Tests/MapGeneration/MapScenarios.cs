@@ -38,30 +38,38 @@ internal static class MapScenarios
             "game content",
             ContentOrder.ById(catalog.Encounters.Values, static encounter => encounter.Id.Value),
             ContentOrder.ById(catalog.AnomalyEvents.Values, static anomalyEvent => anomalyEvent.Id.Value),
+            [.. Enumerable.Range(RunActs.First, RunActs.Total)],
             [.. RunSeeds, .. Seeds(GameContentSeeds), .. RareBranchSeeds]);
 
         yield return Shape("one encounter a tier", EveryAct(skirmishes: 1), [Event("event_a")]);
         yield return Shape("no events", EveryAct(skirmishes: 2), []);
     }
 
-    // Content stocks every act with a skirmish, an elite and a boss, so a shape varies only how many skirmishes it has.
+    // Standard acts stock skirmish/elite/boss; Act 4 (Mythic Breach) stocks elite/boss only.
     private static IReadOnlyList<EncounterDefinition> EveryAct(int skirmishes) =>
     [
         .. Enumerable.Range(RunActs.First, RunActs.Total).SelectMany(act => ActEncounters(act, skirmishes))
     ];
 
-    private static IEnumerable<EncounterDefinition> ActEncounters(int act, int skirmishes) =>
-    [
-        .. Enumerable.Range(1, skirmishes).Select(number => Skirmish($"a{act}s{number}") with { ActNumber = act }),
-        Elite($"a{act}e1") with { ActNumber = act },
-        Boss($"a{act}b1") with { ActNumber = act }
-    ];
+    private static IEnumerable<EncounterDefinition> ActEncounters(int act, int skirmishes)
+    {
+        if (!RunActs.IsMythicBreach(act))
+        {
+            foreach (int number in Enumerable.Range(1, skirmishes))
+            {
+                yield return Skirmish($"a{act}s{number}") with { ActNumber = act };
+            }
+        }
+
+        yield return Elite($"a{act}e1") with { ActNumber = act };
+        yield return Boss($"a{act}b1") with { ActNumber = act };
+    }
 
     private static MapScenario Shape(
         string name,
         IReadOnlyList<EncounterDefinition> encounters,
         IReadOnlyList<AnomalyEventDefinition> events) =>
-        new(name, encounters, events, Seeds(ShapeSeeds));
+        new(name, encounters, events, [.. Enumerable.Range(RunActs.First, RunActs.Total)], Seeds(ShapeSeeds));
 
     private static ImmutableArray<ulong> Seeds(int count) => [.. Enumerable.Range(1, count).Select(static seed => (ulong)seed)];
 

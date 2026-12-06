@@ -48,6 +48,15 @@ internal sealed class EffectChecks
         }
     }
 
+    /// <summary>An alternate ability of <paramref name="unit"/> (such as a boss phase ability) must not refill a whole mana pool for free.</summary>
+    public void NoManaLoop(string location, UnitDefinition unit, AbilityDefinition ability)
+    {
+        foreach ((string at, string kind) in UnitManaLoops.InAbility(unit.BaseStats.Mana.Max, ability, location))
+        {
+            _log.Report(ContentProblemKind.UnitManaLoop, at, kind);
+        }
+    }
+
     /// <summary>
     /// An order card is played for its order effects and no other card type runs them, so an order card must
     /// have them and any other card must not.

@@ -21,6 +21,28 @@ public sealed class UnitDossierSectionsMapperTests
         Map(DossierUnits.Ally, DossierDefinitions.Plain.Casting("Overdrive", "Shields allies.")).Active);
 
     [Fact]
+    public void ABossInAnEscalatedPhaseDisplaysTheSnapshotsActiveAbility()
+    {
+        var phaseTwoAbility = new AbilityDefinition(
+            new AbilityDefId("ab_phase2_supernova"),
+            "Supernova",
+            "Scorches the whole board.",
+            []);
+        UnitSnapshot boss = DossierUnits.Hostile with
+        {
+            Condition = DossierUnits.Hostile.Condition with
+            {
+                BossPhase = new BossPhaseSnapshot(2, 2, "Meltdown", null, null, [0.50], phaseTwoAbility)
+            }
+        };
+        UnitDefinition definition = DossierDefinitions.Plain.Casting("Solar Flare", "Phase 1 attack.");
+
+        Assert.Equal(
+            new DossierSubCardModel("ACTIVE · SUPERNOVA", "Scorches the whole board.", AstralPalette.ManaBlue),
+            Map(boss, definition).Active);
+    }
+
+    [Fact]
     public void EachInnateTriggerHasItsOwnBrassCardInOrder() => Assert.Equal(
         [
             new DossierSubCardModel("INNATE · BULWARK PULSE", "Does Bulwark Pulse.", AstralPalette.AccentBrass),

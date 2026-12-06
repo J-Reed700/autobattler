@@ -16,7 +16,7 @@ internal sealed partial class StarChartFolioSurface : Control
     private ICanvas _canvas;
 
     private int _actNumber = 1;
-    private int? _totalFloors;
+    private ActMapLayoutSnapshot? _layout;
     private int _currentFloor = -1;
     private HashSet<int> _reachableFloors = [];
     private int _seedHash = 1;
@@ -42,7 +42,7 @@ internal sealed partial class StarChartFolioSurface : Control
         ApplyThemeUniforms();
     }
 
-    private int TotalFloors => _totalFloors ?? throw new InvalidOperationException("The star chart folio draws only once its chart state is set.");
+    private ActMapLayoutSnapshot Layout => _layout ?? throw new InvalidOperationException("The star chart folio draws only once its chart state is set.");
 
     /// <summary>
     /// Makes the folio draw through <paramref name="canvas"/> instead of straight onto itself: the act map golden's,
@@ -58,7 +58,7 @@ internal sealed partial class StarChartFolioSurface : Control
     {
         _actNumber = actNumber;
         ArgumentNullException.ThrowIfNull(map);
-        _totalFloors = map.TotalFloors;
+        _layout = map.Layout;
         _currentFloor = currentFloor;
         _reachableFloors = reachableFloors;
         _seedHash = seedHash;
@@ -194,75 +194,60 @@ internal sealed partial class StarChartFolioSurface : Control
 
     private void DrawEngravedTopScale(Rect2 folio, Color ink)
     {
+        ActMapLayoutSnapshot layout = Layout;
         Font displayFont = ClientFonts.DisplayBoldFont;
         Font monoFont = ClientFonts.MonoBoldFont;
         float railY = folio.Position.Y + 46f;
         _canvas.DrawLine(new Vector2(folio.Position.X + 34f, railY), new Vector2(folio.End.X - 34f, railY), StarChartTheme.WithAlpha(ink, 0.26f), 1.0f, true);
 
-        DrawSectorTitles(folio, displayFont, ink);
-        DrawMilestoneGuideline(ActMapSnapshot.VaultFloor, folio, ink);
-        DrawMilestoneGuideline(ActMapSnapshot.ForgeFloor, folio, ink);
-
-        for (int f = 0; f < TotalFloors; f++)
+        DrawSectorTitles(layout, folio, displayFont, ink);
+        if (layout.VaultFloor is int vaultFloor)
         {
-            DrawEngravedFloorTick(f, railY, monoFont, ink);
+            DrawMilestoneGuideline(layout, vaultFloor, folio, ink);
+        }
+
+        if (layout.ForgeFloor is int forgeFloor)
+        {
+            DrawMilestoneGuideline(layout, forgeFloor, folio, ink);
+        }
+
+        for (int f = 0; f < layout.TotalFloors; f++)
+        {
+            DrawEngravedFloorTick(layout, f, railY, monoFont, ink);
         }
     }
 
-    private void DrawSectorTitles(Rect2 folio, Font font, Color ink)
+    private void DrawSectorTitles(ActMapLayoutSnapshot layout, Rect2 folio, Font font, Color ink)
     {
         float textY = folio.Position.Y + 31f;
         Color titleCol = StarChartTheme.WithAlpha(ink, 0.68f);
-        for (int s = 0; s < StarChartLayoutSolver.SectorSpanCount; s++)
+        foreach ((string title, float leftX, float width) in StarChartFolioScale.SectorHeaders(_actNumber, layout, Size))
         {
-            (string title, int startFloor, int endFloor) = StarChartTheme.GetSectorSpan(_actNumber, s);
-            if (startFloor >= TotalFloors)
-            {
-                continue;
-            }
-
-            float x1 = StarChartLayoutSolver.GetFloorX(startFloor, TotalFloors, Size) - 14f;
-            float x2 = StarChartLayoutSolver.GetFloorX(Math.Min(endFloor, TotalFloors - 1), TotalFloors, Size) + 14f;
-            float width = Math.Max(78f, x2 - x1);
-            _canvas.DrawString(font, new Vector2((x1 + x2 - width) * 0.5f, textY), title, HorizontalAlignment.Center, width, 10, titleCol);
+            _canvas.DrawString(font, new Vector2(leftX, textY), title, HorizontalAlignment.Center, width, 10, titleCol);
         }
     }
 
-    private void DrawMilestoneGuideline(int floor, Rect2 folio, Color ink)
+    private void DrawMilestoneGuideline(ActMapLayoutSnapshot layout, int floor, Rect2 folio, Color ink)
     {
-        if (floor >= ActMapSnapshot.BossFloor)
-        {
-            return;
-        }
-
-        float x = StarChartLayoutSolver.GetFloorX(floor, TotalFloors, Size);
+        float x = StarChartLayoutSolver.GetFloorX(floor, layout.TotalFloors, Size);
         Color guide = StarChartTheme.WithAlpha(ink, 0.13f);
         _canvas.DrawLine(new Vector2(x, folio.Position.Y + 52f), new Vector2(x, folio.End.Y - 26f), guide, 1.0f, true);
     }
 
-    private void DrawEngravedFloorTick(int floor, float railY, Font font, Color ink)
+    private void DrawEngravedFloorTick(ActMapLayoutSnapshot layout, int floor, float railY, Font font, Color ink)
     {
-        float x = StarChartLayoutSolver.GetFloorX(floor, TotalFloors, Size);
-        bool isCurrent = floor == _currentFloor;
-        bool isReachable = _reachableFloors.Contains(floor);
-        bool isBoss = floor == ActMapSnapshot.BossFloor;
-
-        Color col = isReachable || isCurrent
-            ? StarChartTheme.FolioFloorActiveInk
-            : isBoss
-                ? StarChartTheme.FolioFloorBossInk
-                : StarChartTheme.WithAlpha(ink, 0.58f);
+        float x = StarChartLayoutSolver.GetFloorX(floor, layout.TotalFloors, Size);
+        (string label, float width, Color col, bool showDiamond) =
+            StarChartFolioScale.FloorTick(layout, floor, _currentFloor, _reachableFloors, ink);
 
         _canvas.DrawLine(new Vector2(x, railY - 3f), new Vector2(x, railY + 3f), col, 1.2f, true);
-        if (isReachable || isCurrent)
+        if (showDiamond)
         {
             Vector2 d = new(x, railY + 8f);
             _canvas.DrawColoredPolygon([d + new Vector2(0, -4), d + new Vector2(4, 0), d + new Vector2(0, 4), d + new Vector2(-4, 0)], col);
         }
 
-        string label = isBoss ? $"{floor + 1:00} BOSS" : $"{floor + 1:00}";
-        float w = isBoss ? 64f : 28f;
-        _canvas.DrawString(font, new Vector2(x - w * 0.5f, railY - 5f), label, HorizontalAlignment.Center, w, 10, col);
+        _canvas.DrawString(font, new Vector2(x - width * 0.5f, railY - 5f), label, HorizontalAlignment.Center, width, 10, col);
     }
 
     private static float HashUnit(int seed, int salt)

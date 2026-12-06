@@ -39,7 +39,7 @@ internal static class TestBattle
         new UnitId(id),
         faction,
         position,
-        new UnitProfileSnapshot(new UnitDefId("railgunner"), "Test Unit", UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: [], IsLegendaryHero: false),
+        new UnitProfileSnapshot(new UnitDefId("railgunner"), "Test Unit", UnitClass.Champion, new UnitBehaviorSnapshot(MovementArchetype.Vanguard, TargetingPriority.Nearest), Traits: [], IsLegendaryHero: false, UnitFootprint.Single),
         new UnitConditionSnapshot(CurrentHp: 20, Shield: 0, Mana: 0.0, IsFrozen: false, new Dictionary<StatusType, int>(), CanReposition: false),
         new UnitStatsSnapshot(MaxHp: 20, MaxMana: 0, Attack: 5, Flux: 0, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range: 1, Haste: 1.0)),
         new UnitLoadoutSnapshot(

@@ -369,7 +369,7 @@ public sealed class BossPhaseTests
         new(
             id,
             id.Value,
-            new UnitProfile(unitClass, archetype, priority, []),
+            new UnitProfile(unitClass, archetype, priority, [], Footprint: UnitFootprint.Single),
             new UnitStats(hp, new UnitOffense(10, 10, 1.0, 0.0, 1.5), 0, new UnitMana(maxMana, 0.0), 0.0, 1, 5),
             Reforming: false,
             new UnitKit([], BossPhases: phases));

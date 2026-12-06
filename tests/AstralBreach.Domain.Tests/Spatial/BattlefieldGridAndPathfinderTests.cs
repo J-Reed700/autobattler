@@ -69,12 +69,12 @@ public sealed class BattlefieldGridAndPathfinderTests
 
         public void AssertPlacementRejectsInvalidAndDuplicatePlacements()
         {
-            Assert.False(_grid.TryPlace(_unitA, _outOfBounds));
-            Assert.True(_grid.TryPlace(_unitA, _aStart));
-            Assert.False(_grid.TryPlace(_unitA, _openHex)); // Same unit cannot occupy two hexes.
-            Assert.False(_grid.TryPlace(_unitB, _aStart));  // Occupied hex cannot be double-booked.
+            Assert.False(_grid.TryPlace(_unitA, _outOfBounds, UnitFootprint.Single));
+            Assert.True(_grid.TryPlace(_unitA, _aStart, UnitFootprint.Single));
+            Assert.False(_grid.TryPlace(_unitA, _openHex, UnitFootprint.Single)); // Same unit cannot occupy two hexes.
+            Assert.False(_grid.TryPlace(_unitB, _aStart, UnitFootprint.Single));  // Occupied hex cannot be double-booked.
 
-            Assert.True(_grid.TryPlace(_unitB, _bStart));
+            Assert.True(_grid.TryPlace(_unitB, _bStart, UnitFootprint.Single));
             Assert.Equal(_unitA, _grid.GetOccupant(_aStart));
             Assert.Equal(_aStart, _grid.GetUnitPosition(_unitA));
         }
@@ -106,7 +106,7 @@ public sealed class BattlefieldGridAndPathfinderTests
             Assert.True(_grid.Remove(_unitA));
             Assert.Null(_grid.GetUnitPosition(_unitA));
             Assert.False(_grid.IsOccupied(_bStart));
-            Assert.True(_grid.TryPlace(_unitA, _aStart));
+            Assert.True(_grid.TryPlace(_unitA, _aStart, UnitFootprint.Single));
         }
     }
 
@@ -132,10 +132,10 @@ public sealed class BattlefieldGridAndPathfinderTests
         HexCoord goal = HexCoord.FromOffset(5, 2);
 
         int nextId = 1;
-        Assert.True(grid.TryPlace(new UnitId(nextId++), goal));
+        Assert.True(grid.TryPlace(new UnitId(nextId++), goal, UnitFootprint.Single));
         foreach (HexCoord neighbor in grid.GetValidNeighbors(goal))
         {
-            Assert.True(grid.TryPlace(new UnitId(nextId++), neighbor));
+            Assert.True(grid.TryPlace(new UnitId(nextId++), neighbor, UnitFootprint.Single));
         }
 
         HexCoord? step = pathfinder.FindNextStep(grid, start, goal, desiredRange: 1);
@@ -159,7 +159,7 @@ public sealed class BattlefieldGridAndPathfinderTests
         int nextId = 1;
         for (int row = 0; row <= 4; row++)
         {
-            Assert.True(grid.TryPlace(new UnitId(nextId++), HexCoord.FromOffset(3, row)));
+            Assert.True(grid.TryPlace(new UnitId(nextId++), HexCoord.FromOffset(3, row), UnitFootprint.Single));
         }
 
         HexCoord? nextStep = pathfinder.FindNextStep(grid, start, goal, desiredRange: 1);
@@ -196,9 +196,9 @@ public sealed class BattlefieldGridAndPathfinderTests
         HexCoord blocker = HexCoord.FromOffset(3, 2);
         HexCoord goal = HexCoord.FromOffset(4, 2);
 
-        Assert.True(grid.TryPlace(new UnitId(1), start));
-        Assert.True(grid.TryPlace(new UnitId(2), blocker));
-        Assert.True(grid.TryPlace(new UnitId(3), goal));
+        Assert.True(grid.TryPlace(new UnitId(1), start, UnitFootprint.Single));
+        Assert.True(grid.TryPlace(new UnitId(2), blocker, UnitFootprint.Single));
+        Assert.True(grid.TryPlace(new UnitId(3), goal, UnitFootprint.Single));
 
         HexCoord? firstResult = pathfinder.FindNextStep(grid, start, goal, desiredRange: 1);
         Assert.NotNull(firstResult);
@@ -225,7 +225,7 @@ public sealed class BattlefieldGridAndPathfinderTests
         int id = 1;
         foreach (HexCoord neighbor in grid.GetValidNeighbors(start))
         {
-            Assert.True(grid.TryPlace(new UnitId(id++), neighbor));
+            Assert.True(grid.TryPlace(new UnitId(id++), neighbor, UnitFootprint.Single));
         }
 
         Assert.Null(pathfinder.FindNextStep(grid, start, goal, desiredRange: 1));

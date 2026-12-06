@@ -11,4 +11,11 @@ public interface IHexPathfinder
     /// <paramref name="start"/> was reached.
     /// </summary>
     HexCoord? FindNextStep(IHexGridReadOnly grid, HexCoord start, HexCoord goal, int desiredRange);
+
+    /// <summary>
+    /// Returns the immediate next open hex step from <paramref name="start"/> on the cheapest path to a hex within
+    /// <paramref name="desiredRange"/> of any hex occupied by <paramref name="goalFootprint"/> anchored at
+    /// <paramref name="goalAnchor"/>, or toward the closest hex reached when no such hex can be reached.
+    /// </summary>
+    HexCoord? FindNextStep(IHexGridReadOnly grid, HexCoord start, HexCoord goalAnchor, UnitFootprint goalFootprint, int desiredRange);
 }

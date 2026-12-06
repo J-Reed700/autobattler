@@ -18,7 +18,8 @@ internal static class RunSnapshotBuilder
             FloorsCleared: run.FloorsCleared,
             BattlesWon: run.BattlesWon,
             ElitesDefeated: run.ElitesDefeated,
-            LastOutcome: LastOutcome(run.LastOutcome)),
+            LastOutcome: LastOutcome(run.LastOutcome),
+            IsMythicVictory: run.IsMythicVictory),
         Map: ActMapSnapshotBuilder.Build(run, catalog),
         Inventory: Inventory(run, catalog),
         PhaseState: PhaseState(run, catalog));

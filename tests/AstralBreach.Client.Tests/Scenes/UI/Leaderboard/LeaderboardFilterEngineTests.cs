@@ -136,7 +136,7 @@ public sealed class LeaderboardFilterEngineTests
         CommanderDefinition cmd = ShippedContent.Catalog.GetCommander(new CommanderDefId(spec.CommanderKey));
         int maxHp = ShippedContent.Catalog.GetUnit(cmd.UnitDefId).BaseStats.MaxHp;
         var stamp = new Guid(0xE0000000, 0, 0x4000, 0x80, 0, 0, 0, 0, 0, 0, (byte)(seed & 0xFF));
-        var outcome = new RunOutcomeSnapshot(
+        var outcome = new RunOutcomeInput(
             spec.Victory,
             spec.Victory ? RuleFigures.Current.Run.LastAct : 2,
             spec.Victory ? 14 : 6,

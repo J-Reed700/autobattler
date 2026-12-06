@@ -20,6 +20,8 @@ public sealed class DomainTriggerListener : IDomainEventListener
     private readonly Faction _ownerFaction;
     private readonly bool _isOwnerDeathTrigger;
     private bool _hasFiredOwnerDeath;
+    private int _activationCount;
+    private bool _hasFiredOnce;
 
     public DomainTriggerListener(
         IBattleCombatContext battle,
@@ -31,6 +33,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
         _battle = battle ?? throw new ArgumentNullException(nameof(battle));
         _effects = effects ?? throw new ArgumentNullException(nameof(effects));
         _reaction = reaction ?? throw new ArgumentNullException(nameof(reaction));
+        ArgumentOutOfRangeException.ThrowIfLessThan(_reaction.AfterActivations, 1);
         _ownerUnitId = ownerUnitId;
         _ownerFaction = ownerFaction;
         _isOwnerDeathTrigger = _ownerUnitId.HasValue
@@ -44,6 +47,11 @@ public sealed class DomainTriggerListener : IDomainEventListener
     {
         get
         {
+            if (_reaction.FireOnce && _hasFiredOnce)
+            {
+                return false;
+            }
+
             if (!_ownerUnitId.HasValue)
             {
                 return true;
@@ -60,19 +68,9 @@ public sealed class DomainTriggerListener : IDomainEventListener
 
     public void OnEvent(IDomainEvent domainEvent)
     {
-        if (domainEvent.GetType() != _reaction.Event.EventType)
+        if (!TryConsumeActivation(domainEvent))
         {
             return;
-        }
-
-        if (!MatchesScope(domainEvent))
-        {
-            return;
-        }
-
-        if (_isOwnerDeathTrigger)
-        {
-            _hasFiredOwnerDeath = true;
         }
 
         Unit? source = _ownerUnitId.HasValue
@@ -94,6 +92,34 @@ public sealed class DomainTriggerListener : IDomainEventListener
             XValue: 0);
 
         _effects.Execute(_reaction.Effects, context);
+    }
+
+    private bool TryConsumeActivation(IDomainEvent domainEvent)
+    {
+        if (domainEvent.GetType() != _reaction.Event.EventType ||
+            (_reaction.FireOnce && _hasFiredOnce) ||
+            !MatchesScope(domainEvent))
+        {
+            return false;
+        }
+
+        _activationCount++;
+        if (_activationCount < _reaction.AfterActivations)
+        {
+            return false;
+        }
+
+        if (_reaction.FireOnce)
+        {
+            _hasFiredOnce = true;
+        }
+
+        if (_isOwnerDeathTrigger)
+        {
+            _hasFiredOwnerDeath = true;
+        }
+
+        return true;
     }
 
     private bool MatchesScope(IDomainEvent domainEvent)

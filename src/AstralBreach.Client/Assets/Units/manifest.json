@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-06T02:14:35.6735930Z",
-  "unitCount": 138,
+  "exportedAt": "2026-12-06T08:46:07.8438720Z",
+  "unitCount": 152,
   "units": [
     {
       "unitId": "aegis_arc_dragoon",
@@ -200,6 +200,20 @@
       }
     },
     {
+      "unitId": "boss_charybdis",
+      "spec": "u:boss_charybdis:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/boss_charybdis_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/boss_charybdis_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/boss_charybdis_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_charybdis_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_charybdis_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_charybdis_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/boss_charybdis_strip.png"
+      }
+    },
+    {
       "unitId": "boss_chitin_brood_queen",
       "spec": "u:boss_chitin_brood_queen:Idle:0",
       "hasOverride": false,
@@ -242,6 +256,20 @@
       }
     },
     {
+      "unitId": "boss_malakor",
+      "spec": "u:boss_malakor:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/boss_malakor_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/boss_malakor_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/boss_malakor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_malakor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_malakor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_malakor_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/boss_malakor_strip.png"
+      }
+    },
+    {
       "unitId": "boss_scrapyard_sovereign",
       "spec": "u:boss_scrapyard_sovereign:Sword_Idle:0.3",
       "hasOverride": false,
@@ -253,6 +281,20 @@
         "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_cutout_elite.png",
         "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_strip.png"
+      }
+    },
+    {
+      "unitId": "boss_sol_maw",
+      "spec": "u:boss_sol_maw:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_strip.png"
       }
     },
     {
@@ -1513,6 +1555,160 @@
         "cutout_elite": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_cutout_elite.png",
         "cutout_champion": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_abyssal_tendril",
+      "spec": "u:mythic_abyssal_tendril:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_blight_cultist",
+      "spec": "u:mythic_blight_cultist:Spell_Simple_Idle_Loop:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_clutch_egg",
+      "spec": "u:mythic_clutch_egg:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_deep_caller",
+      "spec": "u:mythic_deep_caller:Spell_Simple_Idle_Loop:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_dragonspawn",
+      "spec": "u:mythic_dragonspawn:Sword_Idle:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_ember_whelp",
+      "spec": "u:mythic_ember_whelp:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_flesh_abomination",
+      "spec": "u:mythic_flesh_abomination:Sword_Idle:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_risen_ghoul",
+      "spec": "u:mythic_risen_ghoul:Idle_Loop:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_ritual_acolyte",
+      "spec": "u:mythic_ritual_acolyte:Spell_Simple_Idle_Loop:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_tide_spawn",
+      "spec": "u:mythic_tide_spawn:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_strip.png"
+      }
+    },
+    {
+      "unitId": "mythic_wyrmkin",
+      "spec": "u:mythic_wyrmkin:Spell_Simple_Idle_Loop:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_strip.png"
       }
     },
     {

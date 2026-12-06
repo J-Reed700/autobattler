@@ -26,7 +26,8 @@ internal static class UnitMapper
                 TargetingPriority: fields.Stated(nameof(unit.TargetingPriority), unit.TargetingPriority),
                 Traits: [.. unit.Traits ?? []],
                 IsLegendaryHero: unit.IsLegendaryHero,
-                SwarmSummonFor: unit.SwarmSummonFor),
+                SwarmSummonFor: unit.SwarmSummonFor,
+                Footprint: unit.Footprint ?? UnitFootprint.Single),
             // A unit whose stats are missing loads with none; the problem holds it back.
             BaseStats: fields.StatedObject(nameof(unit.BaseStats), unit.BaseStats, Stats, unloaded: default),
             Reforming: fields.Stated(nameof(unit.Reforming), unit.Reforming),
@@ -58,18 +59,14 @@ internal static class UnitMapper
     private static AbilityDefinition? ActiveAbility(UnitDto unit, EntryFields unitFields, EffectJsonReader effects)
     {
         AbilityDto? ability = unitFields.StatedOrNull(nameof(unit.ActiveAbility), unit.ActiveAbilityStated, unit.ActiveAbility);
-        if (ability is null)
-        {
-            return null;
-        }
-
-        EntryFields fields = unitFields.Child(nameof(unit.ActiveAbility), ability);
-        return new AbilityDefinition(
-            new AbilityDefId(fields.NonBlankText(nameof(ability.Id), ability.Id)),
-            fields.StatedText(nameof(ability.Name), ability.Name),
-            fields.StatedText(nameof(ability.Description), ability.Description),
-            effects.ReadSteps(ability.Effects, fields.At(nameof(ability.Effects)), minCount: 1));
+        return ability is null ? null : ReadAbility(ability, unitFields.Child(nameof(unit.ActiveAbility), ability), effects);
     }
+
+    private static AbilityDefinition ReadAbility(AbilityDto ability, EntryFields fields, EffectJsonReader effects) => new(
+        new AbilityDefId(fields.NonBlankText(nameof(ability.Id), ability.Id)),
+        fields.StatedText(nameof(ability.Name), ability.Name),
+        fields.StatedText(nameof(ability.Description), ability.Description),
+        effects.ReadSteps(ability.Effects, fields.At(nameof(ability.Effects)), minCount: 1));
 
     private static IReadOnlyList<BossPhaseDefinition> BossPhases(UnitDto unit, EntryFields unitFields, EffectJsonReader effects) =>
         unit.BossPhases is null
@@ -95,7 +92,8 @@ internal static class UnitMapper
             SurgeNextWave: fields.Stated(nameof(phase.SurgeNextWave), phase.SurgeNextWave),
             ClearThreat: fields.Stated(nameof(phase.ClearThreat), phase.ClearThreat),
             SquadOrder: fields.Stated(nameof(phase.SquadOrder), phase.SquadOrder)),
-        TransitionEffects: effects.ReadSteps(phase.TransitionEffects, fields.At(nameof(phase.TransitionEffects)), minCount: 0));
+        TransitionEffects: effects.ReadSteps(phase.TransitionEffects, fields.At(nameof(phase.TransitionEffects)), minCount: 0),
+        PhaseAbility: phase.PhaseAbility is null ? null : ReadAbility(phase.PhaseAbility, fields.Child(nameof(phase.PhaseAbility), phase.PhaseAbility), effects));
 
     private sealed class UnitDto : ContentEntry
     {
@@ -125,6 +123,7 @@ internal static class UnitMapper
         public List<UnitTrait>? Traits { get; init; }
         public bool IsLegendaryHero { get; init; }
         public Faction? SwarmSummonFor { get; init; }
+        public UnitFootprint? Footprint { get; init; }
         public int CommandPhaseEnergyBonus { get; init; }
         public string? Tier2UnlockTriggerId { get; init; }
         public string? Tier2BonusSummary { get; init; }
@@ -144,6 +143,7 @@ internal static class UnitMapper
 
         [JsonConverter(typeof(EffectJsonConverter))]
         public JsonElement TransitionEffects { get; init; }
+        public AbilityDto? PhaseAbility { get; init; }
     }
 
     private sealed class UnitStatsDto : KeyCheckedObject

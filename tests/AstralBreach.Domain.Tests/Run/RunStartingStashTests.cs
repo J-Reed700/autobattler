@@ -47,7 +47,7 @@ public sealed class RunStartingStashTests
         var commanderUnit = new UnitDefinition(
             commanderUnitId,
             "Kael",
-            new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
+            new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: [], Footprint: UnitFootprint.Single),
             new UnitStats(100, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 12),
             Reforming: false,
             new UnitKit(InnateTriggers: []));

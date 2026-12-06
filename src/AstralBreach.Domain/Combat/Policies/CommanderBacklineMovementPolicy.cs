@@ -19,7 +19,7 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
     {
         PositionedUnit actor = situation.Actor;
 
-        int nearestEnemyDist = situation.Enemies.Min(e => actor.Pos.DistanceTo(e.Pos));
+        int nearestEnemyDist = situation.Enemies.Min(e => actor.DistanceTo(e));
 
         // Step 1 — Self-Preservation Kiting (Threatened)
         bool wounded = actor.Unit.CurrentHp * 100 <= actor.Unit.Stats.MaxHp * WoundedHpPercent;
@@ -46,7 +46,7 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
 
         var openNeighbors = grid.GetValidNeighbors(actor.Pos)
             .Where(h => !grid.IsOccupied(h))
-            .Select(h => (Hex: h, MinDist: situation.Enemies.Min(e => h.DistanceTo(e.Pos))))
+            .Select(h => (Hex: h, MinDist: situation.Enemies.Min(e => e.DistanceTo(h))))
             .OrderByDescending(candidate => candidate.MinDist)
             .ThenByDescending(candidate => actor.Unit.Faction == Faction.Player ? -candidate.Hex.ToOffset().Col : candidate.Hex.ToOffset().Col)
             .ThenBy(candidate => candidate.Hex)
@@ -68,8 +68,8 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
         PositionedUnit actor = situation.Actor;
         int range = actor.Unit.Stats.Range;
 
-        HexCoord? next = pathfinder.FindNextStep(situation.Grid, actor.Pos, situation.Target.Pos, range);
-        if (next.HasValue && situation.Enemies.Min(e => next.Value.DistanceTo(e.Pos)) >= Math.Max(MinEdgeDistanceFromEnemies, range))
+        HexCoord? next = pathfinder.FindNextStep(situation.Grid, actor.Pos, situation.Target.Pos, situation.Target.Footprint, range);
+        if (next.HasValue && situation.Enemies.Min(e => e.DistanceTo(next.Value)) >= Math.Max(MinEdgeDistanceFromEnemies, range))
         {
             return MovementDecision.StepTo(next.Value);
         }

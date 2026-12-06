@@ -12,7 +12,7 @@ internal sealed class UnitDiedEffect : BoardEventEffect<UnitDiedEvent>
 {
     public override void Show(UnitDiedEvent ev, EffectBatch batch, ICollection<IBoardCue> cues)
     {
-        Vector3 floor = FloorOf(ev.LastPosition);
+        Vector3 floor = batch.Units.Space.FloorOf(ev.LastPosition);
         Color color = ev.Faction == Faction.Player ? AstralPalette.HpRed : AstralPalette.FluxViolet;
         cues.Add(new RingCue(Above(floor, 0.08f), color, 0.35f, 1.45f, 0.45f));
         cues.Add(new SparkBurstCue(Above(floor, 0.70f), color, 12, 1.2f));

@@ -44,7 +44,7 @@ internal sealed class LiveActTransition
         rootCol.AddChild(_cosmeticTrophy);
 
         _readiness = new ReadinessStrip(rootCol);
-        _proceed = new ProceedButtonRow(rootCol, signals.Proceed);
+        _proceed = new ProceedButtonRow(rootCol, signals.Proceed, signals.Extract);
     }
 
     /// <summary>Shows what the state holds.</summary>
@@ -56,7 +56,14 @@ internal sealed class LiveActTransition
         _vault.Show(transition.Vault);
         _cosmeticTrophy.ShowTrophy(transition.Trophy, transition.CommanderId, _state.Catalog, _state.Cosmetics);
         _readiness.Show(transition.Readiness);
-        _proceed.Show();
+        if (transition.CanExtract)
+        {
+            _proceed.ShowBreachThreshold();
+        }
+        else
+        {
+            _proceed.ShowAdvance();
+        }
     }
 
     /// <summary>Redraws the boss trophy as the commander now wears <paramref name="cosmetics"/>.</summary>

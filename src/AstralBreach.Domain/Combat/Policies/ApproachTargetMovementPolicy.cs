@@ -7,7 +7,12 @@ public sealed class ApproachTargetMovementPolicy(IHexPathfinder pathfinder) : IM
 {
     // The pathfinder returns null when the actor is already within range, so no separate range check is needed.
     public MovementDecision DecideMove(MovementSituation situation) =>
-        pathfinder.FindNextStep(situation.Grid, situation.Actor.Pos, situation.Target.Pos, situation.Actor.Unit.Stats.Range) is { } next
+        pathfinder.FindNextStep(
+            situation.Grid,
+            situation.Actor.Pos,
+            situation.Target.Pos,
+            situation.Target.Footprint,
+            situation.Actor.Unit.Stats.Range) is { } next
             ? MovementDecision.StepTo(next)
             : MovementDecision.Stay;
 }

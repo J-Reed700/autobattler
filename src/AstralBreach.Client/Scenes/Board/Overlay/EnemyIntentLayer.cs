@@ -83,7 +83,7 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
         out Vector2 toPx)
     {
         Vector3 fromWorld = Above(_units.LocateOr(intent.EnemyUnitId, intent.EnemyPosition), 0.85f);
-        Vector3 toWorld = Above(HexToWorld3D(target), HexTopY + 0.55f);
+        Vector3 toWorld = Above(frame.Space.HexToWorld3D(target), HexTopY + 0.55f);
         toPx = default;
         return frame.TryProject(fromWorld, out fromPx) && frame.TryProject(toWorld, out toPx);
     }

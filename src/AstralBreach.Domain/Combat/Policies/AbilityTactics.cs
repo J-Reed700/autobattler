@@ -25,7 +25,7 @@ public static class AbilityTactics
         {
             return targeted.Any(step =>
                 step.Targets is WithinRadiusSelector wr &&
-                context.Enemies.Any(e => context.Caster.Pos.DistanceTo(e.Pos) <= wr.Radius));
+                context.Enemies.Any(e => context.Caster.DistanceTo(e) <= wr.Radius));
         }
 
         if (targeted.All(step => IsPureAllyAction<HealAction>(step)))
@@ -132,7 +132,7 @@ public static class AbilityTactics
                 .Select(s => s.Targets)
                 .OfType<WithinRadiusSelector>()
                 .Max(wr => wr.Radius);
-            return pool.Where(a => context.Caster.Pos.DistanceTo(a.Pos) <= maxRadius);
+            return pool.Where(a => context.Caster.DistanceTo(a) <= maxRadius);
         }
 
         return pool;
@@ -145,13 +145,13 @@ public static class AbilityTactics
         int? selectorReach)
     {
         int maxRange = selectorReach ?? caster.Unit.Stats.Range;
-        List<PositionedUnit> inRange = enemies.Where(e => caster.Pos.DistanceTo(e.Pos) <= maxRange).ToList();
+        List<PositionedUnit> inRange = enemies.Where(e => caster.DistanceTo(e) <= maxRange).ToList();
         IReadOnlyList<PositionedUnit> candidates = inRange.Count > 0 ? inRange : enemies;
 
         return candidates
             .OrderByDescending(c => CountLineHits(caster.Pos, c.Pos, enemies, selectorReach))
             .ThenBy(c => c.Unit.Id == defaultTarget.Unit.Id ? 0 : 1)
-            .ThenBy(c => caster.Pos.DistanceTo(c.Pos))
+            .ThenBy(c => caster.DistanceTo(c))
             .ThenBy(c => c.Unit.Id)
             .First();
     }
@@ -171,7 +171,7 @@ public static class AbilityTactics
         HashSet<HexCoord> line = origin.GetLineTo(end)
             .Where(h => h != origin && origin.DistanceTo(h) <= reach)
             .ToHashSet();
-        return enemies.Count(e => line.Contains(e.Pos));
+        return enemies.Count(e => e.OccupiedHexes.Any(line.Contains));
     }
 
     private static PositionedUnit BestSplashTarget(
@@ -180,13 +180,13 @@ public static class AbilityTactics
         PositionedUnit defaultTarget,
         int radius)
     {
-        List<PositionedUnit> inRange = enemies.Where(e => caster.Pos.DistanceTo(e.Pos) <= caster.Unit.Stats.Range).ToList();
+        List<PositionedUnit> inRange = enemies.Where(e => caster.DistanceTo(e) <= caster.Unit.Stats.Range).ToList();
         IReadOnlyList<PositionedUnit> candidates = inRange.Count > 0 ? inRange : enemies;
 
         return candidates
-            .OrderByDescending(c => enemies.Count(e => c.Pos.DistanceTo(e.Pos) <= radius))
+            .OrderByDescending(c => enemies.Count(e => e.DistanceTo(c.Pos) <= radius))
             .ThenBy(c => c.Unit.Id == defaultTarget.Unit.Id ? 0 : 1)
-            .ThenBy(c => caster.Pos.DistanceTo(c.Pos))
+            .ThenBy(c => caster.DistanceTo(c))
             .ThenBy(c => c.Unit.Id)
             .First();
     }

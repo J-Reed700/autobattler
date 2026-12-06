@@ -29,20 +29,26 @@ internal static class ActTransitionMapper
             Vault(transition, catalog),
             transition.CosmeticReward,
             run.Commander.Definition.Id,
-            Readiness(run, transition.Awards));
+            Readiness(run, transition.Awards),
+            transition.CanExtract);
     }
 
     /// <summary>The chapter header for <paramref name="transition"/> in a run of <paramref name="totalActs"/> acts.</summary>
-    /// <exception cref="ArgumentOutOfRangeException">The transition follows an act past the second.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The transition follows an act past the third.</exception>
     public static TransitionHeaderModel Header(ActTransitionSnapshot transition, int totalActs)
     {
         ArgumentNullException.ThrowIfNull(transition);
         int nextAct = transition.NextActNumber;
+        string eyebrow = transition.CanExtract
+            ? $"ACT {CompletedActNumeral(transition)} COMPLETE  ·  BREACH THRESHOLD"
+            : $"ACT {CompletedActNumeral(transition)} COMPLETE  ·  SECTOR BREACHED";
+        string tail = transition.CanExtract
+            ? "Extract now to claim standard victory, or descend into the Mythic Breach."
+            : "Systems repaired and tactical manifest synchronized for descent.";
         return new TransitionHeaderModel(
-            $"ACT {CompletedActNumeral(transition)} COMPLETE  ·  SECTOR BREACHED",
+            eyebrow,
             StarChartTheme.GetActTitle(nextAct),
-            string.Create(CultureInfo.InvariantCulture, $"Act {nextAct} of {totalActs} — {StarChartTheme.GetActSubtitle(nextAct)}. ") +
-            "Systems repaired and tactical manifest synchronized for descent.");
+            string.Create(CultureInfo.InvariantCulture, $"Act {nextAct} of {totalActs} — {StarChartTheme.GetActSubtitle(nextAct)}. ") + tail);
     }
 
     /// <summary>The sanctum vault of <paramref name="transition"/>.</summary>
@@ -102,11 +108,12 @@ internal static class ActTransitionMapper
             BreachDepthText.Compact(BreachDepthModifiers.ForDepth(depth)));
     }
 
-    // The act the transition follows, in Roman numerals. Only the first two acts end in a transition: the last ends the run.
+    // The act the transition follows, in Roman numerals. Acts I–III can transition onward; Act IV ends the run.
     private static string CompletedActNumeral(ActTransitionSnapshot transition) => transition.CompletedActNumber switch
     {
         1 => "I",
         2 => "II",
-        int act => throw new ArgumentOutOfRangeException(nameof(transition), act, "Only the first two acts end in an act transition."),
+        3 => "III",
+        int act => throw new ArgumentOutOfRangeException(nameof(transition), act, "Only the first three acts end in an act transition."),
     };
 }

@@ -6,6 +6,7 @@ using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using Godot;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects.Handlers;
@@ -73,7 +74,7 @@ public sealed class SupportEffectTests
     [Fact]
     public void AStatusOnAJustRemovedUnitOnlySparksWhereItFell()
     {
-        Vector3 fell = FloorOf(_target.Position);
+        Vector3 fell = BoardGeometry.Standard.FloorOf(_target.Position);
         _units.Remove(_target.Id, fell, isHighValue: false);
 
         List<IBoardCue> cues = EffectCues.Of(new StatusAppliedEffect(), Status(StatusType.Stasis, triggeredFreeze: true), _units);

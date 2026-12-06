@@ -3474,5 +3474,347 @@
         "spawnPulse": 3
       }
     ]
+  },
+  {
+    "id": "enc_act4_elite_wyrmkin_vanguard",
+    "name": "Wyrmkin Vanguard",
+    "actNumber": 4,
+    "doctrineId": "doctrine_feedback_loop",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_wyrmkin",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_clutch_egg",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_elite_ossuary_guard",
+    "name": "Ossuary Ritual Guard",
+    "actNumber": 4,
+    "doctrineId": "doctrine_venom_lash",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "mythic_flesh_abomination",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_ritual_acolyte",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 4,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_elite_abyssal_tide",
+    "name": "Abyssal Tide-Pack",
+    "actNumber": 4,
+    "doctrineId": "doctrine_umbral_mark",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_boss_sol_maw",
+    "name": "Crucible of Sol-Maw",
+    "actNumber": 4,
+    "doctrineId": "doctrine_slow_burn",
+    "tier": "Boss",
+    "boardLayout": "Colossal9x7",
+    "spawns": [
+      {
+        "unitDefId": "boss_sol_maw",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_wyrmkin",
+        "col": 8,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_clutch_egg",
+        "col": 8,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 8,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 8,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "mythic_wyrmkin",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_boss_malakor",
+    "name": "Cathedra of Malakor",
+    "actNumber": 4,
+    "doctrineId": "doctrine_martyrs_wake",
+    "tier": "Boss",
+    "boardLayout": "Colossal9x7",
+    "spawns": [
+      {
+        "unitDefId": "boss_malakor",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_flesh_abomination",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 8,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 8,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_ritual_acolyte",
+        "col": 8,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_flesh_abomination",
+        "col": 8,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_boss_charybdis",
+    "name": "Maelstrom of Charybdis",
+    "actNumber": 4,
+    "doctrineId": "doctrine_blood_in_the_water",
+    "tier": "Boss",
+    "boardLayout": "Colossal9x7",
+    "spawns": [
+      {
+        "unitDefId": "boss_charybdis",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 8,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 8,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 8,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
   }
 ]
