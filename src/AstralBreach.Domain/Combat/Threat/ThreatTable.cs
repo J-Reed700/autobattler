@@ -52,7 +52,7 @@ public sealed class ThreatTable : IReadOnlyThreatTable
         double gain = amount * ThreatTuning.SupportThreatFactor * ArchetypeMultiplier(source);
         foreach (PositionedUnit opponent in livingOpponents)
         {
-            if (beneficiaryPos.DistanceTo(opponent.Pos) <= ThreatTuning.SupportThreatRadius)
+            if (opponent.DistanceTo(beneficiaryPos) <= ThreatTuning.SupportThreatRadius)
             {
                 AddThreat(opponent.Unit.Id, source.Id, gain);
             }

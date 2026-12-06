@@ -12,18 +12,31 @@ internal static class AbilityIndex
         var abilities = new Dictionary<AbilityDefId, AbilityDefinition>();
         foreach (UnitDefinition unit in units)
         {
-            if (unit.Kit.ActiveAbility is not { } ability || ability.Id.Value == EntryFields.UnloadedName)
+            string owner = ContentFiles.Owner(nameof(IContentDefinitions.Units), unit.Id.Value);
+            Register(abilities, unit.Kit.ActiveAbility, $"{owner}.ActiveAbility.Id", load);
+            for (int i = 0; i < unit.Kit.Phases.Count; i++)
             {
-                continue;
-            }
-
-            if (!abilities.TryAdd(ability.Id, ability))
-            {
-                string at = $"{ContentFiles.Owner(nameof(IContentDefinitions.Units), unit.Id.Value)}.ActiveAbility.Id";
-                load.Report(ContentProblemKind.DuplicateAbilityId, at, ability.Id.Value);
+                Register(abilities, unit.Kit.Phases[i].PhaseAbility, $"{owner}.BossPhases[{i}].PhaseAbility.Id", load);
             }
         }
 
         return abilities;
+    }
+
+    private static void Register(
+        Dictionary<AbilityDefId, AbilityDefinition> abilities,
+        AbilityDefinition? ability,
+        string at,
+        ContentLoad load)
+    {
+        if (ability is null || ability.Id.Value == EntryFields.UnloadedName)
+        {
+            return;
+        }
+
+        if (!abilities.TryAdd(ability.Id, ability))
+        {
+            load.Report(ContentProblemKind.DuplicateAbilityId, at, ability.Id.Value);
+        }
     }
 }

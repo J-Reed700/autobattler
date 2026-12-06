@@ -76,6 +76,7 @@ internal static class SectorModifierAssigner
         1 => 0.34,
         2 => 0.46,
         3 => 0.56,
+        4 => 0.65,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no hazard chance.")
     };
 }

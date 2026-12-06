@@ -11,3 +11,7 @@ dotnet_diagnostic.IDE0005.severity = warning
 # A public member needs no doc comment: comments are written where they explain why, not for coverage.
 # The doc comments that do exist are still compiled (GenerateDocumentationFile) and must be valid.
 dotnet_diagnostic.CS1591.severity = none
+
+[src/AstralBreach.Domain/Primitives/UnitFootprint.cs]
+# UnitFootprint.Single names a one-hex footprint in domain/content JSON, not System.Single.
+dotnet_diagnostic.CA1720.severity = none

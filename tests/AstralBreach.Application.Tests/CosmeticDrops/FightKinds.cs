@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Tests.CosmeticDrops;
 
@@ -18,7 +19,7 @@ internal static class FightKinds
         {
             (MapNodeType.Skirmish, _) => FightKind.Skirmish,
             (MapNodeType.Elite, _) => node.Threat.Modifier == SectorModifier.Overclocked ? FightKind.ApexElite : FightKind.Elite,
-            (MapNodeType.Boss, int act) when act == progress.TotalActs => FightKind.FinalBoss,
+            (MapNodeType.Boss, int act) when RunActs.CanWinIn(act) => FightKind.FinalBoss,
             (MapNodeType.Boss, 1) => FightKind.ActOneBoss,
             (MapNodeType.Boss, 2) => FightKind.ActTwoBoss,
             _ => throw new InvalidOperationException($"A {node.NodeType} node in act {progress.ActNumber} is no fight these tests know.")

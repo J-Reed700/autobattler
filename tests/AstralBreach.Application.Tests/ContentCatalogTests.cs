@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.TestSupport;
 
@@ -15,12 +14,12 @@ public sealed class ContentCatalogTests
     {
         JsonContentCatalog catalog = ShippedContent.Catalog;
 
-        Assert.Equal(138, catalog.Units.Count);
-        Assert.Equal(220, catalog.Cards.Count);
-        Assert.Equal(154, catalog.Augments.Count);
+        Assert.Equal(197, catalog.Units.Count);
+        Assert.Equal(280, catalog.Cards.Count);
+        Assert.Equal(195, catalog.Augments.Count);
         Assert.Equal(46, catalog.Relics.Count);
         Assert.Equal(20, catalog.Items.Count);
-        Assert.Equal(75, catalog.Encounters.Count);
+        Assert.Equal(81, catalog.Encounters.Count);
         Assert.Equal(6, catalog.Commanders.Count);
         Assert.Equal(12, catalog.Enchantments.Count);
         Assert.Equal(14, catalog.AnomalyEvents.Count);
@@ -222,12 +221,18 @@ public sealed class ContentCatalogTests
             Assert.Same(encounter, catalog.GetEncounter(encounterId));
             Assert.NotEmpty(encounter.Spawns);
 
+            int columns = BattlefieldLayouts.Columns(encounter.BoardLayout);
+            int rows = BattlefieldLayouts.Rows(encounter.BoardLayout);
             foreach (EnemySpawnSpec spawn in encounter.Spawns)
             {
                 UnitDefinition enemy = catalog.GetUnit(spawn.UnitDefId);
                 Assert.Equal(spawn.UnitDefId, enemy.Id);
-                Assert.InRange(spawn.Col, 0, BattlefieldGrid.DefaultColumns - 1);
-                Assert.InRange(spawn.Row, 0, BattlefieldGrid.DefaultRows - 1);
+                Assert.InRange(spawn.Col, 0, columns - 1);
+                Assert.InRange(spawn.Row, 0, rows - 1);
+                Assert.True(BattlefieldLayouts.IsFootprintInBounds(
+                    encounter.BoardLayout,
+                    enemy.Profile.Footprint,
+                    HexCoord.FromOffset(spawn.Col, spawn.Row)));
                 Assert.True(spawn.SpawnPulse >= 1);
             }
         }

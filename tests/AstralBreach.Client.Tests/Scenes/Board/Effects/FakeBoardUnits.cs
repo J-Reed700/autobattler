@@ -17,6 +17,8 @@ internal sealed class FakeBoardUnits : IBoardUnits
     private readonly Dictionary<UnitId, BoardUnit> _standees = [];
     private readonly Dictionary<UnitId, RemovedUnit> _removed = [];
 
+    public BoardSpace Space { get; } = BoardGeometry.Standard;
+
     public IEnumerable<BoardUnit> Standees => _standees.Values;
 
     /// <summary>Stands <paramref name="unit"/> on its hex and returns where it stands.</summary>

@@ -69,6 +69,7 @@ internal static class GameAppWiring
         screens.ActTransition.EquipCosmeticRequested += app.OnEquipCosmeticRequested;
         screens.ActTransition.RelicSelected += id => app.ExecuteRunAction(s => s.ClaimActTransitionRelic(id), sfx => sfx.PlayPromote());
         screens.ActTransition.ProceedToNextActRequested += () => app.ExecuteRunAction(s => s.ProceedToNextAct(), sfx => sfx.PlayDeploy());
+        screens.ActTransition.ExtractRequested += () => app.ExecuteRunAction(s => s.ExtractFromBreachThreshold(), sfx => sfx.PlayPromote());
 
         screens.RunEnd.EquipCosmeticRequested += app.OnEquipCosmeticRequested;
         screens.RunEnd.OpenLeaderboardRequested += runId => app.OpenLeaderboard(runId);

@@ -12,7 +12,8 @@ public sealed record EncounterDefinition(
     IReadOnlyList<EnemySpawnSpec> Spawns,
     EncounterTier Tier = EncounterTier.Skirmish,
     int ActNumber = 1,
-    DoctrineDefId? DoctrineId = null)
+    DoctrineDefId? DoctrineId = null,
+    BattlefieldLayout BoardLayout = BattlefieldLayout.Standard7x6)
 {
     /// <summary>Whether the encounter is a boss fight: the one tier whose battle ends on the boss and escalates sooner.</summary>
     public bool IsBoss => Tier == EncounterTier.Boss;

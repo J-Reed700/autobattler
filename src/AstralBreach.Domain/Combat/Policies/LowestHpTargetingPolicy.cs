@@ -12,7 +12,7 @@ public sealed class LowestHpTargetingPolicy : ITargetingPolicy
         PositionedUnit? chosen = context.Enemies
             .OrderBy(e => LethalConfirm.CanKillWithBasicAttack(actor, e) ? 0 : 1)
             .ThenBy(e => e.Unit.CurrentHp + e.Unit.Shield)
-            .ThenBy(e => actor.Pos.DistanceTo(e.Pos))
+            .ThenBy(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
             .FirstOrDefault();

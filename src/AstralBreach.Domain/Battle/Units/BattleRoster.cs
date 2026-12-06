@@ -61,8 +61,9 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
 
     public HexCoord? PositionOf(UnitId id) => Grid.GetUnitPosition(id);
 
-    /// <summary>Whether <paramref name="unit"/> stands on the frontline.</summary>
-    public bool IsOnFrontline(Unit unit) => PositionOf(unit.Id) is HexCoord hex && Grid.IsOnFrontline(hex);
+    /// <summary>Whether any hex occupied by <paramref name="unit"/> stands on the frontline.</summary>
+    public bool IsOnFrontline(Unit unit) =>
+        PositionOf(unit.Id).HasValue && Grid.OccupiedHexesOf(unit.Id).Any(Grid.IsOnFrontline);
 
     /// <summary>
     /// The hex <paramref name="unit"/> stands on. A unit stands on the board from its arrival until its death is
@@ -78,7 +79,7 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
     public Unit? TryPlace(UnitArrival arrival, UnitStats stats)
     {
         var unitId = new UnitId(_nextUnitIdValue);
-        if (!Grid.TryPlace(unitId, arrival.Position))
+        if (!Grid.TryPlace(unitId, arrival.Position, arrival.Definition.Profile.Footprint))
         {
             return null;
         }

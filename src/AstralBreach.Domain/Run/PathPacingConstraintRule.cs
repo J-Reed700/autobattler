@@ -8,10 +8,15 @@ namespace AstralBreach.Domain.Run;
 public sealed class PathPacingConstraintRule : IActMapRule
 {
     public const int MinCombatsPerPath = 4;
+    public const int MythicMinCombatsPerPath = 1;
     public const int MaxVoidMarketsPerPath = 3;
     public const int MaxAnomalyShrinesPerPath = 3;
 
     public string Name => "PathPacingConstraint";
+
+    /// <summary>The minimum non-boss combat encounters a path through <paramref name="actNumber"/> must contain.</summary>
+    public static int MinCombatsFor(int actNumber) =>
+        RunActs.IsMythicBreach(actNumber) ? MythicMinCombatsPerPath : MinCombatsPerPath;
 
     public void Validate(ActMap map, List<ActMapRuleViolation> violations)
     {
@@ -26,7 +31,7 @@ public sealed class PathPacingConstraintRule : IActMapRule
             return;
         }
 
-        CheckBossPaths(boss, violations);
+        CheckBossPaths(map.ActNumber, boss, violations);
     }
 
     /// <summary>
@@ -70,13 +75,14 @@ public sealed class PathPacingConstraintRule : IActMapRule
     /// <summary>The nodes floor by floor. Within a floor any order gives the same tallies, as joining two is order-free.</summary>
     private static IEnumerable<MapNode> InFloorOrder(ActMap map) => map.Nodes.OrderBy(static node => node.Placement.Floor);
 
-    private void CheckBossPaths(PathTally boss, List<ActMapRuleViolation> violations)
+    private void CheckBossPaths(int actNumber, PathTally boss, List<ActMapRuleViolation> violations)
     {
-        if (boss.HasTooFewCombats)
+        int minCombats = MinCombatsFor(actNumber);
+        if (boss.MinCombats < minCombats)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Path to Boss exists with only {boss.MinCombats} combat encounters (Skirmish/Elite); minimum required is {MinCombatsPerPath}."));
+                $"Path to Boss exists with only {boss.MinCombats} combat encounters (Skirmish/Elite); minimum required is {minCombats}."));
         }
 
         if (boss.HasTooManyMarkets)

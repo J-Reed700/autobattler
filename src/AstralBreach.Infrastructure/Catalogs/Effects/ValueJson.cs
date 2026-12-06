@@ -2,7 +2,6 @@ using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Infrastructure.Catalogs.Effects;
 
@@ -63,6 +62,6 @@ internal static class ValueJson
 
     private static HexCoord Cell(JsonFields cell) =>
         HexCoord.FromOffset(
-            cell.Int("col", 0, BattlefieldGrid.DefaultColumns - 1),
-            cell.Int("row", 0, BattlefieldGrid.DefaultRows - 1));
+            cell.Int("col", 0, BattlefieldLayouts.MaxColumns - 1),
+            cell.Int("row", 0, BattlefieldLayouts.MaxRows - 1));
 }

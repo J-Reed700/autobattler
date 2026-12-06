@@ -213,7 +213,8 @@ internal sealed partial class StarChartFolioSurface : Control
     {
         float textY = folio.Position.Y + 31f;
         Color titleCol = StarChartTheme.WithAlpha(ink, 0.68f);
-        for (int s = 0; s < StarChartLayoutSolver.SectorSpanCount; s++)
+        int spanCount = StarChartTheme.GetSectorSpanCount(_actNumber);
+        for (int s = 0; s < spanCount; s++)
         {
             (string title, int startFloor, int endFloor) = StarChartTheme.GetSectorSpan(_actNumber, s);
             if (startFloor >= TotalFloors)
@@ -230,7 +231,7 @@ internal sealed partial class StarChartFolioSurface : Control
 
     private void DrawMilestoneGuideline(int floor, Rect2 folio, Color ink)
     {
-        if (floor >= ActMapSnapshot.BossFloor)
+        if (floor >= TotalFloors - 1)
         {
             return;
         }
@@ -245,7 +246,7 @@ internal sealed partial class StarChartFolioSurface : Control
         float x = StarChartLayoutSolver.GetFloorX(floor, TotalFloors, Size);
         bool isCurrent = floor == _currentFloor;
         bool isReachable = _reachableFloors.Contains(floor);
-        bool isBoss = floor == ActMapSnapshot.BossFloor;
+        bool isBoss = floor == TotalFloors - 1;
 
         Color col = isReachable || isCurrent
             ? StarChartTheme.FolioFloorActiveInk

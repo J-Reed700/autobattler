@@ -469,13 +469,13 @@ resource StyleBoxFlat#0cd5c76b1dfc9e43
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource StyleBoxFlat#f7705eeab73c3563
-  bg_color = rgba(0.1040, 0.0972, 0.0899, 0.8820)
+resource StyleBoxFlat#b94195c0f5d5ec92
+  bg_color = rgba(0.0744, 0.0976, 0.1227, 0.8820)
   border_width_left = 2
   border_width_top = 1
   border_width_right = 1
   border_width_bottom = 1
-  border_color = rgba(0.3825, 0.3423, 0.2785, 0.8500)
+  border_color = rgba(0.2530, 0.3440, 0.4220, 0.8500)
   corner_radius_top_left = 2
   corner_radius_top_right = 2
   corner_radius_bottom_right = 2
@@ -501,18 +501,18 @@ resource StyleBoxFlat#8b7077f47f9afd90
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
 resource Shader#b3c50808d29438bd
   code = text[1385] #7e729e7d36cca1a3
-resource ShaderMaterial#a14465a00915ee89
+resource ShaderMaterial#7057c1f68d02d4ad
   shader = Shader#b3c50808d29438bd
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
-  shader_parameter/accent_color: Color = Color rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  shader_parameter/accent_color: Color = Color rgba(0.4350, 0.6450, 0.7750, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
-resource Image#d52b78331d297723
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #68472c9d0a7591eb}
-resource ImageTexture#5f66f5b6757308fe
-  image = Image#d52b78331d297723
+resource Image#9987269ba16b1d9d
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #797bdfcfe8f94b6f}
+resource ImageTexture#87d3a81d992b9739
+  image = Image#9987269ba16b1d9d
 resource StyleBoxFlat#4ad1551a568f4aa6
   bg_color = rgba(0.0872, 0.0864, 0.1187, 0.8820)
   border_width_left = 2
@@ -538,19 +538,10 @@ resource Image#7424c22860e94b49
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
 resource ImageTexture#4317512428274764
   image = Image#7424c22860e94b49
-resource StyleBoxFlat#b94195c0f5d5ec92
-  bg_color = rgba(0.0744, 0.0976, 0.1227, 0.8820)
-  border_width_left = 2
-  border_width_top = 1
-  border_width_right = 1
-  border_width_bottom = 1
-  border_color = rgba(0.2530, 0.3440, 0.4220, 0.8500)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
-  corner_detail = 4
-  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+resource Image#2d83a12c46fa7199
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #21dfa3477ca25060}
+resource ImageTexture#93a320127d0f7045
+  image = Image#2d83a12c46fa7199
 resource FontVariation#c9193cea38ef198b
   base_font = FontFile#6de7ce31a81cb51f
   spacing_glyph = 1
@@ -614,6 +605,19 @@ resource StyleBoxFlat#53d530481e764551
   border_width_right = 1
   border_width_bottom = 1
   border_color = rgba(0.2390, 0.3475, 0.3415, 0.8500)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+resource StyleBoxFlat#f7705eeab73c3563
+  bg_color = rgba(0.1040, 0.0972, 0.0899, 0.8820)
+  border_width_left = 2
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.3825, 0.3423, 0.2785, 0.8500)
   corner_radius_top_left = 2
   corner_radius_top_right = 2
   corner_radius_bottom_right = 2
@@ -771,7 +775,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[0]~/[0]~/[1]~/[1]~ Labe
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "1/3"
+  text = "1/4"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[0]~/[0]~/[2]~ ColorRect visible
   position = (1028.0000, 7.0000)
   size = (1.0000, 24.0000)
@@ -1476,8 +1480,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "CLAIM MODULE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer hidden
   position = (0.0000, 0.0000)
-  size = (948.0000, 2036.0000)
-  minimum_size = (904.0000, 2036.0000)
+  size = (948.0000, 1898.0000)
+  minimum_size = (904.0000, 1898.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1503,29 +1507,29 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   horizontal_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~ CenterContainer visible
   position = (0.0000, 0.0000)
-  size = (904.0000, 2010.0000)
-  minimum_size = (904.0000, 2010.0000)
+  size = (904.0000, 1872.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (904.0000, 2010.0000)
-  minimum_size = (904.0000, 2010.0000)
+  size = (904.0000, 1872.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1641.0000)
-  minimum_size = (292.0000, 1641.0000)
+  size = (292.0000, 1806.0000)
+  minimum_size = (292.0000, 1806.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1639.0000)
-  minimum_size = (177.0000, 1639.0000)
+  size = (177.0000, 1804.0000)
+  minimum_size = (177.0000, 1804.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1539,11 +1543,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1637.0000)
-  minimum_size = (177.0000, 1637.0000)
+  size = (177.0000, 1802.0000)
+  minimum_size = (177.0000, 1802.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1553,16 +1557,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1611.0000)
-  minimum_size = (149.0000, 1611.0000)
+  size = (149.0000, 1776.0000)
+  minimum_size = (149.0000, 1776.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (147.0000, 32.0000)
-  minimum_size = (147.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -1582,34 +1586,34 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (61.0000, 19.0000)
-  minimum_size = (61.0000, 19.0000)
+  size = (42.0000, 19.0000)
+  minimum_size = (42.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#f7705eeab73c3563
+  theme_override_styles/panel = StyleBoxFlat#b94195c0f5d5ec92
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (58.0000, 17.0000)
-  minimum_size = (58.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -1618,13 +1622,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8590, 0.7736, 0.6314, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -1670,26 +1674,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5f66f5b6757308fe
+  texture = ImageTexture#87d3a81d992b9739
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 429.0000)
-  minimum_size = (1.0000, 429.0000)
+  size = (1.0000, 549.0000)
+  minimum_size = (1.0000, 549.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor"
+  text = "Deploy Arc-Lance Dragoon"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1020.0000)
-  minimum_size = (1.0000, 1020.0000)
+  size = (1.0000, 1065.0000)
+  minimum_size = (1.0000, 1065.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1704,7 +1708,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[221] #09f02624522ff5c1
+  text = text[229] #2e975ceb092fb020
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -1730,16 +1734,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 2010.0000)
-  minimum_size = (292.0000, 2010.0000)
+  size = (292.0000, 1872.0000)
+  minimum_size = (292.0000, 1872.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2008.0000)
-  minimum_size = (177.0000, 2008.0000)
+  size = (177.0000, 1870.0000)
+  minimum_size = (177.0000, 1870.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1756,8 +1760,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2006.0000)
-  minimum_size = (177.0000, 2006.0000)
+  size = (177.0000, 1868.0000)
+  minimum_size = (177.0000, 1868.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1767,8 +1771,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1980.0000)
-  minimum_size = (149.0000, 1980.0000)
+  size = (149.0000, 1842.0000)
+  minimum_size = (149.0000, 1842.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1796,7 +1800,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1892,18 +1896,18 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 333.0000)
-  minimum_size = (1.0000, 333.0000)
+  size = (1.0000, 405.0000)
+  minimum_size = (1.0000, 405.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Purge Protocol"
+  text = "Bastion Medallion"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1485.0000)
-  minimum_size = (1.0000, 1485.0000)
+  size = (1.0000, 1275.0000)
+  minimum_size = (1.0000, 1275.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1918,7 +1922,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[213] #3ceb3c2d0a62a717
+  text = text[245] #b9bc9040afdd07ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -1944,16 +1948,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1638.0000)
-  minimum_size = (292.0000, 1638.0000)
+  size = (292.0000, 1692.0000)
+  minimum_size = (292.0000, 1692.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1636.0000)
-  minimum_size = (177.0000, 1636.0000)
+  size = (177.0000, 1690.0000)
+  minimum_size = (177.0000, 1690.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1967,11 +1971,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1634.0000)
-  minimum_size = (177.0000, 1634.0000)
+  size = (177.0000, 1688.0000)
+  minimum_size = (177.0000, 1688.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1981,16 +1985,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1608.0000)
-  minimum_size = (149.0000, 1608.0000)
+  size = (149.0000, 1662.0000)
+  minimum_size = (149.0000, 1662.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (135.0000, 32.0000)
-  minimum_size = (135.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -2010,34 +2014,34 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "X"
+  text = "3"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  size = (42.0000, 19.0000)
+  minimum_size = (42.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#4ad1551a568f4aa6
+  theme_override_styles/panel = StyleBoxFlat#b94195c0f5d5ec92
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -2046,13 +2050,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7435, 0.6994, 0.8294, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ORDER"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -2098,26 +2102,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#93a320127d0f7045
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 381.0000)
-  minimum_size = (1.0000, 381.0000)
+  size = (1.0000, 285.0000)
+  minimum_size = (1.0000, 285.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Bastion Protocol"
+  text = "Arc Sentinel"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1065.0000)
-  minimum_size = (1.0000, 1065.0000)
+  size = (1.0000, 1215.0000)
+  minimum_size = (1.0000, 1215.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2132,7 +2136,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[274] #2d620249e539fd06
+  text = text[333] #f6c439b04004921c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4167,7 +4171,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
 node /ArmoryRelayGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #c9625d62b35b6d86 over 345 blocks
+-- checkpoint 2 at frame 3: #302f714ec7169213 over 345 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the dossier
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -4209,7 +4213,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #b57342afee87dac4 over 345 blocks
+-- checkpoint 4 at frame 5: #abc7739200f61bb8 over 345 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the armory leaves alone
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4251,7 +4255,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #764c1c103138a723 over 345 blocks
+-- checkpoint 6 at frame 7: #fe0f34f1d93916c6 over 345 blocks
 == checkpoint 7 at frame 8: the requisition tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -4393,7 +4397,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (290.0000, 326.0000)
@@ -4416,7 +4420,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (262.0000, 32.0000)
-  minimum_size = (147.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -4427,26 +4431,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (38.0000, 0.0000)
   size = (224.0000, 32.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (224.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (58.0000, 17.0000)
-  minimum_size = (58.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -4455,17 +4459,17 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8590, 0.7736, 0.6314, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (67.0000, 0.0000)
+  position = (48.0000, 0.0000)
   size = (42.0000, 19.0000)
   minimum_size = (42.0000, 19.0000)
   layout_mode = 2
@@ -4507,10 +4511,10 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (262.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5f66f5b6757308fe
+  texture = ImageTexture#87d3a81d992b9739
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -4521,7 +4525,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor"
+  text = "Deploy Arc-Lance Dragoon"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -4541,7 +4545,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[221] #09f02624522ff5c1
+  text = text[229] #2e975ceb092fb020
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4624,7 +4628,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -4718,7 +4722,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Purge Protocol"
+  text = "Bastion Medallion"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -4738,7 +4742,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[213] #3ceb3c2d0a62a717
+  text = text[245] #b9bc9040afdd07ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4787,7 +4791,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (290.0000, 326.0000)
@@ -4810,7 +4814,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (262.0000, 32.0000)
-  minimum_size = (135.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -4821,26 +4825,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "X"
+  text = "3"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (38.0000, 0.0000)
   size = (224.0000, 32.0000)
-  minimum_size = (97.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (224.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -4849,17 +4853,17 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7435, 0.6994, 0.8294, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ORDER"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (55.0000, 0.0000)
+  position = (48.0000, 0.0000)
   size = (42.0000, 19.0000)
   minimum_size = (42.0000, 19.0000)
   layout_mode = 2
@@ -4901,10 +4905,10 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (262.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#93a320127d0f7045
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -4915,7 +4919,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Bastion Protocol"
+  text = "Arc Sentinel"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -4935,7 +4939,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[274] #2d620249e539fd06
+  text = text[333] #f6c439b04004921c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4959,7 +4963,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 8 at frame 9: #3da49132aeb60af2 over 345 blocks
+-- checkpoint 8 at frame 9: #0328104d789f8ffe over 345 blocks
 == checkpoint 9 at frame 10: the replicate tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -6938,7 +6942,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 10 at frame 11: #8b9b521dc22b8aaf over 345 blocks
+-- checkpoint 10 at frame 11: #f29d7696226851de over 345 blocks
 event unhandled input: WheelDown release at (720.0000, 560.5000)
 == checkpoint 11 at frame 12: the deck a notch down
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
@@ -6998,7 +7002,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 12
   columns = 3
--- checkpoint 12 at frame 13: #7cf5d86d332c3653 over 345 blocks
+-- checkpoint 12 at frame 13: #0a03a80ff207b587 over 345 blocks
 == checkpoint 13 at frame 14: back to the gear tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -7093,7 +7097,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   theme_override_constants/separation = 12
--- checkpoint 14 at frame 15: #5375ed7726d9cac2 over 345 blocks
+-- checkpoint 14 at frame 15: #36634a39c22c086a over 345 blocks
 event ClaimGearRequested(item_stasis_emitter)
 == checkpoint 15 at frame 16: CLAIM MODULE on the second module: claimed and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -7192,7 +7196,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer hidden
   position = (0.0000, 0.0000)
   size = (948.0000, 577.0000)
-  minimum_size = (904.0000, 2036.0000)
+  minimum_size = (904.0000, 1898.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7200,28 +7204,28 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~ CenterContainer visible
   position = (0.0000, 26.0000)
   size = (948.0000, 551.0000)
-  minimum_size = (904.0000, 2010.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~ HBoxContainer visible
   position = (22.0000, 110.0000)
   size = (904.0000, 330.0000)
-  minimum_size = (904.0000, 2010.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1641.0000)
-  minimum_size = (292.0000, 1641.0000)
+  size = (292.0000, 1806.0000)
+  minimum_size = (292.0000, 1806.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1639.0000)
-  minimum_size = (177.0000, 1639.0000)
+  size = (177.0000, 1804.0000)
+  minimum_size = (177.0000, 1804.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7235,11 +7239,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1637.0000)
-  minimum_size = (177.0000, 1637.0000)
+  size = (177.0000, 1802.0000)
+  minimum_size = (177.0000, 1802.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7249,16 +7253,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1611.0000)
-  minimum_size = (149.0000, 1611.0000)
+  size = (149.0000, 1776.0000)
+  minimum_size = (149.0000, 1776.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (147.0000, 32.0000)
-  minimum_size = (147.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -7269,26 +7273,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (58.0000, 17.0000)
-  minimum_size = (58.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -7297,13 +7301,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8590, 0.7736, 0.6314, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -7349,26 +7353,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5f66f5b6757308fe
+  texture = ImageTexture#87d3a81d992b9739
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 429.0000)
-  minimum_size = (1.0000, 429.0000)
+  size = (1.0000, 549.0000)
+  minimum_size = (1.0000, 549.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor"
+  text = "Deploy Arc-Lance Dragoon"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1020.0000)
-  minimum_size = (1.0000, 1020.0000)
+  size = (1.0000, 1065.0000)
+  minimum_size = (1.0000, 1065.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7383,7 +7387,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[221] #09f02624522ff5c1
+  text = text[229] #2e975ceb092fb020
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -7409,16 +7413,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 2010.0000)
-  minimum_size = (292.0000, 2010.0000)
+  size = (292.0000, 1872.0000)
+  minimum_size = (292.0000, 1872.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2008.0000)
-  minimum_size = (177.0000, 2008.0000)
+  size = (177.0000, 1870.0000)
+  minimum_size = (177.0000, 1870.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7435,8 +7439,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2006.0000)
-  minimum_size = (177.0000, 2006.0000)
+  size = (177.0000, 1868.0000)
+  minimum_size = (177.0000, 1868.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7446,8 +7450,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1980.0000)
-  minimum_size = (149.0000, 1980.0000)
+  size = (149.0000, 1842.0000)
+  minimum_size = (149.0000, 1842.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7466,7 +7470,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -7554,18 +7558,18 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 333.0000)
-  minimum_size = (1.0000, 333.0000)
+  size = (1.0000, 405.0000)
+  minimum_size = (1.0000, 405.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Purge Protocol"
+  text = "Bastion Medallion"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1485.0000)
-  minimum_size = (1.0000, 1485.0000)
+  size = (1.0000, 1275.0000)
+  minimum_size = (1.0000, 1275.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7580,7 +7584,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[213] #3ceb3c2d0a62a717
+  text = text[245] #b9bc9040afdd07ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -7606,16 +7610,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1638.0000)
-  minimum_size = (292.0000, 1638.0000)
+  size = (292.0000, 1692.0000)
+  minimum_size = (292.0000, 1692.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1636.0000)
-  minimum_size = (177.0000, 1636.0000)
+  size = (177.0000, 1690.0000)
+  minimum_size = (177.0000, 1690.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7629,11 +7633,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1634.0000)
-  minimum_size = (177.0000, 1634.0000)
+  size = (177.0000, 1688.0000)
+  minimum_size = (177.0000, 1688.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7643,16 +7647,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1608.0000)
-  minimum_size = (149.0000, 1608.0000)
+  size = (149.0000, 1662.0000)
+  minimum_size = (149.0000, 1662.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (135.0000, 32.0000)
-  minimum_size = (135.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -7663,26 +7667,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "X"
+  text = "3"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -7691,13 +7695,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7435, 0.6994, 0.8294, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ORDER"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -7743,26 +7747,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#93a320127d0f7045
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 381.0000)
-  minimum_size = (1.0000, 381.0000)
+  size = (1.0000, 285.0000)
+  minimum_size = (1.0000, 285.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Bastion Protocol"
+  text = "Arc Sentinel"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1065.0000)
-  minimum_size = (1.0000, 1065.0000)
+  size = (1.0000, 1215.0000)
+  minimum_size = (1.0000, 1215.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7777,7 +7781,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[274] #2d620249e539fd06
+  text = text[333] #f6c439b04004921c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -9668,7 +9672,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 17 at frame 18: #856c1849ddc5417e over 345 blocks
+-- checkpoint 17 at frame 18: #cb8cdebf8a36a844 over 345 blocks
 == checkpoint 18 at frame 19: the requisition tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -9801,7 +9805,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (290.0000, 326.0000)
@@ -9824,7 +9828,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (262.0000, 32.0000)
-  minimum_size = (147.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -9835,26 +9839,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (38.0000, 0.0000)
   size = (224.0000, 32.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (224.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (58.0000, 17.0000)
-  minimum_size = (58.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -9863,17 +9867,17 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8590, 0.7736, 0.6314, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (67.0000, 0.0000)
+  position = (48.0000, 0.0000)
   size = (42.0000, 19.0000)
   minimum_size = (42.0000, 19.0000)
   layout_mode = 2
@@ -9915,10 +9919,10 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (262.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5f66f5b6757308fe
+  texture = ImageTexture#87d3a81d992b9739
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -9929,7 +9933,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor"
+  text = "Deploy Arc-Lance Dragoon"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -9949,7 +9953,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[221] #09f02624522ff5c1
+  text = text[229] #2e975ceb092fb020
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10032,7 +10036,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -10126,7 +10130,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Purge Protocol"
+  text = "Bastion Medallion"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -10146,7 +10150,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[213] #3ceb3c2d0a62a717
+  text = text[245] #b9bc9040afdd07ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10195,7 +10199,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (290.0000, 326.0000)
@@ -10218,7 +10222,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (262.0000, 32.0000)
-  minimum_size = (135.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -10229,26 +10233,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "X"
+  text = "3"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (38.0000, 0.0000)
   size = (224.0000, 32.0000)
-  minimum_size = (97.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (224.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -10257,17 +10261,17 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7435, 0.6994, 0.8294, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ORDER"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (55.0000, 0.0000)
+  position = (48.0000, 0.0000)
   size = (42.0000, 19.0000)
   minimum_size = (42.0000, 19.0000)
   layout_mode = 2
@@ -10309,10 +10313,10 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (262.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#93a320127d0f7045
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -10323,7 +10327,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Bastion Protocol"
+  text = "Arc Sentinel"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -10343,7 +10347,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[274] #2d620249e539fd06
+  text = text[333] #f6c439b04004921c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10367,8 +10371,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 19 at frame 20: #abe8a79cd9303363 over 345 blocks
-event ClaimCardRequested(card_bastion_protocol)
+-- checkpoint 19 at frame 20: #888ead5d2b73f8ff over 345 blocks
+event ClaimCardRequested(card_arc_sentinel)
 == checkpoint 20 at frame 21: DRAFT SCHEMATIC on the third schematic: drafted and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
   position = (0.0000, 0.0000)
@@ -10814,7 +10818,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM MODULE"
--- checkpoint 22 at frame 23: #465fa6617590f14b over 345 blocks
+-- checkpoint 22 at frame 23: #a41b9a94248c422e over 345 blocks
 == checkpoint 23 at frame 24: the replicate tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -12816,7 +12820,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 25 at frame 26: #f0d924b84e05860f over 345 blocks
+-- checkpoint 25 at frame 26: #ab2f49e386452c29 over 345 blocks
 event ReplicateDeckCardRequested(8)
 == checkpoint 26 at frame 27: REPLICATE on the eighth card: replicated and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -12915,7 +12919,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer hidden
   position = (0.0000, 0.0000)
   size = (948.0000, 577.0000)
-  minimum_size = (904.0000, 2036.0000)
+  minimum_size = (904.0000, 1898.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -12923,28 +12927,28 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~ CenterContainer visible
   position = (0.0000, 26.0000)
   size = (948.0000, 551.0000)
-  minimum_size = (904.0000, 2010.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~ HBoxContainer visible
   position = (22.0000, 110.0000)
   size = (904.0000, 330.0000)
-  minimum_size = (904.0000, 2010.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1641.0000)
-  minimum_size = (292.0000, 1641.0000)
+  size = (292.0000, 1806.0000)
+  minimum_size = (292.0000, 1806.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1639.0000)
-  minimum_size = (177.0000, 1639.0000)
+  size = (177.0000, 1804.0000)
+  minimum_size = (177.0000, 1804.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -12958,11 +12962,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1637.0000)
-  minimum_size = (177.0000, 1637.0000)
+  size = (177.0000, 1802.0000)
+  minimum_size = (177.0000, 1802.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -12972,16 +12976,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1611.0000)
-  minimum_size = (149.0000, 1611.0000)
+  size = (149.0000, 1776.0000)
+  minimum_size = (149.0000, 1776.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (147.0000, 32.0000)
-  minimum_size = (147.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -12992,26 +12996,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (58.0000, 17.0000)
-  minimum_size = (58.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -13020,13 +13024,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8590, 0.7736, 0.6314, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -13072,26 +13076,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5f66f5b6757308fe
+  texture = ImageTexture#87d3a81d992b9739
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 429.0000)
-  minimum_size = (1.0000, 429.0000)
+  size = (1.0000, 549.0000)
+  minimum_size = (1.0000, 549.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor"
+  text = "Deploy Arc-Lance Dragoon"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1020.0000)
-  minimum_size = (1.0000, 1020.0000)
+  size = (1.0000, 1065.0000)
+  minimum_size = (1.0000, 1065.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13106,7 +13110,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[221] #09f02624522ff5c1
+  text = text[229] #2e975ceb092fb020
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -13132,16 +13136,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 2010.0000)
-  minimum_size = (292.0000, 2010.0000)
+  size = (292.0000, 1872.0000)
+  minimum_size = (292.0000, 1872.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2008.0000)
-  minimum_size = (177.0000, 2008.0000)
+  size = (177.0000, 1870.0000)
+  minimum_size = (177.0000, 1870.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13158,8 +13162,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2006.0000)
-  minimum_size = (177.0000, 2006.0000)
+  size = (177.0000, 1868.0000)
+  minimum_size = (177.0000, 1868.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13169,8 +13173,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1980.0000)
-  minimum_size = (149.0000, 1980.0000)
+  size = (149.0000, 1842.0000)
+  minimum_size = (149.0000, 1842.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13189,7 +13193,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -13277,18 +13281,18 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 333.0000)
-  minimum_size = (1.0000, 333.0000)
+  size = (1.0000, 405.0000)
+  minimum_size = (1.0000, 405.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Purge Protocol"
+  text = "Bastion Medallion"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1485.0000)
-  minimum_size = (1.0000, 1485.0000)
+  size = (1.0000, 1275.0000)
+  minimum_size = (1.0000, 1275.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13303,7 +13307,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[213] #3ceb3c2d0a62a717
+  text = text[245] #b9bc9040afdd07ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -13329,16 +13333,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1638.0000)
-  minimum_size = (292.0000, 1638.0000)
+  size = (292.0000, 1692.0000)
+  minimum_size = (292.0000, 1692.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1636.0000)
-  minimum_size = (177.0000, 1636.0000)
+  size = (177.0000, 1690.0000)
+  minimum_size = (177.0000, 1690.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13352,11 +13356,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1634.0000)
-  minimum_size = (177.0000, 1634.0000)
+  size = (177.0000, 1688.0000)
+  minimum_size = (177.0000, 1688.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13366,16 +13370,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1608.0000)
-  minimum_size = (149.0000, 1608.0000)
+  size = (149.0000, 1662.0000)
+  minimum_size = (149.0000, 1662.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (135.0000, 32.0000)
-  minimum_size = (135.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -13386,26 +13390,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "X"
+  text = "3"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -13414,13 +13418,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7435, 0.6994, 0.8294, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ORDER"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -13466,26 +13470,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#93a320127d0f7045
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 381.0000)
-  minimum_size = (1.0000, 381.0000)
+  size = (1.0000, 285.0000)
+  minimum_size = (1.0000, 285.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Bastion Protocol"
+  text = "Arc Sentinel"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1065.0000)
-  minimum_size = (1.0000, 1065.0000)
+  size = (1.0000, 1215.0000)
+  minimum_size = (1.0000, 1215.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13500,7 +13504,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[274] #2d620249e539fd06
+  text = text[333] #f6c439b04004921c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -13524,7 +13528,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 28 at frame 29: #59636541a51b73b9 over 345 blocks
+-- checkpoint 28 at frame 29: #ff6233c57e0c6a6d over 345 blocks
 event LeaveRequested()
 == checkpoint 29 at frame 30: SKIP & DEPART: back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -13783,24 +13787,24 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1699.0000)
-  minimum_size = (292.0000, 1699.0000)
+  size = (292.0000, 1864.0000)
+  minimum_size = (292.0000, 1864.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1697.0000)
-  minimum_size = (177.0000, 1697.0000)
+  size = (177.0000, 1862.0000)
+  minimum_size = (177.0000, 1862.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 0
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1695.0000)
-  minimum_size = (177.0000, 1695.0000)
+  size = (177.0000, 1860.0000)
+  minimum_size = (177.0000, 1860.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -13810,22 +13814,22 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1669.0000)
-  minimum_size = (149.0000, 1669.0000)
+  size = (149.0000, 1834.0000)
+  minimum_size = (149.0000, 1834.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (147.0000, 42.0000)
-  minimum_size = (147.0000, 42.0000)
+  size = (128.0000, 42.0000)
+  minimum_size = (128.0000, 42.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 42.0000)
-  minimum_size = (109.0000, 42.0000)
+  size = (90.0000, 42.0000)
+  minimum_size = (90.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
@@ -13865,13 +13869,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 477.0000)
-  minimum_size = (1.0000, 477.0000)
+  size = (1.0000, 597.0000)
+  minimum_size = (1.0000, 597.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor +1"
+  text = "Deploy Arc-Lance Dragoon +1"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~ VBoxContainer visible
   position = (0.0000, 0.0000)
@@ -14010,7 +14014,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 34 at frame 35: #32f850244dbbacf3 over 353 blocks
+-- checkpoint 34 at frame 35: #e3cbbca2f2e0b572 over 353 blocks
 == checkpoint 35 at frame 36: the requisition tab, showing the upgrade
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9572, 0.0000)
@@ -14135,7 +14139,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (290.0000, 326.0000)
@@ -14158,7 +14162,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (262.0000, 42.0000)
-  minimum_size = (147.0000, 42.0000)
+  minimum_size = (128.0000, 42.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -14178,26 +14182,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (38.0000, 0.0000)
   size = (224.0000, 42.0000)
-  minimum_size = (109.0000, 42.0000)
+  minimum_size = (90.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (224.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (58.0000, 17.0000)
-  minimum_size = (58.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -14206,17 +14210,17 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8590, 0.7736, 0.6314, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (67.0000, 0.0000)
+  position = (48.0000, 0.0000)
   size = (42.0000, 19.0000)
   minimum_size = (42.0000, 19.0000)
   layout_mode = 2
@@ -14284,10 +14288,10 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (262.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5f66f5b6757308fe
+  texture = ImageTexture#87d3a81d992b9739
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -14298,7 +14302,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor +1"
+  text = "Deploy Arc-Lance Dragoon +1"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 147.0000)
@@ -14318,7 +14322,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[221] #09f02624522ff5c1
+  text = text[229] #2e975ceb092fb020
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -14401,7 +14405,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -14495,7 +14499,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Purge Protocol"
+  text = "Bastion Medallion"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -14515,7 +14519,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[213] #3ceb3c2d0a62a717
+  text = text[245] #b9bc9040afdd07ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -14564,7 +14568,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (290.0000, 326.0000)
@@ -14587,7 +14591,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (262.0000, 32.0000)
-  minimum_size = (135.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -14598,26 +14602,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "X"
+  text = "3"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (38.0000, 0.0000)
   size = (224.0000, 32.0000)
-  minimum_size = (97.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (224.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -14626,17 +14630,17 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7435, 0.6994, 0.8294, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ORDER"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (55.0000, 0.0000)
+  position = (48.0000, 0.0000)
   size = (42.0000, 19.0000)
   minimum_size = (42.0000, 19.0000)
   layout_mode = 2
@@ -14678,10 +14682,10 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (262.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#93a320127d0f7045
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -14692,7 +14696,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Bastion Protocol"
+  text = "Arc Sentinel"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 137.0000)
@@ -14712,7 +14716,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[274] #2d620249e539fd06
+  text = text[333] #f6c439b04004921c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -16843,7 +16847,7 @@ gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~
--- checkpoint 37 at frame 38: #b6be42f6cf8adbb4 over 252 blocks
+-- checkpoint 37 at frame 38: #01de915791f1b1ec over 252 blocks
 == checkpoint 38 at frame 39: the replicate tab, with nothing to replicate with
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9496, 0.0000)
@@ -18817,7 +18821,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "REPLICATE"
--- checkpoint 39 at frame 40: #91c3caab76ca8d68 over 252 blocks
+-- checkpoint 39 at frame 40: #8c2b97a3e7cff9d0 over 252 blocks
 == checkpoint 40 at frame 41: a disabled REPLICATE, which does nothing
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9442, 0.0000)
@@ -19271,7 +19275,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer hidden
   position = (0.0000, 0.0000)
   size = (948.0000, 577.0000)
-  minimum_size = (904.0000, 2036.0000)
+  minimum_size = (904.0000, 1898.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19289,28 +19293,28 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~ CenterContainer visible
   position = (0.0000, 55.0000)
   size = (948.0000, 522.0000)
-  minimum_size = (904.0000, 2010.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~ HBoxContainer visible
   position = (474.0000, 261.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (904.0000, 2010.0000)
+  minimum_size = (904.0000, 1872.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1641.0000)
-  minimum_size = (292.0000, 1641.0000)
+  size = (292.0000, 1806.0000)
+  minimum_size = (292.0000, 1806.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1639.0000)
-  minimum_size = (177.0000, 1639.0000)
+  size = (177.0000, 1804.0000)
+  minimum_size = (177.0000, 1804.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19324,11 +19328,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1637.0000)
-  minimum_size = (177.0000, 1637.0000)
+  size = (177.0000, 1802.0000)
+  minimum_size = (177.0000, 1802.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19338,16 +19342,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1611.0000)
-  minimum_size = (149.0000, 1611.0000)
+  size = (149.0000, 1776.0000)
+  minimum_size = (149.0000, 1776.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (147.0000, 32.0000)
-  minimum_size = (147.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -19367,34 +19371,34 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (61.0000, 19.0000)
-  minimum_size = (61.0000, 19.0000)
+  size = (42.0000, 19.0000)
+  minimum_size = (42.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#f7705eeab73c3563
+  theme_override_styles/panel = StyleBoxFlat#b94195c0f5d5ec92
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (58.0000, 17.0000)
-  minimum_size = (58.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -19403,13 +19407,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8590, 0.7736, 0.6314, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -19455,26 +19459,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5f66f5b6757308fe
+  texture = ImageTexture#87d3a81d992b9739
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 429.0000)
-  minimum_size = (1.0000, 429.0000)
+  size = (1.0000, 549.0000)
+  minimum_size = (1.0000, 549.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Reactive Capacitor"
+  text = "Deploy Arc-Lance Dragoon"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1020.0000)
-  minimum_size = (1.0000, 1020.0000)
+  size = (1.0000, 1065.0000)
+  minimum_size = (1.0000, 1065.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19489,7 +19493,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[221] #09f02624522ff5c1
+  text = text[229] #2e975ceb092fb020
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -19515,16 +19519,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 2010.0000)
-  minimum_size = (292.0000, 2010.0000)
+  size = (292.0000, 1872.0000)
+  minimum_size = (292.0000, 1872.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2008.0000)
-  minimum_size = (177.0000, 2008.0000)
+  size = (177.0000, 1870.0000)
+  minimum_size = (177.0000, 1870.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19541,8 +19545,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 2006.0000)
-  minimum_size = (177.0000, 2006.0000)
+  size = (177.0000, 1868.0000)
+  minimum_size = (177.0000, 1868.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19552,8 +19556,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1980.0000)
-  minimum_size = (149.0000, 1980.0000)
+  size = (149.0000, 1842.0000)
+  minimum_size = (149.0000, 1842.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19581,7 +19585,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1"
+  text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -19677,18 +19681,18 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 333.0000)
-  minimum_size = (1.0000, 333.0000)
+  size = (1.0000, 405.0000)
+  minimum_size = (1.0000, 405.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Purge Protocol"
+  text = "Bastion Medallion"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1485.0000)
-  minimum_size = (1.0000, 1485.0000)
+  size = (1.0000, 1275.0000)
+  minimum_size = (1.0000, 1275.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19703,7 +19707,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[213] #3ceb3c2d0a62a717
+  text = text[245] #b9bc9040afdd07ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -19729,16 +19733,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "DRAFT SCHEMATIC"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 1638.0000)
-  minimum_size = (292.0000, 1638.0000)
+  size = (292.0000, 1692.0000)
+  minimum_size = (292.0000, 1692.0000)
   custom_minimum_size = (292.0000, 330.0000)
   layout_mode = 2
   size_flags_horizontal = 4
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1636.0000)
-  minimum_size = (177.0000, 1636.0000)
+  size = (177.0000, 1690.0000)
+  minimum_size = (177.0000, 1690.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19752,11 +19756,11 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (177.0000, 1634.0000)
-  minimum_size = (177.0000, 1634.0000)
+  size = (177.0000, 1688.0000)
+  minimum_size = (177.0000, 1688.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19766,16 +19770,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (149.0000, 1608.0000)
-  minimum_size = (149.0000, 1608.0000)
+  size = (149.0000, 1662.0000)
+  minimum_size = (149.0000, 1662.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   theme_override_constants/separation = 8
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (135.0000, 32.0000)
-  minimum_size = (135.0000, 32.0000)
+  size = (128.0000, 32.0000)
+  minimum_size = (128.0000, 32.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -19795,34 +19799,34 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "X"
+  text = "3"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (97.0000, 19.0000)
-  minimum_size = (97.0000, 19.0000)
+  size = (90.0000, 19.0000)
+  minimum_size = (90.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  size = (42.0000, 19.0000)
+  minimum_size = (42.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#4ad1551a568f4aa6
+  theme_override_styles/panel = StyleBoxFlat#b94195c0f5d5ec92
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (39.0000, 17.0000)
+  minimum_size = (39.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -19831,13 +19835,13 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 2
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (25.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7435, 0.6994, 0.8294, 1.0000)
+  theme_override_colors/font_color = rgba(0.6555, 0.7764, 0.8569, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ORDER"
+  text = "UNIT"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
@@ -19883,26 +19887,26 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   position = (0.0000, 0.0000)
   size = (0.0000, 60.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#93a320127d0f7045
   expand_mode = 1
   stretch_mode = 6
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 381.0000)
-  minimum_size = (1.0000, 381.0000)
+  size = (1.0000, 285.0000)
+  minimum_size = (1.0000, 285.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 16
-  text = "Bastion Protocol"
+  text = "Arc Sentinel"
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[2]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1065.0000)
-  minimum_size = (1.0000, 1065.0000)
+  size = (1.0000, 1215.0000)
+  minimum_size = (1.0000, 1215.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19917,7 +19921,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[274] #2d620249e539fd06
+  text = text[333] #f6c439b04004921c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20162,7 +20166,7 @@ gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[1]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[2]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[3]~
--- checkpoint 42 at frame 43: #b231fd8c7700ce37 over 159 blocks
+-- checkpoint 42 at frame 43: #c6d037be0d398fcb over 159 blocks
 == checkpoint 43 at frame 44: the gear tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)

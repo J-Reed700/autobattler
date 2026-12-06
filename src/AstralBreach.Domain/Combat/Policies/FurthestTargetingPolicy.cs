@@ -9,7 +9,7 @@ public sealed class FurthestTargetingPolicy : ITargetingPolicy
     {
         PositionedUnit actor = context.Actor;
         PositionedUnit? chosen = context.Enemies
-            .OrderByDescending(e => actor.Pos.DistanceTo(e.Pos))
+            .OrderByDescending(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
             .FirstOrDefault();

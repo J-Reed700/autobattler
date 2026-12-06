@@ -80,7 +80,18 @@ internal static class StarChartTheme
                 new Color(0.55f, 0.50f, 0.62f, 1.0f),
                 new Color(0.14f, 0.10f, 0.20f, 1.0f),
                 new Color(0.16f, 0.12f, 0.22f, 1.0f)),
-            ["HORIZON EDGE", "RIFT DRIFT", "VAULT", "COLLAPSE FRONT", "FORGE", "SINGULARITY"])
+            ["HORIZON EDGE", "RIFT DRIFT", "VAULT", "COLLAPSE FRONT", "FORGE", "SINGULARITY"]),
+        new StarChartAct(
+            "THE MYTHIC BREACH",
+            "Colossal Rift Lair",
+            "bg_act4_mythic_breach",
+            AstralPalette.EnemyAccent,
+            new FolioPalette(
+                new Color(0.80f, 0.72f, 0.72f, 1.0f),
+                new Color(0.54f, 0.40f, 0.42f, 1.0f),
+                new Color(0.22f, 0.08f, 0.10f, 1.0f),
+                new Color(0.24f, 0.09f, 0.11f, 1.0f)),
+            ["BREACH PREP", "VANGUARD", "MYTHIC LAIR"])
     ];
 
     public static string GetActTitle(int actNumber) => Of(actNumber).Title;
@@ -177,6 +188,8 @@ internal static class StarChartTheme
         _ => throw new ArgumentOutOfRangeException(nameof(modifier), modifier, "Not a visible sector modifier."),
     };
 
+    public static int GetSectorSpanCount(int actNumber) => Of(actNumber).SpanTitles.Length;
+
     public static (string Title, int StartFloor, int EndFloor) GetSectorSpan(int actNumber, int spanIndex)
     {
         ImmutableArray<string> titles = Of(actNumber).SpanTitles;
@@ -186,6 +199,11 @@ internal static class StarChartTheme
         }
 
         string title = titles[spanIndex];
+        if (titles.Length == 3)
+        {
+            return (title, spanIndex, spanIndex);
+        }
+
         return spanIndex switch
         {
             0 => (title, 0, 2),

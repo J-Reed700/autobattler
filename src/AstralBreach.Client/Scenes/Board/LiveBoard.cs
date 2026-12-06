@@ -49,16 +49,24 @@ internal sealed class LiveBoard
         BoardSignals signals)
     {
         _state = state;
-        _scene = BoardSceneBuilder.Build(board, theme);
-        _roster = new StandeeRoster(art, _scene.StandeeLayer, _removed);
-        _units = new ShownUnits(_roster, _removed);
+        _scene = BoardSceneBuilder.Build(board, theme, state.Space);
+        _roster = new StandeeRoster(art, _scene.StandeeLayer, _removed, () => state.Space);
+        _units = new ShownUnits(_roster, _removed, () => state.Space);
         _stage = StageFor(signals.HitstopRequested);
         _effects = new BoardEventEffects(_stage);
 
-        var projection = new BoardProjection(board, _scene.Viewport, _scene.Camera.Node);
+        var projection = new BoardProjection(board, _scene.Viewport, _scene.Camera.Node, () => state.Space);
         BoardOverlay overlay = BoardOverlay.AddTo(board, PainterFor(board, projection), overlayCanvasFor);
-        _refresh = new BoardRefresh(_roster, _scene.Slabs, overlay, state.Interaction, state.Battle);
+        _refresh = new BoardRefresh(_roster, _scene.Slabs, overlay, state.Interaction, state.Battle, () => state.Space);
         _input = new BoardInput(state.Interaction, state.Battle, projection, _refresh, signals);
+    }
+
+    /// <summary>Rebuilds the 3D hex slabs and reframes the camera when a battle uses a different board layout (such as 9x7 Colossal).</summary>
+    public void SetBoard(BattleBoardSnapshot board)
+    {
+        _state.SetBoard(board);
+        _scene.Slabs.Rebuild(_state.Space);
+        _scene.Camera.Show(_state.CameraMotion.PoseAt(_clock.Elapsed));
     }
 
     /// <summary>Drops every effect, every unit just removed and the camera's motion, as a battle starting afresh does.</summary>

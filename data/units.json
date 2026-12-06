@@ -9619,5 +9619,5130 @@
         ]
       }
     ]
+  },
+  {
+    "id": "boss_sol_maw",
+    "name": "Sol-Maw, The Astral Dreadwyrm",
+    "unitClass": "Boss",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "ColossalDiamond",
+    "traits": [
+      "Forge",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 960,
+      "attack": 28,
+      "flux": 28,
+      "haste": 0.72,
+      "armor": 6,
+      "maxMana": 100,
+      "manaRegen": 8.5,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 2,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_boss_sol_maw_furnace_breath",
+      "name": "Solar Furnace Breath",
+      "description": "Sweeps a 6-hex solar beam for 12 (+40% Flux) Flux damage and 3 Plasma Burn, scorching all enemies within 2 hexes for 8 (+25% Flux) Flux damage and 2 Plasma Burn.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies",
+            "reach": 6
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 3
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 8,
+                "fluxRatio": 0.25
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_boss_sol_maw_furnace"
+    ],
+    "bossPhases": [
+      {
+        "name": "Wing Buffet & Brood Clutch",
+        "hpThresholdPercent": 0.7,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "Nearest",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "knockback",
+                "awayFrom": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "distance": 2,
+                "collisionDamage": {
+                  "kind": "flat",
+                  "value": 12
+                }
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_clutch_egg",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_ember_whelp",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_dragonspawn",
+            "count": 1,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_sol_maw_magma_wingstorm",
+          "name": "Magma Wing-Storm",
+          "description": "Sweeps a 6-hex solar beam for 14 (+45% Flux) Flux damage and 3 Plasma Burn, then hurls enemies within 2 hexes back 1 hex for 10 collision damage and 2 Plasma Burn.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "hexLine",
+                "side": "Enemies",
+                "reach": 6
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 14,
+                    "fluxRatio": 0.45
+                  }
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "PlasmaBurn",
+                  "stacks": 3
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "withinRadius",
+                "side": "Enemies",
+                "center": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "radius": 2
+              },
+              "actions": [
+                {
+                  "kind": "knockback",
+                  "awayFrom": {
+                    "firstOf": [
+                      "SourceHex"
+                    ]
+                  },
+                  "distance": 1,
+                  "collisionDamage": {
+                    "kind": "flat",
+                    "value": 10
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "PlasmaBurn",
+                  "stacks": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Solar Cataclysm",
+        "hpThresholdPercent": 0.35,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "CommanderHunter",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusAggressor",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "buff",
+                "modifier": {
+                  "haste": 0.2,
+                  "flux": 6
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 12,
+                  "fluxRatio": 0.4
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "PlasmaBurn",
+                "stacks": 2
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_wyrmkin",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_ember_whelp",
+            "count": 3,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_sol_maw_supernova_extinction",
+          "name": "Supernova Extinction",
+          "description": "Engulfs every enemy on the battlefield for 10 (+35% Flux) Flux damage and 2 Plasma Burn, and blasts a 6-hex solar beam for 14 (+45% Flux) Flux damage, 2 Plasma Burn, and 1 Overload.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 10,
+                    "fluxRatio": 0.35
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "PlasmaBurn",
+                  "stacks": 2
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "hexLine",
+                "side": "Enemies",
+                "reach": 6
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 14,
+                    "fluxRatio": 0.45
+                  }
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "PlasmaBurn",
+                  "stacks": 2
+                },
+                {
+                  "kind": "statusOnHit",
+                  "status": "Overload",
+                  "stacks": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_malakor",
+    "name": "Malakor, The Ossuary Arch-Lich",
+    "unitClass": "Boss",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "footprint": "ColossalDiamond",
+    "traits": [
+      "Blight",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 820,
+      "attack": 20,
+      "flux": 26,
+      "haste": 0.72,
+      "armor": 5,
+      "maxMana": 95,
+      "manaRegen": 9.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_boss_malakor_soul_harvest",
+      "name": "Soul Harvest",
+      "description": "Strikes the lowest-health enemy for 16 (+50% Flux) Flux damage and 2 Blight, lashes the most Blighted foe for 10 (+35% Flux) Flux damage and 1 Blight, and heals Malakor for 18 (+40% Flux).",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.5
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrMostStacks",
+            "side": "Enemies",
+            "status": "Blight"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.35
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_boss_malakor_ossuary_tithe"
+    ],
+    "bossPhases": [
+      {
+        "name": "Phylactery Ward",
+        "hpThresholdPercent": 0.7,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "flat",
+                  "value": 240
+                }
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_ritual_acolyte",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_flesh_abomination",
+            "count": 1,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_malakor_necrotic_tithe",
+          "name": "Necrotic Tithe",
+          "description": "Reaps the lowest-health enemy for 18 (+50% Flux) Flux damage and 2 Blight, drains 25 Mana and deals 12 (+40% Flux) Flux damage to the most Blighted foe, and grants Malakor 40 Shield.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "lowestHealth",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 18,
+                    "fluxRatio": 0.5
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "Blight",
+                  "stacks": 2
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "targetOrMostStacks",
+                "side": "Enemies",
+                "status": "Blight"
+              },
+              "actions": [
+                {
+                  "kind": "drainMana",
+                  "amount": 25
+                },
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 12,
+                    "fluxRatio": 0.4
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "self"
+              },
+              "actions": [
+                {
+                  "kind": "grantShield",
+                  "amount": {
+                    "kind": "flat",
+                    "value": 40
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Mass Necromancy",
+        "hpThresholdPercent": 0.35,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "HighestMana",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusCaster",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "cleanse"
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_risen_ghoul",
+            "count": 4,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_blight_cultist",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_ritual_acolyte",
+            "count": 1,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_malakor_ossuary_cataclysm",
+          "name": "Cataclysm of the Ossuary",
+          "description": "Blasts all enemies for 8 (+30% Flux) Flux damage and 2 Blight, heals Malakor for 20 (+40% Flux), and raises 1 Risen Ghoul.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 8,
+                    "fluxRatio": 0.3
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "Blight",
+                  "stacks": 2
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "self"
+              },
+              "actions": [
+                {
+                  "kind": "heal",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 20,
+                    "fluxRatio": 0.4
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "summon",
+              "unit": "mythic_risen_ghoul",
+              "count": 1,
+              "at": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_charybdis",
+    "name": "Charybdis, The Abyssal Void Leviathan",
+    "unitClass": "Boss",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Furthest",
+    "reforming": false,
+    "footprint": "ColossalDiamond",
+    "traits": [
+      "Reaper",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 940,
+      "attack": 27,
+      "flux": 26,
+      "haste": 0.74,
+      "armor": 6,
+      "maxMana": 100,
+      "manaRegen": 8.5,
+      "critChance": 0.1,
+      "critMultiplier": 1.55,
+      "leech": 0.05,
+      "range": 2,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_boss_charybdis_crushing_maelstrom",
+      "name": "Crushing Maelstrom",
+      "description": "Drags the furthest enemy 2 hexes and all foes 1 hex toward Charybdis, then cleaves every enemy within 2 hexes for 18 (+35% Flux) Kinetic damage and 2 Rift Bleed.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "pull",
+              "toward": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "distance": 2
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "pull",
+              "toward": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "distance": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.35
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_boss_charybdis_abyssal_undertow"
+    ],
+    "bossPhases": [
+      {
+        "name": "Undertow & Tendril Eruption",
+        "hpThresholdPercent": 0.7,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "Furthest",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusCaster",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "pull",
+                "toward": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "distance": 1
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_abyssal_tendril",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_tide_spawn",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_charybdis_riptide_thrash",
+          "name": "Riptide Thrash",
+          "description": "Drags every enemy 2 hexes toward Charybdis, cleaves all enemies within 2 hexes for 20 (+40% Flux) Kinetic damage and 2 Rift Bleed, and spawns 1 Void Tide-Spawn.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "pull",
+                  "toward": {
+                    "firstOf": [
+                      "SourceHex"
+                    ]
+                  },
+                  "distance": 2
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "withinRadius",
+                "side": "Enemies",
+                "center": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "radius": 2
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Kinetic",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 20,
+                    "fluxRatio": 0.4
+                  }
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "RiftBleed",
+                  "stacks": 2
+                }
+              ]
+            },
+            {
+              "kind": "summon",
+              "unit": "mythic_tide_spawn",
+              "count": 1,
+              "at": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Abyssal Submerge",
+        "hpThresholdPercent": 0.35,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "Nearest",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusAggressor",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "relocate",
+                "strategy": "DensestEnemyRow"
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "Commander",
+                  "SourceHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Kinetic",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.4
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "RiftBleed",
+                "stacks": 2
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_abyssal_tendril",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "PrimaryTarget",
+                "Commander"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "mythic_deep_caller",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "Commander",
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_charybdis_leviathan_breach_slam",
+          "name": "Leviathan Breach-Slam",
+          "description": "Submerges and relocates onto the densest enemy row, drags every enemy 1 hex inward, and crushes all foes within 2 hexes for 20 (+40% Flux) Kinetic damage, 2 Rift Bleed, and 1 Overload.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "self"
+              },
+              "actions": [
+                {
+                  "kind": "relocate",
+                  "strategy": "DensestEnemyRow"
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "pull",
+                  "toward": {
+                    "firstOf": [
+                      "SourceHex"
+                    ]
+                  },
+                  "distance": 1
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "withinRadius",
+                "side": "Enemies",
+                "center": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "radius": 2
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Kinetic",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 20,
+                    "fluxRatio": 0.4
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "RiftBleed",
+                  "stacks": 2
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "Overload",
+                  "stacks": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mythic_clutch_egg",
+    "name": "Molten Clutch Egg",
+    "unitClass": "Banner",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Forge"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 110,
+      "attack": 0,
+      "flux": 0,
+      "haste": 0.0,
+      "armor": 2,
+      "maxMana": 0,
+      "manaRegen": 0.0,
+      "critChance": 0.0,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 0,
+      "moveTicks": 0
+    },
+    "activeAbility": null,
+    "innateTriggerIds": [
+      "innate_mythic_clutch_egg_hatch"
+    ]
+  },
+  {
+    "id": "mythic_ember_whelp",
+    "name": "Ember Whelp",
+    "unitClass": "Swarm",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Forge",
+      "Swarm"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 75,
+      "attack": 16,
+      "flux": 8,
+      "haste": 1.25,
+      "armor": 1,
+      "maxMana": 0,
+      "manaRegen": 0.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 12
+    },
+    "activeAbility": null,
+    "innateTriggerIds": [
+      "innate_mythic_ember_whelp_scorch"
+    ]
+  },
+  {
+    "id": "mythic_dragonspawn",
+    "name": "Dragonspawn Ravager",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Forge",
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 205,
+      "attack": 20,
+      "flux": 14,
+      "haste": 0.85,
+      "armor": 5,
+      "maxMana": 90,
+      "manaRegen": 8.5,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_mythic_dragonspawn_cinder_cleave",
+      "name": "Cinder Cleave",
+      "description": "Cleaves all adjacent enemies for 18 (+25% Flux) Kinetic damage and 1 Plasma Burn, then gains 28 Shield.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.25
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "flat",
+                "value": 28
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "mythic_wyrmkin",
+    "name": "Wyrmkin Pyrolancer",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Forge",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 155,
+      "attack": 15,
+      "flux": 22,
+      "haste": 0.9,
+      "armor": 3,
+      "maxMana": 85,
+      "manaRegen": 9.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_mythic_wyrmkin_war_chant",
+      "name": "Draconic War-Chant",
+      "description": "Fires a 4-hex flame lance for 12 (+45% Flux) Flux damage and 1 Plasma Burn, and grants allies within 2 hexes +0.10 Haste and 12 Shield.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies",
+            "reach": 4
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "haste": 0.1
+              }
+            },
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "flat",
+                "value": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "mythic_risen_ghoul",
+    "name": "Risen Ghoul",
+    "unitClass": "Swarm",
+    "movementArchetype": "Swarm",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Blight",
+      "Swarm"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 85,
+      "attack": 15,
+      "flux": 0,
+      "haste": 1.15,
+      "armor": 1,
+      "maxMana": 0,
+      "manaRegen": 0.0,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.08,
+      "range": 1,
+      "moveTicks": 13
+    },
+    "activeAbility": null,
+    "innateTriggerIds": [
+      "innate_mythic_risen_ghoul_rot"
+    ]
+  },
+  {
+    "id": "mythic_ritual_acolyte",
+    "name": "Ritual Acolyte",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Blight",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 120,
+      "attack": 10,
+      "flux": 18,
+      "haste": 0.85,
+      "armor": 2,
+      "maxMana": 80,
+      "manaRegen": 9.0,
+      "critChance": 0.0,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_mythic_ritual_acolyte_ward_channel",
+      "name": "Phylactery Channel",
+      "description": "Channels 30 Shield and 15 Mana to the enemy leader.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "commander"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "flat",
+                "value": 30
+              }
+            },
+            {
+              "kind": "grantMana",
+              "mana": 15
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_mythic_ritual_acolyte_ward_shatter"
+    ]
+  },
+  {
+    "id": "mythic_blight_cultist",
+    "name": "Blight Cultist",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Blight",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 135,
+      "attack": 12,
+      "flux": 24,
+      "haste": 0.85,
+      "armor": 2,
+      "maxMana": 85,
+      "manaRegen": 9.0,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_mythic_blight_cultist_hex",
+      "name": "Ossuary Hex",
+      "description": "Curses the target for 10 (+40% Flux) Flux damage, 2 Blight, and 1 Overload.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_mythic_blight_cultist_martyrdom"
+    ]
+  },
+  {
+    "id": "mythic_flesh_abomination",
+    "name": "Flesh Abomination",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Blight",
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 275,
+      "attack": 20,
+      "flux": 10,
+      "haste": 0.72,
+      "armor": 6,
+      "maxMana": 0,
+      "manaRegen": 0.0,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.05,
+      "range": 1,
+      "moveTicks": 22
+    },
+    "activeAbility": null,
+    "innateTriggerIds": [
+      "innate_mythic_flesh_abomination_rupture"
+    ]
+  },
+  {
+    "id": "mythic_abyssal_tendril",
+    "name": "Abyssal Tendril",
+    "unitClass": "Swarm",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Reaper",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 145,
+      "attack": 19,
+      "flux": 12,
+      "haste": 0.9,
+      "armor": 3,
+      "maxMana": 80,
+      "manaRegen": 8.5,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 2,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_mythic_abyssal_tendril_lash",
+      "name": "Rift Lash",
+      "description": "Sweeps all enemies within 2 hexes for 14 (+25% Flux) Kinetic damage and 2 Rift Bleed.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.25
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_mythic_abyssal_tendril_feedback"
+    ]
+  },
+  {
+    "id": "mythic_tide_spawn",
+    "name": "Void Tide-Spawn",
+    "unitClass": "Swarm",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Reaper",
+      "Swarm"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 90,
+      "attack": 17,
+      "flux": 6,
+      "haste": 1.2,
+      "armor": 2,
+      "maxMana": 0,
+      "manaRegen": 0.0,
+      "critChance": 0.12,
+      "critMultiplier": 1.5,
+      "leech": 0.06,
+      "range": 1,
+      "moveTicks": 12
+    },
+    "activeAbility": null,
+    "innateTriggerIds": [
+      "innate_mythic_tide_spawn_rend"
+    ]
+  },
+  {
+    "id": "mythic_deep_caller",
+    "name": "Deep Caller",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Furthest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Flux",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 150,
+      "attack": 12,
+      "flux": 24,
+      "haste": 0.85,
+      "armor": 3,
+      "maxMana": 85,
+      "manaRegen": 9.0,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_mythic_deep_caller_undertow",
+      "name": "Siren Undertow",
+      "description": "Drags the furthest enemy 2 hexes toward the enemy leader and deals 12 (+45% Flux) Flux damage.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "pull",
+              "toward": {
+                "firstOf": [
+                  "Commander",
+                  "SourceHex"
+                ]
+              },
+              "distance": 2
+            },
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.45
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "neutral_bastion_sentinel",
+    "name": "Bastion Sentinel",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 126,
+      "attack": 10,
+      "flux": 10,
+      "haste": 0.85,
+      "armor": 5,
+      "maxMana": 80,
+      "manaRegen": 7.5,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_neutral_bastion_sentinel",
+      "name": "Aegis Perimeter",
+      "description": "Grant 20 (+50% Flux) Shield to self and adjacent allies, and gain +1 Armor.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "armor": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "neutral_field_medic",
+    "name": "Field Medic",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 90,
+      "attack": 8,
+      "flux": 16,
+      "haste": 0.92,
+      "armor": 2,
+      "maxMana": 75,
+      "manaRegen": 8.0,
+      "critChance": 0.06,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_neutral_field_medic",
+      "name": "Triage Pulse",
+      "description": "Heal allies within radius 2 for 14 (+60% Flux) HP, then cleanse and heal the most hurt ally for 10 (+35% Flux) HP.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.6
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealthRatio",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "cleanse"
+            },
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "neutral_shred_sapper",
+    "name": "Shred Sapper",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Kinetic",
+      "Forge"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 104,
+      "attack": 13,
+      "flux": 10,
+      "haste": 0.96,
+      "armor": 2,
+      "maxMana": 75,
+      "manaRegen": 8.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_neutral_shred_sapper",
+      "name": "Breach Charge",
+      "description": "Deal 16 (+45% Flux) True damage to target, inflict 2 Plasma Burn and 1 Overload, and knock it back 1 hex.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "True",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 1
+            },
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              },
+              "distance": 1,
+              "collisionDamage": {
+                "kind": "flat",
+                "value": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "neutral_drill_sergeant",
+    "name": "Drill Sergeant",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 136,
+      "attack": 12,
+      "flux": 14,
+      "haste": 0.9,
+      "armor": 4,
+      "maxMana": 80,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 19
+    },
+    "activeAbility": {
+      "id": "ab_neutral_drill_sergeant",
+      "name": "Squad Rally",
+      "description": "Grant self and adjacent allies 18 (+40% Flux) Shield, +2 Attack, and +0.08 Haste.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "buff",
+              "modifier": {
+                "attack": 2,
+                "haste": 0.08
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_drill_sergeant_promote"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "neutral_mana_siphon_adept",
+    "name": "Mana Siphon Adept",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "traits": [
+      "Flux",
+      "Chrono"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 102,
+      "attack": 10,
+      "flux": 19,
+      "haste": 0.96,
+      "armor": 2,
+      "maxMana": 75,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_neutral_mana_siphon_adept",
+      "name": "Aether Siphon",
+      "description": "Siphon up to 26 Mana from target (minimum 14) to the 2 nearest allies and deal 14 (+55% Flux) Flux damage.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "siphonMana",
+              "manaDrained": 26,
+              "minimumGrant": 14,
+              "recipients": 2,
+              "recipientsNear": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.55
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "neutral_siege_ballista",
+    "name": "Siege Ballista",
+    "unitClass": "Champion",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Furthest",
+    "reforming": false,
+    "traits": [
+      "Forge",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 110,
+      "attack": 17,
+      "flux": 12,
+      "haste": 0.72,
+      "armor": 3,
+      "maxMana": 85,
+      "manaRegen": 7.5,
+      "critChance": 0.14,
+      "critMultiplier": 1.65,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_neutral_siege_ballista",
+      "name": "Armor-Piercing Bolt",
+      "description": "Fire a 4-hex piercing bolt dealing 22 (+45% Flux) True damage and applying 2 Overload to every enemy struck.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies",
+            "reach": 4
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "True",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +25 Max HP",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "neutral_aether_duelist",
+    "name": "Aether Duelist",
+    "unitClass": "Champion",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Reaper",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 112,
+      "attack": 15,
+      "flux": 14,
+      "haste": 1.15,
+      "armor": 2,
+      "maxMana": 70,
+      "manaRegen": 8.0,
+      "critChance": 0.15,
+      "critMultiplier": 1.6,
+      "leech": 0.12,
+      "range": 1,
+      "moveTicks": 15
+    },
+    "activeAbility": {
+      "id": "ab_neutral_aether_duelist",
+      "name": "Phase Riposte",
+      "description": "Strip all Shield from target, deal 18 (+50% Flux) Kinetic damage, and inflict 3 Rift Bleed.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "stripShield"
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "neutral_astral_paragon",
+    "name": "Astral Paragon",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Flux"
+    ],
+    "isLegendaryHero": true,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 196,
+      "attack": 19,
+      "flux": 21,
+      "haste": 1.05,
+      "armor": 6,
+      "maxMana": 80,
+      "manaRegen": 8.5,
+      "critChance": 0.12,
+      "critMultiplier": 1.6,
+      "leech": 0.1,
+      "range": 1,
+      "moveTicks": 17
+    },
+    "activeAbility": {
+      "id": "ab_neutral_astral_paragon",
+      "name": "Astral Reckoning",
+      "description": "Strip target's Shield, deal 22 (+45% Flux) Kinetic and 18 (+55% Flux) Flux damage with 2 Overload, then grant self and adjacent allies 24 (+45% Flux) Shield.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "stripShield"
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.55
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.45
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_astral_paragon_pulse"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "aegis_bastion_cleric",
+    "name": "Bastion Cleric",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 134,
+      "attack": 11,
+      "flux": 18,
+      "haste": 0.9,
+      "armor": 4,
+      "maxMana": 95,
+      "manaRegen": 8.0,
+      "critChance": 0.06,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 2,
+      "moveTicks": 19
+    },
+    "activeAbility": {
+      "id": "ab_aegis_bastion_cleric",
+      "name": "Sanctuary Ward",
+      "description": "Cleanse and heal the most hurt ally for 14 (+40% Flux) HP, then grant 14 (+35% Flux) Shield to allies within radius 2.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealthRatio",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "cleanse"
+            },
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "aegis_solaris_colossus",
+    "name": "Solaris Colossus",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Forge"
+    ],
+    "isLegendaryHero": true,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 220,
+      "attack": 18,
+      "flux": 22,
+      "haste": 0.85,
+      "armor": 8,
+      "maxMana": 85,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_aegis_solaris_colossus",
+      "name": "Solar Aegis Slam",
+      "description": "Gain 34 (+65% Flux) Shield, then slam target for 14 + 55% of Shield as Flux damage and inflict 2 Plasma Burn.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 34,
+                "fluxRatio": 0.65
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "shieldBash",
+              "baseDamage": 14,
+              "shieldRatio": 0.55,
+              "damageType": "Flux"
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_solaris_colossus_thorns",
+      "innate_solaris_colossus_fortify"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "ossuary_rot_alchemist",
+    "name": "Rot Alchemist",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Blight",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 116,
+      "attack": 11,
+      "flux": 19,
+      "haste": 0.94,
+      "armor": 2,
+      "maxMana": 75,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_ossuary_rot_alchemist",
+      "name": "Corrosive Vial",
+      "description": "Deal 16 (+50% Flux) Flux damage and inflict 3 Blight and 1 Overload in radius 1 of target, then heal the most hurt ally for 16 (+40% Flux) and grant it +5% Leech.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.5
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 3
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealthRatio",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "buff",
+              "modifier": {
+                "leech": 0.05
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "ossuary_plague_tyrant",
+    "name": "Plague Tyrant",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Blight",
+      "Aegis"
+    ],
+    "isLegendaryHero": true,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 210,
+      "attack": 19,
+      "flux": 22,
+      "haste": 0.88,
+      "armor": 6,
+      "maxMana": 85,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.16,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_ossuary_plague_tyrant",
+      "name": "Pestilent Decree",
+      "description": "Deal 12 (+30% Flux) Flux damage and inflict 3 Blight to enemies within radius 2, heal self for 24 (+45% Flux), then burst half of target's Blight for 6 Flux damage per stack.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.3
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 3
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.45
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "burstBlight",
+              "damagePerStack": 6,
+              "damageType": "Flux"
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_plague_tyrant_miasma"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "chrono_rift_warden",
+    "name": "Rift Warden",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "traits": [
+      "Chrono",
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 132,
+      "attack": 13,
+      "flux": 17,
+      "haste": 0.96,
+      "armor": 4,
+      "maxMana": 80,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_chrono_rift_warden",
+      "name": "Chrono Shackle",
+      "description": "Deal 16 (+45% Flux) Flux damage, inflict 3 Stasis and 2 Rift Bleed, and siphon 20 Mana (minimum 10) to the nearest ally.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 3
+            },
+            {
+              "kind": "applyStatus",
+              "status": "RiftBleed",
+              "stacks": 2
+            },
+            {
+              "kind": "siphonMana",
+              "manaDrained": 20,
+              "minimumGrant": 10,
+              "recipients": 1,
+              "recipientsNear": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "chrono_aeon_sentinel",
+    "name": "Aeon Sentinel",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "traits": [
+      "Chrono",
+      "Flux"
+    ],
+    "isLegendaryHero": true,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 192,
+      "attack": 20,
+      "flux": 24,
+      "haste": 1.2,
+      "armor": 5,
+      "maxMana": 80,
+      "manaRegen": 8.5,
+      "critChance": 0.12,
+      "critMultiplier": 1.6,
+      "leech": 0.06,
+      "range": 1,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_chrono_aeon_sentinel",
+      "name": "Aeon Sundial",
+      "description": "Deal 20 (+55% Flux) Flux damage and inflict 4 Rift Bleed, siphon 28 Mana (minimum 14) to 2 nearest allies, and grant allies within radius 2 +0.08 Haste.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.55
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "RiftBleed",
+              "stacks": 4
+            },
+            {
+              "kind": "siphonMana",
+              "manaDrained": 28,
+              "minimumGrant": 14,
+              "recipients": 2,
+              "recipientsNear": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "haste": 0.08
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_aeon_sentinel_tempo"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "forge_slag_artificer",
+    "name": "Slag Artificer",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Forge",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 130,
+      "attack": 13,
+      "flux": 16,
+      "haste": 0.92,
+      "armor": 4,
+      "maxMana": 80,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_forge_slag_artificer",
+      "name": "Crucible Temper",
+      "description": "Gain 1 Star, deal 16 (+45% Flux) Flux damage with 3 Plasma Burn and 1 Overload, and shield self for 22 (+40% Flux).",
+      "effects": [
+        {
+          "kind": "gainStars",
+          "stars": 1
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "PlasmaBurn",
+              "stacks": 3
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "forge_starfire_behemoth",
+    "name": "Starfire Behemoth",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Forge",
+      "Aegis"
+    ],
+    "isLegendaryHero": true,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 210,
+      "attack": 19,
+      "flux": 20,
+      "haste": 0.88,
+      "armor": 7,
+      "maxMana": 95,
+      "manaRegen": 8.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.55,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_forge_starfire_behemoth",
+      "name": "Starfire Crucible",
+      "description": "Gain 1 Star, deal 18 (+45% Flux, +4 per Star) Flux damage and 3 Plasma Burn to enemies within radius 1 of target, and gain 22 (+40% Flux) Shield and +1 Armor.",
+      "effects": [
+        {
+          "kind": "gainStars",
+          "stars": 1
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerStar",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.45
+                },
+                "bonusPerStar": 4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 3
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "buff",
+              "modifier": {
+                "armor": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_starfire_behemoth_forge"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "eclipse_penumbra_lancer",
+    "name": "Penumbra Lancer",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Eclipse",
+      "Reaper"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 124,
+      "attack": 15,
+      "flux": 17,
+      "haste": 1.02,
+      "armor": 3,
+      "maxMana": 75,
+      "manaRegen": 8.0,
+      "critChance": 0.12,
+      "critMultiplier": 1.6,
+      "leech": 0.0,
+      "range": 2,
+      "moveTicks": 17
+    },
+    "activeAbility": {
+      "id": "ab_eclipse_penumbra_lancer",
+      "name": "Twin-Phase Thrust",
+      "description": "Gain 1 Conduit. In Solar Polarity, deal 18 (+50% Flux) Flux damage with 3 Plasma Burn and 1 Overload. In Umbral Polarity, strip Shield, deal 18 (+50% Flux) Flux damage, and inflict 3 Rift Bleed.",
+      "effects": [
+        {
+          "kind": "gainConduit",
+          "conduit": 1
+        },
+        {
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "primaryTarget"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.5
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "PlasmaBurn",
+                "stacks": 3
+              },
+              {
+                "kind": "applyStatus",
+                "status": "Overload",
+                "stacks": 1
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "primaryTarget"
+            },
+            "actions": [
+              {
+                "kind": "stripShield"
+              },
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.5
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "RiftBleed",
+                "stacks": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "eclipse_celestial_seraph",
+    "name": "Celestial Seraph",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Eclipse",
+      "Flux"
+    ],
+    "isLegendaryHero": true,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 195,
+      "attack": 18,
+      "flux": 25,
+      "haste": 1.05,
+      "armor": 5,
+      "maxMana": 80,
+      "manaRegen": 8.5,
+      "critChance": 0.12,
+      "critMultiplier": 1.6,
+      "leech": 0.08,
+      "range": 2,
+      "moveTicks": 17
+    },
+    "activeAbility": {
+      "id": "ab_eclipse_celestial_seraph",
+      "name": "Equinox Choir",
+      "description": "Solar: grant allies within radius 2 16 (+45% Flux, +3 per Conduit) Shield and burn enemies near target for 14 (+40% Flux) Flux + 3 Plasma Burn. Umbral: strike target for 24 (+60% Flux, +4 per Conduit) Flux damage and grant adjacent allies 16 Mana. Then shift Polarity (+1 Conduit).",
+      "effects": [
+        {
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Allies",
+              "center": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 16,
+                    "fluxRatio": 0.45
+                  },
+                  "bonusPerConduit": 3
+                }
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "primaryTarget"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 24,
+                    "fluxRatio": 0.6
+                  },
+                  "bonusPerConduit": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "TargetHex",
+                  "PrimaryTarget",
+                  "SourceHex"
+                ]
+              },
+              "radius": 1
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 14,
+                  "fluxRatio": 0.4
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "PlasmaBurn",
+                "stacks": 3
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "adjacent",
+              "side": "Allies",
+              "center": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              }
+            },
+            "actions": [
+              {
+                "kind": "grantMana",
+                "mana": 16
+              }
+            ]
+          }
+        },
+        {
+          "kind": "shiftPolarity",
+          "bonusConduit": 1
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_celestial_seraph_conduit"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "kinetic_shock_lancer",
+    "name": "Shock Lancer",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Kinetic",
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 128,
+      "attack": 16,
+      "flux": 14,
+      "haste": 1.04,
+      "armor": 3,
+      "maxMana": 75,
+      "manaRegen": 8.0,
+      "critChance": 0.12,
+      "critMultiplier": 1.55,
+      "leech": 0.0,
+      "range": 2,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_kinetic_shock_lancer",
+      "name": "Kinetic Impale",
+      "description": "Dash up to 2 hexes toward the nearest enemy, cleave enemies within radius 1 for 20 (+45% Flux) Kinetic damage with 2 Rift Bleed, and knock back with 2 Overload on collision.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 2,
+              "cleaveRadius": 1,
+              "knockbackDistance": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.45
+              },
+              "collisionStatus": {
+                "status": "Overload",
+                "stacks": 2
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_shock_lancer_shift"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "kinetic_orbital_vanguard",
+    "name": "Orbital Vanguard",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Kinetic",
+      "Reaper"
+    ],
+    "isLegendaryHero": true,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 200,
+      "attack": 20,
+      "flux": 17,
+      "haste": 1.12,
+      "armor": 6,
+      "maxMana": 90,
+      "manaRegen": 8.5,
+      "critChance": 0.14,
+      "critMultiplier": 1.6,
+      "leech": 0.08,
+      "range": 1,
+      "moveTicks": 15
+    },
+    "activeAbility": {
+      "id": "ab_kinetic_orbital_vanguard",
+      "name": "Orbital Breach",
+      "description": "Strip Shield and apply 2 Overload to target, dash and cleave for 22 (+45% Flux) Kinetic damage with 3 Rift Bleed collision, and gain +2 Attack and +0.06 Haste.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "stripShield"
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 2,
+              "cleaveRadius": 1,
+              "knockbackDistance": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.45
+              },
+              "collisionStatus": {
+                "status": "RiftBleed",
+                "stacks": 3
+              }
+            },
+            {
+              "kind": "buff",
+              "modifier": {
+                "attack": 2,
+                "haste": 0.06
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_orbital_vanguard_momentum"
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  },
+  {
+    "id": "enemy_ironclad_bulwark",
+    "name": "Ironclad Bulwark",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Forge"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 122,
+      "attack": 11,
+      "flux": 10,
+      "haste": 0.76,
+      "armor": 5,
+      "maxMana": 85,
+      "manaRegen": 3.5,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_enemy_ironclad_bulwark",
+      "name": "Crucible Plate",
+      "description": "Grant 24 (+30% Flux) Shield to self and 12 Shield to adjacent allies.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "flat",
+                "value": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_ironclad_welder",
+    "name": "Ironclad Welder",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Forge"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 86,
+      "attack": 8,
+      "flux": 13,
+      "haste": 0.82,
+      "armor": 2,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_ironclad_welder",
+      "name": "Arc Weld",
+      "description": "Heal the most hurt ally for 18 (+45% Flux) HP and grant it 16 (+30% Flux) Shield.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealthRatio",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_ironclad_ram",
+    "name": "Ironclad Ram",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Forge"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 138,
+      "attack": 14,
+      "flux": 12,
+      "haste": 0.85,
+      "armor": 4,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_ironclad_ram",
+      "name": "Battering Ram",
+      "description": "Gain 20 Shield, shield-bash target for 10 + 55% Shield Kinetic damage, and knock it back 1 hex.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "flat",
+                "value": 20
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "shieldBash",
+              "baseDamage": 10,
+              "shieldRatio": 0.55,
+              "damageType": "Kinetic"
+            },
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              },
+              "distance": 1,
+              "collisionDamage": {
+                "kind": "flat",
+                "value": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_ironclad_mortar",
+    "name": "Ironclad Mortar",
+    "unitClass": "Champion",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Furthest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Forge"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 118,
+      "attack": 13,
+      "flux": 16,
+      "haste": 0.68,
+      "armor": 3,
+      "maxMana": 95,
+      "manaRegen": 4.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_enemy_ironclad_mortar",
+      "name": "Slag Barrage",
+      "description": "Bombard enemies within radius 1 of target for 16 (+45% Flux) Flux damage and 2 Plasma Burn.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_ironclad_centurion",
+    "name": "Ironclad Centurion",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Aegis",
+      "Forge"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 192,
+      "attack": 18,
+      "flux": 16,
+      "haste": 0.78,
+      "armor": 6,
+      "maxMana": 95,
+      "manaRegen": 4.5,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_enemy_ironclad_centurion",
+      "name": "Centurion Bastion",
+      "description": "Gain 24 (+35% Flux) Shield, then shield-bash target for 14 + 50% Shield Kinetic damage.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "shieldBash",
+              "baseDamage": 14,
+              "shieldRatio": 0.5,
+              "damageType": "Kinetic"
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_ironclad_centurion_thorns"
+    ]
+  },
+  {
+    "id": "enemy_blight_acolyte",
+    "name": "Blight Acolyte",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Blight",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 64,
+      "attack": 8,
+      "flux": 13,
+      "haste": 0.82,
+      "armor": 1,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_blight_acolyte",
+      "name": "Umbral Spore",
+      "description": "Deal 12 (+45% Flux) Flux damage and inflict 2 Blight on target.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_blight_stalker",
+    "name": "Blight Stalker",
+    "unitClass": "Champion",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Blight",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 78,
+      "attack": 12,
+      "flux": 11,
+      "haste": 1.02,
+      "armor": 1,
+      "maxMana": 75,
+      "manaRegen": 4.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.12,
+      "range": 1,
+      "moveTicks": 15
+    },
+    "activeAbility": {
+      "id": "ab_enemy_blight_stalker",
+      "name": "Spore Blink",
+      "description": "Blink to target hex, deal 14 (+40% Flux) Flux damage, and inflict 2 Blight.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "blink"
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_blight_censor",
+    "name": "Blight Censor",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Blight",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 104,
+      "attack": 10,
+      "flux": 16,
+      "haste": 0.85,
+      "armor": 2,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.06,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_blight_censor",
+      "name": "Eclipse Purge",
+      "description": "Cleanse and heal the most hurt ally for 20 (+45% Flux) HP, and inflict 2 Blight on target.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealthRatio",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "cleanse"
+            },
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.45
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_blight_harbinger",
+    "name": "Blight Harbinger",
+    "unitClass": "Champion",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Blight",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 128,
+      "attack": 13,
+      "flux": 18,
+      "haste": 0.74,
+      "armor": 3,
+      "maxMana": 90,
+      "manaRegen": 4.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_enemy_blight_harbinger",
+      "name": "Blight Eclipse",
+      "description": "Deal 14 (+45% Flux) Flux damage and inflict 2 Blight in radius 1 of target, then burst target's Blight for 5 Flux damage per stack.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "burstBlight",
+              "damagePerStack": 5,
+              "damageType": "Flux"
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_blight_archon",
+    "name": "Blight Archon",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Blight",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 186,
+      "attack": 16,
+      "flux": 20,
+      "haste": 0.88,
+      "armor": 4,
+      "maxMana": 85,
+      "manaRegen": 4.5,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.14,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_blight_archon",
+      "name": "Penumbra Rot",
+      "description": "Inflict 3 Blight on enemies within radius 2 of target, heal self 22 (+40% Flux), and burst target's Blight for 6 Flux damage per stack.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 3
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "burstBlight",
+              "damagePerStack": 6,
+              "damageType": "Flux"
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_blight_archon_miasma"
+    ]
+  },
+  {
+    "id": "enemy_vector_skirmisher",
+    "name": "Vector Skirmisher",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Chrono",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 76,
+      "attack": 10,
+      "flux": 9,
+      "haste": 1.05,
+      "armor": 2,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_enemy_vector_skirmisher",
+      "name": "Slip Cut",
+      "description": "Deal 13 (+35% Flux) Kinetic damage and inflict 2 Rift Bleed.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 13,
+                "fluxRatio": 0.35
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_vector_blinker",
+    "name": "Vector Blinker",
+    "unitClass": "Champion",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "traits": [
+      "Chrono",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 84,
+      "attack": 12,
+      "flux": 13,
+      "haste": 1.08,
+      "armor": 1,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 15
+    },
+    "activeAbility": {
+      "id": "ab_enemy_vector_blinker",
+      "name": "Phase Siphon",
+      "description": "Blink to target hex, deal 12 (+40% Flux) Flux damage, and siphon 20 Mana (minimum 10) to the nearest ally.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "blink"
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "siphonMana",
+              "manaDrained": 20,
+              "minimumGrant": 10,
+              "recipients": 1,
+              "recipientsNear": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_vector_lancer",
+    "name": "Vector Lancer",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Chrono",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 126,
+      "attack": 15,
+      "flux": 12,
+      "haste": 0.96,
+      "armor": 3,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_enemy_vector_lancer",
+      "name": "Vector Charge",
+      "description": "Dash up to 2 hexes, cleave enemies within radius 1 for 16 (+35% Flux) Kinetic damage, and knock back with 2 Rift Bleed on collision.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 2,
+              "cleaveRadius": 1,
+              "knockbackDistance": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.35
+              },
+              "collisionStatus": {
+                "status": "RiftBleed",
+                "stacks": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_vector_sniper",
+    "name": "Vector Sniper",
+    "unitClass": "Champion",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Furthest",
+    "reforming": false,
+    "traits": [
+      "Chrono",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 104,
+      "attack": 17,
+      "flux": 14,
+      "haste": 0.72,
+      "armor": 2,
+      "maxMana": 90,
+      "manaRegen": 4.0,
+      "critChance": 0.14,
+      "critMultiplier": 1.6,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_enemy_vector_sniper",
+      "name": "Chrono Rail",
+      "description": "Fire an armor-piercing shot dealing 18 (+40% Flux) True damage and inflicting 2 Rift Bleed and 1 Overload.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "True",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "RiftBleed",
+              "stacks": 2
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_vector_executioner",
+    "name": "Vector Executioner",
+    "unitClass": "Champion",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Chrono",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 162,
+      "attack": 21,
+      "flux": 16,
+      "haste": 1.18,
+      "armor": 3,
+      "maxMana": 80,
+      "manaRegen": 4.5,
+      "critChance": 0.15,
+      "critMultiplier": 1.6,
+      "leech": 0.1,
+      "range": 1,
+      "moveTicks": 14
+    },
+    "activeAbility": {
+      "id": "ab_enemy_vector_executioner",
+      "name": "Zero-Point Execution",
+      "description": "Strip target's Shield, deal 20 (+45% Flux) Kinetic damage with 2 Rift Bleed, and execute below 18% HP.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "stripShield"
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "execute",
+              "healthThreshold": 0.18
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_vector_executioner_shift"
+    ]
+  },
+  {
+    "id": "enemy_brood_spark",
+    "name": "Brood Spark",
+    "unitClass": "Swarm",
+    "movementArchetype": "Swarm",
+    "targetingPriority": "Nearest",
+    "reforming": true,
+    "traits": [
+      "Swarm",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 42,
+      "attack": 8,
+      "flux": 10,
+      "haste": 1.15,
+      "armor": 0,
+      "maxMana": 65,
+      "manaRegen": 4.5,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 14
+    },
+    "activeAbility": {
+      "id": "ab_enemy_brood_spark",
+      "name": "Static Discharge",
+      "description": "Deal 8 (+40% Flux) Flux damage and inflict 2 Overload on target.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 8,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_brood_conduit",
+    "name": "Brood Conduit",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Swarm",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 88,
+      "attack": 9,
+      "flux": 14,
+      "haste": 0.86,
+      "armor": 1,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.06,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_brood_conduit",
+      "name": "Brood Relay",
+      "description": "Grant adjacent allies 18 Mana and deal 12 (+40% Flux) Flux damage with 2 Overload to target.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantMana",
+              "mana": 18
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_brood_mantis",
+    "name": "Brood Mantis",
+    "unitClass": "Champion",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Swarm",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 108,
+      "attack": 15,
+      "flux": 15,
+      "haste": 1.1,
+      "armor": 2,
+      "maxMana": 75,
+      "manaRegen": 4.0,
+      "critChance": 0.12,
+      "critMultiplier": 1.55,
+      "leech": 0.14,
+      "range": 1,
+      "moveTicks": 15
+    },
+    "activeAbility": {
+      "id": "ab_enemy_brood_mantis",
+      "name": "Flux Scythe",
+      "description": "Deal 18 (+45% Flux) Flux damage with 1 Overload to target and heal self 12 (+25% Flux).",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_brood_matron",
+    "name": "Brood Matron",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Swarm",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 168,
+      "attack": 13,
+      "flux": 16,
+      "haste": 0.74,
+      "armor": 4,
+      "maxMana": 95,
+      "manaRegen": 4.0,
+      "critChance": 0.06,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_enemy_brood_matron",
+      "name": "Brood Hatchery",
+      "description": "Summon 1 Brood Spark nearby and grant self and adjacent allies 18 (+35% Flux) Shield.",
+      "effects": [
+        {
+          "kind": "summon",
+          "unit": "enemy_brood_spark",
+          "count": 1,
+          "at": {
+            "firstOf": [
+              "SourceHex",
+              "Commander"
+            ]
+          }
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_brood_matron_pulse"
+    ]
+  },
+  {
+    "id": "enemy_brood_overmind",
+    "name": "Brood Overmind",
+    "unitClass": "Champion",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Swarm",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 182,
+      "attack": 14,
+      "flux": 20,
+      "haste": 0.78,
+      "armor": 4,
+      "maxMana": 90,
+      "manaRegen": 4.5,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_enemy_brood_overmind",
+      "name": "Synaptic Storm",
+      "description": "Grant allies within radius 2 20 Mana, and blast enemies within radius 2 of target for 18 (+50% Flux) Flux damage and 2 Overload.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "grantMana",
+              "mana": 20
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_brood_overmind_surge"
+    ]
+  },
+  {
+    "id": "enemy_null_zealot",
+    "name": "Null Zealot",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Reaper",
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 84,
+      "attack": 11,
+      "flux": 9,
+      "haste": 0.94,
+      "armor": 2,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 17
+    },
+    "activeAbility": {
+      "id": "ab_enemy_null_zealot",
+      "name": "Null Cleave",
+      "description": "Strip target's Shield and deal 14 (+35% Flux) Kinetic damage.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "stripShield"
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_null_warden",
+    "name": "Null Warden",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Reaper",
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 134,
+      "attack": 12,
+      "flux": 11,
+      "haste": 0.78,
+      "armor": 5,
+      "maxMana": 85,
+      "manaRegen": 4.0,
+      "critChance": 0.06,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 20
+    },
+    "activeAbility": {
+      "id": "ab_enemy_null_warden",
+      "name": "Concord Aegis",
+      "description": "Gain 26 (+40% Flux) Shield and deal 12 (+30% Flux) Flux damage to adjacent enemies.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 26,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_null_warden_thorns"
+    ]
+  },
+  {
+    "id": "enemy_null_siphon",
+    "name": "Null Siphon",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "traits": [
+      "Reaper",
+      "Chrono"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 96,
+      "attack": 11,
+      "flux": 16,
+      "haste": 0.86,
+      "armor": 2,
+      "maxMana": 80,
+      "manaRegen": 4.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_null_siphon",
+      "name": "Null Drain",
+      "description": "Siphon 22 Mana (minimum 12) from target to the nearest ally and deal 16 (+45% Flux) Flux damage.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "siphonMana",
+              "manaDrained": 22,
+              "minimumGrant": 12,
+              "recipients": 1,
+              "recipientsNear": {
+                "firstOf": [
+                  "SourceHex",
+                  "TargetHex"
+                ]
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.45
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_null_reaver",
+    "name": "Null Reaver",
+    "unitClass": "Champion",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "traits": [
+      "Reaper",
+      "Chrono"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 122,
+      "attack": 17,
+      "flux": 14,
+      "haste": 1.08,
+      "armor": 2,
+      "maxMana": 75,
+      "manaRegen": 4.0,
+      "critChance": 0.14,
+      "critMultiplier": 1.6,
+      "leech": 0.12,
+      "range": 1,
+      "moveTicks": 15
+    },
+    "activeAbility": {
+      "id": "ab_enemy_null_reaver",
+      "name": "Reaper Rend",
+      "description": "Deal 18 (+40% Flux) Kinetic damage with 3 Rift Bleed and execute below 15% HP.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "execute",
+              "healthThreshold": 0.15
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "enemy_null_inquisitor",
+    "name": "Null Inquisitor",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "traits": [
+      "Reaper",
+      "Chrono"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 176,
+      "attack": 16,
+      "flux": 20,
+      "haste": 0.88,
+      "armor": 4,
+      "maxMana": 85,
+      "manaRegen": 4.5,
+      "critChance": 0.1,
+      "critMultiplier": 1.55,
+      "leech": 0.0,
+      "range": 3,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_enemy_null_inquisitor",
+      "name": "Null Sentence",
+      "description": "Strip target's Shield, deal 24 (+55% Flux) Flux damage, and inflict 3 Stasis and 3 Rift Bleed.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "stripShield"
+            },
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.55
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 3
+            },
+            {
+              "kind": "applyStatus",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [
+      "innate_null_inquisitor_edict"
+    ]
   }
 ]

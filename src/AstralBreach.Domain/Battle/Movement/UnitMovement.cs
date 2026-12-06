@@ -12,7 +12,7 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
     public bool TryMove(UnitId unitId, HexCoord destination)
     {
         HexCoord? origin = roster.PositionOf(unitId);
-        if (!origin.HasValue || !roster.Grid.TryMove(unitId, destination))
+        if (roster.FindLiving(unitId) is not { IsImmovable: false } || !origin.HasValue || !roster.Grid.TryMove(unitId, destination))
         {
             return false;
         }
@@ -24,7 +24,7 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
     public bool TryBlink(UnitId unitId, HexCoord destination)
     {
         HexCoord? origin = roster.PositionOf(unitId);
-        if (!origin.HasValue || !roster.Grid.TryMove(unitId, destination))
+        if (roster.FindLiving(unitId) is not { IsImmovable: false } || !origin.HasValue || !roster.Grid.TryMove(unitId, destination))
         {
             return false;
         }
@@ -43,7 +43,9 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
 
         HexCoord? hexA = roster.PositionOf(unitA);
         HexCoord? hexB = roster.PositionOf(unitB);
-        if (roster.FindLiving(unitA) is null || roster.FindLiving(unitB) is null || !hexA.HasValue || !hexB.HasValue ||
+        if (roster.FindLiving(unitA) is not { IsImmovable: false } ||
+            roster.FindLiving(unitB) is not { IsImmovable: false } ||
+            !hexA.HasValue || !hexB.HasValue ||
             !roster.Grid.TrySwap(unitA, unitB))
         {
             return false;
@@ -64,7 +66,7 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
     private bool StepToward(UnitId unitId, HexCoord towardHex, int steps, bool wasForced)
     {
         HexCoord? origin = roster.PositionOf(unitId);
-        if (roster.FindLiving(unitId) is null || !origin.HasValue || steps <= 0)
+        if (roster.FindLiving(unitId) is not { IsImmovable: false } || !origin.HasValue || steps <= 0)
         {
             return false;
         }

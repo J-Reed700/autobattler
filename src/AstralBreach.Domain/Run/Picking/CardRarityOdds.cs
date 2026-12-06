@@ -23,6 +23,7 @@ internal sealed record CardRarityOdds(int HeroicChance, int RareChance)
             1 => new CardRarityOdds(HeroicChance: 3, RareChance: 25),
             2 => new CardRarityOdds(HeroicChance: 10, RareChance: 38),
             3 => new CardRarityOdds(HeroicChance: 20, RareChance: 46),
+            4 => new CardRarityOdds(HeroicChance: 30, RareChance: 50),
             _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no card rarity odds.")
         };
         return eliteOdds

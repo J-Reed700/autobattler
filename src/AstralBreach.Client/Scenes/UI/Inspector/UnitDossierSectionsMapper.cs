@@ -18,7 +18,7 @@ internal static class UnitDossierSectionsMapper
     public static UnitDossierSectionsModel Map(UnitSnapshot unit, UnitDefinition definition, IContentCatalog catalog)
     {
         UnitKit kit = definition.Kit;
-        AbilityDefinition? active = kit.ActiveAbility;
+        AbilityDefinition? active = ActiveAbilityOf(unit, kit);
         return new UnitDossierSectionsModel(
             AscensionCardMapper.Map(unit.Loadout, definition.Promotion),
             active is null ? null : DossierSubCardModel.Titled(UnitDossierText.Active(active.Name), active.Description, AstralPalette.ManaBlue),
@@ -28,5 +28,16 @@ internal static class UnitDossierSectionsMapper
             DossierBadges.Statuses(unit.Condition.Statuses),
             [.. unit.Loadout.AttachedAugments.Select(augmentId => ArmamentCardMapper.Map(augmentId, catalog))],
             DossierGearMapper.Map(unit.Loadout.EquippedItemIds, catalog));
+    }
+
+    private static AbilityDefinition? ActiveAbilityOf(UnitSnapshot unit, UnitKit kit)
+    {
+        int phaseIndex = (unit.Condition.BossPhase?.PhaseNumber ?? 1) - 2;
+        if (phaseIndex >= 0 && phaseIndex < kit.Phases.Count && kit.Phases[phaseIndex].PhaseAbility is { } phaseAbility)
+        {
+            return phaseAbility;
+        }
+
+        return kit.ActiveAbility;
     }
 }

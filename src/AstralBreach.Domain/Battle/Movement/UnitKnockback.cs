@@ -28,7 +28,7 @@ internal sealed class UnitKnockback(
     {
         Unit? target = roster.FindLiving(targetId);
         HexCoord? origin = roster.PositionOf(targetId);
-        if (target is null || !origin.HasValue || distance <= 0)
+        if (target is null || target.IsImmovable || !origin.HasValue || distance <= 0)
         {
             return;
         }

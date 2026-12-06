@@ -13,13 +13,15 @@ namespace AstralBreach.Domain.Content;
 /// The side whose Swarm synergy leaves this unit where one of the side's units falls; null for a unit that is no
 /// side's swarm summon. The content states exactly one unit for each side.
 /// </param>
+/// <param name="Footprint">How many hexes the unit occupies on the battlefield.</param>
 public sealed record UnitProfile(
     UnitClass UnitClass,
     MovementArchetype MovementArchetype,
     TargetingPriority TargetingPriority,
     ImmutableArray<UnitTrait> Traits,
     bool IsLegendaryHero = false,
-    Faction? SwarmSummonFor = null)
+    Faction? SwarmSummonFor = null,
+    UnitFootprint Footprint = UnitFootprint.Single)
 {
     /// <summary>Whether the unit carries <paramref name="trait"/>.</summary>
     public bool HasTrait(UnitTrait trait) => Traits.Contains(trait);

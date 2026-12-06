@@ -46,7 +46,7 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
         Assert.Equal(shieldWall.Name, doctrine.Name);
         Assert.Equal(shieldWall.Description, doctrine.Description);
         UnitSnapshot bearer = Assert.IsType<UnitSnapshot>(snapshot.Battlefield.UnitAt(HexCoord.FromOffset(6, 2)));
-        Assert.Equal(new UnitDefId("void_inquisitor"), bearer.Profile.DefId);
+        Assert.Equal(new UnitDefId("enemy_ironclad_welder"), bearer.Profile.DefId);
         Assert.Equal(bearer.Id, doctrine.BearerUnitId);
         Assert.True(doctrine.IsInForce);
     }

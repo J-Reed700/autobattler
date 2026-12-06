@@ -20,6 +20,7 @@ public static class DomainEventKinds
         Targeting<UnitPromotedEvent>(e => e.UnitId, e => e.UnitId),
         Targeting<UnitShiftedEvent>(e => e.UnitId, e => e.UnitId),
         ActorOnly<UnitDeployedEvent>(e => e.UnitId),
+        ActorOnly<UnitDespawnedEvent>(e => e.UnitId),
         ActorOnly<UnitDiedEvent>(e => e.UnitId),
         ActorOnly<BossPhaseShiftedEvent>(e => e.BossId),
         Actorless<BattleEndedEvent>(),

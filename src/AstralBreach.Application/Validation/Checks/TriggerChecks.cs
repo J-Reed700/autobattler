@@ -34,6 +34,7 @@ internal sealed class TriggerChecks
         }
 
         _effects.Effects($"{location}.Effects", reaction.Effects);
+        _values.InRange($"{location}.AfterActivations", reaction.AfterActivations >= 1, reaction.AfterActivations);
         if (reaction.Scope != TriggerScope.Any && !DomainEventKinds.HasActor(reaction.Event))
         {
             _log.Report(ContentProblemKind.ScopeWithoutActor, $"{location}.Scope", reaction.Scope.ToString());

@@ -25,7 +25,8 @@ internal static class EncounterMapper
         Spawns: fields.StatedObjects(nameof(encounter.Spawns), encounter.Spawns, Spawn, UnloadedSpawn),
         Tier: fields.Stated(nameof(encounter.Tier), encounter.Tier),
         ActNumber: fields.Stated(nameof(encounter.ActNumber), encounter.ActNumber),
-        DoctrineId: fields.OptionalId(nameof(encounter.DoctrineId), encounter.DoctrineId, id => new DoctrineDefId(id)));
+        DoctrineId: fields.OptionalId(nameof(encounter.DoctrineId), encounter.DoctrineId, id => new DoctrineDefId(id)),
+        BoardLayout: encounter.BoardLayout ?? BattlefieldLayout.Standard7x6);
 
     private static EnemySpawnSpec Spawn(EnemySpawnDto spawn, EntryFields fields) => new(
         UnitDefId: fields.Id(nameof(spawn.UnitDefId), spawn.UnitDefId, id => new UnitDefId(id)),
@@ -41,6 +42,7 @@ internal static class EncounterMapper
         public EncounterTier? Tier { get; init; }
         public int? ActNumber { get; init; }
         public string? DoctrineId { get; init; }
+        public BattlefieldLayout? BoardLayout { get; init; }
     }
 
     private sealed class EnemySpawnDto : KeyCheckedObject

@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.Board.Camera;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Client.Scenes.Board.Lighting;
 using Godot;
 
@@ -10,8 +11,8 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 /// </summary>
 internal static class BoardSceneBuilder
 {
-    /// <summary>Builds the scene under <paramref name="board"/>, its lights set as <paramref name="theme"/> says.</summary>
-    public static BoardScene Build(Control board, ActTheme theme)
+    /// <summary>Builds the scene under <paramref name="board"/>, its lights set as <paramref name="theme"/> says and its slabs laid out in <paramref name="space"/>.</summary>
+    public static BoardScene Build(Control board, ActTheme theme, BoardSpace space)
     {
         SubViewport viewport = AddViewport(board);
         BoardEnvironment.AddTo(viewport);
@@ -25,7 +26,7 @@ internal static class BoardSceneBuilder
         // Rising astral dust embers
         AstralEmbers.AddTo(viewport);
 
-        HexSlabs slabs = HexSlabs.AddTo(viewport);
+        HexSlabs slabs = HexSlabs.AddTo(viewport, space);
 
         var standeeLayer = new Node3D { Name = "StandeeLayer" };
         viewport.AddChild(standeeLayer);

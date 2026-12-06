@@ -1,7 +1,7 @@
 using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Spatial;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Validation.Checks;
 
@@ -40,11 +40,11 @@ internal sealed class ValueChecks
         }
     }
 
-    /// <summary>An enemy spawns on a hex of the board every battle is fought on.</summary>
-    public void OnBoard(string location, EnemySpawnSpec spawn)
+    /// <summary>An enemy spawns with its full footprint inside the encounter's battlefield layout.</summary>
+    public void OnBoard(string location, EnemySpawnSpec spawn, BattlefieldLayout layout, UnitFootprint footprint)
     {
-        bool onBoard = spawn.Col is >= 0 and < BattlefieldGrid.DefaultColumns
-            && spawn.Row is >= 0 and < BattlefieldGrid.DefaultRows;
+        bool onBoard = BattlefieldLayouts.IsInBounds(layout, spawn.Col, spawn.Row)
+            && BattlefieldLayouts.IsFootprintInBounds(layout, footprint, HexCoord.FromOffset(spawn.Col, spawn.Row));
         if (!onBoard)
         {
             _log.Report(ContentProblemKind.SpawnOffBoard, location, string.Create(CultureInfo.InvariantCulture, $"{spawn.Col}, {spawn.Row}"));

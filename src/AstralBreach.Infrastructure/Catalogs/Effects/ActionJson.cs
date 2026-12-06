@@ -24,10 +24,12 @@ internal sealed class ActionJson
     {
         ["blink"] = _ => new BlinkAction(),
         ["cleanse"] = _ => new CleanseAction(),
+        ["despawn"] = _ => new DespawnAction(),
         ["fillMana"] = _ => new FillManaAction(),
         ["promote"] = _ => new PromoteAction(),
         ["stripShield"] = _ => new StripShieldAction(),
         ["applyStatus"] = fields => new ApplyStatusAction(fields.Named<StatusType>("status"), fields.Int("stacks", 1)),
+        ["drainMana"] = fields => new DrainManaAction(fields.Int("amount", 1)),
         ["grantMana"] = fields => new GrantManaAction(fields.Int("mana", 1)),
         ["buff"] = fields => new BuffAction(ValueJson.Modifier(fields.Object("modifier"))),
         ["execute"] = fields => new ExecuteAction(fields.Number("healthThreshold", 0.0, 1.0))
@@ -84,8 +86,17 @@ internal sealed class ActionJson
             fields.Int("manaDrained", 1),
             fields.Number("minimumGrant", 0.0),
             fields.Int("recipients", 1),
-            ValueJson.Point(fields.Object("recipientsNear")))
+            ValueJson.Point(fields.Object("recipientsNear"))),
+        ["relocate"] = ReadRelocate
     };
+
+    private static RelocateAction ReadRelocate(JsonFields fields)
+    {
+        RelocateStrategy strategy = fields.Named<RelocateStrategy>("strategy");
+        return strategy == RelocateStrategy.TargetHex
+            ? new RelocateAction(strategy, ValueJson.Point(fields.Object("destination")))
+            : new RelocateAction(strategy);
+    }
 
     private Amount AmountIn(JsonFields fields, string name) =>
         _amounts.Read(fields.Object(name));

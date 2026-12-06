@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Tests.Playthrough;
 
@@ -27,7 +28,10 @@ internal sealed class RouteWalker
 
         while (session.GetSnapshot().Phase == RunPhase.ActTransition)
         {
-            MoveOnToNextAct(session);
+            if (LeaveActTransition(session) == RunPhase.Victory)
+            {
+                break;
+            }
 
             List<MapNodeId> nextActPath = RoutePlanner.FindAnyPathToBoss(session.GetSnapshot().Map);
             Assert.NotEmpty(nextActPath);
@@ -35,10 +39,17 @@ internal sealed class RouteWalker
         }
     }
 
-    private static void MoveOnToNextAct(RunSession session)
+    private static RunPhase LeaveActTransition(RunSession session)
     {
         ActTransitionSnapshot? transition = session.GetSnapshot().PhaseState.PendingActTransition;
         Assert.NotNull(transition);
+        if (transition.CanExtract && !session.Catalog.Encounters.Values.Any(static e => e.ActNumber == RunActs.Total))
+        {
+            Assert.Equal(RunOperationError.None, session.ExtractFromBreachThreshold().Error);
+            Assert.Equal(RunPhase.Victory, session.GetSnapshot().Phase);
+            return RunPhase.Victory;
+        }
+
         if (transition.RelicChoices.Count > 0 && !transition.ClaimedRelicId.HasValue)
         {
             Assert.Equal(RunOperationError.None, session.ClaimActTransitionRelic(transition.RelicChoices[0]).Error);
@@ -46,6 +57,7 @@ internal sealed class RouteWalker
 
         Assert.Equal(RunOperationError.None, session.ProceedToNextAct().Error);
         Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
+        return RunPhase.MapNavigation;
     }
 
     private void WalkPath(RunSession session, IReadOnlyList<MapNodeId> path, RunVisits visits)

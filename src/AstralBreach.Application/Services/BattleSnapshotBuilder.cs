@@ -128,7 +128,10 @@ internal sealed class BattleSnapshotBuilder
                 CanReposition: _battle.CanRepositionUnit(u.Id),
                 BossPhase: BuildBossPhase(u)),
             Stats: BuildStats(u),
-            Loadout: BuildLoadout(u));
+            Loadout: BuildLoadout(u))
+        {
+            Footprint = _battle.Grid.FootprintOf(u.Id)
+        };
 
     private static UnitStatsSnapshot BuildStats(Unit u) =>
         new(

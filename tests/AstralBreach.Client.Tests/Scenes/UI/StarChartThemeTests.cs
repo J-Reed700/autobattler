@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI;
 public sealed class StarChartThemeTests
 {
     [Fact]
-    public void EveryActOfARunHasEveryReading()
+    public void EveryCampaignActHasEveryReading()
     {
         foreach (int act in Enumerable.Range(RunActs.First, RunActs.Total))
         {
@@ -26,16 +26,25 @@ public sealed class StarChartThemeTests
     [Fact]
     public void TheSectorSpansTileTheActsFloorsAndMarkTheVaultTheForgeAndTheBoss()
     {
-        (string, int, int)[] spans = [.. Enumerable.Range(0, 6).Select(span => StarChartTheme.GetSectorSpan(1, span))];
+        (string, int, int)[] spans = [.. Enumerable.Range(0, StarChartTheme.GetSectorSpanCount(1)).Select(span => StarChartTheme.GetSectorSpan(1, span))];
 
         Assert.Equal([(0, 2), (3, 5), (6, 6), (7, 9), (10, 10), (11, 11)], spans.Select(span => (span.Item2, span.Item3)));
         Assert.Equal(11, spans[^1].Item3);
     }
 
+    [Fact]
+    public void Act4MythicBreachHasThreeGauntletSectorSpans()
+    {
+        Assert.Equal(3, StarChartTheme.GetSectorSpanCount(RunActs.Total));
+        (string, int, int)[] spans = [.. Enumerable.Range(0, 3).Select(span => StarChartTheme.GetSectorSpan(RunActs.Total, span))];
+
+        Assert.Equal([(0, 0), (1, 1), (2, 2)], spans.Select(span => (span.Item2, span.Item3)));
+    }
+
     [Theory]
     [InlineData(RunActs.First - 1)]
     [InlineData(RunActs.Total + 1)]
-    public void AnActNoRunReachesIsRefusedByEveryReading(int act)
+    public void AnActWithNoStarChartThemeIsRefusedByEveryReading(int act)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetActTitle(act));
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetActSubtitle(act));

@@ -1,5 +1,9 @@
 using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Scenes.Board;
+using AstralBreach.Client.Scenes.Board.Camera;
 using AstralBreach.Client.Scenes.Board.Geometry;
+using AstralBreach.Client.Scenes.Board.Highlight;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -77,5 +81,53 @@ public sealed class BoardGeometryTests
         var point = new Vector3(1.5f, 0.25f, -2.0f);
 
         Assert.Equal(new Vector3(1.5f, 1.0f, -2.0f), BoardGeometry.Above(point, 0.75f));
+    }
+
+    [Fact]
+    public void Colossal9x7BoardSpaceCentersAll63HexesAndRoundTripsEveryHex()
+    {
+        BattleBoardSnapshot colossal = BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7);
+        var space = new BoardSpace(colossal);
+
+        Assert.Equal(63, colossal.Hexes.Count);
+        Assert.False(BoardGeometry.Standard.Matches(colossal));
+        Assert.True(space.Matches(colossal));
+
+        Vector3[] centres = [.. colossal.Hexes.Select(space.HexToWorld3D)];
+        Assert.Equal(0.0f, centres.Min(c => c.X) + centres.Max(c => c.X), Tolerance);
+        Assert.Equal(0.0f, centres.Min(c => c.Z) + centres.Max(c => c.Z), Tolerance);
+
+        foreach (HexCoord hex in colossal.Hexes)
+        {
+            Assert.Equal(hex, space.World3DToHex(space.HexToWorld3D(hex)));
+        }
+    }
+
+    [Fact]
+    public void CameraMotionFramesColossalBoardFurtherBackWhileStandardBoardKeepsBasePosition()
+    {
+        var camera = new CameraMotion();
+        camera.FrameFor(BattleFactory.Board);
+        CameraPose standardPose = camera.PoseAt(0.0f);
+
+        camera.FrameFor(BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7));
+        CameraPose colossalPose = camera.PoseAt(0.0f);
+
+        Assert.True(colossalPose.Position.Y > standardPose.Position.Y);
+        Assert.True(colossalPose.Position.Z > standardPose.Position.Z);
+    }
+
+    [Fact]
+    public void ColossalOccupiedTileUsesColossalFootprintPalette()
+    {
+        BattleBoardSnapshot colossal = BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7);
+        HexCoord bossHex = HexCoord.FromOffset(6, 3);
+
+        HexTileLook normal = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: false);
+        HexTileLook footprint = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: true);
+
+        Assert.Equal(BoardPalette.EnemyZoneBase, normal.BaseColor);
+        Assert.Equal(BoardPalette.ColossalFootprintBase, footprint.BaseColor);
+        Assert.Equal(BoardPalette.ColossalFootprintEdge, footprint.EdgeColor);
     }
 }
