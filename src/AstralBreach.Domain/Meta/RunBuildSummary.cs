@@ -7,8 +7,6 @@ namespace AstralBreach.Domain.Meta;
 /// <param name="DeckCardIds">Card definition IDs in the final deck.</param>
 public sealed record RunBuildSummary(IReadOnlyList<RelicDefId> RelicIds, IReadOnlyList<CardDefId> DeckCardIds)
 {
-    public static RunBuildSummary Empty { get; } = new([], []);
-
     public bool Equals(RunBuildSummary? other) =>
         other is not null &&
         RelicIds.SequenceEqual(other.RelicIds) &&

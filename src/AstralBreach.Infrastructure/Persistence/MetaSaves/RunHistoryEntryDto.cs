@@ -26,6 +26,7 @@ internal sealed class RunHistoryEntryDto
     public required int EquippedGearCount { get; init; }
     public required IReadOnlyList<RelicDefId> RelicIds { get; init; }
     public required IReadOnlyList<CardDefId> DeckCardIds { get; init; }
+    public required RunScoreBreakdownDto Score { get; init; }
     public required DateTimeOffset CompletedAtUtc { get; init; }
 
     public static RunHistoryEntryDto FromDomain(RunHistoryEntry entry)
@@ -52,6 +53,7 @@ internal sealed class RunHistoryEntryDto
             EquippedGearCount = entry.Performance.EquippedGearCount,
             RelicIds = entry.Build.RelicIds,
             DeckCardIds = entry.Build.DeckCardIds,
+            Score = RunScoreBreakdownDto.FromDomain(entry.Score),
             CompletedAtUtc = entry.CompletedAtUtc
         };
     }
@@ -60,8 +62,7 @@ internal sealed class RunHistoryEntryDto
         new RunIdentity(RunId, Seed, CommanderId, Mode, BreachDepth),
         new RunOutcome(Victory, ActReached, BattlesWon, ElitesDefeated, FloorsCleared),
         new RunPerformance(RemainingHp, MaxHp, FinalSalvage, DeckSize, UpgradedCards, EnchantedCards, EquippedGearCount),
-        new RunBuildSummary(
-            RelicIds ?? throw new InvalidDataException($"Run '{RunId}' has null relic list."),
-            DeckCardIds ?? throw new InvalidDataException($"Run '{RunId}' has null deck card list.")),
+        new RunBuildSummary(RelicIds, DeckCardIds),
+        Score.ToDomain(),
         CompletedAtUtc);
 }

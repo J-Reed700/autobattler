@@ -8,71 +8,21 @@ namespace AstralBreach.Domain.Meta;
 /// <summary>
 /// What a restored <see cref="MetaProfile"/> is checked against: every rule is one that recording runs
 /// (<see cref="MetaProfile.RecordRun"/>) and dressing commanders keep, so a damaged or hand-edited profile is refused
-/// instead of showing records no player could have.
+/// instead of showing records no player could have, without re-evaluating stored run scores against new tuning.
 /// </summary>
 internal static class MetaProfileRules
 {
     /// <exception cref="UnreachableStateException">The profile breaks one of the rules.</exception>
     public static void Check(
-        ImmutableDictionary<CommanderDefId, CommanderRecord> commanderRecords,
-        WinStreaks streaks,
+        CareerProgress career,
         ImmutableArray<RunHistoryEntry> recordedRuns,
         ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
         ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander,
         IContentDefinitions content)
     {
-        CheckCommanderRecords(commanderRecords);
-        CheckStreaks(streaks, commanderRecords.Values.Sum(static record => record.Victories));
         CheckRecordedRuns(recordedRuns);
-        CheckCommanderConsistency(recordedRuns, commanderRecords);
+        MetaProfileCareerRules.CheckCareer(career, recordedRuns);
         CheckCosmetics(unlockedCosmeticIds, equippedCosmeticsByCommander, content);
-    }
-
-    private static void CheckCommanderRecords(ImmutableDictionary<CommanderDefId, CommanderRecord> commanderRecords)
-    {
-        foreach ((CommanderDefId commanderId, CommanderRecord record) in commanderRecords)
-        {
-            UnreachableStateException.ThrowUnless(
-                record.Runs > 0,
-                $"Saved profile lists {commanderId} with {record.Runs} runs; only played commanders have records.");
-            UnreachableStateException.ThrowUnless(
-                record.Victories >= 0 && record.Victories <= record.Runs,
-                $"Saved profile has {commanderId} with {record.Victories} victories in {record.Runs} runs.");
-            CheckRecordDepth(commanderId, record);
-            RequireAtLeast(record.BestScore, 0, $"{commanderId} has best score");
-            RequireAtLeast(record.TotalBattlesWon, 0, $"{commanderId} has battles won");
-            RequireAtLeast(record.TotalElitesDefeated, 0, $"{commanderId} has elites defeated");
-            UnreachableStateException.ThrowUnless(
-                record.TotalElitesDefeated <= record.TotalBattlesWon,
-                $"Saved profile has {commanderId} defeating {record.TotalElitesDefeated} elites in {record.TotalBattlesWon} battles.");
-        }
-    }
-
-    private static void CheckRecordDepth(CommanderDefId commanderId, CommanderRecord record)
-    {
-        if (record.HighestDepthCleared is int depth)
-        {
-            UnreachableStateException.ThrowUnless(
-                record.Victories > 0,
-                $"Saved profile has {commanderId} cleared to depth {depth} with no victories.");
-            RequireBreachDepth(depth, $"profile has {commanderId} cleared to breach depth");
-            return;
-        }
-
-        UnreachableStateException.ThrowUnless(
-            record.Victories == 0,
-            $"Saved profile has {commanderId} with {record.Victories} victories but no cleared breach depth.");
-    }
-
-    private static void CheckStreaks(WinStreaks streaks, int totalVictories)
-    {
-        RequireAtLeast(streaks.Current, 0, "profile has current win streak");
-        UnreachableStateException.ThrowUnless(
-            streaks.Best >= streaks.Current,
-            $"Saved profile has best win streak {streaks.Best} below current streak {streaks.Current}.");
-        UnreachableStateException.ThrowUnless(
-            streaks.Best <= totalVictories,
-            $"Saved profile has best win streak {streaks.Best} across {totalVictories} total victories.");
     }
 
     private static void CheckRecordedRuns(ImmutableArray<RunHistoryEntry> recordedRuns)
@@ -89,6 +39,7 @@ internal static class MetaProfileRules
         {
             CheckEntry(entry);
             CheckPerformance(entry);
+            CheckStoredScore(entry.Identity.RunId, entry.Score);
         }
 
         CheckRetentionWindow(recordedRuns);
@@ -143,7 +94,7 @@ internal static class MetaProfileRules
         if (entry.Outcome.Victory)
         {
             UnreachableStateException.ThrowUnless(
-                perf.RemainingHp is >= 1 and <= int.MaxValue && perf.RemainingHp <= perf.MaxHp,
+                perf.RemainingHp >= 1 && perf.RemainingHp <= perf.MaxHp,
                 $"Saved victory '{id}' has remaining HP {perf.RemainingHp} of {perf.MaxHp}.");
         }
         else
@@ -167,59 +118,59 @@ internal static class MetaProfileRules
         RequireAtLeast(perf.EquippedGearCount, 0, $"run '{id}' has equipped gear count");
     }
 
-    private static void CheckCommanderConsistency(
-        ImmutableArray<RunHistoryEntry> recordedRuns,
-        ImmutableDictionary<CommanderDefId, CommanderRecord> commanderRecords)
+    private static void CheckStoredScore(RunId id, RunScoreBreakdown score)
     {
-        foreach (IGrouping<CommanderDefId, RunHistoryEntry> group in recordedRuns.GroupBy(static entry => entry.Identity.CommanderId))
+        RequireAtLeast(score.BaseAndMasteryPoints, 0, $"run '{id}' has base and mastery points");
+        RequireAtLeast(score.FeatPoints, 0, $"run '{id}' has feat points");
+        RequireAtLeast(score.DepthMultiplierPercent, 1, $"run '{id}' has depth multiplier");
+        UnreachableStateException.ThrowUnless(
+            RunGrades.IsDefined(score.Grade),
+            $"Saved run '{id}' has unknown grade '{score.Grade}'.");
+
+        CheckScoreLines(id, score);
+        CheckScoreFeats(id, score);
+
+        int expectedTotal = ((score.BaseAndMasteryPoints + score.FeatPoints) * score.DepthMultiplierPercent) / RunScoreCalculator.PercentBase;
+        UnreachableStateException.ThrowUnless(
+            score.TotalScore == expectedTotal,
+            $"Saved run '{id}' has total score {score.TotalScore}, expected {expectedTotal} from its stored breakdown.");
+    }
+
+    private static void CheckScoreLines(RunId id, RunScoreBreakdown score)
+    {
+        var seen = new HashSet<RunScoreLineKind>();
+        int sum = 0;
+        foreach (RunScoreLine line in score.Lines)
         {
-            CommanderDefId commanderId = group.Key;
             UnreachableStateException.ThrowUnless(
-                commanderRecords.TryGetValue(commanderId, out CommanderRecord? record),
-                $"Saved runs include {commanderId}, who has no commander record.");
-            CheckGroupAgainstRecord(commanderId, [.. group], record);
+                Enum.IsDefined(line.Kind) && seen.Add(line.Kind),
+                $"Saved run '{id}' has invalid or duplicate score line '{line.Kind}'.");
+            RequireAtLeast(line.Count, 0, $"run '{id}' score line '{line.Kind}' has count");
+            RequireAtLeast(line.Points, 1, $"run '{id}' score line '{line.Kind}' has points");
+            sum += line.Points;
         }
+
+        UnreachableStateException.ThrowUnless(
+            sum == score.BaseAndMasteryPoints,
+            $"Saved run '{id}' base and mastery points {score.BaseAndMasteryPoints} do not equal line sum {sum}.");
     }
 
-    private static void CheckGroupAgainstRecord(CommanderDefId commanderId, RunHistoryEntry[] runs, CommanderRecord record)
+    private static void CheckScoreFeats(RunId id, RunScoreBreakdown score)
     {
-        int wins = runs.Count(static entry => entry.Outcome.Victory);
-        int losses = runs.Length - wins;
-        UnreachableStateException.ThrowUnless(
-            record.Runs >= runs.Length,
-            $"Saved profile counts {record.Runs} runs for {commanderId} but holds {runs.Length}.");
-        UnreachableStateException.ThrowUnless(
-            record.Victories >= wins,
-            $"Saved profile counts {record.Victories} victories for {commanderId} but holds {wins}.");
-        UnreachableStateException.ThrowUnless(
-            record.Runs - record.Victories >= losses,
-            $"Saved profile counts {record.Runs - record.Victories} defeats for {commanderId} but holds {losses}.");
-
-        int maxScore = runs.Max(static entry => RunScoreCalculator.Evaluate(entry).TotalScore);
-        UnreachableStateException.ThrowUnless(
-            record.BestScore >= maxScore,
-            $"Saved profile has {commanderId} best score {record.BestScore} below recorded run score {maxScore}.");
-        UnreachableStateException.ThrowUnless(
-            record.TotalBattlesWon >= runs.Sum(static entry => entry.Outcome.BattlesWon),
-            $"Saved profile has {commanderId} total battles below recorded battles.");
-        UnreachableStateException.ThrowUnless(
-            record.TotalElitesDefeated >= runs.Sum(static entry => entry.Outcome.ElitesDefeated),
-            $"Saved profile has {commanderId} total elites below recorded elites.");
-        CheckGroupWinDepth(commanderId, runs, record);
-    }
-
-    private static void CheckGroupWinDepth(CommanderDefId commanderId, RunHistoryEntry[] runs, CommanderRecord record)
-    {
-        IEnumerable<int> winDepths = runs.Where(static entry => entry.Outcome.Victory).Select(static entry => entry.Identity.BreachDepth);
-        if (!winDepths.Any())
+        var seen = new HashSet<RunScoreFeatKind>();
+        int sum = 0;
+        foreach (RunScoreFeat feat in score.Feats)
         {
-            return;
+            UnreachableStateException.ThrowUnless(
+                Enum.IsDefined(feat.Kind) && seen.Add(feat.Kind),
+                $"Saved run '{id}' has invalid or duplicate feat '{feat.Kind}'.");
+            RequireAtLeast(feat.Points, 1, $"run '{id}' feat '{feat.Kind}' has points");
+            sum += feat.Points;
         }
 
-        int maxDepth = winDepths.Max();
         UnreachableStateException.ThrowUnless(
-            record.HighestDepthCleared is int recorded && recorded >= maxDepth,
-            $"Saved profile has {commanderId} cleared to depth {record.HighestDepthCleared} below recorded win at depth {maxDepth}.");
+            sum == score.FeatPoints,
+            $"Saved run '{id}' feat points {score.FeatPoints} do not equal feat sum {sum}.");
     }
 
     private static void CheckCosmetics(
@@ -245,11 +196,11 @@ internal static class MetaProfileRules
         }
     }
 
-    private static void RequireBreachDepth(int depth, string what) =>
+    internal static void RequireBreachDepth(int depth, string what) =>
         UnreachableStateException.ThrowUnless(
             BreachDepthModifiers.IsBreachDepth(depth),
             $"Saved {what} {depth}; {BreachDepthModifiers.PlayedRange}.");
 
-    private static void RequireAtLeast(int value, int least, string what) =>
+    internal static void RequireAtLeast(int value, int least, string what) =>
         UnreachableStateException.ThrowUnless(value >= least, $"Saved {what} {value}; it is never below {least}.");
 }

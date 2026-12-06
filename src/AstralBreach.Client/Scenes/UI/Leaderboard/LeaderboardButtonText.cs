@@ -9,8 +9,8 @@ internal static class LeaderboardButtonText
     public static string ForTitle(RunRecordsSnapshot records)
     {
         ArgumentNullException.ThrowIfNull(records);
-        return records.TotalRuns > 0
-            ? $"LEADERBOARD · {RunScoreText.FormatScore(records.BestScore)}"
+        return records.BestScore is int bestScore
+            ? $"LEADERBOARD · {RunScoreText.FormatScore(bestScore)}"
             : "LEADERBOARD";
     }
 }

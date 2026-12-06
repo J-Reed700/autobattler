@@ -113,13 +113,23 @@ public static class RunScoreText
         };
     }
 
+    public static string OutcomeBadge(bool victory) => victory ? "VICTORY" : "DEFEAT";
+
+    public static string OutcomeShort(bool victory) => victory ? "WIN" : "LOSS";
+
     public static string FormatScore(int score) => score.ToString("#,##0", CultureInfo.InvariantCulture);
 
     public static string FormatMultiplier(int percent) =>
         string.Create(CultureInfo.InvariantCulture, $"×{percent / 100.0:0.00}");
 
+    public static string DepthMultiplierBadge(int percent) =>
+        string.Create(CultureInfo.InvariantCulture, $"{FormatMultiplier(percent)} DEPTH");
+
     public static string RankBadge(int rank) =>
         string.Create(CultureInfo.InvariantCulture, $"#{rank}");
+
+    public static string DossierRankTag(int? rank) =>
+        rank is int placed ? $"RANK {RankBadge(placed)}" : "RECENT";
 
     public static string RankStanding(int rank) =>
         rank == 1 ? "NEW #1 RECORD" : string.Create(CultureInfo.InvariantCulture, $"RANK #{rank}");

@@ -1,7 +1,7 @@
 using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Client.Scenes.UI;
-using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Leaderboard;
@@ -33,18 +33,22 @@ internal sealed class LeaderboardScenario
         () => _steps.Click(Button("HISTORY & GUIDE"), "empty history and scoring guide tab"),
         () => _steps.Click(Button("CLOSE"), "closed via CLOSE button"));
 
-    private IEnumerable<GoldenCue> FilteringAndSorting() => RoomSteps.InOrder(
-        () => RoomSteps.Call(() => _overlay.ShowLeaderboard(LeaderboardSnapshots.Populated(_catalog), _catalog, new RunId("golden-lb-selene-3")), "opened populated leaderboard highlighting selene D3"),
-        () => _steps.Click(Button("INSPECT"), "inspected #1 vaelis run dossier"),
-        () => _steps.Click(Button("SELENE"), "filtered by commander Selene"),
-        () => _steps.Click(Button("ALL"), "restored all commanders"),
-        () => _steps.Click(Button("BLITZ"), "filtered to Real-Time Blitz"),
-        () => _steps.Click(Button("VICTORIES"), "filtered to Victories"),
-        () => _steps.Click(Button("D5"), "filtered to Breach Depth 5"),
-        () => _steps.Click(Button("RESET FILTERS"), "filters reset to default"),
-        () => _steps.Click(Button("HULL %"), "sorted by remaining hull percentage"),
-        () => _steps.Click(Button("RECENT"), "sorted by completion time"),
-        () => _steps.Click(Button("SCORE"), "restored score sort"));
+    private IEnumerable<GoldenCue> FilteringAndSorting()
+    {
+        MetaSnapshot populated = LeaderboardSnapshots.Populated(_catalog);
+        return RoomSteps.InOrder(
+            () => RoomSteps.Call(() => _overlay.ShowLeaderboard(populated, _catalog, LeaderboardSnapshots.SeleneRunId(populated)), "opened populated leaderboard highlighting selene D3"),
+            () => _steps.Click(Button("INSPECT"), "inspected #1 vaelis run dossier"),
+            () => _steps.Click(Button("SELENE"), "filtered by commander Selene"),
+            () => _steps.Click(Button("ALL"), "restored all commanders"),
+            () => _steps.Click(Button("BLITZ"), "filtered to Real-Time Blitz"),
+            () => _steps.Click(Button("VICTORIES"), "filtered to Victories"),
+            () => _steps.Click(Button("D5"), "filtered to Breach Depth 5"),
+            () => _steps.Click(Button("RESET FILTERS"), "filters reset to default"),
+            () => _steps.Click(Button("HULL %"), "sorted by remaining hull percentage"),
+            () => _steps.Click(Button("RECENT"), "sorted by completion time"),
+            () => _steps.Click(Button("SCORE"), "restored score sort"));
+    }
 
     private IEnumerable<GoldenCue> TabsAndDeepLinks() => RoomSteps.InOrder(
         () => _steps.Click(Button("COMMANDERS"), "commanders standings tab"),

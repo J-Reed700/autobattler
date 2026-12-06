@@ -17,7 +17,7 @@ public sealed class JsonMetaRepository : IMetaRepository
     /// Bump whenever the envelope or the serialized profile changes shape. Files with any other version, or with
     /// none, load as <see cref="SaveLoadStatus.Incompatible"/>.
     /// </summary>
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 3;
 
     private readonly VersionedSaveFile _file;
     private readonly TimeProvider _clock;

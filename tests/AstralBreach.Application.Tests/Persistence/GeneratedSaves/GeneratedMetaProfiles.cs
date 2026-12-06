@@ -23,11 +23,12 @@ internal static class GeneratedMetaProfiles
             ("empty", MetaProfile.Empty),
             ("oneRun", MetaProfile.Empty.RecordRun(HistoryEntry(0, commanders))),
             ("firstFightLoss", MetaProfile.Empty.RecordRun(
-                HistoryEntry(0, commanders) with
-                {
-                    Outcome = new RunOutcome(Victory: false, ActReached: 1, BattlesWon: 0, ElitesDefeated: 0, FloorsCleared: 0),
-                    Performance = HistoryEntry(0, commanders).Performance with { RemainingHp = 0 }
-                })),
+                RunHistoryEntry.Create(
+                    HistoryEntry(0, commanders).Identity,
+                    new RunOutcome(Victory: false, ActReached: 1, BattlesWon: 0, ElitesDefeated: 0, FloorsCleared: 0),
+                    HistoryEntry(0, commanders).Performance with { RemainingHp = 0 },
+                    HistoryEntry(0, commanders).Build,
+                    HistoryEntry(0, commanders).CompletedAtUtc))),
             ("shallowerVictory", MetaProfile.Empty
                 .RecordRun(AtBreachDepth(HistoryEntry(0, commanders), 4))
                 .RecordRun(AtBreachDepth(HistoryEntry(commanders.Length, commanders), 2))),
@@ -67,7 +68,12 @@ internal static class GeneratedMetaProfiles
     }
 
     private static RunHistoryEntry AtBreachDepth(RunHistoryEntry entry, int breachDepth) =>
-        entry with { Identity = entry.Identity with { BreachDepth = breachDepth } };
+        RunHistoryEntry.Create(
+            entry.Identity with { BreachDepth = breachDepth },
+            entry.Outcome,
+            entry.Performance,
+            entry.Build,
+            entry.CompletedAtUtc);
 
     private static RunHistoryEntry HistoryEntry(int index, CommanderDefinition[] commanders)
     {
@@ -76,7 +82,7 @@ internal static class GeneratedMetaProfiles
         bool victory = index % 3 == 0;
         TimeSpan offset = index == 1 ? TimeSpan.FromHours(2) : TimeSpan.Zero;
         int battles = 3 + index;
-        return new RunHistoryEntry(
+        return RunHistoryEntry.Create(
             new RunIdentity(
                 RunId: RunIds.For(seed, commander.Id, TestHelpers.RunStamp),
                 Seed: seed,

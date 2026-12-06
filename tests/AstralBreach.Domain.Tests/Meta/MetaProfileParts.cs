@@ -12,8 +12,7 @@ namespace AstralBreach.Domain.Tests.Meta;
 /// <see cref="Content"/>.
 /// </summary>
 internal sealed record MetaProfileParts(
-    IReadOnlyDictionary<CommanderDefId, CommanderRecord> CommanderRecords,
-    WinStreaks Streaks,
+    CareerProgress Career,
     IReadOnlyList<RunHistoryEntry> RecordedRuns,
     IReadOnlyList<CosmeticDefId> UnlockedCosmeticIds,
     IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> EquippedCosmeticsByCommander)
@@ -47,27 +46,36 @@ internal sealed record MetaProfileParts(
     /// <summary>The defeat, then the victory, recorded newest first.</summary>
     public static MetaProfileParts Recorded => FromRuns([Victory, Defeat]) with
     {
-        Streaks = new WinStreaks(Current: 1, Best: 1),
+        Career = FromRuns([Victory, Defeat]).Career with { Streaks = new WinStreaks(Current: 1, Best: 1) },
         UnlockedCosmeticIds = [Crown],
         EquippedCosmeticsByCommander = Wearing(Commander, CosmeticSlot.Crown, Crown)
     };
 
-    /// <summary>Builds consistent commander records and streaks for the given <paramref name="runs"/> (newest first).</summary>
+    /// <summary>Builds consistent commander, mode, streak, and milestone career records for <paramref name="runs"/> (newest first).</summary>
     public static MetaProfileParts FromRuns(IReadOnlyList<RunHistoryEntry> runs)
     {
-        Dictionary<CommanderDefId, CommanderRecord> records = [];
+        Dictionary<CommanderDefId, CommanderRecord> commanders = [];
+        Dictionary<BattleModeKind, ModeRecord> modes = [];
+        CareerRecords milestones = CareerRecords.Empty;
+
         foreach (RunHistoryEntry run in runs)
         {
-            int score = RunScoreCalculator.Evaluate(run).TotalScore;
-            records[run.Identity.CommanderId] = records.TryGetValue(run.Identity.CommanderId, out CommanderRecord? existing)
-                ? existing.WithRun(run, score)
-                : CommanderRecord.FromFirstRun(run, score);
+            commanders[run.Identity.CommanderId] = commanders.TryGetValue(run.Identity.CommanderId, out CommanderRecord? existingCmd)
+                ? existingCmd.WithRun(run)
+                : CommanderRecord.FromFirstRun(run);
+            modes[run.Identity.Mode] = modes.TryGetValue(run.Identity.Mode, out ModeRecord? existingMode)
+                ? existingMode.WithRun(run)
+                : ModeRecord.FromFirstRun(run);
+            milestones = milestones.WithRun(run);
         }
 
         int wins = runs.Count(static r => r.Outcome.Victory);
         return new MetaProfileParts(
-            records,
-            new WinStreaks(Current: wins > 0 ? 1 : 0, Best: wins),
+            new CareerProgress(
+                commanders,
+                modes,
+                new WinStreaks(Current: wins > 0 ? 1 : 0, Best: wins),
+                milestones),
             runs,
             [],
             new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>());
@@ -82,7 +90,7 @@ internal sealed record MetaProfileParts(
 
     public static Guid Stamp { get; } = new("5eed0000-0000-4000-8000-0000000000e1");
 
-    public static RunHistoryEntry Entry(ulong seed, bool victory, int actReached, int breachDepth = 0) => new(
+    public static RunHistoryEntry Entry(ulong seed, bool victory, int actReached, int breachDepth = 0) => RunHistoryEntry.Create(
         new RunIdentity(RunIds.For(seed, Commander, Stamp), seed, Commander, BattleModeKind.TacticalClash, breachDepth),
         new RunOutcome(victory, actReached, BattlesWon: 4, ElitesDefeated: 1, FloorsCleared: 8),
         new RunPerformance(victory ? 60 : 0, MaxHp: 80, FinalSalvage: 100, DeckSize: 4, UpgradedCards: 1, EnchantedCards: 0, EquippedGearCount: 1),
@@ -90,7 +98,7 @@ internal sealed record MetaProfileParts(
         new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
 
     public MetaProfile Restore() => MetaProfile.Restore(
-        CommanderRecords, Streaks, RecordedRuns, UnlockedCosmeticIds, EquippedCosmeticsByCommander, Content);
+        Career, RecordedRuns, UnlockedCosmeticIds, EquippedCosmeticsByCommander, Content);
 
     private static HeroCosmeticDefinition CosmeticOf(CosmeticDefId id, CosmeticSlot slot) =>
         new(id, id.Value, "Test cosmetic.", slot, CosmeticRarity.Uncommon, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop");

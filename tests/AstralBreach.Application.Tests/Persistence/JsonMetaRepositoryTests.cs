@@ -17,6 +17,10 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     /// <summary>What a file set aside at <see cref="SetAsideAt"/> has added to its name: the moment in UTC.</summary>
     private const string SetAsideSuffix = ".unusable-20261201T143000Z";
 
+    private const string EmptyCareerRecordsJson = """
+        { "highestScore": null, "deepestVictory": null, "mostElites": null, "cleanestVictory": null, "leanestVictory": null, "biggestRelicHoard": null, "highestSalvage": null }
+        """;
+
     private static readonly DateTimeOffset SetAsideAt = new(2026, 12, 1, 9, 30, 0, TimeSpan.FromHours(-5));
 
     private static readonly CommanderDefId Vaelis = new("vaelis");
@@ -48,8 +52,34 @@ public sealed class JsonMetaRepositoryTests : IDisposable
         Assert.Equal(profile.HighestBreachDepthCleared, reloaded.HighestBreachDepthCleared);
         Assert.Equal(profile.RecentRuns, reloaded.RecentRuns);
         Assert.Equal(profile.HighestDepthByCommander, reloaded.HighestDepthByCommander);
+        Assert.Equal(profile.Career, reloaded.Career);
         Assert.Equal([cosmetic], reloaded.UnlockedCosmeticIds);
         Assert.Equal(cosmetic, reloaded.GetEquippedCosmetics(Vaelis)[CosmeticSlot.Crown]);
+    }
+
+    [Fact]
+    public void SavedProfileWithHistoricalScoreTotalsLoadsWithoutReEvaluatingCurrentWeights()
+    {
+        string path = _directory.PathFor(MetaFileName);
+        RunHistoryEntry sample = SampleRun();
+        RunScoreBreakdown legacyScore = new(
+            BaseAndMasteryPoints: 3100,
+            FeatPoints: 250,
+            DepthMultiplierPercent: 140,
+            TotalScore: 4690,
+            Grade: RunGrade.S,
+            Lines: [new RunScoreLine(RunScoreLineKind.VictoryClear, 1, 3100)],
+            Feats: [new RunScoreFeat(RunScoreFeatKind.UnbrokenHull, 250)]);
+        RunHistoryEntry legacyRun = sample with { Score = legacyScore };
+        MetaProfile legacyProfile = MetaProfile.Empty.RecordRun(legacyRun);
+
+        new JsonMetaRepository(path).Save(legacyProfile);
+        SaveLoadResult<MetaProfile> reloaded = new JsonMetaRepository(path).Load(Catalog);
+
+        Assert.True(reloaded.IsLoaded, reloaded.Diagnostic);
+        Assert.Equal(4690, reloaded.Value!.BestScore);
+        Assert.Equal(RunGrade.S, reloaded.Value.BestGrade);
+        Assert.Equal(legacyScore, reloaded.Value.RecordedRuns[0].Score);
     }
 
     [Fact]
@@ -60,14 +90,14 @@ public sealed class JsonMetaRepositoryTests : IDisposable
 
     [Theory]
     [InlineData("""{ "schemaVersion": 999, "profile": {} }""", SaveLoadStatus.Incompatible)]
-    [InlineData("""{ "schemaVersion": 1, "profile": {} }""", SaveLoadStatus.Incompatible)]
+    [InlineData("""{ "schemaVersion": 2, "profile": {} }""", SaveLoadStatus.Incompatible)]
     [InlineData("""{ "HighestBreachDepthCleared": 4, "TotalRuns": 9 }""", SaveLoadStatus.Incompatible)]
     [InlineData("""{ "unrelated": true }""", SaveLoadStatus.Incompatible)]
     [InlineData("{ not json", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 2, "profile": { "totalRuns": 3 } }""", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 2, "profile": { "commanderRecords": {}, "streaks": { "current": 0, "best": 0 }, "recordedRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 2, "profile": { "commanderRecords": {}, "streaks": { "current": -1, "best": 0 }, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 2, "profile": { "commanderRecords": { "": { "runs": 1, "victories": 1, "highestDepthCleared": 0, "bestScore": 100, "totalBattlesWon": 1, "totalElitesDefeated": 0 } }, "streaks": { "current": 1, "best": 1 }, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 3, "profile": { "totalRuns": 3 } }""", SaveLoadStatus.Corrupt)]
+    [InlineData($$"""{ "schemaVersion": 3, "profile": { "commanderRecords": {}, "modeRecords": {}, "streaks": { "current": 0, "best": 0 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData($$"""{ "schemaVersion": 3, "profile": { "commanderRecords": {}, "modeRecords": {}, "streaks": { "current": -1, "best": 0 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData($$"""{ "schemaVersion": 3, "profile": { "commanderRecords": { "": { "runs": 1, "victories": 1, "clearedDepths": [0], "bestScore": 100, "bestGrade": "d", "totalBattlesWon": 1, "totalElitesDefeated": 0 } }, "modeRecords": {}, "streaks": { "current": 1, "best": 1 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
     public void UnusableFileIsReportedAndSetAsideUntouched(string json, SaveLoadStatus expected)
     {
         string path = _directory.PathFor(MetaFileName);
@@ -166,7 +196,7 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     private static RunHistoryEntry SampleRun()
     {
         var cmd = Catalog.GetCommander(Vaelis);
-        return new RunHistoryEntry(
+        return RunHistoryEntry.Create(
             new RunIdentity(
                 RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
                 Seed: 99UL,

@@ -8,6 +8,6 @@ public sealed record CommanderStandingSnapshot(
     string CommanderName,
     int Runs,
     int Victories,
-    int? HighestDepthCleared,
+    CommanderDepthRecordSnapshot Depths,
     CommanderScoreBestSnapshot Best,
     CommanderCombatTotalsSnapshot Combat);

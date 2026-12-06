@@ -112,7 +112,7 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
         var vaelisCmd = _content.Catalog.GetCommander(Vaelis);
         var kaelenCmd = _content.Catalog.GetCommander(Kaelen);
         return MetaProfile.Empty
-            .RecordRun(new RunHistoryEntry(
+            .RecordRun(RunHistoryEntry.Create(
                 new RunIdentity(
                     RunId: RunIds.For(123456UL, Vaelis, TestHelpers.RunStamp),
                     Seed: 123456UL,
@@ -122,8 +122,8 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
                 new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 11, ElitesDefeated: 2, FloorsCleared: 20),
                 new RunPerformance(60, 75, 140, vaelisCmd.StartingKit.DeckCardIds.Count, 2, 1, 2),
                 new RunBuildSummary([vabilisRelic(vabilis: vaelisCmd)], vaelisCmd.StartingKit.DeckCardIds),
-                CompletedAtUtc: completedAt))
-            .RecordRun(new RunHistoryEntry(
+                completedAtUtc: completedAt))
+            .RecordRun(RunHistoryEntry.Create(
                 new RunIdentity(
                     RunId: RunIds.For(789012UL, Kaelen, TestHelpers.RunStamp),
                     Seed: 789012UL,
@@ -133,7 +133,7 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
                 new RunOutcome(Victory: false, ActReached: 2, BattlesWon: 5, ElitesDefeated: 1, FloorsCleared: 9),
                 new RunPerformance(0, 80, 50, kaelenCmd.StartingKit.DeckCardIds.Count, 1, 0, 0),
                 new RunBuildSummary([kaelenCmd.StartingKit.RelicId], kaelenCmd.StartingKit.DeckCardIds),
-                CompletedAtUtc: completedAt.AddHours(1)));
+                completedAtUtc: completedAt.AddHours(1)));
 
         static RelicDefId vabilisRelic(AstralBreach.Domain.Content.CommanderDefinition vabilis) => vabilis.StartingKit.RelicId;
     }

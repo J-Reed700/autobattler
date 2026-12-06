@@ -96,6 +96,9 @@ public sealed class RunSession
 
     public RunSnapshot GetSnapshot() => RunSnapshotBuilder.Build(Run, Catalog);
 
+    internal Domain.Meta.RunHistoryEntry ToHistoryEntry(DateTimeOffset completedAtUtc) =>
+        Domain.Meta.RunHistoryEntry.FromRun(Run, completedAtUtc);
+
     public RunOperationResult SetMode(BattleModeKind mode)
     {
         BattleModeKind previousMode = Run.Mode;

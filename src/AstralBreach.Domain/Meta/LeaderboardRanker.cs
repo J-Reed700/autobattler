@@ -1,6 +1,6 @@
 namespace AstralBreach.Domain.Meta;
 
-/// <summary>Deterministic total ordering for leaderboard runs, highest score first.</summary>
+/// <summary>Deterministic total ordering for leaderboard runs, highest stored score first.</summary>
 public sealed class LeaderboardRanker : IComparer<RunHistoryEntry>
 {
     public static LeaderboardRanker Instance { get; } = new();
@@ -11,22 +11,14 @@ public sealed class LeaderboardRanker : IComparer<RunHistoryEntry>
 
     public int Compare(RunHistoryEntry? x, RunHistoryEntry? y)
     {
-        if (ReferenceEquals(x, y))
-        {
-            return 0;
-        }
-
-        if (x is null)
-        {
-            return 1;
-        }
-
-        return y is null ? -1 : CompareEntries(x, y);
+        ArgumentNullException.ThrowIfNull(x);
+        ArgumentNullException.ThrowIfNull(y);
+        return ReferenceEquals(x, y) ? 0 : CompareEntries(x, y);
     }
 
     private static int CompareEntries(RunHistoryEntry x, RunHistoryEntry y)
     {
-        int score = RunScoreCalculator.Evaluate(y).TotalScore.CompareTo(RunScoreCalculator.Evaluate(x).TotalScore);
+        int score = y.Score.TotalScore.CompareTo(x.Score.TotalScore);
         if (score != 0)
         {
             return score;
