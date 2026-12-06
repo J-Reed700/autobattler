@@ -50,14 +50,14 @@ public sealed record SplitRobe : IPart
         u.Soft(Shell(Umbral, coat, 0.014f, 180f, Plan, 0f, 12), Id, Legs);
         u.Soft(Shell(SolarTrim, [V(0.296f, 0.125f), V(0.296f, 0.158f)], 0.016f, 180f, Plan, 180f, 12), Id, Legs);
         u.Soft(Shell(UmbralTrim, [V(0.296f, 0.125f), V(0.296f, 0.158f)], 0.016f, 180f, Plan, 0f, 12), Id, Legs);
-        u.Rigid("hips", Shell(Sash, [V(0.196f, 0.98f), V(0.192f, 1.05f)], 0.018f, 360f, new(1f, 0.92f), 90f, 18), Id);
-        u.Rigid("hips", Cyl(SolarTrim, 0.036f, 0.014f, 10).Moved(Rot(90)), At(0, 1.015f, 0.178f));
+        u.Rigid("hips", Shell(Sash, [V(0.194f, 0.976f), V(0.200f, 0.986f), V(0.208f, 0.996f), V(0.208f, 1.036f), V(0.200f, 1.046f), V(0.192f, 1.056f)], 0.024f, 360f, new(1f, 0.92f), 90f, 18), Id);
+        u.Rigid("hips", Cyl(SolarTrim, 0.036f, 0.014f, 10).Moved(Rot(90)), At(0, 1.015f, 0.188f));
         if (!Armoured) return;
-        Vector2[] chest = [V(0.208f, 1.09f), V(0.222f, 1.23f), V(0.234f, 1.36f)];
-        Vector2[] hip = [V(0.256f, 0.55f), V(0.236f, 0.72f), V(0.214f, 0.94f)];
-        u.Soft(Shell(SolarTrim, chest, 0.014f, 75f, Plan, 138f, 8), Id, "spine.003", "spine.002", "spine.001");
-        u.Soft(Shell(UmbralTrim, chest, 0.014f, 75f, Plan, 42f, 8), Id, "spine.003", "spine.002", "spine.001");
-        u.Soft(Shell(SolarTrim, hip, 0.015f, 65f, Plan, 145f, 6), Id, Legs);
-        u.Soft(Shell(UmbralTrim, hip, 0.015f, 65f, Plan, 35f, 6), Id, Legs);
+        Vector2[] chest = [V(0.206f, 1.05f), V(0.222f, 1.23f), V(0.234f, 1.36f)];
+        Vector2[] hip = [V(0.256f, 0.55f), V(0.236f, 0.72f), V(0.214f, 0.98f)];
+        u.Soft(Shell(SolarTrim, chest, 0.014f, 68f, Plan, 136f, 8), Id, "spine.003", "spine.002", "spine.001", "hips");
+        u.Soft(Shell(UmbralTrim, chest, 0.014f, 68f, Plan, 44f, 8), Id, "spine.003", "spine.002", "spine.001", "hips");
+        u.Soft(Shell(SolarTrim, hip, 0.015f, 74f, Plan, 140f, 8), Id, Legs);
+        u.Soft(Shell(UmbralTrim, hip, 0.015f, 74f, Plan, 40f, 8), Id, Legs);
     }
 }

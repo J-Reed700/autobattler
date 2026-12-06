@@ -28,7 +28,8 @@ public static partial class Designs
             .Paint(MaterialSlot.Armor, "forearm.L", "forearm.R")
             .Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bones(0.92f, 1f, "spine.001", "spine.002")
-            .Bones(1.06f, 1.06f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.12f, 1.08f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Scaled(tier.Size());
         ChestSquare.Level(u);
         TokenStance.Square(u, headOn: true);
@@ -99,14 +100,10 @@ public static partial class Designs
             Radius = elite ? 0.33f : 0.27f, RimTube = elite ? 0.024f : 0.016f, Tilt = 30f,
             OuterRing = elite ? MaterialSlot.Armor : null,
         });
-        // Paired crystal shoulder shards placed symmetrically in ViewerFrame clear of the fists and horns.
-        Matrix4x4 shoulderFrame = ViewerFrame.On(u, "spine.003", new Vector3(0f, 1.49f, 0f), 0.02f);
-        foreach (float side in new[] { 1f, -1f })
-        {
-            Shape shard = Slab(MaterialSlot.Crystal, 0.022f, 0.004f, V(-0.03f, 0f), V(0.03f, 0f),
-                V(0.045f * side, 0.17f), V(-0.01f * side, 0.13f));
-            u.Rigid("spine.003", shard, Rot(0, 0, -24f * side) * At(0.185f * side, 0f, 0f) * shoulderFrame);
-        }
+        // Clean waist sash separating torso from wispy lower tail on all tiers (zero floating shoulder spikes).
+        u.Soft(Shell(MaterialSlot.Armor, [V(0.156f, 0.96f), V(0.154f, 1.04f)], 0.018f, 360f, new(1f, 0.84f), 90f, 18),
+            At(0, 0, -0.01f), "spine.001", "hips");
+        u.With(new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Crystal, ClosedCuff = true, HandPlate = false });
         if (elite)
         {
             u.With(new Cuirass { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Crystal, Belt = null, Width = 0.86f },

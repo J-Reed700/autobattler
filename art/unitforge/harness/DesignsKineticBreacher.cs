@@ -24,7 +24,8 @@ public static partial class Designs
             .Bones(1.18f * girth, 1f, "spine.001", "spine.002", "spine.003")
             .Bones(1.16f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.15f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.14f, 1.14f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.14f, 1.06f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#a8423e")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#c8ccd4")))
             .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#ee9a3a")))
@@ -60,8 +61,9 @@ public static partial class Designs
                 Length = champion ? 1.04f : elite ? 0.84f : 0.78f,
                 Collar = elite ? MaterialSlot.Plate : null,
                 HeadGlow = champion ? MaterialSlot.Energy : null,
+                FistShell = MaterialSlot.Plate,
             });
-        if (elite) u.With(new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim });
+        if (elite) u.With(new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, ClosedCuff = true, HandPlate = false });
         if (champion) u.With(new VectorCrest { Metal = MaterialSlot.Armor, Edge = MaterialSlot.Trim, Height = 0.22f });
     }
 
@@ -69,8 +71,8 @@ public static partial class Designs
     {
         Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) * 0.5f;
         Vector3 toward = ScreenPlane.Toward(u) * 0.42f;
-        Vector3 rear = chest + ScreenPlane.Mirrored(u, 1f, 0.16f, -0.18f) + toward;
-        Vector3 front = chest + ScreenPlane.Mirrored(u, -1f, 0.24f, -0.22f) + toward;
+        Vector3 rear = chest + ScreenPlane.Mirrored(u, 1f, 0.16f, -0.20f) + toward;
+        Vector3 front = chest + ScreenPlane.Mirrored(u, -1f, 0.24f, -0.21f) + toward;
         Limbs.Reach(u, ".L", rear, ScreenPlane.Mirrored(u, 1f, 0.44f, -0.26f));
         Limbs.Reach(u, ".R", front, ScreenPlane.Mirrored(u, -1f, 0.44f, -0.28f));
         return Vector3.Normalize(front - rear);

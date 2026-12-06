@@ -67,8 +67,7 @@ public sealed record NeedleLance : IPart
             V(0, Above), V(-width / 2f, tip - 0.1f)), front);
         foreach (float y in Rings)
         {
-            u.Rigid(Hand, Torus.Of(Fittings, RingSize, 0.011f, 14, 6), At(0, y, 0) * front);
-            u.Rigid(Hand, Torus.Of(Glow, RingSize * 0.74f, 0.006f, 12, 5), At(0, y, 0) * front);
+            u.Rigid(Hand, Cyl(Fittings, RingSize * 0.72f, 0.026f, 14, bevel: 0.005f), At(0, y, 0) * front);
         }
     }
 }

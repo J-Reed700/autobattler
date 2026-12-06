@@ -3,11 +3,18 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SERVER_PROJ="$ROOT_DIR/tools/PixelForge.Studio.Server/PixelForge.Studio.Server.csproj"
+HARNESS_PROJ="$ROOT_DIR/art/unitforge/harness/Harness.csproj"
 WEB_DIR="$ROOT_DIR/tools/PixelForge.Studio.Web"
 DOTNET="${DOTNET_BIN:-/usr/local/share/dotnet/dotnet}"
 
 if [[ ! -x "$DOTNET" ]]; then
   DOTNET="dotnet"
+fi
+
+# Keep Harness.dll in sync with the current checkout so PixelForge.Studio.Server never loads a stale DLL.
+if [[ -f "$HARNESS_PROJ" ]]; then
+  echo "Building UnitForge Harness..."
+  "$DOTNET" build "$HARNESS_PROJ" -c Debug -nologo -v q
 fi
 
 if [[ "${1:-}" == "submit" || "${1:-}" == "export-sprites" || "${1:-}" == "export-godot" ]]; then

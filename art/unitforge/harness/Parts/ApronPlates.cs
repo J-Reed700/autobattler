@@ -46,7 +46,7 @@ public sealed record ApronPlates : IPart
         }
         if (Lamellar)
         {
-            u.Soft(Shell(Belt, [V(0.264f + Radius, 0.592f), V(0.262f + Radius, 0.624f)],
+            u.Soft(Shell(Belt, [V(0.256f + Radius, 0.596f), V(0.252f + Radius, 0.624f)],
                 0.018f, skirtSweep, plan, 90f, 14), At(0, 0, 0.002f), Skirt);
         }
     }

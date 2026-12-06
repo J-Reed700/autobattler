@@ -22,9 +22,6 @@ public sealed record DialCuirass : IPart
     private static Vector2[] Fall => [V(0.188f, 0.98f), V(0.196f, 1.08f), V(0.212f, 1.2f), V(0.222f, 1.32f), V(0.205f,
         1.42f), V(0.16f, 1.47f)];
 
-    /// <summary>The dial's centre on the chest, in bind space.</summary>
-    private static readonly Vector3 Dial = new(0, 1.25f, 0.166f);
-
     public MaterialSlot Plate { get; init; } = MaterialSlot.Armor;
 
     /// <summary>The dial's face: dark by default, so the glowing hands stand out on it.</summary>
@@ -35,13 +32,12 @@ public sealed record DialCuirass : IPart
 
     public MaterialSlot Hands { get; init; } = MaterialSlot.Energy;
 
-    public float Radius { get; init; } = 0.125f;
+    public float Radius { get; init; } = 0.118f;
 
     /// <summary>
-    /// The width of each hand: two pixels on the board, and slim enough up close that the pair reads as hands, not a
-    /// blob.
+    /// The width of each hand: wide enough (~1 full pixel) that both vertical and horizontal hands always hit pixel centers reliably without blooming into a blob.
     /// </summary>
-    public float HandWidth { get; init; } = 0.034f;
+    public float HandWidth { get; init; } = 0.022f;
 
     public MaterialSlot? Collar { get; init; }
 
@@ -57,21 +53,23 @@ public sealed record DialCuirass : IPart
     }
 
     /// <summary>
-    /// The raised dial: the disc in its ring, and the two hands at three o'clock on a gilt hub standing proud of them.
+    /// The precision circular dial anchored in <see cref="ViewerFrame"/> on <c>spine.003</c> at the chest centerline
+    /// pushed forward along the sightline so torso rotation never shifts it off-center.
     /// </summary>
     private void Clock(UnitBuild u)
     {
-        Vector2[] round = Enumerable.Range(0, 24).Select(k => k * MathF.Tau / 24f).Select(a => V(Radius * MathF.Cos(a),
-            Radius * MathF.Sin(a))).ToArray();
-        u.Soft(Slab(Face, 0.02f, 0.004f, round).Moved(At(Dial)), Id, Torso);
-        u.Soft(Tube(Trim, [.. round.Select(p => Dial + new Vector3(p.X, p.Y, 0.008f)), Dial + new Vector3(round[0].X,
-            round[0].Y, 0.008f)], 0.013f, 6), Id, Torso);
-        foreach (var (degrees, length) in new[] { (90f, 0.6f), (0f, 0.88f) })
+        Matrix4x4 place = ViewerFrame.On(u, "spine.003", new Vector3(0f, 1.24f, 0f), behind: -0.222f);
+        u.Rigid("spine.003", Cyl(Trim, Radius + 0.024f, 0.018f, 32, bevel: 0.002f).Moved(Rot(90)),
+            At(0, 0, -0.002f) * place);
+        Vector2[] faceDisc = Enumerable.Range(0, 32).Select(k => k * MathF.Tau / 32f)
+            .Select(a => V(Radius * MathF.Cos(a), Radius * MathF.Sin(a))).ToArray();
+        u.Rigid("spine.003", Shape.Inlay(Face, faceDisc, 0.004f), At(0, 0, 0.011f) * place);
+        float hw = HandWidth * 0.5f, tw = HandWidth * 0.42f;
+        foreach (var (degrees, len) in new[] { (0f, Radius * 0.72f), (90f, Radius * 0.54f) })
         {
-            Matrix4x4 hand = Matrix4x4.CreateRotationZ(-degrees * MathF.PI / 180f) * At(Dial + new Vector3(0, 0,
-                0.016f));
-            u.Soft(Clockwork.Needle(Hands, Radius * length, HandWidth, 0.012f).Moved(hand), Id, Torso);
+            Matrix4x4 hand = Matrix4x4.CreateRotationZ(-degrees * MathF.PI / 180f) * At(0, 0, 0.015f) * place;
+            u.Rigid("spine.003", Shape.Inlay(Hands, [V(-hw, 0f), V(hw, 0f), V(tw, len), V(-tw, len)], 0.004f), hand);
         }
-        u.Soft(Cyl(Trim, HandWidth * 0.8f, 0.03f, 12).Moved(Rot(90) * At(Dial + new Vector3(0, 0, 0.02f))), Id, Torso);
+        u.Rigid("spine.003", Cyl(Trim, 0.020f, 0.008f, 12, bevel: 0.002f).Moved(Rot(90)), At(0, 0, 0.018f) * place);
     }
 }

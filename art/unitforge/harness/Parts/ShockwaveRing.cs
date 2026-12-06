@@ -40,33 +40,28 @@ public sealed record ShockwaveRing : IPart
     public void Attach(UnitBuild u)
     {
         Matrix4x4 frame = Rot(Tilt, 0f, 0f) * ViewerFrame.On(u, Bone, Centre with { Z = 0f }, -Centre.Z);
-        u.Rigid(Bone, Torus.Of(Body, Radius, TubeRadius, 24, 8), frame);
-        u.Rigid(Bone, Torus.Of(Trim, Radius, TubeRadius * 0.42f, 24, 6), At(0f, TubeRadius * 0.72f, 0f) * frame);
-        foreach (float side in new[] { -1f, 1f })
-        {
-            Vector3 anchor = new(side * 0.14f, 0.04f, -0.18f);
-            Vector3 ringHit = new(side * Radius * 0.46f, 0f, -Radius * 0.88f);
-            u.Rigid(Bone, Tube(Body, [anchor, ringHit], [0.048f, 0.04f], 8), frame);
-        }
-        AttachVents(u, frame);
+        float rBody = Radius - 0.032f;
+        float tBody = TubeRadius;
+        u.Rigid(Bone, Torus.Of(Body, rBody, tBody, 48, 12), frame);
         if (OuterRail is { } rail)
         {
-            u.Rigid(Bone, Torus.Of(rail, Radius + TubeRadius + 0.034f, 0.028f, 24, 8), frame);
+            u.Rigid(Bone, Torus.Of(Trim, rBody + tBody + 0.010f, 0.036f, 48, 10), At(0f, 0.008f, 0f) * frame);
+            u.Rigid(Bone, Torus.Of(rail, rBody + tBody + 0.064f, 0.036f, 48, 10), frame);
         }
-    }
-
-    private void AttachVents(UnitBuild u, Matrix4x4 frame)
-    {
-        for (int k = 0; k < 6; k++)
+        else if (Cowls is { } cowl)
         {
-            float a = ((k * 60f) + 30f) * MathF.PI / 180f;
-            Matrix4x4 port = Matrix4x4.CreateRotationY(-a) * At(Radius * MathF.Cos(a), 0f,
-                Radius * MathF.Sin(a)) * frame;
-            if (Cowls is { } cowl)
-            {
-                u.Rigid(Bone, Box(cowl, 0.085f, TubeRadius * 2.1f, 0.14f, 0.012f), At(0.008f, 0f, 0f) * port);
-            }
-            u.Rigid(Bone, Box(Glow, 0.082f, TubeRadius * 1.45f, 0.092f, 0.008f), At(0.052f, 0f, 0f) * port);
+            u.Rigid(Bone, Torus.Of(cowl, rBody + tBody + 0.016f, 0.038f, 48, 10), frame);
+            u.Rigid(Bone, Torus.Of(Trim, rBody + tBody + 0.060f, 0.030f, 48, 10), frame);
+        }
+        else
+        {
+            u.Rigid(Bone, Torus.Of(Trim, rBody + tBody + 0.014f, 0.034f, 48, 10), frame);
+        }
+        foreach (float side in new[] { -1f, 1f })
+        {
+            Vector3 anchor = new(side * 0.14f, -0.02f, -0.18f);
+            Vector3 ringHit = new(side * rBody * 0.46f, -tBody * 0.45f, -rBody * 0.88f);
+            u.Rigid(Bone, Tube(Body, [anchor, ringHit], [0.046f, 0.038f], 8), frame);
         }
     }
 }

@@ -31,8 +31,9 @@ public static partial class Designs
             .Bones(1.08f * girth, 1.03f, "spine.001", "spine.002", "spine.003")
             .Bones(1.12f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.12f * girth, 1.04f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.15f, 1.15f, "hand.L", "hand.R")
-            .Bones(1.45f, 1.15f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
+            .Bones(1.12f, 1.10f, Hands.Of("hand.L"))
+            .Bones(1.06f, 1.06f, "hand.R")
+            .Bones(0.84f, 0.86f, Hands.Digits("hand.R"))
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#8a5a3c")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#9ea4aa")))
             .Style(MaterialSlot.Trim, SurfaceStyle.Satin(Rgb.FromHex("#f0b440")))
@@ -53,19 +54,17 @@ public static partial class Designs
     }
 
     /// <summary>
-    /// Planted greatsword pose: level collarbones, both upper arms hanging naturally and hands clasping the hilt at
-    /// waist height in front of the right hip.
+    /// Natural knight stance: level collarbones, both arms extended cleanly down and slightly outward in the picture
+    /// plane with the right fist lowering the greatsword beside the right hip and the left fist balanced at his side.
     /// </summary>
     private static void AurelionPose(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.35f, -0.76f, 0.55f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.10f, -0.40f, 0.91f));
-        Vector3 swordDir = Vector3.Normalize(new Vector3(-0.02f, -1f, 0.15f));
-        Vector3 rightGrip = StanceSpace.Posed(u, "hand.R", u.Rig.Head[u.Rig["hand.R"]]);
-        Vector3 pommelTarget = rightGrip - (swordDir * 0.135f);
-        Limbs.Reach(u, ".L", pommelTarget, new Vector3(0.68f, -0.70f, 0.15f));
-        Hands.Grip(u, "hand.L", swordDir);
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.46f, -0.87f, 0.08f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.34f, -0.84f, 0.26f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.46f, -0.87f, 0.08f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.32f, -0.86f, 0.24f));
+        Hands.Curl(u, "hand.L", 75f);
     }
 
     /// <summary>
@@ -112,16 +111,17 @@ public static partial class Designs
     private static StarGreatsword AurelionSword(bool veteran, bool champion, Vector3 facing) => new()
     {
         Hand = "hand.R",
-        Aim = new(-0.02f, -1f, 0.15f),
+        Aim = new(-0.18f, -0.98f, 0.06f),
         Facing = facing,
         Blade = MaterialSlot.Plate,
         Edge = MaterialSlot.Lava,
         Guard = MaterialSlot.Gold,
         Haft = MaterialSlot.Hide,
-        Length = champion ? 0.9f : veteran ? 0.86f : 0.82f,
+        Length = champion ? 0.84f : veteran ? 0.81f : 0.78f,
         Width = champion ? 0.068f : veteran ? 0.062f : 0.052f,
         Quillons = champion ? 0.22f : veteran ? 0.19f : 0.15f,
         StarsCount = champion ? 3 : 2,
         BlazingEdge = champion,
+        Mitt = MaterialSlot.Hide,
     };
 }

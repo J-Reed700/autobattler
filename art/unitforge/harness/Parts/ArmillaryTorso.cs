@@ -14,7 +14,7 @@ public sealed record ArmillaryTorso : IPart
     public string Bone { get; init; } = "spine.002";
 
     /// <summary>Centre of the armillary cage in bind space.</summary>
-    public Vector3 Centre { get; init; } = new(0f, 1.24f, 0.01f);
+    public Vector3 Centre { get; init; } = new(0f, 1.24f, 0f);
 
     /// <summary>Outer ring major radius in metres.</summary>
     public float Radius { get; init; } = 0.21f;
@@ -50,11 +50,11 @@ public sealed record ArmillaryTorso : IPart
         float yTop = Radius + 0.015f, yBot = -Radius - 0.01f;
         Vector3[] spine =
         [
-            new(0f, yBot, -0.04f),
+            new(0f, yBot, -0.14f),
             new(0f, yBot + 0.06f, -0.17f),
-            new(0f, 0f, -0.19f),
+            new(0f, 0f, -0.18f),
             new(0f, yTop - 0.06f, -0.17f),
-            new(0f, yTop, -0.04f),
+            new(0f, yTop, -0.14f),
         ];
         u.Rigid(Bone, Tube(Frame, spine, [0.036f, 0.042f, 0.046f, 0.042f, 0.036f], 8), view);
         u.Rigid("hips", Cyl(Frame, 0.145f, 0.08f, 14), At(0f, 1.005f, -0.01f));
@@ -67,24 +67,24 @@ public sealed record ArmillaryTorso : IPart
 
     private void Rings(UnitBuild u, Matrix4x4 view)
     {
-        u.Rigid(Bone, Torus.Of(Ring, Radius, RingTube, 24, 8), Rot(90f, 0f, 0f) * view);
-        u.Rigid(Bone, Torus.Of(Frame, Radius * 0.86f, RingTube * 0.86f, 22, 8),
-            Rot(90f, 34f, 28f) * view);
-        u.Rigid(Bone, Torus.Of(Ring, Radius * 0.78f, RingTube * 0.84f, 20, 8),
-            Rot(90f, -34f, -28f) * view);
+        u.Rigid(Bone, Shape.Inlay(MaterialSlot.Abyss, Polygons.Regular(32, Radius * 0.92f), 0.004f),
+            At(0f, 0f, -0.024f) * view);
+        u.Rigid(Bone, Torus.Of(Ring, Radius, RingTube * 1.15f, 40, 14),
+            Rot(90f, 0f, 0f) * At(0f, 0f, 0.012f) * view);
         if (!Lugs) return;
-        foreach (float deg in new[] { 20f, 160f, 215f, 325f })
+        foreach (float deg in new[] { 0f, 90f, 180f, 270f })
         {
             float a = deg * MathF.PI / 180f;
+            float rLug = Radius + (RingTube * 1.10f);
             Matrix4x4 lug = Matrix4x4.CreateRotationZ(a)
-                * At((Radius + 0.01f) * MathF.Cos(a), (Radius + 0.01f) * MathF.Sin(a), 0f) * view;
-            u.Rigid(Bone, Box(Ring, 0.058f, 0.04f, 0.04f, 0.008f), lug);
+                * At(rLug * MathF.Cos(a), rLug * MathF.Sin(a), 0.012f) * view;
+            u.Rigid(Bone, Box(Ring, 0.026f, 0.030f, 0.024f, 0.004f), lug);
         }
     }
 
     private void CoreSpindle(UnitBuild u, Matrix4x4 view)
     {
         float w = CoreSize.X, h = CoreSize.Y;
-        u.Rigid(Bone, Ball(Core, w, h, w, 12, 8), At(0f, 0f, 0.02f) * view);
+        u.Rigid(Bone, Ball(Core, w, h, w * 0.85f, 16, 10), At(0f, 0f, 0.018f) * view);
     }
 }

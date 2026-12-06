@@ -74,11 +74,10 @@ public static partial class Designs
                 MantleSweep = 210f,
             },
             Faces.Executioner("#5fffd0", "#e6fff6"),
-            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = MaterialSlot.Armor,
-                Buckle = MaterialSlot.Trim, Sleeves = Sides.Both },
+            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = null, Sleeves = Sides.Both },
             new Bodice { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Point = 0.05f },
             new Tabard { Cloth = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Belt = null,
-                Top = 1.0f, Hem = 0.46f, Sweep = 54f, Depth = 0.94f },
+                Top = 0.96f, Hem = 0.46f, Sweep = 54f, Depth = 0.94f },
             new PalmOrb { Hand = "hand.L", Material = MaterialSlot.Energy, Radius = elite ? 0.058f : 0.052f },
             new HourglassStaff
             {

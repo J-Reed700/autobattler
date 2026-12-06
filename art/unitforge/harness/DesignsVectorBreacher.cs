@@ -23,10 +23,12 @@ public static partial class Designs
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.16f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.18f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.08f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.08f, 1.50f, "shoulder.L", "shoulder.R")
+            .Bones(1.16f * girth, 1.20f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.12f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.12f, 1.12f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.12f, 1.12f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#a8423e")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#c8ccd4")))
             .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#ee9a3a")))
@@ -36,6 +38,7 @@ public static partial class Designs
             .Style(MaterialSlot.Energy, Kit.Ember("#ff6a3a"))
             .Glow(Rgb.FromHex("#ff6a3a"))
             .Scaled(tier.Size());
+        ChestSquare.Level(u);
         TokenStance.Square(u, headOn: true);
         BreacherStance(u);
         u.Paint(MaterialSlot.Cloth, "upper_arm.L", "upper_arm.R");
@@ -51,24 +54,24 @@ public static partial class Designs
         bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
         u.With(
             BreacherHelm,
-            new Breastplate { Keel = null, Trim = MaterialSlot.Trim, Plackart = elite ? MaterialSlot.Plate : null },
-            new DomePauldrons { Seat = Seat.On("shoulder.L").Then(Matrix4x4.CreateTranslation(0f, -0.02f, 0f)),
-                Plate = MaterialSlot.Armor, Size = elite ? 1.24f : 1.14f },
+            new Breastplate { Width = 1.22f, Keel = null, Trim = MaterialSlot.Trim, Plackart = elite ? MaterialSlot.Plate : null },
+            new DomePauldrons { Offset = new(0.032f, -0.015f, 0f),
+                Plate = MaterialSlot.Armor, Size = elite ? 1.14f : 1.04f },
             new Tassets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Tabard = MaterialSlot.Cloth },
             new Greaves { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gunmetal, Knee = MaterialSlot.Plate,
                 Pointed = true, Sabatons = elite ? 1.2f : 1f },
             BreacherJets(tier), BreacherProw(tier), BreacherCarbine(tier));
-        if (elite) u.With(new Gauntlets { Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Trim });
+        if (elite) u.With(new Gauntlets { Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Trim, ClosedCuff = true, HandPlate = false });
         if (champion) u.With(new VectorCrest { Metal = MaterialSlot.Armor, Edge = MaterialSlot.Trim, Height = 0.23f });
     }
 
     private static void BreacherStance(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.24f, -0.95f, 0.16f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.02f, 0.05f, 0.99f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.76f, -0.58f, 0.24f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(-0.18f, 0.06f, 0.96f));
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.42f, -0.88f, 0.14f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.28f, -0.10f, 0.92f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.68f, -0.70f, 0.16f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.74f, -0.06f, 0.64f));
     }
 
     private static Greathelm BreacherHelm => new()
@@ -99,7 +102,7 @@ public static partial class Designs
 
     private static AssaultCarbine BreacherCarbine(Tier tier) => new()
     {
-        Hand = "hand.L", Aim = new Vector3(-0.66f, 0.06f, 0.75f), Accent = MaterialSlot.Cloth,
+        Hand = "hand.L", Aim = new Vector3(0.72f, 0.14f, 0.68f), Accent = MaterialSlot.Cloth,
         Length = tier == Tier.Champion ? 0.38f : tier == Tier.Elite ? 0.34f : 0.3f,
         Shroud = tier >= Tier.Elite ? MaterialSlot.Armor : null,
         MuzzleGlow = tier == Tier.Champion ? MaterialSlot.Lava : null,

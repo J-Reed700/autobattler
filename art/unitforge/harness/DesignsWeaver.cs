@@ -72,13 +72,12 @@ public static partial class Designs
     /// </summary>
     private static IEnumerable<Ribbon> Ribbons(UnitBuild u, Tier tier)
     {
-        MaterialSlot? hem = tier >= Tier.Elite ? MaterialSlot.Energy : null;
         foreach (float side in new[] { 1f, -1f })
         {
             var ribbon = new Ribbon
             {
                 Bone = side > 0f ? "hand.L" : "hand.R", Width = 0.17f, Twist = 20f * side,
-                Cloth = MaterialSlot.Bone, Hem = hem,
+                Cloth = MaterialSlot.Energy, Hem = null,
             };
             yield return ribbon with { Path = Plane(u, side, Streamer, tier == Tier.Standard ? 1f : 1.12f) };
             if (tier >= Tier.Elite)

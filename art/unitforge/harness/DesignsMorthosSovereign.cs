@@ -40,7 +40,7 @@ public static partial class Designs
             new TendrilVeil { Width = king ? 1.38f : elite ? 1.08f : 0.92f,
                 LitRim = king ? MaterialSlot.Energy : null },
             new Bodice { Plate = MaterialSlot.Plate, Trim = MaterialSlot.Gold, Point = elite ? 0.15f : 0.1f },
-            new TwirlSkirt { Waist = new(0, 0.96f, 0), WaistSize = new(0.142f, 0.102f), Layers = [MaterialSlot.Trim,
+            new TwirlSkirt { Waist = new(0, 0.99f, 0), WaistSize = new(0.165f, 0.135f), Layers = [MaterialSlot.Trim,
                 MaterialSlot.Hide, MaterialSlot.Cloth], Drop = 0.60f, Step = 0.11f,
                 Flare = king ? 0.34f : elite ? 0.28f : 0.24f, Swell = 0.04f, Sash = null },
             new FinSleeves { Scale = king ? 1.26f : elite ? 1.16f : 1f, Tip = king ? MaterialSlot.Energy : null });

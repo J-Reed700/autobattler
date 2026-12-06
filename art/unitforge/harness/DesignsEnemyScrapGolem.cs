@@ -24,8 +24,9 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Hide), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Plate, ["forearm.L", .. Hands.Of("hand.L")])
             .Paint(MaterialSlot.Armor, "upper_arm.L", "upper_arm.R", "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.52f * girth, 1f, "spine.001", "spine.002", "spine.003", "hips")
-            .Bones(1.42f * girth, 1.02f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.26f * girth, 1f, "spine.001", "spine.002", "spine.003", "hips")
+            .Bones(1.12f, 1.72f, "shoulder.L", "shoulder.R")
+            .Bones(1.28f * girth, 1.04f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.38f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.24f, 1.24f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Style(MaterialSlot.Hide, SurfaceStyle.Matte(Rgb.FromHex("#242228")))
@@ -57,12 +58,12 @@ public static partial class Designs
         Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) * 0.5f;
         Vector3 shR = Limbs.Head(u, "upper_arm.R"), shL = Limbs.Head(u, "upper_arm.L");
         float liftR = ScreenPlane.Lift(u, shR - chest), liftL = ScreenPlane.Lift(u, shL - chest);
-        Vector3 clawAt = shR + ScreenPlane.Mirrored(u, -1f, 0.46f, -0.34f + liftR)
-            + (ScreenPlane.Toward(u) * (elite ? 0.34f : 0.28f));
-        Vector3 shieldAt = shL + ScreenPlane.Mirrored(u, 1f, 0.48f, -0.44f + liftL)
-            + (ScreenPlane.Toward(u) * 0.22f);
-        Limbs.Reach(u, ".R", clawAt, ScreenPlane.Mirrored(u, -1f, 0.66f, -0.38f));
-        Limbs.Reach(u, ".L", shieldAt, ScreenPlane.Mirrored(u, 1f, 0.62f, -0.38f));
+        Vector3 clawAt = shR + ScreenPlane.Mirrored(u, -1f, 0.48f, -0.44f + liftR)
+            + (ScreenPlane.Toward(u) * (elite ? 0.24f : 0.20f));
+        Vector3 shieldAt = shL + ScreenPlane.Mirrored(u, 1f, 0.50f, -0.48f + liftL)
+            + (ScreenPlane.Toward(u) * 0.18f);
+        Limbs.Reach(u, ".R", clawAt, ScreenPlane.Mirrored(u, -1f, 0.78f, -0.34f));
+        Limbs.Reach(u, ".L", shieldAt, ScreenPlane.Mirrored(u, 1f, 0.74f, -0.36f));
         Hands.Curl(u, "hand.L", 70f);
         Hands.Curl(u, "hand.R", 45f);
     }
@@ -74,7 +75,7 @@ public static partial class Designs
             new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
                 Keel = null, Plackart = elite ? MaterialSlot.Plate : null },
             new DomePauldrons { Screen = true, Plate = MaterialSlot.Armor,
-                Size = champion ? 1.66f : elite ? 1.50f : 1.32f },
+                Size = champion ? 1.40f : elite ? 1.28f : 1.18f },
             new LimbPlate { Bone = "upper_arm.L", Span = new(0.10f, 0.84f), Radii = new(0.136f, 0.112f),
                 Plate = MaterialSlot.Armor, Rim = MaterialSlot.Trim },
             new LimbPlate { Bone = "thigh.L", Span = new(0.10f, 0.86f), Radii = new(0.146f, 0.126f),
@@ -89,7 +90,7 @@ public static partial class Designs
     /// <summary>Builds the massive barrel-iron boiler hull and open molten-amber barred chest furnace.</summary>
     private static void GolemFurnaceChest(UnitBuild u, bool elite)
     {
-        float cw = elite ? 0.50f : 0.44f;
+        float cw = elite ? 0.38f : 0.35f;
         u.Rigid("spine.003", Box(MaterialSlot.Armor, cw, 0.34f, 0.34f, 0.045f),
             Symmetry.ChestFrame(u, 1.32f, 0.02f));
         u.Rigid("hips", Box(MaterialSlot.Gunmetal, cw - 0.04f, 0.16f, 0.31f, 0.03f),

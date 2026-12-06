@@ -61,7 +61,7 @@ public static partial class Designs
         new StormCrown { Scale = 0.85f },
         new LongCoat
         {
-            Char = MaterialSlot.Bone,
+            Char = null,
             Opening = elite ? 62f : 16f,
             Kick = 8f,
             Girth = girth,

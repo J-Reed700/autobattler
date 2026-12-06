@@ -11,9 +11,9 @@ public sealed record FlakVest : IPart
     private static string[] Torso => ["spine.001", "spine.002", "spine.003"];
 
     private static Vector2[] Fall =>
-        [V(0.172f, 1.01f), V(0.19f, 1.12f), V(0.204f, 1.26f), V(0.212f, 1.38f), V(0.186f, 1.46f), V(0.135f, 1.5f)];
+        [V(0.190f, 1.00f), V(0.206f, 1.12f), V(0.218f, 1.26f), V(0.224f, 1.38f), V(0.198f, 1.46f), V(0.142f, 1.50f)];
 
-    private static readonly Vector2 Plan = new(1.04f, 0.94f);
+    private static readonly Vector2 Plan = new(1.10f, 1.04f);
 
     public MaterialSlot Vest { get; init; } = MaterialSlot.Plate;
 
@@ -26,6 +26,9 @@ public sealed record FlakVest : IPart
     /// <summary>Widens the vest round the spine for thicker builds.</summary>
     public float Girth { get; init; } = 1f;
 
+    /// <summary>Horizontal width multiplier for slimmer torsos without shrinking front-to-back depth.</summary>
+    public float Width { get; init; } = 1f;
+
     /// <summary>Adds two front utility pouches along the belt.</summary>
     public bool Pouches { get; init; } = true;
 
@@ -36,29 +39,29 @@ public sealed record FlakVest : IPart
 
     public void Attach(UnitBuild u)
     {
-        Matrix4x4 wide = Matrix4x4.CreateScale(Girth, 1f, Girth) * At(0, 0, -0.012f);
-        u.Soft(Shell(Vest, Fall, 0.022f, 360f, Plan, 90f, 20), wide, Torso);
-        u.Soft(Shell(Gear, [V(0.132f, 1.485f), V(0.124f, 1.545f)], 0.016f, 260f, Plan, 270f, 16), wide, "spine.003");
+        Matrix4x4 wide = Matrix4x4.CreateScale(Girth * Width, 1f, Girth) * At(0, 0, -0.012f);
+        u.Soft(Shell(Vest, Fall, 0.024f, 360f, Plan, 90f, 22), wide, Torso);
+        u.Soft(Shell(Gear, [V(0.138f, 1.485f), V(0.130f, 1.545f)], 0.018f, 260f, Plan, 270f, 16), wide, "spine.003");
         if (Belt)
         {
-            u.Rigid("hips", Shell(Gear, [V(0.184f, 0.985f), V(0.186f, 1.055f)], 0.02f, 360f, Plan, 90f, 18), wide);
+            u.Rigid("hips", Shell(Gear, [V(0.198f, 0.985f), V(0.200f, 1.055f)], 0.022f, 360f, Plan, 90f, 20), wide);
         }
         if (Pouches)
         {
-            u.Pair("hips", Box(Gear, 0.078f, 0.09f, 0.054f, 0.01f), At(0.096f, 1.045f, 0.172f) * wide);
+            u.Pair("hips", Box(Gear, 0.078f, 0.085f, 0.060f, 0.01f), At(0.108f, 1.045f, 0.215f) * wide);
         }
         if (Armor is { } plate)
         {
-            const float off = 0.022f;
+            const float off = 0.036f;
             Vector2[] chest =
             [
-                V(0.19f + off, 1.13f), V(0.204f + off, 1.24f), V(0.212f + off, 1.35f), V(0.196f + off, 1.4f),
+                V(0.206f + off, 1.15f), V(0.218f + off, 1.26f), V(0.224f + off, 1.36f), V(0.210f + off, 1.42f),
             ];
-            u.Soft(Shell(plate, chest, 0.018f, 92f, Plan, 90f, 12), wide, Torso);
-            u.Soft(Shell(Gear, [V(0.19f + off + 0.005f, 1.118f), V(0.19f + off + 0.005f, 1.142f)],
-                0.012f, 92f, Plan, 90f, 12), wide, Torso);
-            u.Soft(Shell(Gear, [V(0.196f + off + 0.005f, 1.388f), V(0.196f + off + 0.005f, 1.41f)],
-                0.012f, 92f, Plan, 90f, 12), wide, Torso);
+            u.Soft(Shell(plate, chest, 0.018f, 108f, Plan, 90f, 16), wide, Torso);
+            u.Soft(Shell(Gear, [V(0.206f + off + 0.008f, 1.138f), V(0.206f + off + 0.008f, 1.162f)],
+                0.014f, 108f, Plan, 90f, 16), wide, Torso);
+            u.Soft(Shell(Gear, [V(0.210f + off + 0.008f, 1.408f), V(0.210f + off + 0.008f, 1.430f)],
+                0.014f, 108f, Plan, 90f, 16), wide, Torso);
         }
     }
 }

@@ -24,11 +24,13 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Paint(MaterialSlot.Cloth, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.20f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.22f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.08f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.10f, 1.52f, "shoulder.L", "shoulder.R")
+            .Bones(1.18f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.16f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.14f, 1.14f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Tilt("spine.001", -8f).Tilt("spine.002", -8f).Tilt("spine.003", -6f)
+            .Bones(1.16f, 1.10f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
+            .Tilt("spine.001", -3f).Tilt("spine.002", -3f).Tilt("spine.003", -2f)
             .Style(MaterialSlot.Armor, TwoTone.Of("#a42434", 0.09f, 0.05f))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#1b1324")))
             .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#443c52")))
@@ -40,7 +42,6 @@ public static partial class Designs
             .Backdropped(Rgb.FromHex("#240c18"))
             .Scaled(1.12f * tier.Size());
 
-        AlignChest(u);
         ChestSquare.Level(u);
         TokenStance.Square(u, knees: 16f, headOn: true);
         RavagerGuard(u);
@@ -55,9 +56,9 @@ public static partial class Designs
         {
             string arm = side > 0f ? ".L" : ".R";
             Vector3 shoulder = Limbs.Head(u, "upper_arm" + arm);
-            float rise = ScreenPlane.Lift(u, shoulder - chest) - 0.34f;
-            Vector3 fist = shoulder + ScreenPlane.Mirrored(u, side, 0.34f, rise) + (ScreenPlane.Toward(u) * 0.14f);
-            Limbs.Reach(u, arm, fist, ScreenPlane.Mirrored(u, side, 0.54f, -0.32f));
+            float rise = ScreenPlane.Lift(u, shoulder - chest) - 0.56f;
+            Vector3 fist = shoulder + ScreenPlane.Mirrored(u, side, 0.42f, rise) + (ScreenPlane.Toward(u) * 0.14f);
+            Limbs.Reach(u, arm, fist, ScreenPlane.Mirrored(u, side, 0.52f, -0.66f));
             Hands.Curl(u, "hand" + arm, 75f);
         }
     }
@@ -75,16 +76,15 @@ public static partial class Designs
             },
             new Breastplate
             {
-                Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Keel = null,
+                Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Width = 1.18f, Keel = null,
                 Plackart = elite ? MaterialSlot.Gunmetal : null,
             },
             new PlatePauldrons
             {
-                Seat = Seat.On("shoulder.L"), Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
-                Lames = elite ? 3 : 2, Size = elite ? 1.02f : 0.92f, Tip = 38f, Droop = 44f,
+                Offset = new(0.025f, -0.025f, 0f), Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
+                Lames = elite ? 3 : 2, Size = elite ? 0.94f : 0.86f, Tip = 36f,
             },
-            new LimbPlate { Bone = "forearm.L", Span = new Vector2(0.18f, 0.78f), Radii = new Vector2(0.068f, 0.056f),
-                Plate = MaterialSlot.Gunmetal, Rim = MaterialSlot.Trim },
+            new Gauntlets { Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Trim, ClosedCuff = true, HandPlate = false },
             new BoxTassets { Plate = MaterialSlot.Armor, Edge = MaterialSlot.Trim, Lames = elite ? 3 : 2 },
             new Greaves
             {

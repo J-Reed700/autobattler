@@ -86,8 +86,8 @@ public static partial class Designs
                 Size = champion ? 1.38f : elite ? 1.12f : 0.90f,
                 Horn = MaterialSlot.Trim, Trim = MaterialSlot.Energy,
             },
-            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = MaterialSlot.Armor,
-                Buckle = MaterialSlot.Trim, Sleeves = Sides.Both },
+            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = elite ? null : MaterialSlot.Armor,
+                Buckle = elite ? null : MaterialSlot.Trim, Sleeves = Sides.Both },
             new Cape { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Hide, Collar = false,
                 Hem = champion ? 0.16f : 0.34f, Torn = true, Flare = champion ? 1.85f : 1.45f });
 
@@ -119,8 +119,8 @@ public static partial class Designs
 
     private static void AttachSummoningRiftOrb(UnitBuild u, bool elite, bool champion)
     {
-        Matrix4x4 orb = ViewerFrame.On(u, "hand.R", u.Rig.Head[u.Rig["hand.R"]])
-            * At(-0.04f, 0.25f, 0.10f);
+        Matrix4x4 orb = At(-0.10f, 0.16f, 0.08f)
+            * ViewerFrame.On(u, "hand.R", u.Rig.Tail[u.Rig["hand.R"]]);
         float r = champion ? 0.115f : elite ? 0.102f : 0.090f;
         u.Rigid("hand.R", Ball(MaterialSlot.Abyss, r, 14), orb);
         u.Rigid("hand.R", Torus.Of(MaterialSlot.Energy, r + 0.020f, 0.026f, 20, 8).Moved(Rot(85f)), orb);

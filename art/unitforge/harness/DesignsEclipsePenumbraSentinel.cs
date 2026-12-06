@@ -84,7 +84,7 @@ public static partial class Designs
         },
         new Breastplate
         {
-            Plate = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Keel = MaterialSlot.Armor,
+            Plate = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Keel = null,
             Plackart = elite ? MaterialSlot.Armor : null,
         },
         new PlatePauldrons
@@ -100,8 +100,8 @@ public static partial class Designs
         },
         new Tabard
         {
-            Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Armor,
-            Top = 1.03f, Hem = 0.44f, Star = true, Plated = elite ? MaterialSlot.Plate : null,
+            Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = null,
+            Top = 1.00f, Hem = 0.44f, Star = true, Plated = elite ? MaterialSlot.Plate : null,
         },
         new Greaves
         {

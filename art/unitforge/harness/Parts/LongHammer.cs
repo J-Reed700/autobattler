@@ -43,6 +43,9 @@ public sealed record LongHammer : IPart
     /// <summary>A plate mitt of this slot closed over the fingers, when set, so the fist reads as one clean block with the haft standing out of it.</summary>
     public MaterialSlot? Mitt { get; init; }
 
+    /// <summary>Optional glowing core band wrapping the center of the hammer block for Champion/energy warhammers.</summary>
+    public MaterialSlot? CoreBand { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 fist = Hands.Grip(u, Hand, Aim);
@@ -55,6 +58,10 @@ public sealed record LongHammer : IPart
         Matrix4x4 head = new Matrix4x4(across.X, 0, across.Z, 0, 0, 1, 0, 0, -across.Z, 0, across.X, 0, 0, Haft, 0, 1) * fist;
         float block = Head * 0.55f;
         u.Rigid(Hand, Box(Metal, Head, block, block, block * 0.22f), head);
+        if (CoreBand is { } coreBand)
+        {
+            u.Rigid(Hand, Box(coreBand, Head * 0.24f, block * 1.08f, block * 1.08f, 0.01f), head);
+        }
         foreach (float x in Beak > 0f ? new[] { 1f } : new[] { -1f, 1f })
         {
             u.Rigid(Hand, Box(Bands, 0.03f, block * 1.12f, block * 1.12f, 0.01f), At(x * ((Head / 2f) - 0.012f), 0, 0) * head);

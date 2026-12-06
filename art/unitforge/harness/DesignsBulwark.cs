@@ -54,8 +54,8 @@ public static partial class Designs
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.45f, -0.88f, 0.15f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.2f, -0.1f, 1f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.45f, -0.88f, 0.15f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.6f, 0.5f, 0.6f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.68f, -0.72f, 0.08f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.92f, 0.24f, 0.22f));
     }
 
     /// <summary>
@@ -64,7 +64,7 @@ public static partial class Designs
     /// </summary>
     private static IPart BulwarkWeapon(Tier tier)
     {
-        Vector3 aim = new(0.62f, 1f, -0.15f);
+        Vector3 aim = new(0.42f, 1f, -0.10f);
         return tier switch
         {
             Tier.Standard => new FlangedMace { Hand = "hand.L", Aim = aim, Heft = 1.4f, Head = MaterialSlot.Plate,

@@ -107,9 +107,10 @@ public static partial class Designs
             0.014f, 360f, plan, 90f, 20), At(0f, 0f, -0.01f), "spine.002", "spine.001", "hips");
         u.Soft(Shell(MaterialSlot.Trim, [V(rimR, hem - 0.01f), V(rimR - 0.008f, hem + 0.032f)],
             0.016f, 360f, plan, 90f, 20), At(0f, 0f, -0.01f), "spine.001", "hips");
-        u.Rigid("hips", Shell(MaterialSlot.Armor, [V(0.178f, 0.99f), V(0.170f, 1.06f)],
-            0.02f, 360f, new(1f, 0.82f), 90f, 18), Id);
-        u.Rigid("hips", Cyl(MaterialSlot.Energy, 0.038f, 0.018f, 10).Moved(Rot(90f)), At(0f, 1.02f, 0.146f));
+        u.Rigid("hips", Shell(MaterialSlot.Trim,
+            [V(0.194f, 0.986f), V(0.202f, 0.998f), V(0.202f, 1.044f), V(0.194f, 1.056f)],
+            0.024f, 360f, new(1.02f, 0.92f), 90f, 22), Id);
+        u.Rigid("hips", Cyl(MaterialSlot.Energy, 0.036f, 0.018f, 10).Moved(Rot(90f)), At(0f, 1.021f, 0.188f));
         if (elite)
         {
             u.With(new Cape

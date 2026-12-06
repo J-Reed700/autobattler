@@ -50,7 +50,21 @@ public sealed record KiteShield : IPart
 
     private void AttachSun(UnitBuild u, Matrix4x4 sun)
     {
-        u.Rigid(Arm, Stars.Rose(Rays, RayCount, Width * 0.34f, 0.018f, 0.85f, 0.44f), sun);
-        u.Rigid(Arm, Dome(Boss, Width * 0.13f, 0.032f, seg: 14).Moved(Rot(90f)), At(0f, 0f, 0.006f) * sun);
+        float rOuter = Width * 0.20f, rInner = Width * 0.135f;
+        Vector2[] bezel = [.. Enumerable.Range(0, 24).Select(k =>
+        {
+            float a = MathF.Tau * k / 24f;
+            return V(rOuter * MathF.Cos(a), rOuter * MathF.Sin(a));
+        })];
+        u.Rigid(Arm, Shape.Inlay(Rays, bezel, 0.008f), sun);
+        // Four bold cardinal solar cross arms — clean geometric inlay with zero sub-pixel diagonal squiggles.
+        float armLen = Width * 0.32f, armW = Width * 0.048f, tipW = Width * 0.018f;
+        for (int k = 0; k < 4; k++)
+        {
+            float a = k * MathF.PI * 0.5f;
+            Shape ray = Shape.Inlay(Rays, [V(-armW, rInner * 0.7f), V(armW, rInner * 0.7f), V(tipW, armLen), V(-tipW, armLen)], 0.008f);
+            u.Rigid(Arm, ray.Moved(Matrix4x4.CreateRotationZ(a)), sun);
+        }
+        u.Rigid(Arm, Dome(Boss, rInner, 0.032f, seg: 16).Moved(Rot(90f)), At(0f, 0f, 0.008f) * sun);
     }
 }

@@ -47,11 +47,15 @@ public sealed record GildedLongsword : IPart
     /// <summary>When set, a strip of this slot is inlaid down the middle of the blade from the guard.</summary>
     public MaterialSlot? Fuller { get; init; }
 
+    /// <summary>A plate mitt of this slot closed over the fingers, when set, so the fist reads as one clean block round the hilt.</summary>
+    public MaterialSlot? Mitt { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 grip = Hands.Grip(u, Hand, Aim, Roll);
         if (Facing is { } facing) grip = StanceSpace.TurnedToward(u, Hand, grip, facing);
         Matrix4x4 fist = Matrix4x4.CreateScale(Size) * grip;
+        if (Mitt is { } mitt) u.Rigid(Hand, Ball(mitt, 0.064f, 0.072f, 0.064f, 14, 7), fist);
         u.Rigid(Hand, Tube(Grip, [new(0, -0.115f, 0), new(0, 0.09f, 0)], 0.016f, 7), fist);
         u.Rigid(Hand, Cyl(Fittings, 0.034f, 0.024f, 14).Moved(Rot(90)), At(0, -0.135f, 0) * fist);
         if (Star is { } gem) StarGuard(u, gem, fist);

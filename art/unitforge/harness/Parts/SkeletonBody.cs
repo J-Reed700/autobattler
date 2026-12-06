@@ -11,8 +11,8 @@ public sealed record SkeletonBody : IPart
 {
     public MaterialSlot Material { get; init; } = MaterialSlot.Bone;
 
-    /// <summary>The spores glowing in the ribcage.</summary>
-    public MaterialSlot Spores { get; init; } = MaterialSlot.Energy;
+    /// <summary>The spores glowing in the ribcage, when set.</summary>
+    public MaterialSlot? Spores { get; init; } = MaterialSlot.Energy;
 
     /// <summary>The hollow behind the ribs, so each rib reads against the dark.</summary>
     public MaterialSlot Cavity { get; init; } = MaterialSlot.Abyss;
@@ -71,7 +71,8 @@ public sealed record SkeletonBody : IPart
         }
         u.Rigid("spine.003", Box(Material, 0.046f, 0.086f, 0.024f, 0.006f).Moved(Rot(-12)), At(0, 1.42f, 0.095f));
         u.Rigid("spine.003", Ball(Cavity, 0.118f, 0.13f, 0.082f, 12, 6), At(0, 1.33f, -0.02f));
-        u.Rigid("spine.003", Ball(Spores, 0.042f, 0.075f, 0.036f, 10, 5), At(0f, 1.36f, 0.045f));
+        if (Spores is { } spores)
+            u.Rigid("spine.003", Ball(spores, 0.042f, 0.075f, 0.036f, 10, 5), At(0f, 1.36f, 0.045f));
         Vector3[] collar = [new(0.025f, 1.47f, 0.07f), new(0.1f, 1.482f, 0.04f), new(0.18f, 1.475f, -0.03f)];
         u.Pair("spine.003", Tube(Material, collar, 0.017f, 6), Id);
         Shape scapula = Slab(Material, 0.012f, 0.004f,

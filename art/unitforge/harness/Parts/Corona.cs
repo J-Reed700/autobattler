@@ -46,7 +46,7 @@ public sealed record Corona : IPart
         for (int k = 0; k < RayCount; k++)
         {
             float a = MathF.Tau * k / RayCount, len = k % 2 == 0 ? Long : Short;
-            Shape ray = Slab(Rays, 0.012f, 0.003f, V(-0.026f, 0f), V(0.026f, 0f), V(0f, len));
+            Shape ray = Shape.BladeSlab(Rays, [V(-0.032f, 0f), V(0.032f, 0f), V(0.010f, len), V(-0.010f, len)], 0.014f);
             u.Rigid(Seat.Bone, ray.Moved(Matrix4x4.CreateRotationZ(a - (MathF.PI / 2f)) * At(root * MathF.Cos(a),
                 root * MathF.Sin(a), -0.006f)), frame);
         }

@@ -62,7 +62,7 @@ public static partial class Designs
             new ShockwaveRing
             {
                 Centre = new Vector3(0f, 1.46f, -0.04f),
-                Radius = elite ? 0.81f : 0.78f, TubeRadius = elite ? 0.062f : 0.052f,
+                Radius = champion ? 0.80f : 0.72f, TubeRadius = elite ? 0.050f : 0.048f,
                 Tilt = 18f, Cowls = elite ? MaterialSlot.Armor : null,
                 OuterRail = champion ? MaterialSlot.Energy : null,
             });

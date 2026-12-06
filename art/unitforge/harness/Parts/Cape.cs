@@ -71,10 +71,11 @@ public sealed record Cape : IPart
         Vector2 a = fall[lo - 1], b = fall[lo];
         float rim = float.Lerp(a.X, b.X, (a.Y - Hem) / (a.Y - b.Y));
         profile.Add(V(rim, Hem));
-        float sweep = (Sweep - (Slit * (Panels - 1))) / Panels;
+        float effectiveSweep = Panels == 1 ? MathF.Min(Sweep, 180f) : Sweep;
+        float sweep = (effectiveSweep - (Slit * (Panels - 1))) / Panels;
         for (int k = 0; k < Panels; k++) Panel(u, [.. profile], rim,
             270f + ((k - ((Panels - 1) / 2f)) * (sweep + Slit)), sweep, k);
-        if (Collar) u.Soft(Shell(Trim, [V(0.178f, 1.445f), V(0.168f, 1.49f)], 0.016f, Sweep + 10f, Plan, 270f, 14),
+        if (Collar) u.Soft(Shell(Trim, [V(0.178f, 1.445f), V(0.168f, 1.49f)], 0.016f, effectiveSweep + 10f, Plan, 270f, 14),
             Hang * At(0, 0, -BackOffset), Back);
         if (Torn) Strips(u, rim);
     }

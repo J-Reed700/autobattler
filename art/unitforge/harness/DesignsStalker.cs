@@ -47,7 +47,7 @@ public static partial class Designs
             MantleWidth = 0.7f, MantleSweep = 225f },
             Faces.Stalker() with { Seat = hood }, new ShinGuards { Knees = plates, Sweep = 220f, Girth = 1.25f },
             new Cuirass { Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim, Width = 0.78f },
-                new CrossedStraps { Standoff = 0.045f, Width = 0.78f, Girth = 1.5f },
+                new CrossedStraps { Standoff = 0.045f, Width = 0.78f, Girth = 1.5f, Centered = true },
                 new Gauntlets { Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Armor });
         if (elite) u.With(new DomePauldrons { Size = 1.12f, Screen = true });
         u.With([.. StalkerBlades(u, tier), new Cape

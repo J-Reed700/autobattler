@@ -85,17 +85,26 @@ public static class MeshRaster
                 int c = (((y * ss) + centre) * w) + (x * ss) + centre;
                 bool centreHit = owner[c] >= 0;
                 if (!centreHit && hits * 2 < ss * ss) continue;
-                int pick = centreHit ? c : PickMajoritySample(sampleIdx[..Math.Min(hits, sampleIdx.Length)], c, minDepth + frontTol, tris, map, palette, depth, owner);
+                int maj = PickMajoritySample(sampleIdx[..Math.Min(hits, sampleIdx.Length)], c, minDepth + frontTol, tris, map, palette, depth, owner, out int majCount);
+                int pick = maj;
+                if (centreHit)
+                {
+                    MeshTri ct = tris[owner[c]], mt = tris[owner[maj]];
+                    MaterialSlot cs = map[ct.Swatch], ms = map[mt.Swatch];
+                    bool protectedCentre = cs is MaterialSlot.Skin or MaterialSlot.Abyss || (palette is not null && palette[cs].Emissive);
+                    bool overrideSeam = !protectedCentre && hits >= 7 && majCount >= 7 && (ms != cs || mt.GroupId != ct.GroupId);
+                    pick = overrideSeam ? maj : c;
+                }
                 buffer[x, y] = Texel(tris[owner[pick]], bary[pick], depth[pick], cam, map, shadow);
             }
         });
         return buffer;
     }
 
-    private static int PickMajoritySample(ReadOnlySpan<int> samples, int centre, float maxDepth, IReadOnlyList<MeshTri> tris, IReadOnlyDictionary<Rgba32, MaterialSlot> map, ScenePalette? palette, float[] depth, int[] owner)
+    private static int PickMajoritySample(ReadOnlySpan<int> samples, int centre, float maxDepth, IReadOnlyList<MeshTri> tris, IReadOnlyDictionary<Rgba32, MaterialSlot> map, ScenePalette? palette, float[] depth, int[] owner, out int bestWeight)
     {
         int bestPick = samples[0];
-        int bestWeight = -1;
+        bestWeight = -1;
         float bestClusterDepth = float.PositiveInfinity;
         for (int i = 0; i < samples.Length; i++)
         {

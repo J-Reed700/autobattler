@@ -78,13 +78,13 @@ public static partial class Designs
 
     private static DeltaWingPack InterceptorPack(Tier tier) => new()
     {
-        Span = tier >= Tier.Elite ? 0.72f : 0.66f,
-        NozzleLength = 0.2f,
+        Span = tier == Tier.Champion ? 0.84f : tier >= Tier.Elite ? 0.72f : 0.66f,
+        NozzleLength = tier == Tier.Champion ? 0.25f : 0.2f,
         RootPlate = tier >= Tier.Elite ? MaterialSlot.Armor : null,
         Cowl = tier >= Tier.Elite ? MaterialSlot.Plate : null,
         TipLight = MaterialSlot.Energy,
-        TailFin = tier == Tier.Champion ? 0.44f : 0f,
-        Flare = tier == Tier.Champion ? 0.14f : 0f,
+        TailFin = tier == Tier.Champion ? 0.52f : 0f,
+        Flare = tier == Tier.Champion ? 0.20f : 0f,
     };
 
     private static LongKnife[] InterceptorBlades(UnitBuild u, Tier tier)

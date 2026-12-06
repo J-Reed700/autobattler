@@ -90,14 +90,6 @@ public static partial class Designs
             float tall = 0.11f - (MathF.Abs(k - 1.5f) * 0.01f);
             u.Rigid(bone, Spike(MaterialSlot.Bone, 0.022f, tall, 5).Moved(Rot(-48)), At(0, y + (h * g) - 0.02f, z));
         }
-        foreach (float side in new[] { 1f, -1f })
-        {
-            foreach (var crack in Fissures)
-            {
-                Vector3[] line = crack.Select(c => Flank(c.X, c.Y, side)).ToArray();
-                u.Soft(Tube(MaterialSlot.Lava, line, 0.011f, 5, 0.5f, Vector3.UnitX * side), Id, Trunk);
-            }
-        }
     }
 
     /// <summary>Jagged molten cracks along the flanks as (z, height from -1 belly to 1 back) polylines.</summary>

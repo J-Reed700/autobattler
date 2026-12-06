@@ -64,42 +64,81 @@ public static partial class Designs
     }
 
     /// <summary>
-    /// Bare head with flowing mane and hairpins, robe with champagne overskirt, ringed gauntlet, and upgrades.
+    /// Upgrading Chrono Weaver helmet (simple sleek visor helm at T1, armored winged helm at T2, gilded sovereign
+    /// crest helm at T3), robe with champagne overskirt, ringed gauntlet, and tier upgrades.
     /// </summary>
     private static void LyraHeadAndRobe(UnitBuild u, bool elite, bool king)
     {
-        Seat headSeat = Seat.On("head");
-        var head = new HumanHead { Seat = headSeat, Female = true, Cut = HairCut.Mane };
-        u.With(head, Faces.Human(head, "#2b2422"),
+        AttachChronarchHelm(u, elite, king);
+        u.With(
             new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim,
-                Sash = elite ? MaterialSlot.Cloth : MaterialSlot.Armor,
+                Sash = elite ? null : MaterialSlot.Armor,
                 Buckle = elite ? null : MaterialSlot.Trim, Sleeves = Sides.Left },
             new Tabard { Cloth = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Belt = null, Top = 1.0f,
                 Hem = 0.44f, Sweep = 54f, Depth = 0.94f });
-        foreach (float side in new[] { 1f, -1f })
+        if (!elite)
         {
-            Matrix4x4 pin = Rot(0f, 0f, -110f * side) * At(0.064f * side, 1.77f, -0.02f);
-            headSeat.Rigid(u, Ball(MaterialSlot.Gold, 0.021f, 0.021f, 0.015f, 8, 5), pin);
-            headSeat.Rigid(u, Tube(MaterialSlot.Trim, [new(0, 0, 0), new(0, 0.04f, -0.01f)],
-                [0.011f, 0.006f], 6), pin);
-        }
-        float ring = elite ? 0.068f : 0.056f;
-        foreach (float along in new[] { 0.44f, 0.64f, 0.84f })
-        {
-            u.Rigid("forearm.R", Cyl(MaterialSlot.Trim, ring, 0.024f, 10),
-                u.Rig.Place("forearm.R", along, Vector3.Zero));
+            foreach (float along in new[] { 0.44f, 0.64f, 0.84f })
+            {
+                u.Rigid("forearm.R", Cyl(MaterialSlot.Trim, 0.056f, 0.024f, 10),
+                    u.Rig.Place("forearm.R", along, Vector3.Zero));
+            }
         }
         if (elite)
         {
             u.With(new Bodice { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Point = 0.03f },
                 new DomePauldrons { Seat = Seat.On("shoulder.L"), Plate = MaterialSlot.Armor, Size = 1.1f },
-                new Gauntlets { Sides = Sides.Right, Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim });
+                new Gauntlets { Sides = Sides.Right, Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
+                    HandPlate = false, ClosedCuff = true, Banded = true });
         }
         if (king)
         {
             u.With(new Cape { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Collar = false, Hem = 0.14f,
                 Flare = 1.85f });
         }
+    }
+
+    /// <summary>
+    /// Three-tier upgrading Chrono helmet: sleek teal visor helm at T1, gilded brow &amp; swept temple fins at T2,
+    /// full sovereign chronarch crown-helm with central crest and winged fins at T3.
+    /// </summary>
+    private static void AttachChronarchHelm(UnitBuild u, bool elite, bool king)
+    {
+        u.With(
+            new Greathelm
+            {
+                Metal = king ? MaterialSlot.Plate : MaterialSlot.Armor,
+                Trim = MaterialSlot.Trim,
+                Hem = MaterialSlot.Cloth,
+                Flat = false,
+                Dome = king ? 0.96f : elite ? 0.92f : 0.86f,
+                Drop = 0.86f,
+                Ridge = elite,
+                Nasal = null,
+                Tee = false,
+                Flare = elite ? 0.08f : 0.04f,
+                Visor = 0.042f,
+                VisorSweep = 88f,
+                Recess = MaterialSlot.Gunmetal,
+                Slit = MaterialSlot.Abyss,
+            },
+            Faces.VisorLine(1.72f));
+        if (!elite) return;
+        Matrix4x4 brow = ViewerFrame.On(u, "head", new Vector3(0f, 1.75f, 0f), behind: -0.02f);
+        float wScale = king ? 1.30f : 0.92f;
+        Vector2[] fin =
+        [
+            V(0.095f, -0.015f), V(0.165f * wScale, 0.035f * wScale),
+            V(0.205f * wScale, 0.115f * wScale), V(0.125f * wScale, 0.075f * wScale),
+            V(0.092f, 0.030f),
+        ];
+        u.Rigid("head", Slab(king ? MaterialSlot.Gold : MaterialSlot.Trim, 0.024f, 0.005f, fin), brow);
+        u.Rigid("head", Slab(king ? MaterialSlot.Gold : MaterialSlot.Trim, 0.024f, 0.005f, fin), Mirror * brow);
+        if (!king) return;
+        // Epic Champion central gilded crest & brow star.
+        Vector2[] crest = [V(-0.024f, 0.08f), V(0.024f, 0.08f), V(0.042f, 0.21f), V(0f, 0.28f), V(-0.042f, 0.21f)];
+        u.Rigid("head", Slab(MaterialSlot.Gold, 0.026f, 0.005f, crest), At(0f, 0f, 0.02f) * brow);
+        u.Rigid("head", Stars.FourPoint(MaterialSlot.Energy, 0.042f, 0.014f, 0.40f), At(0f, 0.155f, 0.042f) * brow);
     }
 
     /// <summary>The gripped chrono harp-staff in the left fist and champion clock-hand halo behind the head.</summary>

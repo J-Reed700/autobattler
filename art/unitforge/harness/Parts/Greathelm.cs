@@ -91,6 +91,9 @@ public sealed record Greathelm : IPart
     /// <summary>Drops a breath slit from the middle of the eye slit, making a T.</summary>
     public bool Tee { get; init; } = true;
 
+    /// <summary>Optional centered vertical nose/breather keel below the visor slit.</summary>
+    public MaterialSlot? Nasal { get; init; }
+
     /// <summary>
     /// Eyes burning in the slit, when set, in these glow and core colours: behind a dark slit they read as eyes glaring
     /// out of the helm. They are drawn as pixels, the same pixels on every tier; modelled glints round to a different
@@ -120,9 +123,10 @@ public sealed record Greathelm : IPart
         Seat.Rigid(u, Band(Slit, Eyes, Visor, VisorSweep, Recess is null ? 0.004f : 0.008f), axis);
         float front = Front(Eyes - 0.04f);
         if (Tee) Seat.Rigid(u, Box(Slit, 0.02f, 0.085f, 0.012f, 0.003f), At(0, Eyes - 0.042f, front));
+        if (Nasal is { } nasal) Seat.Rigid(u, Box(nasal, 0.022f, 0.088f, 0.016f, 0.004f), At(0, Eyes - 0.044f, front + 0.004f));
         if (Ridge) Ridged(u);
         Seat.Face(u, Centre);
-        if (Glare is { } glare) Seat.Face(u, Glaring(glare));
+        if (Glare is { } glare) Seat.Face(u, Glaring(glare, Squared || u.HeadSquared));
     }
 
     /// <summary>
@@ -138,11 +142,11 @@ public sealed record Greathelm : IPart
     /// mirrored about the middle reaches the far eye's glow past a small helm's edge, where it shows on a champion and
     /// not on the standard. The far eye sits on the wall where it turns steeply away, so its reach is generous.
     /// </summary>
-    private FaceMark Glaring((string Glow, string Core) glare)
+    private FaceMark Glaring((string Glow, string Core) glare, bool squared)
     {
         var ink = Stamp.Palette(('g', glare.Glow), ('G', glare.Core));
-        return new(Surface(0, Eyes + (Visor / 2)), Vector3.UnitZ, Stamp.Of(ink, Squared ? "gG...Gg" : "..gG..Gg"),
-            Small: Stamp.Of(ink, Squared ? "G...G" : "..G..G"), Reach: 0.12f);
+        return new(Surface(0, Eyes + (Visor / 2)), Vector3.UnitZ, Stamp.Of(ink, squared ? "gG...Gg" : "..gG..Gg"),
+            Small: Stamp.Of(ink, squared ? "G...G" : "..G..G"), Reach: 0.12f);
     }
 
     /// <summary>
@@ -159,7 +163,7 @@ public sealed record Greathelm : IPart
         float[] heights = [Eyes + Visor + 0.03f, Eyes + ((1.79f - Eyes) * Dome), Eyes + ((1.83f - Eyes) * Dome),
             Profile[^1].Y - 0.012f];
         Vector3[] ridge = heights.Select(y => new Vector3(0, y, Front(y))).ToArray();
-        Seat.Rigid(u, Tube(Trim, ridge, 0.01f, 6, 0.55f, Vector3.UnitZ), Id);
+        Seat.Rigid(u, Tube(Trim, ridge, 0.012f, 6, 0.55f, Vector3.UnitZ), Id);
     }
 
     /// <summary>The wall's radius at height <paramref name="y"/>.</summary>

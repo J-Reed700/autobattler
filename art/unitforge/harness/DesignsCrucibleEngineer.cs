@@ -79,11 +79,6 @@ public static partial class Designs
             new RigHarness { Belly = veteran ? MaterialSlot.Plate : null, Collar = MaterialSlot.Gunmetal },
             new LimbPlate
             {
-                Bone = "upper_arm.L", Span = new(0.12f, 0.7f), Radii = new(0.08f, 0.073f),
-                Rim = veteran ? MaterialSlot.Trim : null,
-            },
-            new LimbPlate
-            {
                 Bone = "forearm.L", Span = new(-0.02f, 0.16f), Radii = new(0.072f, 0.068f),
                 Plate = MaterialSlot.Cloth,
             },
@@ -97,10 +92,13 @@ public static partial class Designs
             new Anvil
             {
                 Hook = crane.Hook, Sling = champion ? 0.2f : 0.12f, Length = anvilLen,
-                Horn = new(0.894f, 0, -0.447f), Gilt = champion ? MaterialSlot.Gold : null,
+                Horn = new(0.894f, 0, -0.447f), Seam = null, Gilt = champion ? MaterialSlot.Gold : null,
             });
+        if (!veteran) u.With(new LimbPlate
+        {
+            Bone = "upper_arm.L", Span = new(0.12f, 0.7f), Radii = new(0.08f, 0.073f),
+        });
         if (veteran) EngineerVeteranGear(u, champion);
-        if (champion) AnvilStarCrown(u, crane.Hook, 0.2f, anvilLen);
     }
 
     /// <summary>Adds elite/champion bracer and shoulder pauldrons.</summary>
@@ -118,25 +116,6 @@ public static partial class Designs
                 Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Lames = champion ? 2 : 1,
                 Size = champion ? 1.08f : 0.9f, Tip = 36f,
             });
-    }
-
-    /// <summary>
-    /// Welds a crown of three gold four-point stars onto the gilded face of the champion's hung anvil.
-    /// </summary>
-    private static void AnvilStarCrown(UnitBuild u, Vector3 hook, float sling, float length)
-    {
-        Vector3 horn = new(0.894f, 0, -0.447f);
-        Vector3 along = -Vector3.Normalize(horn with { Y = 0 }), side = Vector3.Cross(along, Vector3.UnitY);
-        Vector3 foot = hook - (along * 0.09f * length) - new Vector3(0, sling + (0.52f * length), 0);
-        var basis = new Matrix4x4(
-            along.X, along.Y, along.Z, 0, 0, 1, 0, 0,
-            side.X, side.Y, side.Z, 0, foot.X, foot.Y, foot.Z, 1);
-        Matrix4x4 at = StanceSpace.Unposed(u, "spine.003", Matrix4x4.CreateScale(length) * basis);
-        foreach (var (x, r) in new[] { (-0.19f, 0.16f), (0.09f, 0.22f), (0.35f, 0.16f) })
-        {
-            u.Rigid("spine.003", Stars.FourPoint(MaterialSlot.Gold, r, 0.05f, 0.34f),
-                At(x, 0.51f + (r * 0.5f), 0) * at);
-        }
     }
 
     /// <summary>

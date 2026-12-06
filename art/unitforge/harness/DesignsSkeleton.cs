@@ -51,7 +51,7 @@ public static partial class Designs
     /// <summary>Attaches skull, bones, sword and elite/champion helm, shield, cape and crown.</summary>
     private static void AttachSkeletonKit(UnitBuild u, bool elite, bool king)
     {
-        u.With(new SkullHead(), Faces.Skull(), new SkeletonBody { Spores = MaterialSlot.Crystal },
+        u.With(new SkullHead(), Faces.Skull(), new SkeletonBody { Spores = null },
             new Sword
             {
                 Size = king ? 1.22f : elite ? 1.10f : 1f,

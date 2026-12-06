@@ -41,8 +41,7 @@ public static partial class Designs
                 Band = elite ? MaterialSlot.Trim : null, Plating = elite ? MaterialSlot.Armor : null,
             },
             Faces.Executioner("#d47aff", "#f6ebff"),
-            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = MaterialSlot.Hide,
-                Buckle = MaterialSlot.Trim },
+            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = null, Buckle = null },
             AcolyteCenser(tier),
             AcolyteChalice(tier));
         AcolyteTabard(u, elite);
@@ -86,11 +85,17 @@ public static partial class Designs
     private static void AcolyteTabard(UnitBuild u, bool elite)
     {
         string[] hang = ["spine.002", "spine.001", "hips", "thigh.L", "thigh.R"];
-        Vector2 plan = new(1f, 0.88f);
-        Vector2[] fall = [V(0.302f, 0.26f), V(0.258f, 0.56f), V(0.214f, 0.96f), V(0.198f, 1.06f)];
+        Vector2 plan = new(0.96f, 0.82f);
+        Vector2[] fall = [V(0.302f, 0.26f), V(0.258f, 0.56f), V(0.214f, 0.96f), V(0.170f, 1.00f)];
         u.Soft(Shell(MaterialSlot.Plate, fall, 0.012f, 64f, plan, 90f, 10), At(0f, 0f, -0.004f), hang);
         u.Soft(Shell(MaterialSlot.Trim, [V(0.303f, 0.255f), V(0.296f, 0.295f)], 0.014f, 66f, plan, 90f, 10), At(0f, 0f,
             -0.004f), hang);
+        Vector2 beltPlan = new(0.96f, 0.84f);
+        u.Rigid("hips", Shell(MaterialSlot.Trim,
+            [V(0.174f, 0.996f), V(0.180f, 1.004f), V(0.180f, 1.036f), V(0.174f, 1.044f)],
+            0.018f, 360f, beltPlan, 90f, 20), Id);
+        u.Rigid("hips", Cyl(MaterialSlot.Trim, 0.032f, 0.016f, 10).Moved(Rot(90)), At(0, 1.020f, 0.154f));
+        u.Rigid("hips", Cyl(MaterialSlot.Lava, 0.014f, 0.020f, 8).Moved(Rot(90)), At(0, 1.020f, 0.156f));
         if (!elite) return;
         for (int k = 0; k < 3; k++)
         {

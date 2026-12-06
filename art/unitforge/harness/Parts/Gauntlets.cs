@@ -33,6 +33,12 @@ public sealed record Gauntlets : IPart
     /// </summary>
     public bool ClosedCuff { get; init; }
 
+    /// <summary>Draws the dorsal hand plate box over the back of the hand.</summary>
+    public bool HandPlate { get; init; } = true;
+
+    /// <summary>Adds mid-vambrace trim bands along the forearm.</summary>
+    public bool Banded { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 grow = Matrix4x4.CreateScale(Size, Elbow), along = Rot(0, 0, -90) * At(Elbow) * grow;
@@ -43,13 +49,23 @@ public sealed record Gauntlets : IPart
             plan, 90f, 14), along);
         Sided.Put(u, Seat, Sides, Shell(Trim, [V(0.066f, 0.268f), V(0.068f, 0.285f)], 0.011f, 360f, plan, 90f, 14),
             along);
+        if (Banded)
+        {
+            foreach (float y in new[] { 0.10f, 0.18f })
+            {
+                Sided.Put(u, Seat, Sides, Shell(Trim, [V(0.062f, y), V(0.062f, y + 0.018f)], 0.010f, 360f, plan, 90f, 14), along);
+            }
+        }
         Sided.Put(u, Seat, Sides, Shell(Plate, [V(0.036f, 0.272f), V(0.062f, 0.276f)], 0.008f, 360f, plan, 90f, 14),
             along);
         if (ClosedCuff) Sided.Put(u, Seat, Sides, Slab(Plate, 0.028f, 0.004f, Polygons.Regular(12,
             0.058f)).Moved(Rot(-90)), At(0, 0.265f, 0) * along);
         Seat hand = Seat.Beside("hand.L");
-        Sided.Put(u, hand, Sides, Box(Plate, 0.085f, 0.02f, 0.07f, 0.006f), Matrix4x4.CreateScale(Size) * At(0.8f,
-            1.466f, -0.066f));
+        if (HandPlate)
+        {
+            Sided.Put(u, hand, Sides, Box(Plate, 0.085f, 0.02f, 0.07f, 0.006f), Matrix4x4.CreateScale(Size) * At(0.8f,
+                1.466f, -0.066f));
+        }
         if (Couter is { } couter) Sided.Put(u, Seat, Sides, Dome(couter, 0.064f, 0.04f, seg: 12,
             lip: 0.012f).Moved(Rot(-90)), At(Elbow.X + 0.01f, Elbow.Y, Elbow.Z - 0.042f) * grow);
     }

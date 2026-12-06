@@ -77,7 +77,7 @@ public static partial class Designs
     }
 
     /// <summary>How far the champion's middle head stands forward and up so it leads the two flanking heads.</summary>
-    private static Vector3 ChampionHeadLift => new(0, 0.22f, 0.11f);
+    private static Vector3 ChampionHeadLift => new(0, 0.34f, 0.04f);
 
     /// <summary>
     /// Champion: one three-headed hound. The middle head stands high and forward on the body's own neck; the two
@@ -91,8 +91,8 @@ public static partial class Designs
         var pivot = new Vector3(0, 0.99f, 0.62f);
         (Vector3 Skull, float Yaw, MaterialSlot Hide)[] heads =
         [
-            (new(-0.38f, 0.86f, 0.64f), -0.32f, MaterialSlot.Stone),
-            (new(0.42f, 0.83f, 0.62f), 0.34f, MaterialSlot.Hide),
+            (new(-0.58f, 0.78f, 0.76f), -0.48f, MaterialSlot.Stone),
+            (new(0.46f, 0.80f, 0.62f), 0.42f, MaterialSlot.Hide),
         ];
         const float lift = -0.13f, jaw = 0.33f;
         Matrix4x4 hinge = At(0, -0.945f, -0.66f) * Matrix4x4.CreateRotationX(jaw) * At(0, 0.945f, 0.66f);

@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UnitForge Roster Review</title>
+<style>
+  :root {
+    --bg: #0d1017;
+    --panel: #151923;
+    --panel2: #1c2230;
+    --border: #2a3244;
+    --text: #e6ebf5;
+    --muted: #8b95ad;
+    --accent: #6aa6ff;
+    --green: #38c976;
+    --red: #ff5c6c;
+    --amber: #f5b942;
+    --purple: #b77cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  button {
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  button:hover { background: #262e40; border-color: #3d4861; }
+  button.primary { background: #2558b8; border-color: #3a72db; color: #fff; font-weight: 600; }
+  button.primary:hover { background: #2e67d1; }
+  button.good { background: rgba(56, 201, 118, 0.14); border-color: rgba(56, 201, 118, 0.45); color: #7ef2ad; }
+  button.good.active, button.good:hover { background: rgba(56, 201, 118, 0.28); border-color: var(--green); }
+  button.bad { background: rgba(255, 92, 108, 0.14); border-color: rgba(255, 92, 108, 0.45); color: #ff98a2; }
+  button.bad.active, button.bad:hover { background: rgba(255, 92, 108, 0.30); border-color: var(--red); }
+
+  /* Sticky Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(13, 16, 23, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .stats {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stat-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+  }
+  .stat-pill.approved { color: #7ef2ad; border-color: rgba(56,201,118,0.4); }
+  .stat-pill.flagged { color: #ff98a2; border-color: rgba(255,92,108,0.45); }
+  .stat-pill.pins { color: #ffd479; border-color: rgba(245,185,66,0.45); }
+  .spacer { flex: 1; }
+  .save-indicator { font-size: 11px; color: var(--muted); }
+  .save-indicator.saved { color: var(--green); }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  input.search {
+    padding: 5px 10px;
+    width: 210px;
+  }
+  .filter-group {
+    display: flex;
+    gap: 4px;
+    background: var(--panel);
+    padding: 3px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+  }
+  .filter-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 9px;
+    border-radius: 5px;
+    color: var(--muted);
+  }
+  .filter-btn.active {
+    background: var(--panel2);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Grid */
+  main {
+    padding: 14px 16px 40px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--card-min, 470px), 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.12s, transform 0.1s;
+  }
+  .card:hover { border-color: #42506d; }
+  .card.status-approved { border-color: rgba(56, 201, 118, 0.45); }
+  .card.status-flagged { border-color: rgba(255, 92, 108, 0.7); box-shadow: 0 0 0 1px rgba(255, 92, 108, 0.25); }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+  }
+  .unit-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 600;
+    font-size: 12px;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .badge {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge.diff { color: #8ec5ff; border-color: rgba(106,166,255,0.4); }
+  .badge.pfo { color: #d6b3ff; border-color: rgba(183,124,255,0.45); }
+  .badge.pin-cnt { color: #ffd479; border-color: rgba(245,185,66,0.55); background: rgba(245,185,66,0.12); font-weight: 600; }
+
+  .card-sprites {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 6px;
+    background: #090b10;
+    cursor: pointer;
+  }
+  .card-sprites.compare-mode {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sprite-cell {
+    position: relative;
+    background: #10131d;
+    border: 1px solid #1e2433;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .sprite-cell:hover { border-color: var(--accent); }
+  .sprite-label {
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    padding: 2px 0;
+    background: rgba(0, 0, 0, 0.35);
+    letter-spacing: 0.4px;
+  }
+  .sprite-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sprite-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    display: block;
+  }
+  .mini-pin {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    pointer-events: none;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .card-note-preview {
+    flex: 1;
+    font-size: 11px;
+    color: #ffd479;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 13, 0.86);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(1440px, 98vw);
+    max-height: 95vh;
+    background: var(--panel);
+    border: 1px solid #39445e;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .modal-title {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    min-height: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+  @media (max-width: 980px) {
+    .modal-body { grid-template-columns: 1fr; overflow-y: auto; }
+  }
+  .stage-area {
+    padding: 14px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #0a0d13;
+  }
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .stage-hint {
+    background: rgba(106, 166, 255, 0.12);
+    border: 1px solid rgba(106, 166, 255, 0.35);
+    color: #b7d6ff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+  }
+  .tiers-stage {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .tier-pane {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .tier-pane-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .canvas-box {
+    position: relative;
+    background: #0f131c;
+    border: 1px solid #2c354a;
+    border-radius: 6px;
+    cursor: crosshair;
+    user-select: none;
+    overflow: visible;
+  }
+  .canvas-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    border-radius: 5px;
+  }
+  .pin-marker {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    cursor: pointer;
+    z-index: 5;
+  }
+  .pin-marker.selected {
+    background: var(--amber);
+    color: #111;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  .crosshair-coord {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    background: rgba(0,0,0,0.72);
+    color: #c8d6f0;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  /* Right Sidebar inside modal */
+  .side-pane {
+    border-left: 1px solid var(--border);
+    background: var(--panel);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+  }
+  .section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tag-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .chip {
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: #c4cee0;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: var(--accent); color: #fff; }
+  .chip.active { background: rgba(106,166,255,0.22); border-color: var(--accent); color: #fff; }
+
+  .pin-editor {
+    background: #1a2130;
+    border: 1px solid #3c4d70;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .pin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pin-item {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pin-item-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+  }
+  .pin-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pin-meta {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .pin-text { color: #fff; font-size: 12px; }
+  textarea {
+    width: 100%;
+    min-height: 62px;
+    padding: 7px 8px;
+    resize: vertical;
+  }
+  .kbd-row {
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  kbd {
+    background: #232a3b;
+    border: 1px solid #3b4661;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    color: #e2e8f5;
+  }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #1c283e;
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    z-index: 200;
+    display: none;
+  }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-row">
+    <div class="brand"><span class="brand-dot"></span>UnitForge Roster Review</div>
+    <div class="stats" id="statsBar">Loading roster...</div>
+    <div class="spacer"></div>
+    <span class="save-indicator" id="saveState">Synced</span>
+    <button id="rerenderAllBtn" title="Force re-render all units from current C# harness">↻ Re-render All</button>
+    <button id="clearFlaggedBtn" title="Clear all flagged pins and notes (keeps Approved units)">Clear Flagged</button>
+    <button class="bad" id="resetFeedbackBtn" title="Reset all feedback, pins, and review statuses">Reset All</button>
+    <button class="primary" id="copyPromptBtn" title="Copy a 1-line summary for Antigravity">Copy Feedback Prompt</button>
+  </div>
+  <div class="controls-row">
+    <input class="search" id="searchInput" type="text" placeholder="Search unit id (e.g. archon, warden)..." />
+    <div class="filter-group" id="statusFilters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="unreviewed">Unreviewed</button>
+      <button class="filter-btn" data-filter="flagged">Flagged</button>
+      <button class="filter-btn" data-filter="approved">Approved</button>
+      <button class="filter-btn" data-filter="changed">Changed vs Baked</button>
+    </div>
+    <select id="factionSelect">
+      <option value="all">All Factions</option>
+    </select>
+    <div class="filter-group" id="viewModeGroup">
+      <button class="filter-btn active" data-view="tiers">T1 / T2 / T3</button>
+      <button class="filter-btn" data-view="compare">Before vs After (T3)</button>
+    </div>
+    <label style="display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;">
+      Card size
+      <input type="range" id="cardSizeRange" min="340" max="680" value="470" style="width:90px;" />
+    </label>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="rosterGrid"></div>
+</main>
+
+<!-- Inspect & Click-to-Pin Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <button id="prevUnitBtn" title="Previous unit (←)">← Prev</button>
+      <button id="nextUnitBtn" title="Next unit (→)">Next →</button>
+      <span class="modal-title" id="modalTitle">unit_id</span>
+      <span class="badge" id="modalIdxBadge">1 / 141</span>
+      <span class="badge pfo" id="modalPfoBadge" style="display:none;">Has .pfo Override</span>
+      <div class="spacer"></div>
+      <button class="good" id="modalApproveBtn" title="Approve & Next (A)">✓ Approve (A)</button>
+      <button class="bad" id="modalFlagBtn" title="Flag as Needs Fix (F)">⚑ Flag (F)</button>
+      <button id="modalRerenderBtn" title="Re-render this unit from current C# harness">↻ Re-render</button>
+      <button id="closeModalBtn" title="Close (Esc)">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="stage-area">
+        <div class="stage-bar">
+          <span class="stage-hint">Click anywhere on any sprite to drop a numbered pixel pin &amp; add a note — no screenshots needed!</span>
+          <div class="spacer"></div>
+          <div class="filter-group" id="modalTierFilter">
+            <button class="filter-btn active" data-tier="all">All 3 Tiers</button>
+            <button class="filter-btn" data-tier="standard">T1 Focus</button>
+            <button class="filter-btn" data-tier="elite">T2 Focus</button>
+            <button class="filter-btn" data-tier="champion">T3 Focus</button>
+          </div>
+          <button id="toggleBeforeBtn" title="Toggle Original vs Current (or hold Space)">Showing: Current (After)</button>
+          <label style="display:flex;align-items:center;gap:5px;">
+            Zoom <span id="zoomLabel">2.5×</span>
+            <input type="range" id="zoomRange" min="150" max="600" step="50" value="300" style="width:90px;" />
+          </label>
+        </div>
+        <div class="tiers-stage" id="tiersStage"></div>
+      </div>
+
+      <div class="side-pane">
+        <div id="draftPinBox" class="pin-editor" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <strong style="color:#ffd479;">New Pin</strong>
+            <span class="pin-meta" id="draftPinCoord"></span>
+          </div>
+          <div class="tag-chips" id="draftTagChips"></div>
+          <input id="draftPinInput" type="text" placeholder="What needs fixing here? (Enter to save)" style="padding:7px 8px;" />
+          <div style="display:flex;gap:6px;justify-content:flex-end;">
+            <button id="cancelPinBtn">Cancel</button>
+            <button class="primary" id="savePinBtn">Add Pin</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">Pixel Pins (<span id="pinCountLabel">0</span>)</div>
+          <div class="pin-list" id="pinList"></div>
+        </div>
+
+        <div>
+          <div class="section-title">Unit-Wide Note (optional)</div>
+          <textarea id="unitNoteInput" placeholder="General feedback across all tiers (e.g. 'hands too small on every tier', 'center the halo')..."></textarea>
+        </div>
+
+        <div class="kbd-row">
+          <span><kbd>Click</kbd> drop pin</span>
+          <span><kbd>Space</kbd> hold = original</span>
+          <span><kbd>A</kbd> approve + next</span>
+          <span><kbd>F</kbd> flag</span>
+          <span><kbd>←</kbd><kbd>→</kbd> navigate</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TIERS = ["standard", "elite", "champion"];
+const TIER_LABELS = { standard: "T1 STD", elite: "T2 ELITE", champion: "T3 CHAMP" };
+const QUICK_TAGS = [
+  "belt/waist", "hands/arms", "head/helm", "chest/armor",
+  "halo/back", "weapon", "legs/feet", "stray pixels", "alignment"
+];
+
+let roster = [];
+let filtered = [];
+let feedback = { version: 1, units: {} };
+let activeFilter = "all";
+let activeFaction = "all";
+let gridView = "tiers";
+let searchQuery = "";
+
+let modalIndex = -1;
+let modalTierFocus = "all";
+let modalShowOriginal = false;
+let modalZoomPx = 300;
+let draftPin = null; // { tier, x, y, tags: Set }
+let saveTimer = null;
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function getEntry(uid) {
+  if (!feedback.units[uid]) {
+    feedback.units[uid] = { status: "unreviewed", note: "", pins: [] };
+  }
+  return feedback.units[uid];
+}
+
+function hasAnyFeedback(uid) {
+  const e = feedback.units[uid];
+  if (!e) return false;
+  return e.status === "flagged" || (e.pins && e.pins.length > 0) || (e.note && e.note.trim().length > 0);
+}
+
+async function flushSave() {
+  const el = document.getElementById("saveState");
+  el.textContent = "Saving...";
+  el.classList.remove("saved");
+  clearTimeout(saveTimer);
+  try {
+    const res = await fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(feedback),
+    });
+    if (!res.ok) throw new Error("Save failed");
+    el.textContent = "Saved to feedback.json";
+    el.classList.add("saved");
+  } catch (err) {
+    el.textContent = "Save error!";
+  }
+}
+
+function scheduleSave() {
+  const el = document.getElementById("saveState");
+  el.textContent = "Saving...";
+  el.classList.remove("saved");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 150);
+}
+
+function imgUrl(kind, u, tier) {
+  return `/img/${kind}/${u.id}/${tier}.png?v=${u.v || 1}`;
+}
+
+function updateStats() {
+  let approved = 0, flagged = 0, totalPins = 0;
+  for (const u of roster) {
+    const e = feedback.units[u.id];
+    if (!e) continue;
+    if (e.status === "approved") approved++;
+    if (e.status === "flagged") flagged++;
+    totalPins += (e.pins || []).length;
+  }
+  const reviewed = approved + flagged;
+  document.getElementById("statsBar").innerHTML = `
+    <span class="stat-pill">Showing ${filtered.length} / ${roster.length}</span>
+    <span class="stat-pill approved">✓ ${approved} Approved</span>
+    <span class="stat-pill flagged">⚑ ${flagged} Flagged</span>
+    <span class="stat-pill pins">● ${totalPins} Pins</span>
+    <span style="font-size:11px;">(${reviewed}/${roster.length} triaged)</span>
+  `;
+}
+
+function applyFilters() {
+  const q = searchQuery.trim().toLowerCase();
+  filtered = roster.filter(u => {
+    if (q && !u.id.toLowerCase().includes(q)) return false;
+    if (activeFaction !== "all" && u.faction !== activeFaction) return false;
+    const e = feedback.units[u.id] || { status: "unreviewed", pins: [], note: "" };
+    if (activeFilter === "unreviewed") return e.status === "unreviewed" && !hasAnyFeedback(u.id);
+    if (activeFilter === "flagged") return e.status === "flagged" || (e.pins && e.pins.length > 0) || (e.note && e.note.trim());
+    if (activeFilter === "approved") return e.status === "approved";
+    if (activeFilter === "changed") return u.diffPct !== null && u.diffPct > 0.1;
+    return true;
+  });
+  updateStats();
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById("rosterGrid");
+  grid.innerHTML = "";
+  const frag = document.createDocumentFragment();
+
+  filtered.forEach((u, idx) => {
+    const e = feedback.units[u.id] || { status: "unreviewed", pins: [], note: "" };
+    const card = document.createElement("div");
+    card.className = `card status-${e.status}`;
+    card.dataset.uid = u.id;
+
+    const pinCount = (e.pins || []).length;
+    const diffBadge = u.diffPct !== null && u.diffPct > 0.1
+      ? `<span class="badge diff">Δ ${u.diffPct}%</span>` : "";
+    const pfoBadge = u.hasOverride ? `<span class="badge pfo">.pfo</span>` : "";
+    const pinBadge = pinCount > 0 ? `<span class="badge pin-cnt">${pinCount} pin${pinCount > 1 ? "s" : ""}</span>` : "";
+
+    const spritesHtml = gridView === "compare"
+      ? `
+        <div class="sprite-cell">
+          <div class="sprite-label">BEFORE (BAKED T3)</div>
+          <div class="sprite-wrap">
+            ${u.hasOriginal
+              ? `<img loading="lazy" src="${imgUrl("original", u, "champion")}" alt="${u.id} original" />`
+              : `<span style="color:var(--muted);font-size:11px;">No baked sprite</span>`}
+          </div>
+        </div>
+        <div class="sprite-cell">
+          <div class="sprite-label">AFTER (CURRENT T3)</div>
+          <div class="sprite-wrap">
+            <img loading="lazy" src="${imgUrl("current", u, "champion")}" alt="${u.id} current" />
+            ${renderMiniPins(e.pins, "champion")}
+          </div>
+        </div>`
+      : TIERS.map(t => `
+        <div class="sprite-cell">
+          <div class="sprite-label">${TIER_LABELS[t]}</div>
+          <div class="sprite-wrap">
+            <img loading="lazy" src="${imgUrl("current", u, t)}" alt="${u.id} ${t}" />
+            ${renderMiniPins(e.pins, t)}
+          </div>
+        </div>`).join("");
+
+    const notePreview = (e.note && e.note.trim())
+      ? e.note.trim()
+      : (pinCount > 0 ? e.pins.map((p, i) => `#${i+1}: ${p.text || (p.tags||[]).join(",")}`).join(" · ") : "");
+
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="unit-id" title="${u.id}">${u.id}</span>
+        <div class="spacer"></div>
+        ${pinBadge}${pfoBadge}${diffBadge}
+      </div>
+      <div class="card-sprites ${gridView === "compare" ? "compare-mode" : ""}">${spritesHtml}</div>
+      <div class="card-foot">
+        <button class="good ${e.status === "approved" ? "active" : ""}" data-act="approve">✓</button>
+        <button class="bad ${e.status === "flagged" ? "active" : ""}" data-act="flag">⚑</button>
+        <button data-act="inspect">🔍 Zoom &amp; Pin</button>
+        <span class="card-note-preview" title="${escapeHtml(notePreview)}">${escapeHtml(notePreview)}</span>
+      </div>
+    `;
+
+    card.querySelector(".card-sprites").addEventListener("click", () => openModal(idx));
+    card.querySelector('[data-act="inspect"]').addEventListener("click", () => openModal(idx));
+    card.querySelector('[data-act="approve"]').addEventListener("click", () => {
+      const entry = getEntry(u.id);
+      entry.status = entry.status === "approved" ? "unreviewed" : "approved";
+      scheduleSave();
+      applyFilters();
+    });
+    card.querySelector('[data-act="flag"]').addEventListener("click", () => {
+      const entry = getEntry(u.id);
+      entry.status = entry.status === "flagged" ? "unreviewed" : "flagged";
+      scheduleSave();
+      applyFilters();
+    });
+
+    frag.appendChild(card);
+  });
+
+  grid.appendChild(frag);
+}
+
+function renderMiniPins(pins, tier) {
+  if (!pins || !pins.length) return "";
+  return pins
+    .map((p, i) => ({ p, num: i + 1 }))
+    .filter(item => item.p.tier === tier)
+    .map(({ p, num }) =>
+      `<span class="mini-pin" style="left:${(p.x / 150) * 100}%;top:${(p.y / 150) * 100}%;">${num}</span>`
+    ).join("");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+/* Modal */
+function openModal(idx) {
+  if (idx < 0 || idx >= filtered.length) return;
+  modalIndex = idx;
+  draftPin = null;
+  document.getElementById("draftPinBox").style.display = "none";
+  document.getElementById("modalBackdrop").classList.add("open");
+  renderModal();
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("open");
+  modalIndex = -1;
+  draftPin = null;
+  applyFilters();
+}
+
+function currentUnit() {
+  return modalIndex >= 0 && modalIndex < filtered.length ? filtered[modalIndex] : null;
+}
+
+function renderModal() {
+  const u = currentUnit();
+  if (!u) return;
+  const e = getEntry(u.id);
+
+  document.getElementById("modalTitle").textContent = u.id;
+  document.getElementById("modalIdxBadge").textContent = `${modalIndex + 1} / ${filtered.length}`;
+  document.getElementById("modalPfoBadge").style.display = u.hasOverride ? "inline-block" : "none";
+  document.getElementById("modalApproveBtn").classList.toggle("active", e.status === "approved");
+  document.getElementById("modalFlagBtn").classList.toggle("active", e.status === "flagged");
+  document.getElementById("unitNoteInput").value = e.note || "";
+
+  const toggleBtn = document.getElementById("toggleBeforeBtn");
+  toggleBtn.textContent = modalShowOriginal ? "Showing: ORIGINAL (Before)" : "Showing: Current (After)";
+  toggleBtn.classList.toggle("bad", modalShowOriginal);
+
+  const stage = document.getElementById("tiersStage");
+  stage.innerHTML = "";
+  const tiersToShow = modalTierFocus === "all" ? TIERS : [modalTierFocus];
+  const pxSize = modalTierFocus === "all" ? modalZoomPx : Math.max(modalZoomPx, 450);
+  document.getElementById("zoomLabel").textContent = `${(pxSize / 150).toFixed(1)}×`;
+
+  tiersToShow.forEach(tier => {
+    const pane = document.createElement("div");
+    pane.className = "tier-pane";
+
+    const label = document.createElement("div");
+    label.className = "tier-pane-label";
+    label.textContent = `${TIER_LABELS[tier]} (${modalShowOriginal ? "ORIGINAL" : "CURRENT"})`;
+    pane.appendChild(label);
+
+    const box = document.createElement("div");
+    box.className = "canvas-box";
+    box.style.width = `${pxSize}px`;
+    box.style.height = `${pxSize}px`;
+
+    const img = document.createElement("img");
+    const kind = modalShowOriginal && u.hasOriginal ? "original" : "current";
+    img.src = imgUrl(kind, u, tier);
+    box.appendChild(img);
+
+    const coordEl = document.createElement("div");
+    coordEl.className = "crosshair-coord";
+    coordEl.textContent = "click to pin";
+    box.appendChild(coordEl);
+
+    box.addEventListener("mousemove", ev => {
+      const rect = box.getBoundingClientRect();
+      const x = Math.max(0, Math.min(149, Math.floor(((ev.clientX - rect.left) / rect.width) * 150)));
+      const y = Math.max(0, Math.min(149, Math.floor(((ev.clientY - rect.top) / rect.height) * 150)));
+      coordEl.textContent = `x=${x}, y=${y}`;
+    });
+
+    box.addEventListener("click", ev => {
+      if (ev.target.classList.contains("pin-marker")) return;
+      const rect = box.getBoundingClientRect();
+      const x = Math.max(0, Math.min(149, Math.floor(((ev.clientX - rect.left) / rect.width) * 150)));
+      const y = Math.max(0, Math.min(149, Math.floor(((ev.clientY - rect.top) / rect.height) * 150)));
+      startDraftPin(tier, x, y);
+    });
+
+    // Existing pins for this tier
+    (e.pins || []).forEach((pin, idx) => {
+      if (pin.tier !== tier) return;
+      const m = document.createElement("div");
+      m.className = "pin-marker";
+      m.textContent = String(idx + 1);
+      m.style.left = `${(pin.x / 150) * 100}%`;
+      m.style.top = `${(pin.y / 150) * 100}%`;
+      m.title = `#${idx + 1}: ${pin.text || (pin.tags || []).join(", ")}`;
+      box.appendChild(m);
+    });
+
+    // Draft pin preview
+    if (draftPin && draftPin.tier === tier) {
+      const dm = document.createElement("div");
+      dm.className = "pin-marker selected";
+      dm.textContent = "+";
+      dm.style.left = `${(draftPin.x / 150) * 100}%`;
+      dm.style.top = `${(draftPin.y / 150) * 100}%`;
+      box.appendChild(dm);
+    }
+
+    pane.appendChild(box);
+    stage.appendChild(pane);
+  });
+
+  renderPinList();
+}
+
+function startDraftPin(tier, x, y) {
+  draftPin = { tier, x, y, tags: new Set() };
+  const box = document.getElementById("draftPinBox");
+  box.style.display = "flex";
+  document.getElementById("draftPinCoord").textContent = `${TIER_LABELS[tier]} @ (${x}, ${y})`;
+
+  const chips = document.getElementById("draftTagChips");
+  chips.innerHTML = "";
+  QUICK_TAGS.forEach(tag => {
+    const c = document.createElement("span");
+    c.className = "chip";
+    c.textContent = tag;
+    c.addEventListener("click", () => {
+      if (draftPin.tags.has(tag)) draftPin.tags.delete(tag);
+      else draftPin.tags.add(tag);
+      c.classList.toggle("active");
+    });
+    chips.appendChild(c);
+  });
+
+  const inp = document.getElementById("draftPinInput");
+  inp.value = "";
+  renderModal();
+  setTimeout(() => inp.focus(), 10);
+}
+
+function commitDraftPin() {
+  const u = currentUnit();
+  if (!u || !draftPin) return;
+  const text = document.getElementById("draftPinInput").value.trim();
+  const tags = Array.from(draftPin.tags);
+  if (!text && tags.length === 0) {
+    showToast("Type a short note or pick a tag first");
+    return;
+  }
+  const e = getEntry(u.id);
+  e.pins.push({ tier: draftPin.tier, x: draftPin.x, y: draftPin.y, tags, text });
+  e.status = "flagged";
+  draftPin = null;
+  document.getElementById("draftPinBox").style.display = "none";
+  scheduleSave();
+  renderModal();
+  updateStats();
+}
+
+function renderPinList() {
+  const u = currentUnit();
+  if (!u) return;
+  const e = getEntry(u.id);
+  const pins = e.pins || [];
+  document.getElementById("pinCountLabel").textContent = String(pins.length);
+  const list = document.getElementById("pinList");
+  list.innerHTML = "";
+  if (!pins.length) {
+    list.innerHTML = `<div style="color:var(--muted);font-size:11px;">No pins yet. Click anywhere on a sprite to mark an issue.</div>`;
+    return;
+  }
+  pins.forEach((pin, idx) => {
+    const item = document.createElement("div");
+    item.className = "pin-item";
+    const tagsHtml = (pin.tags || []).map(t => `<span class="badge">${escapeHtml(t)}</span>`).join(" ");
+    item.innerHTML = `
+      <div class="pin-item-head">
+        <span class="pin-num">${idx + 1}</span>
+        <span class="pin-meta">${TIER_LABELS[pin.tier] || pin.tier} (${pin.x},${pin.y})</span>
+        <div class="spacer"></div>
+        <button data-del="${idx}" style="padding:1px 6px;font-size:10px;">✕</button>
+      </div>
+      ${tagsHtml ? `<div style="display:flex;gap:4px;flex-wrap:wrap;">${tagsHtml}</div>` : ""}
+      <div class="pin-text">${escapeHtml(pin.text)}</div>
+    `;
+    item.querySelector("[data-del]").addEventListener("click", () => {
+      e.pins.splice(idx, 1);
+      if (e.pins.length === 0 && !(e.note && e.note.trim()) && e.status === "flagged") {
+        e.status = "unreviewed";
+      }
+      scheduleSave();
+      renderModal();
+      updateStats();
+    });
+    list.appendChild(item);
+  });
+}
+
+/* Events */
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  applyFilters();
+});
+
+document.getElementById("statusFilters").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll("#statusFilters button").forEach(b => b.classList.toggle("active", b === btn));
+  applyFilters();
+});
+
+document.getElementById("viewModeGroup").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-view]");
+  if (!btn) return;
+  gridView = btn.dataset.view;
+  document.querySelectorAll("#viewModeGroup button").forEach(b => b.classList.toggle("active", b === btn));
+  renderGrid();
+});
+
+document.getElementById("factionSelect").addEventListener("change", e => {
+  activeFaction = e.target.value;
+  applyFilters();
+});
+
+document.getElementById("cardSizeRange").addEventListener("input", e => {
+  document.documentElement.style.setProperty("--card-min", `${e.target.value}px`);
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") closeModal();
+});
+document.getElementById("prevUnitBtn").addEventListener("click", () => {
+  if (modalIndex > 0) openModal(modalIndex - 1);
+});
+document.getElementById("nextUnitBtn").addEventListener("click", () => {
+  if (modalIndex < filtered.length - 1) openModal(modalIndex + 1);
+});
+
+document.getElementById("modalApproveBtn").addEventListener("click", () => {
+  const u = currentUnit();
+  if (!u) return;
+  getEntry(u.id).status = "approved";
+  scheduleSave();
+  updateStats();
+  if (modalIndex < filtered.length - 1) openModal(modalIndex + 1);
+  else renderModal();
+});
+
+document.getElementById("modalFlagBtn").addEventListener("click", () => {
+  const u = currentUnit();
+  if (!u) return;
+  const e = getEntry(u.id);
+  e.status = e.status === "flagged" ? "unreviewed" : "flagged";
+  scheduleSave();
+  renderModal();
+  updateStats();
+});
+
+document.getElementById("modalRerenderBtn").addEventListener("click", async () => {
+  const u = currentUnit();
+  if (!u) return;
+  const btn = document.getElementById("modalRerenderBtn");
+  btn.textContent = "Rendering...";
+  btn.disabled = true;
+  try {
+    const res = await fetch(`/api/rerender/${u.id}`, { method: "POST" });
+    const data = await res.json();
+    if (data.ok) {
+      u.v = data.v;
+      u.diffPct = data.diffPct;
+      renderModal();
+      showToast(`Re-rendered ${u.id}`);
+    } else {
+      showToast(`Render error: ${data.error}`);
+    }
+  } finally {
+    btn.textContent = "↻ Re-render";
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("toggleBeforeBtn").addEventListener("click", () => {
+  modalShowOriginal = !modalShowOriginal;
+  renderModal();
+});
+
+document.getElementById("modalTierFilter").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-tier]");
+  if (!btn) return;
+  modalTierFocus = btn.dataset.tier;
+  document.querySelectorAll("#modalTierFilter button").forEach(b => b.classList.toggle("active", b === btn));
+  renderModal();
+});
+
+document.getElementById("zoomRange").addEventListener("input", e => {
+  modalZoomPx = Number(e.target.value);
+  renderModal();
+});
+
+document.getElementById("savePinBtn").addEventListener("click", commitDraftPin);
+document.getElementById("cancelPinBtn").addEventListener("click", () => {
+  draftPin = null;
+  document.getElementById("draftPinBox").style.display = "none";
+  renderModal();
+});
+document.getElementById("draftPinInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); commitDraftPin(); }
+  if (e.key === "Escape") { e.stopPropagation(); document.getElementById("cancelPinBtn").click(); }
+});
+
+document.getElementById("unitNoteInput").addEventListener("input", e => {
+  const u = currentUnit();
+  if (!u) return;
+  const entry = getEntry(u.id);
+  entry.note = e.target.value;
+  if (entry.note.trim() && entry.status === "unreviewed") {
+    entry.status = "flagged";
+    document.getElementById("modalFlagBtn").classList.add("active");
+  } else if (!entry.note.trim() && (!entry.pins || entry.pins.length === 0) && entry.status === "flagged") {
+    entry.status = "unreviewed";
+    document.getElementById("modalFlagBtn").classList.remove("active");
+  }
+  scheduleSave();
+  updateStats();
+});
+
+document.getElementById("rerenderAllBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("rerenderAllBtn");
+  btn.textContent = "Rendering all...";
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/rerender_all", { method: "POST" });
+    const data = await res.json();
+    if (data.ok) {
+      const rRes = await fetch("/api/roster");
+      const rData = await rRes.json();
+      roster = rData.units || [];
+      applyFilters();
+      if (modalIndex >= 0) renderModal();
+      showToast("Re-rendered all units from latest C# harness!");
+    } else {
+      showToast(`Render error: ${data.error}`);
+    }
+  } finally {
+    btn.textContent = "↻ Re-render All";
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("clearFlaggedBtn").addEventListener("click", async () => {
+  const flaggedCount = Object.values(feedback.units || {}).filter(e =>
+    e && (e.status === "flagged" || (e.pins && e.pins.length > 0) || (e.note && e.note.trim()))
+  ).length;
+  if (!flaggedCount) {
+    showToast("No flagged units to clear.");
+    return;
+  }
+  if (!confirm(`Clear pins/notes on ${flaggedCount} flagged unit(s)? Approved units will stay approved.`)) return;
+  for (const [uid, entry] of Object.entries(feedback.units || {})) {
+    if (!entry) continue;
+    if (entry.status === "flagged" || (entry.pins && entry.pins.length > 0) || (entry.note && entry.note.trim())) {
+      if (entry.status === "approved") {
+        entry.pins = [];
+        entry.note = "";
+      } else {
+        delete feedback.units[uid];
+      }
+    }
+  }
+  await flushSave();
+  applyFilters();
+  if (modalIndex >= 0) renderModal();
+  showToast(`Cleared ${flaggedCount} flagged unit(s).`);
+});
+
+document.getElementById("resetFeedbackBtn").addEventListener("click", async () => {
+  if (!confirm("Reset ALL feedback (all pins, notes, flagged, and approved statuses)?")) return;
+  feedback = { version: 1, updatedAt: "", units: {} };
+  await flushSave();
+  applyFilters();
+  if (modalIndex >= 0) renderModal();
+  showToast("Reset all feedback.");
+});
+
+document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+  const flaggedIds = roster.filter(u => hasAnyFeedback(u.id)).map(u => u.id);
+  const msg = flaggedIds.length
+    ? `Please read art/unitforge/reviews/feedback.json and fix the ${flaggedIds.length} flagged unit(s): ${flaggedIds.join(", ")}.`
+    : `All reviewed units look good! Ready to re-bake into Godot.`;
+  try {
+    await navigator.clipboard.writeText(msg);
+    showToast(`Copied prompt (${flaggedIds.length} flagged unit${flaggedIds.length === 1 ? "" : "s"})!`);
+  } catch {
+    showToast(msg);
+  }
+});
+
+/* Keyboard shortcuts in modal */
+window.addEventListener("keydown", e => {
+  if (modalIndex < 0) return;
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  const typing = tag === "input" || tag === "textarea";
+  if (e.key === "Escape") {
+    if (draftPin) document.getElementById("cancelPinBtn").click();
+    else closeModal();
+    return;
+  }
+  if (typing) return;
+  if (e.key === "ArrowLeft" || e.key === "j") {
+    e.preventDefault();
+    if (modalIndex > 0) openModal(modalIndex - 1);
+  } else if (e.key === "ArrowRight" || e.key === "k") {
+    e.preventDefault();
+    if (modalIndex < filtered.length - 1) openModal(modalIndex + 1);
+  } else if (e.key === "a" || e.key === "A") {
+    e.preventDefault();
+    document.getElementById("modalApproveBtn").click();
+  } else if (e.key === "f" || e.key === "F") {
+    e.preventDefault();
+    document.getElementById("modalFlagBtn").click();
+  } else if (e.key === " ") {
+    e.preventDefault();
+    if (!modalShowOriginal) { modalShowOriginal = true; renderModal(); }
+  }
+});
+
+window.addEventListener("keyup", e => {
+  if (modalIndex < 0) return;
+  const tag = (document.activeElement?.tagName || "").toLowerCase();
+  if (tag === "input" || tag === "textarea") return;
+  if (e.key === " " && modalShowOriginal) {
+    modalShowOriginal = false;
+    renderModal();
+  }
+});
+
+async function init() {
+  const [rRes, fRes] = await Promise.all([fetch("/api/roster"), fetch("/api/feedback")]);
+  const rData = await rRes.json();
+  feedback = await fRes.json();
+  roster = rData.units || [];
+
+  const factions = Array.from(new Set(roster.map(u => u.faction))).sort();
+  const sel = document.getElementById("factionSelect");
+  factions.forEach(f => {
+    const opt = document.createElement("option");
+    opt.value = f;
+    opt.textContent = `Faction: ${f}`;
+    sel.appendChild(opt);
+  });
+
+  applyFilters();
+}
+
+init();
+</script>
+</body>
+</html>

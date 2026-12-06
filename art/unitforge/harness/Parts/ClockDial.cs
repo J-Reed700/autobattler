@@ -38,16 +38,45 @@ public sealed record ClockDial : IPart
 
     public MaterialSlot Hands { get; init; } = MaterialSlot.Gunmetal;
 
+    /// <summary>When true, horizontally centres the dial on <see cref="Symmetry.ChestFrame"/> rather than raw bone space.</summary>
+    public bool Centered { get; init; }
+
     public void Attach(UnitBuild u)
     {
-        Vector3 z = Vector3.Normalize(Facing), x = Vector3.Normalize(Vector3.Cross(Vector3.UnitY, z)), y = Vector3.Cross(z, x);
-        var place = new Matrix4x4(x.X, x.Y, x.Z, 0, y.X, y.Y, y.Z, 0, z.X, z.Y, z.Z, 0, Centre.X, Centre.Y, Centre.Z, 1);
-        Seat.Rigid(u, Cyl(Face, Radius, 0.014f, 20).Moved(Rot(90)), place);
-        Seat.Rigid(u, Shell(Rim, [V(Radius + 0.004f, -0.01f), V(Radius + 0.004f, 0.012f)], Radius * 0.22f, 360f, null, 90f, 20).Moved(Rot(-90)), place);
+        bool squareToCamera = Vector3.DistanceSquared(Facing, Vector3.UnitZ) < 1e-4f;
+        Matrix4x4 place;
+        if (Centered && u.Rig.Index.ContainsKey("upper_arm.L") && u.Rig.Index.ContainsKey("upper_arm.R"))
+        {
+            place = Symmetry.ChestFrame(u, Centre.Y, Centre.Z, Seat.Bone);
+        }
+        else if (squareToCamera)
+        {
+            place = ViewerFrame.On(u, Seat.Bone, Centre, behind: 0f);
+        }
+        else
+        {
+            Vector3 z = Vector3.Normalize(Facing), x = Vector3.Normalize(Vector3.Cross(Vector3.UnitY, z)), y = Vector3.Cross(z, x);
+            place = new Matrix4x4(x.X, x.Y, x.Z, 0, y.X, y.Y, y.Z, 0, z.X, z.Y, z.Z, 0, Centre.X, Centre.Y, Centre.Z, 1);
+        }
+        Seat.Rigid(u, Cyl(Rim, Radius + 0.022f, 0.018f, 32, bevel: 0.002f).Moved(Rot(90)), At(0, 0, -0.002f) * place);
+        Vector2[] faceDisc = Enumerable.Range(0, 32).Select(k => k * MathF.Tau / 32f)
+            .Select(a => V(Radius * MathF.Cos(a), Radius * MathF.Sin(a))).ToArray();
+        Seat.Rigid(u, Shape.Inlay(Face, faceDisc, 0.004f), At(0, 0, 0.011f) * place);
         if (Ticks) Quarters(u, place);
-        if (Hour is { } hour) Seat.Rigid(u, Hand(0.55f, 0.16f), Turned(hour) * place);
-        Seat.Rigid(u, Hand(0.85f, 0.13f), Turned(Minute) * place);
-        Seat.Rigid(u, Cyl(Rim, Radius * Hub, 0.02f, 8).Moved(Rot(90)), place);
+        float hw = MathF.Max(0.011f, Radius * 0.085f), tw = hw * 0.84f;
+        if (Hour is { } hour)
+        {
+            Seat.Rigid(u, Needles
+                ? Shape.Inlay(Hands, [V(-hw, 0f), V(hw, 0f), V(tw, Radius * 0.54f), V(-tw, Radius * 0.54f)], 0.004f)
+                : Clockwork.Hand(Hands, Radius * 0.55f, Radius * 0.16f, 0.008f),
+                At(0, 0, 0.015f) * Matrix4x4.CreateRotationZ(-hour * MathF.PI / 180f) * place);
+        }
+        Seat.Rigid(u, Needles
+            ? Shape.Inlay(Hands, [V(-hw, 0f), V(hw, 0f), V(tw, Radius * 0.72f), V(-tw, Radius * 0.72f)], 0.004f)
+            : Clockwork.Hand(Hands, Radius * 0.85f, Radius * 0.13f, 0.008f),
+            At(0, 0, 0.015f) * Matrix4x4.CreateRotationZ(-Minute * MathF.PI / 180f) * place);
+        Seat.Rigid(u, Cyl(Rim, MathF.Max(0.018f, Radius * Hub), 0.008f, 12, bevel: 0.002f).Moved(Rot(90)),
+            At(0, 0, 0.018f) * place);
     }
 
     /// <summary>The four quarter ticks inside the rim.</summary>

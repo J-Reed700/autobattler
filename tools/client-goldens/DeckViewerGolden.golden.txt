@@ -664,33 +664,33 @@ resource StyleBoxFlat#8541ba45be15f140
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#2128f4bec0f4a646
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #a0e2f2363bba2854}
-resource Image#09a98d90c0d7dcfd
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #4962d1b47cf3b0a2}
-resource ImageTexture#40e7603fe1c99974
-  image = Image#09a98d90c0d7dcfd
-resource ImageTexture#edb5f48094d97960
-  image = Image#2128f4bec0f4a646
-  metadata/pixelforge_strip = ImageTexture#40e7603fe1c99974
-resource Image#a881f563fb08e989
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ae4c56264fd26832}
-resource Image#3987d317f5ae05de
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #00d4b7114569a7d9}
-resource ImageTexture#26690887fa8fa236
-  image = Image#3987d317f5ae05de
-resource ImageTexture#f311802473ec3ec8
-  image = Image#a881f563fb08e989
-  metadata/pixelforge_strip = ImageTexture#26690887fa8fa236
-resource Image#5bfda2c609de4f6d
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #935f52784a56806d}
-resource Image#1e93f44998597fe1
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b07c5f2e4e04c52c}
-resource ImageTexture#79d58518c63dd957
-  image = Image#1e93f44998597fe1
-resource ImageTexture#493d1e4c07939201
-  image = Image#5bfda2c609de4f6d
-  metadata/pixelforge_strip = ImageTexture#79d58518c63dd957
+resource Image#0cc6f8ab165d4b62
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #774f027b7175cbd2}
+resource Image#667ccea97a7fe187
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d5f661cae56527dc}
+resource ImageTexture#232c70584ada3a13
+  image = Image#667ccea97a7fe187
+resource ImageTexture#ce48e2f13dff6f17
+  image = Image#0cc6f8ab165d4b62
+  metadata/pixelforge_strip = ImageTexture#232c70584ada3a13
+resource Image#459058c2d1f5a707
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0e576c525b4c7dfe}
+resource Image#95b201a9a3b2ab81
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d6452bc53099316f}
+resource ImageTexture#9af2f658e5fa174e
+  image = Image#95b201a9a3b2ab81
+resource ImageTexture#a76805641ff65ed2
+  image = Image#459058c2d1f5a707
+  metadata/pixelforge_strip = ImageTexture#9af2f658e5fa174e
+resource Image#30c918608c194ac3
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #74c95db20c1c73b3}
+resource Image#1b6c6d4247884891
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d179ede9ddd5b0e1}
+resource ImageTexture#ab56d741dff684a5
+  image = Image#1b6c6d4247884891
+resource ImageTexture#6e48e1787d5903ed
+  image = Image#30c918608c194ac3
+  metadata/pixelforge_strip = ImageTexture#ab56d741dff684a5
 resource StyleBoxFlat#8b7077f47f9afd90
   content_margin_left = 0.0000
   content_margin_top = 0.0000
@@ -722,28 +722,28 @@ resource Image#7424c22860e94b49
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
 resource ImageTexture#4317512428274764
   image = Image#7424c22860e94b49
-resource Image#b4031908b9cf3add
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #a21c68e87158f1d5}
-resource Image#34bdb44283161888
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #36f43ce98f824715}
-resource ImageTexture#acf659954292e2a8
-  image = Image#34bdb44283161888
-resource ImageTexture#6c2ee311be019377
-  image = Image#b4031908b9cf3add
-  metadata/pixelforge_strip = ImageTexture#acf659954292e2a8
+resource Image#bfe63f7a808618bd
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #d385e3b58ce29416}
+resource Image#bfaa3e6ca4405c65
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bbba58a818de3eab}
+resource ImageTexture#a05106a9f683987a
+  image = Image#bfaa3e6ca4405c65
+resource ImageTexture#bf2c850ae2ae1e8f
+  image = Image#bfe63f7a808618bd
+  metadata/pixelforge_strip = ImageTexture#a05106a9f683987a
 resource Image#511812ca352a9163
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #22ccbb3d4d56767b}
 resource ImageTexture#1ccdd07ec6a24490
   image = Image#511812ca352a9163
-resource Image#3ff4a63dbfb18a21
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #9e42a9d524372a34}
-resource Image#cad8565a3d0977c6
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #5d79d00ef8a1ceb4}
-resource ImageTexture#e5e5f98bd3030fc6
-  image = Image#cad8565a3d0977c6
-resource ImageTexture#5fcec2b90b22e3d7
-  image = Image#3ff4a63dbfb18a21
-  metadata/pixelforge_strip = ImageTexture#e5e5f98bd3030fc6
+resource Image#f98bc9b9f78290c9
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0e3a1964e49c1a49}
+resource Image#2e3e40fdb1dd6197
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b18d78d1c45abdd6}
+resource ImageTexture#ba77cb7552c2b001
+  image = Image#2e3e40fdb1dd6197
+resource ImageTexture#49d11c0c9e87bb4c
+  image = Image#f98bc9b9f78290c9
+  metadata/pixelforge_strip = ImageTexture#ba77cb7552c2b001
 resource ShaderMaterial#0cc23c589bfc543b
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -760,15 +760,15 @@ resource Image#8667a22193e9c4a9
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #1648cd398b3d4e61}
 resource ImageTexture#33fb729a391ec571
   image = Image#8667a22193e9c4a9
-resource Image#b15ebf75f036ff07
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #35cb19f880fa6b95}
-resource Image#a9dde60ec6c60d1c
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #49c2159f995aeeac}
-resource ImageTexture#70bac62849c1d291
-  image = Image#a9dde60ec6c60d1c
-resource ImageTexture#806b4f1e58e5b1f3
-  image = Image#b15ebf75f036ff07
-  metadata/pixelforge_strip = ImageTexture#70bac62849c1d291
+resource Image#80b87bbc42a8278a
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #400c21afcba9bdfe}
+resource Image#53dbfca2b106e2fa
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #79fc1f783cd21313}
+resource ImageTexture#a9216b9953669c4d
+  image = Image#53dbfca2b106e2fa
+resource ImageTexture#8490b4bf2cc7d73f
+  image = Image#80b87bbc42a8278a
+  metadata/pixelforge_strip = ImageTexture#a9216b9953669c4d
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -1479,7 +1479,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1676,7 +1676,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1873,7 +1873,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -2070,7 +2070,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[3]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -2267,7 +2267,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#493d1e4c07939201
+  texture = ImageTexture#6e48e1787d5903ed
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -2605,7 +2605,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6c2ee311be019377
+  texture = ImageTexture#bf2c850ae2ae1e8f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -2943,7 +2943,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5fcec2b90b22e3d7
+  texture = ImageTexture#49d11c0c9e87bb4c
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -3545,7 +3545,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#806b4f1e58e5b1f3
+  texture = ImageTexture#8490b4bf2cc7d73f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -3630,13 +3630,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "NO GEAR MOUNTED"
--- checkpoint 5 at frame 6: #bd9209d9cb8a2936 over 305 blocks
+-- checkpoint 5 at frame 6: #7758d7c90a84b235 over 305 blocks
 == checkpoint 6 at frame 7: a click on the backdrop beside the drawer, which the drawer swallows
--- checkpoint 7 at frame 8: #1044e18593dd5196 over 305 blocks
+-- checkpoint 7 at frame 8: #ece85e06c377e915 over 305 blocks
 event unhandled input: WheelDown release at (720.0000, 511.5000)
--- checkpoint 8 at frame 9: #072d2b2cb1a790bb over 305 blocks
+-- checkpoint 8 at frame 9: #3ed8def2ce2c417e over 305 blocks
 event unhandled input: WheelDown release at (720.0000, 511.5000)
--- checkpoint 9 at frame 10: #2e25eeb27a68bb6c over 305 blocks
+-- checkpoint 9 at frame 10: #ddbbc398fe257058 over 305 blocks
 event unhandled input: WheelDown release at (720.0000, 511.5000)
 == checkpoint 10 at frame 11: the deck three notches down
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ ScrollContainer visible
@@ -3655,11 +3655,11 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
--- checkpoint 11 at frame 12: #08c4442a75545ef5 over 305 blocks
+-- checkpoint 11 at frame 12: #a05f3d5662d23def over 305 blocks
 event unhandled input: WheelUp release at (720.0000, 511.5000)
--- checkpoint 12 at frame 13: #9418db16fd02aaac over 305 blocks
+-- checkpoint 12 at frame 13: #3e468167a583a04b over 305 blocks
 event unhandled input: WheelUp release at (720.0000, 511.5000)
--- checkpoint 13 at frame 14: #bd9209d9cb8a2936 over 305 blocks
+-- checkpoint 13 at frame 14: #7758d7c90a84b235 over 305 blocks
 event unhandled input: WheelUp release at (720.0000, 511.5000)
 == checkpoint 14 at frame 15: and back up
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ ScrollContainer visible
@@ -3677,7 +3677,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
--- checkpoint 15 at frame 16: #6f2bb6282102d3b1 over 305 blocks
+-- checkpoint 15 at frame 16: #fbfbbf17c2cc1c5d over 305 blocks
 == checkpoint 16 at frame 17: the units filter
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[0]~ Button visible
   position = (0.0000, 0.0000)
@@ -4685,7 +4685,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6c2ee311be019377
+  texture = ImageTexture#bf2c850ae2ae1e8f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[5]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -4882,7 +4882,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#806b4f1e58e5b1f3
+  texture = ImageTexture#8490b4bf2cc7d73f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -5064,7 +5064,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 17 at frame 18: #0ebc9d3bd20a8268 over 217 blocks
+-- checkpoint 17 at frame 18: #83a56330bf828eb3 over 217 blocks
 == checkpoint 18 at frame 19: the banners filter
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[1]~ Button visible
   position = (94.0000, 0.0000)
@@ -5227,7 +5227,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5fcec2b90b22e3d7
+  texture = ImageTexture#49d11c0c9e87bb4c
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -5440,7 +5440,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 19 at frame 20: #99cbc49e5ca0822f over 89 blocks
+-- checkpoint 19 at frame 20: #e754224db2673bac over 89 blocks
 == checkpoint 20 at frame 21: the orders filter
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[2]~ Button visible
   position = (196.0000, 0.0000)
@@ -6425,7 +6425,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -6622,7 +6622,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -6819,7 +6819,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -7016,7 +7016,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[3]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -7213,7 +7213,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#493d1e4c07939201
+  texture = ImageTexture#6e48e1787d5903ed
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -7551,7 +7551,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6c2ee311be019377
+  texture = ImageTexture#bf2c850ae2ae1e8f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -7889,7 +7889,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5fcec2b90b22e3d7
+  texture = ImageTexture#49d11c0c9e87bb4c
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -8491,7 +8491,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#806b4f1e58e5b1f3
+  texture = ImageTexture#8490b4bf2cc7d73f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -8576,9 +8576,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "NO GEAR MOUNTED"
--- checkpoint 27 at frame 28: #ec15c5b046d12a1a over 305 blocks
+-- checkpoint 27 at frame 28: #5a272440dcf5f1c9 over 305 blocks
 == checkpoint 28 at frame 29: the deck tab again, which changes nothing
--- checkpoint 29 at frame 30: #84fe6a4071778584 over 305 blocks
+-- checkpoint 29 at frame 30: #3e3a0101b76f8fa0 over 305 blocks
 == checkpoint 30 at frame 31: the armory tab: a bare commander, three modules and eight deployables
 resource StyleBoxFlat#e88f6a148b54ab13
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -8593,15 +8593,15 @@ resource StyleBoxFlat#e88f6a148b54ab13
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#166af1fc67864818
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #7dcdce9ebb4633cb}
-resource Image#63ef75e6967be47c
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a5b09680784336a1}
-resource ImageTexture#77e5d35b146931a3
-  image = Image#63ef75e6967be47c
-resource ImageTexture#c93466a112ba6031
-  image = Image#166af1fc67864818
-  metadata/pixelforge_strip = ImageTexture#77e5d35b146931a3
+resource Image#c848fa3717691845
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #791c0f340b690245}
+resource Image#5572ed9f2bf735f7
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #1d445d910f87de8e}
+resource ImageTexture#a330852cfd0ec762
+  image = Image#5572ed9f2bf735f7
+resource ImageTexture#02d04aeef62ef8a4
+  image = Image#c848fa3717691845
+  metadata/pixelforge_strip = ImageTexture#a330852cfd0ec762
 resource FontVariation#c9193cea38ef198b
   base_font = FontFile#6de7ce31a81cb51f
   spacing_glyph = 1
@@ -8869,7 +8869,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size = (58.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
-  texture = ImageTexture#c93466a112ba6031
+  texture = ImageTexture#02d04aeef62ef8a4
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -10254,7 +10254,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 31 at frame 32: #5ca158055aa81ecb over 195 blocks
+-- checkpoint 31 at frame 32: #f26d03b86f6d6458 over 195 blocks
 == checkpoint 32 at frame 33: the first module armed: the commander and every deployable offer it a slot
 resource StyleBoxFlat#0db80561232e76d5
   content_margin_left = 14.0000
@@ -11794,7 +11794,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 33 at frame 34: #65e3657482590f71 over 200 blocks
+-- checkpoint 33 at frame 34: #45fb2ad4d78ddb6a over 200 blocks
 == checkpoint 34 at frame 35: the second module armed instead
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (136.0000, 6.0000)
@@ -12168,7 +12168,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~
--- checkpoint 35 at frame 36: #5e1474db00ea9973 over 200 blocks
+-- checkpoint 35 at frame 36: #7a593a3c87e338f8 over 200 blocks
 == checkpoint 36 at frame 37: put down from its own card
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -13450,7 +13450,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~
--- checkpoint 37 at frame 38: #e6fe01b60bec2f72 over 195 blocks
+-- checkpoint 37 at frame 38: #1fbac4928ceec3d3 over 195 blocks
 == checkpoint 38 at frame 39: the first module armed again
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -14895,7 +14895,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 39 at frame 40: #2672cb07c9f906c2 over 200 blocks
+-- checkpoint 39 at frame 40: #553e0fb28ac10342 over 200 blocks
 == checkpoint 40 at frame 41: put down from the banner
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -16177,7 +16177,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~
--- checkpoint 41 at frame 42: #d984d25e254857ca over 195 blocks
+-- checkpoint 41 at frame 42: #e7c3d6b3eb3eedbf over 195 blocks
 == checkpoint 42 at frame 43: the third module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -17622,7 +17622,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 43 at frame 44: #064fb3309b7e7802 over 200 blocks
+-- checkpoint 43 at frame 44: #0b86a7b8ceffa3e0 over 200 blocks
 == checkpoint 44 at frame 45: the deck tab, armed: every unit and banner tile offers a slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -17955,7 +17955,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -18171,7 +18171,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -18387,7 +18387,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -18603,7 +18603,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[3]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -18819,7 +18819,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#493d1e4c07939201
+  texture = ImageTexture#6e48e1787d5903ed
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -19176,7 +19176,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6c2ee311be019377
+  texture = ImageTexture#bf2c850ae2ae1e8f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -19533,7 +19533,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5fcec2b90b22e3d7
+  texture = ImageTexture#49d11c0c9e87bb4c
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -20154,7 +20154,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#806b4f1e58e5b1f3
+  texture = ImageTexture#8490b4bf2cc7d73f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -20389,7 +20389,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~/[0]~
--- checkpoint 45 at frame 46: #3caa82c3e5b22aae over 317 blocks
+-- checkpoint 45 at frame 46: #08cf209246edfcb3 over 317 blocks
 event CloseRequested()
 == checkpoint 46 at frame 47: closed by its button while armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -20410,7 +20410,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 == checkpoint 48 at frame 49: the first tile's free slot in view
--- checkpoint 49 at frame 50: #dd40c4e4b1344ff8 over 317 blocks
+-- checkpoint 49 at frame 50: #f17a16922ef0a974 over 317 blocks
 event EquipItemOnCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 50 at frame 51: the armed module mounted on the first card from its tile
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -21135,7 +21135,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~/[0]~
--- checkpoint 51 at frame 52: #b62888bde3b93f17 over 306 blocks
+-- checkpoint 51 at frame 52: #018fe72e17592fda over 306 blocks
 == checkpoint 52 at frame 53: the armory tab: the first card's row carries the module
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -21316,7 +21316,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size = (58.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
-  texture = ImageTexture#c93466a112ba6031
+  texture = ImageTexture#02d04aeef62ef8a4
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -22591,7 +22591,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 53 at frame 54: #3fef55c6017febf1 over 184 blocks
+-- checkpoint 53 at frame 54: #1f7ff9ecca74f64b over 184 blocks
 == checkpoint 54 at frame 55: the first module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -23914,7 +23914,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 55 at frame 56: #bb63bd0574a6cc8c over 190 blocks
+-- checkpoint 55 at frame 56: #d51cfcb8a750c91a over 190 blocks
 event EquipItemOnCommanderRequested(item_vampiric_fang)
 == checkpoint 56 at frame 57: mounted on the commander
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -24993,7 +24993,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~
--- checkpoint 57 at frame 58: #132384df988adf7c over 173 blocks
+-- checkpoint 57 at frame 58: #a9f578ec8d5da88a over 173 blocks
 == checkpoint 58 at frame 59: the last module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -26194,7 +26194,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 59 at frame 60: #668de9aa092c43d1 over 180 blocks
+-- checkpoint 59 at frame 60: #748fe2f3a3d4d949 over 180 blocks
 event EquipItemOnCommanderRequested(item_phase_cloak)
 == checkpoint 60 at frame 61: the commander's second slot filled, and the stash empty
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -27170,7 +27170,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~
 == checkpoint 61 at frame 62: the first card's mounted module in view
--- checkpoint 62 at frame 63: #0d2c8bdb389c30ed over 165 blocks
+-- checkpoint 62 at frame 63: #b9b0c2ff8285f5f6 over 165 blocks
 event UnequipItemFromCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 63 at frame 64: the first card's module taken off from its row, back in the stash
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -27478,7 +27478,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
--- checkpoint 64 at frame 65: #40d52e3a5ceba35f over 174 blocks
+-- checkpoint 64 at frame 65: #f2a4d4e8dac48c2b over 174 blocks
 == checkpoint 65 at frame 66: armed with the commander full: only the deployables offer a slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -28660,7 +28660,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 == checkpoint 66 at frame 67: the first row's free slot in view
--- checkpoint 67 at frame 68: #0b734fb51ee07eb6 over 179 blocks
+-- checkpoint 67 at frame 68: #29d64a4323b70408 over 179 blocks
 event EquipItemOnCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 68 at frame 69: mounted on the first card from its row
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -29635,7 +29635,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 69 at frame 70: the commander's modules in view
--- checkpoint 70 at frame 71: #423324c13dd3b303 over 165 blocks
+-- checkpoint 70 at frame 71: #35974d341730ece6 over 165 blocks
 event UnequipItemFromCommanderRequested(item_vampiric_fang)
 == checkpoint 71 at frame 72: the commander's first module taken off
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -29868,7 +29868,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/v_separation = 10
   columns = 2
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[1]~
--- checkpoint 72 at frame 73: #9df2f92292024796 over 173 blocks
+-- checkpoint 72 at frame 73: #0d5682f5a807a39b over 173 blocks
 == checkpoint 73 at frame 74: that module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -31070,7 +31070,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 == checkpoint 74 at frame 75: the first row's last free slot in view
--- checkpoint 75 at frame 76: #fa1966d0d0a707da over 180 blocks
+-- checkpoint 75 at frame 76: #b35b4f6d507cdb5c over 180 blocks
 event EquipItemOnCardRequested(1, item_vampiric_fang)
 == checkpoint 76 at frame 77: the first card's second slot filled from its row
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -32046,7 +32046,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 77 at frame 78: the commander's last module in view
--- checkpoint 78 at frame 79: #90c6e199284c0b99 over 165 blocks
+-- checkpoint 78 at frame 79: #cf6ce55a1cdfcf70 over 165 blocks
 event UnequipItemFromCommanderRequested(item_phase_cloak)
 == checkpoint 79 at frame 80: the commander's last module taken off: the commander is bare
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -32275,7 +32275,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 10
   columns = 2
--- checkpoint 80 at frame 81: #bfcad34c32e8360d over 174 blocks
+-- checkpoint 80 at frame 81: #8c213d940c46b208 over 174 blocks
 == checkpoint 81 at frame 82: armed with the first card full: its row offers no slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -33456,7 +33456,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 82 at frame 83: #246149172e5da5dc over 179 blocks
+-- checkpoint 82 at frame 83: #4f0c43445ac1b1ac over 179 blocks
 == checkpoint 83 at frame 84: the deck tab, armed: the full first card's tile offers no slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -33789,7 +33789,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -34025,7 +34025,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -34241,7 +34241,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -34457,7 +34457,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[3]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -34673,7 +34673,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#493d1e4c07939201
+  texture = ImageTexture#6e48e1787d5903ed
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -35030,7 +35030,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6c2ee311be019377
+  texture = ImageTexture#bf2c850ae2ae1e8f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -35387,7 +35387,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5fcec2b90b22e3d7
+  texture = ImageTexture#49d11c0c9e87bb4c
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -36008,7 +36008,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#806b4f1e58e5b1f3
+  texture = ImageTexture#8490b4bf2cc7d73f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -36223,7 +36223,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~/[0]~
 == checkpoint 84 at frame 85: the first tile's modules in view
--- checkpoint 85 at frame 86: #3b76f56f0757de66 over 318 blocks
+-- checkpoint 85 at frame 86: #f06c77da05bd8f18 over 318 blocks
 event UnequipItemFromCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 86 at frame 87: a module taken off the first card from its tile: still armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -36705,7 +36705,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#a9e1ce9a06cafd20
 == checkpoint 87 at frame 88: the first tile's freed slot in view
--- checkpoint 88 at frame 89: #c875d7e8cc07b3c3 over 318 blocks
+-- checkpoint 88 at frame 89: #3ea8ee05cfb4e1ab over 318 blocks
 event EquipItemOnCardRequested(1, item_phase_cloak)
 == checkpoint 89 at frame 90: the armed module mounted on the first card from its tile
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -37545,7 +37545,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~/[0]~
--- checkpoint 90 at frame 91: #1bffa24a3f17e726 over 307 blocks
+-- checkpoint 90 at frame 91: #d23e418e6897505c over 307 blocks
 == checkpoint 91 at frame 92: the wardrobe tab: three trophies unlocked, none worn
 resource StyleBoxFlat#cef48edbf4721ca9
   content_margin_left = 14.0000
@@ -41386,7 +41386,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size = (58.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
-  texture = ImageTexture#c93466a112ba6031
+  texture = ImageTexture#02d04aeef62ef8a4
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -42474,7 +42474,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "OPEN SLOTS"
--- checkpoint 114 at frame 115: #735e100a81d45b8b over 174 blocks
+-- checkpoint 114 at frame 115: #63d1d635865c75ae over 174 blocks
 == checkpoint 115 at frame 116: made: the empty relics tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -43329,7 +43329,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -43565,7 +43565,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#edb5f48094d97960
+  texture = ImageTexture#ce48e2f13dff6f17
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -43831,7 +43831,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -44028,7 +44028,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f311802473ec3ec8
+  texture = ImageTexture#a76805641ff65ed2
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[3]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -44225,7 +44225,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#493d1e4c07939201
+  texture = ImageTexture#6e48e1787d5903ed
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -44563,7 +44563,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6c2ee311be019377
+  texture = ImageTexture#bf2c850ae2ae1e8f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -44901,7 +44901,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5fcec2b90b22e3d7
+  texture = ImageTexture#49d11c0c9e87bb4c
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -45503,7 +45503,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#806b4f1e58e5b1f3
+  texture = ImageTexture#8490b4bf2cc7d73f
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -46029,7 +46029,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[7]~
--- checkpoint 120 at frame 121: #6553ef4b0e089604 over 307 blocks
+-- checkpoint 120 at frame 121: #94b7b1d20134ecf9 over 307 blocks
 == checkpoint 121 at frame 122: made: both copies on the armory tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -46210,7 +46210,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size = (58.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
-  texture = ImageTexture#c93466a112ba6031
+  texture = ImageTexture#02d04aeef62ef8a4
   expand_mode = 1
   stretch_mode = 5
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -47506,7 +47506,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 122 at frame 123: #0c2a48177e0708de over 185 blocks
+-- checkpoint 122 at frame 123: #e052078831a2af15 over 185 blocks
 == checkpoint 123 at frame 124: made: the second copy armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -48999,7 +48999,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 125 at frame 126: opened on the run again, still armed
--- checkpoint 126 at frame 127: #1836f8181ca789c0 over 179 blocks
+-- checkpoint 126 at frame 127: #ba78b5684781cd3b over 179 blocks
 event CloseRequested()
 == checkpoint 127 at frame 128: closed by its button
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -49130,7 +49130,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
--- checkpoint 130 at frame 131: #0dc125b7e9dd6946 over 179 blocks
+-- checkpoint 130 at frame 131: #44bbc3263c263225 over 179 blocks
 event EquipItemOnCommanderRequested(item_bulwark_exoskeleton)
 == checkpoint 131 at frame 132: the armed module mounted on the commander in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -50105,7 +50105,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 event CloseRequested()
--- checkpoint 132 at frame 133: #2c899dfcb75f19a3 over 165 blocks
+-- checkpoint 132 at frame 133: #96b74b6fed694406 over 165 blocks
 event unhandled input: "Escape"
 == checkpoint 133 at frame 134: closed by Escape in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden

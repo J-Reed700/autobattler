@@ -63,7 +63,7 @@ public static partial class Designs
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.52f, -0.84f, 0.06f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.82f, -0.05f, 0.52f));
         Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.58f, -0.80f, 0.02f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.18f, -0.45f, 0.86f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.42f, -0.42f, 0.80f));
     }
 
     private static Greathelm TemplarHelm => new()
@@ -95,7 +95,7 @@ public static partial class Designs
 
     private static void SheathedSword(UnitBuild u)
     {
-        Matrix4x4 fist = Hands.Grip(u, "hand.L", new Vector3(0.24f, 0.84f, 0.48f));
+        Matrix4x4 fist = Hands.Grip(u, "hand.L", new Vector3(-0.18f, 0.92f, 0.34f));
         u.Rigid("hand.L", Tube(MaterialSlot.Hide, [new(0f, -0.08f, 0f), new(0f, 0.08f, 0f)], 0.016f, 7), fist);
         u.Rigid("hand.L", Cyl(MaterialSlot.Trim, 0.028f, 0.022f, 12).Moved(Rot(90f)), At(0f, 0.105f, 0f) * fist);
         u.Rigid("hand.L", Box(MaterialSlot.Trim, 0.18f, 0.024f, 0.028f, 0.006f), At(0f, -0.09f, 0f) * fist);

@@ -24,30 +24,36 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, SurfaceStyle.Metal(Rgb.FromHex("#b4c0c4")))
             .Style(MaterialSlot.Trim, TwoTone.Of("#dfb250", 0.08f, 0.04f))
             .Scaled(tier.Size());
-        Limbs.Aim(u, "upper_arm.L", new Vector3(0.6f, -0.45f, 0.66f));
-        Limbs.Aim(u, "forearm.L", new Vector3(0.1f, 1f, 0.12f));
         ChestSquare.Level(u);
-        TokenStance.Square(u);
-        Limbs.Reach(u, ".R", Limbs.Head(u, "upper_arm.R") + new Vector3(-0.15f, -0.47f, 0.04f),
-            new Vector3(-0.3f, 0f, -1f));
+        AlignChest(u);
+        TokenStance.Square(u, headOn: true);
+        Limbs.Aim(u, "upper_arm.L", new Vector3(0.78f, -0.50f, 0.32f));
+        Limbs.Aim(u, "forearm.L", new Vector3(0.28f, 0.92f, 0.22f));
+        Limbs.Reach(u, ".R", Limbs.Head(u, "upper_arm.R") + new Vector3(-0.22f, -0.47f, 0.08f),
+            new Vector3(-0.4f, 0f, -1f));
         Hands.Curl(u, "hand.R", 80f);
         u.Paint(MaterialSlot.Gunmetal, ["shin.L", "shin.R", "foot.L", "foot.R", "toe.L", "toe.R"]);
-        u.Paint(MaterialSlot.Armor, Hands.Of("hand.L"));
+        u.Paint(MaterialSlot.Plate, Hands.Of("hand.L"));
         bool elite = tier >= Tier.Elite, king = tier == Tier.Champion;
         u.With(new DeepCowl { Tail = king ? 0f : 1f }, Faces.Executioner(),
-            new CyberArm { Mass = elite ? 1.2f : 1f, Fist = MaterialSlot.Trim },
+            new CyberArm { Mass = elite ? 1.2f : 1f, Fist = MaterialSlot.Plate },
             new Tabard
             {
                 Cloth = MaterialSlot.Hide, Trim = MaterialSlot.Cloth, Belt = MaterialSlot.Gunmetal,
                 Top = 1.05f, Hem = 0.5f, Sweep = 80f,
             },
-            new CrossedStraps { Plates = elite ? MaterialSlot.Armor : null }, Cleaver(tier));
+            new CrossedStraps
+            {
+                Centered = true, Standoff = 0.024f, Girth = 1.26f, Width = 0.96f,
+                Plates = elite ? MaterialSlot.Armor : null,
+            }, Cleaver(tier));
         if (elite)
         {
             u.With(new ClockDial
             {
-                Seat = Seat.On("spine.002"), Centre = new Vector3(0, 1.17f, 0.17f), Radius = 0.08f,
-                Ticks = false, Hour = null, Needles = true, Face = MaterialSlot.Armor,
+                Seat = Seat.On("spine.002"), Centre = new Vector3(0, 1.15f, 0.17f), Facing = Vector3.UnitZ,
+                Radius = 0.08f, Ticks = false, Hour = null, Needles = true, Face = MaterialSlot.Armor,
+                Centered = true,
             });
         }
         if (king) u.With(new HandDiadem { Count = 5, Length = 0.14f });

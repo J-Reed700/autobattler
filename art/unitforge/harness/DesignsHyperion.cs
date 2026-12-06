@@ -25,7 +25,7 @@ public static partial class Designs
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Hide, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Paint(MaterialSlot.Armor, "thigh.L", "thigh.R")
+            .Paint(MaterialSlot.Armor, "hips", "thigh.L", "thigh.R")
             .Bones(1.3f * girth, 1f, "spine.001", "spine.002", "spine.003")
             .Bones(1.16f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.25f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
@@ -82,7 +82,7 @@ public static partial class Designs
                 Radii = new(veteran ? 0.078f : 0.07f, veteran ? 0.064f : 0.058f),
                 Plate = MaterialSlot.Armor, Rim = MaterialSlot.Gold },
             new BoxTassets { Plate = MaterialSlot.Armor, Edge = MaterialSlot.Gold, Belt = MaterialSlot.Gunmetal,
-                Lames = veteran ? 2 : 1 },
+                Lames = 1, Width = 0.84f, Offset = 0.014f },
             new Greaves { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gold, Knee = MaterialSlot.Gold,
                 Pointed = true, Sabatons = veteran ? 1.32f : 1.08f },
             HyperionFlail(veteran, champion));

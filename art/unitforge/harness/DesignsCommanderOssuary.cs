@@ -40,9 +40,9 @@ public static partial class Designs
             new CoralCrown { Height = king ? 0.32f : 0.10f, Thickness = king ? 0.023f : 0.017f, Branched = king,
                 Band = MaterialSlot.Armor, Tip = king ? MaterialSlot.Energy : null, BrowY = 1.79f },
             new AnemoneMantle { Girth = elite ? 1.24f : 0.9f, Reach = king ? 1.18f : elite ? 1.08f : 0.85f },
-            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Armor, Keel = null,
-                Plackart = elite ? MaterialSlot.Plate : null },
-            new ScallopedSkirt { Hem = elite ? 0.25f : 0.32f, Apron = 0.62f,
+            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, Keel = null,
+                Plackart = elite ? MaterialSlot.Armor : null },
+            new ScallopedSkirt { Hem = elite ? 0.25f : 0.32f, Apron = 0.50f,
                 Flare = king ? 1.48f : elite ? 1.32f : 1.16f, Buckle = MaterialSlot.Plate },
             new LimbPlate { Bone = "forearm.L", Span = new(0.15f, 0.85f), Radii = new(0.056f, 0.044f),
                 Plate = MaterialSlot.Plate, Rim = MaterialSlot.Armor },
@@ -75,7 +75,5 @@ public static partial class Designs
     /// </summary>
     private static void KaelenElite(UnitBuild u) => u.With(
         new DomePauldrons { Seat = Seat.On("shoulder.L").Then(At(0.01f, 0.01f, 0.035f)), Plate = MaterialSlot.Plate,
-            Size = 1.0f },
-        new LimbPlate { Bone = "thigh.L", Span = new(0.18f, 0.84f), Radii = new(0.088f, 0.074f),
-            Plate = MaterialSlot.Plate, Rim = MaterialSlot.Armor });
+            Size = 1.0f });
 }

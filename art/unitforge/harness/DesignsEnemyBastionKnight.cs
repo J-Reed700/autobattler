@@ -15,15 +15,16 @@ public static partial class Designs
     private static UnitBuild AegisBastionKnight(Tier tier)
     {
         bool elite = tier >= Tier.Elite;
-        float girth = tier switch { Tier.Standard => 1.08f, Tier.Elite => 1.18f, _ => 1.26f };
+        float girth = tier switch { Tier.Standard => 1.04f, Tier.Elite => 1.10f, _ => 1.14f };
         var u = new UnitBuild(Ual, UnitFaction.Aegis)
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
-            .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.18f * girth, 1.02f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.20f * girth, 1.02f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.04f * girth, 1.02f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.10f, 1.26f, "shoulder.L", "shoulder.R")
+            .Bones(1.16f * girth, 1.02f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.14f * girth, 1.02f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.12f, 1.12f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.16f, 1.14f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#4f7ab0")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#d2dce8")))
             .Style(MaterialSlot.Trim, MutedStyles.Dulled("#e0b24e"))
@@ -48,8 +49,8 @@ public static partial class Designs
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.46f, -0.84f, 0.16f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.18f, -0.08f, 1f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.54f, -0.80f, 0.16f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.32f, 0.20f, 0.92f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.62f, -0.76f, 0.14f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.76f, 0.08f, 0.64f));
     }
 
     /// <summary>Equips armor, hardlight tower shield, weapon, and tier upgrades.</summary>
@@ -80,19 +81,24 @@ public static partial class Designs
         },
         new Breastplate
         {
-            Plate = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Keel = MaterialSlot.Trim,
+            Plate = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Keel = null,
+            Width = elite ? 1.14f : 1.08f,
             Plackart = elite ? MaterialSlot.Armor : null,
         },
         new PlatePauldrons
         {
-            Seat = Seat.On("shoulder.L"), Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
-            Lames = elite ? 3 : 2, Size = tier switch { Tier.Standard => 1.04f, Tier.Elite => 1.16f, _ => 1.24f },
-            Tip = 34f, Droop = 42f,
+            Seat = Seat.On("upper_arm.L"), Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
+            Lames = elite ? 3 : 2, Size = tier switch { Tier.Standard => 1.02f, Tier.Elite => 1.10f, _ => 1.16f },
+            Tip = 34f,
         },
         new LimbPlate
         {
-            Bone = "forearm.L", Span = new(0.14f, 0.80f), Radii = new(0.068f, 0.056f),
+            Bone = "forearm.L", Span = new(0.14f, 0.78f), Radii = new(0.068f, 0.056f),
             Plate = MaterialSlot.Armor, Rim = MaterialSlot.Trim,
+        },
+        new Gauntlets
+        {
+            Sides = Sides.Left, Plate = MaterialSlot.Plate, Trim = MaterialSlot.Trim, ClosedCuff = true,
         },
         new Tassets
         {
@@ -125,12 +131,12 @@ public static partial class Designs
     /// <summary>Flanged mace on Standard upgrading to a paladin mag-lance and blazing hardlight lance.</summary>
     private static IPart BastionWeapon(Tier tier, bool elite)
     {
-        Vector3 aim = new(0.24f, 1f, 0.20f);
+        Vector3 aim = new(0.14f, 1f, 0.14f);
         if (tier == Tier.Standard)
         {
             return new FlangedMace
             {
-                Hand = "hand.L", Aim = new Vector3(0.32f, 1f, 0.22f), Size = 1.08f, Reach = 1.08f,
+                Hand = "hand.L", Aim = new Vector3(0.20f, 1f, 0.16f), Size = 1.08f, Reach = 1.08f,
                 Heft = 1.25f, Head = MaterialSlot.Plate, Grip = MaterialSlot.Gunmetal,
             };
         }

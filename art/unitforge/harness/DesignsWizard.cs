@@ -20,7 +20,7 @@ public static partial class Designs
         bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
         var u = new UnitBuild(Ual, UnitFaction.Eclipse)
             .Standing("Spell_Simple_Idle_Loop", 0.3f)
-            .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal))
+            .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Armor))
             .Paint(MaterialSlot.Skin, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bone("head", 1.1f, 1.1f)
             .Bones(0.94f, 1f, "spine.001", "spine.002")
@@ -49,7 +49,7 @@ public static partial class Designs
     private static void AttachWizardParts(UnitBuild u, bool elite, bool champion)
     {
         u.With(new Hood(), new SageHead(), Faces.Sage(),
-            new Robe { Cloth = MaterialSlot.Armor, Buckle = MaterialSlot.Trim },
+            new Robe { Cloth = MaterialSlot.Armor, Buckle = MaterialSlot.Trim, Top = 1.45f },
             new SunStaff
             {
                 Head = elite ? StaffHead.Ring : StaffHead.Crescent,

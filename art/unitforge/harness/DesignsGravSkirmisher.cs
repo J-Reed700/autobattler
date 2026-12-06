@@ -50,7 +50,7 @@ public static partial class Designs
             SkirmisherHelm,
             new Cuirass { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim,
                 Width = elite ? 0.96f : 0.88f },
-            new Tabard { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim,
+            new Tabard { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = null,
                 Top = 1.08f, Hem = 0.6f, Sweep = 54f },
             new ShinGuards { Plate = MaterialSlot.Armor, Works = MaterialSlot.Gunmetal,
                 Knees = elite ? MaterialSlot.Plate : null, Sweep = 200f },

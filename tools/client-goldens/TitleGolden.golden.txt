@@ -134,15 +134,15 @@ resource StyleBoxFlat#8541ba45be15f140
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#166af1fc67864818
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #7dcdce9ebb4633cb}
-resource Image#63ef75e6967be47c
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a5b09680784336a1}
-resource ImageTexture#77e5d35b146931a3
-  image = Image#63ef75e6967be47c
-resource ImageTexture#c93466a112ba6031
-  image = Image#166af1fc67864818
-  metadata/pixelforge_strip = ImageTexture#77e5d35b146931a3
+resource Image#c848fa3717691845
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #791c0f340b690245}
+resource Image#5572ed9f2bf735f7
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #1d445d910f87de8e}
+resource ImageTexture#a330852cfd0ec762
+  image = Image#5572ed9f2bf735f7
+resource ImageTexture#02d04aeef62ef8a4
+  image = Image#c848fa3717691845
+  metadata/pixelforge_strip = ImageTexture#a330852cfd0ec762
 resource FontVariation#b414380c9d46ce0c
   base_font = FontFile#7d16b7034a926d63
   spacing_glyph = 1
@@ -234,15 +234,15 @@ resource StyleBoxFlat#92515366f5844ff3
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 10
   shadow_offset = (0.0000, 3.0000)
-resource Image#2784b1fdab0920ef
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #f327a6a141c08752}
-resource Image#3301e935d1d00ccd
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d24969d019d4d369}
-resource ImageTexture#bbbb2d37e6cccddd
-  image = Image#3301e935d1d00ccd
-resource ImageTexture#2a692597abd8bffb
-  image = Image#2784b1fdab0920ef
-  metadata/pixelforge_strip = ImageTexture#bbbb2d37e6cccddd
+resource Image#802309720d942751
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #df816bdae1f3e56c}
+resource Image#3c97b8a836a08c3e
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #f58c05cec2aa0b04}
+resource ImageTexture#7c2a1526b773d4e5
+  image = Image#3c97b8a836a08c3e
+resource ImageTexture#5ac3e8e98ba4d437
+  image = Image#802309720d942751
+  metadata/pixelforge_strip = ImageTexture#7c2a1526b773d4e5
 resource StyleBoxFlat#4941fd8622c31f0f
   content_margin_left = 14.0000
   content_margin_top = 6.0000
@@ -277,42 +277,42 @@ resource StyleBoxFlat#ae33360fa6dcb651
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#c055fca09c4f7f9c
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6132d358bd89c892}
-resource Image#13e961e12e23afbd
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #daf2263583c5a33e}
-resource ImageTexture#be5eba8c53935605
-  image = Image#13e961e12e23afbd
-resource ImageTexture#6b9b506ba6c41fbc
-  image = Image#c055fca09c4f7f9c
-  metadata/pixelforge_strip = ImageTexture#be5eba8c53935605
-resource Image#46e73ce668c85fdc
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #2ddfc77fc5dfdc46}
-resource Image#0b9a77af15eabafc
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #5435aac9f999bd36}
-resource ImageTexture#42e7103ddf38ba70
-  image = Image#0b9a77af15eabafc
-resource ImageTexture#7f7d859a9838a17a
-  image = Image#46e73ce668c85fdc
-  metadata/pixelforge_strip = ImageTexture#42e7103ddf38ba70
-resource Image#09524188b8a5ec24
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #02b6b6c8dd82ef98}
-resource Image#2d1af2113689258a
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #396e26d46b39665d}
-resource ImageTexture#c0e967f03a021337
-  image = Image#2d1af2113689258a
-resource ImageTexture#8e9c2019323dd59d
-  image = Image#09524188b8a5ec24
-  metadata/pixelforge_strip = ImageTexture#c0e967f03a021337
-resource Image#7b16768f3d4dbbe7
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6daf579f6ef99b6d}
-resource Image#cd0104abe9623610
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #e459c0b97d88769c}
-resource ImageTexture#18ba0d897602a115
-  image = Image#cd0104abe9623610
-resource ImageTexture#f4bb30c1b7ccba7c
-  image = Image#7b16768f3d4dbbe7
-  metadata/pixelforge_strip = ImageTexture#18ba0d897602a115
+resource Image#384656c5c8ff807c
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8ee287cbd112de16}
+resource Image#2c971d71251da773
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #83272ef7d3a60836}
+resource ImageTexture#bc147f1954d7176c
+  image = Image#2c971d71251da773
+resource ImageTexture#dd8bd3891db8bdad
+  image = Image#384656c5c8ff807c
+  metadata/pixelforge_strip = ImageTexture#bc147f1954d7176c
+resource Image#ecd93cac4ab4c0ac
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #85523627233d482c}
+resource Image#a38317cb8cde85f7
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #0fd9926536b0a984}
+resource ImageTexture#fb57b74029a2fd67
+  image = Image#a38317cb8cde85f7
+resource ImageTexture#3614ff89c0c4bf26
+  image = Image#ecd93cac4ab4c0ac
+  metadata/pixelforge_strip = ImageTexture#fb57b74029a2fd67
+resource Image#cd1ff54bff96387a
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8f08cef103054e7e}
+resource Image#efc6d9f532cfde4d
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #7335837ed2fa19ba}
+resource ImageTexture#d1d440961c33c37a
+  image = Image#efc6d9f532cfde4d
+resource ImageTexture#b9339636990adf4b
+  image = Image#cd1ff54bff96387a
+  metadata/pixelforge_strip = ImageTexture#d1d440961c33c37a
+resource Image#8ef6a53324a36db4
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #bcd8784265bb5ab7}
+resource Image#b2697621ab675639
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #cb23d2ed27369ef8}
+resource ImageTexture#cf9cd949b3e10bea
+  image = Image#b2697621ab675639
+resource ImageTexture#cd68f0cdd0712dd8
+  image = Image#8ef6a53324a36db4
+  metadata/pixelforge_strip = ImageTexture#cf9cd949b3e10bea
 resource StyleBoxFlat#14d6cd78fafbdff0
   bg_color = rgba(0.0590, 0.0680, 0.0880, 0.9600)
   border_width_left = 1
@@ -858,7 +858,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#c93466a112ba6031
+  texture = ImageTexture#02d04aeef62ef8a4
   expand_mode = 1
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1079,7 +1079,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2a692597abd8bffb
+  texture = ImageTexture#5ac3e8e98ba4d437
   expand_mode = 1
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1300,7 +1300,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~/[1]~/[0]~
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6b9b506ba6c41fbc
+  texture = ImageTexture#dd8bd3891db8bdad
   expand_mode = 1
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1521,7 +1521,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#7f7d859a9838a17a
+  texture = ImageTexture#3614ff89c0c4bf26
   expand_mode = 1
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1742,7 +1742,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8e9c2019323dd59d
+  texture = ImageTexture#b9339636990adf4b
   expand_mode = 1
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1963,7 +1963,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f4bb30c1b7ccba7c
+  texture = ImageTexture#cd68f0cdd0712dd8
   expand_mode = 1
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -4540,7 +4540,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
 event unhandled input: "Escape"
--- checkpoint 2 at frame 3: #21dbe8645797a434 over 427 blocks
+-- checkpoint 2 at frame 3: #b57adc55e4e8c40e over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 3 at frame 4: Escape with nothing open, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -4582,7 +4582,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 4 at frame 5: #b4d992ef905558df over 427 blocks
+-- checkpoint 4 at frame 5: #c3a402c28f2b7bb4 over 427 blocks
 == checkpoint 5 at frame 6: RUN CODEX: an empty archive
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -4979,7 +4979,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "No completed expeditions recorded yet. Embark into the Breach to populate your Run Codex."
   horizontal_alignment = 1
   autowrap_mode = 3
--- checkpoint 6 at frame 7: #f363b3398b3b45b1 over 427 blocks
+-- checkpoint 6 at frame 7: #e425a90128d8f644 over 427 blocks
 == checkpoint 7 at frame 8: the codex closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -5028,7 +5028,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 8 at frame 9: #cdf6bc37530cf9ef over 427 blocks
+-- checkpoint 8 at frame 9: #5f000d58ac807352 over 427 blocks
 == checkpoint 9 at frame 10: WARDROBE: every trophy locked
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -6510,7 +6510,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 10 at frame 11: #268de3e48e2ed3a3 over 427 blocks
+-- checkpoint 10 at frame 11: #41ed2c8fcd5a82b5 over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 11 at frame 12: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -6560,7 +6560,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 12 at frame 13: #6218c6dd9a87824b over 427 blocks
+-- checkpoint 12 at frame 13: #a8c1df7936a2c5ce over 427 blocks
 == checkpoint 13 at frame 14: SELECT COMMANDER on Kaelen
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -6747,7 +6747,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 14 at frame 15: #53bfe9a408be9a36 over 427 blocks
+-- checkpoint 14 at frame 15: #4ca90d51e968ba11 over 427 blocks
 == checkpoint 15 at frame 16: SELECT COMMANDER on Vexia
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9921, 0.0000)
@@ -6934,7 +6934,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 16 at frame 17: #ccbbb83957b5a754 over 427 blocks
+-- checkpoint 16 at frame 17: #8b5abb26bf9dc976 over 427 blocks
 == checkpoint 17 at frame 18: SELECT COMMANDER on Solarius
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9899, 0.0000)
@@ -7335,7 +7335,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 18 at frame 19: #41a4e2a8a2fd4ba0 over 427 blocks
+-- checkpoint 18 at frame 19: #3cdfafbd8c757525 over 427 blocks
 == checkpoint 19 at frame 20: SELECT COMMANDER on Selene
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9874, 0.0000)
@@ -7522,7 +7522,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 20 at frame 21: #47e172020bf0eb11 over 427 blocks
+-- checkpoint 20 at frame 21: #a739917a1c1c7bb0 over 427 blocks
 == checkpoint 21 at frame 22: SELECT COMMANDER on Varek
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9846, 0.0000)
@@ -7779,7 +7779,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
--- checkpoint 22 at frame 23: #b6b1aa30d6735ab1 over 427 blocks
+-- checkpoint 22 at frame 23: #c05f63c74756d52f over 427 blocks
 == checkpoint 23 at frame 24: SELECT COMMANDER on Vaelis again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -8127,7 +8127,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
--- checkpoint 24 at frame 25: #ef3d7547bd9bb4d5 over 427 blocks
+-- checkpoint 24 at frame 25: #ba505f39394e8598 over 427 blocks
 == checkpoint 25 at frame 26: Real-Time Blitz
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9782, 0.0000)
@@ -8218,7 +8218,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Continuous combat with regenerating Energy, instant deployment, and card-hover Bullet-Time."
   autowrap_mode = 3
--- checkpoint 26 at frame 27: #fdd8f70e1e10a98e over 427 blocks
+-- checkpoint 26 at frame 27: #ce74db1b1c2c3ac7 over 427 blocks
 == checkpoint 27 at frame 28: Tactical Clash again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -8309,7 +8309,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Paused Command Phase (5 Energy opening / 4 Energy pulses, 1-hex Commander step) + 5.0s Clash Pulses."
   autowrap_mode = 3
--- checkpoint 28 at frame 29: #663d760462a224d6 over 427 blocks
+-- checkpoint 28 at frame 29: #d7ab0aa72ca760c6 over 427 blocks
 == checkpoint 29 at frame 30: Real-Time Blitz for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
@@ -8400,7 +8400,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Continuous combat with regenerating Energy, instant deployment, and card-hover Bullet-Time."
   autowrap_mode = 3
--- checkpoint 30 at frame 31: #cc8fabf2e72fa6b3 over 427 blocks
+-- checkpoint 30 at frame 31: #91928229cceb2e2f over 427 blocks
 == checkpoint 31 at frame 32: - at depth 0, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9664, 0.0000)
@@ -8441,7 +8441,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 32 at frame 33: #1a174652abf6fa00 over 427 blocks
+-- checkpoint 32 at frame 33: #9ca30fb789cb9519 over 427 blocks
 == checkpoint 33 at frame 34: +: depth 1
 resource StyleBoxFlat#810949c4d6cf9859
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -8606,7 +8606,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 34 at frame 35: #85538225362920f6 over 427 blocks
+-- checkpoint 34 at frame 35: #835f6a4d20435db6 over 427 blocks
 == checkpoint 35 at frame 36: +: depth 2
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9572, 0.0000)
@@ -8739,7 +8739,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 36 at frame 37: #4fda702f93fb106b over 427 blocks
+-- checkpoint 36 at frame 37: #5b13acb04a84bb33 over 427 blocks
 == checkpoint 37 at frame 38: +: depth 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9522, 0.0000)
@@ -8872,7 +8872,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 38 at frame 39: #49796022a626fbb1 over 427 blocks
+-- checkpoint 38 at frame 39: #670b5563d8c0bb25 over 427 blocks
 == checkpoint 39 at frame 40: +: depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9469, 0.0000)
@@ -10483,7 +10483,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[3]~
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "WARDROBE (0/24)"
--- checkpoint 40 at frame 41: #217fe7c16aebd8fa over 427 blocks
+-- checkpoint 40 at frame 41: #a8822bc8c6fafe1d over 427 blocks
 == checkpoint 41 at frame 42: +: depth 5, the deepest
 resource StyleBoxFlat#9050db4470fff907
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -10717,7 +10717,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~ HBox
   layout_mode = 2
   theme_override_constants/separation = 14
   alignment = 1
--- checkpoint 42 at frame 43: #cce5f507192ebc8d over 427 blocks
+-- checkpoint 42 at frame 43: #ac78f5d77105869d over 427 blocks
 == checkpoint 43 at frame 44: + at depth 5, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -10758,7 +10758,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 44 at frame 45: #8f57fc31d52aee5e over 427 blocks
+-- checkpoint 44 at frame 45: #74e284b44fc583f9 over 427 blocks
 == checkpoint 45 at frame 46: -: back to depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
@@ -10978,7 +10978,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~ HBox
   layout_mode = 2
   theme_override_constants/separation = 14
   alignment = 1
--- checkpoint 46 at frame 47: #88570ff765401528 over 427 blocks
+-- checkpoint 46 at frame 47: #a2fe0d0bed5aa5af over 427 blocks
 == checkpoint 47 at frame 48: Kaelen for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9230, 0.0000)
@@ -11165,7 +11165,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 48 at frame 49: #93bac575a26da1a9 over 427 blocks
+-- checkpoint 48 at frame 49: #00ac5a4fabee3ad6 over 427 blocks
 == checkpoint 49 at frame 50: the seed field focused, for the numeric seed 424242
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9163, 0.0000)
@@ -11224,33 +11224,33 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 8
--- checkpoint 50 at frame 51: #bd88cd8737ec0e34 over 427 blocks
+-- checkpoint 50 at frame 51: #99431e3e51b5b6a2 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 51 at frame 52: #4bfbb5da5ff7fa7f over 427 blocks
+-- checkpoint 51 at frame 52: #410de76e857e8f6a over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 52 at frame 53: #f1959b3350551610 over 427 blocks
+-- checkpoint 52 at frame 53: #1af9af1fe711a4fe over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 53 at frame 54: #7b249ad81d9bb181 over 427 blocks
+-- checkpoint 53 at frame 54: #bbbebd9e978ef58c over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 54 at frame 55: #7ed74c404e7b3a1e over 427 blocks
+-- checkpoint 54 at frame 55: #d90cb092a987e4ad over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 55 at frame 56: #ce0532ed93cbbdf5 over 427 blocks
+-- checkpoint 55 at frame 56: #c1a01fe519ea9aa2 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 56 at frame 57: #4fe56e77e5d9884a over 427 blocks
+-- checkpoint 56 at frame 57: #110bfb5d47ceea15 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 57 at frame 58: #c67fbc9f0bb23950 over 427 blocks
+-- checkpoint 57 at frame 58: #727e4ada35ba0f71 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 58 at frame 59: #961820299040f649 over 427 blocks
+-- checkpoint 58 at frame 59: #d21bd112c9bb8ac5 over 427 blocks
 event unhandled input: "4"
--- checkpoint 59 at frame 60: #240048157d5fc5d1 over 427 blocks
+-- checkpoint 59 at frame 60: #9f1b125194283172 over 427 blocks
 event unhandled input: "2"
--- checkpoint 60 at frame 61: #0a2770604c2b21c1 over 427 blocks
+-- checkpoint 60 at frame 61: #d0f7aaeaa896d739 over 427 blocks
 event unhandled input: "4"
--- checkpoint 61 at frame 62: #1c32df3b26ad91ef over 427 blocks
+-- checkpoint 61 at frame 62: #418dd004935f0978 over 427 blocks
 event unhandled input: "2"
--- checkpoint 62 at frame 63: #e2f3d5bd4d339a09 over 427 blocks
+-- checkpoint 62 at frame 63: #45c66c54123df99c over 427 blocks
 event unhandled input: "4"
--- checkpoint 63 at frame 64: #90156c300b8153e5 over 427 blocks
+-- checkpoint 63 at frame 64: #fcb6b6e5ec46e28c over 427 blocks
 event unhandled input: "2"
 == checkpoint 64 at frame 65: the numeric seed 424242 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -11310,7 +11310,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 6
--- checkpoint 65 at frame 66: #ae3a07c3a93bfe78 over 427 blocks
+-- checkpoint 65 at frame 66: #14c5a7592eaebd4f over 427 blocks
 == checkpoint 66 at frame 67: RUN CODEX, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8484, 0.0000)
@@ -11359,7 +11359,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control visible
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 67 at frame 68: #5188f10bd51f734f over 427 blocks
+-- checkpoint 67 at frame 68: #6296bf0e9e7e22ff over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 68 at frame 69: the codex closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -11410,7 +11410,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 event unhandled input: "Escape"
--- checkpoint 69 at frame 70: #8bc43e0006cf22d6 over 427 blocks
+-- checkpoint 69 at frame 70: #4cb6cd1549ea4695 over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 70 at frame 71: Escape with the codex closed, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -11452,7 +11452,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 71 at frame 72: #de6792905d354350 over 427 blocks
+-- checkpoint 71 at frame 72: #b950c19141271eb2 over 427 blocks
 event StartRunRequested(kaelen, RealtimeBlitz, 424242, 4)
 == checkpoint 72 at frame 73: EMBARK with the numeric seed 424242: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -13011,7 +13011,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 74 at frame 75: #febe5d385024f805 over 427 blocks
+-- checkpoint 74 at frame 75: #c9b13ab8a2402941 over 427 blocks
 == checkpoint 75 at frame 76: Tactical Clash for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8046, 0.0000)
@@ -13102,7 +13102,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Paused Command Phase (5 Energy opening / 4 Energy pulses, 1-hex Commander step) + 5.0s Clash Pulses."
   autowrap_mode = 3
--- checkpoint 76 at frame 77: #06773fef5d00caba over 427 blocks
+-- checkpoint 76 at frame 77: #1ca38566efabfb31 over 427 blocks
 == checkpoint 77 at frame 78: the seed field focused, for the text seed 'astral tide ', hashed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7941, 0.0000)
@@ -13143,41 +13143,41 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 78 at frame 79: #308656ecfb9f7a4a over 427 blocks
+-- checkpoint 78 at frame 79: #71f0d0c503368c84 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 79 at frame 80: #0b5c003d0018c038 over 427 blocks
+-- checkpoint 79 at frame 80: #b4f488cedc81066d over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 80 at frame 81: #76fa86f3c40f8a6b over 427 blocks
+-- checkpoint 80 at frame 81: #50d16c95ae191474 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 81 at frame 82: #f48863c8c1cc64ec over 427 blocks
+-- checkpoint 81 at frame 82: #403ba7eacc11bc4c over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 82 at frame 83: #9a1faa95bc74cb68 over 427 blocks
+-- checkpoint 82 at frame 83: #acf06ffc782b6f50 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 83 at frame 84: #3261a31bdeae9904 over 427 blocks
+-- checkpoint 83 at frame 84: #1208b565851ff83e over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 84 at frame 85: #bac6e6ac84d37dde over 427 blocks
+-- checkpoint 84 at frame 85: #984419fec7176fac over 427 blocks
 event unhandled input: "A"
--- checkpoint 85 at frame 86: #1123b5e7652065f2 over 427 blocks
+-- checkpoint 85 at frame 86: #e40c48d7e0331f0c over 427 blocks
 event unhandled input: "S"
--- checkpoint 86 at frame 87: #020cbd5f35ba8bb7 over 427 blocks
+-- checkpoint 86 at frame 87: #fe308a1ab3d6a057 over 427 blocks
 event unhandled input: "T"
--- checkpoint 87 at frame 88: #3d7e2ea3efa49552 over 427 blocks
+-- checkpoint 87 at frame 88: #c356d20d2e629e14 over 427 blocks
 event unhandled input: "R"
--- checkpoint 88 at frame 89: #55f27bf664a1daff over 427 blocks
+-- checkpoint 88 at frame 89: #08e208028573d560 over 427 blocks
 event unhandled input: "A"
--- checkpoint 89 at frame 90: #8ac392aac64e4d1b over 427 blocks
+-- checkpoint 89 at frame 90: #7f4299efd95d57c0 over 427 blocks
 event unhandled input: "L"
--- checkpoint 90 at frame 91: #8900caff6902c4bf over 427 blocks
+-- checkpoint 90 at frame 91: #2a9d8c7ccf66a0a9 over 427 blocks
 event unhandled input: "Space"
--- checkpoint 91 at frame 92: #770b7e4a3b8b5911 over 427 blocks
+-- checkpoint 91 at frame 92: #41f781ff130a9b26 over 427 blocks
 event unhandled input: "T"
--- checkpoint 92 at frame 93: #034264465b9f2643 over 427 blocks
+-- checkpoint 92 at frame 93: #f3877871178b61a1 over 427 blocks
 event unhandled input: "I"
--- checkpoint 93 at frame 94: #f6903317ab46ef43 over 427 blocks
+-- checkpoint 93 at frame 94: #7f78d1f58b5ec2cd over 427 blocks
 event unhandled input: "D"
--- checkpoint 94 at frame 95: #87098bf0da478bb6 over 427 blocks
+-- checkpoint 94 at frame 95: #812c288e3cb54bb0 over 427 blocks
 event unhandled input: "E"
--- checkpoint 95 at frame 96: #bd2ca9611f58352b over 427 blocks
+-- checkpoint 95 at frame 96: #9ce6b6262739e2ff over 427 blocks
 event unhandled input: "Space"
 == checkpoint 96 at frame 97: the text seed 'astral tide ', hashed typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -13237,7 +13237,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 12
--- checkpoint 97 at frame 98: #2f40a395fb663bcd over 427 blocks
+-- checkpoint 97 at frame 98: #eb89a0cdb39b2ccf over 427 blocks
 event StartRunRequested(kaelen, TacticalClash, 17379597925801703454, 4)
 == checkpoint 98 at frame 99: EMBARK with the text seed 'astral tide ', hashed: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -13333,7 +13333,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 100 at frame 101: #1b111937e1fb8757 over 427 blocks
+-- checkpoint 100 at frame 101: #31721476de3670ec over 427 blocks
 == checkpoint 101 at frame 102: Selene for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6475, 0.0000)
@@ -13734,7 +13734,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 102 at frame 103: #aa6bf8b9d924ce9b over 427 blocks
+-- checkpoint 102 at frame 103: #d832264beb124769 over 427 blocks
 == checkpoint 103 at frame 104: the seed field focused, for an empty seed, which falls back to the title's own
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6336, 0.0000)
@@ -13775,29 +13775,29 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 104 at frame 105: #c62071bbeed9bcff over 427 blocks
+-- checkpoint 104 at frame 105: #0923f9e21dfff955 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 105 at frame 106: #e833df9e3cd5daa0 over 427 blocks
+-- checkpoint 105 at frame 106: #62e11924defe4949 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 106 at frame 107: #831f3d5d32a551ed over 427 blocks
+-- checkpoint 106 at frame 107: #b10cd22af2ec6d4e over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 107 at frame 108: #6313b90666a363c6 over 427 blocks
+-- checkpoint 107 at frame 108: #f8d18b8de6f772af over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 108 at frame 109: #5488dfce40575632 over 427 blocks
+-- checkpoint 108 at frame 109: #bbff37204c0c3811 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 109 at frame 110: #417b44fd5de91c1f over 427 blocks
+-- checkpoint 109 at frame 110: #b72f50a0673e8edb over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 110 at frame 111: #8e39004fb1c48bcb over 427 blocks
+-- checkpoint 110 at frame 111: #eb618bc660b5dfc1 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 111 at frame 112: #a54d90b5284b01b2 over 427 blocks
+-- checkpoint 111 at frame 112: #6d5baf4a6c94a39a over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 112 at frame 113: #901ee9f1a11cb756 over 427 blocks
+-- checkpoint 112 at frame 113: #b91bdad5a396a4ec over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 113 at frame 114: #04c7d7493028beb9 over 427 blocks
+-- checkpoint 113 at frame 114: #8170960593e664ca over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 114 at frame 115: #5df490966b06c33c over 427 blocks
+-- checkpoint 114 at frame 115: #496a6369e246df81 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 115 at frame 116: #a7552f2053132e79 over 427 blocks
+-- checkpoint 115 at frame 116: #3daf2522807d1e01 over 427 blocks
 event unhandled input: "Backspace"
 == checkpoint 116 at frame 117: an empty seed, which falls back to the title's own typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -13855,7 +13855,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   theme_override_styles/focus = StyleBoxFlat#cb8401f755949779
   placeholder_text = "Numeric or text seed"
   max_length = 24
--- checkpoint 117 at frame 118: #18a902b47f7b4689 over 427 blocks
+-- checkpoint 117 at frame 118: #41ef08f8ad9d914d over 427 blocks
 event StartRunRequested(selene, TacticalClash, 20261128, 4)
 == checkpoint 118 at frame 119: EMBARK with an empty seed, which falls back to the title's own: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -13960,7 +13960,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
   text = "Customizing Selene, The Eclipse Weaver — 0/4 slots equipped, 0/24 trophies unlocked (Elite & Boss bonus drops)."
--- checkpoint 120 at frame 121: #735385843a09b605 over 427 blocks
+-- checkpoint 120 at frame 121: #c241ec22dfe221e0 over 427 blocks
 == checkpoint 121 at frame 122: the seed field focused, for the seed 0, hashed as text
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4967, 0.0000)
@@ -14001,7 +14001,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 122 at frame 123: #86707f8ed848a0d8 over 427 blocks
+-- checkpoint 122 at frame 123: #63adbbd606ef5bc5 over 427 blocks
 event unhandled input: "0"
 == checkpoint 123 at frame 124: the seed 0, hashed as text typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -14061,7 +14061,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 1
--- checkpoint 124 at frame 125: #52ee0f4edf0610f1 over 427 blocks
+-- checkpoint 124 at frame 125: #d7b5ccb3177b20f8 over 427 blocks
 event StartRunRequested(selene, TacticalClash, 12638135523509116079, 4)
 == checkpoint 125 at frame 126: EMBARK with the seed 0, hashed as text: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -14157,7 +14157,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 127 at frame 128: #f92348c81eb0d252 over 427 blocks
+-- checkpoint 127 at frame 128: #d26c3b877093d943 over 427 blocks
 event ContinueRunRequested()
 == checkpoint 128 at frame 129: CONTINUE SAVED RUN: the saved run resumes and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -15780,7 +15780,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
   text = "Starforged Anvil Pauldrons · MYTHIC"
--- checkpoint 135 at frame 136: #04d072d315e768d2 over 451 blocks
+-- checkpoint 135 at frame 136: #fd44c649de329535 over 451 blocks
 == checkpoint 136 at frame 137: RUN CODEX: two lost expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3670, 0.0000)
@@ -16056,7 +16056,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "SEED 11"
   horizontal_alignment = 2
   vertical_alignment = 1
--- checkpoint 137 at frame 138: #b4c4cc2a4c2ce1c8 over 451 blocks
+-- checkpoint 137 at frame 138: #7a241c0872472445 over 451 blocks
 == checkpoint 138 at frame 139: a click on the codex's backdrop, which leaves the codex open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3487, 0.0000)
@@ -16098,7 +16098,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Enter"
--- checkpoint 139 at frame 140: #ae3dfd7ec11b6d62 over 451 blocks
+-- checkpoint 139 at frame 140: #0e524dd771ba94e9 over 451 blocks
 event unhandled input: "Enter"
 == checkpoint 140 at frame 141: Enter, which leaves the codex open: only Escape closes it
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -16140,7 +16140,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 141 at frame 142: #d025e34dcb97b2c2 over 451 blocks
+-- checkpoint 141 at frame 142: #afb9e734ebecce11 over 451 blocks
 event unhandled input: "Escape"
 == checkpoint 142 at frame 143: the codex closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -16190,7 +16190,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 143 at frame 144: #b00f7da9c9abb7f0 over 451 blocks
+-- checkpoint 143 at frame 144: #42af1abef31f1d1f over 451 blocks
 == checkpoint 144 at frame 145: Kaelen selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2922, 0.0000)
@@ -16591,7 +16591,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 145 at frame 146: #ca1c46c4abc5e807 over 451 blocks
+-- checkpoint 145 at frame 146: #ebc318ea96458edb over 451 blocks
 == checkpoint 146 at frame 147: WARDROBE for Kaelen: three trophies to wear
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2729, 0.0000)
@@ -18033,7 +18033,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 147 at frame 148: #19f8a8271db89e35 over 451 blocks
+-- checkpoint 147 at frame 148: #b7098ab4ffe69d82 over 451 blocks
 event EquipCosmeticRequested(kaelen, Crown, cos_crown_breach_laurel)
 event unhandled input: Left release at (654.0000, 347.0000)
 == checkpoint 148 at frame 149: EQUIP the crown: Kaelen wears it
@@ -18347,7 +18347,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 149 at frame 150: #7bcdb390b81ddcd8 over 451 blocks
+-- checkpoint 149 at frame 150: #0533f20e8e355879 over 451 blocks
 event EquipCosmeticRequested(kaelen, Aura, cos_aura_stasis_facets)
 event unhandled input: Left release at (654.0000, 602.0000)
 == checkpoint 150 at frame 151: EQUIP the aura
@@ -18426,7 +18426,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 151 at frame 152: #1c5144d8c93697ca over 451 blocks
+-- checkpoint 151 at frame 152: #cd933544033fb5e9 over 451 blocks
 event EquipCosmeticRequested(kaelen, Crown, null)
 event unhandled input: Left release at (654.0000, 347.0000)
 == checkpoint 152 at frame 153: UNEQUIP the crown
@@ -18505,21 +18505,21 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP"
--- checkpoint 153 at frame 154: #906530aa086f1f74 over 451 blocks
+-- checkpoint 153 at frame 154: #c94394e7bbb3f803 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 154 at frame 155: #75dcc516bcd7b843 over 451 blocks
+-- checkpoint 154 at frame 155: #5fa4b0dbf90be900 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 155 at frame 156: #c46edc41ea40ecd8 over 451 blocks
+-- checkpoint 155 at frame 156: #3185f71b3d77bc8b over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 156 at frame 157: #b57f3a2832ebd1aa over 451 blocks
+-- checkpoint 156 at frame 157: #95a23b5b08d6391e over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 157 at frame 158: #781c4c69d82ae32d over 451 blocks
+-- checkpoint 157 at frame 158: #c22244601b36f847 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 158 at frame 159: #d5bd57f41d0cd8bc over 451 blocks
+-- checkpoint 158 at frame 159: #7412cf659c1cb109 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 159 at frame 160: #6658d3a69e7a6c2d over 451 blocks
+-- checkpoint 159 at frame 160: #b44bdd9ace1c0840 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 160 at frame 161: #3c9fbecb1012e2d6 over 451 blocks
+-- checkpoint 160 at frame 161: #fbf6081c58c5deed over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
 == checkpoint 161 at frame 162: scrolled into view for: EQUIP the mantle
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -18577,7 +18577,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
--- checkpoint 162 at frame 163: #024124d3f10fa8d9 over 451 blocks
+-- checkpoint 162 at frame 163: #7179a09a72cf2865 over 451 blocks
 event EquipCosmeticRequested(kaelen, Mantle, cos_mantle_umbral_crescents)
 event unhandled input: Left release at (654.0000, 683.0000)
 == checkpoint 163 at frame 164: EQUIP the mantle
@@ -18656,7 +18656,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 164 at frame 165: #2f46ab435352d203 over 451 blocks
+-- checkpoint 164 at frame 165: #6512d982aab853ad over 451 blocks
 == checkpoint 165 at frame 166: a click on the wardrobe's backdrop, which leaves the wardrobe open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0778, 0.0000)
@@ -18697,7 +18697,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 166 at frame 167: #d4d5abc314e267dd over 451 blocks
+-- checkpoint 166 at frame 167: #9bc09f6eaeff8208 over 451 blocks
 == checkpoint 167 at frame 168: the wardrobe closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0560, 0.0000)
@@ -18746,7 +18746,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 168 at frame 169: #00856b2f688bb595 over 451 blocks
+-- checkpoint 168 at frame 169: #b1805900ebb2e77c over 451 blocks
 == checkpoint 169 at frame 170: Vaelis selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0341, 0.0000)
@@ -18974,7 +18974,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 171 at frame 172: #24c4eb2d8c64a6f5 over 451 blocks
+-- checkpoint 171 at frame 172: #4f0d65e44247b2c4 over 451 blocks
 == checkpoint 172 at frame 173: WARDROBE for Vaelis, who wears nothing, opened with Escape still held
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0007, 0.0000)
@@ -19168,7 +19168,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 175 at frame 176: #d15bec6666f27f5a over 451 blocks
+-- checkpoint 175 at frame 176: #b4ed965f95d3a2ce over 451 blocks
 event unhandled input: "Escape"
 == checkpoint 176 at frame 177: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -21172,7 +21172,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 178 at frame 179: #ac1918f93190ac03 over 465 blocks
+-- checkpoint 178 at frame 179: #3bbf0dd56a8ebeb6 over 465 blocks
 == checkpoint 179 at frame 180: RUN CODEX: two victories and a defeat
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9208, 0.0000)
@@ -21558,7 +21558,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "SEED 31337"
   horizontal_alignment = 2
   vertical_alignment = 1
--- checkpoint 180 at frame 181: #de21ab0be28e8f3d over 465 blocks
+-- checkpoint 180 at frame 181: #5dcbdd731e5980ba over 465 blocks
 == checkpoint 181 at frame 182: the codex closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8975, 0.0000)
@@ -21607,7 +21607,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 182 at frame 183: #a37d81f21cce71cb over 465 blocks
+-- checkpoint 182 at frame 183: #456f349a82045796 over 465 blocks
 == checkpoint 183 at frame 184: the seed field focused, for the seed 7
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8739, 0.0000)
@@ -21666,11 +21666,11 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 2
--- checkpoint 184 at frame 185: #58114fbec58a5011 over 465 blocks
+-- checkpoint 184 at frame 185: #8955262dc036b286 over 465 blocks
 event unhandled input: "Backspace"
--- checkpoint 185 at frame 186: #66d4af410f307170 over 465 blocks
+-- checkpoint 185 at frame 186: #05249e3492917cbc over 465 blocks
 event unhandled input: "Backspace"
--- checkpoint 186 at frame 187: #071ae704d96b992d over 465 blocks
+-- checkpoint 186 at frame 187: #016a07a6203aaf79 over 465 blocks
 event unhandled input: "7"
 == checkpoint 187 at frame 188: the seed 7 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -21730,7 +21730,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 1
--- checkpoint 188 at frame 189: #a99885abe4f2ead2 over 465 blocks
+-- checkpoint 188 at frame 189: #2fcdb8e4c293165c over 465 blocks
 == checkpoint 189 at frame 190: WARDROBE, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8020, 0.0000)
@@ -23163,7 +23163,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 190 at frame 191: #92be80b61f9f0513 over 465 blocks
+-- checkpoint 190 at frame 191: #237fca33cafcefc5 over 465 blocks
 event unhandled input: "Escape"
 == checkpoint 191 at frame 192: the wardrobe closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible

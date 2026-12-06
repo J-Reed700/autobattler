@@ -25,21 +25,30 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bones(0.98f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.04f, 1.46f, "shoulder.L", "shoulder.R")
             .Bones(girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(girth, 1.04f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bone("head", 1.14f, 1.10f)
             .Bones(1.05f, 1.05f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Tilt("hand.L", 0f, 0f, 50f)
             .Style(MaterialSlot.Stone, Hardlight.Style)
             .Style(MaterialSlot.Bone, SurfaceStyle.Metal(Rgb.FromHex("#9aa6ba")))
             .Scaled(tier.Size());
+        ChestSquare.Level(u);
         TokenStance.Square(u, headOn: true);
         VaelisCommand(u);
         Hands.Curl(u, "hand.L", 60f);
-        u.With(new Greathelm { Metal = MaterialSlot.Bone, Hem = MaterialSlot.Trim, Flare = 0.12f, Tee = false, Ridge = false, Recess = MaterialSlot.Gunmetal, Slit = MaterialSlot.Energy, VisorSweep = 84f }, new Breastplate { Keel = null, Plackart = elite ? MaterialSlot.Armor : null },
-            new PlatePauldrons { Lames = elite ? 3 : 2, Size = tier == Tier.Champion ? 1.12f : elite ? 1.1f : 0.9f }, new Gauntlets { Trim = MaterialSlot.Armor }, new Tassets { Size = 0.9f },
+        u.With(new Greathelm
+            {
+                Metal = MaterialSlot.Bone, Trim = MaterialSlot.Trim, Hem = MaterialSlot.Trim,
+                Dome = 1.04f, Flare = 0.16f, Brow = 0.012f, Ridge = true,
+                Recess = MaterialSlot.Gunmetal, Slit = MaterialSlot.Energy,
+                Visor = 0.024f, VisorSweep = 90f, Tee = false, Nasal = MaterialSlot.Gunmetal,
+            }, new Breastplate { Width = 1.20f, Keel = null, Plackart = elite ? MaterialSlot.Armor : null },
+            new PlatePauldrons { Offset = new(0.028f, -0.015f, 0f), Lames = elite ? 3 : 2, Size = tier == Tier.Champion ? 1.04f : elite ? 1.02f : 0.88f }, new Gauntlets { Trim = MaterialSlot.Armor }, new Tassets { Size = 0.9f },
             new Greaves { Sabatons = elite ? 1.25f : 1f }, new Cape { Hem = champion ? 0.2f : 0.3f, Flare = champion ? 1.9f : elite ? 1.6f : 1.3f, Panels = champion ? 3 : 2 },
-            VaelisStaff(tier), HoverPlates,
-            new BladeCrest { Height = 0.1f });
+            VaelisStaff(tier), HoverPlates);
+        if (!champion) u.With(new BladeCrest { Height = 0.11f });
         if (elite) u.With(new Rerebraces { Trim = MaterialSlot.Trim });
         if (champion) u.With(VaelisCrown);
         return u;
@@ -83,7 +92,7 @@ public static partial class Designs
     /// </summary>
     private static HexHalo VaelisCrown => new()
     {
-        Centre = new Vector3(0f, 1.58f, -0.02f), Face = new Vector3(0.45f, 0f, 0.9f), Count = 5, Radius = 0.17f, Span = 76f, Shard = 0.036f, Stretch = 5f, Falloff = 0.35f,
+        Centre = new Vector3(0f, 1.66f, -0.05f), Face = Vector3.UnitZ, Count = 5, Radius = 0.185f, Span = 92f, Shard = 0.034f, Stretch = 3.8f, Falloff = 0.35f,
         Plate = MaterialSlot.Trim, Edge = null, Inlay = null, Band = MaterialSlot.Trim,
     };
 }

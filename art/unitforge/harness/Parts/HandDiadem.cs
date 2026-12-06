@@ -32,7 +32,7 @@ public sealed record HandDiadem : IPart
         Seat.Rigid(u, Tube(Metal, ring, 0.014f, 6), At(0, Band.Y, 0));
         for (int k = 0; k < Count; k++)
         {
-            float a = MathF.Tau * k / Count, front = 0.5f + (0.5f * MathF.Sin(a));
+            float a = (MathF.PI * 0.5f) + (MathF.Tau * k / Count), front = 0.5f + (0.5f * MathF.Sin(a));
             float length = Length * (0.65f + (0.35f * front));
             Matrix4x4 stand = Matrix4x4.CreateRotationX(Lean * MathF.PI / 180f) * Matrix4x4.CreateRotationY((MathF.PI / 2f) - a) * At(Band.X * MathF.Cos(a), Band.Y, Band.Z * MathF.Sin(a));
             Seat.Rigid(u, Clockwork.Hand(Metal, length, length * 0.2f, 0.014f), stand);

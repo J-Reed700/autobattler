@@ -25,12 +25,10 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Cloth))
             .Paint(MaterialSlot.Skin, "forearm.L", "forearm.R")
             .Paint(MaterialSlot.Hide, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Paint(MaterialSlot.Gunmetal,
+            .Paint(MaterialSlot.Abyss,
                 "thigh.L", "thigh.R", "shin.L", "shin.R", "foot.L", "foot.R", "toe.L", "toe.R")
-            .Paint(MaterialSlot.Abyss, "foot.L", "foot.R", "toe.L", "toe.R")
             .Bone("head", 1.1f, 1.1f)
-            .Bones(0.9f, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R",
-                "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bones(0.9f, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.15f, 1.15f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Tilt("spine.002", 4f).Tilt("spine.003", 6f).Tilt("neck", -10f)
             .Style(MaterialSlot.Skin, HumanHead.Flesh("#cf9470"))
@@ -86,7 +84,20 @@ public static partial class Designs
                 });
         }
         else Hands.Curl(u, "hand.L", 85f);
-        if (champion) u.With(new StarCrown { Tall = 0.16f });
+        if (champion) AttachArtificerHelm(u);
+    }
+
+    /// <summary>Clean dark-iron master smith's open-face forge helm with gold brow trim and centered star crest.</summary>
+    private static void AttachArtificerHelm(UnitBuild u)
+    {
+        Matrix4x4 brow = ViewerFrame.On(u, "head", new Vector3(0f, 1.775f, 0f), behind: -0.01f);
+        u.Rigid("head", Kit.Dome(MaterialSlot.Gunmetal, 0.096f, 0.092f, 360f, new(1f, 1.04f), 90f, 20),
+            Kit.At(0f, 1.755f, -0.004f));
+        u.Rigid("head", Kit.Shell(MaterialSlot.Gold,
+            [Kit.V(0.098f, 1.738f), Kit.V(0.100f, 1.768f)], 0.012f, 360f, new(1f, 1.04f), 90f, 20),
+            Kit.At(0f, 0f, -0.004f));
+        u.Rigid("head", Stars.FourPoint(MaterialSlot.Gold, 0.072f, 0.018f, 0.36f),
+            Kit.At(0f, 0.052f, 0.096f) * brow);
     }
 
     /// <summary>
