@@ -13,7 +13,7 @@ internal readonly record struct PedestalGlow(Color Color, float Energy)
     public static PedestalGlow Of(Color rim, StandeeRank rank, bool framed)
     {
         Color color = rank.Apex ? rim.Lerp(AstralPalette.TierApexGold, 0.55f) : rim;
-        float energy = framed ? 2.55f : rank.Apex ? 2.60f : rank.Veteran ? 2.15f : 1.85f;
+        float energy = framed ? 1.85f : rank.Apex ? 1.90f : rank.Veteran ? 1.55f : 1.35f;
         return new PedestalGlow(color, energy);
     }
 }

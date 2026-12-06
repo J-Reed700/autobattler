@@ -11,23 +11,23 @@ public sealed class AuraGlowTests
 
     [Fact]
     public void AUnitBelowTheApexThatIsNeitherLargeNorAHeroCastsNoLight() =>
-        Assert.Equal(new AuraGlow(false, Rim, 1.4f), AuraGlow.Of(new StandeeRank(Large: false, Hero: false, Stage: PromotionStage.Veteran), Rim));
+        Assert.Equal(new AuraGlow(false, Rim, 0.85f), AuraGlow.Of(new StandeeRank(Large: false, Hero: false, Stage: PromotionStage.Veteran), Rim));
 
     [Fact]
     public void ALargeUnitCastsItsRimColorEvenAsAnApexHero()
     {
-        Assert.Equal(new AuraGlow(true, Rim, 1.4f), AuraGlow.Of(new StandeeRank(Large: true, Hero: false, Stage: PromotionStage.Base), Rim));
-        Assert.Equal(new AuraGlow(true, Rim, 1.4f), AuraGlow.Of(new StandeeRank(Large: true, Hero: true, Stage: PromotionStage.Apex), Rim));
+        Assert.Equal(new AuraGlow(true, Rim, 0.85f), AuraGlow.Of(new StandeeRank(Large: true, Hero: false, Stage: PromotionStage.Base), Rim));
+        Assert.Equal(new AuraGlow(true, Rim, 0.85f), AuraGlow.Of(new StandeeRank(Large: true, Hero: true, Stage: PromotionStage.Apex), Rim));
     }
 
     [Fact]
     public void AnApexUnitCastsApexGoldEvenAsAHero()
     {
-        Assert.Equal(new AuraGlow(true, AstralPalette.TierApexGold, 1.80f), AuraGlow.Of(new StandeeRank(Large: false, Hero: false, Stage: PromotionStage.Apex), Rim));
-        Assert.Equal(new AuraGlow(true, AstralPalette.TierApexGold, 1.80f), AuraGlow.Of(new StandeeRank(Large: false, Hero: true, Stage: PromotionStage.Apex), Rim));
+        Assert.Equal(new AuraGlow(true, AstralPalette.TierApexGold, 1.15f), AuraGlow.Of(new StandeeRank(Large: false, Hero: false, Stage: PromotionStage.Apex), Rim));
+        Assert.Equal(new AuraGlow(true, AstralPalette.TierApexGold, 1.15f), AuraGlow.Of(new StandeeRank(Large: false, Hero: true, Stage: PromotionStage.Apex), Rim));
     }
 
     [Fact]
     public void AHeroCastsGold() =>
-        Assert.Equal(new AuraGlow(true, AstralPalette.Gold, 1.65f), AuraGlow.Of(new StandeeRank(Large: false, Hero: true, Stage: PromotionStage.Base), Rim));
+        Assert.Equal(new AuraGlow(true, AstralPalette.Gold, 1.05f), AuraGlow.Of(new StandeeRank(Large: false, Hero: true, Stage: PromotionStage.Base), Rim));
 }

@@ -64,7 +64,7 @@ internal sealed class StandeeBody
             Name = "HeroAuraLight",
             Position = new Vector3(0.0f, 0.55f, 0.35f),
             OmniRange = 3.2f,
-            LightEnergy = 1.4f,
+            LightEnergy = 0.85f,
             LightColor = AstralPalette.Gold,
             Visible = false
         };
@@ -90,7 +90,7 @@ internal sealed class StandeeBody
         {
             _portraitUnit = unit;
             _portraitStage = stage;
-            _portrait = _art.GetUnitPortrait(unit, stage);
+            _portrait = _art.GetUnitCutout(unit, stage);
         }
 
         return _portrait;

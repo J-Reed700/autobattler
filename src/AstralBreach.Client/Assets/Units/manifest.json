@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-06T01:01:20.5910680Z",
+  "exportedAt": "2026-12-06T02:14:35.6735930Z",
   "unitCount": 138,
   "units": [
     {
@@ -11,6 +11,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_strip.png"
       }
     },
@@ -22,6 +25,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_strip.png"
       }
     },
@@ -33,6 +39,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_strip.png"
       }
     },
@@ -44,6 +53,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_strip.png"
       }
     },
@@ -55,6 +67,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_strip.png"
       }
     },
@@ -66,6 +81,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_strip.png"
       }
     },
@@ -77,6 +95,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_strip.png"
       }
     },
@@ -88,6 +109,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_strip.png"
       }
     },
@@ -99,6 +123,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/aether_extractor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aether_extractor_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/aether_extractor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/aether_extractor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/aether_extractor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/aether_extractor_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/aether_extractor_strip.png"
       }
     },
@@ -110,6 +137,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/arc_conductor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/arc_conductor_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/arc_conductor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/arc_conductor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/arc_conductor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/arc_conductor_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/arc_conductor_strip.png"
       }
     },
@@ -121,6 +151,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/arc_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/arc_sentinel_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/arc_sentinel_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/arc_sentinel_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/arc_sentinel_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/arc_sentinel_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/arc_sentinel_strip.png"
       }
     },
@@ -132,6 +165,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/blight_spitter_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/blight_spitter_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/blight_spitter_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/blight_spitter_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/blight_spitter_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/blight_spitter_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/blight_spitter_strip.png"
       }
     },
@@ -143,6 +179,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/bone_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/bone_drone_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/bone_drone_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/bone_drone_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/bone_drone_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/bone_drone_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/bone_drone_strip.png"
       }
     },
@@ -154,6 +193,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_strip.png"
       }
     },
@@ -165,6 +207,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_strip.png"
       }
     },
@@ -176,6 +221,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_strip.png"
       }
     },
@@ -187,6 +235,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_strip.png"
       }
     },
@@ -198,6 +249,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_strip.png"
       }
     },
@@ -209,6 +263,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_strip.png"
       }
     },
@@ -220,6 +277,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/breach_trooper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/breach_trooper_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/breach_trooper_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/breach_trooper_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/breach_trooper_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/breach_trooper_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/breach_trooper_strip.png"
       }
     },
@@ -231,6 +291,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chitin_reaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chitin_reaver_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chitin_reaver_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chitin_reaver_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chitin_reaver_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chitin_reaver_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chitin_reaver_strip.png"
       }
     },
@@ -242,6 +305,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_strip.png"
       }
     },
@@ -253,6 +319,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_strip.png"
       }
     },
@@ -264,6 +333,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_strip.png"
       }
     },
@@ -275,6 +347,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_lancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_lancer_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_lancer_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_lancer_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_lancer_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_lancer_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_lancer_strip.png"
       }
     },
@@ -286,6 +361,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_strip.png"
       }
     },
@@ -297,6 +375,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_strip.png"
       }
     },
@@ -308,6 +389,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_sniper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_sniper_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_sniper_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_sniper_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_sniper_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_sniper_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_sniper_strip.png"
       }
     },
@@ -319,6 +403,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_strip.png"
       }
     },
@@ -330,6 +417,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_strip.png"
       }
     },
@@ -341,6 +431,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_warden_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/chrono_warden_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chrono_warden_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chrono_warden_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chrono_warden_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/chrono_warden_strip.png"
       }
     },
@@ -352,6 +445,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/commander_ossuary_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_ossuary_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/commander_ossuary_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/commander_ossuary_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/commander_ossuary_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/commander_ossuary_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/commander_ossuary_strip.png"
       }
     },
@@ -363,6 +459,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/commander_selene_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_selene_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/commander_selene_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/commander_selene_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/commander_selene_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/commander_selene_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/commander_selene_strip.png"
       }
     },
@@ -374,6 +473,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/commander_solarius_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_solarius_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/commander_solarius_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/commander_solarius_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/commander_solarius_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/commander_solarius_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/commander_solarius_strip.png"
       }
     },
@@ -385,6 +487,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/commander_vaelis_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_vaelis_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/commander_vaelis_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/commander_vaelis_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/commander_vaelis_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/commander_vaelis_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/commander_vaelis_strip.png"
       }
     },
@@ -396,6 +501,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/commander_varek_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_varek_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/commander_varek_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/commander_varek_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/commander_varek_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/commander_varek_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/commander_varek_strip.png"
       }
     },
@@ -407,6 +515,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/commander_vexia_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_vexia_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/commander_vexia_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/commander_vexia_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/commander_vexia_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/commander_vexia_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/commander_vexia_strip.png"
       }
     },
@@ -418,6 +529,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_strip.png"
       }
     },
@@ -429,6 +543,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_strip.png"
       }
     },
@@ -440,6 +557,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_strip.png"
       }
     },
@@ -451,6 +571,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_strip.png"
       }
     },
@@ -462,6 +585,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_strip.png"
       }
     },
@@ -473,6 +599,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_strip.png"
       }
     },
@@ -484,6 +613,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_strip.png"
       }
     },
@@ -495,6 +627,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_strip.png"
       }
     },
@@ -506,6 +641,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_strip.png"
       }
     },
@@ -517,6 +655,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_strip.png"
       }
     },
@@ -528,6 +669,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_strip.png"
       }
     },
@@ -539,6 +683,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_strip.png"
       }
     },
@@ -550,6 +697,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_strip.png"
       }
     },
@@ -561,6 +711,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_strip.png"
       }
     },
@@ -572,6 +725,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_strip.png"
       }
     },
@@ -583,6 +739,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_strip.png"
       }
     },
@@ -594,6 +753,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_strip.png"
       }
     },
@@ -605,6 +767,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_strip.png"
       }
     },
@@ -616,6 +781,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_strip.png"
       }
     },
@@ -627,6 +795,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_strip.png"
       }
     },
@@ -638,6 +809,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_strip.png"
       }
     },
@@ -649,6 +823,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_strip.png"
       }
     },
@@ -660,6 +837,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_strip.png"
       }
     },
@@ -671,6 +851,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_strip.png"
       }
     },
@@ -682,6 +865,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_strip.png"
       }
     },
@@ -693,6 +879,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_strip.png"
       }
     },
@@ -704,6 +893,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_strip.png"
       }
     },
@@ -715,6 +907,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_strip.png"
       }
     },
@@ -726,6 +921,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_strip.png"
       }
     },
@@ -737,6 +935,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_strip.png"
       }
     },
@@ -748,6 +949,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_strip.png"
       }
     },
@@ -759,6 +963,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_strip.png"
       }
     },
@@ -770,6 +977,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_strip.png"
       }
     },
@@ -781,6 +991,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_strip.png"
       }
     },
@@ -792,6 +1005,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_strip.png"
       }
     },
@@ -803,6 +1019,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_strip.png"
       }
     },
@@ -814,6 +1033,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_strip.png"
       }
     },
@@ -825,6 +1047,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_strip.png"
       }
     },
@@ -836,6 +1061,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_strip.png"
       }
     },
@@ -847,6 +1075,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_strip.png"
       }
     },
@@ -858,6 +1089,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/flux_battery_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/flux_battery_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/flux_battery_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/flux_battery_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/flux_battery_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/flux_battery_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/flux_battery_strip.png"
       }
     },
@@ -869,6 +1103,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/flux_siphon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/flux_siphon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/flux_siphon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/flux_siphon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/flux_siphon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/flux_siphon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/flux_siphon_strip.png"
       }
     },
@@ -880,6 +1117,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_strip.png"
       }
     },
@@ -891,6 +1131,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_strip.png"
       }
     },
@@ -902,6 +1145,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_strip.png"
       }
     },
@@ -913,6 +1159,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_strip.png"
       }
     },
@@ -924,6 +1173,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_colossus_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_colossus_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_colossus_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_colossus_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_colossus_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_colossus_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_colossus_strip.png"
       }
     },
@@ -935,6 +1187,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_strip.png"
       }
     },
@@ -946,6 +1201,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_strip.png"
       }
     },
@@ -957,6 +1215,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_strip.png"
       }
     },
@@ -968,6 +1229,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_strip.png"
       }
     },
@@ -979,6 +1243,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_strip.png"
       }
     },
@@ -990,6 +1257,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_strip.png"
       }
     },
@@ -1001,6 +1271,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_strip.png"
       }
     },
@@ -1012,6 +1285,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_strip.png"
       }
     },
@@ -1023,6 +1299,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_strip.png"
       }
     },
@@ -1034,6 +1313,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_strip.png"
       }
     },
@@ -1045,6 +1327,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/horizon_wraith_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/horizon_wraith_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/horizon_wraith_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/horizon_wraith_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/horizon_wraith_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/horizon_wraith_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/horizon_wraith_strip.png"
       }
     },
@@ -1056,6 +1341,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_strip.png"
       }
     },
@@ -1067,6 +1355,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_strip.png"
       }
     },
@@ -1078,6 +1369,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_strip.png"
       }
     },
@@ -1089,6 +1383,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_strip.png"
       }
     },
@@ -1100,6 +1397,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_strip.png"
       }
     },
@@ -1111,6 +1411,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_strip.png"
       }
     },
@@ -1122,6 +1425,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_strip.png"
       }
     },
@@ -1133,6 +1439,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_strip.png"
       }
     },
@@ -1144,6 +1453,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_strip.png"
       }
     },
@@ -1155,6 +1467,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_strip.png"
       }
     },
@@ -1166,6 +1481,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_strip.png"
       }
     },
@@ -1177,6 +1495,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/mana_relay_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mana_relay_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/mana_relay_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/mana_relay_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/mana_relay_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/mana_relay_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/mana_relay_strip.png"
       }
     },
@@ -1188,6 +1509,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_strip.png"
       }
     },
@@ -1199,6 +1523,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/nanite_wisp_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/nanite_wisp_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/nanite_wisp_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/nanite_wisp_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/nanite_wisp_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/nanite_wisp_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/nanite_wisp_strip.png"
       }
     },
@@ -1210,6 +1537,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_strip.png"
       }
     },
@@ -1221,6 +1551,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_strip.png"
       }
     },
@@ -1232,6 +1565,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_strip.png"
       }
     },
@@ -1243,6 +1579,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_strip.png"
       }
     },
@@ -1254,6 +1593,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_strip.png"
       }
     },
@@ -1265,6 +1607,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_strip.png"
       }
     },
@@ -1276,6 +1621,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/obsidian_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/obsidian_warden_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/obsidian_warden_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/obsidian_warden_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/obsidian_warden_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/obsidian_warden_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/obsidian_warden_strip.png"
       }
     },
@@ -1287,6 +1635,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_strip.png"
       }
     },
@@ -1298,6 +1649,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_strip.png"
       }
     },
@@ -1309,6 +1663,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_strip.png"
       }
     },
@@ -1320,6 +1677,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_strip.png"
       }
     },
@@ -1331,6 +1691,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_strip.png"
       }
     },
@@ -1342,6 +1705,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_strip.png"
       }
     },
@@ -1353,6 +1719,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_strip.png"
       }
     },
@@ -1364,6 +1733,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/phase_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/phase_stalker_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/phase_stalker_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/phase_stalker_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/phase_stalker_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/phase_stalker_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/phase_stalker_strip.png"
       }
     },
@@ -1375,6 +1747,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/plague_harvester_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/plague_harvester_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/plague_harvester_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/plague_harvester_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/plague_harvester_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/plague_harvester_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/plague_harvester_strip.png"
       }
     },
@@ -1386,6 +1761,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/plasma_marksman_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/plasma_marksman_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/plasma_marksman_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/plasma_marksman_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/plasma_marksman_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/plasma_marksman_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/plasma_marksman_strip.png"
       }
     },
@@ -1397,6 +1775,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/railgunner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/railgunner_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/railgunner_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/railgunner_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/railgunner_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/railgunner_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/railgunner_strip.png"
       }
     },
@@ -1408,6 +1789,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/rift_hound_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/rift_hound_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/rift_hound_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/rift_hound_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/rift_hound_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/rift_hound_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/rift_hound_strip.png"
       }
     },
@@ -1419,6 +1803,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/rift_obelisk_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/rift_obelisk_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/rift_obelisk_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/rift_obelisk_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/rift_obelisk_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/rift_obelisk_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/rift_obelisk_strip.png"
       }
     },
@@ -1430,6 +1817,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_strip.png"
       }
     },
@@ -1441,6 +1831,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/singularity_core_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/singularity_core_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/singularity_core_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/singularity_core_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/singularity_core_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/singularity_core_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/singularity_core_strip.png"
       }
     },
@@ -1452,6 +1845,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_strip.png"
       }
     },
@@ -1463,6 +1859,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/soul_furnace_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/soul_furnace_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/soul_furnace_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/soul_furnace_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/soul_furnace_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/soul_furnace_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/soul_furnace_strip.png"
       }
     },
@@ -1474,6 +1873,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/temporal_executioner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/temporal_executioner_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/temporal_executioner_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/temporal_executioner_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/temporal_executioner_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/temporal_executioner_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/temporal_executioner_strip.png"
       }
     },
@@ -1485,6 +1887,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_strip.png"
       }
     },
@@ -1496,6 +1901,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/void_assassin_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/void_assassin_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/void_assassin_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/void_assassin_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/void_assassin_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/void_assassin_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/void_assassin_strip.png"
       }
     },
@@ -1507,6 +1915,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/void_inquisitor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/void_inquisitor_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/void_inquisitor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/void_inquisitor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/void_inquisitor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/void_inquisitor_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/void_inquisitor_strip.png"
       }
     },
@@ -1518,6 +1929,9 @@
         "standard": "src/AstralBreach.Client/Assets/Units/void_leech_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/void_leech_elite.png",
         "champion": "src/AstralBreach.Client/Assets/Units/void_leech_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/void_leech_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/void_leech_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/void_leech_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/void_leech_strip.png"
       }
     }

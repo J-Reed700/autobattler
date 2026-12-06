@@ -3,7 +3,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
-/// Resolves resource paths for baked UnitForge portraits/strips and Studio <c>.pfo.json</c> SDF overrides.
+/// Resolves resource paths for baked UnitForge portraits, cutouts, strips, and Studio <c>.pfo.json</c> SDF overrides.
 /// </summary>
 public static class UnitForgeAssetPaths
 {
@@ -43,6 +43,17 @@ public static class UnitForgeAssetPaths
     /// <summary>Returns the Godot resource path for a baked UnitForge portrait at <paramref name="stage"/>.</summary>
     public static string PortraitResPath(string unitDefId, PromotionStage stage) =>
         PortraitResPath(unitDefId, TierNumber(stage));
+
+    /// <summary>Returns the Godot resource path for a baked transparent UnitForge cutout sprite at <paramref name="tier"/>.</summary>
+    public static string CutoutResPath(string unitDefId, int tier = 1)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(unitDefId);
+        return $"{UnitsResDir}/{unitDefId.Trim()}_cutout_{TierName(tier)}.png";
+    }
+
+    /// <summary>Returns the Godot resource path for a baked transparent UnitForge cutout sprite at <paramref name="stage"/>.</summary>
+    public static string CutoutResPath(string unitDefId, PromotionStage stage) =>
+        CutoutResPath(unitDefId, TierNumber(stage));
 
     /// <summary>Returns the Godot resource path for a unit's <c>160x80</c> wide card strip texture.</summary>
     public static string StripResPath(string unitDefId)

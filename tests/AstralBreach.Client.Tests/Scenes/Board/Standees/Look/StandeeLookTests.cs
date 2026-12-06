@@ -16,8 +16,8 @@ public sealed class StandeeLookTests
         StandeeLook look = StandeeLook.Of(StandeeUnits.Of(Faction.Player).AsClass(UnitClass.Commander), frame: null);
 
         Assert.Equal(AstralPalette.Gold, look.Card.Rim);
-        Assert.Equal(new PedestalGlow(AstralPalette.Gold, 1.85f), look.Pedestal);
-        Assert.Equal(new AuraGlow(true, AstralPalette.Gold, 1.4f), look.Aura);
+        Assert.Equal(new PedestalGlow(AstralPalette.Gold, 1.35f), look.Pedestal);
+        Assert.Equal(new AuraGlow(true, AstralPalette.Gold, 0.85f), look.Aura);
         Assert.Equal(0.0f, look.Card.TierGlow);
     }
 
@@ -27,8 +27,8 @@ public sealed class StandeeLookTests
         StandeeLook look = StandeeLook.Of(StandeeUnits.Of(Faction.Player).AsClass(UnitClass.Commander), Frame);
 
         Assert.Equal(Frame, look.Card.Rim);
-        Assert.Equal(new PedestalGlow(Frame, 2.55f), look.Pedestal);
-        Assert.Equal(new AuraGlow(true, Frame, 1.4f), look.Aura);
+        Assert.Equal(new PedestalGlow(Frame, 1.85f), look.Pedestal);
+        Assert.Equal(new AuraGlow(true, Frame, 0.85f), look.Aura);
         Assert.Equal(0.90f, look.Card.TierGlow);
     }
 
@@ -45,7 +45,7 @@ public sealed class StandeeLookTests
 
         Assert.True(look.Apex);
         Assert.Same(StandeeSize.Apex, look.Size);
-        Assert.Equal(new AuraGlow(true, AstralPalette.TierApexGold, 1.80f), look.Aura);
+        Assert.Equal(new AuraGlow(true, AstralPalette.TierApexGold, 1.15f), look.Aura);
     }
 
     [Fact]

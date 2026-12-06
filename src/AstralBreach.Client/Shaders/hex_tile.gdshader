@@ -83,13 +83,13 @@ void fragment() {
 	tile_albedo = mix(tile_albedo, breach_col, clamp(breach_mask * 0.68, 0.0, 0.88));
 
 	// HDR Emission along hex borders, highlights, hover, and breach warning rings.
-	vec3 border_emit = edge_color.rgb * (outer_border * 0.85 + inner_groove * 0.25) * v_top_mask;
+	vec3 border_emit = edge_color.rgb * (outer_border * 0.42 + inner_groove * 0.14) * v_top_mask;
 	vec3 hl_emit = highlight_color.rgb * hl_active * (outer_border * 1.85 + hl_fill * 0.45);
 	vec3 hover_emit = hover_col * (hover_rim * 2.1 + hover_strength * 0.22);
 	vec3 breach_emit = breach_col * breach_mask * 2.25;
 
 	ALBEDO = tile_albedo;
-	METALLIC = mix(0.28, 0.58, outer_border) + micro * 0.08;
-	ROUGHNESS = mix(0.24, 0.42, micro) - outer_border * 0.08;
+	METALLIC = mix(0.08, 0.20, outer_border) + micro * 0.03;
+	ROUGHNESS = mix(0.84, 0.94, micro) - outer_border * 0.06;
 	EMISSION = border_emit + hl_emit + hover_emit + breach_emit;
 }

@@ -43,6 +43,10 @@ internal sealed class BakedUnitArt
     public ImageTexture Portrait(string bakedId, int tier) =>
         _loadTexture(UnitForgeAssetPaths.PortraitResPath(bakedId, tier));
 
+    /// <summary>The transparent cutout sprite baked under <paramref name="bakedId"/> at <paramref name="tier"/> (1 to 3).</summary>
+    public ImageTexture Cutout(string bakedId, int tier) =>
+        _loadTexture(UnitForgeAssetPaths.CutoutResPath(bakedId, tier));
+
     /// <summary>The card strip baked under <paramref name="bakedId"/>.</summary>
     public ImageTexture Strip(string bakedId) =>
         _loadTexture(UnitForgeAssetPaths.StripResPath(bakedId));

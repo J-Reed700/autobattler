@@ -34,20 +34,20 @@ internal sealed class LightingRig
         var playerRim = new OmniLight3D
         {
             Name = "PlayerCyanRim",
-            Position = new Vector3(-5.5f, 3.2f, 1.5f),
+            Position = new Vector3(-5.5f, 5.0f, 1.8f),
             LightColor = theme.PlayerRim,
-            LightEnergy = 2.4f,
-            OmniRange = 12.0f
+            LightEnergy = 1.05f,
+            OmniRange = 14.0f
         };
         viewport.AddChild(playerRim);
 
         var enemyRim = new OmniLight3D
         {
             Name = "EnemyCrimsonRim",
-            Position = new Vector3(5.5f, 3.2f, -1.0f),
+            Position = new Vector3(5.5f, 5.0f, -1.0f),
             LightColor = theme.EnemyRim,
-            LightEnergy = 2.4f,
-            OmniRange = 12.0f
+            LightEnergy = 1.05f,
+            OmniRange = 14.0f
         };
         viewport.AddChild(enemyRim);
         return new LightingRig(key, playerRim, enemyRim);
