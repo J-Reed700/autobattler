@@ -29,6 +29,7 @@ internal static class BreachDepthRules
             WavePulseReduction: 0),
         Start: new BreachStartModifiers(SalvageDelta: 0, CommanderMaxHpDelta: 0),
         ShopPriceMultiplier: 1.0,
+        ScoreMultiplierPercent: 100,
         ActiveRules: []);
 
     /// <summary>The rule each depth after the standard breach adds, in depth order.</summary>
@@ -36,12 +37,15 @@ internal static class BreachDepthRules
     [
         new(
             Kind: BreachDepthRuleKind.ReinforcedVanguard,
+            ScoreMultiplierPercent: 115,
             Change: depth => depth with { Enemies = depth.Enemies with { HpMultiplier = ReinforcedVanguardEnemyHp } }),
         new(
             Kind: BreachDepthRuleKind.HardenedOrdnance,
+            ScoreMultiplierPercent: 130,
             Change: depth => depth with { Enemies = depth.Enemies with { DamageMultiplier = HardenedOrdnanceEnemyDamage } }),
         new(
             Kind: BreachDepthRuleKind.VolatileEconomy,
+            ScoreMultiplierPercent: 150,
             Change: depth => depth with
             {
                 ShopPriceMultiplier = VolatileEconomyShopPrice,
@@ -49,9 +53,11 @@ internal static class BreachDepthRules
             }),
         new(
             Kind: BreachDepthRuleKind.AcceleratedWaves,
+            ScoreMultiplierPercent: 175,
             Change: depth => depth with { Enemies = depth.Enemies with { WavePulseReduction = AcceleratedWavesPulseReduction } }),
         new(
             Kind: BreachDepthRuleKind.AstralSingularity,
+            ScoreMultiplierPercent: 200,
             Change: depth => depth with
             {
                 Enemies = depth.Enemies with

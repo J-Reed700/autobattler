@@ -253,9 +253,9 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
     {
         _metaProgression.RecordFinishedRun(session, DateTimeOffset.UtcNow);
         ShowMetaProgress();
-        int? leaderboardRank = _metaProgression.RankOf(snap.Settings.RunId);
+        RunStandingSnapshot standing = _metaProgression.StandingOf(snap.Settings.RunId);
         ShowScreen(_screens.RunEnd, () => _screens.RunEnd.ShowSummary(
-            snap, _catalog, HeroCosmetics, _screens.Battle.LastKillingBlowSummary, _screens.Battle.LastCommanderDamageEvents, leaderboardRank));
+            snap, _catalog, HeroCosmetics, _screens.Battle.LastKillingBlowSummary, _screens.Battle.LastCommanderDamageEvents, standing));
     }
 
     private void ShowTitleScreen()

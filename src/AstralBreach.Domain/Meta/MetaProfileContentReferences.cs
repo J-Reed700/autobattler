@@ -12,7 +12,7 @@ internal static class MetaProfileContentReferences
 {
     /// <exception cref="UnknownContentException">A reference doesn't resolve; the message names every one that doesn't.</exception>
     public static void Check(
-        ImmutableDictionary<CommanderDefId, CommanderRecord> commanderRecords,
+        CareerProgress career,
         ImmutableArray<RunHistoryEntry> recordedRuns,
         ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
         ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander,
@@ -20,7 +20,8 @@ internal static class MetaProfileContentReferences
     {
         IEnumerable<string> missing =
         [
-            .. Missing(content.Commanders, commanderRecords.Keys, "commander with lifetime records"),
+            .. Missing(content.Commanders, career.Commanders.Keys, "commander with lifetime records"),
+            .. Missing(content.Commanders, MilestoneCommanders(career.Records), "commander in career milestones"),
             .. Missing(content.Commanders, recordedRuns.Select(static entry => entry.Identity.CommanderId), "commander in the run history"),
             .. Missing(content.Commanders, equippedCosmeticsByCommander.Keys, "commander wearing cosmetics"),
             .. Missing(content.Relics, recordedRuns.SelectMany(static entry => entry.Build.RelicIds), "relic in run build"),
@@ -32,6 +33,27 @@ internal static class MetaProfileContentReferences
         if (problems.Length > 0)
         {
             throw new UnknownContentException($"Profile refers to content that no longer exists: {string.Join("; ", problems)}.");
+        }
+    }
+
+    private static IEnumerable<CommanderDefId> MilestoneCommanders(CareerRecords records)
+    {
+        CareerMilestone?[] milestones =
+        [
+            records.HighestScore,
+            records.DeepestVictory,
+            records.MostElites,
+            records.CleanestVictory,
+            records.LeanestVictory,
+            records.BiggestRelicHoard,
+            records.HighestSalvage
+        ];
+        foreach (CareerMilestone? milestone in milestones)
+        {
+            if (milestone is not null)
+            {
+                yield return milestone.CommanderId;
+            }
         }
     }
 

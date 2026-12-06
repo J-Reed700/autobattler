@@ -1,7 +1,7 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Rules;
-using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
@@ -12,6 +12,9 @@ namespace AstralBreach.Client.Scenes.UI.Leaderboard;
 /// <summary>Maps a finished expedition snapshot to its full inspector dossier.</summary>
 internal static class LeaderboardDossierMapper
 {
+    private static readonly ImmutableArray<CardType> CardTypeOrder =
+        [CardType.Unit, CardType.Order, CardType.Augment, CardType.Banner];
+
     public static LeaderboardDossierModel Map(LeaderboardEntrySnapshot entry, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(entry);
@@ -47,7 +50,7 @@ internal static class LeaderboardDossierMapper
         int? overallRank,
         CommanderDefinition commander) => new(
         run.Settings.RunId,
-        overallRank ?? 0,
+        overallRank,
         run.Score.Grade,
         RunScoreText.FormatScore(run.Score.TotalScore),
         run.CommanderName,
@@ -59,10 +62,10 @@ internal static class LeaderboardDossierMapper
         BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(run.Settings.BreachDepth);
         return new LeaderboardDossierMetaModel(
             run.Outcome.Victory,
-            run.Outcome.Victory ? "VICTORY" : "DEFEAT",
+            RunScoreText.OutcomeBadge(run.Outcome.Victory),
             BattleModeText.NameCaps(run.Settings.Mode),
             BreachDepthText.Named(depth),
-            RunScoreText.FormatMultiplier(run.Score.DepthMultiplierPercent),
+            RunScoreText.DepthMultiplierBadge(run.Score.DepthMultiplierPercent),
             run.CompletedAtUtc.UtcDateTime.ToString("yyyy-MM-dd HH:mm 'UTC'", CultureInfo.InvariantCulture),
             run.Settings.Seed);
     }
@@ -70,13 +73,13 @@ internal static class LeaderboardDossierMapper
     private static LeaderboardDossierTelemetryModel Telemetry(RunHistorySnapshot run)
     {
         RunPerformanceSnapshot perf = run.Telemetry.Performance;
-        int hullPercent = RunScoreEvaluator.HullIntegrityPercent(perf);
+        RunHullSnapshot hull = perf.Hull;
         return new LeaderboardDossierTelemetryModel(
             string.Create(CultureInfo.InvariantCulture, $"ACT {run.Outcome.ActReached}/{RuleFigures.Current.Run.LastAct}"),
             run.Outcome.FloorsCleared.ToString(CultureInfo.InvariantCulture),
             run.Outcome.BattlesWon.ToString(CultureInfo.InvariantCulture),
             run.Outcome.ElitesDefeated.ToString(CultureInfo.InvariantCulture),
-            string.Create(CultureInfo.InvariantCulture, $"{perf.RemainingHp}/{perf.MaxHp} ({hullPercent}%)"),
+            string.Create(CultureInfo.InvariantCulture, $"{hull.RemainingHp}/{hull.MaxHp} ({hull.IntegrityPercent}%)"),
             SalvageAmountText.For(perf.FinalSalvage),
             string.Create(CultureInfo.InvariantCulture, $"{perf.DeckSize} ({perf.UpgradedCards}U · {perf.EnchantedCards}E) / {perf.EquippedGearCount} GEAR"));
     }
@@ -105,16 +108,15 @@ internal static class LeaderboardDossierMapper
                     sample.Rarity,
                     TypeBadge(sample.Play.CardType));
             })
-            .OrderBy(entry => TypeOrder(entry.Type))
+            .OrderBy(static entry => TypeOrder(entry.Type))
             .ThenByDescending(static entry => entry.Count)
             .ThenBy(static entry => entry.Name, StringComparer.Ordinal)
     ];
 
     private static string DeckMixSummary(IReadOnlyList<CardDefinition> cards)
     {
-        CardType[] order = [CardType.Unit, CardType.Order, CardType.Augment, CardType.Banner];
         List<string> parts = [];
-        foreach (CardType type in order)
+        foreach (CardType type in CardTypeOrder)
         {
             int count = cards.Count(card => card.Play.CardType == type);
             if (count > 0)
@@ -135,12 +137,9 @@ internal static class LeaderboardDossierMapper
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Not a card type.")
     };
 
-    private static int TypeOrder(CardType type) => type switch
+    private static int TypeOrder(CardType type)
     {
-        CardType.Unit => 0,
-        CardType.Order => 1,
-        CardType.Augment => 2,
-        CardType.Banner => 3,
-        _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Not a card type.")
-    };
+        int order = CardTypeOrder.IndexOf(type);
+        return order >= 0 ? order : throw new ArgumentOutOfRangeException(nameof(type), type, "Not a card type.");
+    }
 }

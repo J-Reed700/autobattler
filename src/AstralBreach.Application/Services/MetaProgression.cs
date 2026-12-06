@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Services;
 
@@ -47,10 +48,43 @@ public sealed class MetaProgression
         return new MetaProgression(new UnsavedMetaRepository(), catalog, MetaProfile.Empty);
     }
 
+    /// <summary>
+    /// Builds an unsaved progression by recording and validating every run in <paramref name="runs"/> through the Domain's
+    /// rules, so fixtures and tests share one authoritative pipeline for scores, rankings, standings, and career records.
+    /// </summary>
+    /// <exception cref="UnreachableStateException">An input run breaks a <see cref="MetaProfile"/> rule.</exception>
+    /// <exception cref="Domain.Content.UnknownContentException">An input run references content absent from <paramref name="catalog"/>.</exception>
+    public static MetaProgression UnsavedFromRuns(IContentCatalog catalog, IEnumerable<RecordedRunInput> runs)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(runs);
+
+        MetaProfile profile = MetaProfile.Empty;
+        foreach (RecordedRunInput run in runs)
+        {
+            ArgumentNullException.ThrowIfNull(run);
+            RunHistoryEntry entry = ToEntry(run);
+            profile = profile.RecordRun(entry);
+        }
+
+        MetaProfile validated = MetaProfile.Restore(
+            profile.Career,
+            profile.RecordedRuns,
+            profile.UnlockedCosmeticIds,
+            profile.EquippedCosmeticsByCommander,
+            catalog);
+        return new MetaProgression(new UnsavedMetaRepository(), catalog, validated);
+    }
+
     public MetaSnapshot GetSnapshot() => _snapshot;
 
-    /// <summary>Returns the 1-based overall leaderboard rank of <paramref name="runId"/>, or null if not retained in the top list.</summary>
-    public int? RankOf(RunId runId) => _profile.RankOf(runId);
+    /// <summary>Returns the stored score and overall leaderboard rank of recorded run <paramref name="runId"/>.</summary>
+    /// <exception cref="KeyNotFoundException"><paramref name="runId"/> is not currently recorded in this profile.</exception>
+    public RunStandingSnapshot StandingOf(RunId runId)
+    {
+        RunHistoryEntry entry = _profile.GetRecordedRun(runId);
+        return new RunStandingSnapshot(runId, RunScoreSnapshotMapper.ToSnapshot(entry.Score), _profile.RankOf(runId));
+    }
 
     /// <summary>
     /// Adds the cosmetic the run's last won fight dropped to the player's collection: the one place the game unlocks a
@@ -96,13 +130,7 @@ public sealed class MetaProgression
     public void RecordFinishedRun(RunSession session, DateTimeOffset completedAtUtc)
     {
         ArgumentNullException.ThrowIfNull(session);
-        RunSnapshot run = session.GetSnapshot();
-        if (run.Phase is not (RunPhase.Victory or RunPhase.Defeat))
-        {
-            throw new ArgumentException($"Only a finished run can be recorded, but this one is in {run.Phase}.", nameof(session));
-        }
-
-        Apply(_profile.RecordRun(RunScoreEvaluator.ToHistoryEntry(run, completedAtUtc)));
+        Apply(_profile.RecordRun(session.ToHistoryEntry(completedAtUtc)));
     }
 
     private void Apply(MetaProfile updated)
@@ -115,5 +143,32 @@ public sealed class MetaProgression
         _profile = updated;
         _snapshot = MetaSnapshotBuilder.Build(updated, _catalog);
         _repository.Save(updated);
+    }
+
+    private static RunHistoryEntry ToEntry(RecordedRunInput input)
+    {
+        RecordedRunDetailsInput details = input.Details;
+        var identity = new RunIdentity(
+            RunIds.For(input.Seed, input.CommanderId, input.RunStamp),
+            input.Seed,
+            input.CommanderId,
+            input.Mode,
+            input.BreachDepth);
+        var outcome = new RunOutcome(
+            details.Outcome.Victory,
+            details.Outcome.ActReached,
+            details.Outcome.BattlesWon,
+            details.Outcome.ElitesDefeated,
+            details.Outcome.FloorsCleared);
+        var performance = new RunPerformance(
+            details.Performance.RemainingHp,
+            details.Performance.MaxHp,
+            details.Performance.FinalSalvage,
+            details.Performance.DeckSize,
+            details.Performance.UpgradedCards,
+            details.Performance.EnchantedCards,
+            details.Performance.EquippedGearCount);
+        var build = new RunBuildSummary(details.Build.RelicIds, details.Build.DeckCardIds);
+        return RunHistoryEntry.Create(identity, outcome, performance, build, details.CompletedAtUtc);
     }
 }

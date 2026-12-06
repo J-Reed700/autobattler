@@ -52,8 +52,11 @@ internal sealed class LeaderboardRecordsPage
         bottomSplit.AddThemeConstantOverride("separation", 12);
         _content.AddChild(bottomSplit);
 
-        AddGradeHistogram(bottomSplit, LeaderboardAnalyticsMapper.GradeDistribution(state.Meta.Leaderboard));
-        AddModeSplit(bottomSplit, LeaderboardAnalyticsMapper.ModeSplits(state.Meta.Leaderboard));
+        AddGradeHistogram(
+            bottomSplit,
+            LeaderboardAnalyticsMapper.GradeDistribution(state.Meta.Analytics.LeaderboardGradeCounts),
+            state.Meta.Limits.MaxLeaderboardRuns);
+        AddModeSplit(bottomSplit, LeaderboardAnalyticsMapper.ModeSplits(state.Meta.Analytics.ModeStandings));
     }
 
     public void Clear() => NodeChildren.Clear(_content);
@@ -94,7 +97,7 @@ internal sealed class LeaderboardRecordsPage
     private void AddMatrixSection(IReadOnlyList<LeaderboardMatrixRowModel> rows)
     {
         int totalCleared = rows.Sum(static r => r.ClearedCount);
-        int totalCells = rows.Count * (BreachDepthModifiers.MaxBreachDepth - BreachDepthModifiers.MinBreachDepth + 1);
+        int totalCells = rows.Count * BreachDepthModifiers.AllDepths.Length;
         AddSectionHeading(string.Create(CultureInfo.InvariantCulture, $"BREACH CONQUEST MATRIX ({totalCleared} / {totalCells} CLEARED)"));
 
         VBoxContainer tray = LeaderboardChrome.AddTray(_content, AstralPalette.HairlineStrong, padX: 12, padY: 8, separation: 5);
@@ -115,9 +118,14 @@ internal sealed class LeaderboardRecordsPage
         AstralUiKit.StyleMonoLabel(cmd, 9, AstralPalette.TextDim, bold: true);
         row.AddChild(cmd);
 
-        for (int d = BreachDepthModifiers.MinBreachDepth; d <= BreachDepthModifiers.MaxBreachDepth; d++)
+        foreach (int depth in BreachDepthModifiers.AllDepths)
         {
-            row.AddChild(LeaderboardChrome.CreateColumnLabel($"D{d}", 68.0f, HorizontalAlignment.Center, AstralPalette.TextDim, 9));
+            row.AddChild(LeaderboardChrome.CreateColumnLabel(
+                string.Create(CultureInfo.InvariantCulture, $"D{depth}"),
+                68.0f,
+                HorizontalAlignment.Center,
+                AstralPalette.TextDim,
+                9));
         }
 
         row.AddChild(LeaderboardChrome.CreateColumnLabel("TOTAL", 54.0f, HorizontalAlignment.Right, AstralPalette.TextDim, 9));
@@ -155,10 +163,13 @@ internal sealed class LeaderboardRecordsPage
             10));
     }
 
-    private static void AddGradeHistogram(HBoxContainer split, IReadOnlyList<LeaderboardGradeBarModel> bars)
+    private static void AddGradeHistogram(
+        HBoxContainer split,
+        IReadOnlyList<LeaderboardGradeBarModel> bars,
+        int maxLeaderboardRuns)
     {
         VBoxContainer col = LeaderboardChrome.AddTray(split, AstralPalette.Hairline, padX: 12, padY: 10, separation: 6);
-        var hdr = new Label { Text = "GRADE DISTRIBUTION (TOP 50)" };
+        var hdr = new Label { Text = string.Create(CultureInfo.InvariantCulture, $"GRADE DISTRIBUTION (TOP {maxLeaderboardRuns})") };
         AstralUiKit.StyleMonoLabel(hdr, 10, AstralPalette.AccentBrass, bold: true, letterSpacing: 1);
         col.AddChild(hdr);
 

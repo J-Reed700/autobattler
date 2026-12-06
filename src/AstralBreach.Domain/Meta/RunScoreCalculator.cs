@@ -7,7 +7,7 @@ namespace AstralBreach.Domain.Meta;
 /// <summary>Computes itemized expedition scores, tactical feats, Breach Depth multipliers, and rank grades.</summary>
 public static class RunScoreCalculator
 {
-    private const int PercentBase = 100;
+    internal const int PercentBase = 100;
 
     /// <summary>Number of act bosses vanquished during the run.</summary>
     public static int BossesDefeated(RunOutcome outcome)
@@ -28,26 +28,20 @@ public static class RunScoreCalculator
     /// <summary>Total score multiplier in percent for <paramref name="breachDepth"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="breachDepth"/> is outside playable depths.</exception>
     public static int DepthMultiplierPercent(int breachDepth) =>
-        BreachDepthModifiers.IsBreachDepth(breachDepth)
-            ? RunScoreTuning.DepthMultiplierPercents[breachDepth]
-            : throw new ArgumentOutOfRangeException(nameof(breachDepth), breachDepth, $"{breachDepth} is not a breach depth; {BreachDepthModifiers.PlayedRange}.");
+        BreachDepthModifiers.ForDepth(breachDepth).ScoreMultiplierPercent;
 
     /// <summary>Grade band awarded for <paramref name="totalScore"/>.</summary>
-    public static RunGrade GradeFor(int totalScore) => totalScore switch
+    public static RunGrade GradeFor(int totalScore)
     {
-        >= RunScoreTuning.GradeSPlusMin => RunGrade.SPlus,
-        >= RunScoreTuning.GradeSMin => RunGrade.S,
-        >= RunScoreTuning.GradeAMin => RunGrade.A,
-        >= RunScoreTuning.GradeBMin => RunGrade.B,
-        >= RunScoreTuning.GradeCMin => RunGrade.C,
-        _ => RunGrade.D
-    };
+        foreach ((RunGrade grade, int minScore) in RunScoreTuning.GradeThresholds)
+        {
+            if (totalScore >= minScore)
+            {
+                return grade;
+            }
+        }
 
-    /// <summary>Evaluates a history entry into its full score breakdown.</summary>
-    public static RunScoreBreakdown Evaluate(RunHistoryEntry entry)
-    {
-        ArgumentNullException.ThrowIfNull(entry);
-        return Evaluate(entry.Identity, entry.Outcome, entry.Performance, entry.Build);
+        return RunGrade.D;
     }
 
     /// <summary>Evaluates run identity, outcome, performance, and build into its full score breakdown.</summary>

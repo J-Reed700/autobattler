@@ -54,14 +54,15 @@ public sealed partial class RunEndScreen : Control
         HeroCosmeticsSnapshot cosmetics,
         string? fatalSummary,
         IReadOnlyList<string> fatalLog,
-        int? leaderboardRank)
+        RunStandingSnapshot standing)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(cosmetics);
         ArgumentNullException.ThrowIfNull(fatalLog);
+        ArgumentNullException.ThrowIfNull(standing);
 
-        _state.Summarise(RunEndMapper.Map(snapshot, fatalSummary, fatalLog, leaderboardRank), catalog, cosmetics);
+        _state.Summarise(RunEndMapper.Map(snapshot, fatalSummary, fatalLog, standing), catalog, cosmetics);
         EnsureSceneBuilt();
         Live.ShowBackdrop();
         Live.Show();

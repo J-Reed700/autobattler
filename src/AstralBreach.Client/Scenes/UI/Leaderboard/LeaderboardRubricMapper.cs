@@ -40,17 +40,20 @@ internal static class LeaderboardRubricMapper
 
     public static IReadOnlyList<LeaderboardRubricItemModel> GradeItems()
     {
-        ScoreGradeFigures g = RuleFigures.Current.Score.Grades;
-        IReadOnlyList<int> mults = RuleFigures.Current.Score.DepthMultiplierPercents;
-        string depthSummary = string.Join(" · ", mults.Select((pct, d) => $"D{d} {RunScoreText.FormatMultiplier(pct)}"));
-        return
-        [
-            new(RunScoreText.GradeBadge(RunGrade.SPlus), $"{RunScoreText.FormatScore(g.SPlusMin)}+", RunScoreText.GradeTitle(RunGrade.SPlus)),
-            new(RunScoreText.GradeBadge(RunGrade.S), $"{RunScoreText.FormatScore(g.SMin)}+", RunScoreText.GradeTitle(RunGrade.S)),
-            new(RunScoreText.GradeBadge(RunGrade.A), $"{RunScoreText.FormatScore(g.AMin)}+", RunScoreText.GradeTitle(RunGrade.A)),
-            new(RunScoreText.GradeBadge(RunGrade.B), $"{RunScoreText.FormatScore(g.BMin)}+", RunScoreText.GradeTitle(RunGrade.B)),
-            new(RunScoreText.GradeBadge(RunGrade.C), $"{RunScoreText.FormatScore(g.CMin)}+", RunScoreText.GradeTitle(RunGrade.C)),
-            new("DEPTH MULTIPLIERS", "FINAL", depthSummary)
-        ];
+        ScoreFigures score = RuleFigures.Current.Score;
+        string depthSummary = string.Join(
+            " · ",
+            score.DepthMultipliers.Select(static d => string.Create(CultureInfo.InvariantCulture, $"D{d.Depth} {RunScoreText.FormatMultiplier(d.MultiplierPercent)}")));
+        List<LeaderboardRubricItemModel> items = new(score.GradeBands.Count + 1);
+        foreach (ScoreGradeBandFigure band in score.GradeBands)
+        {
+            items.Add(new(
+                RunScoreText.GradeBadge(band.Grade),
+                $"{RunScoreText.FormatScore(band.MinScore)}+",
+                RunScoreText.GradeTitle(band.Grade)));
+        }
+
+        items.Add(new("DEPTH MULTIPLIERS", "FINAL", depthSummary));
+        return items;
     }
 }

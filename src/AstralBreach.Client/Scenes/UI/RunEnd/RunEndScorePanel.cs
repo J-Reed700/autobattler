@@ -77,7 +77,7 @@ internal sealed class RunEndScorePanel
     {
         ArgumentNullException.ThrowIfNull(score);
         _scoreValue.Text = score.ScoreText;
-        _multiplier.Text = $"{score.MultiplierText} DEPTH";
+        _multiplier.Text = score.MultiplierText;
 
         NodeChildren.Clear(_badgesRow);
         _badgesRow.AddChild(AstralUiKit.CreateBadge(

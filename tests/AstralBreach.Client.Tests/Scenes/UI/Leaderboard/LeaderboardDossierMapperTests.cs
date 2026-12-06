@@ -26,4 +26,14 @@ public sealed class LeaderboardDossierMapperTests
         Assert.Equal(CardType.Unit, dossier.Build.DeckGroups[0].Type);
         Assert.Contains("UNITS", dossier.DeckSummary, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void MapsRecentUnrankedRunWithExplicitNullRank()
+    {
+        RunHistorySnapshot run = LeaderboardFilterEngineTests.SampleMeta().RecentRuns[0];
+
+        LeaderboardDossierModel dossier = LeaderboardDossierMapper.Map(run, overallRank: null, ShippedContent.Catalog);
+
+        Assert.Null(dossier.Header.Rank);
+    }
 }

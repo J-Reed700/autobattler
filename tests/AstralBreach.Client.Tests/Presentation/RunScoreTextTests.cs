@@ -53,11 +53,18 @@ public sealed class RunScoreTextTests
     }
 
     [Fact]
-    public void FormatsScoresMultipliersAndRankStandings()
+    public void FormatsOutcomesScoresMultipliersAndRankStandings()
     {
+        Assert.Equal("VICTORY", RunScoreText.OutcomeBadge(true));
+        Assert.Equal("DEFEAT", RunScoreText.OutcomeBadge(false));
+        Assert.Equal("WIN", RunScoreText.OutcomeShort(true));
+        Assert.Equal("LOSS", RunScoreText.OutcomeShort(false));
         Assert.Equal("5,420", RunScoreText.FormatScore(5420));
         Assert.Equal("×1.50", RunScoreText.FormatMultiplier(150));
+        Assert.Equal("×1.50 DEPTH", RunScoreText.DepthMultiplierBadge(150));
         Assert.Equal("#1", RunScoreText.RankBadge(1));
+        Assert.Equal("RANK #2", RunScoreText.DossierRankTag(2));
+        Assert.Equal("RECENT", RunScoreText.DossierRankTag(null));
         Assert.Equal("NEW #1 RECORD", RunScoreText.RankStanding(1));
         Assert.Equal("RANK #4", RunScoreText.RankStanding(4));
     }

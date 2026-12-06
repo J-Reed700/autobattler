@@ -1,8 +1,9 @@
 using System.Collections.Immutable;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Meta;
 
-/// <summary>Single owner of all expedition scoring weights, feat thresholds, Breach Depth multipliers, and grade cutoffs.</summary>
+/// <summary>Single owner of all expedition scoring weights, feat thresholds, and grade cutoffs.</summary>
 public static class RunScoreTuning
 {
     public const int PointsPerFloorCleared = 15;
@@ -37,6 +38,13 @@ public static class RunScoreTuning
     public const int GradeBMin = 1600;
     public const int GradeCMin = 900;
 
-    /// <summary>Total score multiplier in percent for Breach Depths 0 through 5.</summary>
-    public static ImmutableArray<int> DepthMultiplierPercents { get; } = [100, 115, 130, 150, 175, 200];
+    /// <summary>Minimum score thresholds ordered from highest rank band to lowest thresholded band.</summary>
+    public static ImmutableArray<(RunGrade Grade, int MinScore)> GradeThresholds { get; } =
+    [
+        (RunGrade.SPlus, GradeSPlusMin),
+        (RunGrade.S, GradeSMin),
+        (RunGrade.A, GradeAMin),
+        (RunGrade.B, GradeBMin),
+        (RunGrade.C, GradeCMin)
+    ];
 }
