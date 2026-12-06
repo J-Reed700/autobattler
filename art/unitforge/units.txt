@@ -181,6 +181,51 @@ u:mythic_tide_spawn:Idle:0
 u:mythic_deep_caller:Spell_Simple_Idle_Loop:0.3
 
 # Expansion Faction Player Units (12 units across Aegis, Ossuary, Chrono, Forge, Eclipse, and Kinetic)
+u:aegis_bastion_cleric:Sword_Idle:0.3
+u:aegis_solaris_colossus:Sword_Idle:0.3
+u:ossuary_rot_alchemist:Sword_Idle:0.3
+u:ossuary_plague_tyrant:Sword_Idle:0.3
+u:chrono_rift_warden:Sword_Idle:0.3
+u:chrono_aeon_sentinel:Sword_Idle:0.3
+u:forge_slag_artificer:Sword_Idle:0.3
+u:forge_starfire_behemoth:Sword_Idle:0.3
+u:eclipse_penumbra_lancer:Sword_Idle:0.3
+u:eclipse_celestial_seraph:Idle_Loop:0.3
+u:kinetic_shock_lancer:Sword_Idle:0.3
+u:kinetic_orbital_vanguard:Sword_Idle:0.3
 # Expansion Enemies Batch 1 (5 Blighted Eclipse + 5 Chrono-Vector Syndicate)
+u:enemy_blight_acolyte:Spell_Simple_Idle_Loop:0.3
+u:enemy_blight_stalker:Sword_Idle:0.3
+u:enemy_blight_censor:Sword_Idle:0.3
+u:enemy_blight_harbinger:Spell_Simple_Idle_Loop:0.3
+u:enemy_blight_archon:Sword_Idle:0.3
+u:enemy_vector_skirmisher:Sword_Idle:0.3
+u:enemy_vector_blinker:Sword_Idle:0.3
+u:enemy_vector_lancer:Sword_Idle:0.3
+u:enemy_vector_sniper:Pistol_Aim_Neutral:0.3
+u:enemy_vector_executioner:Sword_Idle:0.3
 # Expansion Batch 4: Swarm-Flux Brood & Null-Reaper Concord Enemies (10 units)
+u:enemy_brood_spark:Idle:0
+u:enemy_brood_conduit:Spell_Simple_Idle_Loop:0.3
+u:enemy_brood_mantis:Idle:0:-22
+u:enemy_brood_matron:Idle:0
+u:enemy_brood_overmind:Spell_Simple_Idle_Loop:0.3
+u:enemy_null_zealot:Sword_Idle:0.3
+u:enemy_null_warden:Sword_Idle:0.3
+u:enemy_null_siphon:Spell_Simple_Idle_Loop:0.3
+u:enemy_null_reaver:Sword_Idle:0.3
+u:enemy_null_inquisitor:Sword_Idle:0.3
 # Expansion Neutral Player Units & Ironclad Crucible Enemies
+u:neutral_bastion_sentinel:Sword_Idle:0.3
+u:neutral_field_medic:Idle_Loop:0.3
+u:neutral_shred_sapper:Sword_Idle:0.3
+u:neutral_drill_sergeant:Sword_Idle:0.3
+u:neutral_mana_siphon_adept:Spell_Simple_Idle_Loop:0.3
+u:neutral_siege_ballista:Sword_Idle:0.3
+u:neutral_aether_duelist:Jump_Land:0.3
+u:neutral_astral_paragon:Sword_Idle:0.3
+u:enemy_ironclad_bulwark:Sword_Idle:0.3
+u:enemy_ironclad_welder:Idle_Loop:0.3
+u:enemy_ironclad_ram:Sword_Idle:0.3
+u:enemy_ironclad_mortar:Sword_Idle:0.3
+u:enemy_ironclad_centurion:Sword_Idle:0.3

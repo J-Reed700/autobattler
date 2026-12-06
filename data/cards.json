@@ -1710,7 +1710,7 @@
   {
     "id": "card_field_promotion",
     "name": "Field Promotion",
-    "description": "Promote the target allied unit to the next rank and grant it 20 Shield.",
+    "description": "Promote the target allied unit to the next rank and grant it 20 Shield. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -1737,7 +1737,8 @@
       }
     ],
     "factionTag": "aegis",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
   },
   {
     "id": "card_orbital_barrage",
@@ -2577,7 +2578,7 @@
   {
     "id": "card_astral_ascension",
     "name": "Astral Ascension",
-    "description": "Costs 2 Stars. Promote an allied unit to the next Tier, grant it 24 Shield, and draw 1 card.",
+    "description": "Costs 2 Stars. Promote an allied unit to the next Tier, grant it 24 Shield, and draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -2610,7 +2611,8 @@
     ],
     "factionTag": "forge",
     "rarity": "Rare",
-    "starCost": 2
+    "starCost": 2,
+    "exhaustsOnPlay": true
   },
   {
     "id": "card_starfall_barrage",
@@ -2987,7 +2989,7 @@
   {
     "id": "card_twilight_ascension",
     "name": "Twilight Ascension",
-    "description": "Shift Polarity (+2 Conduit), promote an ally to the next Tier with 22 (+30% Flux) Shield, and grant all allies +14 Mana.",
+    "description": "Shift Polarity (+2 Conduit), promote an ally to the next Tier with 22 (+30% Flux) Shield, and grant all allies +14 Mana. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3032,7 +3034,8 @@
       }
     ],
     "factionTag": "eclipse",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
   },
   {
     "id": "card_kinetic_ram_trooper",
@@ -3323,7 +3326,7 @@
   {
     "id": "card_momentum_overdrive",
     "name": "Momentum Overdrive",
-    "description": "Promote an allied unit to the next Tier, grant it 28 Shield, and permanently grant +0.25 Haste.",
+    "description": "Promote an allied unit to the next Tier, grant it 28 Shield, and permanently grant +0.25 Haste. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3357,7 +3360,8 @@
       }
     ],
     "factionTag": "kinetic",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
   },
   {
     "id": "card_orbital_impact",
@@ -3424,7 +3428,7 @@
   {
     "id": "card_battlefield_ascension",
     "name": "Battlefield Ascension",
-    "description": "Promote any living allied unit to the next Tier and grant it 16 Shield.",
+    "description": "Promote any living allied unit to the next Tier and grant it 16 Shield. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3452,7 +3456,8 @@
       }
     ],
     "factionTag": "neutral",
-    "rarity": "Rare"
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
   },
   {
     "id": "card_arm_rail_carbine",
@@ -3714,7 +3719,7 @@
   {
     "id": "card_forge_masterwork_temper",
     "name": "Masterwork Temper",
-    "description": "Promote target ally (+1 Tier) and grant +30 Shield. Draw 1 card.",
+    "description": "Promote target ally (+1 Tier) and grant +30 Shield. Draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3747,7 +3752,8 @@
     ],
     "factionTag": "forge",
     "rarity": "Rare",
-    "starCost": 1
+    "starCost": 1,
+    "exhaustsOnPlay": true
   },
   {
     "id": "card_forge_stoke_bellows",
@@ -5435,5 +5441,1734 @@
     ],
     "factionTag": "neutral",
     "rarity": "Common"
+  },
+  {
+    "id": "card_neutral_field_chevron",
+    "name": "Field Chevron",
+    "description": "Promote target ally to the next Tier. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_battlefield_drill",
+    "name": "Battlefield Drill",
+    "description": "Promote target ally to the next Tier and grant it 18 Mana. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantMana",
+            "mana": 18
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_vanguard_commendation",
+    "name": "Vanguard Commendation",
+    "description": "Promote target ally to the next Tier, heal it for 18 HP, and cleanse negative statuses. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "flat",
+              "value": 18
+            }
+          },
+          {
+            "kind": "cleanse"
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_bastion_medallion",
+    "name": "Bastion Medallion",
+    "description": "Promote target ally to the next Tier, grant it 18 Shield, and permanently grant it +2 Armor. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 18
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "armor": 2
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_tactical_redeploy",
+    "name": "Tactical Redeploy",
+    "description": "Promote target ally to the next Tier and draw 1 card. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          }
+        ]
+      },
+      {
+        "kind": "drawCards",
+        "cards": 1
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_veteran_surge",
+    "name": "Veteran Surge",
+    "description": "Promote target ally to the next Tier and permanently grant it +4 Attack, +4 Flux, and +10% Leech. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 4,
+              "flux": 4,
+              "leech": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_frontline_uplift",
+    "name": "Frontline Uplift",
+    "description": "Promote target ally with 20 Shield, and grant allies within radius 1 of it 14 Shield and 12 Mana. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 20
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "PrimaryTarget",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_blood_oath_rank",
+    "name": "Blood-Oath Rank",
+    "description": "Lose 4 Commander HP. Promote target ally to the next Tier, heal it for 24 HP, and grant it 25 Mana. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "payCommanderHealth",
+        "health": 4
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "flat",
+              "value": 24
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 25
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_breach_commission",
+    "name": "Breach Commission",
+    "description": "Promote target ally to the next Tier, fill its Mana to maximum, and bank 1 Energy for your next Command Phase. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 3,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "fillMana"
+          }
+        ]
+      },
+      {
+        "kind": "bankEnergy",
+        "energy": 1
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_grand_convocation",
+    "name": "Grand Convocation",
+    "description": "Promote all allies within radius 1 of target ally (including target) to the next Tier and grant them 22 Shield. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 4,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "PrimaryTarget",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 22
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "neutral",
+    "rarity": "Heroic",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_neutral_aug_chevron_plate",
+    "name": "Chevron Plate",
+    "description": "Equip Armor: +14 Max HP, +2 Armor, and promotes target ally 1 Tier on attach.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_neutral_chevron_plate",
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_neutral_aug_veteran_edge",
+    "name": "Veteran Edge",
+    "description": "Equip Weapon: +4 Attack, +4 Flux, +0.12 Haste, and promotes target ally 1 Tier on attach.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_neutral_veteran_edge",
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_neutral_aug_siphon_insignia",
+    "name": "Siphon Insignia",
+    "description": "Attach Augment: +10 Max HP, +8% Leech, +12 Shield on attach, and promotes target ally 1 Tier.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_neutral_siphon_insignia",
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_neutral_aug_drill_banner",
+    "name": "Drill Banner",
+    "description": "Equip Aura: +12 Max HP, +3 Attack, promotes target 1 Tier on attach, and grants allies within radius 1 10 Shield whenever it casts.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_neutral_drill_banner",
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_neutral_aug_warlord_crest",
+    "name": "Warlord Crest",
+    "description": "Equip Armor: +24 Max HP, +3 Armor, +6 Thorns, +20 Shield on attach, and promotes target ally 1 Tier.",
+    "cardType": "Augment",
+    "energyCost": 3,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_neutral_warlord_crest",
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_neutral_aug_apex_signet",
+    "name": "Apex Signet",
+    "description": "Equip Weapon: +20 Max HP, +7 Attack, +7 Flux, +0.18 Haste, +10% Leech, and promotes target ally 1 Tier on attach.",
+    "cardType": "Augment",
+    "energyCost": 3,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_neutral_apex_signet",
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_aegis_phalanx_citation",
+    "name": "Phalanx Citation",
+    "description": "Promote target ally to the next Tier, grant it 18 Shield, and bash the nearest enemy for 25% of its Shield as Flux damage. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 18
+            }
+          },
+          {
+            "kind": "shieldBash",
+            "baseDamage": 0,
+            "shieldRatio": 0.25,
+            "damageType": "Flux"
+          }
+        ]
+      }
+    ],
+    "factionTag": "aegis",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_aegis_radiant_investiture",
+    "name": "Radiant Investiture",
+    "description": "Equip Armor: +18 Max HP, +3 Armor, +24 Shield on attach, and promotes target ally 1 Tier.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_aegis_radiant_investiture",
+    "orderEffects": null,
+    "factionTag": "aegis",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_ossuary_marrow_evolution",
+    "name": "Marrow Evolution",
+    "description": "Promote target ally to the next Tier, grant it 16 Shield and +10% Leech, and inflict 2 Blight on enemies within radius 1 of it. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 16
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "leech": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "PrimaryTarget",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
+      }
+    ],
+    "factionTag": "ossuary",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_ossuary_blight_apotheosis",
+    "name": "Blight Apotheosis",
+    "description": "Promote target ally to the next Tier, heal it for 22 HP and grant 16 Shield, then inflict 2 Blight and burst half the Blight on enemies within radius 2 of it for 6 Flux damage per stack. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "flat",
+              "value": 22
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 16
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "PrimaryTarget",
+              "TargetHex"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          },
+          {
+            "kind": "burstBlight",
+            "damagePerStack": 6,
+            "damageType": "Flux"
+          }
+        ]
+      }
+    ],
+    "factionTag": "ossuary",
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_chrono_temporal_fast_forward",
+    "name": "Temporal Fast-Forward",
+    "description": "Promote target ally to the next Tier, permanently grant it +0.20 Haste, and grant it 20 Mana. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.2
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 20
+          }
+        ]
+      }
+    ],
+    "factionTag": "chrono",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_chrono_paradox_promotion",
+    "name": "Paradox Promotion",
+    "description": "Promote target ally to the next Tier, grant it 16 Shield, inflict 2 Rift Bleed on enemies within radius 1 of it, and draw 1 card. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 3,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 16
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "PrimaryTarget",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
+      },
+      {
+        "kind": "drawCards",
+        "cards": 1
+      }
+    ],
+    "factionTag": "chrono",
+    "rarity": "Rare",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_forge_anvil_tempering",
+    "name": "Anvil Tempering",
+    "description": "Gain 1 Star. Promote target ally to the next Tier, permanently grant it +2 Armor, and grant it 14 Shield. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "armor": 2
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "forge",
+    "rarity": "Common",
+    "starsGranted": 1,
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_forge_starforged_crest",
+    "name": "Starforged Crest",
+    "description": "Costs 1 Star. Equip Armor: +22 Max HP, +4 Attack, +3 Armor, +22 Shield on attach, and promotes target ally 1 Tier.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_forge_starforged_crest",
+    "orderEffects": null,
+    "factionTag": "forge",
+    "rarity": "Rare",
+    "starCost": 1
+  },
+  {
+    "id": "card_eclipse_umbra_elevation",
+    "name": "Umbra Elevation",
+    "description": "Shift Polarity (+1 Conduit) and promote target ally. Solar: +5 Attack and 16 Shield. Umbral: +6 Flux and 20 Mana. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          }
+        ]
+      },
+      {
+        "kind": "polarity",
+        "solar": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "attack": 5
+              }
+            },
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "flat",
+                "value": 16
+              }
+            }
+          ]
+        },
+        "umbral": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "flux": 6
+              }
+            },
+            {
+              "kind": "grantMana",
+              "mana": 20
+            }
+          ]
+        }
+      }
+    ],
+    "factionTag": "eclipse",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_eclipse_syzygy_mantle",
+    "name": "Syzygy Mantle",
+    "description": "Equip Aura: +14 Max HP, +5 Flux, +16 Shield on attach, and promotes target ally 1 Tier.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_eclipse_syzygy_mantle",
+    "orderEffects": null,
+    "factionTag": "eclipse",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_kinetic_impact_promotion",
+    "name": "Impact Promotion",
+    "description": "Promote target ally to the next Tier, permanently grant it +0.18 Haste, and knock enemies within radius 1 back 1 hex, dealing 12 Kinetic damage (plus 12 on collision). Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.18
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "PrimaryTarget",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "knockback",
+            "awayFrom": {
+              "firstOf": [
+                "PrimaryTarget",
+                "TargetHex"
+              ]
+            },
+            "distance": 1,
+            "collisionDamage": {
+              "kind": "flat",
+              "value": 12
+            }
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "flat",
+              "value": 12
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "kinetic",
+    "rarity": "Common",
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_kinetic_overboost_rig",
+    "name": "Overboost Rig",
+    "description": "Equip Weapon: +14 Max HP, +6 Attack, +0.20 Haste, and promotes target ally 1 Tier on attach.",
+    "cardType": "Augment",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_kinetic_overboost_rig",
+    "orderEffects": null,
+    "factionTag": "kinetic",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_forge_slag_cinder_burst",
+    "name": "Slag Cinder Burst",
+    "description": "Gain 1 Star. Deal 12 (+4 per Forge stack) Flux damage and inflict 2 Plasma Burn on enemies within radius 1 of the target enemy.",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyEnemy",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "PrimaryTarget",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerForge",
+              "base": {
+                "kind": "flat",
+                "value": 12
+              },
+              "bonusPerForge": 4
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
+      }
+    ],
+    "factionTag": "forge",
+    "rarity": "Common",
+    "starsGranted": 1
+  },
+  {
+    "id": "card_forge_tempering_hammer",
+    "name": "Tempering Hammer",
+    "description": "Forge your Sovereign Colossus (+2 Attack, +6 Max HP, +10 Shield), grant target ally +3 Attack and 18 Shield.",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 2,
+        "maxHpBonus": 6,
+        "shieldBonus": 10
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 3
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 18
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "forge",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_forge_aug_slag_furnace_coil",
+    "name": "Slag-Furnace Coil",
+    "description": "Equip Aura: +12 Max HP, +2 Armor. Whenever this unit attacks, inflict 2 Plasma Burn on its target and gain 6 Shield.",
+    "cardType": "Augment",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_forge_slag_furnace_coil",
+    "orderEffects": null,
+    "factionTag": "forge",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_forge_solar_crucible",
+    "name": "Solar Crucible",
+    "description": "Costs 1 Star. Forge your Sovereign Colossus (+6 Attack, +18 Max HP, +24 Shield), deal 22 (+60% Flux + 5 per Forge stack) Flux damage and 3 Plasma Burn to ALL enemies, and grant all allies 20 Shield, +2 Armor, and +3 Attack. Exhaust.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "None",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 6,
+        "maxHpBonus": 18,
+        "shieldBonus": 24
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerForge",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.6
+              },
+              "bonusPerForge": 5
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 3
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 20
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "armor": 2,
+              "attack": 3
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "forge",
+    "rarity": "Heroic",
+    "starCost": 1,
+    "exhaustsOnPlay": true
+  },
+  {
+    "id": "card_eclipse_penumbra_rend",
+    "name": "Penumbra Rend",
+    "description": "Deal 14 (+30% Flux + Conduit) Flux damage and apply 3 Rift Bleed to target enemy, then shift Polarity (+1 Conduit).",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyEnemy",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerConduit",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.3
+              },
+              "bonusPerConduit": 1
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "RiftBleed",
+            "stacks": 3
+          },
+          {
+            "kind": "shiftPolarityAfter",
+            "bonusConduit": 1
+          }
+        ]
+      }
+    ],
+    "factionTag": "eclipse",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_eclipse_lunar_channel",
+    "name": "Lunar Channel",
+    "description": "Gain 2 Conduit, grant target ally 24 Mana and +4 Flux, and draw 1 card.",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "gainConduit",
+        "conduit": 2
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 24
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "flux": 4
+            }
+          }
+        ]
+      },
+      {
+        "kind": "drawCards",
+        "cards": 1
+      }
+    ],
+    "factionTag": "eclipse",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_eclipse_aug_twilight_prism",
+    "name": "Twilight Prism",
+    "description": "Equip Aura: +10 Max HP, +5 Flux. Whenever this unit casts its ability, gain 1 Conduit and grant adjacent allies 12 Mana.",
+    "cardType": "Augment",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_eclipse_twilight_prism",
+    "orderEffects": null,
+    "factionTag": "eclipse",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_eclipse_total_syzygy",
+    "name": "Total Syzygy",
+    "description": "Shift Polarity (+3 Conduit). Deal 26 (+80% Flux + 2 per Conduit) Flux damage with 3 Plasma Burn and 3 Rift Bleed to ALL enemies, and grant all allies 24 (+40% Flux) Shield and 25 Mana.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "None",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "shiftPolarity",
+        "bonusConduit": 3
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerConduit",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 26,
+                "fluxRatio": 0.8
+              },
+              "bonusPerConduit": 2
+            }
+          },
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 3
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 3
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 24,
+              "fluxRatio": 0.4
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 25
+          }
+        ]
+      }
+    ],
+    "factionTag": "eclipse",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_kinetic_slipstream_bank",
+    "name": "Slipstream Relay",
+    "description": "Grant target ally +0.18 Haste and 16 Shield, bank 1 Energy for your next Command Phase, and draw 1 card.",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.18
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 16
+            }
+          }
+        ]
+      },
+      {
+        "kind": "bankEnergy",
+        "energy": 1
+      },
+      {
+        "kind": "drawCards",
+        "cards": 1
+      }
+    ],
+    "factionTag": "kinetic",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_kinetic_repulsor_slam",
+    "name": "Repulsor Slam",
+    "description": "Knock enemies within radius 1 of the target hex back 2 hexes, dealing 8 Kinetic damage (plus 14 Kinetic collision damage and 1 Overload on impact).",
+    "cardType": "Order",
+    "energyCost": 1,
+    "targetRule": "AnyHex",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "knockback",
+            "awayFrom": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "distance": 2,
+            "collisionDamage": {
+              "kind": "flat",
+              "value": 14
+            },
+            "collisionStatus": {
+              "status": "Overload",
+              "stacks": 1
+            }
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "flat",
+              "value": 8
+            }
+          }
+        ]
+      }
+    ],
+    "factionTag": "kinetic",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_kinetic_aug_momentum_coil",
+    "name": "Momentum Coil",
+    "description": "Equip Aura: +12 Max HP, +0.10 Haste. Whenever this unit shifts hexes, grant it 15 Mana and +0.06 Haste.",
+    "cardType": "Augment",
+    "energyCost": 1,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": "aug_kinetic_momentum_coil",
+    "orderEffects": null,
+    "factionTag": "kinetic",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_kinetic_hypervelocity_blitz",
+    "name": "Hypervelocity Blitz",
+    "description": "Target ally dashes up to 3 hexes, cleaving enemies within radius 2 for 32 Kinetic damage and knocking back 2 hexes (+2 Stasis on collision); all allies gain +0.25 Haste and 18 Shield, and you bank 1 Energy.",
+    "cardType": "Order",
+    "energyCost": 2,
+    "targetRule": "AnyAlly",
+    "deployUnitDefId": null,
+    "augmentDefId": null,
+    "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "dashAndCleave",
+            "dashDistance": 3,
+            "cleaveRadius": 2,
+            "knockbackDistance": 2,
+            "damageType": "Kinetic",
+            "damage": {
+              "kind": "flat",
+              "value": 32
+            },
+            "collisionStatus": {
+              "status": "Stasis",
+              "stacks": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.25
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 18
+            }
+          }
+        ]
+      },
+      {
+        "kind": "bankEnergy",
+        "energy": 1
+      }
+    ],
+    "factionTag": "kinetic",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_neutral_bastion_sentinel",
+    "name": "Deploy Bastion Sentinel",
+    "description": "Deploy Bastion Sentinel (126 HP, 5 Armor). Frontline Bulwark that shields self and adjacent allies.",
+    "cardType": "Unit",
+    "energyCost": 2,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_bastion_sentinel",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_neutral_field_medic",
+    "name": "Deploy Field Medic",
+    "description": "Deploy Field Medic (90 HP, 16 Flux, Range 3). Heals wounded allies within radius 2 and cleanses debuffs.",
+    "cardType": "Unit",
+    "energyCost": 2,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_field_medic",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_neutral_shred_sapper",
+    "name": "Deploy Shred Sapper",
+    "description": "Deploy Shred Sapper (104 HP, 13 ATK). Anti-armor brawler dealing True breach damage with Plasma Burn and Overload.",
+    "cardType": "Unit",
+    "energyCost": 2,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_shred_sapper",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Common"
+  },
+  {
+    "id": "card_neutral_drill_sergeant",
+    "name": "Deploy Drill Sergeant",
+    "description": "Deploy Drill Sergeant (136 HP, 4 Armor). Shields and buffs adjacent allies; promoting any ally grants it 12 Shield and 12 Mana.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_drill_sergeant",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_neutral_mana_siphon_adept",
+    "name": "Deploy Mana Siphon Adept",
+    "description": "Deploy Mana Siphon Adept (102 HP, 19 Flux, Range 3). Siphons enemy Mana to fuel up to 2 nearby allies.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_mana_siphon_adept",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_neutral_siege_ballista",
+    "name": "Deploy Siege Ballista",
+    "description": "Deploy Siege Ballista (110 HP, 17 ATK, Range 4). Immobile artillery firing armor-piercing True bolts along a 4-hex line.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_siege_ballista",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_neutral_aether_duelist",
+    "name": "Deploy Aether Duelist",
+    "description": "Deploy Aether Duelist (112 HP, 15 ATK, 12% Leech). Agile flanker that strips enemy Shield and inflicts Rift Bleed.",
+    "cardType": "Unit",
+    "energyCost": 2,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_aether_duelist",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_neutral_astral_paragon",
+    "name": "Deploy Astral Paragon",
+    "description": "Deploy Astral Paragon (196 HP, 6 Armor, 10% Leech). Mythic-contender Vanguard that strips Shield, ramps every Pulse, and shields allies.",
+    "cardType": "Unit",
+    "energyCost": 4,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "neutral_astral_paragon",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "neutral",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_aegis_bastion_cleric",
+    "name": "Deploy Bastion Cleric",
+    "description": "Deploy Bastion Cleric (134 HP, 18 Flux, 4 Armor). Cleanses, heals, and shields the frontline.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "aegis_bastion_cleric",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "aegis",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_aegis_solaris_colossus",
+    "name": "Deploy Solaris Colossus",
+    "description": "Deploy Solaris Colossus (220 HP, 8 Armor). Mythic-contender Bulwark that stacks Armor and Shield, retaliates with Solar Flux, and shield-bashes bosses.",
+    "cardType": "Unit",
+    "energyCost": 4,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "aegis_solaris_colossus",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "aegis",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_ossuary_rot_alchemist",
+    "name": "Deploy Rot Alchemist",
+    "description": "Deploy Rot Alchemist (116 HP, 19 Flux, Range 3). Spreads Blight and Overload while healing and granting Leech to wounded allies.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "ossuary_rot_alchemist",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "ossuary",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_ossuary_plague_tyrant",
+    "name": "Deploy Plague Tyrant",
+    "description": "Deploy Plague Tyrant (210 HP, 6 Armor, 16% Leech). Mythic-contender Bulwark that saturates bosses with Blight, grows Max HP, and bursts Blight sustainably.",
+    "cardType": "Unit",
+    "energyCost": 4,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "ossuary_plague_tyrant",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "ossuary",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_chrono_rift_warden",
+    "name": "Deploy Rift Warden",
+    "description": "Deploy Rift Warden (132 HP, 4 Armor). Frontline Stasis and Rift Bleed bruiser that siphons enemy Mana.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "chrono_rift_warden",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "chrono",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_chrono_aeon_sentinel",
+    "name": "Deploy Aeon Sentinel",
+    "description": "Deploy Aeon Sentinel (192 HP, 24 Flux, 1.20 Haste). Mythic-contender Vanguard that stacks Rift Bleed, siphons boss Mana, and accelerates allied Haste and Mana.",
+    "cardType": "Unit",
+    "energyCost": 4,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "chrono_aeon_sentinel",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "chrono",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_forge_slag_artificer",
+    "name": "Deploy Slag Artificer",
+    "description": "Deploy Slag Artificer (130 HP, 4 Armor). Gains Stars, inflicts Plasma Burn and Overload, and shields itself.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "forge_slag_artificer",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "forge",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_forge_starfire_behemoth",
+    "name": "Deploy Starfire Behemoth",
+    "description": "Deploy Starfire Behemoth (225 HP, 7 Armor). Mythic-contender Bulwark that generates Stars, scales damage per Star with Plasma Burn, and fortifies Armor.",
+    "cardType": "Unit",
+    "energyCost": 4,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "forge_starfire_behemoth",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "forge",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_eclipse_penumbra_lancer",
+    "name": "Deploy Penumbra Lancer",
+    "description": "Deploy Penumbra Lancer (124 HP, 15 ATK, 17 Flux, Range 2). Polarity-adaptive lancer: Solar burns and overloads; Umbral strips Shield and inflicts Rift Bleed.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "eclipse_penumbra_lancer",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "eclipse",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_eclipse_celestial_seraph",
+    "name": "Deploy Celestial Seraph",
+    "description": "Deploy Celestial Seraph (195 HP, 25 Flux, 5 Armor). Mythic-contender Skirmisher scaling with Conduit across Solar shields/burn and Umbral Flux/Mana surges.",
+    "cardType": "Unit",
+    "energyCost": 4,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "eclipse_celestial_seraph",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "eclipse",
+    "rarity": "Heroic"
+  },
+  {
+    "id": "card_kinetic_shock_lancer",
+    "name": "Deploy Shock Lancer",
+    "description": "Deploy Shock Lancer (128 HP, 16 ATK, Range 2). Dashes and cleaves with Overload and Rift Bleed, gaining Shield whenever it shifts.",
+    "cardType": "Unit",
+    "energyCost": 3,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "kinetic_shock_lancer",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "kinetic",
+    "rarity": "Rare"
+  },
+  {
+    "id": "card_kinetic_orbital_vanguard",
+    "name": "Deploy Orbital Vanguard",
+    "description": "Deploy Orbital Vanguard (215 HP, 23 ATK, 6 Armor). Mythic-contender Vanguard that strips Shield, dashes and cleaves, and ramps Attack and Haste every cast.",
+    "cardType": "Unit",
+    "energyCost": 4,
+    "targetRule": "DeployOrPromoteHex",
+    "deployUnitDefId": "kinetic_orbital_vanguard",
+    "augmentDefId": null,
+    "orderEffects": null,
+    "factionTag": "kinetic",
+    "rarity": "Heroic"
   }
 ]

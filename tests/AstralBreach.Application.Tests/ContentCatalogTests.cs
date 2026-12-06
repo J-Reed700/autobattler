@@ -14,9 +14,9 @@ public sealed class ContentCatalogTests
     {
         JsonContentCatalog catalog = ShippedContent.Catalog;
 
-        Assert.Equal(152, catalog.Units.Count);
-        Assert.Equal(220, catalog.Cards.Count);
-        Assert.Equal(165, catalog.Augments.Count);
+        Assert.Equal(197, catalog.Units.Count);
+        Assert.Equal(280, catalog.Cards.Count);
+        Assert.Equal(195, catalog.Augments.Count);
         Assert.Equal(46, catalog.Relics.Count);
         Assert.Equal(20, catalog.Items.Count);
         Assert.Equal(81, catalog.Encounters.Count);

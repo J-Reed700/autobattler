@@ -1764,7 +1764,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = "[lb]5.8s] FATAL BLOW: Commander Vaelis was slain by [url=kinetic][u][color=#dac08c]Kinetic[/color][/u][/url] Breacher!"
+  text = text[121] #7890a08d9934f4f7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -1785,7 +1785,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[663] #013200d48f150982
+  text = text[650] #b0b03eacf6e2c6e9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2163,7 +2163,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[9
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 3 at frame 4: #98767a16f2150575 over 132 blocks
+-- checkpoint 3 at frame 4: #860f64e92bceb1b7 over 132 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the archive
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -2205,7 +2205,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #5ff1c981f4c83d9e over 132 blocks
+-- checkpoint 5 at frame 6: #d25be764fabf4d68 over 132 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the archive leaves alone
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -2247,7 +2247,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #e4026018b7005622 over 132 blocks
+-- checkpoint 7 at frame 8: #04441af3e97e41f3 over 132 blocks
 event PlayAgainRequested()
 == checkpoint 8 at frame 9: NEW EXPEDITION: a new run begins, the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2343,7 +2343,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #f25fd839b2f43d9f over 132 blocks
+-- checkpoint 10 at frame 11: #b2f205ded680cecd over 132 blocks
 event ReturnToTitleRequested()
 == checkpoint 11 at frame 12: RETURN TO TITLE: the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2702,7 +2702,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[663] #013200d48f150982
+  text = text[650] #b0b03eacf6e2c6e9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2876,7 +2876,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[177] #aeff1d274f99dea8
+  text = text[229] #6a470f3a1226f9ae
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3050,7 +3050,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = "[lb]5.8s] FATAL BLOW: Commander Vaelis was slain by [url=kinetic][u][color=#dac08c]Kinetic[/color][/u][/url] Breacher!"
+  text = text[121] #7890a08d9934f4f7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3071,7 +3071,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[663] #013200d48f150982
+  text = text[650] #b0b03eacf6e2c6e9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5833,7 +5833,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = "[lb]5.8s] FATAL BLOW: Commander Vaelis was slain by [url=kinetic][u][color=#dac08c]Kinetic[/color][/u][/url] Breacher!"
+  text = text[121] #7890a08d9934f4f7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5854,7 +5854,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[663] #013200d48f150982
+  text = text[650] #b0b03eacf6e2c6e9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5884,7 +5884,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[9
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~
--- checkpoint 31 at frame 32: #f9d69f78608f12b9 over 132 blocks
+-- checkpoint 31 at frame 32: #eefcaa16a13e4195 over 132 blocks
 event OpenLeaderboardRequested(run-0000000000000007-vaelis-c3000000000040008000000000000001)
 == checkpoint 32 at frame 33: LEADERBOARD: asks GameApp to open the Breach Leaderboard on this run
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible

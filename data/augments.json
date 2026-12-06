@@ -5347,5 +5347,844 @@
         ]
       }
     ]
+  },
+  {
+    "id": "aug_neutral_chevron_plate",
+    "name": "Chevron Plate",
+    "description": "Armor: +14 Max HP, +2 Armor. Promotes target 1 Tier on attach.",
+    "slotCategory": "Armor",
+    "bonusMaxHp": 14,
+    "bonusArmor": 2,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_neutral_veteran_edge",
+    "name": "Veteran Edge",
+    "description": "Weapon: +4 Attack, +4 Flux, +0.12 Haste. Promotes target 1 Tier on attach.",
+    "slotCategory": "Weapon",
+    "bonusAttack": 4,
+    "bonusFlux": 4,
+    "bonusHaste": 0.12,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_neutral_siphon_insignia",
+    "name": "Siphon Insignia",
+    "description": "Augment: +10 Max HP, +8% Leech, +12 Shield on attach. Promotes target 1 Tier on attach.",
+    "slotCategory": "Augment",
+    "bonusMaxHp": 10,
+    "bonusLeech": 0.08,
+    "grantShieldOnAttach": 12,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_neutral_drill_banner",
+    "name": "Drill Banner",
+    "description": "Aura: +12 Max HP, +3 Attack. Promotes target 1 Tier on attach. Whenever this unit casts its ability, grant allies within radius 1 10 Shield.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "scope": "Owner",
+    "slotCategory": "Aura",
+    "bonusMaxHp": 12,
+    "bonusAttack": 3,
+    "promotesTargetOnAttach": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aug_neutral_warlord_crest",
+    "name": "Warlord Crest",
+    "description": "Armor: +24 Max HP, +3 Armor, +6 Thorns, +20 Shield on attach. Promotes target 1 Tier on attach.",
+    "slotCategory": "Armor",
+    "bonusMaxHp": 24,
+    "bonusArmor": 3,
+    "bonusThorns": 6,
+    "grantShieldOnAttach": 20,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_neutral_apex_signet",
+    "name": "Apex Signet",
+    "description": "Weapon: +20 Max HP, +7 Attack, +7 Flux, +0.18 Haste, +10% Leech. Promotes target 1 Tier on attach.",
+    "slotCategory": "Weapon",
+    "bonusMaxHp": 20,
+    "bonusAttack": 7,
+    "bonusFlux": 7,
+    "bonusHaste": 0.18,
+    "bonusLeech": 0.1,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_aegis_radiant_investiture",
+    "name": "Radiant Investiture",
+    "description": "Armor: +18 Max HP, +3 Armor, +24 Shield on attach. Promotes target 1 Tier on attach.",
+    "slotCategory": "Armor",
+    "bonusMaxHp": 18,
+    "bonusArmor": 3,
+    "grantShieldOnAttach": 24,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_forge_starforged_crest",
+    "name": "Starforged Crest",
+    "description": "Armor: +22 Max HP, +4 Attack, +3 Armor, +22 Shield on attach. Promotes target 1 Tier on attach.",
+    "slotCategory": "Armor",
+    "bonusMaxHp": 22,
+    "bonusAttack": 4,
+    "bonusArmor": 3,
+    "grantShieldOnAttach": 22,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_eclipse_syzygy_mantle",
+    "name": "Syzygy Mantle",
+    "description": "Aura: +14 Max HP, +5 Flux, +16 Shield on attach. Promotes target 1 Tier on attach.",
+    "slotCategory": "Aura",
+    "bonusMaxHp": 14,
+    "bonusFlux": 5,
+    "grantShieldOnAttach": 16,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_kinetic_overboost_rig",
+    "name": "Overboost Rig",
+    "description": "Weapon: +14 Max HP, +6 Attack, +0.20 Haste. Promotes target 1 Tier on attach.",
+    "slotCategory": "Weapon",
+    "bonusMaxHp": 14,
+    "bonusAttack": 6,
+    "bonusHaste": 0.2,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_forge_slag_furnace_coil",
+    "name": "Slag-Furnace Coil",
+    "description": "Aura: +12 Max HP, +2 Armor. Whenever this unit executes an attack, inflict 2 Plasma Burn on its target and gain 6 Shield.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "scope": "Owner",
+    "slotCategory": "Aura",
+    "bonusMaxHp": 12,
+    "bonusArmor": 2,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aug_eclipse_twilight_prism",
+    "name": "Twilight Prism",
+    "description": "Aura: +10 Max HP, +5 Flux. Whenever this unit casts its ability, gain 1 Conduit and grant adjacent allies 12 Mana.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "scope": "Owner",
+    "slotCategory": "Aura",
+    "bonusMaxHp": 10,
+    "bonusFlux": 5,
+    "effects": [
+      {
+        "kind": "gainConduit",
+        "conduit": 1
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aug_kinetic_momentum_coil",
+    "name": "Momentum Coil",
+    "description": "Aura: +12 Max HP, +0.10 Haste. Whenever this unit shifts hexes, grant it 15 Mana and +0.06 Haste.",
+    "eventKind": "UnitShifted",
+    "priority": "Augment",
+    "scope": "Owner",
+    "slotCategory": "Aura",
+    "bonusMaxHp": 12,
+    "bonusHaste": 0.1,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 15
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.06
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_drill_sergeant_promote",
+    "name": "Battlefield Promotion",
+    "description": "Whenever an allied unit is promoted, grant that ally 12 Shield and 12 Mana.",
+    "eventKind": "UnitPromoted",
+    "priority": "Innate",
+    "scope": "Allied",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 12
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_astral_paragon_pulse",
+    "name": "Paragon Resolve",
+    "description": "At the start of each Clash Pulse, gain +2 Attack, +2 Flux, and 14 Shield.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 2,
+              "flux": 2
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_solaris_colossus_thorns",
+    "name": "Solar Retribution",
+    "description": "Whenever Solaris Colossus gains Shield, deal 10 (+25% Flux) Flux damage to adjacent enemies.",
+    "eventKind": "ShieldGained",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.25
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_solaris_colossus_fortify",
+    "name": "Solaris Bastion",
+    "description": "At the start of each Clash Pulse, gain +1 Armor and 16 Shield.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "armor": 1
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 16
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_plague_tyrant_miasma",
+    "name": "Tyrant's Miasma",
+    "description": "At the start of each Clash Pulse, inflict 2 Blight on enemies within radius 2 and gain +10 Max HP.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "maxHp": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_aeon_sentinel_tempo",
+    "name": "Temporal Cadence",
+    "description": "Whenever Aeon Sentinel casts its ability, grant adjacent allies 12 Mana and inflict 2 Rift Bleed on adjacent enemies.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_starfire_behemoth_forge",
+    "name": "Starfire Furnace",
+    "description": "At the start of each Clash Pulse, gain 1 Star and 14 Shield.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "gainStars",
+        "stars": 1
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_celestial_seraph_conduit",
+    "name": "Equinox Grace",
+    "description": "Whenever Polarity shifts, gain +2 Flux and heal the most hurt ally for 14 HP.",
+    "eventKind": "PolarityShifted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "flux": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealthRatio",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_shock_lancer_shift",
+    "name": "Inertial Ward",
+    "description": "Whenever Shock Lancer shifts hexes, gain 14 Shield.",
+    "eventKind": "UnitShifted",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_orbital_vanguard_momentum",
+    "name": "Orbital Shockwave",
+    "description": "Whenever Orbital Vanguard shifts hexes, gain 16 Shield and deal 12 Kinetic damage to adjacent enemies.",
+    "eventKind": "UnitShifted",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 16
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "flat",
+              "value": 12
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_ironclad_centurion_thorns",
+    "name": "Crucible Spikes",
+    "description": "Whenever Ironclad Centurion gains Shield, deal 10 Flux damage to adjacent enemies.",
+    "eventKind": "ShieldGained",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "flat",
+              "value": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_blight_archon_miasma",
+    "name": "Eclipse Blight Aura",
+    "description": "At the start of each Clash Pulse, inflict 1 Blight on enemies within radius 2.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_vector_executioner_shift",
+    "name": "Vector Slipstream",
+    "description": "Whenever Vector Executioner shifts hexes, gain +0.06 Haste and 12 Shield.",
+    "eventKind": "UnitShifted",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.06
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 12
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_brood_matron_pulse",
+    "name": "Brood Carapace",
+    "description": "At the start of each Clash Pulse, grant 12 Shield to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 12
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_brood_overmind_surge",
+    "name": "Overmind Brood Call",
+    "description": "Whenever Brood Overmind casts its ability, summon 1 Brood Spark nearby.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "summon",
+        "unit": "enemy_brood_spark",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "Commander"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "innate_null_warden_thorns",
+    "name": "Null Barbs",
+    "description": "Whenever Null Warden gains Shield, deal 8 Flux damage to adjacent enemies.",
+    "eventKind": "ShieldGained",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "flat",
+              "value": 8
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_null_inquisitor_edict",
+    "name": "Concord Edict",
+    "description": "Whenever Null Inquisitor casts its ability, drain 18 Mana and apply 2 Stasis to enemies within radius 1 of its target.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "PrimaryTarget",
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "drainMana",
+            "amount": 18
+          },
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 2
+          }
+        ]
+      }
+    ]
   }
 ]
