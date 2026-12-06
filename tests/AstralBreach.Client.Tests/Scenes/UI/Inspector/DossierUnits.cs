@@ -28,7 +28,7 @@ internal static class DossierUnits
 
     /// <summary><paramref name="unit"/> moving as <paramref name="archetype"/>.</summary>
     public static UnitSnapshot Moving(this UnitSnapshot unit, MovementArchetype archetype) =>
-        unit with { Profile = unit.Profile with { MovementArchetype = archetype } };
+        unit with { Profile = unit.Profile with { Behavior = unit.Profile.Behavior with { MovementArchetype = archetype } } };
 
     /// <summary><paramref name="unit"/> with <paramref name="traits"/>.</summary>
     public static UnitSnapshot WithTraits(this UnitSnapshot unit, params UnitTrait[] traits) =>

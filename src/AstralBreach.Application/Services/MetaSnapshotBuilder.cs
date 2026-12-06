@@ -78,7 +78,8 @@ internal static class MetaSnapshotBuilder
             entry.Outcome.ActReached,
             entry.Outcome.BattlesWon,
             entry.Outcome.ElitesDefeated,
-            entry.Outcome.FloorsCleared),
+            entry.Outcome.FloorsCleared,
+            entry.Outcome.IsMythicVictory),
         new RunTelemetrySnapshot(
             new RunPerformanceSnapshot(
                 new RunHullSnapshot(

@@ -15,5 +15,5 @@ public sealed record BattlefieldSnapshot(
     /// The unit standing on <paramref name="hex"/>, or null when the hex is open. Only living units stand on
     /// the board: a unit leaves its hex the moment it dies.
     /// </summary>
-    public UnitSnapshot? UnitAt(HexCoord hex) => Units.FirstOrDefault(u => u.Position == hex);
+    public UnitSnapshot? UnitAt(HexCoord hex) => Units.FirstOrDefault(u => u.OccupiedHexes.Contains(hex));
 }

@@ -38,6 +38,7 @@ internal sealed class Repositioning(BattleRoster roster, PlayerDeployZone zone, 
         return unit is not null &&
                unit.Faction == Faction.Player &&
                !unit.IsCommander &&
+               !unit.IsImmovable &&
                roster.PositionOf(unitId).HasValue;
     }
 

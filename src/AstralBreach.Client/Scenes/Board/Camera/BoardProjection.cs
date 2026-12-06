@@ -1,4 +1,3 @@
-using AstralBreach.Application.Services;
 using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -14,12 +13,14 @@ internal sealed class BoardProjection
     private readonly Control _board;
     private readonly SubViewport _viewport;
     private readonly Camera3D _camera;
+    private readonly Func<BoardSpace> _currentSpace;
 
-    public BoardProjection(Control board, SubViewport viewport, Camera3D camera)
+    public BoardProjection(Control board, SubViewport viewport, Camera3D camera, Func<BoardSpace> currentSpace)
     {
         _board = board;
         _viewport = viewport;
         _camera = camera;
+        _currentSpace = currentSpace;
     }
 
     /// <summary>Whether the camera is in the tree and the viewport has a size, so points can be projected at all.</summary>
@@ -66,8 +67,9 @@ internal sealed class BoardProjection
             float t = (BoardGeometry.HexTopY - rayOrigin.Y) / rayDir.Y;
             if (t > 0.0f)
             {
-                HexCoord candidate = BoardGeometry.World3DToHex(rayOrigin + (rayDir * t));
-                hex = BattleFactory.Board.IsInBounds(candidate) ? candidate : null;
+                BoardSpace space = _currentSpace();
+                HexCoord candidate = space.World3DToHex(rayOrigin + (rayDir * t));
+                hex = space.Board.IsInBounds(candidate) ? candidate : null;
             }
         }
 

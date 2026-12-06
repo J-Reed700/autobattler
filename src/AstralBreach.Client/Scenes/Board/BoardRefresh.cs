@@ -16,14 +16,22 @@ internal sealed class BoardRefresh
     private readonly BoardOverlay _overlay;
     private readonly BoardInteraction _interaction;
     private readonly BoundBattle _battle;
+    private readonly Func<BoardSpace> _currentSpace;
 
-    public BoardRefresh(StandeeRoster roster, HexSlabs slabs, BoardOverlay overlay, BoardInteraction interaction, BoundBattle battle)
+    public BoardRefresh(
+        StandeeRoster roster,
+        HexSlabs slabs,
+        BoardOverlay overlay,
+        BoardInteraction interaction,
+        BoundBattle battle,
+        Func<BoardSpace> currentSpace)
     {
         _roster = roster;
         _slabs = slabs;
         _overlay = overlay;
         _interaction = interaction;
         _battle = battle;
+        _currentSpace = currentSpace;
     }
 
     /// <summary>Lifts the picked-up unit's standee, hovering it over the hex a drag would drop it on when it may move there.</summary>
@@ -33,7 +41,7 @@ internal sealed class BoardRefresh
         if (_interaction.Selection.PickedUpUnitId.HasValue && _interaction.Gesture.IsDragging && _interaction.Gesture.HoveredHex.HasValue && _battle.Rules is not null &&
             _battle.Rules.IsValidRepositionDestination(_interaction.Selection.PickedUpUnitId.Value, _interaction.Gesture.HoveredHex.Value))
         {
-            dragPreview = BoardGeometry.FloorOf(_interaction.Gesture.HoveredHex.Value);
+            dragPreview = _currentSpace().FloorOf(_interaction.Gesture.HoveredHex.Value);
         }
 
         _roster.ShowPickup(_interaction.Selection.PickedUpUnitId, dragPreview);

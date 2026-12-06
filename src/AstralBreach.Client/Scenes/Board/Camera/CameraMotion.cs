@@ -1,3 +1,5 @@
+using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Camera;
@@ -13,8 +15,19 @@ internal sealed class CameraMotion
     public static readonly Vector3 BasePosition = new(0.0f, 9.6f, 8.8f);
     public static readonly Vector3 LookTarget = new(0.0f, -0.3f, 0.35f);
 
+    private Vector3 _basePosition = BasePosition;
     private float _shakeIntensity;
     private float _punch;
+
+    /// <summary>Frames the resting camera distance for <paramref name="board"/>'s dimensions (1x on 7x6, pulled back on 9x7 Colossal).</summary>
+    public void FrameFor(BattleBoardSnapshot board)
+    {
+        ArgumentNullException.ThrowIfNull(board);
+        float colScale = (float)board.Columns / BattleFactory.Board.Columns;
+        float rowScale = (float)board.Rows / BattleFactory.Board.Rows;
+        float scale = MathF.Max(1.0f, MathF.Max(colScale, rowScale));
+        _basePosition = LookTarget + ((BasePosition - LookTarget) * scale);
+    }
 
     /// <summary>Applies a brief, purely visual camera dolly-in, FOV kick, and micro-shake on heavy impacts.</summary>
     public void Punch(float intensity)
@@ -67,8 +80,8 @@ internal sealed class CameraMotion
         }
 
         float punchEase = _punch * _punch;
-        Vector3 lookDir = (LookTarget - BasePosition).Normalized();
+        Vector3 lookDir = (LookTarget - _basePosition).Normalized();
         Vector3 punchOffset = lookDir * (punchEase * 0.48f);
-        return new CameraPose(BasePosition + sway + shake + punchOffset, BaseFov - (punchEase * 1.65f));
+        return new CameraPose(_basePosition + sway + shake + punchOffset, BaseFov - (punchEase * 1.65f));
     }
 }

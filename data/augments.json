@@ -5027,5 +5027,325 @@
         ]
       }
     ]
+  },
+  {
+    "id": "innate_boss_sol_maw_furnace",
+    "name": "Solar Furnace Aura",
+    "description": "At the start of each Clash Pulse, inflicts 1 Plasma Burn on every enemy within 2 hexes of Sol-Maw.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_malakor_ossuary_tithe",
+    "name": "Ossuary Tithe",
+    "description": "Whenever an allied unit dies, Malakor gains 8 Mana and heals for 6.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "scope": "Allied",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 8
+          },
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "flat",
+              "value": 6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_charybdis_abyssal_undertow",
+    "name": "Rift-Tooth Bite",
+    "description": "Each of Charybdis's attacks inflicts 1 Rift Bleed on its target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_clutch_egg_hatch",
+    "name": "Molten Hatch",
+    "description": "After 2 Clash Pulses, cleanly despawns and hatches 2 Ember Whelps on its hex.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "afterActivations": 2,
+    "fireOnce": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "despawn"
+          }
+        ]
+      },
+      {
+        "kind": "summon",
+        "unit": "mythic_ember_whelp",
+        "count": 2,
+        "at": {
+          "firstOf": [
+            "SourceHex"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_ember_whelp_scorch",
+    "name": "Cinder Fang",
+    "description": "Each attack inflicts 1 Plasma Burn on its target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_risen_ghoul_rot",
+    "name": "Grave Claws",
+    "description": "Each attack inflicts 1 Blight on its target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_ritual_acolyte_ward_shatter",
+    "name": "Phylactery Fracture",
+    "description": "On death, shatters the enemy leader's Shield.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "stripShield"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_blight_cultist_martyrdom",
+    "name": "Blight Offering",
+    "description": "On death, heals the enemy leader for 40 and splashes 2 Blight onto enemies within 1 hex.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "flat",
+              "value": 40
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_flesh_abomination_rupture",
+    "name": "Putrid Rupture",
+    "description": "On death, splashes 3 Blight onto every adjacent enemy.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_abyssal_tendril_feedback",
+    "name": "Severed Backlash",
+    "description": "On death, deals 85 True feedback damage to the enemy leader and drains 25 of its Mana.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "True",
+            "amount": {
+              "kind": "flat",
+              "value": 85
+            }
+          },
+          {
+            "kind": "drainMana",
+            "amount": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_mythic_tide_spawn_rend",
+    "name": "Abyssal Mandibles",
+    "description": "Each attack inflicts 1 Rift Bleed on its target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Innate",
+    "scope": "Owner",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
   }
 ]

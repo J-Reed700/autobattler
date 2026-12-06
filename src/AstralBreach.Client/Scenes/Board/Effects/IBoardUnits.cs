@@ -1,3 +1,4 @@
+using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -10,6 +11,9 @@ namespace AstralBreach.Client.Scenes.Board.Effects;
 /// </summary>
 internal interface IBoardUnits
 {
+    /// <summary>The coordinate space of the battle's active board layout.</summary>
+    BoardSpace Space { get; }
+
     /// <summary>The units with a standee, in no set order.</summary>
     IEnumerable<BoardUnit> Standees { get; }
 

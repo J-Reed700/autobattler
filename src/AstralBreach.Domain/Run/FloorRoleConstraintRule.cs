@@ -25,19 +25,57 @@ public sealed class FloorRoleConstraintRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        CheckNoBossBeforeItsFloor(map, violations);
+        if (RunActs.IsMythicBreach(map.ActNumber))
+        {
+            ValidateMythicBreach(map, violations);
+            return;
+        }
+
+        CheckNoBossBeforeItsFloor(map, ActMapLayout.BossFloor, violations);
         CheckStartFloor(map, violations);
         CheckSkirmishOrShrineFloor(map, violations);
         CheckNoEliteBeforeItsFloor(map, violations);
         CheckFixedFloor(map, ActMapLayout.MidActVaultFloor, MapNodeType.TreasureVault, violations);
         CheckNoForgeBeforePreBossForges(map, violations);
         CheckFixedFloor(map, ActMapLayout.PreBossForgeFloor, MapNodeType.ForgeCamp, violations);
-        CheckBossFloor(map, violations);
+        CheckBossFloor(map, ActMapLayout.BossFloor, violations);
     }
 
-    private void CheckNoBossBeforeItsFloor(ActMap map, List<ActMapRuleViolation> violations)
+    private void ValidateMythicBreach(ActMap map, List<ActMapRuleViolation> violations)
     {
-        for (int floor = 0; floor < ActMapLayout.BossFloor; floor++)
+        CheckNoBossBeforeItsFloor(map, ActMapLayout.MythicBossFloor, violations);
+        CheckMythicPrepFloor(map, violations);
+        CheckMythicVanguardFloor(map, violations);
+        CheckBossFloor(map, ActMapLayout.MythicBossFloor, violations);
+    }
+
+    private void CheckMythicPrepFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> prepNodes = map.GetFloorNodes(ActMapLayout.MythicPrepFloor);
+        bool hasForge = prepNodes.Count(static node => node.NodeType == MapNodeType.ForgeCamp) == 1;
+        bool hasMarket = prepNodes.Count(static node => node.NodeType == MapNodeType.VoidMarket) == 1;
+        if (prepNodes.Count != 2 || !hasForge || !hasMarket)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {ActMapLayout.MythicPrepFloor} of the Mythic Breach must hold one ForgeCamp and one VoidMarket."));
+        }
+    }
+
+    private void CheckMythicVanguardFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> vanguard = map.GetFloorNodes(ActMapLayout.MythicVanguardFloor);
+        if (vanguard.Count != 1 || vanguard[0].NodeType != MapNodeType.Elite)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {ActMapLayout.MythicVanguardFloor} of the Mythic Breach must hold a single Elite node."));
+        }
+    }
+
+    private void CheckNoBossBeforeItsFloor(ActMap map, int bossFloor, List<ActMapRuleViolation> violations)
+    {
+        for (int floor = 0; floor < bossFloor; floor++)
         {
             foreach (MapNode node in map.GetFloorNodes(floor).Where(static node => node.NodeType == MapNodeType.Boss))
             {
@@ -113,20 +151,20 @@ public sealed class FloorRoleConstraintRule : IActMapRule
         }
     }
 
-    private void CheckBossFloor(ActMap map, List<ActMapRuleViolation> violations)
+    private void CheckBossFloor(ActMap map, int bossFloor, List<ActMapRuleViolation> violations)
     {
-        IReadOnlyList<MapNode> bossNodes = map.GetFloorNodes(ActMapLayout.BossFloor);
+        IReadOnlyList<MapNode> bossNodes = map.GetFloorNodes(bossFloor);
         if (bossNodes.Count != 1)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Floor {ActMapLayout.BossFloor} must contain a single Boss node, found {bossNodes.Count} nodes."));
+                $"Floor {bossFloor} must contain a single Boss node, found {bossNodes.Count} nodes."));
         }
         else if (bossNodes[0].NodeType != MapNodeType.Boss || bossNodes[0].Id != map.BossNodeId)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Floor {ActMapLayout.BossFloor} node {bossNodes[0].Id} must be the Boss node ({map.BossNodeId}), found {bossNodes[0].NodeType}."));
+                $"Floor {bossFloor} node {bossNodes[0].Id} must be the Boss node ({map.BossNodeId}), found {bossNodes[0].NodeType}."));
         }
     }
 }

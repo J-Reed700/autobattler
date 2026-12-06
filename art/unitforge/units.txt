@@ -161,3 +161,26 @@ u:boss_apex_leviathan:Idle:0
 u:enemy_scrap_golem:Sword_Idle:0.3
 u:enemy_rift_phantom:Idle_Loop:0.3
 u:enemy_eclipse_penumbra_sentinel:Sword_Idle:0.3
+
+# Act 4 Colossal Mythic Bosses (native 512x512)
+u:boss_sol_maw:Idle:0
+u:boss_malakor:Idle:0
+u:boss_charybdis:Idle:0
+
+# Act 4 Mythic Minions (11 units across Dreadwyrm Brood, Arch-Lich Court, and Leviathan Abyss)
+u:mythic_clutch_egg:Idle:0
+u:mythic_ember_whelp:Idle:0
+u:mythic_dragonspawn:Sword_Idle:0.3
+u:mythic_wyrmkin:Spell_Simple_Idle_Loop:0.3
+u:mythic_risen_ghoul:Idle_Loop:0.3
+u:mythic_ritual_acolyte:Spell_Simple_Idle_Loop:0.3
+u:mythic_blight_cultist:Spell_Simple_Idle_Loop:0.3
+u:mythic_flesh_abomination:Sword_Idle:0.3
+u:mythic_abyssal_tendril:Idle:0
+u:mythic_tide_spawn:Idle:0
+u:mythic_deep_caller:Spell_Simple_Idle_Loop:0.3
+
+# Expansion Faction Player Units (12 units across Aegis, Ossuary, Chrono, Forge, Eclipse, and Kinetic)
+# Expansion Enemies Batch 1 (5 Blighted Eclipse + 5 Chrono-Vector Syndicate)
+# Expansion Batch 4: Swarm-Flux Brood & Null-Reaper Concord Enemies (10 units)
+# Expansion Neutral Player Units & Ironclad Crucible Enemies

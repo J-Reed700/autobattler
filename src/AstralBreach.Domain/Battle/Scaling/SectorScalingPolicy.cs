@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -13,21 +12,12 @@ public static class SectorScalingPolicy
     /// <summary>What an act adds to every enemy: health and damage multipliers, armor and haste.</summary>
     private readonly record struct ActScaling(double HpMultiplier, double DamageMultiplier, int BonusArmor, double BonusHaste);
 
-    // Act-level power jump calibrated for 3E/4E Champion pacing and Boss Relic (+1 Energy / +Draw) power spikes. Act 3
-    // sets the scaling of every later act.
-    private static readonly ImmutableArray<ActScaling> Acts =
-    [
-        new(1.00, 1.00, 0, 0.00),
-        new(1.18, 1.12, 1, 0.03),
-        new(1.36, 1.25, 2, 0.06),
-    ];
-
     /// <summary>Intra-act sector depth escalation: what each floor adds to enemy health and damage.</summary>
     private const double FloorHpStep = 0.015;
 
     private const double FloorDamageStep = 0.012;
 
-    /// <exception cref="ArgumentOutOfRangeException">The act is below 1 or the floor is negative.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The act is outside Acts 1–4 or the floor is negative.</exception>
     public static SectorCombatScaling Compute(
         int actNumber,
         int floorIndex,
@@ -35,10 +25,9 @@ public static class SectorScalingPolicy
         SectorModifier modifier,
         int breachDepth)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThan(actNumber, 1);
+        ActScaling act = ScalingForAct(actNumber);
         ArgumentOutOfRangeException.ThrowIfNegative(floorIndex);
         BreachEnemyModifiers depthEnemies = BreachDepthModifiers.ForDepth(breachDepth).Enemies;
-        ActScaling act = Acts[Math.Min(actNumber, Acts.Length) - 1];
         double floorHp = 1.0 + (floorIndex * FloorHpStep);
         double floorDmg = 1.0 + (floorIndex * FloorDamageStep);
 
@@ -60,4 +49,14 @@ public static class SectorScalingPolicy
             PulseStartManaBonus: effect.PulseManaBonus,
             OpeningFrontlineStasis: effect.OpeningStasis);
     }
+
+    // Act-level power jump calibrated for 3E/4E Champion pacing, Boss Relic power spikes, and Act 4 Mythic Breach endgame.
+    private static ActScaling ScalingForAct(int actNumber) => actNumber switch
+    {
+        1 => new(1.00, 1.00, 0, 0.00),
+        2 => new(1.18, 1.12, 1, 0.03),
+        3 => new(1.36, 1.25, 2, 0.06),
+        4 => new(1.54, 1.38, 3, 0.09),
+        _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no combat scaling.")
+    };
 }

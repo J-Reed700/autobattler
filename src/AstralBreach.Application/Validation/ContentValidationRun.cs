@@ -33,6 +33,7 @@ internal sealed class ContentValidationRun
     private readonly PassiveChecks _passives;
     private readonly RunPlayabilityChecks _playability;
     private readonly BossPhaseChecks _bossPhases;
+    private readonly SpawnFootprintChecks _spawnFootprints;
 
     public ContentValidationRun(
         IContentCatalog catalog,
@@ -52,6 +53,7 @@ internal sealed class ContentValidationRun
         _passives = new PassiveChecks(_values);
         _playability = new RunPlayabilityChecks(_log, catalog);
         _bossPhases = new BossPhaseChecks(_log, _values, _effects);
+        _spawnFootprints = new SpawnFootprintChecks(_log, catalog);
     }
 
     /// <summary>The load's problems, then the checks on its catalog.</summary>
@@ -200,9 +202,14 @@ internal sealed class ContentValidationRun
                 EnemySpawnSpec spawn = encounter.Spawns[i];
                 string spawnAt = $"{at}.Spawns[{i}]";
                 _references.Reference($"{spawnAt}.UnitDefId", spawn.UnitDefId, _catalog.Units);
-                _values.OnBoard(spawnAt, spawn);
+                UnitFootprint? footprint = _catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? unit)
+                    ? unit.Profile.Footprint
+                    : null;
+                _values.OnBoard(spawnAt, spawn, encounter.BoardLayout, footprint);
                 _values.InRange($"{spawnAt}.SpawnPulse", spawn.SpawnPulse >= ReinforcementWaves.OpeningPulse, spawn.SpawnPulse);
             }
+
+            _spawnFootprints.CheckOverlaps(at, encounter);
         }
     }
 

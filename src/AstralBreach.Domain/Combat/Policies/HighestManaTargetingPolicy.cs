@@ -11,7 +11,7 @@ public sealed class HighestManaTargetingPolicy : ITargetingPolicy
         PositionedUnit? chosen = context.Enemies
             .OrderBy(e => e.Unit.CanCastAbility ? 0 : 1)
             .ThenByDescending(e => e.Unit.Mana)
-            .ThenBy(e => actor.Pos.DistanceTo(e.Pos))
+            .ThenBy(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
             .FirstOrDefault();

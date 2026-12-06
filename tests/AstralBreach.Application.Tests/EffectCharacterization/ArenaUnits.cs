@@ -58,7 +58,8 @@ internal static class ArenaUnits
                 UnitClass: unitClass,
                 MovementArchetype: movement,
                 TargetingPriority: TargetingPriority.Nearest,
-                Traits: [.. traits]),
+                Traits: [.. traits],
+                Footprint: UnitFootprint.Single),
             BaseStats: stats,
             Reforming: false,
             Kit: new UnitKit(InnateTriggers: []));

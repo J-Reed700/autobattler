@@ -12,7 +12,7 @@ internal sealed class UnitSummons(UnitCatalog units, BattleRoster roster, UnitSp
     public Unit? SummonNear(UnitDefId unitDefId, Faction faction, HexCoord anchor)
     {
         UnitDefinition definition = units.Get(unitDefId);
-        HexCoord? hex = roster.Grid.FindNearestOpenHex(anchor);
+        HexCoord? hex = roster.Grid.FindNearestOpenAnchor(anchor, definition.Profile.Footprint);
         return hex.HasValue ? spawner.TrySpawn(UnitArrival.Fresh(definition, faction, hex.Value)) : null;
     }
 }

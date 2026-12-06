@@ -14,34 +14,41 @@ public sealed class MapNodePlacementRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        if (map.LanesPerFloor != ActMapLayout.LanesPerFloor)
+        if (!RunActs.IsAct(map.ActNumber))
+        {
+            violations.Add(new ActMapRuleViolation(Name, $"Act map is for Act {map.ActNumber}; {RunActs.PlayedRange}."));
+            return;
+        }
+
+        ActMapSpec spec = ActMapLayout.ForAct(map.ActNumber);
+        if (map.LanesPerFloor != spec.LanesPerFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Act map must have {ActMapLayout.LanesPerFloor} lanes per floor, found {map.LanesPerFloor}."));
+                $"Act map must have {spec.LanesPerFloor} lanes per floor, found {map.LanesPerFloor}."));
         }
 
         foreach (MapNode node in map.Nodes)
         {
-            ValidatePlace(node, violations);
+            ValidatePlace(node, spec, violations);
             ValidateStray(node, violations);
         }
     }
 
-    private void ValidatePlace(MapNode node, List<ActMapRuleViolation> violations)
+    private void ValidatePlace(MapNode node, ActMapSpec spec, List<ActMapRuleViolation> violations)
     {
-        if (node.Placement.Floor is < 0 or >= ActMapLayout.TotalFloors)
+        if (node.Placement.Floor < 0 || node.Placement.Floor >= spec.TotalFloors)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} is on floor {node.Placement.Floor}; an Act's floors are 0 to {ActMapLayout.TotalFloors - 1}."));
+                $"Node {node.Id} is on floor {node.Placement.Floor}; an Act's floors are 0 to {spec.TotalFloors - 1}."));
         }
 
-        if (node.Placement.Lane is < 0 or >= ActMapLayout.LanesPerFloor)
+        if (node.Placement.Lane < 0 || node.Placement.Lane >= spec.LanesPerFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} is in lane {node.Placement.Lane}; a floor's lanes are 0 to {ActMapLayout.LanesPerFloor - 1}."));
+                $"Node {node.Id} is in lane {node.Placement.Lane}; a floor's lanes are 0 to {spec.LanesPerFloor - 1}."));
         }
     }
 

@@ -13,7 +13,7 @@ internal static class DossierDefinitions
     public static UnitDefinition Plain => new(
         new UnitDefId("railgunner"),
         "Test Unit",
-        new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
+        new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: [], Footprint: UnitFootprint.Single),
         new UnitStats(
             MaxHp: 20,
             new UnitOffense(Attack: 20, Flux: 10, Haste: 1.0, CritChance: 0.0, CritMultiplier: 1.5),

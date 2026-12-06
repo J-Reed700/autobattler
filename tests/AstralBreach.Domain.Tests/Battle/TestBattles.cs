@@ -48,7 +48,7 @@ internal static class TestBattles
         new(
             id,
             id.Value,
-            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
+            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: [], Footprint: UnitFootprint.Single),
             new UnitStats(
                 MaxHp: 100,
                 Offense: new UnitOffense(Attack: 10, Flux: 10, Haste: 1.0, CritChance: 0.0, CritMultiplier: 1.5),

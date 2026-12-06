@@ -26,6 +26,16 @@ public sealed class ActDensityBudgetRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
+        if (RunActs.IsMythicBreach(map.ActNumber))
+        {
+            if (ApexEliteCount(map) < MinApexElites)
+            {
+                violations.Add(new ActMapRuleViolation(Name, $"Act must contain at least {MinApexElites} Overclocked Apex Elite."));
+            }
+
+            return;
+        }
+
         ValidateBudget(violations, "VoidMarket", Count(map, MapNodeType.VoidMarket), MinVoidMarkets, MaxVoidMarkets);
         ValidateBudget(violations, "Non-PreBoss ForgeCamp", Count(map, MapNodeType.ForgeCamp), MinForgeCamps, MaxForgeCamps);
         ValidateBudget(violations, "Elite", Count(map, MapNodeType.Elite), MinElites, MaxElites);
@@ -39,9 +49,16 @@ public sealed class ActDensityBudgetRule : IActMapRule
     }
 
     /// <summary>The boss floor's node is no budgeted room, and neither are the pre-boss floor's forges, which every path passes.</summary>
-    private static IEnumerable<MapNode> BudgetedNodes(ActMap map) =>
-        map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.BossFloor
+    private static IEnumerable<MapNode> BudgetedNodes(ActMap map)
+    {
+        if (RunActs.IsMythicBreach(map.ActNumber))
+        {
+            return map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.MythicBossFloor);
+        }
+
+        return map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.BossFloor
             && !(node.NodeType == MapNodeType.ForgeCamp && node.Placement.Floor == ActMapLayout.PreBossForgeFloor));
+    }
 
     private static int Count(ActMap map, MapNodeType type) => BudgetedNodes(map).Count(node => node.NodeType == type);
 

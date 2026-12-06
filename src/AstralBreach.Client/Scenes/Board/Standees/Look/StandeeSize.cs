@@ -1,8 +1,8 @@
 namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 
 /// <summary>
-/// How big a standee stands, which its unit's <see cref="StandeeRank"/> picks: large units are largest, then legendary
-/// heroes, then apex units, then the rest.
+/// How big a standee stands, which its unit's <see cref="StandeeRank"/> picks: colossal multi-hex bosses tower largest,
+/// then large units, then legendary heroes, then apex units, then the rest.
 /// </summary>
 /// <param name="PedestalScale">The pedestal's width, as a scale of its built size.</param>
 /// <param name="CardSize">The card's width and height.</param>
@@ -19,8 +19,11 @@ internal sealed record StandeeSize(float PedestalScale, float CardSize, float Ca
 
     public static StandeeSize Large { get; } = new(1.18f, 2.00f, 0.91f, 1.84f, 1.18f);
 
+    public static StandeeSize Colossal { get; } = new(1.85f, 3.30f, 1.50f, 2.95f, 1.85f);
+
     public static StandeeSize Of(StandeeRank rank) =>
-        rank.Large ? Large
+        rank.Colossal ? Colossal
+        : rank.Large ? Large
         : rank.Hero ? Hero
         : rank.Apex ? Apex
         : Plain;

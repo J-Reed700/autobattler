@@ -28,6 +28,8 @@ internal static class BoardPalette
     public static readonly Color EnemyZoneEdge = new(0.68f, 0.22f, 0.36f, 1.0f);
     public static readonly Color NeutralZoneBase = new(0.08f, 0.08f, 0.14f, 1.0f);
     public static readonly Color NeutralZoneEdge = new(0.36f, 0.30f, 0.56f, 1.0f);
+    public static readonly Color ColossalFootprintBase = new(0.24f, 0.06f, 0.09f, 1.0f);
+    public static readonly Color ColossalFootprintEdge = new(0.96f, 0.52f, 0.18f, 1.0f);
 
     // The key light each battle polarity warms or cools the act's key light toward
     public static readonly Color SolarKeyTint = new(1.0f, 0.84f, 0.54f, 1.0f);
@@ -57,6 +59,16 @@ internal static class BoardPalette
     public static readonly Color SanctumEnemyRim = new(0.98f, 0.76f, 0.28f, 1.0f);
     public static readonly Color SanctumLeftRunes = new(0.98f, 0.76f, 0.26f, 1.0f);
     public static readonly Color SanctumRightRunes = new(0.76f, 0.36f, 1.0f, 1.0f);
+
+    // Act 4: Mythic Breach
+    public static readonly Vector3 MythicSkyIndigo = new(0.11f, 0.02f, 0.05f);
+    public static readonly Vector3 MythicSkyViolet = new(0.56f, 0.08f, 0.16f);
+    public static readonly Vector3 MythicSkyCyan = new(1.00f, 0.64f, 0.18f);
+    public static readonly Color MythicKey = new(1.0f, 0.88f, 0.82f, 1.0f);
+    public static readonly Color MythicPlayerRim = new(0.98f, 0.74f, 0.26f, 1.0f);
+    public static readonly Color MythicEnemyRim = new(1.0f, 0.20f, 0.28f, 1.0f);
+    public static readonly Color MythicLeftRunes = new(1.0f, 0.70f, 0.22f, 1.0f);
+    public static readonly Color MythicRightRunes = new(1.0f, 0.22f, 0.26f, 1.0f);
 
     // Effects
     public static readonly Color BioLime = new(0.55f, 1.0f, 0.35f, 1.0f);

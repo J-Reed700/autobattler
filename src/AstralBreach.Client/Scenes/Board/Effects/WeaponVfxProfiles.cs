@@ -66,7 +66,12 @@ internal static class WeaponVfxProfiles
             "enemy_scrap_mender_drone",
             "enemy_forge_tesla_pylon",
             "enemy_slag_casting_furnace",
-            "enemy_slag_cinder_drone"
+            "enemy_slag_cinder_drone",
+            "boss_sol_maw",
+            "mythic_clutch_egg",
+            "mythic_ember_whelp",
+            "mythic_dragonspawn",
+            "mythic_wyrmkin"
         ]),
         (WeaponVfxProfile.Eclipse,
         [
@@ -133,7 +138,12 @@ internal static class WeaponVfxProfiles
             "nanite_wisp",
             "void_leech",
             "enemy_blight_spitter",
-            "enemy_plague_reaper"
+            "enemy_plague_reaper",
+            "boss_malakor",
+            "mythic_risen_ghoul",
+            "mythic_ritual_acolyte",
+            "mythic_blight_cultist",
+            "mythic_flesh_abomination"
         ]),
         (WeaponVfxProfile.Chrono,
         [
@@ -168,7 +178,8 @@ internal static class WeaponVfxProfiles
             "enemy_hardlight_arc_sentinel",
             "enemy_singularity_bulwark",
             "enemy_horizon_gravity_obelisk",
-            "enemy_horizon_rift_weaver"
+            "enemy_horizon_rift_weaver",
+            "mythic_deep_caller"
         ]),
         (WeaponVfxProfile.EnemyNeedle,
         [
@@ -177,13 +188,16 @@ internal static class WeaponVfxProfiles
             "enemy_swarm_mite",
             "enemy_rift_phantom",
             "enemy_rift_ravager",
-            "enemy_horizon_void_wisp"
+            "enemy_horizon_void_wisp",
+            "mythic_abyssal_tendril",
+            "mythic_tide_spawn"
         ]),
         (WeaponVfxProfile.BossBeam,
         [
             "obsidian_warden",
             "singularity_core",
-            "boss_void_harvester"
+            "boss_void_harvester",
+            "boss_charybdis"
         ])
     );
 

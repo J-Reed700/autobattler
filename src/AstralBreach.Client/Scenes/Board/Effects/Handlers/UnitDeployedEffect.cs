@@ -18,7 +18,7 @@ internal sealed class UnitDeployedEffect : BoardEventEffect<UnitDeployedEvent>
         }
 
         cues.Add(new SpawnDropCue(ev.UnitId));
-        Vector3 floor = FloorOf(ev.Position);
+        Vector3 floor = batch.Units.Space.FloorOf(ev.Position);
         if (unit.IsBoss)
         {
             ShowBossLanding(ev.UnitId, floor, cues);

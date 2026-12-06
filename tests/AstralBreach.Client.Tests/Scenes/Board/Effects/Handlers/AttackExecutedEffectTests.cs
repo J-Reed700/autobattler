@@ -5,6 +5,7 @@ using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using Godot;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects.Handlers;
@@ -69,7 +70,7 @@ public sealed class AttackExecutedEffectTests
     public void AJustRemovedTargetIsStillShotWhereItFell()
     {
         _units.Stand(_attacker);
-        Vector3 fell = FloorOf(_distant.Position);
+        Vector3 fell = BoardGeometry.Standard.FloorOf(_distant.Position);
         _units.Remove(_distant.Id, fell, isHighValue: false);
 
         Assert.Equal(new RangedRecoilCue(_attacker.Id, fell), Show(_distant, isCritical: false)[0]);

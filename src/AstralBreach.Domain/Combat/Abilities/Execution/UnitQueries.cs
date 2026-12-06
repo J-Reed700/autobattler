@@ -10,7 +10,7 @@ internal static class UnitQueries
     public static List<Unit> WithinRadius(IBattleCombatContext battle, Faction faction, HexCoord center, int radius) =>
     [
         .. battle.GetAliveUnits(faction)
-            .Where(unit => battle.Grid.GetUnitPosition(unit.Id) is HexCoord position && center.DistanceTo(position) <= radius)
+            .Where(unit => battle.Grid.GetUnitPosition(unit.Id).HasValue && battle.Grid.DistanceFromHexToUnit(center, unit.Id) <= radius)
             .OrderBy(unit => unit.Id),
     ];
 
@@ -21,8 +21,8 @@ internal static class UnitQueries
     public static List<Unit> NearestFirst(IBattleCombatContext battle, Faction faction, HexCoord? center) =>
     [
         .. battle.GetAliveUnits(faction)
-            .OrderBy(unit => center.HasValue && battle.Grid.GetUnitPosition(unit.Id) is HexCoord position
-                ? center.Value.DistanceTo(position)
+            .OrderBy(unit => center.HasValue && battle.Grid.GetUnitPosition(unit.Id).HasValue
+                ? battle.Grid.DistanceFromHexToUnit(center.Value, unit.Id)
                 : int.MaxValue)
             .ThenBy(unit => unit.Id),
     ];

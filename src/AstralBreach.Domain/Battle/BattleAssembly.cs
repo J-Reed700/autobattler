@@ -49,6 +49,8 @@ internal sealed class BattleAssembly
     public ForgeConstructs Forge { get; private set; } = null!;
     public UnitShifts Shifts { get; private set; } = null!;
     public UnitMovement Movement { get; private set; } = null!;
+    public UnitRelocation Relocation { get; private set; } = null!;
+    public UnitDespawner Despawner { get; private set; } = null!;
     public DamageResolver Damage { get; private set; } = null!;
     public UnitKnockback Knockback { get; private set; } = null!;
     public PulseOpening PulseOpening { get; private set; } = null!;
@@ -111,9 +113,12 @@ internal sealed class BattleAssembly
         IDomainEventBus bus = services.EventBus;
         Shifts = new UnitShifts(Roster, Synergies, Effects, Timeline, bus);
         Movement = new UnitMovement(Roster, Shifts, Timeline, bus);
+        Relocation = new UnitRelocation(Roster, Shifts, Timeline, bus);
+        IReadOnlyList<Action<UnitId>> unitCleanups = [Repositioning.Forget, Threat.Forget];
+        Despawner = new UnitDespawner(Roster, unitCleanups, Synergies, Timeline, bus);
         PulseOpening = new PulseOpening(setup.Encounter.IsBoss, SectorScaling, Roster, Synergies, reaches, Effects, Timeline);
         BossPhases = new BossPhaseController(battle, Roster, Waves, Threat, services.EffectExecutor, Timeline);
-        var deaths = new UnitDeaths(Roster, [Repositioning.Forget, Threat.Forget], Economy, swarm, Synergies, Timeline, bus);
+        var deaths = new UnitDeaths(Roster, unitCleanups, Economy, swarm, Synergies, Timeline, bus);
         Damage = new DamageResolver(
             Roster,
             new DamageBonuses(Synergies, services.Rng),

@@ -17,14 +17,16 @@ internal sealed class StandeeRoster
     private readonly ArtLibrary _art;
     private readonly Node3D _layer;
     private readonly RemovedUnits _removed;
+    private readonly Func<BoardSpace> _currentSpace;
     private readonly Dictionary<UnitId, UnitStandee3D> _standees = [];
     private UnitId? _commander;
 
-    public StandeeRoster(ArtLibrary art, Node3D layer, RemovedUnits removed)
+    public StandeeRoster(ArtLibrary art, Node3D layer, RemovedUnits removed, Func<BoardSpace> currentSpace)
     {
         _art = art;
         _layer = layer;
         _removed = removed;
+        _currentSpace = currentSpace;
     }
 
     /// <summary>The units with a standee, in no set order.</summary>
@@ -42,7 +44,7 @@ internal sealed class StandeeRoster
         {
             aliveIds.Add(unit.Id);
             UnitStandee3D standee = _standees.TryGetValue(unit.Id, out UnitStandee3D? existing) ? existing : AddStandee(unit.Id);
-            standee.SyncState(unit, BoardGeometry.FloorOf(unit.Position), instant);
+            standee.SyncState(unit, _currentSpace().FloorOf(unit.Position), instant);
             if (unit.Id == _commander)
             {
                 standee.ApplyHeroCosmetics(commanderCosmetics);

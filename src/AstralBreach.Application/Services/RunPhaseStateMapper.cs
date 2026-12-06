@@ -47,7 +47,8 @@ internal static class RunPhaseStateMapper
         new ActTransitionAwardsSnapshot(transition.Awards.SalvageAwarded, transition.Awards.HpRestored, transition.Awards.MaxHpBonus),
         [.. transition.RelicChoices],
         transition.ClaimedRelicId,
-        transition.CosmeticReward);
+        transition.CosmeticReward,
+        transition.CanExtract);
 
     private static ShopPriceSnapshot Price(int price, RunAggregate run) => new(price, run.CanAfford(price));
 

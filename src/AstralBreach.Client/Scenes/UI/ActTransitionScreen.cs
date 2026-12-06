@@ -27,6 +27,8 @@ public sealed partial class ActTransitionScreen : Control
 
     public event Action<RelicDefId>? RelicSelected;
     public event Action? ProceedToNextActRequested;
+    /// <summary>Asks to extract at the Act 3 Breach Threshold and claim a standard campaign victory.</summary>
+    public event Action? ExtractRequested;
     /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
@@ -69,6 +71,7 @@ public sealed partial class ActTransitionScreen : Control
     private ActTransitionSignals Signals() => new(
         relicId => RelicSelected?.Invoke(relicId),
         () => ProceedToNextActRequested?.Invoke(),
+        () => ExtractRequested?.Invoke(),
         (commander, slot, cosmetic) => EquipCosmeticRequested?.Invoke(commander, slot, cosmetic));
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
@@ -79,4 +82,7 @@ public sealed partial class ActTransitionScreen : Control
 
     /// <summary>Presses the proceed-to-next-act button.</summary>
     internal void SmokeProceed() => ProceedToNextActRequested?.Invoke();
+
+    /// <summary>Presses the extract button at the Act 3 Breach Threshold.</summary>
+    internal void SmokeExtract() => ExtractRequested?.Invoke();
 }

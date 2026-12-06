@@ -1,5 +1,6 @@
 using AstralBreach.Client.Scenes.UI.RunEnd;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.RunEnd;
 
@@ -14,7 +15,7 @@ public sealed class RunEndStatsTests
 
         Assert.Equal(
             [
-                new RunEndStatModel("ACT REACHED", "2 / 3", RunEndTone.EnemyAccent),
+                new RunEndStatModel("ACT REACHED", $"2 / {RunActs.Total}", RunEndTone.EnemyAccent),
                 new RunEndStatModel("FLOORS CLEARED", "14", RunEndTone.TextPrimary),
                 new RunEndStatModel("ENCOUNTERS WON", "7", RunEndTone.TextPrimary),
                 new RunEndStatModel("FINAL SALVAGE", "120 ◈", RunEndTone.AccentBrass),

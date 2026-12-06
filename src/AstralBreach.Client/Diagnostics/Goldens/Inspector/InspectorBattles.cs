@@ -116,7 +116,7 @@ internal sealed class InspectorBattles
     // A banner, and a raider that phases in to hunt commanders.
     private IEnumerable<InspectedUnit> Raiders()
     {
-        InspectorFight fight = Fight("vaelis", "enc_08_flank_raiders", 0x5B0A0008UL,
+        InspectorFight fight = Fight("vaelis", "enc_elite_rift_stalkers", 0x5B0A0008UL,
             Plain("card_hardlight_pylon"),
             Plain("card_bone_drone"),
             Plain("card_aegis_dome"),
@@ -124,8 +124,8 @@ internal sealed class InspectorBattles
             Plain("card_solar_flare"),
             Plain("card_flux_battery"));
         fight.Play("card_hardlight_pylon");
-        yield return fight.Unit(5, "a hardlight pylon: a banner");
-        yield return fight.Unit(2, "a void assassin: a phase stalker that hunts commanders", "PHASE STALKER", "REAPER");
+        yield return fight.Unit(6, "a hardlight pylon: a banner");
+        yield return fight.Unit(3, "a void assassin: a phase stalker that hunts commanders", "PHASE STALKER", "REAPER");
     }
 
     // A railgunner carrying two items, with a glaive in its weapon slot.

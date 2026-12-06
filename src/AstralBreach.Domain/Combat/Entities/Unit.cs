@@ -84,13 +84,16 @@ public sealed class Unit
     public BossPhaseDefinition? NextPhase => ActivePhaseIndex < Definition.Kit.Phases.Count ? Definition.Kit.Phases[ActivePhaseIndex] : null;
     public MovementArchetype MovementArchetype => ActivePhase?.MovementArchetype ?? Definition.Profile.MovementArchetype;
     public TargetingPriority TargetingPriority => ActivePhase?.TargetingPriority ?? Definition.Profile.TargetingPriority;
+    public AbilityDefinition? ActiveAbility => ActivePhase?.PhaseAbility ?? Definition.Kit.ActiveAbility;
 
-    public bool IsAlive => CurrentHp > 0;
+    public bool IsDespawned { get; private set; }
+    public bool IsAlive => !IsDespawned && CurrentHp > 0;
     public bool IsCommander => Definition.Profile.UnitClass == UnitClass.Commander;
     public bool IsChampion => Definition.Profile.UnitClass == UnitClass.Champion;
     public bool IsBoss => Definition.Profile.UnitClass == UnitClass.Boss;
     public bool IsLegendaryHero => Definition.Profile.IsLegendaryHero;
-    public bool IsImmobile => MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0;
+    public bool IsImmovable => UnitFootprints.IsImmovable(Definition.Profile.Footprint);
+    public bool IsImmobile => MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0 || IsImmovable;
 
     public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
     public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Offense.Flux * EscalationMultiplier));
@@ -104,7 +107,7 @@ public sealed class Unit
     public bool CanCastAbility =>
         IsAlive &&
         !Statuses.IsFrozen &&
-        Definition.Kit.ActiveAbility is not null &&
+        ActiveAbility is not null &&
         Stats.Mana.Max > 0 &&
         Mana >= Stats.Mana.Max;
 
@@ -112,6 +115,9 @@ public sealed class Unit
     {
         EscalationMultiplier = Math.Max(1.0, multiplier);
     }
+
+    /// <summary>Marks a living unit cleanly despawned without killing it.</summary>
+    public void MarkDespawned() => IsDespawned = true;
 
     public void RecordForge() => ForgeCount++;
 

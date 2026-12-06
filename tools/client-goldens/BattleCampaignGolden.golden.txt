@@ -1310,7 +1310,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[3]~/[1]~ Labe
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "1/3"
+  text = "1/4"
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[4]~ ColorRect hidden
   position = (0.0000, 0.0000)
   size = (1.0000, 26.0000)
@@ -5074,14 +5074,14 @@ overlay draw calls of the battle board: 116
   string FontFile "" (820.1361, 320.2697) "52" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((820.1361, 335.7697) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((820.1361, 335.7697) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 2 at frame 7: #d735bc1c4336d1f9 over 464 blocks
--- checkpoint 3 at frame 12: #e05bc4cb369c9963 over 464 blocks
--- checkpoint 4 at frame 17: #4a0ca47c9286bff3 over 464 blocks
--- checkpoint 5 at frame 22: #38b4318dec9b74f4 over 464 blocks
--- checkpoint 6 at frame 27: #16cbb410eb14d832 over 464 blocks
--- checkpoint 7 at frame 32: #359a9475fde17405 over 464 blocks
--- checkpoint 8 at frame 37: #558b5529d281ac4d over 464 blocks
--- checkpoint 9 at frame 40: #6d6325511610dcdb over 464 blocks
+-- checkpoint 2 at frame 7: #136b98d7785e6f92 over 464 blocks
+-- checkpoint 3 at frame 12: #ad23da356fcc3a28 over 464 blocks
+-- checkpoint 4 at frame 17: #b43abd3ebe847ae7 over 464 blocks
+-- checkpoint 5 at frame 22: #963db7b68cda98de over 464 blocks
+-- checkpoint 6 at frame 27: #212cdc4d2e413296 over 464 blocks
+-- checkpoint 7 at frame 32: #c09871b3d389fa38 over 464 blocks
+-- checkpoint 8 at frame 37: #8872a5add4ca60fa over 464 blocks
+-- checkpoint 9 at frame 40: #ae77ef7835d6f5cb over 464 blocks
 == checkpoint 10 at frame 41: the Scrapgate Bastion bound, frame 40
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0019) y:(-0.0014, 0.6479, -0.7617) z:(0.0012, 0.7617, 0.6479) o:(0.0159, 9.6341, 8.8000)]
@@ -5344,7 +5344,7 @@ overlay draw calls of the battle board: 116
   rect rect((819.3726, 336.3749) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((819.3726, 336.3749) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx CardSelect
--- checkpoint 11 at frame 42: #946e616f2cb7d3bd over 486 blocks
+-- checkpoint 11 at frame 42: #c0d5aa51c827dcc3 over 486 blocks
 == checkpoint 12 at frame 43: the Scrapgate Bastion, command phase 1: Aegis Bulwark selected
 resource ShaderMaterial#a828edc7e87d0c82
   shader = Shader#8fcdeb3d68e76afc
@@ -6301,7 +6301,7 @@ overlay draw calls of the battle board: 119
   polyline [(352.3224, 608.4628), (337.6423, 577.9191), (322.9622, 547.8270), (308.2821, 518.1862), (293.6020, 488.9967), (278.9219, 460.2587), (264.2418, 431.9721), (249.5617, 404.1369), (234.8816, 376.7529), (220.2015, 349.8205), (205.5214, 323.3394), (190.8413, 297.3097), (176.1612, 271.7314), (161.4811, 246.6045), (146.8010, 221.9289), (132.1209, 197.7048), (117.4408, 173.9320), (102.7607, 150.6107), (88.0806, 127.7407), (73.4005, 105.3221), (58.7204, 83.3549), (44.0403, 61.8391), (29.3602, 40.7747), (14.6801, 20.1617), (0.0000, 0.0000)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (0.0000, 0.0000) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 13 at frame 44: #9f15803e9a0b4439 over 472 blocks
+-- checkpoint 13 at frame 44: #5d7c4c49fdc8a7b0 over 472 blocks
 == checkpoint 14 at frame 45: the Scrapgate Bastion, command phase 1: Aegis Bulwark played at (0,0)
 resource StyleBoxFlat#cb97795cd5228a8b
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -7295,7 +7295,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 15 at frame 46: #1b62fe832e84eedd over 473 blocks
+-- checkpoint 15 at frame 46: #cc068686bcd5d31b over 473 blocks
 == checkpoint 16 at frame 47: the Scrapgate Bastion, command phase 1: Flux Battery selected
 resource StandardMaterial3D#d9a89b1bed74711f
   transparency = 1
@@ -8010,7 +8010,7 @@ overlay draw calls of the battle board: 132
   polyline [(223.3214, 616.3963), (221.7731, 590.6485), (220.2249, 565.3521), (218.6767, 540.5071), (217.1285, 516.1135), (215.5803, 492.1713), (214.0320, 468.6804), (212.4838, 445.6410), (210.9355, 423.0529), (209.3873, 400.9162), (207.8391, 379.2309), (206.2909, 357.9969), (204.7427, 337.2145), (203.1944, 316.8834), (201.6462, 297.0037), (200.0980, 277.5753), (198.5497, 258.5984), (197.0015, 240.0728), (195.4533, 221.9986), (193.9051, 204.3758), (192.3568, 187.2044), (190.8086, 170.4844), (189.2604, 154.2158), (187.7122, 138.3986), (186.1639, 123.0327)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (186.1639, 123.0327) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 17 at frame 48: #f5b90b704273b054 over 464 blocks
+-- checkpoint 17 at frame 48: #0ed311fe90f2710b over 464 blocks
 == checkpoint 18 at frame 49: the Scrapgate Bastion, command phase 1: Flux Battery played at (1,0)
 resource StyleBoxFlat#fe110e2f6e771dc4
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -9153,7 +9153,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 19 at frame 50: #4418c2edca8aba65 over 464 blocks
+-- checkpoint 19 at frame 50: #16c0194043d974cd over 464 blocks
 event sfx AbilityCast
 event sfx Shield
 == checkpoint 20 at frame 51: the Scrapgate Bastion, command phase 1: clash started
@@ -9618,64 +9618,64 @@ overlay draw calls of the battle board: 82
   string FontFile "" (673.7776, 146.9984) "+5 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (16.7277, 201.2709) "+8 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (15.7277, 200.2709) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 21 at frame 61: #b298bf0c143d90f6 over 470 blocks
--- checkpoint 22 at frame 71: #42df151be3973992 over 462 blocks
+-- checkpoint 21 at frame 61: #8bad9524383e5a3c over 470 blocks
+-- checkpoint 22 at frame 71: #d1de3b7fbfcd6722 over 462 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 23 at frame 81: #a136c07341996e58 over 470 blocks
--- checkpoint 24 at frame 91: #92c380436213dc16 over 466 blocks
--- checkpoint 25 at frame 101: #573dc10d0b88843a over 464 blocks
--- checkpoint 26 at frame 111: #0af51dd46592cca1 over 462 blocks
--- checkpoint 27 at frame 121: #f68846434d1ec47b over 462 blocks
+-- checkpoint 23 at frame 81: #c602ea6fc8bbbbc5 over 470 blocks
+-- checkpoint 24 at frame 91: #31e450c981ab5714 over 466 blocks
+-- checkpoint 25 at frame 101: #f21ba7ac28a335ab over 464 blocks
+-- checkpoint 26 at frame 111: #e532f7a90ea4ec93 over 462 blocks
+-- checkpoint 27 at frame 121: #eba016c1d8659f75 over 462 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 28 at frame 131: #d02e0aa8e2b6d5b7 over 470 blocks
--- checkpoint 29 at frame 141: #107f9817d528137b over 467 blocks
+-- checkpoint 28 at frame 131: #23845cc0b9a9872a over 470 blocks
+-- checkpoint 29 at frame 141: #81a50f4ca05a30c2 over 467 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 30 at frame 151: #f05357b4e679d396 over 472 blocks
+-- checkpoint 30 at frame 151: #542566c06ce32ced over 472 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 31 at frame 161: #1d0b1a401c56d0ef over 490 blocks
--- checkpoint 32 at frame 171: #3e9ed3c30b5f54fc over 481 blocks
--- checkpoint 33 at frame 181: #e87313d9922db736 over 463 blocks
--- checkpoint 34 at frame 191: #4aa634d0c0ad756f over 462 blocks
--- checkpoint 35 at frame 201: #74f778c27bef642e over 462 blocks
--- checkpoint 36 at frame 211: #436f2b1388cba4e2 over 462 blocks
+-- checkpoint 31 at frame 161: #7ea69eb85308cd9d over 490 blocks
+-- checkpoint 32 at frame 171: #8c49b99a7a346f83 over 481 blocks
+-- checkpoint 33 at frame 181: #5addf537f01a4df1 over 463 blocks
+-- checkpoint 34 at frame 191: #b6b518984d06b64d over 462 blocks
+-- checkpoint 35 at frame 201: #1c01edcb80325d15 over 462 blocks
+-- checkpoint 36 at frame 211: #f66f7201d27465c3 over 462 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 37 at frame 221: #91d85fda88d44abd over 476 blocks
--- checkpoint 38 at frame 231: #25122a797350f9de over 467 blocks
+-- checkpoint 37 at frame 221: #3335e42a970698b8 over 476 blocks
+-- checkpoint 38 at frame 231: #9b285ed7bded8cb0 over 467 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 39 at frame 241: #906ff63f434a0778 over 472 blocks
+-- checkpoint 39 at frame 241: #34f4630b39826a94 over 472 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 40 at frame 251: #511ad2a3ef69bd0f over 472 blocks
--- checkpoint 41 at frame 261: #4401e87cc4768743 over 468 blocks
+-- checkpoint 40 at frame 251: #551f7235cd7cf3b0 over 472 blocks
+-- checkpoint 41 at frame 261: #3169b5061852ebc6 over 468 blocks
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 42 at frame 271: #810da31475c8ad38 over 478 blocks
--- checkpoint 43 at frame 281: #b834a1b2cf470cc6 over 471 blocks
+-- checkpoint 42 at frame 271: #58883f5802f308d7 over 478 blocks
+-- checkpoint 43 at frame 281: #6f6b07131fe032a0 over 471 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 44 at frame 291: #0b6cebf04b1f2379 over 471 blocks
+-- checkpoint 44 at frame 291: #3db7006bb1595644 over 471 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 45 at frame 301: #f907e02707282d99 over 473 blocks
--- checkpoint 46 at frame 311: #95d4bc3bc73973df over 469 blocks
+-- checkpoint 45 at frame 301: #b70a0bfa74f4a521 over 473 blocks
+-- checkpoint 46 at frame 311: #91a7e78d9858a367 over 469 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 47 at frame 321: #919ac69d5f24d7c2 over 470 blocks
--- checkpoint 48 at frame 331: #6307347a3af1b5de over 466 blocks
+-- checkpoint 47 at frame 321: #48a5081b306976f5 over 470 blocks
+-- checkpoint 48 at frame 331: #d4b78ce632af904d over 466 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 49 at frame 341: #c712c6234532d882 over 488 blocks
--- checkpoint 50 at frame 351: #0003245c049bbe59 over 498 blocks
+-- checkpoint 49 at frame 341: #889e5c5eeb390faa over 488 blocks
+-- checkpoint 50 at frame 351: #2ab6a79b504c4f07 over 498 blocks
 == checkpoint 51 at frame 352: the Scrapgate Bastion, command phase 1: pulse over
 resource ShaderMaterial#1e324d40a32b0bab
   shader = Shader#01a7e02f36b1121a
@@ -11151,9 +11151,9 @@ overlay draw calls of the battle board: 154
   string FontFile "" (233.9688, 14.7955) "+44 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.6111)
   string FontFile "" (337.0507, 42.7199) "-20" Center width=240.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.5500)
   string FontFile "" (336.0507, 41.7199) "-20" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.6111)
--- checkpoint 52 at frame 392: #b91ccd17d8705565 over 484 blocks
+-- checkpoint 52 at frame 392: #debb10a1e80f9598 over 484 blocks
 event sfx CardSelect
--- checkpoint 53 at frame 393: #fcd3de52cea21fb9 over 483 blocks
+-- checkpoint 53 at frame 393: #956f37052abb3915 over 483 blocks
 == checkpoint 54 at frame 394: the Scrapgate Bastion, command phase 2: Aegis Bulwark selected
 resource ShaderMaterial#d495735d83f7007e
   shader = Shader#8fcdeb3d68e76afc
@@ -11742,7 +11742,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~
 event sfx Promote
 event sfx Promote
--- checkpoint 55 at frame 395: #4f6da8b716843140 over 523 blocks
+-- checkpoint 55 at frame 395: #a3f803a8ef503ecd over 523 blocks
 == checkpoint 56 at frame 396: the Scrapgate Bastion, command phase 2: Aegis Bulwark played at (2,0)
 resource StandardMaterial3D#5a3447772be32561
   albedo_color = rgba(0.2827, 0.4387, 0.5278, 1.0000)
@@ -13500,7 +13500,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 57 at frame 397: #99e09559be5f1878 over 473 blocks
+-- checkpoint 57 at frame 397: #123338fe135ccc09 over 473 blocks
 == checkpoint 58 at frame 398: the Scrapgate Bastion, command phase 2: Hardlight Pylon selected
 resource StandardMaterial3D#ede03c57be8d6bcc
   transparency = 1
@@ -14400,7 +14400,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 59 at frame 399: #6ae54fb6267bf859 over 459 blocks
+-- checkpoint 59 at frame 399: #743f0ca60392c8fc over 459 blocks
 == checkpoint 60 at frame 400: the Scrapgate Bastion, command phase 2: Hardlight Pylon played at (0,0)
 resource StandardMaterial3D#f933859ad583cc98
   albedo_color = rgba(0.2567, 0.4257, 0.3542, 1.0000)
@@ -15457,7 +15457,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 61 at frame 401: #fff2f0300ffda0cc over 453 blocks
+-- checkpoint 61 at frame 401: #97eaeb25907a9816 over 453 blocks
 == checkpoint 62 at frame 402: the Scrapgate Bastion, command phase 2: Phase Step selected
 resource ShaderMaterial#aa5ae01d1538e9c1
   shader = Shader#8fcdeb3d68e76afc
@@ -16338,7 +16338,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 63 at frame 403: #8974b14dce188fd3 over 457 blocks
+-- checkpoint 63 at frame 403: #1cd3dd8173a8ca44 over 457 blocks
 == checkpoint 64 at frame 404: the Scrapgate Bastion, command phase 2: Phase Step played at (1,0)
 resource ShaderMaterial#1d2e026d10933025
   shader = Shader#01a7e02f36b1121a
@@ -17349,7 +17349,7 @@ overlay draw calls of the battle board: 165
   string FontFile "" (234.8691, 27.4634) "PROMOTED ★2!" Center width=240.0000 size=18 rgba(0.8240, 0.6510, 0.3530, 0.8551)
   string FontFile "" (133.7446, 19.9696) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (132.7446, 18.9696) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 65 at frame 405: #cc56b15c5168d1cd over 457 blocks
+-- checkpoint 65 at frame 405: #c658e42cba2e0fb5 over 457 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -18644,81 +18644,81 @@ overlay draw calls of the battle board: 135
   string FontFile "" (24.7193, 1.7945) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
 event sfx Attack
 event sfx Damage
--- checkpoint 67 at frame 416: #b3023df78de2040a over 515 blocks
+-- checkpoint 67 at frame 416: #a26646031162b521 over 515 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 68 at frame 426: #e05cc3b373657927 over 513 blocks
+-- checkpoint 68 at frame 426: #7f9868cd6c544dc1 over 513 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 69 at frame 436: #02d9c32ad9a5ed6e over 513 blocks
--- checkpoint 70 at frame 446: #d2b250e39725a503 over 479 blocks
+-- checkpoint 69 at frame 436: #cb2c10aed57ac441 over 513 blocks
+-- checkpoint 70 at frame 446: #56d0048423cf6549 over 479 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 71 at frame 456: #99b3d65ef35ebe1e over 472 blocks
+-- checkpoint 71 at frame 456: #bc6affa2ec8268ee over 472 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 72 at frame 466: #9b531a7644d4769f over 479 blocks
--- checkpoint 73 at frame 476: #6dc54f76a80eb4f5 over 470 blocks
+-- checkpoint 72 at frame 466: #e8527ebd8466a40e over 479 blocks
+-- checkpoint 73 at frame 476: #b0d42895eb9ce00b over 470 blocks
 event sfx CriticalHit
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 74 at frame 486: #ecb2465a911b3b3f over 517 blocks
+-- checkpoint 74 at frame 486: #97d5729e0a8b59cc over 517 blocks
 event sfx Damage
 event sfx AbilityCast
 event sfx ShieldBreak
 event sfx CriticalHit
--- checkpoint 75 at frame 496: #34b882dfa5e75e78 over 519 blocks
--- checkpoint 76 at frame 506: #424e6072d2fa5f05 over 490 blocks
--- checkpoint 77 at frame 516: #c8316606a7fc2c31 over 465 blocks
+-- checkpoint 75 at frame 496: #96391ffc3f6a6d4c over 519 blocks
+-- checkpoint 76 at frame 506: #a94566e39fb56283 over 490 blocks
+-- checkpoint 77 at frame 516: #268311f02b972bd2 over 465 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 78 at frame 526: #05a391379510ff31 over 479 blocks
+-- checkpoint 78 at frame 526: #26c1cc29f21255c5 over 479 blocks
 event sfx CriticalHit
--- checkpoint 79 at frame 536: #4df2af5539e191d2 over 493 blocks
+-- checkpoint 79 at frame 536: #2daa9eaef04df1c3 over 493 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 80 at frame 546: #05a64bd43aea8956 over 485 blocks
+-- checkpoint 80 at frame 546: #acc7d014a7356e01 over 485 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 81 at frame 556: #88b81d9126785733 over 476 blocks
+-- checkpoint 81 at frame 556: #d247ce736dc9af7e over 476 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 82 at frame 566: #f846076b3f0504e0 over 503 blocks
--- checkpoint 83 at frame 576: #7325cdf55910c3e9 over 489 blocks
+-- checkpoint 82 at frame 566: #6671e4419d51bac1 over 503 blocks
+-- checkpoint 83 at frame 576: #d3e28538cf6ab170 over 489 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 84 at frame 586: #089eacd7de40c237 over 483 blocks
+-- checkpoint 84 at frame 586: #aafc9872cbed7a38 over 483 blocks
 event sfx CriticalHit
--- checkpoint 85 at frame 596: #c1fff16019649f4d over 490 blocks
+-- checkpoint 85 at frame 596: #32e952af8d488ef8 over 490 blocks
 event sfx Damage
--- checkpoint 86 at frame 606: #460b6f9cdb42dab8 over 488 blocks
+-- checkpoint 86 at frame 606: #22ce17060e6fbc61 over 488 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 87 at frame 616: #4ba5956fc6a3b088 over 497 blocks
--- checkpoint 88 at frame 626: #40ffcd458ab2981a over 479 blocks
+-- checkpoint 87 at frame 616: #d462d4340766590f over 497 blocks
+-- checkpoint 88 at frame 626: #31ee32bf2d32ead2 over 479 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 89 at frame 636: #4d71a029d97a5d96 over 472 blocks
--- checkpoint 90 at frame 646: #5095d6ef589f0941 over 456 blocks
--- checkpoint 91 at frame 656: #5a7f78485d97b518 over 452 blocks
+-- checkpoint 89 at frame 636: #1e40b4372524f0a8 over 472 blocks
+-- checkpoint 90 at frame 646: #a9690f87dc287f90 over 456 blocks
+-- checkpoint 91 at frame 656: #5176cfc25fe8115d over 452 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 92 at frame 666: #7e32f189df3a2621 over 463 blocks
+-- checkpoint 92 at frame 666: #a7514a4ef00ea22b over 463 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 93 at frame 676: #7910bc166655da3c over 471 blocks
+-- checkpoint 93 at frame 676: #bce9072562a964e9 over 471 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 94 at frame 686: #11073c4c3a653e1b over 480 blocks
+-- checkpoint 94 at frame 686: #0f1e02ba53c528d3 over 480 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -18727,12 +18727,12 @@ event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 95 at frame 696: #a3a30055d5cb9895 over 519 blocks
+-- checkpoint 95 at frame 696: #17c7bf4ec70c4f27 over 519 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 96 at frame 706: #80b58d5a55dd2721 over 500 blocks
--- checkpoint 97 at frame 716: #aa35618369215519 over 455 blocks
--- checkpoint 98 at frame 726: #ac882d3bd7e781cd over 473 blocks
+-- checkpoint 96 at frame 706: #f906b7b046df4cdd over 500 blocks
+-- checkpoint 97 at frame 716: #259045166a1b8686 over 455 blocks
+-- checkpoint 98 at frame 726: #233b88c66cefc64d over 473 blocks
 == checkpoint 99 at frame 727: the Scrapgate Bastion, command phase 2: pulse over
 resource ShaderMaterial#d5bdab74dec7bcb4
   shader = Shader#01a7e02f36b1121a
@@ -20467,9 +20467,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[44]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[45]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[46]~
--- checkpoint 100 at frame 767: #8cff7f52c0a20e97 over 470 blocks
+-- checkpoint 100 at frame 767: #971cf69fbb7f48e4 over 470 blocks
 event sfx CardSelect
--- checkpoint 101 at frame 768: #f2b7299ba51aa5bb over 477 blocks
+-- checkpoint 101 at frame 768: #4a379dc77bac8b81 over 477 blocks
 == checkpoint 102 at frame 769: the Scrapgate Bastion, command phase 3: Astral Railgunner selected
 resource StyleBoxFlat#c1dac2b10a85de43
   content_margin_left = 6.0000
@@ -21270,7 +21270,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 event sfx Deploy
--- checkpoint 103 at frame 770: #c153ca6acf104305 over 468 blocks
+-- checkpoint 103 at frame 770: #dd5b2dd186791351 over 468 blocks
 == checkpoint 104 at frame 771: the Scrapgate Bastion, command phase 3: Astral Railgunner played at (2,0)
 resource Image#7e54512b3d43d2b7
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #c8f075250d4415e9}
@@ -22380,7 +22380,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 105 at frame 772: #5b1ed043b77c6f76 over 467 blocks
+-- checkpoint 105 at frame 772: #8967e426dce0abc0 over 467 blocks
 == checkpoint 106 at frame 773: the Scrapgate Bastion, command phase 3: Spore Skitterer selected
 resource StyleBoxFlat#40aa41b8d0a34bb0
   content_margin_left = 6.0000
@@ -22918,7 +22918,7 @@ overlay draw calls of the battle board: 153
   circle (365.8444, 123.6128) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~
 event sfx Deploy
--- checkpoint 107 at frame 774: #32c88f053b622a5f over 458 blocks
+-- checkpoint 107 at frame 774: #1749b84a15b4eda7 over 458 blocks
 == checkpoint 108 at frame 775: the Scrapgate Bastion, command phase 3: Spore Skitterer played at (0,1)
 resource StandardMaterial3D#c9dd9f498456c06f
   albedo_color = rgba(0.4322, 0.2957, 0.3640, 1.0000)
@@ -23848,7 +23848,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 109 at frame 776: #f36e591084a37908 over 452 blocks
+-- checkpoint 109 at frame 776: #4e4dcdbb996063d4 over 452 blocks
 == checkpoint 110 at frame 777: the Scrapgate Bastion, command phase 3: Phase Step selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0030) y:(0.0022, 0.6495, -0.7604) z:(-0.0019, 0.7604, 0.6495) o:(-0.0249, 9.5933, 8.8000)]
@@ -24544,7 +24544,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 111 at frame 778: #429e0e848201ca53 over 456 blocks
+-- checkpoint 111 at frame 778: #1003b2ad3505ea0e over 456 blocks
 == checkpoint 112 at frame 779: the Scrapgate Bastion, command phase 3: Phase Step played at (1,1)
 resource ShaderMaterial#4efe061f78c2ab75
   shader = Shader#01a7e02f36b1121a
@@ -25212,7 +25212,7 @@ overlay draw calls of the battle board: 160
   string FontFile "" (159.4050, 152.6678) "32" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   string FontFile "" (171.2677, 72.1561) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (170.2677, 71.1561) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 113 at frame 780: #d8236a981c5ddcdb over 456 blocks
+-- checkpoint 113 at frame 780: #998b38de6ab5469f over 456 blocks
 event sfx AbilityCast
 event sfx PolarityShift
 event sfx Shield
@@ -25935,59 +25935,59 @@ overlay draw calls of the battle board: 120
   string FontFile "" (232.9946, 21.4688) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (56.8714, 54.8547) "+8 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (55.8714, 53.8547) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 115 at frame 791: #7c0deef1720193ec over 479 blocks
+-- checkpoint 115 at frame 791: #e1e2875535548645 over 479 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Attack
 event sfx Damage
--- checkpoint 116 at frame 801: #42da53a976538aab over 489 blocks
--- checkpoint 117 at frame 811: #2845c1ced352f141 over 479 blocks
--- checkpoint 118 at frame 821: #076bec5e410590ca over 457 blocks
+-- checkpoint 116 at frame 801: #7641f3b76d7d2f43 over 489 blocks
+-- checkpoint 117 at frame 811: #c699b26d2d31b072 over 479 blocks
+-- checkpoint 118 at frame 821: #c669816a32ee5447 over 457 blocks
 event sfx UnitDeath
 event sfx CriticalHit
--- checkpoint 119 at frame 831: #7cdf48389d204789 over 466 blocks
+-- checkpoint 119 at frame 831: #c56f92d4ebd65946 over 466 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 120 at frame 841: #ae67ccb72d6704b5 over 485 blocks
--- checkpoint 121 at frame 851: #23db623e8a314faa over 458 blocks
--- checkpoint 122 at frame 861: #fc832b1ac58b6e3e over 438 blocks
--- checkpoint 123 at frame 871: #c784c3c9ed22bfb7 over 438 blocks
--- checkpoint 124 at frame 881: #efbc1f1b13524798 over 438 blocks
+-- checkpoint 120 at frame 841: #52a7d1060ba05ca3 over 485 blocks
+-- checkpoint 121 at frame 851: #43326d3a16900868 over 458 blocks
+-- checkpoint 122 at frame 861: #2cc8b1ede5c788bf over 438 blocks
+-- checkpoint 123 at frame 871: #a2f217b0040f8343 over 438 blocks
+-- checkpoint 124 at frame 881: #73a3b79ab1fc0e1d over 438 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 125 at frame 891: #134bb284bf4d7724 over 452 blocks
+-- checkpoint 125 at frame 891: #3eddc80bd50e49d4 over 452 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 126 at frame 901: #8a60486926434135 over 469 blocks
--- checkpoint 127 at frame 911: #fdf612b62d92201f over 457 blocks
+-- checkpoint 126 at frame 901: #9d603018c2416b10 over 469 blocks
+-- checkpoint 127 at frame 911: #6aba6c8d6e45d167 over 457 blocks
 event sfx UnitDeath
 event sfx CriticalHit
--- checkpoint 128 at frame 921: #a27ac0dc5917e00c over 466 blocks
--- checkpoint 129 at frame 931: #2ba611da4ca9610d over 450 blocks
--- checkpoint 130 at frame 941: #0bfb8786d288e24a over 431 blocks
--- checkpoint 131 at frame 951: #f1b953edf1cd19cd over 426 blocks
+-- checkpoint 128 at frame 921: #8b98afe89a06e6a8 over 466 blocks
+-- checkpoint 129 at frame 931: #378f05ced8c24b89 over 450 blocks
+-- checkpoint 130 at frame 941: #a2b35580cd65396e over 431 blocks
+-- checkpoint 131 at frame 951: #38e52db3c5f915fc over 426 blocks
 event sfx ShieldBreak
 event sfx CriticalHit
--- checkpoint 132 at frame 961: #597206d742aad941 over 457 blocks
--- checkpoint 133 at frame 971: #b66a1d93c372797c over 451 blocks
+-- checkpoint 132 at frame 961: #d996df32a1845084 over 457 blocks
+-- checkpoint 133 at frame 971: #b6a8f810f0942f77 over 451 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 134 at frame 981: #ceb637a11e05f1a1 over 446 blocks
+-- checkpoint 134 at frame 981: #c7cab7142e5daa61 over 446 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 135 at frame 991: #86da8c2a325eff89 over 441 blocks
--- checkpoint 136 at frame 1001: #5bdb49eb47fd0af0 over 437 blocks
--- checkpoint 137 at frame 1011: #be12b52d03d57e92 over 427 blocks
+-- checkpoint 135 at frame 991: #edceb20577f16a90 over 441 blocks
+-- checkpoint 136 at frame 1001: #a707e11b7c538d1f over 437 blocks
+-- checkpoint 137 at frame 1011: #0dc576b8ef666fc1 over 427 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 138 at frame 1021: #9315e4ec98dfb812 over 433 blocks
+-- checkpoint 138 at frame 1021: #358d1d2650b86085 over 433 blocks
 event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
 event sfx Victory
--- checkpoint 139 at frame 1031: #8713df3cbe49b1cf over 515 blocks
+-- checkpoint 139 at frame 1031: #5d2784c0659290a0 over 515 blocks
 == checkpoint 140 at frame 1032: the Scrapgate Bastion, command phase 3: pulse over
 resource ShaderMaterial#cada5170b425426d
   shader = Shader#01a7e02f36b1121a
@@ -30219,7 +30219,7 @@ overlay draw calls of the battle board: 72
   string FontFile "" (671.4711, 161.5567) "-48" Center width=240.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.6500)
   string FontFile "" (670.4711, 160.5567) "-48" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.7222)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[32]~
--- checkpoint 146 at frame 1038: #1a1b2abdac5078b6 over 510 blocks
+-- checkpoint 146 at frame 1038: #1b57d6038f3cdbb8 over 510 blocks
 event sfx Promote
 event unhandled input: Left release at (1001.0000, 342.0000)
 == checkpoint 147 at frame 1039: the Scrapgate Bastion's spoils: the gear claimed
@@ -30675,7 +30675,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[29]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[30]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[31]~
--- checkpoint 148 at frame 1040: #cc01120e0ea65260 over 506 blocks
+-- checkpoint 148 at frame 1040: #7db98ccbe6dde33d over 506 blocks
 event sfx Purchase
 event ReturnToMapRequested()
 == checkpoint 149 at frame 1041: the Scrapgate Bastion's spoils: a card drafted, spoils done
@@ -31072,22 +31072,22 @@ overlay draw calls of the battle board: 70
   string FontFile "" (672.5506, 158.9425) "-48" Center width=240.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.6000)
   string FontFile "" (671.5506, 157.9425) "-48" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.6667)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[26]~
--- checkpoint 150 at frame 1042: #8abbce0987af121d over 506 blocks
--- checkpoint 151 at frame 1043: #837919eef1e732ac over 506 blocks
--- checkpoint 152 at frame 1044: #49339e7e96db5116 over 506 blocks
--- checkpoint 153 at frame 1045: #2ee1fdcd65138ad0 over 506 blocks
--- checkpoint 154 at frame 1046: #55480b79cb89a3f1 over 506 blocks
--- checkpoint 155 at frame 1047: #146e3d2e8949036b over 506 blocks
--- checkpoint 156 at frame 1048: #dee0f0f2d351619f over 506 blocks
--- checkpoint 157 at frame 1049: #542561ebd3e26b1b over 506 blocks
--- checkpoint 158 at frame 1050: #7d0ad4f344b14ca0 over 506 blocks
--- checkpoint 159 at frame 1051: #62af337b4a7ddd58 over 506 blocks
--- checkpoint 160 at frame 1052: #2850c49930aa48aa over 506 blocks
--- checkpoint 161 at frame 1053: #2b5f00c766a3729a over 506 blocks
--- checkpoint 162 at frame 1054: #ce6d4fdcc59279e3 over 506 blocks
--- checkpoint 163 at frame 1055: #694a45354a512d65 over 506 blocks
--- checkpoint 164 at frame 1056: #dbd31b4d6f0f4ece over 506 blocks
--- checkpoint 165 at frame 1057: #2c71e42358afe8d9 over 506 blocks
+-- checkpoint 150 at frame 1042: #0b28612875fc1a26 over 506 blocks
+-- checkpoint 151 at frame 1043: #15644ee99b22c320 over 506 blocks
+-- checkpoint 152 at frame 1044: #637d7a45dd3d0e69 over 506 blocks
+-- checkpoint 153 at frame 1045: #2ab1c76e182d2a6a over 506 blocks
+-- checkpoint 154 at frame 1046: #4aec7099aba2bce8 over 506 blocks
+-- checkpoint 155 at frame 1047: #7144f01a57e79b7f over 506 blocks
+-- checkpoint 156 at frame 1048: #17fb2e8c57f5d2f7 over 506 blocks
+-- checkpoint 157 at frame 1049: #c55ce4522c4726a9 over 506 blocks
+-- checkpoint 158 at frame 1050: #827f06174529c4b9 over 506 blocks
+-- checkpoint 159 at frame 1051: #2274ffde79febea5 over 506 blocks
+-- checkpoint 160 at frame 1052: #67a0cb559cda43a2 over 506 blocks
+-- checkpoint 161 at frame 1053: #8625e23944b9c57a over 506 blocks
+-- checkpoint 162 at frame 1054: #535fe3821fde380c over 506 blocks
+-- checkpoint 163 at frame 1055: #11497b2e681170f3 over 506 blocks
+-- checkpoint 164 at frame 1056: #1effa531e9b19e92 over 506 blocks
+-- checkpoint 165 at frame 1057: #9c57dedebe6ec599 over 506 blocks
 == checkpoint 166 at frame 1058: the next rooms settled off screen
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9918, 0.0000, 0.0000) y:(0.0000, 0.9098, -0.4438) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9257, 0.0000)]
@@ -33576,14 +33576,14 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
--- checkpoint 168 at frame 1064: #5e9106754ac66d0f over 537 blocks
--- checkpoint 169 at frame 1069: #ef03b9f8c6ea2ffe over 537 blocks
--- checkpoint 170 at frame 1074: #99bd42da22150df4 over 537 blocks
--- checkpoint 171 at frame 1079: #68640b6784aa1029 over 537 blocks
--- checkpoint 172 at frame 1084: #07cd3231874ea9c9 over 537 blocks
--- checkpoint 173 at frame 1089: #c6ac0fd2cf45f217 over 537 blocks
--- checkpoint 174 at frame 1094: #c0b2e198d2ce6097 over 537 blocks
--- checkpoint 175 at frame 1097: #10ebcd4e8f61a8a1 over 537 blocks
+-- checkpoint 168 at frame 1064: #54232229b0ec1789 over 537 blocks
+-- checkpoint 169 at frame 1069: #0deef22c7c8268c5 over 537 blocks
+-- checkpoint 170 at frame 1074: #5173ca451dd621c0 over 537 blocks
+-- checkpoint 171 at frame 1079: #dc41560b0e60b59d over 537 blocks
+-- checkpoint 172 at frame 1084: #471457554d41bb9d over 537 blocks
+-- checkpoint 173 at frame 1089: #bdbacab2ebba7f06 over 537 blocks
+-- checkpoint 174 at frame 1094: #4a621c9c42ec55c2 over 537 blocks
+-- checkpoint 175 at frame 1097: #72393d0f7d211a23 over 537 blocks
 == checkpoint 176 at frame 1098: the Scrap Garrison bound, frame 40
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0063) y:(-0.0048, 0.6479, -0.7617) z:(0.0041, 0.7617, 0.6479) o:(0.0535, 9.6350, 8.8000)]
@@ -33890,7 +33890,7 @@ overlay draw calls of the battle board: 155
   rect rect((633.4529, 264.0979) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((633.4529, 264.0979) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx CardSelect
--- checkpoint 177 at frame 1099: #941cb26156a38efa over 559 blocks
+-- checkpoint 177 at frame 1099: #0cc448bc0f81a0da over 559 blocks
 == checkpoint 178 at frame 1100: the Scrap Garrison, command phase 1: Aegis Bulwark selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0063) y:(-0.0048, 0.6479, -0.7617) z:(0.0041, 0.7617, 0.6479) o:(0.0533, 9.6350, 8.8000)]
@@ -34624,7 +34624,7 @@ overlay draw calls of the battle board: 158
   polyline [(500.1068, 604.4958), (492.2198, 581.4602), (484.3329, 558.8759), (476.4459, 536.7430), (468.5589, 515.0615), (460.6720, 493.8315), (452.7850, 473.0527), (444.8981, 452.7254), (437.0111, 432.8494), (429.1242, 413.4249), (421.2372, 394.4518), (413.3502, 375.9299), (405.4633, 357.8596), (397.5763, 340.2406), (389.6894, 323.0730), (381.8024, 306.3568), (373.9155, 290.0919), (366.0285, 274.2785), (358.1416, 258.9164), (350.2546, 244.0058), (342.3677, 229.5465), (334.4807, 215.5387), (326.5938, 201.9821), (318.7068, 188.8770), (310.8199, 176.2233)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (310.8199, 176.2233) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 179 at frame 1101: #ad4620666ebf36fe over 545 blocks
+-- checkpoint 179 at frame 1101: #e00f9e4655b2ff5e over 545 blocks
 == checkpoint 180 at frame 1102: the Scrap Garrison, command phase 1: Aegis Bulwark played at (0,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~ ColorRect visible
   position = (1.0000, 1.0000)
@@ -35443,7 +35443,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 181 at frame 1103: #6dce44ba948b3d59 over 546 blocks
+-- checkpoint 181 at frame 1103: #a94cf182b24deaa4 over 546 blocks
 == checkpoint 182 at frame 1104: the Scrap Garrison, command phase 1: Flux Battery selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0063) y:(-0.0048, 0.6479, -0.7617) z:(0.0041, 0.7617, 0.6479) o:(0.0529, 9.6350, 8.8000)]
@@ -36051,7 +36051,7 @@ overlay draw calls of the battle board: 171
   polyline [(621.7402, 604.2876), (603.6420, 579.0115), (585.5438, 554.1868), (567.4456, 529.8135), (549.3474, 505.8915), (531.2491, 482.4210), (513.1509, 459.4018), (495.0528, 436.8341), (476.9545, 414.7177), (458.8563, 393.0527), (440.7581, 371.8391), (422.6599, 351.0769), (404.5616, 330.7661), (386.4634, 310.9066), (368.3653, 291.4986), (350.2670, 272.5419), (332.1688, 254.0366), (314.0706, 235.9828), (295.9724, 218.3802), (277.8741, 201.2292), (259.7760, 184.5294), (241.6777, 168.2811), (223.5795, 152.4842), (205.4813, 137.1386), (187.3831, 122.2445)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (187.3831, 122.2445) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 183 at frame 1105: #f224054bb3263788 over 537 blocks
+-- checkpoint 183 at frame 1105: #85f7e53573a28074 over 537 blocks
 == checkpoint 184 at frame 1106: the Scrap Garrison, command phase 1: Flux Battery played at (1,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ ScrollContainer visible
   position = (0.0000, 31.0000)
@@ -36967,7 +36967,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 185 at frame 1107: #417929806f862db7 over 528 blocks
+-- checkpoint 185 at frame 1107: #6ffdae98476c5304 over 528 blocks
 == checkpoint 186 at frame 1108: the Scrap Garrison, command phase 1: Phase Step selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6479, -0.7617) z:(0.0040, 0.7617, 0.6479) o:(0.0524, 9.6349, 8.8000)]
@@ -37693,7 +37693,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 187 at frame 1109: #e85f8df7e14fbeaf over 532 blocks
+-- checkpoint 187 at frame 1109: #54602c1170ef6ea4 over 532 blocks
 == checkpoint 188 at frame 1110: the Scrap Garrison, command phase 1: Phase Step played at (2,0)
 resource ShaderMaterial#7951f7e98cc2a434
   shader = Shader#01a7e02f36b1121a
@@ -38473,7 +38473,7 @@ overlay draw calls of the battle board: 182
   rect rect((228.5142, 111.5421) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
   string FontFile "" (236.4763, 20.1749) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (235.4763, 19.1749) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 189 at frame 1111: #e9973b2f8dce10c3 over 532 blocks
+-- checkpoint 189 at frame 1111: #443dc6ed7a5592be over 532 blocks
 event sfx AbilityCast
 event sfx Shield
 == checkpoint 190 at frame 1112: the Scrap Garrison, command phase 1: clash started
@@ -39117,70 +39117,70 @@ overlay draw calls of the battle board: 123
   string FontFile "" (35.1694, 21.6650) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (132.2064, 3.7383) "+8 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (131.2064, 2.7383) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 191 at frame 1122: #a79de9c11b98123c over 555 blocks
+-- checkpoint 191 at frame 1122: #2feb7ab6eb5f1b0e over 555 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 192 at frame 1132: #01182bb037f2d7c5 over 551 blocks
--- checkpoint 193 at frame 1142: #868ba1248a58dc33 over 540 blocks
+-- checkpoint 192 at frame 1132: #905466d535d3b147 over 551 blocks
+-- checkpoint 193 at frame 1142: #7e7a5ee59cd62ddb over 540 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 194 at frame 1152: #12fd68b5bf46e281 over 538 blocks
+-- checkpoint 194 at frame 1152: #04f7392638529be2 over 538 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 195 at frame 1162: #19009e25e3776e8e over 536 blocks
--- checkpoint 196 at frame 1172: #f07be40bd39efb2c over 530 blocks
--- checkpoint 197 at frame 1182: #03a0ece44906c28f over 526 blocks
+-- checkpoint 195 at frame 1162: #7a7157cb21637829 over 536 blocks
+-- checkpoint 196 at frame 1172: #a4224a68a7cdf846 over 530 blocks
+-- checkpoint 197 at frame 1182: #7ae70255f91172fb over 526 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 198 at frame 1192: #5df430a9b87376c7 over 534 blocks
--- checkpoint 199 at frame 1202: #d9f47b0dd19c01b9 over 531 blocks
--- checkpoint 200 at frame 1212: #edb372de4a405bc8 over 528 blocks
+-- checkpoint 198 at frame 1192: #093f9d1893882f99 over 534 blocks
+-- checkpoint 199 at frame 1202: #2bc028661996f6a0 over 531 blocks
+-- checkpoint 200 at frame 1212: #5af4b3e71b41b0a7 over 528 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 201 at frame 1222: #f456c80e569a5dc8 over 540 blocks
--- checkpoint 202 at frame 1232: #6218ac10e9f2d301 over 533 blocks
--- checkpoint 203 at frame 1242: #5928e815f320ce26 over 529 blocks
+-- checkpoint 201 at frame 1222: #3d071e61b519c62a over 540 blocks
+-- checkpoint 202 at frame 1232: #03872a08e81ad1e0 over 533 blocks
+-- checkpoint 203 at frame 1242: #7eed2f1e4ab8ce13 over 529 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 204 at frame 1252: #7c94b1a9bae23e17 over 543 blocks
+-- checkpoint 204 at frame 1252: #1345d2f274be9598 over 543 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 205 at frame 1262: #0ceb62f3116b6d26 over 556 blocks
+-- checkpoint 205 at frame 1262: #a3051a6884f81da7 over 556 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 206 at frame 1272: #c933f23a6905a9f1 over 561 blocks
+-- checkpoint 206 at frame 1272: #10fd1d103b1bd53f over 561 blocks
 event sfx ShieldBreak
 event sfx CriticalHit
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 207 at frame 1282: #5e5799846dc4bbe3 over 587 blocks
+-- checkpoint 207 at frame 1282: #4eca62cc73104dac over 587 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 208 at frame 1292: #a26c4ab8ee0f1f8c over 575 blocks
--- checkpoint 209 at frame 1302: #15f0c7a52dfd55e6 over 539 blocks
--- checkpoint 210 at frame 1312: #2fa8207d15a63b77 over 527 blocks
--- checkpoint 211 at frame 1322: #479a89732815c997 over 526 blocks
+-- checkpoint 208 at frame 1292: #0528f503ef8506d0 over 575 blocks
+-- checkpoint 209 at frame 1302: #6d87e800a458ffe2 over 539 blocks
+-- checkpoint 210 at frame 1312: #839e470e12c2c811 over 527 blocks
+-- checkpoint 211 at frame 1322: #91c29edc38f6fa47 over 526 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 212 at frame 1332: #82a525ebad855112 over 533 blocks
+-- checkpoint 212 at frame 1332: #5a2fe47006ff3177 over 533 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 213 at frame 1342: #841921d69bf1f707 over 545 blocks
--- checkpoint 214 at frame 1352: #b38f7c214921bfcc over 536 blocks
+-- checkpoint 213 at frame 1342: #60946bbe849a2dc4 over 545 blocks
+-- checkpoint 214 at frame 1352: #dd73151a4c74b121 over 536 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 215 at frame 1362: #486070d55f665c92 over 545 blocks
--- checkpoint 216 at frame 1372: #75fe67d649559b78 over 536 blocks
+-- checkpoint 215 at frame 1362: #4e8699e544f6e659 over 545 blocks
+-- checkpoint 216 at frame 1372: #1a76dd8f9463d579 over 536 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 217 at frame 1382: #891ed9475dbdd908 over 536 blocks
--- checkpoint 218 at frame 1392: #2c83acb4a0361b12 over 530 blocks
+-- checkpoint 217 at frame 1382: #7644c84178491f6e over 536 blocks
+-- checkpoint 218 at frame 1392: #97578e0d574991fd over 530 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -39188,9 +39188,9 @@ event sfx Damage
 event sfx AbilityCast
 event sfx Shield
 event sfx AbilityCast
--- checkpoint 219 at frame 1402: #67355f12b4b61109 over 581 blocks
--- checkpoint 220 at frame 1412: #5597f39d6bd240fa over 564 blocks
--- checkpoint 221 at frame 1422: #d3764371f596dd22 over 552 blocks
+-- checkpoint 219 at frame 1402: #a6fbdf949936343c over 581 blocks
+-- checkpoint 220 at frame 1412: #8be0f1ab54399fb3 over 564 blocks
+-- checkpoint 221 at frame 1422: #6bad66cc063c9dc8 over 552 blocks
 == checkpoint 222 at frame 1423: the Scrap Garrison, command phase 1: pulse over
 resource ShaderMaterial#a1e9df04202818d6
   shader = Shader#01a7e02f36b1121a
@@ -40630,9 +40630,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[27]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[28]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[29]~
--- checkpoint 223 at frame 1463: #71ec02e7ecb8d5b6 over 548 blocks
+-- checkpoint 223 at frame 1463: #44e7dd128c81121c over 548 blocks
 event sfx CardSelect
--- checkpoint 224 at frame 1464: #afefe6698804f5fe over 556 blocks
+-- checkpoint 224 at frame 1464: #ee379f20c0b9e6a4 over 556 blocks
 == checkpoint 225 at frame 1465: the Scrap Garrison, command phase 2: Aegis Bulwark selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0064) y:(0.0049, 0.6499, -0.7600) z:(-0.0042, 0.7600, 0.6499) o:(-0.0543, 9.5810, 8.8000)]
@@ -41388,7 +41388,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 event sfx Promote
 event sfx Promote
--- checkpoint 226 at frame 1466: #ecdf45513bc3ec72 over 596 blocks
+-- checkpoint 226 at frame 1466: #3fbd9eec26b6040d over 596 blocks
 == checkpoint 227 at frame 1467: the Scrap Garrison, command phase 2: Aegis Bulwark played at (0,2)
 resource ShaderMaterial#86f87995e03856f5
   shader = Shader#01a7e02f36b1121a
@@ -43219,7 +43219,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 228 at frame 1468: #ffc2c87b02fbd59b over 546 blocks
+-- checkpoint 228 at frame 1468: #5aeb79bff057d4bc over 546 blocks
 == checkpoint 229 at frame 1469: the Scrap Garrison, command phase 2: Spore Skitterer selected
 resource StandardMaterial3D#bbd519299147d552
   transparency = 1
@@ -44142,7 +44142,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 230 at frame 1470: #f54b2d527cefde91 over 537 blocks
+-- checkpoint 230 at frame 1470: #cc9bac394ce19dab over 537 blocks
 == checkpoint 231 at frame 1471: the Scrap Garrison, command phase 2: Spore Skitterer played at (0,0)
 resource StandardMaterial3D#4bcfb6f43c3aaf4a
   transparency = 1
@@ -45318,7 +45318,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 232 at frame 1472: #fa77ee12db132758 over 537 blocks
+-- checkpoint 232 at frame 1472: #cba713f8344fc021 over 537 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -46579,27 +46579,27 @@ overlay draw calls of the battle board: 161
   string FontFile "" (13.3405, -26.8815) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 234 at frame 1483: #9e14e66e48ba8de4 over 608 blocks
+-- checkpoint 234 at frame 1483: #73441248a96ead36 over 608 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 235 at frame 1493: #a0e038eba18b92da over 609 blocks
--- checkpoint 236 at frame 1503: #ddf26b81b10a03ea over 579 blocks
--- checkpoint 237 at frame 1513: #1cf741706ad16c30 over 557 blocks
+-- checkpoint 235 at frame 1493: #1983143c830460d3 over 609 blocks
+-- checkpoint 236 at frame 1503: #6ef8a527f200fb2a over 579 blocks
+-- checkpoint 237 at frame 1513: #1187db03033e90da over 557 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 238 at frame 1523: #8327d03bb6ac24b3 over 578 blocks
--- checkpoint 239 at frame 1533: #f0f906715daed4b9 over 564 blocks
+-- checkpoint 238 at frame 1523: #6ecf8b70e6954fb5 over 578 blocks
+-- checkpoint 239 at frame 1533: #5f69dbe84402f5e5 over 564 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 240 at frame 1543: #5d9a3aafc6b47c89 over 566 blocks
+-- checkpoint 240 at frame 1543: #3587f5fcd0c2e195 over 566 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -46608,75 +46608,75 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 241 at frame 1553: #26fb0732edb2da88 over 602 blocks
--- checkpoint 242 at frame 1563: #698fd36043143893 over 579 blocks
--- checkpoint 243 at frame 1573: #97b45a199ac212d8 over 565 blocks
+-- checkpoint 241 at frame 1553: #4ce49617e56a6395 over 602 blocks
+-- checkpoint 242 at frame 1563: #b4065a668c40e98b over 579 blocks
+-- checkpoint 243 at frame 1573: #08e711b34403f995 over 565 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 244 at frame 1583: #fc56eff0eaff30e3 over 565 blocks
--- checkpoint 245 at frame 1593: #8da1b1e9b936f751 over 557 blocks
+-- checkpoint 244 at frame 1583: #29419e51d6bacf57 over 565 blocks
+-- checkpoint 245 at frame 1593: #2b7105a147d40dd2 over 557 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 246 at frame 1603: #bf26aef4db43a3ff over 557 blocks
--- checkpoint 247 at frame 1613: #aedecc3e1ebb92c7 over 550 blocks
+-- checkpoint 246 at frame 1603: #6981f32b97d1d30e over 557 blocks
+-- checkpoint 247 at frame 1613: #c7dafd8a064fc5f1 over 550 blocks
 event sfx ShieldBreak
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 248 at frame 1623: #7da9b815788120f4 over 611 blocks
+-- checkpoint 248 at frame 1623: #95becabc403a9946 over 611 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 249 at frame 1633: #d33d7639008c4212 over 620 blocks
+-- checkpoint 249 at frame 1633: #1b2820f999de8b68 over 620 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 250 at frame 1643: #ebe2c8e9bdcbbcf3 over 580 blocks
+-- checkpoint 250 at frame 1643: #7a6804c2d3f5a35e over 580 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 251 at frame 1653: #6a5761b356a7f3e4 over 555 blocks
+-- checkpoint 251 at frame 1653: #022e6c6f5787cee9 over 555 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 252 at frame 1663: #770d3c19bfea0e1c over 557 blocks
--- checkpoint 253 at frame 1673: #3e134f130f4181b2 over 554 blocks
--- checkpoint 254 at frame 1683: #2e290fc4116a454b over 548 blocks
+-- checkpoint 252 at frame 1663: #ab6bdec4c1879323 over 557 blocks
+-- checkpoint 253 at frame 1673: #712aa5fa0176be45 over 554 blocks
+-- checkpoint 254 at frame 1683: #0425d196497f826a over 548 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 255 at frame 1693: #f969ba0c35ccc656 over 580 blocks
+-- checkpoint 255 at frame 1693: #a71252aa4896883d over 580 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 256 at frame 1703: #253ffbde399cb397 over 603 blocks
+-- checkpoint 256 at frame 1703: #a962e3b70f6646bb over 603 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 257 at frame 1713: #2c3abbb0e68590e9 over 599 blocks
+-- checkpoint 257 at frame 1713: #39f06e614ea73737 over 599 blocks
 event sfx CriticalHit
 event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 258 at frame 1723: #41937502d569a6ba over 595 blocks
+-- checkpoint 258 at frame 1723: #84146fdf231d560f over 595 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 259 at frame 1733: #155facc9ae214bce over 589 blocks
--- checkpoint 260 at frame 1743: #4bed7a263cb1f95e over 561 blocks
--- checkpoint 261 at frame 1753: #e9acc58e28a38dc8 over 545 blocks
+-- checkpoint 259 at frame 1733: #cbcfdd630b7b13bb over 589 blocks
+-- checkpoint 260 at frame 1743: #f1965f60819c0628 over 561 blocks
+-- checkpoint 261 at frame 1753: #03cb3523fbf4e106 over 545 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 262 at frame 1763: #15232bf84f8d345f over 553 blocks
+-- checkpoint 262 at frame 1763: #5190e438c1717546 over 553 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 263 at frame 1773: #bf80b4539aba9788 over 574 blocks
--- checkpoint 264 at frame 1783: #9bcfea56d081b461 over 604 blocks
+-- checkpoint 263 at frame 1773: #c84f98eae1da5363 over 574 blocks
+-- checkpoint 264 at frame 1783: #4753139537bd0bb1 over 604 blocks
 == checkpoint 265 at frame 1784: the Scrap Garrison, command phase 2: pulse over
 resource StyleBoxFlat#decd094c688d2eed
   bg_color = rgba(0.0708, 0.0806, 0.1009, 0.8760)
@@ -48722,9 +48722,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[42]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[43]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[44]~
--- checkpoint 266 at frame 1824: #53e3cf2dbf054f3a over 583 blocks
+-- checkpoint 266 at frame 1824: #ccc7437af41ce9b5 over 583 blocks
 event sfx CardSelect
--- checkpoint 267 at frame 1825: #279248140e61c52f over 586 blocks
+-- checkpoint 267 at frame 1825: #b613f1a3ca9ff2f8 over 586 blocks
 == checkpoint 268 at frame 1826: the Scrap Garrison, command phase 3: Arc Sentinel selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0054) y:(-0.0041, 0.6498, -0.7601) z:(0.0035, 0.7601, 0.6498) o:(0.0456, 9.5844, 8.8000)]
@@ -49381,7 +49381,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[18]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[19]~
 event sfx Deploy
--- checkpoint 269 at frame 1827: #58102355987bc900 over 572 blocks
+-- checkpoint 269 at frame 1827: #e53d5bf1fdbc018b over 572 blocks
 == checkpoint 270 at frame 1828: the Scrap Garrison, command phase 3: Arc Sentinel played at (2,0)
 resource Image#57b1f926b295bf84
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #9b8b8c892f4b5cdc}
@@ -50450,7 +50450,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 271 at frame 1829: #45b17c4aee4d674b over 563 blocks
+-- checkpoint 271 at frame 1829: #4aac102c3e11f80d over 563 blocks
 == checkpoint 272 at frame 1830: the Scrap Garrison, command phase 3: Overclocked Relay selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0055) y:(-0.0042, 0.6498, -0.7601) z:(0.0036, 0.7601, 0.6498) o:(0.0465, 9.5852, 8.8000)]
@@ -51314,7 +51314,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~
 event sfx AbilityCast
--- checkpoint 273 at frame 1831: #6a324dd05d4f3133 over 630 blocks
+-- checkpoint 273 at frame 1831: #d8b41ba80cdd0814 over 630 blocks
 == checkpoint 274 at frame 1832: the Scrap Garrison, command phase 3: Overclocked Relay played at (1,0)
 resource StyleBoxFlat#10787f15839ea47e
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -53322,7 +53322,7 @@ overlay draw calls of the battle board: 241
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 event sfx CardSelect
--- checkpoint 275 at frame 1833: #0c595efa64e747e5 over 563 blocks
+-- checkpoint 275 at frame 1833: #5572b214e27ddba6 over 563 blocks
 == checkpoint 276 at frame 1834: the Scrap Garrison, command phase 3: Phase Step selected
 resource StyleBoxFlat#b5827ed23ce3da92
   content_margin_left = 1.0000
@@ -54208,7 +54208,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 277 at frame 1835: #ce891c5aaa8f10c1 over 568 blocks
+-- checkpoint 277 at frame 1835: #51fb2636f48f515b over 568 blocks
 == checkpoint 278 at frame 1836: the Scrap Garrison, command phase 3: Phase Step played at (0,1)
 resource ShaderMaterial#6ffa9ee12d184ccd
   shader = Shader#01a7e02f36b1121a
@@ -55026,7 +55026,7 @@ overlay draw calls of the battle board: 244
   rect rect((327.6730, 130.1561) (22.6667, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
   string FontFile "" (64.9136, 70.7649) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (63.9136, 69.7649) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 279 at frame 1837: #98532d52af2c8c96 over 568 blocks
+-- checkpoint 279 at frame 1837: #9153d37bf0596974 over 568 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -56199,98 +56199,98 @@ event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 281 at frame 1848: #03e70ccd792a80ae over 709 blocks
+-- checkpoint 281 at frame 1848: #ff2ab9c48bdfaf60 over 709 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 282 at frame 1858: #876f8864129f8855 over 647 blocks
+-- checkpoint 282 at frame 1858: #176da6bf33aa2728 over 647 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx AbilityCast
--- checkpoint 283 at frame 1868: #b55b6bd6811f227a over 605 blocks
--- checkpoint 284 at frame 1878: #16f8e27a3749b05e over 589 blocks
+-- checkpoint 283 at frame 1868: #641ec428d476243f over 605 blocks
+-- checkpoint 284 at frame 1878: #b546421ef6110528 over 589 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 285 at frame 1888: #23dcc34e9259ba66 over 597 blocks
+-- checkpoint 285 at frame 1888: #95d552622af411f8 over 597 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 286 at frame 1898: #03b8a9f61df05b89 over 621 blocks
+-- checkpoint 286 at frame 1898: #1342c65e7d957bb9 over 621 blocks
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 287 at frame 1908: #01bf307a0153b4bb over 609 blocks
+-- checkpoint 287 at frame 1908: #473be1386fdb2389 over 609 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 288 at frame 1918: #dcd154031164d8cb over 608 blocks
+-- checkpoint 288 at frame 1918: #8fceb9b06c9ae9fe over 608 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 289 at frame 1928: #2b0e46dda6c5c332 over 600 blocks
+-- checkpoint 289 at frame 1928: #822c568b93851ba8 over 600 blocks
 event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 290 at frame 1938: #4e57e0f050da2c13 over 602 blocks
+-- checkpoint 290 at frame 1938: #c4fcd5d6c07ca01a over 602 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 291 at frame 1948: #ecddc6a2f35e4764 over 579 blocks
--- checkpoint 292 at frame 1958: #60b3af3f83866399 over 551 blocks
--- checkpoint 293 at frame 1968: #14103bd19190390d over 545 blocks
+-- checkpoint 291 at frame 1948: #d7926f79e40f8f8e over 579 blocks
+-- checkpoint 292 at frame 1958: #6a73609753f4ed0d over 551 blocks
+-- checkpoint 293 at frame 1968: #069d5d83e69b21fb over 545 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 294 at frame 1978: #8f5fc608128ed3ff over 563 blocks
+-- checkpoint 294 at frame 1978: #81f2e106a17360e0 over 563 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 295 at frame 1988: #4a2f3c473af75c79 over 573 blocks
+-- checkpoint 295 at frame 1988: #2695d262f7d3bf21 over 573 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 296 at frame 1998: #c1ab45236dfc8f35 over 566 blocks
+-- checkpoint 296 at frame 1998: #ceaa8609e7021a8b over 566 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 297 at frame 2008: #dc75338560a21b6f over 583 blocks
--- checkpoint 298 at frame 2018: #4a1bc944e89c43cc over 561 blocks
--- checkpoint 299 at frame 2028: #15c7c73ac908dd35 over 552 blocks
+-- checkpoint 297 at frame 2008: #14131a4b465a53e7 over 583 blocks
+-- checkpoint 298 at frame 2018: #7baaa4af1a4dc45f over 561 blocks
+-- checkpoint 299 at frame 2028: #2db58d5ace83183f over 552 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 300 at frame 2038: #c2a196cfab3dc2d5 over 565 blocks
--- checkpoint 301 at frame 2048: #431a8ee147b56a2e over 560 blocks
+-- checkpoint 300 at frame 2038: #0df5d0dfb171bbbf over 565 blocks
+-- checkpoint 301 at frame 2048: #589b56c6a882003f over 560 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 302 at frame 2058: #c5c5805f685fd38d over 569 blocks
--- checkpoint 303 at frame 2068: #356e5c1615a7c429 over 552 blocks
+-- checkpoint 302 at frame 2058: #b59db01d112f7e19 over 569 blocks
+-- checkpoint 303 at frame 2068: #704156910aaaecb1 over 552 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 304 at frame 2078: #862fabdc6deca289 over 559 blocks
+-- checkpoint 304 at frame 2078: #e33351300b486f41 over 559 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 305 at frame 2088: #361612943e9d953a over 565 blocks
+-- checkpoint 305 at frame 2088: #29a9af99472bdade over 565 blocks
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 306 at frame 2098: #1802039f8c195e42 over 571 blocks
+-- checkpoint 306 at frame 2098: #d1494a2d072ee350 over 571 blocks
 event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 307 at frame 2108: #a4279ff18ab807dc over 605 blocks
+-- checkpoint 307 at frame 2108: #286eba7f2430db8b over 605 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 308 at frame 2118: #900c2f8b6abd7487 over 588 blocks
--- checkpoint 309 at frame 2128: #609c9bc07f0eb0b9 over 542 blocks
--- checkpoint 310 at frame 2138: #4af1daec47bada98 over 532 blocks
+-- checkpoint 308 at frame 2118: #1fe991099dc5c4e0 over 588 blocks
+-- checkpoint 309 at frame 2128: #4d4513513af389e8 over 542 blocks
+-- checkpoint 310 at frame 2138: #33db27c7b588e3d6 over 532 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 311 at frame 2148: #7143cf33076ac969 over 562 blocks
+-- checkpoint 311 at frame 2148: #5191641c0898ab0d over 562 blocks
 == checkpoint 312 at frame 2149: the Scrap Garrison, command phase 3: pulse over
 resource ShaderMaterial#6ef7aab85c856836
   shader = Shader#01a7e02f36b1121a
@@ -58310,9 +58310,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[35]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[36]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[37]~
--- checkpoint 313 at frame 2189: #f8a81413df7d37e2 over 554 blocks
+-- checkpoint 313 at frame 2189: #0794459418f49fdd over 554 blocks
 event sfx CardSelect
--- checkpoint 314 at frame 2190: #7500e86f766ff721 over 562 blocks
+-- checkpoint 314 at frame 2190: #7bbf8b5996c7f5d9 over 562 blocks
 == checkpoint 315 at frame 2191: the Scrap Garrison, command phase 4: Flux Battery selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0035) y:(0.0027, 0.6479, -0.7617) z:(-0.0023, 0.7617, 0.6479) o:(-0.0299, 9.6348, 8.8000)]
@@ -59063,7 +59063,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 event sfx Promote
 event sfx Promote
--- checkpoint 316 at frame 2192: #d9454a7d0108fae0 over 602 blocks
+-- checkpoint 316 at frame 2192: #5989a1cdada824cd over 602 blocks
 == checkpoint 317 at frame 2193: the Scrap Garrison, command phase 4: Flux Battery played at (1,0)
 resource StandardMaterial3D#54406b7fd2d60341
   albedo_color = rgba(0.2502, 0.4225, 0.3802, 1.0000)
@@ -60975,7 +60975,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 318 at frame 2194: #b3f32b0039367234 over 548 blocks
+-- checkpoint 318 at frame 2194: #6080f592d758e5fb over 548 blocks
 == checkpoint 319 at frame 2195: the Scrap Garrison, command phase 4: Aegis Dome selected
 resource StandardMaterial3D#f17e96d27e382659
   transparency = 1
@@ -61937,7 +61937,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
--- checkpoint 320 at frame 2196: #504e1ed13fa2eefd over 570 blocks
+-- checkpoint 320 at frame 2196: #5bca44fbc833b46c over 570 blocks
 == checkpoint 321 at frame 2197: the Scrap Garrison, command phase 4: Aegis Dome played at (5,2)
 resource ShaderMaterial#1645e7d1888a3d08
   shader = Shader#8fcdeb3d68e76afc
@@ -63656,7 +63656,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 322 at frame 2198: #b7c5877d837eafa5 over 529 blocks
+-- checkpoint 322 at frame 2198: #0484ae55e686895d over 529 blocks
 == checkpoint 323 at frame 2199: the Scrap Garrison, command phase 4: Hardlight Pylon selected
 resource StandardMaterial3D#a2ed8379e11875ef
   transparency = 1
@@ -64470,7 +64470,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 324 at frame 2200: #90c560022652ce1e over 515 blocks
+-- checkpoint 324 at frame 2200: #0d75a8def21068f5 over 515 blocks
 == checkpoint 325 at frame 2201: the Scrap Garrison, command phase 4: Hardlight Pylon played at (0,0)
 resource StandardMaterial3D#2cd603598ad5b601
   transparency = 1
@@ -65320,7 +65320,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 326 at frame 2202: #aa555d5b1afda081 over 509 blocks
+-- checkpoint 326 at frame 2202: #eda78ce2e2bcf657 over 509 blocks
 == checkpoint 327 at frame 2203: the Scrap Garrison, command phase 4: Phase Step selected
 resource StandardMaterial3D#5d855c7a1f2562e5
   transparency = 1
@@ -66124,7 +66124,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 328 at frame 2204: #257a0215695e44f2 over 513 blocks
+-- checkpoint 328 at frame 2204: #c3eb52b637911073 over 513 blocks
 == checkpoint 329 at frame 2205: the Scrap Garrison, command phase 4: Phase Step played at (2,1)
 resource StandardMaterial3D#d504bcffb4219203
   transparency = 1
@@ -66822,7 +66822,7 @@ overlay draw calls of the battle board: 155
   string FontFile "" (132.9133, 24.6150) "PROMOTED ★2!" Center width=240.0000 size=18 rgba(0.8240, 0.6510, 0.3530, 0.7971)
   string FontFile "" (279.3836, 72.4927) "+26 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (278.3836, 71.4927) "+26 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 330 at frame 2206: #c26e8efda90c46ea over 513 blocks
+-- checkpoint 330 at frame 2206: #6f867b60def4a402 over 513 blocks
 event sfx AbilityCast
 event sfx PolarityShift
 event sfx Shield
@@ -67669,47 +67669,47 @@ event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 332 at frame 2217: #606305cead1ea6ec over 595 blocks
--- checkpoint 333 at frame 2227: #eea10204e82f56ef over 518 blocks
+-- checkpoint 332 at frame 2217: #2cf35915498405d4 over 595 blocks
+-- checkpoint 333 at frame 2227: #b66238c8e9d9ed65 over 518 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 334 at frame 2237: #d1827c3cb36c6d2e over 490 blocks
--- checkpoint 335 at frame 2247: #8cf9d54960c3c39c over 480 blocks
--- checkpoint 336 at frame 2257: #ffa345b54506f409 over 477 blocks
--- checkpoint 337 at frame 2267: #bcc915cbbe22e2f6 over 477 blocks
+-- checkpoint 334 at frame 2237: #48f8327ff39ca1c6 over 490 blocks
+-- checkpoint 335 at frame 2247: #d1771a7c012537c4 over 480 blocks
+-- checkpoint 336 at frame 2257: #2c69f8e523a0d9c8 over 477 blocks
+-- checkpoint 337 at frame 2267: #d5e60d0ad8a2f946 over 477 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 338 at frame 2277: #63eac45ab7111217 over 485 blocks
--- checkpoint 339 at frame 2287: #045d51cedfd07fee over 482 blocks
+-- checkpoint 338 at frame 2277: #204ec62b0ae5bfb5 over 485 blocks
+-- checkpoint 339 at frame 2287: #dd2a1c95306baa61 over 482 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 340 at frame 2297: #78fc47fc874a0442 over 486 blocks
+-- checkpoint 340 at frame 2297: #d445c45a3fcf6e73 over 486 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 341 at frame 2307: #90f3a081bd911289 over 487 blocks
--- checkpoint 342 at frame 2317: #09444dec12879b79 over 480 blocks
--- checkpoint 343 at frame 2327: #34a7d44e481943b5 over 478 blocks
+-- checkpoint 341 at frame 2307: #be9abb21426ce830 over 487 blocks
+-- checkpoint 342 at frame 2317: #9c6b5c11aeb4bedb over 480 blocks
+-- checkpoint 343 at frame 2327: #90cc24bfa4611dd5 over 478 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 344 at frame 2337: #8b977d71b26792aa over 529 blocks
+-- checkpoint 344 at frame 2337: #f589bd9783ad3d73 over 529 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 345 at frame 2347: #9e47bfb29a57a93c over 526 blocks
--- checkpoint 346 at frame 2357: #8a16dec98e7dcacb over 500 blocks
+-- checkpoint 345 at frame 2347: #0333a1e9e4314796 over 526 blocks
+-- checkpoint 346 at frame 2357: #15adb419f86e5874 over 500 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 347 at frame 2367: #b22f125970ba08a8 over 496 blocks
--- checkpoint 348 at frame 2377: #94b3724c64c3d79d over 487 blocks
--- checkpoint 349 at frame 2387: #5c5fed910189a194 over 484 blocks
+-- checkpoint 347 at frame 2367: #6a468f4d49219111 over 496 blocks
+-- checkpoint 348 at frame 2377: #70305c9703089f11 over 487 blocks
+-- checkpoint 349 at frame 2387: #b3f14a4afa4a9248 over 484 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx Victory
--- checkpoint 350 at frame 2397: #0c2ca19c8d56fe55 over 514 blocks
+-- checkpoint 350 at frame 2397: #cb77b6948afceb37 over 514 blocks
 == checkpoint 351 at frame 2398: the Scrap Garrison, command phase 4: pulse over
 resource ShaderMaterial#d18b3094388a7a8c
   shader = Shader#01a7e02f36b1121a
@@ -70670,7 +70670,7 @@ overlay draw calls of the battle board: 94
   string FontFile "" (668.1714, 162.9109) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7167)
   string FontFile "" (667.1714, 161.9109) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7963)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[19]~
--- checkpoint 355 at frame 2402: #c24fd6af9ad55624 over 511 blocks
+-- checkpoint 355 at frame 2402: #7b84ffb30fa7f2b8 over 511 blocks
 event sfx Promote
 event unhandled input: Left release at (1001.0000, 255.0000)
 == checkpoint 356 at frame 2403: the Scrap Garrison's spoils: the relic chosen, the gear forfeited
@@ -71425,7 +71425,7 @@ overlay draw calls of the battle board: 94
   string FontFile "" (676.3875, 135.6532) "-7" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2963)
   string FontFile "" (669.1883, 160.0787) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6667)
   string FontFile "" (668.1883, 159.0787) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7407)
--- checkpoint 358 at frame 2405: #24066239b97197ab over 510 blocks
+-- checkpoint 358 at frame 2405: #47e16298b7379eea over 510 blocks
 event sfx Promote
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_eclipse_silver)
 event unhandled input: Left release at (1003.0000, 444.0000)
@@ -71844,7 +71844,7 @@ overlay draw calls of the battle board: 94
   string FontFile "" (677.1059, 133.6507) "-7" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2593)
   string FontFile "" (669.8701, 158.1802) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6333)
   string FontFile "" (668.8701, 157.1802) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7037)
--- checkpoint 360 at frame 2407: #e0e8b25a401263a7 over 510 blocks
+-- checkpoint 360 at frame 2407: #fd5e1fa454191a22 over 510 blocks
 event sfx Promote
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1003.0000, 444.0000)
@@ -72198,7 +72198,7 @@ overlay draw calls of the battle board: 94
   string FontFile "" (670.5551, 156.2736) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6000)
   string FontFile "" (669.5551, 155.2736) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6667)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[17]~
--- checkpoint 362 at frame 2409: #6e78679a9c4528dc over 510 blocks
+-- checkpoint 362 at frame 2409: #4eebffa5fe897944 over 510 blocks
 event sfx Purchase
 event ReturnToMapRequested()
 == checkpoint 363 at frame 2410: the Scrap Garrison's spoils: Astral Nova drafted, spoils done
@@ -72538,7 +72538,7 @@ overlay draw calls of the battle board: 94
   string FontFile "" (678.1899, 130.6306) "-7" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2037)
   string FontFile "" (670.8988, 155.3172) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5833)
   string FontFile "" (669.8988, 154.3172) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6481)
--- checkpoint 364 at frame 2411: #a683cd4a51778bb4 over 510 blocks
+-- checkpoint 364 at frame 2411: #4e794afeaa4e5f86 over 510 blocks
 == checkpoint 365 at frame 2412: the forge camp settled off screen
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9146, -0.4461) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9252, 0.0000)]
@@ -75014,14 +75014,14 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
--- checkpoint 367 at frame 2418: #538f50acf8f33eb1 over 568 blocks
--- checkpoint 368 at frame 2423: #9fc8f9c45c0e8d7e over 568 blocks
--- checkpoint 369 at frame 2428: #6c5e4e561463715a over 568 blocks
--- checkpoint 370 at frame 2433: #d480baa3899f67c2 over 568 blocks
--- checkpoint 371 at frame 2438: #6672bec183ee3853 over 568 blocks
--- checkpoint 372 at frame 2443: #9c6cab1563522a97 over 568 blocks
--- checkpoint 373 at frame 2448: #4fff082ead8547b5 over 568 blocks
--- checkpoint 374 at frame 2451: #a2d8077875a6230e over 568 blocks
+-- checkpoint 367 at frame 2418: #4b826411fc4f42fa over 568 blocks
+-- checkpoint 368 at frame 2423: #e5d871b1680ab395 over 568 blocks
+-- checkpoint 369 at frame 2428: #2ab52e37acc0ae4f over 568 blocks
+-- checkpoint 370 at frame 2433: #6ad86eace9202a76 over 568 blocks
+-- checkpoint 371 at frame 2438: #066a55f3d9f14ebb over 568 blocks
+-- checkpoint 372 at frame 2443: #6671e7f967a761a1 over 568 blocks
+-- checkpoint 373 at frame 2448: #d2f056e14d538221 over 568 blocks
+-- checkpoint 374 at frame 2451: #01be3ad7a3297a69 over 568 blocks
 == checkpoint 375 at frame 2452: the Iron Phalanx bound, frame 40
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0038) y:(0.0029, 0.6493, -0.7606) z:(-0.0025, 0.7606, 0.6492) o:(-0.0325, 9.5989, 8.8000)]
@@ -75295,7 +75295,7 @@ overlay draw calls of the battle board: 127
   rect rect((740.2748, 262.3071) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((740.2748, 262.3071) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx CardSelect
--- checkpoint 376 at frame 2453: #73c1d818432cfe2f over 591 blocks
+-- checkpoint 376 at frame 2453: #b3bf862b8c2be0c6 over 591 blocks
 == checkpoint 377 at frame 2454: the Iron Phalanx, command phase 1: Arc Sentinel selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0038) y:(0.0029, 0.6493, -0.7606) z:(-0.0024, 0.7606, 0.6493) o:(-0.0318, 9.5985, 8.8000)]
@@ -76024,7 +76024,7 @@ overlay draw calls of the battle board: 130
   polyline [(352.3224, 608.4628), (354.6103, 585.2590), (356.8982, 562.5068), (359.1861, 540.2059), (361.4739, 518.3564), (363.7618, 496.9583), (366.0497, 476.0116), (368.3376, 455.5162), (370.6254, 435.4722), (372.9133, 415.8797), (375.2012, 396.7386), (377.4891, 378.0487), (379.7770, 359.8104), (382.0648, 342.0233), (384.3527, 324.6877), (386.6406, 307.8035), (388.9285, 291.3706), (391.2164, 275.3892), (393.5043, 259.8591), (395.7922, 244.7804), (398.0800, 230.1532), (400.3679, 215.9773), (402.6558, 202.2527), (404.9437, 188.9796), (407.2316, 176.1579)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (407.2316, 176.1579) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 378 at frame 2455: #4043c470adef7c27 over 577 blocks
+-- checkpoint 378 at frame 2455: #77b8c17da3d73073 over 577 blocks
 == checkpoint 379 at frame 2456: the Iron Phalanx, command phase 1: Arc Sentinel played at (0,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~ ColorRect visible
   position = (1.0000, 1.0000)
@@ -77133,7 +77133,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 380 at frame 2457: #14f46d393b980e15 over 577 blocks
+-- checkpoint 380 at frame 2457: #7efe2675bf316604 over 577 blocks
 == checkpoint 381 at frame 2458: the Iron Phalanx, command phase 1: Flux Battery selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0036) y:(0.0027, 0.6493, -0.7605) z:(-0.0023, 0.7605, 0.6493) o:(-0.0305, 9.5977, 8.8000)]
@@ -77690,7 +77690,7 @@ overlay draw calls of the battle board: 140
   polyline [(770.6415, 607.8997), (746.2036, 582.5494), (721.7657, 557.6506), (697.3279, 533.2031), (672.8900, 509.2070), (648.4521, 485.6623), (624.0142, 462.5690), (599.5763, 439.9271), (575.1384, 417.7365), (550.7006, 395.9974), (526.2627, 374.7097), (501.8247, 353.8733), (477.3869, 333.4883), (452.9490, 313.5547), (428.5112, 294.0726), (404.0732, 275.0418), (379.6353, 256.4623), (355.1975, 238.3344), (330.7596, 220.6577), (306.3217, 203.4324), (281.8839, 186.6586), (257.4460, 170.3361), (233.0081, 154.4650), (208.5702, 139.0453), (184.1323, 124.0770)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (184.1323, 124.0770) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 382 at frame 2459: #3155d5734c2b683a over 568 blocks
+-- checkpoint 382 at frame 2459: #2d5465cde245fb93 over 568 blocks
 == checkpoint 383 at frame 2460: the Iron Phalanx, command phase 1: Flux Battery played at (1,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ ScrollContainer visible
   position = (0.0000, 31.0000)
@@ -78515,7 +78515,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 384 at frame 2461: #e8d8ded6e9e2a89e over 559 blocks
+-- checkpoint 384 at frame 2461: #c91ab8cd9935ee90 over 559 blocks
 == checkpoint 385 at frame 2462: the Iron Phalanx, command phase 1: Phase Step selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0034) y:(0.0026, 0.6493, -0.7605) z:(-0.0022, 0.7605, 0.6493) o:(-0.0291, 9.5968, 8.8000)]
@@ -79210,7 +79210,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 386 at frame 2463: #321bb196bea16eb3 over 563 blocks
+-- checkpoint 386 at frame 2463: #fb5a21b9d7d30a72 over 563 blocks
 == checkpoint 387 at frame 2464: the Iron Phalanx, command phase 1: Phase Step played at (2,0)
 resource ShaderMaterial#195267ad97c09cd1
   shader = Shader#01a7e02f36b1121a
@@ -80007,7 +80007,7 @@ overlay draw calls of the battle board: 150
   rect rect((225.9594, 112.6482) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
   string FontFile "" (233.8748, 20.4931) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (232.8748, 19.4931) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 388 at frame 2465: #21776bd1c71039bd over 563 blocks
+-- checkpoint 388 at frame 2465: #6edeed3baeb6309c over 563 blocks
 event sfx AbilityCast
 event sfx Shield
 == checkpoint 389 at frame 2466: the Iron Phalanx, command phase 1: clash started
@@ -80607,68 +80607,68 @@ overlay draw calls of the battle board: 107
   string FontFile "" (460.9734, 295.8456) "+10 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (674.5815, 146.4295) "+10 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (673.5815, 145.4295) "+10 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 390 at frame 2476: #76a8996a27429bfc over 584 blocks
+-- checkpoint 390 at frame 2476: #7d795b5c95b9d5f7 over 584 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 391 at frame 2486: #39b2d121797386c6 over 571 blocks
+-- checkpoint 391 at frame 2486: #c20076abfdf5a6d0 over 571 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 392 at frame 2496: #7782bbfbc846ca89 over 579 blocks
+-- checkpoint 392 at frame 2496: #0ab0ee845150c61c over 579 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 393 at frame 2506: #f2185b4b16948e8b over 588 blocks
+-- checkpoint 393 at frame 2506: #085bdfeb9e5eccb3 over 588 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 394 at frame 2516: #e27c6eb795c1cf3a over 580 blocks
--- checkpoint 395 at frame 2526: #32fb2668566b28cd over 561 blocks
--- checkpoint 396 at frame 2536: #3860b5265da4c8fb over 557 blocks
+-- checkpoint 394 at frame 2516: #4c55734e32103eb1 over 580 blocks
+-- checkpoint 395 at frame 2526: #3bcb8c3d80863387 over 561 blocks
+-- checkpoint 396 at frame 2536: #965518ead0458eec over 557 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 397 at frame 2546: #99dad80eb7633b40 over 565 blocks
--- checkpoint 398 at frame 2556: #637acd359ffd259b over 562 blocks
+-- checkpoint 397 at frame 2546: #0f6b80676cc0140a over 565 blocks
+-- checkpoint 398 at frame 2556: #8fd966819c848c5f over 562 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 399 at frame 2566: #971950baab289802 over 567 blocks
+-- checkpoint 399 at frame 2566: #6bbd87732fccdd48 over 567 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 400 at frame 2576: #31f1297d8b755d97 over 577 blocks
--- checkpoint 401 at frame 2586: #1ac2fa5cb34e0176 over 569 blocks
--- checkpoint 402 at frame 2596: #8655206fbd1be1c4 over 562 blocks
+-- checkpoint 400 at frame 2576: #49d7ae6ef350e5a8 over 577 blocks
+-- checkpoint 401 at frame 2586: #814d6dd177dee100 over 569 blocks
+-- checkpoint 402 at frame 2596: #2bfb2247c416c768 over 562 blocks
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 403 at frame 2606: #8737b3c5af8e15bd over 578 blocks
+-- checkpoint 403 at frame 2606: #a023359acefecbfe over 578 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 404 at frame 2616: #44dcdacef48a1ce8 over 583 blocks
+-- checkpoint 404 at frame 2616: #1cd7d7ee261b3ccd over 583 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 405 at frame 2626: #1b93fd1d2e5b835e over 578 blocks
+-- checkpoint 405 at frame 2626: #7278f42c5cf7ad4e over 578 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 406 at frame 2636: #8b7576237bf217e4 over 570 blocks
+-- checkpoint 406 at frame 2636: #73cd46bac168410c over 570 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 407 at frame 2646: #4aca97b9a3ab535c over 570 blocks
+-- checkpoint 407 at frame 2646: #6fe5d074b22a69d3 over 570 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx AbilityCast
--- checkpoint 408 at frame 2656: #4c67ac1615ef9966 over 619 blocks
--- checkpoint 409 at frame 2666: #e76a19d57dba08b5 over 598 blocks
+-- checkpoint 408 at frame 2656: #eb8dec40323827c5 over 619 blocks
+-- checkpoint 409 at frame 2666: #c62d87a4cec32a2e over 598 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 410 at frame 2676: #4df8fac547ce0fe7 over 575 blocks
+-- checkpoint 410 at frame 2676: #0abf9588886daa10 over 575 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 411 at frame 2686: #1405b91c773b61d6 over 568 blocks
--- checkpoint 412 at frame 2696: #ca878dad571c2e1b over 562 blocks
+-- checkpoint 411 at frame 2686: #198417f7a110970f over 568 blocks
+-- checkpoint 412 at frame 2696: #6cab3ac00af81321 over 562 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 413 at frame 2706: #94441c0d2eb85df2 over 566 blocks
+-- checkpoint 413 at frame 2706: #8c207eac74e097c3 over 566 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 414 at frame 2716: #affac84e9f8e2733 over 568 blocks
+-- checkpoint 414 at frame 2716: #70deaed168095c9a over 568 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
@@ -80676,14 +80676,14 @@ event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 415 at frame 2726: #04cd2e52d47da9d3 over 635 blocks
--- checkpoint 416 at frame 2736: #b1b6185ee049a9ab over 618 blocks
+-- checkpoint 415 at frame 2726: #204c89cddd00efff over 635 blocks
+-- checkpoint 416 at frame 2736: #0b2acf472782386b over 618 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 417 at frame 2746: #0b05b6701e73379e over 587 blocks
--- checkpoint 418 at frame 2756: #684b4b4ee6b48e94 over 555 blocks
--- checkpoint 419 at frame 2766: #8e472f2232e409e7 over 553 blocks
--- checkpoint 420 at frame 2776: #a214ae781564bbf8 over 572 blocks
+-- checkpoint 417 at frame 2746: #6ef2247f9c47a060 over 587 blocks
+-- checkpoint 418 at frame 2756: #3e6bd57f6cf2b597 over 555 blocks
+-- checkpoint 419 at frame 2766: #605f8fbd32a046fc over 553 blocks
+-- checkpoint 420 at frame 2776: #2ce97ded6854c121 over 572 blocks
 == checkpoint 421 at frame 2777: the Iron Phalanx, command phase 1: pulse over
 resource ShaderMaterial#6db26ab8b42a3233
   shader = Shader#01a7e02f36b1121a
@@ -82189,9 +82189,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[25]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[26]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[27]~
--- checkpoint 422 at frame 2817: #04c2137c696a3464 over 572 blocks
+-- checkpoint 422 at frame 2817: #25ba897a77662421 over 572 blocks
 event sfx CardSelect
--- checkpoint 423 at frame 2818: #72fec4568d353ac5 over 580 blocks
+-- checkpoint 423 at frame 2818: #658165da342f28d8 over 580 blocks
 == checkpoint 424 at frame 2819: the Iron Phalanx, command phase 2: Aegis Bulwark selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0056) y:(-0.0042, 0.6503, -0.7597) z:(0.0036, 0.7597, 0.6503) o:(0.0469, 9.5711, 8.8000)]
@@ -82860,7 +82860,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 event sfx Deploy
--- checkpoint 425 at frame 2820: #0c1ee3100475812a over 566 blocks
+-- checkpoint 425 at frame 2820: #f111d8cf90abc8d7 over 566 blocks
 == checkpoint 426 at frame 2821: the Iron Phalanx, command phase 2: Aegis Bulwark played at (0,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -83830,7 +83830,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 427 at frame 2822: #d6825b2984be5b52 over 558 blocks
+-- checkpoint 427 at frame 2822: #6468455985aa532a over 558 blocks
 == checkpoint 428 at frame 2823: the Iron Phalanx, command phase 2: Overclocked Relay selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0054) y:(-0.0041, 0.6503, -0.7597) z:(0.0035, 0.7597, 0.6503) o:(0.0460, 9.5716, 8.8000)]
@@ -84563,7 +84563,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~
 event sfx AbilityCast
--- checkpoint 429 at frame 2824: #c8f08bb21888fcbe over 625 blocks
+-- checkpoint 429 at frame 2824: #b4d1998c28280d61 over 625 blocks
 == checkpoint 430 at frame 2825: the Iron Phalanx, command phase 2: Overclocked Relay played at (2,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0054) y:(-0.0041, 0.6503, -0.7597) z:(0.0035, 0.7597, 0.6503) o:(0.0456, 9.5719, 8.8000)]
@@ -86459,7 +86459,7 @@ overlay draw calls of the battle board: 133
   rect rect((130.4096, 111.0347) (21.2500, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
--- checkpoint 431 at frame 2826: #68d1c182286262dc over 560 blocks
+-- checkpoint 431 at frame 2826: #eb764b65708e007a over 560 blocks
 == checkpoint 432 at frame 2827: the Iron Phalanx, command phase 2: Astral Nova clicked with no energy left
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0053) y:(-0.0041, 0.6503, -0.7597) z:(0.0035, 0.7597, 0.6503) o:(0.0451, 9.5721, 8.8000)]
@@ -87043,7 +87043,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
--- checkpoint 433 at frame 2828: #7d14a96b6a6decb1 over 560 blocks
+-- checkpoint 433 at frame 2828: #9549e1ab21211f20 over 560 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -87966,28 +87966,28 @@ event sfx ShieldBreak
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 435 at frame 2839: #af8c9505422c4c4f over 655 blocks
+-- checkpoint 435 at frame 2839: #4305b8623032d850 over 655 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 436 at frame 2849: #c79f4edd9437bf8c over 624 blocks
+-- checkpoint 436 at frame 2849: #fc6b6b05809380a3 over 624 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 437 at frame 2859: #84d16d69627dbcf9 over 599 blocks
+-- checkpoint 437 at frame 2859: #db0b44ed76396828 over 599 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 438 at frame 2869: #46d09db6f88dc9f7 over 605 blocks
+-- checkpoint 438 at frame 2869: #c2f48444c93a3b2f over 605 blocks
 event sfx CriticalHit
--- checkpoint 439 at frame 2879: #787bed21db062240 over 607 blocks
--- checkpoint 440 at frame 2889: #98e0be59c304ca93 over 591 blocks
--- checkpoint 441 at frame 2899: #f746cc7d29983c12 over 581 blocks
+-- checkpoint 439 at frame 2879: #d7d9467835292045 over 607 blocks
+-- checkpoint 440 at frame 2889: #7ee0c551df5311b2 over 591 blocks
+-- checkpoint 441 at frame 2899: #b5a4091c68c87a9c over 581 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 442 at frame 2909: #e194a683466d5419 over 586 blocks
+-- checkpoint 442 at frame 2909: #4440d44260b622c1 over 586 blocks
 event sfx CriticalHit
--- checkpoint 443 at frame 2919: #e77afcecfb75d6e3 over 596 blocks
+-- checkpoint 443 at frame 2919: #b9b197023cd8de4b over 596 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 444 at frame 2929: #f9cbfa9eaf93c649 over 600 blocks
+-- checkpoint 444 at frame 2929: #8683db1a86d6180d over 600 blocks
 event sfx UnitDeath
 event sfx ShieldBreak
 event sfx AbilityCast
@@ -87995,7 +87995,7 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 445 at frame 2939: #d7ddd3602be3b565 over 664 blocks
+-- checkpoint 445 at frame 2939: #1334b85143c74d38 over 664 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -88003,61 +88003,61 @@ event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 446 at frame 2949: #57628d1f1d9c1055 over 627 blocks
+-- checkpoint 446 at frame 2949: #a7077aab50a46c8f over 627 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 447 at frame 2959: #3ecd0f206170802e over 577 blocks
--- checkpoint 448 at frame 2969: #1a008e9d48405c53 over 560 blocks
--- checkpoint 449 at frame 2979: #efec0251215cec27 over 550 blocks
--- checkpoint 450 at frame 2989: #b711bdbd7f7139cf over 549 blocks
+-- checkpoint 447 at frame 2959: #34be5186f5f398f1 over 577 blocks
+-- checkpoint 448 at frame 2969: #2a3893174050d32c over 560 blocks
+-- checkpoint 449 at frame 2979: #f4da3eac49c54864 over 550 blocks
+-- checkpoint 450 at frame 2989: #2d89fed406adf125 over 549 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx AbilityCast
--- checkpoint 451 at frame 2999: #549889e05ed3e5b5 over 611 blocks
--- checkpoint 452 at frame 3009: #cb57510c2e975ae1 over 602 blocks
+-- checkpoint 451 at frame 2999: #7135809a1025ff61 over 611 blocks
+-- checkpoint 452 at frame 3009: #92da4099c3fad2b3 over 602 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 453 at frame 3019: #0a60efbf642537f7 over 589 blocks
+-- checkpoint 453 at frame 3019: #fd854823ee59cd99 over 589 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Attack
 event sfx Damage
--- checkpoint 454 at frame 3029: #9adff30d45748161 over 578 blocks
+-- checkpoint 454 at frame 3029: #da917983f28805e6 over 578 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 455 at frame 3039: #74d8f9c0a68cef91 over 575 blocks
--- checkpoint 456 at frame 3049: #c75634bfb9e6c654 over 558 blocks
+-- checkpoint 455 at frame 3039: #1ae23df951820f38 over 575 blocks
+-- checkpoint 456 at frame 3049: #0287d910881a31a3 over 558 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 457 at frame 3059: #f118aefad1826ce3 over 558 blocks
+-- checkpoint 457 at frame 3059: #b139e47f26a521de over 558 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 458 at frame 3069: #f76b66f4bb3c67a1 over 560 blocks
--- checkpoint 459 at frame 3079: #63ab6620c3107a62 over 553 blocks
+-- checkpoint 458 at frame 3069: #6fad1799dd030918 over 560 blocks
+-- checkpoint 459 at frame 3079: #080b06ccd244f9de over 553 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 460 at frame 3089: #107b9d673a25d829 over 561 blocks
+-- checkpoint 460 at frame 3089: #3f6c2270645e92ab over 561 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 461 at frame 3099: #e7cafefa259b257d over 571 blocks
+-- checkpoint 461 at frame 3099: #2da6d490409adb6f over 571 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 462 at frame 3109: #b80033834f124244 over 573 blocks
+-- checkpoint 462 at frame 3109: #405e058eb25d7a15 over 573 blocks
 event sfx Attack
 event sfx Damage
 event sfx Damage
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 463 at frame 3119: #045c7bf7dee684f9 over 594 blocks
--- checkpoint 464 at frame 3129: #c1d003a4f27ef387 over 568 blocks
+-- checkpoint 463 at frame 3119: #9692b3e86e17b152 over 594 blocks
+-- checkpoint 464 at frame 3129: #e19e00740fdbacc6 over 568 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 465 at frame 3139: #17901ee4d94a4946 over 562 blocks
--- checkpoint 466 at frame 3149: #823839ce86e8ba69 over 575 blocks
+-- checkpoint 465 at frame 3139: #0391302888420c25 over 562 blocks
+-- checkpoint 466 at frame 3149: #ecf2214d7589a621 over 575 blocks
 == checkpoint 467 at frame 3150: the Iron Phalanx, command phase 2: pulse over
 resource ShaderMaterial#4dade3015d7d1584
   shader = Shader#01a7e02f36b1121a
@@ -89726,9 +89726,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[20]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[21]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[22]~
--- checkpoint 468 at frame 3190: #bd4334e8136f4806 over 571 blocks
+-- checkpoint 468 at frame 3190: #59e12a6df1e1d096 over 571 blocks
 event sfx CardSelect
--- checkpoint 469 at frame 3191: #e06596bc5d1cda41 over 577 blocks
+-- checkpoint 469 at frame 3191: #09d16eaf92c976d9 over 577 blocks
 == checkpoint 470 at frame 3192: the Iron Phalanx, command phase 3: Aegis Bulwark selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0064) y:(0.0049, 0.6480, -0.7616) z:(-0.0041, 0.7617, 0.6480) o:(-0.0538, 9.6327, 8.8000)]
@@ -90441,7 +90441,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 event sfx Promote
 event sfx Promote
--- checkpoint 471 at frame 3193: #536f9c3f8cefdb9d over 620 blocks
+-- checkpoint 471 at frame 3193: #f1bd2dbc44f0c70b over 620 blocks
 == checkpoint 472 at frame 3194: the Iron Phalanx, command phase 3: Aegis Bulwark played at (1,2)
 resource ShaderMaterial#149e2181e4c25473
   shader = Shader#01a7e02f36b1121a
@@ -92008,7 +92008,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 473 at frame 3195: #63b52161a902c87a over 562 blocks
+-- checkpoint 473 at frame 3195: #41e64a21ac3db6a5 over 562 blocks
 == checkpoint 474 at frame 3196: the Iron Phalanx, command phase 3: Reactive Bastion selected
 resource StandardMaterial3D#3e0ec752cf8ccdb7
   transparency = 1
@@ -92768,7 +92768,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 475 at frame 3197: #fe69170617449721 over 593 blocks
+-- checkpoint 475 at frame 3197: #9b1bcd98497ed0fc over 593 blocks
 == checkpoint 476 at frame 3198: the Iron Phalanx, command phase 3: Reactive Bastion played at (1,0)
 resource ShaderMaterial#f1f811327974d4a3
   shader = Shader#01a7e02f36b1121a
@@ -94309,7 +94309,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 477 at frame 3199: #210a9d712285a87a over 541 blocks
+-- checkpoint 477 at frame 3199: #b090940bc962b304 over 541 blocks
 == checkpoint 478 at frame 3200: the Iron Phalanx, command phase 3: Phase Step selected
 resource StandardMaterial3D#60ef93eb871ed6cc
   transparency = 1
@@ -95192,7 +95192,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 479 at frame 3201: #24f2ee1cf0b16e6f over 545 blocks
+-- checkpoint 479 at frame 3201: #67972b2e9ffdcc7d over 545 blocks
 == checkpoint 480 at frame 3202: the Iron Phalanx, command phase 3: Phase Step played at (0,0)
 resource ShaderMaterial#3095a3b8042bf943
   shader = Shader#01a7e02f36b1121a
@@ -96013,7 +96013,7 @@ overlay draw calls of the battle board: 159
   string FontFile "" (133.6828, 31.0103) "+30 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.8889)
   string FontFile "" (31.1589, 21.7284) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (30.1589, 20.7284) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 481 at frame 3203: #84c404503d102a24 over 545 blocks
+-- checkpoint 481 at frame 3203: #96676e03e97bb8e2 over 545 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -97090,76 +97090,76 @@ event sfx ShieldBreak
 event sfx AbilityCast
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 483 at frame 3214: #254e04d874d16cc0 over 621 blocks
+-- checkpoint 483 at frame 3214: #c06431e097daf8fc over 621 blocks
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 484 at frame 3224: #d1a93a8f805b7832 over 596 blocks
--- checkpoint 485 at frame 3234: #ca9420ce8eb12756 over 551 blocks
+-- checkpoint 484 at frame 3224: #9900f85ca4563be0 over 596 blocks
+-- checkpoint 485 at frame 3234: #c9c2ae4ea88bdaab over 551 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
 event sfx Damage
--- checkpoint 486 at frame 3244: #b3c45354e1a5bdd4 over 558 blocks
--- checkpoint 487 at frame 3254: #d4425361c5c44208 over 546 blocks
--- checkpoint 488 at frame 3264: #83b2e83d189f008e over 523 blocks
+-- checkpoint 486 at frame 3244: #62693fcae14eb490 over 558 blocks
+-- checkpoint 487 at frame 3254: #d91b0e55a9ac5134 over 546 blocks
+-- checkpoint 488 at frame 3264: #81c932dfec367f56 over 523 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 489 at frame 3274: #786d8bde38bd188c over 549 blocks
--- checkpoint 490 at frame 3284: #aecec6f497a3709f over 540 blocks
--- checkpoint 491 at frame 3294: #26b247ea9b9631d0 over 527 blocks
+-- checkpoint 489 at frame 3274: #7474dcec75c66385 over 549 blocks
+-- checkpoint 490 at frame 3284: #1d2d98c8fd2e4226 over 540 blocks
+-- checkpoint 491 at frame 3294: #c6681d8e6a71e1c4 over 527 blocks
 event sfx Damage
--- checkpoint 492 at frame 3304: #a8c9255424a34cd8 over 524 blocks
+-- checkpoint 492 at frame 3304: #675c2918a647f1fa over 524 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 493 at frame 3314: #7826485ab96ace28 over 574 blocks
--- checkpoint 494 at frame 3324: #d079de7dd4481a48 over 559 blocks
+-- checkpoint 493 at frame 3314: #d902b94682e3fabb over 574 blocks
+-- checkpoint 494 at frame 3324: #00cfc654a363b8d2 over 559 blocks
 event sfx Damage
--- checkpoint 495 at frame 3334: #1d23daaf676b6ac2 over 539 blocks
+-- checkpoint 495 at frame 3334: #fb8a3ca9e3c7e24a over 539 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 496 at frame 3344: #8da136592dbf6247 over 530 blocks
+-- checkpoint 496 at frame 3344: #118493cb946ef66c over 530 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 497 at frame 3354: #b76aefd3a8db9749 over 538 blocks
--- checkpoint 498 at frame 3364: #2916abdff6bad8e1 over 528 blocks
--- checkpoint 499 at frame 3374: #0c3cd50225355aec over 522 blocks
+-- checkpoint 497 at frame 3354: #8cb068b0a969ba0a over 538 blocks
+-- checkpoint 498 at frame 3364: #66ce0b7bd30980af over 528 blocks
+-- checkpoint 499 at frame 3374: #ecdb970c9c0ecfae over 522 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 500 at frame 3384: #561b5dace9f2f9b5 over 525 blocks
+-- checkpoint 500 at frame 3384: #d9fb422dd48b4141 over 525 blocks
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 501 at frame 3394: #9eef550895243ee4 over 541 blocks
--- checkpoint 502 at frame 3404: #801d3c548ccc5eda over 536 blocks
+-- checkpoint 501 at frame 3394: #7e462cb7da23a99c over 541 blocks
+-- checkpoint 502 at frame 3404: #b5817a8a9de2ccbb over 536 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 503 at frame 3414: #9c40bd59790401f8 over 533 blocks
--- checkpoint 504 at frame 3424: #78954b931a217a3d over 522 blocks
+-- checkpoint 503 at frame 3414: #4b42b70491ea613f over 533 blocks
+-- checkpoint 504 at frame 3424: #0dd0cdb85c4c29dc over 522 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 505 at frame 3434: #dc9a296a86436de8 over 535 blocks
--- checkpoint 506 at frame 3444: #6d9dcf97afdd80f5 over 526 blocks
--- checkpoint 507 at frame 3454: #843e46975583a4c4 over 520 blocks
+-- checkpoint 505 at frame 3434: #5a1b69342a932e0d over 535 blocks
+-- checkpoint 506 at frame 3444: #8fe4e4a7a2a1236f over 526 blocks
+-- checkpoint 507 at frame 3454: #387bca4e35bd2ce4 over 520 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 508 at frame 3464: #e14b25708516a3ed over 525 blocks
--- checkpoint 509 at frame 3474: #5df9854628797fdd over 522 blocks
+-- checkpoint 508 at frame 3464: #a3ee6e8a77ab40e1 over 525 blocks
+-- checkpoint 509 at frame 3474: #b97a1eacedb5627a over 522 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 510 at frame 3484: #d0757c312f345e0c over 565 blocks
--- checkpoint 511 at frame 3494: #46fb1ce64660f0fd over 552 blocks
--- checkpoint 512 at frame 3504: #5ce74c13f2351baa over 532 blocks
--- checkpoint 513 at frame 3514: #9ed64aced1fa0885 over 562 blocks
+-- checkpoint 510 at frame 3484: #358e8c8bd84fc030 over 565 blocks
+-- checkpoint 511 at frame 3494: #f6f9f41a57b8b8bb over 552 blocks
+-- checkpoint 512 at frame 3504: #0e72e3c9377ae207 over 532 blocks
+-- checkpoint 513 at frame 3514: #d02f369b153c3c8d over 562 blocks
 == checkpoint 514 at frame 3515: the Iron Phalanx, command phase 3: pulse over
 resource ShaderMaterial#3501382fa0dc1d67
   shader = Shader#01a7e02f36b1121a
@@ -98961,9 +98961,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[36]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[37]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[38]~
--- checkpoint 515 at frame 3555: #d8882128807c0280 over 562 blocks
+-- checkpoint 515 at frame 3555: #776b5493f7cb8bce over 562 blocks
 event sfx CardSelect
--- checkpoint 516 at frame 3556: #640f40bff6ad6d47 over 569 blocks
+-- checkpoint 516 at frame 3556: #418a67cce2601686 over 569 blocks
 == checkpoint 517 at frame 3557: the Iron Phalanx, command phase 4: Astral Railgunner selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0064) y:(-0.0049, 0.6495, -0.7604) z:(0.0041, 0.7604, 0.6495) o:(0.0539, 9.5932, 8.8000)]
@@ -99614,7 +99614,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 event sfx Deploy
--- checkpoint 518 at frame 3558: #e78b2f2e013a9dee over 560 blocks
+-- checkpoint 518 at frame 3558: #980cd296917eb0e9 over 560 blocks
 == checkpoint 519 at frame 3559: the Iron Phalanx, command phase 4: Astral Railgunner played at (1,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ ScrollContainer visible
   position = (0.0000, 31.0000)
@@ -100401,7 +100401,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 520 at frame 3560: #aacc1a0a31dbf03a over 553 blocks
+-- checkpoint 520 at frame 3560: #bdac7a5f0d866951 over 553 blocks
 == checkpoint 521 at frame 3561: the Iron Phalanx, command phase 4: Overclocked Relay selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0064) y:(-0.0049, 0.6495, -0.7603) z:(0.0042, 0.7604, 0.6495) o:(0.0542, 9.5924, 8.8000)]
@@ -101137,7 +101137,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 event sfx AbilityCast
--- checkpoint 522 at frame 3562: #59d3f39fd01701c2 over 620 blocks
+-- checkpoint 522 at frame 3562: #12f1705977fcdff3 over 620 blocks
 == checkpoint 523 at frame 3563: the Iron Phalanx, command phase 4: Overclocked Relay played at (0,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0064) y:(-0.0049, 0.6495, -0.7603) z:(0.0042, 0.7603, 0.6495) o:(0.0544, 9.5920, 8.8000)]
@@ -103091,7 +103091,7 @@ overlay draw calls of the battle board: 127
   rect rect((228.1783, 111.3110) (22.6667, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
--- checkpoint 524 at frame 3564: #b2469b6db55e5c13 over 620 blocks
+-- checkpoint 524 at frame 3564: #295271740977f965 over 620 blocks
 event sfx AbilityCast
 event sfx PolarityShift
 event sfx Shield
@@ -103609,17 +103609,17 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 526 at frame 3575: #ae0d4d0220d42002 over 664 blocks
+-- checkpoint 526 at frame 3575: #63a7867bbe18c790 over 664 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 527 at frame 3585: #8aac8cb3633dba5a over 646 blocks
--- checkpoint 528 at frame 3595: #5f02307974e6b994 over 628 blocks
+-- checkpoint 527 at frame 3585: #cf60e44699d65f59 over 646 blocks
+-- checkpoint 528 at frame 3595: #757be5cebf418d68 over 628 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx Victory
--- checkpoint 529 at frame 3605: #e2a5cfe97cda3a63 over 611 blocks
+-- checkpoint 529 at frame 3605: #37beb87aa5357d11 over 611 blocks
 == checkpoint 530 at frame 3606: the Iron Phalanx, command phase 4: pulse over
 resource ShaderMaterial#cacca95a60e44dfe
   shader = Shader#01a7e02f36b1121a
@@ -106021,7 +106021,7 @@ overlay draw calls of the battle board: 79
   string FontFile "" (532.3328, 55.5075) "-16" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.8704)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[28]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[29]~
--- checkpoint 533 at frame 3609: #0a084e7b7439dc5e over 604 blocks
+-- checkpoint 533 at frame 3609: #6d9bc6fb1a75fbd1 over 604 blocks
 event sfx Promote
 event unhandled input: Left release at (1001.0000, 403.0000)
 == checkpoint 534 at frame 3610: the Iron Phalanx's spoils: the gear chosen, the relic forfeited
@@ -106488,7 +106488,7 @@ overlay draw calls of the battle board: 79
   string FontFile "" (532.6405, 53.6604) "-16" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.8333)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[26]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[27]~
--- checkpoint 535 at frame 3611: #0cd810fee989f1e0 over 601 blocks
+-- checkpoint 535 at frame 3611: #e2ec16cfe8fdf452 over 601 blocks
 event sfx Purchase
 event ReturnToMapRequested()
 == checkpoint 536 at frame 3612: the Iron Phalanx's spoils: a card drafted, spoils done
@@ -106900,7 +106900,7 @@ overlay draw calls of the battle board: 79
   string FontFile "" (532.8017, 52.7288) "-16" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.8148)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[24]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[25]~
--- checkpoint 537 at frame 3613: #611502646cd315c5 over 601 blocks
+-- checkpoint 537 at frame 3613: #97ad023dd1c2ee21 over 601 blocks
 == checkpoint 538 at frame 3614: the vault settled off screen
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9885, 0.0000, 0.0000) y:(0.0000, 0.9143, -0.4459) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9240, 0.0000)]
@@ -106946,16 +106946,16 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[1]~/[0]~/[0]~ PanelContainer
   offset_bottom = 64.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#4aa250a58fd8672b
--- checkpoint 539 at frame 3615: #0e04aa04f181c490 over 601 blocks
--- checkpoint 540 at frame 3616: #f66b2850fba9edd1 over 601 blocks
--- checkpoint 541 at frame 3617: #f9accc4ef753415f over 601 blocks
--- checkpoint 542 at frame 3618: #af091b0ebf1a94e7 over 601 blocks
--- checkpoint 543 at frame 3619: #f30b70cb8676577f over 601 blocks
--- checkpoint 544 at frame 3620: #a0aaf9b824dfa17c over 601 blocks
--- checkpoint 545 at frame 3621: #8f44af8928b87633 over 601 blocks
--- checkpoint 546 at frame 3622: #e2fe26cfa404d1f2 over 601 blocks
--- checkpoint 547 at frame 3623: #3e0858ce01bb6ca0 over 601 blocks
--- checkpoint 548 at frame 3624: #fa4ce4bf311cd4a9 over 601 blocks
+-- checkpoint 539 at frame 3615: #1208cad1b81dc0a2 over 601 blocks
+-- checkpoint 540 at frame 3616: #d77c7bb1639be2fa over 601 blocks
+-- checkpoint 541 at frame 3617: #a7ca046c476b4799 over 601 blocks
+-- checkpoint 542 at frame 3618: #3887cebbb0618dc3 over 601 blocks
+-- checkpoint 543 at frame 3619: #ca3160e9ca2cfb32 over 601 blocks
+-- checkpoint 544 at frame 3620: #c38b133470a64c11 over 601 blocks
+-- checkpoint 545 at frame 3621: #614a27d4cb8fc49c over 601 blocks
+-- checkpoint 546 at frame 3622: #4ca83b46b31d6358 over 601 blocks
+-- checkpoint 547 at frame 3623: #fee1a0083558b950 over 601 blocks
+-- checkpoint 548 at frame 3624: #6ac66a9f98c34624 over 601 blocks
 == checkpoint 549 at frame 3625: the Void Inquisition played off screen
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9908, 0.0000, 0.0000) y:(0.0000, 0.9112, -0.4444) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
@@ -108327,7 +108327,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~/[1]~/[0]~/[2]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~/[1]~/[0]~/[3]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~/[1]~/[0]~/[4]~
--- checkpoint 551 at frame 3627: #5a4c46e70c28fb5f over 378 blocks
+-- checkpoint 551 at frame 3627: #56e5d2747319718c over 378 blocks
 event sfx Promote
 event unhandled input: Left release at (1001.0000, 262.0000)
 == checkpoint 552 at frame 3628: the Void Inquisition's spoils: the relic claimed
@@ -108379,7 +108379,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "CLAIMED"
--- checkpoint 553 at frame 3629: #a43ccc8d4c3c7a21 over 378 blocks
+-- checkpoint 553 at frame 3629: #184d0187ccb6dea7 over 378 blocks
 event sfx Promote
 event unhandled input: Left release at (1001.0000, 358.0000)
 == checkpoint 554 at frame 3630: the Void Inquisition's spoils: the gear claimed too
@@ -108431,7 +108431,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "CLAIMED"
--- checkpoint 555 at frame 3631: #3c7b8ec3aabfa356 over 378 blocks
+-- checkpoint 555 at frame 3631: #4dfeb617c146bf11 over 378 blocks
 event sfx Purchase
 event ReturnToMapRequested()
 == checkpoint 556 at frame 3632: the Void Inquisition's spoils: the hero drafted, spoils done
@@ -108476,15 +108476,15 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay Control
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 557 at frame 3633: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 558 at frame 3634: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 559 at frame 3635: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 560 at frame 3636: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 561 at frame 3637: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 562 at frame 3638: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 563 at frame 3639: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 564 at frame 3640: #eb4b46879d2ef222 over 378 blocks
--- checkpoint 565 at frame 3641: #eb4b46879d2ef222 over 378 blocks
+-- checkpoint 557 at frame 3633: #d48ff851fc139231 over 378 blocks
+-- checkpoint 558 at frame 3634: #d48ff851fc139231 over 378 blocks
+-- checkpoint 559 at frame 3635: #d48ff851fc139231 over 378 blocks
+-- checkpoint 560 at frame 3636: #d48ff851fc139231 over 378 blocks
+-- checkpoint 561 at frame 3637: #d48ff851fc139231 over 378 blocks
+-- checkpoint 562 at frame 3638: #d48ff851fc139231 over 378 blocks
+-- checkpoint 563 at frame 3639: #d48ff851fc139231 over 378 blocks
+-- checkpoint 564 at frame 3640: #d48ff851fc139231 over 378 blocks
+-- checkpoint 565 at frame 3641: #d48ff851fc139231 over 378 blocks
 == checkpoint 566 at frame 3642: the Void Choir played off screen
 == checkpoint 567 at frame 3643: the Void Choir's spoils opened
 resource Image#1d693218146cf06b
@@ -109183,7 +109183,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
   transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.7266, 1.1643)]
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.4609, -2.3667)]
--- checkpoint 569 at frame 3645: #f9561b8c279de12c over 338 blocks
+-- checkpoint 569 at frame 3645: #bfb0249c29ebcd30 over 338 blocks
 event sfx UiClick
 event ReturnToMapRequested()
 == checkpoint 570 at frame 3646: the Void Choir's spoils: the draft skipped
@@ -109228,16 +109228,16 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay Control
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 571 at frame 3647: #80becc98a904d385 over 338 blocks
--- checkpoint 572 at frame 3648: #80becc98a904d385 over 338 blocks
--- checkpoint 573 at frame 3649: #80becc98a904d385 over 338 blocks
--- checkpoint 574 at frame 3650: #80becc98a904d385 over 338 blocks
--- checkpoint 575 at frame 3651: #80becc98a904d385 over 338 blocks
--- checkpoint 576 at frame 3652: #80becc98a904d385 over 338 blocks
--- checkpoint 577 at frame 3653: #80becc98a904d385 over 338 blocks
--- checkpoint 578 at frame 3654: #80becc98a904d385 over 338 blocks
--- checkpoint 579 at frame 3655: #80becc98a904d385 over 338 blocks
--- checkpoint 580 at frame 3656: #80becc98a904d385 over 338 blocks
+-- checkpoint 571 at frame 3647: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 572 at frame 3648: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 573 at frame 3649: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 574 at frame 3650: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 575 at frame 3651: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 576 at frame 3652: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 577 at frame 3653: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 578 at frame 3654: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 579 at frame 3655: #7b7b196b591e6990 over 338 blocks
+-- checkpoint 580 at frame 3656: #7b7b196b591e6990 over 338 blocks
 == checkpoint 581 at frame 3657: the Rift Stalker Hunt played off screen
 == checkpoint 582 at frame 3658: the Rift Stalker Hunt's spoils opened
 resource StyleBoxFlat#b66a269025f808b5
@@ -110349,7 +110349,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[1]~/[0]~/[2]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[1]~/[0]~/[3]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[1]~/[0]~/[4]~
--- checkpoint 583 at frame 3659: #6085e5962433f6f1 over 378 blocks
+-- checkpoint 583 at frame 3659: #e6f0953528dfce77 over 378 blocks
 event sfx Purchase
 event unhandled input: Left release at (469.0000, 736.0000)
 == checkpoint 584 at frame 3660: the Rift Stalker Hunt's spoils: a card drafted first
@@ -110551,7 +110551,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
   transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.7224, 1.1643)]
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.4508, -2.3667)]
--- checkpoint 586 at frame 3662: #7521ba055febaffc over 378 blocks
+-- checkpoint 586 at frame 3662: #3143ca6b35c8879b over 378 blocks
 event sfx Promote
 event unhandled input: Left release at (1003.0000, 351.0000)
 == checkpoint 587 at frame 3663: the Rift Stalker Hunt's spoils: the gear chosen, the relic forfeited
@@ -110662,7 +110662,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
   transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.7192, 1.1643)]
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.4438, -2.3667)]
--- checkpoint 589 at frame 3665: #2054fcc04c93c7af over 378 blocks
+-- checkpoint 589 at frame 3665: #f5a1429ae863750c over 378 blocks
 event sfx UiClick
 event ReturnToMapRequested()
 == checkpoint 590 at frame 3666: the Rift Stalker Hunt's spoils: continued to the star-chart
@@ -110707,7 +110707,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay Control
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 591 at frame 3667: #ebadacdacc91c81c over 378 blocks
+-- checkpoint 591 at frame 3667: #7d5fb868383ba03d over 378 blocks
 == checkpoint 592 at frame 3668: the second forge camp settled off screen
 event sfx WaveHorn
 == checkpoint 593 at frame 3669: the Scrapyard Sovereign bound
@@ -113672,14 +113672,14 @@ overlay draw calls of the battle board: 125
   string FontFile "" (594.2887, 322.0851) "84" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((594.2887, 337.5851) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((594.2887, 337.5851) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 594 at frame 3674: #b8d987cd07182ede over 584 blocks
--- checkpoint 595 at frame 3679: #2069f37896a28247 over 584 blocks
--- checkpoint 596 at frame 3684: #d3c81e746aac8639 over 584 blocks
--- checkpoint 597 at frame 3689: #e1e276fbc0a5759c over 583 blocks
--- checkpoint 598 at frame 3694: #b8cf33ac6d2768f2 over 577 blocks
--- checkpoint 599 at frame 3699: #a40b50ea2651de34 over 571 blocks
--- checkpoint 600 at frame 3704: #025ade458a1b3281 over 571 blocks
--- checkpoint 601 at frame 3707: #8dc9049da49fa58a over 570 blocks
+-- checkpoint 594 at frame 3674: #0e95c0aea88e77d9 over 584 blocks
+-- checkpoint 595 at frame 3679: #523c737b181af47f over 584 blocks
+-- checkpoint 596 at frame 3684: #5a4f610fbc93e3f0 over 584 blocks
+-- checkpoint 597 at frame 3689: #82e9e840b5c7f024 over 583 blocks
+-- checkpoint 598 at frame 3694: #35411cc6d4a2d6d8 over 577 blocks
+-- checkpoint 599 at frame 3699: #e67dbc4b767125e8 over 571 blocks
+-- checkpoint 600 at frame 3704: #72b89b943f50b355 over 571 blocks
+-- checkpoint 601 at frame 3707: #aef984248b4bf00c over 570 blocks
 == checkpoint 602 at frame 3708: the Scrapyard Sovereign bound, frame 40
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0052) y:(-0.0040, 0.6502, -0.7597) z:(0.0034, 0.7598, 0.6502) o:(0.0443, 9.5739, 8.8000)]
@@ -114070,7 +114070,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[12]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[13]~
 event sfx CardSelect
--- checkpoint 603 at frame 3709: #1709fb64db337445 over 591 blocks
+-- checkpoint 603 at frame 3709: #e62c46fd4dbb3719 over 591 blocks
 == checkpoint 604 at frame 3710: the Scrapyard Sovereign, command phase 1: Astral Railgunner selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0052) y:(-0.0039, 0.6502, -0.7597) z:(0.0034, 0.7598, 0.6502) o:(0.0438, 9.5736, 8.8000)]
@@ -114772,7 +114772,7 @@ overlay draw calls of the battle board: 128
   polyline [(500.1068, 604.4958), (487.0573, 579.2090), (474.0080, 554.3736), (460.9586, 529.9895), (447.9092, 506.0568), (434.8599, 482.5756), (421.8105, 459.5457), (408.7611, 436.9672), (395.7117, 414.8401), (382.6623, 393.1643), (369.6129, 371.9401), (356.5635, 351.1670), (343.5142, 330.8455), (330.4648, 310.9753), (317.4154, 291.5566), (304.3660, 272.5892), (291.3166, 254.0732), (278.2672, 236.0086), (265.2179, 218.3954), (252.1685, 201.2335), (239.1191, 184.5231), (226.0697, 168.2640), (213.0203, 152.4563), (199.9710, 137.1001), (186.9216, 122.1952)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (186.9216, 122.1952) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 605 at frame 3711: #6a00beb0c940b833 over 582 blocks
+-- checkpoint 605 at frame 3711: #79b65e8e8722a456 over 582 blocks
 == checkpoint 606 at frame 3712: the Scrapyard Sovereign, command phase 1: Astral Railgunner played at (0,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~ ColorRect visible
   position = (1.0000, 1.0000)
@@ -115789,7 +115789,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 607 at frame 3713: #a79bf5b25e778c44 over 577 blocks
+-- checkpoint 607 at frame 3713: #4b658f125f527045 over 577 blocks
 == checkpoint 608 at frame 3714: the Scrapyard Sovereign, command phase 1: Titan Blast-Plating selected
 resource ShaderMaterial#67a97e263906e48d
   shader = Shader#b3c50808d29438bd
@@ -116349,7 +116349,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 event sfx AbilityCast
--- checkpoint 609 at frame 3715: #1469dcee10621e50 over 605 blocks
+-- checkpoint 609 at frame 3715: #1636672e85c6ae87 over 605 blocks
 == checkpoint 610 at frame 3716: the Scrapyard Sovereign, command phase 1: Titan Blast-Plating played at (0,0)
 resource Image#30c918608c194ac3
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #74c95db20c1c73b3}
@@ -117953,7 +117953,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 611 at frame 3717: #6a92ef8b8265e509 over 555 blocks
+-- checkpoint 611 at frame 3717: #0cca46c0f3a2c5fa over 555 blocks
 == checkpoint 612 at frame 3718: the Scrapyard Sovereign, command phase 1: Astral Nova selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0049) y:(-0.0038, 0.6503, -0.7597) z:(0.0032, 0.7597, 0.6502) o:(0.0418, 9.5726, 8.8000)]
@@ -118771,7 +118771,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
 event sfx Damage
 event sfx StatusProc
--- checkpoint 613 at frame 3719: #28a2f3d0b83181d3 over 652 blocks
+-- checkpoint 613 at frame 3719: #75e85b6854ab3ddd over 652 blocks
 == checkpoint 614 at frame 3720: the Scrapyard Sovereign, command phase 1: Astral Nova played at (-1,3)
 resource ShaderMaterial#fc3dc087c5cb0deb
   shader = Shader#01a7e02f36b1121a
@@ -121108,7 +121108,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 615 at frame 3721: #1de1e71a998353b4 over 652 blocks
+-- checkpoint 615 at frame 3721: #3dbaaffd928f8306 over 652 blocks
 event sfx AbilityCast
 event sfx Shield
 == checkpoint 616 at frame 3722: the Scrapyard Sovereign, command phase 1: clash started
@@ -122230,57 +122230,57 @@ overlay draw calls of the battle board: 103
   string FontFile "" (641.0911, 31.3742) "+5 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (19.4889, 202.9435) "+6 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (18.4889, 201.9435) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 617 at frame 3732: #48e20b2f263131a5 over 657 blocks
--- checkpoint 618 at frame 3742: #3bd5a13233d1d8aa over 626 blocks
--- checkpoint 619 at frame 3752: #8df7fc909dc91745 over 604 blocks
--- checkpoint 620 at frame 3762: #66d7b324862a6775 over 604 blocks
+-- checkpoint 617 at frame 3732: #1606c0301626fa8e over 657 blocks
+-- checkpoint 618 at frame 3742: #e448847f6dc957de over 626 blocks
+-- checkpoint 619 at frame 3752: #1b2b7c4c5b3ff2af over 604 blocks
+-- checkpoint 620 at frame 3762: #40ea463624ae466e over 604 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 621 at frame 3772: #259de6d3ab346418 over 610 blocks
+-- checkpoint 621 at frame 3772: #10ac4045151f0a7c over 610 blocks
 event sfx ShieldBreak
--- checkpoint 622 at frame 3782: #d2654aa9876c49d7 over 652 blocks
--- checkpoint 623 at frame 3792: #54d2dca321a8ebb5 over 644 blocks
--- checkpoint 624 at frame 3802: #1511f9e0820c8484 over 627 blocks
--- checkpoint 625 at frame 3812: #dfc8fb99837d2f98 over 604 blocks
--- checkpoint 626 at frame 3822: #0dbfbe346b1654eb over 604 blocks
--- checkpoint 627 at frame 3832: #a7f2b89a82149346 over 604 blocks
+-- checkpoint 622 at frame 3782: #17f0cc5a61a6cc7f over 652 blocks
+-- checkpoint 623 at frame 3792: #741cbc42df81cbba over 644 blocks
+-- checkpoint 624 at frame 3802: #064619ba08c26d77 over 627 blocks
+-- checkpoint 625 at frame 3812: #1d6beacec0a8d5f5 over 604 blocks
+-- checkpoint 626 at frame 3822: #0441ad347de22ce8 over 604 blocks
+-- checkpoint 627 at frame 3832: #a2506dba56aa64ca over 604 blocks
 event sfx Damage
--- checkpoint 628 at frame 3842: #446fde2f84df6ab4 over 628 blocks
+-- checkpoint 628 at frame 3842: #e29907f107d22240 over 628 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 629 at frame 3852: #753bee9991bbb240 over 632 blocks
--- checkpoint 630 at frame 3862: #41f4a322bdec6960 over 619 blocks
--- checkpoint 631 at frame 3872: #70774ab5721717bf over 606 blocks
--- checkpoint 632 at frame 3882: #49242843cb0d3209 over 604 blocks
--- checkpoint 633 at frame 3892: #e85db844cf282f19 over 604 blocks
+-- checkpoint 629 at frame 3852: #e4ba2b6e41778bda over 632 blocks
+-- checkpoint 630 at frame 3862: #2722f4eea507d529 over 619 blocks
+-- checkpoint 631 at frame 3872: #f15e94478de7a5b7 over 606 blocks
+-- checkpoint 632 at frame 3882: #62b339e64c1b403a over 604 blocks
+-- checkpoint 633 at frame 3892: #2a728e74e301787d over 604 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 634 at frame 3902: #99260dfe198b8191 over 620 blocks
+-- checkpoint 634 at frame 3902: #d61479e4965914c0 over 620 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 635 at frame 3912: #4f9998c345383f02 over 644 blocks
--- checkpoint 636 at frame 3922: #3a7403adf214d813 over 615 blocks
--- checkpoint 637 at frame 3932: #2bb31906dc336773 over 595 blocks
+-- checkpoint 635 at frame 3912: #729b35bbe8b61ef0 over 644 blocks
+-- checkpoint 636 at frame 3922: #dcdfc8e68150df06 over 615 blocks
+-- checkpoint 637 at frame 3932: #36d0373b9f70e6fc over 595 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 638 at frame 3942: #9fd71cd3b333660e over 606 blocks
--- checkpoint 639 at frame 3952: #fbda93a5e372d653 over 600 blocks
--- checkpoint 640 at frame 3962: #d725933f10d80531 over 597 blocks
+-- checkpoint 638 at frame 3942: #0a4a3495be7c8b50 over 606 blocks
+-- checkpoint 639 at frame 3952: #ce6357c014d71ded over 600 blocks
+-- checkpoint 640 at frame 3962: #82fde54113a9460a over 597 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 641 at frame 3972: #3bb380472fcf4a1a over 606 blocks
+-- checkpoint 641 at frame 3972: #656542a810ec74e2 over 606 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 642 at frame 3982: #d958a1123707ff8f over 621 blocks
--- checkpoint 643 at frame 3992: #a3168e6f96ac37be over 609 blocks
--- checkpoint 644 at frame 4002: #5a7286f1e990da2d over 598 blocks
--- checkpoint 645 at frame 4012: #1b8f1912ed42c20a over 592 blocks
+-- checkpoint 642 at frame 3982: #86191e07230d76ad over 621 blocks
+-- checkpoint 643 at frame 3992: #8d4208a75b39e35d over 609 blocks
+-- checkpoint 644 at frame 4002: #1764598d757585c0 over 598 blocks
+-- checkpoint 645 at frame 4012: #7852c75e76930e25 over 592 blocks
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 646 at frame 4022: #f509b57c5e442f63 over 619 blocks
+-- checkpoint 646 at frame 4022: #19a26b9d35c49501 over 619 blocks
 event sfx Damage
--- checkpoint 647 at frame 4032: #202de6123c491f44 over 666 blocks
+-- checkpoint 647 at frame 4032: #c0475c110dcb77b6 over 666 blocks
 == checkpoint 648 at frame 4033: the Scrapyard Sovereign, command phase 1: pulse over
 resource ShaderMaterial#169ac26697b94230
   shader = Shader#01a7e02f36b1121a
@@ -124221,9 +124221,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[59]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[60]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[61]~
--- checkpoint 649 at frame 4073: #2f9254b4b6e1e58a over 636 blocks
+-- checkpoint 649 at frame 4073: #eec64ddad75900fb over 636 blocks
 event sfx CardSelect
--- checkpoint 650 at frame 4074: #b3f96a0513edb146 over 577 blocks
+-- checkpoint 650 at frame 4074: #f29b2e6b7175c119 over 577 blocks
 == checkpoint 651 at frame 4075: the Scrapyard Sovereign, command phase 2: Aegis Bulwark selected
 resource ShaderMaterial#932a91a72b5ccc39
   shader = Shader#01a7e02f36b1121a
@@ -125023,7 +125023,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 652 at frame 4076: #f6580908f6d43897 over 563 blocks
+-- checkpoint 652 at frame 4076: #778c62def2cd4002 over 563 blocks
 == checkpoint 653 at frame 4077: the Scrapyard Sovereign, command phase 2: Aegis Bulwark played at (0,0)
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -125737,7 +125737,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 654 at frame 4078: #4422df6e050df856 over 555 blocks
+-- checkpoint 654 at frame 4078: #0c69030fdb75ec70 over 555 blocks
 == checkpoint 655 at frame 4079: the Scrapyard Sovereign, command phase 2: Bulkhead Drop selected
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0063) y:(0.0048, 0.6494, -0.7604) z:(-0.0041, 0.7605, 0.6494) o:(-0.0529, 9.5953, 8.8000)]
@@ -126257,7 +126257,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 656 at frame 4080: #9e6f5f983257564f over 619 blocks
+-- checkpoint 656 at frame 4080: #b0a1b7234890e7a4 over 619 blocks
 == checkpoint 657 at frame 4081: the Scrapyard Sovereign, command phase 2: Bulkhead Drop played at (2,0)
 resource ShaderMaterial#a1d039de930c5275
   shader = Shader#01a7e02f36b1121a
@@ -127937,7 +127937,7 @@ overlay draw calls of the battle board: 154
   string FontFile "" (233.9654, 34.2259) "+32 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
--- checkpoint 658 at frame 4082: #0e3065965cc6e689 over 619 blocks
+-- checkpoint 658 at frame 4082: #81e7af86546676cc over 619 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -128879,80 +128879,80 @@ overlay draw calls of the battle board: 120
   string FontFile "" (18.2021, 201.2434) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 660 at frame 4093: #3309f87f2bfaff6c over 699 blocks
+-- checkpoint 660 at frame 4093: #80b8a757c2d2f70d over 699 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 661 at frame 4103: #7b81b1dfac32eb06 over 697 blocks
--- checkpoint 662 at frame 4113: #cf19a638eac50523 over 673 blocks
+-- checkpoint 661 at frame 4103: #fb6f9a728de28120 over 697 blocks
+-- checkpoint 662 at frame 4113: #673a62840a233f87 over 673 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 663 at frame 4123: #b06eb6e3a17851c0 over 683 blocks
+-- checkpoint 663 at frame 4123: #c907557c57312828 over 683 blocks
 event sfx ShieldBreak
 event sfx AbilityCast
--- checkpoint 664 at frame 4133: #9395636c2cf55943 over 686 blocks
--- checkpoint 665 at frame 4143: #f32c3032aaf0ea4e over 673 blocks
+-- checkpoint 664 at frame 4133: #5bcab773ead3765b over 686 blocks
+-- checkpoint 665 at frame 4143: #63f6efad88909022 over 673 blocks
 event sfx Damage
--- checkpoint 666 at frame 4153: #5294ac03460db927 over 664 blocks
+-- checkpoint 666 at frame 4153: #ffc3c1d5b12ca995 over 664 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 667 at frame 4163: #7d6b9c8429976623 over 682 blocks
+-- checkpoint 667 at frame 4163: #cee5a69bcb90b2e7 over 682 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 668 at frame 4173: #e823f2db6f1e562a over 679 blocks
+-- checkpoint 668 at frame 4173: #28d59890d0416c25 over 679 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 669 at frame 4183: #1ef3eef43025351e over 688 blocks
+-- checkpoint 669 at frame 4183: #34c6f03e34d5f9ba over 688 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 670 at frame 4193: #ae63bf8bc2211a65 over 678 blocks
--- checkpoint 671 at frame 4203: #ec409893a89069bb over 661 blocks
+-- checkpoint 670 at frame 4193: #33d32c4b42697de6 over 678 blocks
+-- checkpoint 671 at frame 4203: #b8c143c5930ec68c over 661 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 672 at frame 4213: #1265032a217569c1 over 677 blocks
--- checkpoint 673 at frame 4223: #afa6a9b79524c265 over 669 blocks
+-- checkpoint 672 at frame 4213: #0bf8d4d37d918fdd over 677 blocks
+-- checkpoint 673 at frame 4223: #7f49722d12aae338 over 669 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 674 at frame 4233: #b858a1bb2845f4c0 over 668 blocks
+-- checkpoint 674 at frame 4233: #78e4626b7c58385a over 668 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 675 at frame 4243: #91112aa5c8dc4b9d over 689 blocks
+-- checkpoint 675 at frame 4243: #3354664d03e3192b over 689 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 676 at frame 4253: #ef5b9ff4b21e3556 over 680 blocks
+-- checkpoint 676 at frame 4253: #ebe7cc95e8d85993 over 680 blocks
 event sfx WaveHorn
 event sfx Attack
 event sfx Damage
 event sfx PolarityShift
 event sfx Shield
--- checkpoint 677 at frame 4263: #4d8e02c832a6c2e1 over 710 blocks
+-- checkpoint 677 at frame 4263: #3600040583199739 over 710 blocks
 event sfx UnitDeath
 event sfx ShieldBreak
 event sfx AbilityCast
--- checkpoint 678 at frame 4273: #a7e4162eb3e3c839 over 730 blocks
--- checkpoint 679 at frame 4283: #b1d56b40ad3f8e74 over 700 blocks
--- checkpoint 680 at frame 4293: #5007de4db7af3d24 over 661 blocks
+-- checkpoint 678 at frame 4273: #4f9eef02027c86f1 over 730 blocks
+-- checkpoint 679 at frame 4283: #4c3a7762846842b7 over 700 blocks
+-- checkpoint 680 at frame 4293: #b6cf94fe0b8dc369 over 661 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 681 at frame 4303: #c3953994e09b10a4 over 697 blocks
--- checkpoint 682 at frame 4313: #55955f736693e804 over 680 blocks
+-- checkpoint 681 at frame 4303: #1f3fe247794d68bf over 697 blocks
+-- checkpoint 682 at frame 4313: #a57e778621ebafc9 over 680 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 683 at frame 4323: #38202326f98315e4 over 664 blocks
+-- checkpoint 683 at frame 4323: #94c746fe131e91f6 over 664 blocks
 event sfx Attack
 event sfx Damage
 event sfx Damage
@@ -128960,23 +128960,23 @@ event sfx AbilityCast
 event sfx Shield
 event sfx UnitDeath
 event sfx Damage
--- checkpoint 684 at frame 4333: #7141005f766144d7 over 708 blocks
--- checkpoint 685 at frame 4343: #99dc887c029d82cd over 677 blocks
+-- checkpoint 684 at frame 4333: #39850e0499b90fda over 708 blocks
+-- checkpoint 685 at frame 4343: #5ea37b8b0f70d58b over 677 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 686 at frame 4353: #73b1f4408e5475ac over 652 blocks
--- checkpoint 687 at frame 4363: #2a6ccd3eb8c0cf74 over 633 blocks
--- checkpoint 688 at frame 4373: #42522606a82d3e30 over 627 blocks
--- checkpoint 689 at frame 4383: #d511b96d86de9436 over 622 blocks
+-- checkpoint 686 at frame 4353: #6eb5d757e920781b over 652 blocks
+-- checkpoint 687 at frame 4363: #a6f8193877102e79 over 633 blocks
+-- checkpoint 688 at frame 4373: #0bcb202005df9b2c over 627 blocks
+-- checkpoint 689 at frame 4383: #803daf9898691664 over 622 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 690 at frame 4393: #ab2c3749347eb567 over 650 blocks
+-- checkpoint 690 at frame 4393: #dd609455121c5b24 over 650 blocks
 event sfx Damage
--- checkpoint 691 at frame 4403: #9e7c4df55b21967c over 679 blocks
+-- checkpoint 691 at frame 4403: #f30751d297f1ca51 over 679 blocks
 == checkpoint 692 at frame 4404: the Scrapyard Sovereign, command phase 2: pulse over
 resource ShaderMaterial#ca080deca41c3c71
   shader = Shader#01a7e02f36b1121a
@@ -131357,9 +131357,9 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_10/[3]ApexHaloRing
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_10/[4]StandeeCard
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_10/[5]HeroAuraLight
--- checkpoint 693 at frame 4444: #4c7a7fd1f8b3abda over 643 blocks
+-- checkpoint 693 at frame 4444: #4174b576db57a863 over 643 blocks
 event sfx CardSelect
--- checkpoint 694 at frame 4445: #cb60d19100a6cd0b over 589 blocks
+-- checkpoint 694 at frame 4445: #bd5c32cbb5c269cd over 589 blocks
 == checkpoint 695 at frame 4446: the Scrapyard Sovereign, command phase 3: CHRONOS-4, Time Architect selected
 resource ShaderMaterial#ae4dfa15087c56c5
   shader = Shader#01a7e02f36b1121a
@@ -132285,7 +132285,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[2]~
 event sfx HeroDeploy
--- checkpoint 696 at frame 4447: #188d08ad016222bb over 593 blocks
+-- checkpoint 696 at frame 4447: #24242120e3f6feaa over 593 blocks
 == checkpoint 697 at frame 4448: the Scrapyard Sovereign, command phase 3: CHRONOS-4, Time Architect played at (0,0)
 resource Image#8861c1b05a47f444
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #3792028741b6e2aa}
@@ -133467,7 +133467,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 698 at frame 4449: #07b01d8432463d7b over 585 blocks
+-- checkpoint 698 at frame 4449: #a009e3e517365c2e over 585 blocks
 == checkpoint 699 at frame 4450: the Scrapyard Sovereign, command phase 3: Phase Step selected
 resource StandardMaterial3D#b079e1049b50636d
   transparency = 1
@@ -134346,7 +134346,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 700 at frame 4451: #470a676c2449e50c over 589 blocks
+-- checkpoint 700 at frame 4451: #84e2b9e64dab7fdd over 589 blocks
 == checkpoint 701 at frame 4452: the Scrapyard Sovereign, command phase 3: Phase Step played at (1,0)
 resource ShaderMaterial#7a049ee1ab5d6d52
   shader = Shader#01a7e02f36b1121a
@@ -135212,7 +135212,7 @@ overlay draw calls of the battle board: 178
   rect rect((186.4988, 111.0939) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
   string FontFile "" (190.8302, 19.7590) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (189.8302, 18.7590) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 702 at frame 4453: #215e58c6c1bb8ac1 over 589 blocks
+-- checkpoint 702 at frame 4453: #c94ba03530ec55d2 over 589 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -136359,36 +136359,36 @@ event sfx AbilityCast
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 704 at frame 4464: #edd925d8891d34d4 over 675 blocks
+-- checkpoint 704 at frame 4464: #83c1143756cd6ada over 675 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 705 at frame 4474: #d474afd554a5572a over 636 blocks
--- checkpoint 706 at frame 4484: #e7550b8099d8e885 over 583 blocks
--- checkpoint 707 at frame 4494: #21fc472bd0997d92 over 579 blocks
+-- checkpoint 705 at frame 4474: #252caf41e3cfc8cd over 636 blocks
+-- checkpoint 706 at frame 4484: #2c90f4e80220c44b over 583 blocks
+-- checkpoint 707 at frame 4494: #2bb795cac4046e25 over 579 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 708 at frame 4504: #6cc4151a6d37936d over 591 blocks
--- checkpoint 709 at frame 4514: #994944d99f67cc78 over 585 blocks
+-- checkpoint 708 at frame 4504: #ef11620615c5806c over 591 blocks
+-- checkpoint 709 at frame 4514: #5df77bccd265e838 over 585 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 710 at frame 4524: #b905e33368a0b225 over 611 blocks
+-- checkpoint 710 at frame 4524: #35d1f1e12d2eec23 over 611 blocks
 event sfx Attack
 event sfx Damage
 event sfx CriticalHit
--- checkpoint 711 at frame 4534: #a291c4cd3a16e312 over 635 blocks
--- checkpoint 712 at frame 4544: #f9af17e4b9701c3d over 614 blocks
+-- checkpoint 711 at frame 4534: #cfe601f21ef03eae over 635 blocks
+-- checkpoint 712 at frame 4544: #fc15e5e85fbdb237 over 614 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 713 at frame 4554: #bde4b80065d93c69 over 597 blocks
+-- checkpoint 713 at frame 4554: #9ffb0d89ad22ec9b over 597 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 714 at frame 4564: #086c4b5ea89f3b65 over 602 blocks
--- checkpoint 715 at frame 4574: #eea00081ffdf5f7a over 595 blocks
+-- checkpoint 714 at frame 4564: #0289ba79067ad9eb over 602 blocks
+-- checkpoint 715 at frame 4574: #8478a3f6c1b09748 over 595 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 716 at frame 4584: #4677cb354ea8f80e over 598 blocks
+-- checkpoint 716 at frame 4584: #ece02239fc899f53 over 598 blocks
 event sfx CriticalHit
--- checkpoint 717 at frame 4594: #2babb0f894807b22 over 606 blocks
+-- checkpoint 717 at frame 4594: #90622bf0999a00fd over 606 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
@@ -136396,7 +136396,7 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event RunEndedRequested()
--- checkpoint 718 at frame 4604: #5c2d3f1b851764c1 over 640 blocks
+-- checkpoint 718 at frame 4604: #cc1dee876b132f3a over 640 blocks
 == checkpoint 719 at frame 4605: the Scrapyard Sovereign, command phase 3: pulse over
 resource ShaderMaterial#d03521f313aff66d
   shader = Shader#01a7e02f36b1121a

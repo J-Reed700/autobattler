@@ -3,15 +3,16 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Spatial;
 
 /// <summary>
-/// One A* search from a start toward getting within range of a goal, used once. Open hexes are taken lowest
-/// estimated total first, then lowest remaining estimate, then by row and column, so equal paths always resolve the
-/// same way and simulations never drift.
+/// One A* search from a start toward getting within range of a single- or multi-hex goal, used once. Open hexes are
+/// taken lowest estimated total first, then lowest remaining estimate, then by row and column, so equal paths always
+/// resolve the same way and simulations never drift.
 /// </summary>
 internal sealed class HexPathSearch
 {
     private readonly IHexGridReadOnly _grid;
     private readonly HexCoord _start;
-    private readonly HexCoord _goal;
+    private readonly HexCoord _goalAnchor;
+    private readonly UnitFootprint _goalFootprint;
     private readonly int _desiredRange;
     private readonly PriorityQueue<HexCoord, (int F, int H, int R, int Q)> _open = new();
     private readonly Dictionary<HexCoord, HexCoord> _cameFrom = [];
@@ -20,29 +21,37 @@ internal sealed class HexPathSearch
     private HexCoord? _bestReached;
     private int _bestReachedDistance;
 
-    private HexPathSearch(IHexGridReadOnly grid, HexCoord start, HexCoord goal, int desiredRange)
+    private HexPathSearch(IHexGridReadOnly grid, HexCoord start, HexCoord goalAnchor, UnitFootprint goalFootprint, int desiredRange)
     {
         _grid = grid;
         _start = start;
-        _goal = goal;
+        _goalAnchor = goalAnchor;
+        _goalFootprint = goalFootprint;
         _desiredRange = desiredRange;
-        _bestReachedDistance = start.DistanceTo(goal);
+        _bestReachedDistance = DistanceToGoal(start);
     }
 
     /// <summary>
     /// The first step of the cheapest path from <paramref name="start"/> to a hex within <paramref name="desiredRange"/>
-    /// of <paramref name="goal"/>, or toward the closest hex the search reached when no such hex can be reached; null
-    /// when the search reached no hex closer than the start.
+    /// of <paramref name="goalFootprint"/> anchored at <paramref name="goalAnchor"/>, or toward the closest hex the
+    /// search reached when no such hex can be reached; null when the search reached no hex closer than the start.
     /// </summary>
-    public static HexCoord? FirstStep(IHexGridReadOnly grid, HexCoord start, HexCoord goal, int desiredRange) =>
-        new HexPathSearch(grid, start, goal, desiredRange).Run();
+    public static HexCoord? FirstStep(
+        IHexGridReadOnly grid,
+        HexCoord start,
+        HexCoord goalAnchor,
+        UnitFootprint goalFootprint,
+        int desiredRange) =>
+        new HexPathSearch(grid, start, goalAnchor, goalFootprint, desiredRange).Run();
+
+    private int DistanceToGoal(HexCoord hex) => UnitFootprints.DistanceToHex(_goalFootprint, _goalAnchor, hex);
 
     private HexCoord? Run()
     {
         Open(_start, 0);
         while (TryCloseNext(out HexCoord current))
         {
-            int distanceToGoal = current.DistanceTo(_goal);
+            int distanceToGoal = DistanceToGoal(current);
             if (current != _start && distanceToGoal <= _desiredRange)
             {
                 return FirstStepTo(current);
@@ -58,7 +67,7 @@ internal sealed class HexPathSearch
     private void Open(HexCoord hex, int g)
     {
         _gScore[hex] = g;
-        int h = Math.Max(0, hex.DistanceTo(_goal) - _desiredRange);
+        int h = Math.Max(0, DistanceToGoal(hex) - _desiredRange);
         _open.Enqueue(hex, (g + h, h, hex.R, hex.Q));
     }
 

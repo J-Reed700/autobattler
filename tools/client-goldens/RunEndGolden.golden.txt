@@ -1146,7 +1146,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 14
-  text = "Expedition signal lost in Act 2 of 3. Telemetry archive sealed."
+  text = "Expedition signal lost in Act 2 of 4. Telemetry archive sealed."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -1475,7 +1475,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "2 / 3"
+  text = "2 / 4"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ PanelContainer visible
   position = (273.0000, 0.0000)
@@ -2163,7 +2163,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[9
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 3 at frame 4: #aabd6b74ba47e980 over 132 blocks
+-- checkpoint 3 at frame 4: #98767a16f2150575 over 132 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the archive
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -2205,7 +2205,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #f6e742eb417262bf over 132 blocks
+-- checkpoint 5 at frame 6: #5ff1c981f4c83d9e over 132 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the archive leaves alone
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -2247,7 +2247,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #1b15ac5e4f42f38f over 132 blocks
+-- checkpoint 7 at frame 8: #e4026018b7005622 over 132 blocks
 event PlayAgainRequested()
 == checkpoint 8 at frame 9: NEW EXPEDITION: a new run begins, the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2343,7 +2343,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #ef987c9f5e08c609 over 132 blocks
+-- checkpoint 10 at frame 11: #f25fd839b2f43d9f over 132 blocks
 event ReturnToTitleRequested()
 == checkpoint 11 at frame 12: RETURN TO TITLE: the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2681,7 +2681,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = "Commander fell during Act 2 of 3. Telemetry archive sealed."
+  text = "Commander fell during Act 2 of 4. Telemetry archive sealed."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3171,7 +3171,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 14
-  text = "Expedition signal lost in Act 1 of 3. Telemetry archive sealed."
+  text = "Expedition signal lost in Act 1 of 4. Telemetry archive sealed."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
@@ -3288,7 +3288,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "1 / 3"
+  text = "1 / 4"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 18.0000)
@@ -3383,7 +3383,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 14
-  text = "Expedition signal lost in Act 3 of 3. Telemetry archive sealed."
+  text = "Expedition signal lost in Act 3 of 4. Telemetry archive sealed."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
@@ -3500,7 +3500,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "3 / 3"
+  text = "3 / 4"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 18.0000)
@@ -3619,7 +3619,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 14
-  text = "Expedition signal lost in Act 2 of 3. Telemetry archive sealed."
+  text = "Expedition signal lost in Act 2 of 4. Telemetry archive sealed."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ PanelContainer visible
@@ -3708,7 +3708,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "2 / 3"
+  text = "2 / 4"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 18.0000)
@@ -4518,7 +4518,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 14
-  text = "Act 3 of 3 cleared. The Singularity Citadel core falls silent beneath your command."
+  text = "Act 4 of 4 cleared. The Singularity Citadel core falls silent beneath your command."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
@@ -4599,7 +4599,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 18
-  text = "3,104"
+  text = "3,534"
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~ HBoxContainer visible
   position = (283.0000, 0.0000)
@@ -4696,7 +4696,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "3 / 3"
+  text = "4 / 4"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 18.0000)
@@ -4706,7 +4706,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "36"
+  text = "48"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 430.0000)
@@ -4775,7 +4775,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[370] #9510700519d0478c
+  text = text[370] #0acdb5f8207a872e
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4796,7 +4796,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Active Depth Modifiers: Standard campaign rules across Acts 1–3."
+  text = "Active Depth Modifiers: Standard campaign rules across Acts 1–4."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4953,7 +4953,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[9
   layout_mode = 2
   theme_override_constants/separation = 14
   alignment = 1
--- checkpoint 24 at frame 25: #6685461b0dce2766 over 148 blocks
+-- checkpoint 24 at frame 25: #ed594908a30613dc over 148 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1033.0000, 612.0000)
 == checkpoint 25 at frame 26: EQUIP ON HERO: the trophy worn
@@ -5039,7 +5039,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 26 at frame 27: #d3b1a8c31c866c8c over 148 blocks
+-- checkpoint 26 at frame 27: #5a15d5f20be0e43b over 148 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1033.0000, 612.0000)
 == checkpoint 27 at frame 28: EQUIPPED: the trophy taken off
@@ -5179,19 +5179,6 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
 == checkpoint 29 at frame 30: made: the run won at Breach Depth 3, no trophy
-resource StyleBoxFlat#00b5f9c42cf13fa1
-  bg_color = rgba(0.1117, 0.1056, 0.0984, 0.8820)
-  border_width_left = 2
-  border_width_top = 1
-  border_width_right = 1
-  border_width_bottom = 1
-  border_color = rgba(0.4164, 0.3791, 0.3156, 0.8500)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
-  corner_detail = 4
-  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
   size = (1520.0000, 900.0000)
@@ -5308,6 +5295,37 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2
   theme_override_font_sizes/font_size = 11
   text = "AEGIS DIRECTORATE  ·  HP 49/98  ·  D3 VOLATILE ECONOMY  ·  1 ELITES SLAIN"
   autowrap_mode = 3
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ PanelContainer visible
+  position = (0.0000, 209.0000)
+  size = (806.0000, 67.0000)
+  minimum_size = (575.0000, 67.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#e88f6a148b54ab13
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (804.0000, 65.0000)
+  minimum_size = (573.0000, 65.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/margin_left = 14
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 8
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ VBoxContainer visible
+  position = (14.0000, 8.0000)
+  size = (776.0000, 49.0000)
+  minimum_size = (545.0000, 49.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 6
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (776.0000, 24.0000)
+  minimum_size = (545.0000, 24.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (136.0000, 0.0000)
   size = (54.0000, 24.0000)
@@ -5316,7 +5334,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 18
-  text = "4,656"
+  text = "5,301"
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~ Label visible
   position = (200.0000, 4.0000)
@@ -5328,23 +5346,41 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   theme_override_font_sizes/font_size = 11
   text = "×1.50 DEPTH"
   vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~ HBoxContainer visible
+  position = (283.0000, 0.0000)
+  size = (493.0000, 24.0000)
+  minimum_size = (262.0000, 20.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 6
+  alignment = 2
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~ PanelContainer visible
-  position = (238.0000, 2.0000)
-  size = (142.0000, 20.0000)
-  minimum_size = (142.0000, 20.0000)
+  position = (231.0000, 2.0000)
+  size = (149.0000, 20.0000)
+  minimum_size = (149.0000, 20.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#00b5f9c42cf13fa1
+  theme_override_styles/panel = StyleBoxFlat#c4b942e7abbf5f11
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (146.0000, 18.0000)
+  minimum_size = (146.0000, 18.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 7
+  theme_override_constants/margin_top = 2
+  theme_override_constants/margin_right = 7
+  theme_override_constants/margin_bottom = 2
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (125.0000, 14.0000)
-  minimum_size = (125.0000, 14.0000)
+  size = (132.0000, 14.0000)
+  minimum_size = (132.0000, 14.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9123, 0.8314, 0.6897, 1.0000)
+  theme_override_colors/font_color = rgba(0.9663, 0.8836, 0.6177, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "S · ASTRAL PARAGON"
+  text = "S+ · APEX SOVEREIGN"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
@@ -5364,7 +5400,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[371] #ff87a5252291649e
+  text = text[371] #ea100b4793aa0ce2
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5560,7 +5596,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 14
-  text = "Expedition signal lost in Act 2 of 3. Telemetry archive sealed."
+  text = "Expedition signal lost in Act 2 of 4. Telemetry archive sealed."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
@@ -5718,7 +5754,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "2 / 3"
+  text = "2 / 4"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 18.0000)
@@ -5848,7 +5884,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[9
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~
--- checkpoint 31 at frame 32: #fc81d593c2282a19 over 132 blocks
+-- checkpoint 31 at frame 32: #f9d69f78608f12b9 over 132 blocks
 event OpenLeaderboardRequested(run-0000000000000007-vaelis-c3000000000040008000000000000001)
 == checkpoint 32 at frame 33: LEADERBOARD: asks GameApp to open the Breach Leaderboard on this run
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible

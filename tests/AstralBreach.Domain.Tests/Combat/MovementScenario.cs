@@ -17,7 +17,7 @@ internal sealed class MovementScenario
     /// </summary>
     public PositionedUnit Place(Unit unit, HexCoord position)
     {
-        Assert.True(_grid.TryPlace(unit.Id, position));
+        Assert.True(_grid.TryPlace(unit.Id, position, UnitFootprint.Single));
         return new PositionedUnit(unit, position);
     }
 

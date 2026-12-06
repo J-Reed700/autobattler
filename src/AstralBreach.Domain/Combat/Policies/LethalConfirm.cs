@@ -8,7 +8,7 @@ internal static class LethalConfirm
     public static bool CanKillWithBasicAttack(PositionedUnit actor, PositionedUnit target)
     {
         int attack = actor.Unit.EffectiveAttack;
-        if (attack <= 0 || actor.Pos.DistanceTo(target.Pos) > actor.Unit.Stats.Range)
+        if (attack <= 0 || actor.DistanceTo(target) > actor.Unit.Stats.Range)
         {
             return false;
         }

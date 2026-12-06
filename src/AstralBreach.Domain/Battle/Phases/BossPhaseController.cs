@@ -115,27 +115,27 @@ internal sealed class BossPhaseController(
             return null;
         }
 
-        HexCoord bossPos = roster.PositionOfPlaced(boss);
+        var positionedBoss = new PositionedUnit(boss, roster.PositionOfPlaced(boss));
         return order switch
         {
             BossSquadOrder.None => null,
-            BossSquadOrder.FocusAggressor => ResolveAggressor(boss, bossPos, foes, aggressor),
-            BossSquadOrder.FocusWeakest => ResolveWeakest(bossPos, foes),
+            BossSquadOrder.FocusAggressor => ResolveAggressor(positionedBoss, foes, aggressor),
+            BossSquadOrder.FocusWeakest => ResolveWeakest(positionedBoss, foes),
             BossSquadOrder.FocusCaster => ResolveCaster(foes),
             _ => throw new ArgumentOutOfRangeException(nameof(order), order, "Unhandled boss squad order.")
         };
     }
 
-    private Unit? ResolveAggressor(Unit boss, HexCoord bossPos, IReadOnlyList<PositionedUnit> foes, Unit? aggressor)
+    private Unit? ResolveAggressor(PositionedUnit boss, IReadOnlyList<PositionedUnit> foes, Unit? aggressor)
     {
-        Faction foeFaction = boss.Faction.Opposing();
+        Faction foeFaction = boss.Unit.Faction.Opposing();
         if (aggressor is { IsAlive: true, IsCommander: false } && aggressor.Faction == foeFaction)
         {
             return aggressor;
         }
 
         List<Unit> nonCommanders = foes.Select(f => f.Unit).Where(u => !u.IsCommander).ToList();
-        if (threat.HighestThreatOpponentOf(boss.Id, nonCommanders) is { } topId)
+        if (threat.HighestThreatOpponentOf(boss.Unit.Id, nonCommanders) is { } topId)
         {
             return roster.Get(topId);
         }
@@ -146,16 +146,16 @@ internal sealed class BossPhaseController(
         }
 
         return CommanderScreening.Filter(actor: null, foes)
-            .OrderBy(f => f.Pos.DistanceTo(bossPos))
+            .OrderBy(f => f.DistanceTo(boss))
             .ThenBy(f => f.Unit.Id)
             .First()
             .Unit;
     }
 
-    private static Unit ResolveWeakest(HexCoord bossPos, IReadOnlyList<PositionedUnit> foes) =>
+    private static Unit ResolveWeakest(PositionedUnit boss, IReadOnlyList<PositionedUnit> foes) =>
         CommanderScreening.Filter(actor: null, foes)
             .OrderBy(f => f.Unit.CurrentHp)
-            .ThenBy(f => f.Pos.DistanceTo(bossPos))
+            .ThenBy(f => f.DistanceTo(boss))
             .ThenBy(f => f.Unit.Id)
             .First()
             .Unit;

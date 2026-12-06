@@ -16,7 +16,7 @@ public sealed class RelicAndProfileDefaultsTests
     [Fact]
     public void AUnitProfileHasATraitOnlyWhenItListsIt()
     {
-        var profile = new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, [UnitTrait.Chrono]);
+        var profile = new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, [UnitTrait.Chrono], Footprint: UnitFootprint.Single);
 
         Assert.True(profile.HasTrait(UnitTrait.Chrono));
         Assert.False(profile.HasTrait(UnitTrait.Reaper));

@@ -103,16 +103,23 @@ internal sealed class BattleStage
     /// <summary>The draft button of the offered card, which the spoils lay out in offer order.</summary>
     public Button DraftButton(string cardId)
     {
-        BattleRewardSnapshot reward = Run.GetSnapshot().PhaseState.PendingReward
-            ?? throw new InvalidOperationException("The run has no spoils to draft from.");
+        BattleRewardSnapshot reward = PendingReward();
         int index = reward.CardChoices.ToList().FindIndex(choice => choice.CardDefId == new CardDefId(cardId));
         if (index < 0)
         {
-            throw new InvalidOperationException($"The spoils offer no {cardId}.");
+            string offered = string.Join(", ", reward.CardChoices.Select(choice => choice.CardDefId.Value));
+            throw new InvalidOperationException($"The spoils offer no {cardId} (offered: {offered}).");
         }
 
-        return BattleInput.Shown(Screen).OfType<Button>().Where(button => button.Text == "ADD TO DECK").ElementAt(index);
+        return DraftButtonAt(index);
     }
+
+    /// <summary>The draft button of the <paramref name="index"/>th offered card.</summary>
+    public Button DraftButtonAt(int index) =>
+        BattleInput.Shown(Screen).OfType<Button>().Where(button => button.Text == "ADD TO DECK").ElementAt(index);
+
+    private BattleRewardSnapshot PendingReward() =>
+        Run.GetSnapshot().PhaseState.PendingReward ?? throw new InvalidOperationException("The run has no spoils to draft from.");
 
     /// <summary>
     /// The column of the card offered <paramref name="index"/>th, drafted or not. Only a pointer on the column itself,

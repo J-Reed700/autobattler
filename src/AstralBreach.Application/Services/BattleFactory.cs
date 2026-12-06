@@ -30,17 +30,20 @@ public sealed class BattleFactory
     }
 
     /// <summary>
-    /// The board every battle is fought on, laid out from the grid each battle is built on, so a client can lay out
-    /// its scene before a battle exists.
+    /// The standard board layout, built once so a client can lay out its default scene before a battle exists.
     /// </summary>
-    public static BattleBoardSnapshot Board { get; } = BattleBoardSnapshot.Of(CreateGrid());
+    public static BattleBoardSnapshot Board { get; } = BoardFor(BattlefieldLayout.Standard7x6);
+
+    /// <summary>The board snapshot for <paramref name="layout"/>.</summary>
+    public static BattleBoardSnapshot BoardFor(BattlefieldLayout layout) => BattleBoardSnapshot.Of(CreateGrid(layout));
 
     public BattleSession CreateBattle(BattleSetupConfig config)
     {
         ArgumentNullException.ThrowIfNull(config);
 
         var rng = new DeterministicRng(config.Seed);
-        BattlefieldGrid grid = CreateGrid();
+        BattleSetup setup = CreateSetup(config);
+        BattlefieldGrid grid = CreateGrid(setup.Encounter.BoardLayout);
         var pathfinder = new AStarHexPathfinder();
         var eventBus = new SynchronousDomainEventBus();
         // Registered before the aggregate exists so the setup events its constructor flushes are recorded too.
@@ -50,7 +53,7 @@ public sealed class BattleFactory
 
         var battle = new BattleAggregate(
             new BattleServices(grid, new DeckAggregate(BuildCardInstances(config.Deck), rng), eventBus, rng, effectExecutor, CreateStatusHandlers()),
-            CreateSetup(config));
+            setup);
 
         var targetingResolver = new TargetingPolicyResolver();
         IBattleModeController modeController = CreateModeController(config, effectExecutor, targetingResolver, pathfinder);
@@ -59,7 +62,7 @@ public sealed class BattleFactory
         return new BattleSession(battle, modeController, snapshotBuilder, eventRecorder);
     }
 
-    private static BattlefieldGrid CreateGrid() => new();
+    private static BattlefieldGrid CreateGrid(BattlefieldLayout layout) => new(layout);
 
     private BattleSetup CreateSetup(BattleSetupConfig config)
     {

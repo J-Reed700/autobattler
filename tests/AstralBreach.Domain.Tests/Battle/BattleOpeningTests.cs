@@ -18,7 +18,7 @@ public sealed class BattleOpeningTests
     public void ABattleCannotOpenWhenTheCommandersHexIsTaken()
     {
         var builder = new BattleBuilder();
-        builder.Grid.TryPlace(new UnitId(999), CommanderStart);
+        builder.Grid.TryPlace(new UnitId(999), CommanderStart, UnitFootprint.Single);
 
         InvalidOperationException refusal = Assert.Throws<InvalidOperationException>(builder.Build);
 
@@ -44,8 +44,8 @@ public sealed class BattleOpeningTests
     public void AnOpeningEnemyWhoseHexIsTakenArrivesOnTheNearestOpenHex()
     {
         var expected = new BattlefieldGrid();
-        expected.TryPlace(new UnitId(1), CommanderStart);
-        expected.TryPlace(new UnitId(2), EnemyHex);
+        expected.TryPlace(new UnitId(1), CommanderStart, UnitFootprint.Single);
+        expected.TryPlace(new UnitId(2), EnemyHex, UnitFootprint.Single);
 
         BattleAggregate battle = new BattleBuilder()
             .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2))

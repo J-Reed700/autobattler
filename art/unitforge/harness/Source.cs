@@ -10,6 +10,9 @@ public sealed record Source(Func<float, List<MeshTri>> Pose, Func<float, List<Pl
     /// <summary>Optional authored tier when parsed from a <c>u:</c> spec.</summary>
     public Tier UnitTier { get; init; }
 
+    /// <summary>Native token canvas width and height in pixels (256 by default; 512 for Colossal bosses).</summary>
+    public int TokenSize { get; init; } = TokenFraming.Size;
+
     /// <summary>"u:design:clip:phase" for an authored build, otherwise a MeshSpec string.</summary>
     public static Source Parse(string spec)
     {
@@ -24,6 +27,7 @@ public sealed record Source(Func<float, List<MeshTri>> Pose, Func<float, List<Pl
             {
                 UnitId = idParts[0],
                 UnitTier = tier,
+                TokenSize = build.TokenSize,
             };
         }
         var ms = MeshSpec.Parse(spec);

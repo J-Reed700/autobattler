@@ -74,15 +74,25 @@ internal static class RunEndMapper
         string eyebrow = string.Create(
             CultureInfo.InvariantCulture,
             $"{run.Commander.Definition.Name.ToUpperInvariant()}  ·  {BreachDepthText.Badge(run.Settings.BreachDepth)}  ·  {BattleModeText.NameCaps(run.Settings.Mode)}  ·  SEED {run.Settings.Seed}");
-        string subtitle = victory
+        bool mythicVictory = victory && run.Progress.IsMythicVictory;
+        string title = mythicVictory
+            ? "MYTHIC BREACH CONQUERED"
+            : victory
+                ? "BREACH CONQUERED"
+                : "EXPEDITION TERMINATED";
+        string subtitle = mythicVictory
             ? string.Create(
                 CultureInfo.InvariantCulture,
-                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command.")
-            : string.Create(
-                CultureInfo.InvariantCulture,
-                $"Expedition signal lost in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}. Telemetry archive sealed.");
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Mythic Colossal Sovereign lies shattered within the Breach.")
+            : victory
+                ? string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command.")
+                : string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"Expedition signal lost in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}. Telemetry archive sealed.");
 
-        return new RunEndOutcomeModel(accent, eyebrow, victory ? "BREACH CONQUERED" : "EXPEDITION TERMINATED", subtitle);
+        return new RunEndOutcomeModel(accent, eyebrow, title, subtitle);
     }
 
     private static RunEndCommanderModel Commander(RunSnapshot run, BreachDepthModifiers depth)

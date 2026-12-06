@@ -15,4 +15,8 @@ public sealed record ActTransitionState(
     ActTransitionAwards Awards,
     IReadOnlyList<RelicDefId> RelicChoices,
     RelicDefId? ClaimedRelicId,
-    CosmeticDefId? CosmeticReward);
+    CosmeticDefId? CosmeticReward)
+{
+    /// <summary>Whether the player may extract here for a standard victory instead of descending into <see cref="NextActNumber"/>.</summary>
+    public bool CanExtract => RunActs.AllowsExtractionAfterBoss(CompletedActNumber);
+}

@@ -255,18 +255,36 @@ public static class UnitForgeApi
     public static PixelCanvas ComposeWideStrip(PixelCanvas sprite, Rgb backdrop, Rgb energy)
     {
         ArgumentNullException.ThrowIfNull(sprite);
+        PixelCanvas fitted = sprite.Width > TokenFraming.Size ? DownsampleForStrip(sprite, TokenFraming.Size) : sprite;
         PixelCanvas strip = PortraitComposer.Compose(new PixelCanvas(StripWidth, StripHeight), backdrop, energy);
-        SilhouetteBbox bbox = ComputeSilhouetteBbox(sprite);
+        SilhouetteBbox bbox = ComputeSilhouetteBbox(fitted);
         if (bbox.Width > 0 && bbox.Height > 0)
         {
             int centerX = bbox.X + (bbox.Width / 2);
             int dstX = (StripWidth / 2) - centerX;
             int idealTop = bbox.Height <= StripHeight - 8 ? (StripHeight - bbox.Height) / 2 : 8;
             int dstY = idealTop - bbox.Y;
-            strip.Blit(sprite, dstX, dstY);
+            strip.Blit(fitted, dstX, dstY);
         }
 
         return strip;
+    }
+
+    private static PixelCanvas DownsampleForStrip(PixelCanvas sprite, int targetSize)
+    {
+        int step = Math.Max(1, sprite.Width / targetSize);
+        int w = sprite.Width / step;
+        int h = sprite.Height / step;
+        var scaled = new PixelCanvas(w, h);
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                scaled[x, y] = sprite[x * step, y * step];
+            }
+        }
+
+        return scaled;
     }
 
     private static (TierRender Render, Source Src) RenderPackTier(

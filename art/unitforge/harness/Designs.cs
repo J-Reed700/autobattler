@@ -161,6 +161,20 @@ public static partial class Designs
         ["enemy_scrap_golem"] = EnemyScrapGolem,
         ["enemy_rift_phantom"] = EnemyRiftPhantom,
         ["enemy_eclipse_penumbra_sentinel"] = EclipsePenumbraSentinel,
+        ["boss_sol_maw"] = BossSolMaw,
+        ["boss_malakor"] = BossMalakor,
+        ["boss_charybdis"] = BossCharybdis,
+        ["mythic_clutch_egg"] = MythicClutchEgg,
+        ["mythic_ember_whelp"] = MythicEmberWhelp,
+        ["mythic_dragonspawn"] = MythicDragonspawn,
+        ["mythic_wyrmkin"] = MythicWyrmkin,
+        ["mythic_risen_ghoul"] = MythicRisenGhoul,
+        ["mythic_ritual_acolyte"] = MythicRitualAcolyte,
+        ["mythic_blight_cultist"] = MythicBlightCultist,
+        ["mythic_flesh_abomination"] = MythicFleshAbomination,
+        ["mythic_abyssal_tendril"] = MythicAbyssalTendril,
+        ["mythic_tide_spawn"] = MythicTideSpawn,
+        ["mythic_deep_caller"] = MythicDeepCaller,
     }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>A design by name, optionally escalated ("rift_hound", "rift_hound@elite", "rift_hound@champion").</summary>
