@@ -1920,15 +1920,15 @@ resource StyleBoxFlat#0dc279ab8768df9c
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#802309720d942751
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #df816bdae1f3e56c}
-resource Image#3c97b8a836a08c3e
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #f58c05cec2aa0b04}
-resource ImageTexture#7c2a1526b773d4e5
-  image = Image#3c97b8a836a08c3e
-resource ImageTexture#5ac3e8e98ba4d437
-  image = Image#802309720d942751
-  metadata/pixelforge_strip = ImageTexture#7c2a1526b773d4e5
+resource Image#2908964e59f83534
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #4468c6e6b1610025}
+resource Image#52a5bcc4e91139a9
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #14398301a3c391b9}
+resource ImageTexture#a1858fc801a0faf8
+  image = Image#52a5bcc4e91139a9
+resource ImageTexture#f703345e2e1ccf96
+  image = Image#2908964e59f83534
+  metadata/pixelforge_strip = ImageTexture#a1858fc801a0faf8
 resource StyleBoxFlat#e8f36f1604436110
   bg_color = rgba(0.0708, 0.0806, 0.1009, 0.8820)
   border_width_left = 2
@@ -1977,15 +1977,15 @@ resource StyleBoxFlat#3e8447eb475576d4
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#ecd93cac4ab4c0ac
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #85523627233d482c}
-resource Image#a38317cb8cde85f7
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #0fd9926536b0a984}
-resource ImageTexture#fb57b74029a2fd67
-  image = Image#a38317cb8cde85f7
-resource ImageTexture#3614ff89c0c4bf26
-  image = Image#ecd93cac4ab4c0ac
-  metadata/pixelforge_strip = ImageTexture#fb57b74029a2fd67
+resource Image#d224ad6f650f6101
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6facb3dec04d4510}
+resource Image#1fc9f500feb6a133
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a23c639d46328a2e}
+resource ImageTexture#0d3438f0b5d146e3
+  image = Image#1fc9f500feb6a133
+resource ImageTexture#0e64213d6f810f0f
+  image = Image#d224ad6f650f6101
+  metadata/pixelforge_strip = ImageTexture#0d3438f0b5d146e3
 resource StyleBoxFlat#43b41aae1461663b
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 1
@@ -2043,15 +2043,15 @@ resource StyleBoxFlat#e199be2e50cb5495
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#384656c5c8ff807c
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8ee287cbd112de16}
-resource Image#2c971d71251da773
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #83272ef7d3a60836}
-resource ImageTexture#bc147f1954d7176c
-  image = Image#2c971d71251da773
-resource ImageTexture#dd8bd3891db8bdad
-  image = Image#384656c5c8ff807c
-  metadata/pixelforge_strip = ImageTexture#bc147f1954d7176c
+resource Image#199ff18e23fcacbf
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #db8287c40a21aa8d}
+resource Image#1aa9e3992af22162
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #2f403fef6cdebddf}
+resource ImageTexture#32c6f795b377a047
+  image = Image#1aa9e3992af22162
+resource ImageTexture#3aa9bc498a71b161
+  image = Image#199ff18e23fcacbf
+  metadata/pixelforge_strip = ImageTexture#32c6f795b377a047
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (1158.0000, 688.0000)
@@ -2391,7 +2391,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -2769,7 +2769,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#3614ff89c0c4bf26
+  texture = ImageTexture#0e64213d6f810f0f
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -3336,7 +3336,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -3521,7 +3521,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~
--- checkpoint 4 at frame 5: #3bdeff041dbbe849 over 218 blocks
+-- checkpoint 4 at frame 5: #43015051027b554b over 218 blocks
 == checkpoint 5 at frame 6: empty records and matrix tab
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
@@ -8431,7 +8431,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -8637,7 +8637,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -10499,7 +10499,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[2]~
--- checkpoint 11 at frame 12: #176fbe95aea8eb58 over 372 blocks
+-- checkpoint 11 at frame 12: #8261559fb523dc8e over 372 blocks
 == checkpoint 12 at frame 13: inspected #1 vaelis run dossier
 resource StyleBoxFlat#e6b457f673d95fa5
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -12897,7 +12897,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "LOAD SEED 5005 ON TITLE"
--- checkpoint 13 at frame 14: #24538cb6d5c73560 over 407 blocks
+-- checkpoint 13 at frame 14: #3123e63eeae165c4 over 407 blocks
 == checkpoint 14 at frame 15: filtered by commander Selene
 resource StyleBoxFlat#cef48edbf4721ca9
   content_margin_left = 14.0000
@@ -15632,7 +15632,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -15838,7 +15838,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -15949,7 +15949,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "INSPECT"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 17 at frame 18: #f438f4fb33d3af0b over 372 blocks
+-- checkpoint 17 at frame 18: #d2c6e8ec9b2b4e15 over 372 blocks
 == checkpoint 18 at frame 19: filtered to Real-Time Blitz
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -16771,7 +16771,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -18596,7 +18596,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[7]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[8]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[9]~
--- checkpoint 19 at frame 20: #47a913b5341314e8 over 368 blocks
+-- checkpoint 19 at frame 20: #187d414f13757c25 over 368 blocks
 == checkpoint 20 at frame 21: filtered to Victories
 resource StyleBoxFlat#92bbb2bedb1004e0
   content_margin_left = 14.0000
@@ -18670,7 +18670,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#6d9b349f1af0aba6
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "VICTORIES"
--- checkpoint 21 at frame 22: #b96234f1c20e468c over 368 blocks
+-- checkpoint 21 at frame 22: #4918719ffcb4ada1 over 368 blocks
 == checkpoint 22 at frame 23: filtered to Breach Depth 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[8]~ Button visible
   position = (534.0000, 0.0000)
@@ -19193,7 +19193,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -19399,7 +19399,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -19510,7 +19510,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "INSPECT"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 25 at frame 26: #d993a3bc99e189c8 over 407 blocks
+-- checkpoint 25 at frame 26: #ab06cbf8959cb63f over 407 blocks
 == checkpoint 26 at frame 27: sorted by remaining hull percentage
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -19550,7 +19550,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#bebdb932ced7f824
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "HULL %"
--- checkpoint 27 at frame 28: #e1a10f3caf08c653 over 407 blocks
+-- checkpoint 27 at frame 28: #2c9d20917c91fd44 over 407 blocks
 == checkpoint 28 at frame 29: sorted by completion time
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[4]~ Button visible
   position = (293.0000, 0.0000)
@@ -19590,7 +19590,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#bebdb932ced7f824
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "RECENT"
--- checkpoint 29 at frame 30: #32071b47583eed6f over 407 blocks
+-- checkpoint 29 at frame 30: #0d75420137220534 over 407 blocks
 == checkpoint 30 at frame 31: restored score sort
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -19630,7 +19630,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "RECENT"
--- checkpoint 31 at frame 32: #611626f409c246f2 over 407 blocks
+-- checkpoint 31 at frame 32: #468e6263a2ad4c17 over 407 blocks
 == checkpoint 32 at frame 33: commanders standings tab
 resource StyleBoxFlat#eef8edae1a4c2b33
   bg_color = rgba(0.1055, 0.0981, 0.0890, 0.8820)
@@ -20748,7 +20748,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -20938,7 +20938,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -21127,7 +21127,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#3614ff89c0c4bf26
+  texture = ImageTexture#0e64213d6f810f0f
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -21780,7 +21780,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[2]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[12]~
--- checkpoint 33 at frame 34: #0f99203627168b39 over 218 blocks
+-- checkpoint 33 at frame 34: #b0386aaf307cf87b over 218 blocks
 == checkpoint 34 at frame 35: sorted commanders by win rate
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (112.0000, 0.0000)
@@ -21820,7 +21820,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "WIN RATE"
--- checkpoint 35 at frame 36: #adc2d997d313eb4e over 218 blocks
+-- checkpoint 35 at frame 36: #4f1e13ea3d7f4e14 over 218 blocks
 == checkpoint 36 at frame 37: jumped from Vexia standing card to filtered rankings
 resource StyleBoxFlat#0ab51402eb2f1b6b
   content_margin_left = 14.0000
@@ -23015,7 +23015,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -23198,7 +23198,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -24715,7 +24715,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[4]~
--- checkpoint 37 at frame 38: #7df7aac18f0e0acc over 292 blocks
+-- checkpoint 37 at frame 38: #dbcd57c5fa6e6b00 over 292 blocks
 == checkpoint 38 at frame 39: cleared commander filter
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -25289,7 +25289,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -25495,7 +25495,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -25606,7 +25606,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "VIEWING"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 39 at frame 40: #1c030f36ff61ed4b over 351 blocks
+-- checkpoint 39 at frame 40: #2544a85a29e57d58 over 351 blocks
 == checkpoint 40 at frame 41: records, conquest matrix, grade distribution, mode split
 resource StyleBoxFlat#3420488bc83ed6b2
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -29802,7 +29802,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -30008,7 +30008,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -32268,7 +32268,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~
--- checkpoint 43 at frame 44: #bc11a09614f3637d over 407 blocks
+-- checkpoint 43 at frame 44: #6b6ecdb9a292aa2f over 407 blocks
 == checkpoint 44 at frame 45: chronological recent history and scoring rubric
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -36195,7 +36195,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -36401,7 +36401,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
@@ -36584,7 +36584,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -38293,29 +38293,29 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[2]~
--- checkpoint 47 at frame 48: #c8b8e6a5332aff16 over 370 blocks
+-- checkpoint 47 at frame 48: #412d715e7b19cd7e over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 48 at frame 49: #c0efa0c84d6c2347 over 370 blocks
+-- checkpoint 48 at frame 49: #f78ae8814a3ed73b over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 49 at frame 50: #afc95a3e28a490e3 over 370 blocks
+-- checkpoint 49 at frame 50: #786aadb66c4ee06e over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 50 at frame 51: #6798238d79b3cb83 over 370 blocks
+-- checkpoint 50 at frame 51: #a078999d4f87088d over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 51 at frame 52: #ff352cd28a76fb9c over 370 blocks
+-- checkpoint 51 at frame 52: #bd0371a6c54c708b over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 52 at frame 53: #ce5b3f815dab193c over 370 blocks
+-- checkpoint 52 at frame 53: #c9a3b0f8b4b4cdc1 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 53 at frame 54: #0ecac4b7f8a6e788 over 370 blocks
+-- checkpoint 53 at frame 54: #022b7dfabcb994e3 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 54 at frame 55: #63244d3a2cb9e6bf over 370 blocks
+-- checkpoint 54 at frame 55: #a8551b226f16fc84 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 55 at frame 56: #547bebb645d459a7 over 370 blocks
+-- checkpoint 55 at frame 56: #82d2a26d84d30800 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 56 at frame 57: #a6b8c1a2a61bdcf2 over 370 blocks
+-- checkpoint 56 at frame 57: #6d0bff4b03e06947 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 57 at frame 58: #0133dc1c0150c48f over 370 blocks
+-- checkpoint 57 at frame 58: #043777fbf4ec73a2 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 58 at frame 59: #fd77aa7f34748112 over 370 blocks
+-- checkpoint 58 at frame 59: #73b1c22193230b19 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
 == checkpoint 59 at frame 60: scrolled into view for: loaded selected run seed onto title screen
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~ ScrollContainer visible
@@ -38337,7 +38337,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_constants/margin_top = 12
   theme_override_constants/margin_right = 14
   theme_override_constants/margin_bottom = 12
--- checkpoint 60 at frame 61: #a210161d5dbc83c3 over 370 blocks
+-- checkpoint 60 at frame 61: #b2415bfcad681ebb over 370 blocks
 event ReplaySeedRequested(kaelen, RealtimeBlitz, 2002, 2)
 == checkpoint 61 at frame 62: loaded selected run seed onto title screen
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverlay) hidden
@@ -40964,7 +40964,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "LOAD SEED 5005 ON TITLE"
 event CloseRequested()
--- checkpoint 63 at frame 64: #2d9ce656aa75cb0c over 407 blocks
+-- checkpoint 63 at frame 64: #8171f4c6678c445f over 407 blocks
 event unhandled input: "Escape"
 == checkpoint 64 at frame 65: closed leaderboard via Escape
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverlay) hidden
@@ -40975,6 +40975,6 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverla
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 event unhandled input: "Escape"
--- checkpoint 65 at frame 66: #2d9ce656aa75cb0c over 407 blocks
+-- checkpoint 65 at frame 66: #8171f4c6678c445f over 407 blocks
 event unhandled input: "Escape"
 == checkpoint 66 at frame 67: Escape after closing falls through to unhandled sentinel

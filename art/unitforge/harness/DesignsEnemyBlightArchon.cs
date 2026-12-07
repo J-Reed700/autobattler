@@ -47,16 +47,8 @@ public static partial class Designs
 
     private static void AttachBlightArchonKit(UnitBuild u, bool elite, bool champion)
     {
-        Vector3 glaiveAim = new(-0.20f, 1f, 0.14f);
+        AttachBlightArchonHeaddress(u, elite, champion);
         u.With(
-            new CrescentHeaddress
-            {
-                Frame = MaterialSlot.Abyss, Mask = MaterialSlot.Bone,
-                Horn = MaterialSlot.Trim, Band = MaterialSlot.Gold, Edge = MaterialSlot.Trim,
-                Thickness = champion ? 1.16f : elite ? 1.06f : 0.94f,
-                HornReach = champion ? 1.02f : elite ? 0.96f : 0.88f,
-                BrowCrest = elite,
-            },
             Faces.BlightEclipseMask(CrescentHeaddress.EyeLine),
             new Breastplate
             {
@@ -81,34 +73,34 @@ public static partial class Designs
             },
             new Corona
             {
-                Centre = new Vector3(0f, 1.82f, -0.26f),
-                Radius = champion ? 0.30f : elite ? 0.25f : 0.20f,
+                Centre = new Vector3(0f, champion ? 2.02f : elite ? 1.97f : 1.90f, -0.36f),
+                Radius = champion ? 0.205f : elite ? 0.18f : 0.155f,
                 Disc = MaterialSlot.Abyss, Rim = MaterialSlot.Energy, Rays = MaterialSlot.Trim,
                 RayCount = champion ? 12 : elite ? 10 : 8,
-                Long = champion ? 0.24f : elite ? 0.17f : 0.12f,
-                Short = champion ? 0.14f : elite ? 0.10f : 0.07f,
-            },
-            new CrescentAxe
-            {
-                Hand = "hand.R",
-                Aim = glaiveAim,
-                Facing = ScreenPlane.Toward(u),
-                Haft = champion ? 0.98f : elite ? 0.86f : 0.74f,
-                Span = champion ? 0.50f : elite ? 0.42f : 0.34f,
-                Reach = champion ? 0.28f : elite ? 0.24f : 0.20f,
-                Shaft = MaterialSlot.Gunmetal,
-                Blade = MaterialSlot.Bone,
-                Fittings = MaterialSlot.Trim,
-                Double = elite,
-                Edge = MaterialSlot.Energy,
-                SpikeTop = true,
+                Long = champion ? 0.145f : elite ? 0.12f : 0.09f,
+                Short = champion ? 0.08f : elite ? 0.068f : 0.05f,
             });
+        AttachBlightArchonGlaive(u, elite, champion);
+        AttachBlightArchonUpgrades(u, elite, champion);
+    }
+
+    private static void AttachBlightArchonGlaive(UnitBuild u, bool elite, bool champion)
+    {
+        Vector3 glaiveAim = new(-0.20f, 1f, 0.14f);
+        u.With(new CrescentAxe
+        {
+            Hand = "hand.R", Aim = glaiveAim, Facing = ScreenPlane.Toward(u),
+            Haft = champion ? 0.98f : elite ? 0.86f : 0.74f,
+            Span = champion ? 0.50f : elite ? 0.42f : 0.34f,
+            Reach = champion ? 0.28f : elite ? 0.24f : 0.20f,
+            Shaft = MaterialSlot.Gunmetal, Blade = MaterialSlot.Bone, Fittings = MaterialSlot.Trim,
+            Double = elite, Edge = MaterialSlot.Energy, SpikeTop = true,
+        });
         // Grounded polearm lower shaft extension so the crescent head reads as a massive glaive.
         Matrix4x4 grip = Hands.Grip(u, "hand.R", glaiveAim);
         u.Rigid("hand.R", Tube(MaterialSlot.Gunmetal, [new(0f, -0.78f, 0f), new(0f, -0.14f, 0f)],
             [0.022f, 0.022f], 8), grip);
         u.Rigid("hand.R", Spike(MaterialSlot.Trim, 0.026f, 0.12f, 6), Rot(0f, 0f, 180f) * At(0f, -0.78f, 0f) * grip);
-        AttachBlightArchonUpgrades(u, elite, champion);
     }
 
     private static void AttachBlightArchonUpgrades(UnitBuild u, bool elite, bool champion)
@@ -120,7 +112,7 @@ public static partial class Designs
                 new Rerebraces { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim },
                 new CrescentShield
                 {
-                    Hand = "hand.L", Face = new Vector3(0.32f, 0f, 1f),
+                    Hand = "hand.L", Face = new Vector3(0.26f, 0f, 1f),
                     Height = champion ? 1.18f : 0.98f, Width = champion ? 0.46f : 0.38f,
                     Belly = champion ? 0.28f : 0.24f, Shift = -0.02f, Lift = 0.04f, Standoff = 0.06f,
                     Board = MaterialSlot.Armor, Rim = MaterialSlot.Trim,
@@ -133,5 +125,45 @@ public static partial class Designs
             Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Collar = false,
             Hem = 0.22f, Torn = true, Flare = 1.88f, Panels = 2,
         });
+    }
+
+    /// <summary>
+    /// Dark eclipse cowl and bone face mask crowned with bold outward-sweeping ivory-bone horns banded in gold,
+    /// positioned proud in front of and sweeping cleanly clear of the dorsal void corona on all three tiers.
+    /// </summary>
+    private static void AttachBlightArchonHeaddress(UnitBuild u, bool elite, bool champion)
+    {
+        Vector2[] cowl = [V(0.112f, 1.54f), V(0.11f, 1.66f), V(0.102f, 1.75f), V(0.08f, 1.795f), V(0.005f, 1.805f)];
+        u.Rigid("head", Shell(MaterialSlot.Abyss, cowl, 0.016f, 240f, new(1f, 1.06f), 270f, 18), Id);
+        u.Rigid("head", Dome(MaterialSlot.Abyss, 0.102f, 0.055f, 360f, new(1f, 1.06f), 90f, 18), At(0f, 1.755f, 0f));
+        u.Rigid("head", Ball(MaterialSlot.Bone, 0.084f, 0.112f, 0.068f, 14, 8), At(0f, 1.675f, 0.038f));
+        u.Rigid("head", Shell(MaterialSlot.Gold, [V(0.095f, 1.745f), V(0.098f, 1.778f)],
+            0.012f, 240f, new(1f, 1.06f), 90f, 18), Id);
+        if (elite)
+        {
+            u.Rigid("head", Stars.FourPoint(MaterialSlot.Gold, champion ? 0.052f : 0.044f, 0.016f, 0.4f),
+                At(0f, 1.798f, 0.104f));
+        }
+        Matrix4x4 brow = ViewerFrame.On(u, "head", new Vector3(0f, 1.740f, 0f), behind: -0.075f);
+        float w = champion ? 1.32f : elite ? 1.16f : 0.98f;
+        float h = champion ? 1.24f : elite ? 1.08f : 0.92f;
+        float t = champion ? 1.20f : elite ? 1.08f : 0.96f;
+        Vector3[] horn =
+        [
+            new(0.072f, 0.000f, 0.015f),
+            new(0.205f * w, -0.012f * h, 0.028f),
+            new(0.325f * w, 0.090f * h, 0.032f),
+            new(0.360f * w, 0.240f * h, 0.028f),
+            new(0.335f * w, 0.370f * h, 0.018f),
+        ];
+        float[] radii = [0.028f * t, 0.033f * t, 0.026f * t, 0.017f * t, 0.006f];
+        Symmetry.Pair(u, "head", Tube(MaterialSlot.Bone, horn, radii, 8), Id, brow);
+        Symmetry.Pair(u, "head", Cyl(MaterialSlot.Gold, 0.037f * t, 0.028f, 10).Moved(Rot(0f, 0f, -86f)),
+            At(0.135f * w, -0.006f * h, 0.024f), brow);
+        if (champion)
+        {
+            Symmetry.Pair(u, "head", Cyl(MaterialSlot.Gold, 0.031f * t, 0.024f, 10).Moved(Rot(0f, 0f, -52f)),
+                At(0.275f * w, 0.044f * h, 0.030f), brow);
+        }
     }
 }

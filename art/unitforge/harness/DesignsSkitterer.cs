@@ -6,128 +6,199 @@ using PixelForge.Shading;
 using static Kit;
 
 /// <summary>
-/// Spore Skitterer: an Ossuary crawler like a woodlouse or trilobite. Five warm grey shell plates overlap from a narrow
-/// tail to a broad front shield; at board size their laps merge into one smooth domed back, with nothing drawn across it.
-/// A swollen spore sac sits low in a shell-coloured cup on the rear plates, one unbroken dome of green light. A low dark
-/// head under the front shield's lip, its snout out ahead, looks straight along the body, its green eye pit showing in a dark ring, and its
-/// two hooked bone mandibles open up and down in the body's midplane into a pincer, so the face stays symmetric and the
-/// jaws reach out past it. It has no antennae: from the house camera a mirrored pair of whips either lines up into one
-/// horn running on from the shell's top line or, raised, splays into two ears. Six legs in mirrored pairs bend at a
-/// knee just outside the shell's edge and down to planted feet, in one flat grey. Everything is drawn in two flat tones but the
-/// light, so nothing thin breaks into specks and the bone never outshines the sac. Elite swells the sac under three short
-/// bone bars over its crown, each raising a thorn, a crown of three spikes. Champion rears a second, smaller head on a
-/// thick raised neck behind the first, armed like it.
+/// Bone Drone (<c>bone_drone</c>): a sharp Ossuary skeletal bio-spore crawler on <see cref="SpiderRig"/>. Six
+/// wide-planted articulated dark-chitin and bleached-bone legs carry a segmented dark-chitin carapace laced with
+/// ivory bone ribs and a raised veined toxic-lime bio-spore canister caged in curved bone arches, fronted by a
+/// sculpted bone skull-drone mask with glowing toxic predator eyes and curved serrated mandibles. Escalates across
+/// Standard, Elite, and Champion with bone-plated legs, flared spiked shoulder plates, swept skull-horns, twin flank
+/// spore pods, giant serrated mandibles, wide bone wing-carapace plates, and twin dorsal glowing bio-spore chimneys.
 /// </summary>
 public static partial class Designs
 {
-    private static readonly InsectPlan Skitterer = new()
-    {
-        Height = 0.32f, Tail = -0.9f, Waist = -0.2f, Chest = 0.25f, Neck = 0.5f, Snout = 0.82f, Span = 0.16f,
-        Pairs = [(0.34f, 12f), (0.06f, 0f), (-0.18f, -15f)],
-        Knee = V(0.44f, 0.3f), Ankle = V(0.62f, 0.04f), Toe = V(0.68f, 0f),
-        Brow = new Vector3(0.08f, 0.45f, 0.74f), Feeler = new Vector3(0.11f, 0.75f, 0.78f),
-    };
-
-    /// <summary>
-    /// The spore sac's centre and radii, which the elite's rib cage shares: low enough that its cup meets the shell close
-    /// to level, where a cup standing proud folds into dark ticks along the join.
-    /// </summary>
-    private static readonly (Vector3 Centre, Vector3 Radii) SporeSacShape = (new Vector3(0, 0.36f, -0.38f), new Vector3(0.3f, 0.27f, 0.41f));
+    private static LegPlan BoneDroneLegs => new(
+        [22f, 124f, -8f, 156f, -44f, 190f],
+        Hip: V(0.24f, 0.34f),
+        Knee: V(0.64f, 0.54f),
+        Ankle: V(0.84f, 0.16f),
+        Toe: V(0.90f, 0f));
 
     private static UnitBuild SporeSkitterer(Tier tier)
     {
-        bool elite = tier >= Tier.Elite;
-        var rig = new InsectRig(Skitterer);
-        var u = new UnitBuild(rig, UnitFaction.Ossuary).Scaled(tier.Size());
-        SkittererStyles(u);
-        var head = new CrawlerHead { Width = 0.22f, Height = 0.15f, Mandible = 0.46f, Gape = 20f, Roll = 90f };
-        (Vector3 eye, Vector3 look) = head.Eye(rig);
-        Vector3 sac = SporeSacShape.Radii * (elite ? 1.15f : 1f);
-        u.With(
-            new SegmentedCarapace { From = -0.9f, To = 0.52f, Base = 0.22f, Arch = 0.28f, Width = 0.54f },
-            new SporeSac { Centre = SporeSacShape.Centre, Radii = sac, Cup = 0.5f, Membrane = MaterialSlot.Armor },
-            new JointedLegs { Femur = 0.05f, Tibia = 0.036f },
-            head,
-            Faces.Skitterer(eye, look));
-        AttachCarapaceDetail(u, elite);
-        if (elite) u.With(new ArchRibs { Centre = SporeSacShape.Centre, Radii = sac, Thickness = 0.026f });
-        if (tier == Tier.Champion) SkittererCrown(u, head with { Mandible = 0.28f }, Faces.Skitterer(eye, look));
+        bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
+        var u = StyleBoneDrone(new UnitBuild(new SpiderRig(BoneDroneLegs, 0.34f, 0.78f), UnitFaction.Ossuary))
+            .Standing(ProceduralRig.Idle, 0f)
+            .Faced(-16f)
+            .Scaled(0.96f * tier.Size());
+
+        u.With(new JointedLegs
+        {
+            Femur = champion ? 0.060f : elite ? 0.054f : 0.046f,
+            Tibia = champion ? 0.040f : elite ? 0.036f : 0.030f,
+            Slot = MaterialSlot.Gunmetal,
+            Armour = elite ? MaterialSlot.Bone : MaterialSlot.Armor,
+            Trim = MaterialSlot.Bone,
+        });
+        AttachBoneDroneCarapace(u, elite, champion);
+        AttachBoneDroneSporeCanister(u, elite, champion);
+        AttachBoneDroneSkullHead(u, elite, champion);
+        if (champion) AttachBoneDroneApexCrest(u);
         return u;
     }
 
-    /// <summary>
-    /// Adds symmetrical segmented chitin bands and paired flank bone studs across the carapace on every tier so the
-    /// trilobite shell reads with crisp armored texture instead of a flat slab.
-    /// </summary>
-    private static void AttachCarapaceDetail(UnitBuild u, bool elite)
+    private static UnitBuild StyleBoneDrone(UnitBuild u)
     {
-        (string Bone, float Z, float Swell)[] ribs =
-        [
-            ("chest", 0.36f, 0.96f),
-            ("chest", 0.14f, 0.92f),
-            ("body", -0.08f, 0.87f),
-            ("abdomen", -0.74f, 0.72f),
-        ];
-        foreach (var (bone, z, swell) in ribs)
+        var sporeRamp = new RampStyle(3, 0.24f, 0.06f, 6f, 1.25f);
+        var limeRamp = new RampStyle(2, 0.14f, 0.06f, 6f, 1.20f);
+        return u
+            .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#09070e")))
+            .Style(MaterialSlot.Hide, TwoTone.Of("#2c2232", 0.10f, 0.05f))
+            .Style(MaterialSlot.Gunmetal, TwoTone.Of("#3b3344", 0.09f, 0.04f))
+            .Style(MaterialSlot.Armor, TwoTone.Of("#584a5e", 0.10f, 0.05f))
+            .Style(MaterialSlot.Plate, TwoTone.Of("#cfc4aa", 0.09f, 0.05f))
+            .Style(MaterialSlot.Bone, TwoTone.Of("#efe6cc", 0.10f, 0.04f))
+            .Style(MaterialSlot.Trim, TwoTone.Of("#7c6e82", 0.09f, 0.04f))
+            .Style(MaterialSlot.Crystal, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#44c822"), sporeRamp), 0f, 1f, true))
+            .Style(MaterialSlot.Energy, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#9cff4a"), limeRamp), 0f, 1f, true))
+            .Glow(Rgb.FromHex("#88ee3a"))
+            .Backdropped(Rgb.FromHex("#0c1c12"));
+    }
+
+    private static void AttachBoneDroneCarapace(UnitBuild u, bool elite, bool champion)
+    {
+        float g = champion ? 1.18f : elite ? 1.09f : 1f;
+        Vector3[] trunk = [new(0f, 0.36f, -0.44f), new(0f, 0.39f, -0.10f), new(0f, 0.40f, 0.18f), new(0f, 0.36f, 0.38f)];
+        u.Rigid("body", Shape.Sweep(MaterialSlot.Hide, trunk,
+            [0.20f * g, 0.29f * g, 0.30f * g, 0.20f * g],
+            [0.14f * g, 0.19f * g, 0.19f * g, 0.13f * g], 12, Vector3.UnitY), Id);
+
+        // Segmented overlapping dark-chitin carapace plates with curved ivory bone spine-ribs!
+        for (int k = 0; k < 3; k++)
         {
-            float w = (0.54f * swell) + 0.012f;
-            float a = (0.28f * (0.6f + (0.4f * swell))) + 0.012f;
-            Vector3[] arc = [.. Enumerable.Range(0, 11).Select(i =>
-            {
-                float ang = MathF.PI * i / 10f;
-                return new Vector3(w * MathF.Cos(ang), 0.22f + (a * MathF.Sin(ang)), z);
-            })];
-            u.Rigid(bone, Tube(MaterialSlot.Hide, arc, 0.024f, 6), Id);
+            float z = -0.14f + (k * 0.18f);
+            float w = (0.26f + (k * 0.032f)) * g;
+            float arch = (0.14f + (k * 0.016f)) * g;
+            Vector2[] plate =
+            [
+                V(-w, 0f), V(-w * 0.76f, arch * 0.84f), V(0f, arch),
+                V(w * 0.76f, arch * 0.84f), V(w, 0f), V(0f, 0.02f),
+            ];
+            u.Rigid("body", Slab(MaterialSlot.Armor, 0.17f, 0.024f, plate), At(0f, 0.41f, z));
+            Vector3[] rib = [new(0.05f, 0.41f + (arch * 0.96f), z),
+                new(w * 0.72f, 0.41f + (arch * 0.62f), z), new(w * 0.96f, 0.42f, z + 0.02f)];
+            u.Pair("body", Tube(MaterialSlot.Bone, rib, [0.028f, 0.026f, 0.018f], 6), Id);
         }
-        (string Bone, float Z, float X)[] studs =
+
+        if (!elite) return;
+        // Flared spiked bone shoulder guards + glowing lateral spore glands flanking the thorax.
+        Matrix4x4 sh = ViewerFrame.On(u, "body", new Vector3(0f, 0.43f, 0.16f));
+        Vector2[] guard = [V(0.22f, -0.05f), V(0.46f * g, 0.02f), V(0.42f * g, 0.20f), V(0.22f, 0.16f)];
+        Symmetry.Pair(u, "body", [
+            Slab(MaterialSlot.Plate, 0.14f, 0.016f, guard),
+            Spike(MaterialSlot.Bone, 0.034f, 0.24f * g, 5).Moved(Rot(0f, 0f, -58f) * At(0.40f * g, 0.12f, 0.02f)),
+            Ball(MaterialSlot.Energy, 0.068f * g, 9).Moved(At(0.32f * g, 0.04f, -0.10f)),
+        ], Id, sh);
+    }
+
+    private static void AttachBoneDroneSporeCanister(UnitBuild u, bool elite, bool champion)
+    {
+        float m = champion ? 1.24f : elite ? 1.12f : 1f;
+        Matrix4x4 back = ViewerFrame.On(u, "body", new Vector3(0f, 0.56f, -0.26f));
+
+        // Swollen veined bio-spore canister rising proudly behind the thorax inside a dark chitin cradle!
+        u.Rigid("body", Ball(MaterialSlot.Hide, 0.30f * m, 0.20f * m, 0.28f * m, 14, 7),
+            At(0f, -0.06f, -0.04f) * back);
+        u.Rigid("body", Ball(MaterialSlot.Crystal, 0.28f * m, 0.26f * m, 0.26f * m, 14, 8),
+            At(0f, 0.10f * m, -0.04f) * back);
+        u.Rigid("body", Ball(MaterialSlot.Energy, 0.17f * m, 0.16f * m, 0.17f * m, 10, 6),
+            At(0f, 0.16f * m, 0.04f) * back);
+
+        // Interlocking curved ivory bone ribs caging the glowing spore canister!
+        Vector3[] outerRib =
         [
-            ("chest", 0.28f, 0.49f),
-            ("body", 0.04f, 0.46f),
-            ("body", -0.20f, 0.42f),
-            ("abdomen", -0.52f, 0.38f),
+            new(0.08f * m, 0.34f * m, -0.02f),
+            new(0.27f * m, 0.22f * m, 0.08f * m),
+            new(0.31f * m, 0.02f, 0.04f),
+            new(0.22f * m, -0.10f, -0.04f),
         ];
-        foreach (var (bone, z, x) in studs)
-        {
-            foreach (float side in new[] { -1f, 1f })
-            {
-                u.Rigid(bone, Ball(MaterialSlot.Bone, 0.036f, 0.028f, 0.048f, 8, 5),
-                    At(side * x, 0.27f, z));
-            }
-        }
+        Symmetry.Pair(u, "body", Tube(MaterialSlot.Bone, outerRib, [0.032f, 0.034f, 0.030f, 0.024f], 7), Id, back);
+        Vector3[] innerRib =
+        [
+            new(0.05f * m, 0.36f * m, 0.04f),
+            new(0.16f * m, 0.22f * m, 0.16f * m),
+            new(0.18f * m, 0.02f, 0.16f * m),
+        ];
+        Symmetry.Pair(u, "body", Tube(MaterialSlot.Bone, innerRib, [0.028f, 0.028f, 0.022f], 6), Id, back);
+
+        // Central bone dorsal spine rising from the top of the spore rib-cage.
+        u.Rigid("body", Spike(MaterialSlot.Bone, 0.044f * m, (elite ? 0.26f : 0.16f) * m, 5),
+            At(0f, 0.34f * m, -0.02f) * back);
         if (elite)
         {
-            u.Rigid("chest", Tube(MaterialSlot.Bone,
-                [new(0f, 0.485f, 0.46f), new(0f, 0.505f, 0.26f), new(0f, 0.495f, 0.06f)],
-                [0.026f, 0.030f, 0.024f], 6), Id);
+            Symmetry.Pair(u, "body", Spike(MaterialSlot.Bone, 0.034f * m, 0.22f * m, 5)
+                .Moved(Rot(0f, 0f, -34f) * At(0.20f * m, 0.28f * m, -0.02f)), Id, back);
         }
     }
 
-    /// <summary>
-    /// The crawler's two flat tones per material: a warm grey shell, a dark mauve head and neck, legs in one flat grey,
-    /// and dimmed bone; and a sac glow kept to its bright tones, so its edge never shows a dark green stem.
-    /// </summary>
-    private static UnitBuild SkittererStyles(UnitBuild u) => u
-        .Style(MaterialSlot.Armor, TwoTone.Of("#817567", 0.13f, 0.07f))
-        .Style(MaterialSlot.Hide, TwoTone.Of("#524450", 0.10f, 0.04f))
-        .Style(MaterialSlot.Gunmetal, TwoTone.Of("#58525f", 0.05f, 0.03f))
-        .Style(MaterialSlot.Bone, TwoTone.Bone)
-        .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#82d83a"), new RampStyle(Steps: 4, ShadowDrop: 0.08f, HighlightLift: 0.06f, HueShiftDegrees: 6f, ChromaScale: 1.3f)), 0f, 1f, true));
-
-    /// <summary>
-    /// Champion: a second, smaller head rearing on a thick neck from the front shield behind the first, nose down over it
-    /// and armed like the first with shorter jaws, so the two heads step up in a line on the midplane: a slim neck reads as
-    /// a goose, and a lower one sets the head on the sac's rim at board size.
-    /// </summary>
-    private static void SkittererCrown(UnitBuild u, CrawlerHead head, FaceSet face)
+    private static void AttachBoneDroneSkullHead(UnitBuild u, bool elite, bool champion)
     {
-        const float nod = 25f * MathF.PI / 180f;
-        Vector3 neck = new(0, Skitterer.Height, Skitterer.Neck);
-        Vector3 lift = new(0, 0.58f, -0.08f);
-        Vector3 top = neck + lift;
-        Vector3 root = new(0, 0.4f, 0.1f);
-        var seat = new Seat("chest", Matrix4x4.Identity).Resized(neck, 0.9f, lift).Then(Matrix4x4.CreateRotationX(nod, top));
-        Vector3[] stalk = [root, Vector3.Lerp(root, top, 0.5f) + new Vector3(0, 0.03f, -0.03f), top];
-        u.Rigid("chest", Tube(MaterialSlot.Hide, stalk, [0.11f, 0.095f, 0.085f], 8), Id);
-        u.With(head with { Seat = seat }, face with { Seat = seat });
+        Matrix4x4 frame = ViewerFrame.On(u, "body", new Vector3(0f, 0.39f, 0.42f));
+        // Dark chitin cranium + unobstructed deep Abyss orbital cavity + sculpted ivory bone skull-drone brow!
+        u.Rigid("body", Ball(MaterialSlot.Hide, 0.17f, 0.125f, 0.13f, 12, 7), frame);
+        u.Rigid("body", Box(MaterialSlot.Abyss, 0.24f, 0.095f, 0.12f, 0.010f), At(0f, 0.01f, 0.09f) * frame);
+        Vector2[] skullBrow =
+        [
+            V(-0.22f, 0.045f), V(-0.15f, 0.16f), V(0f, 0.21f), V(0.15f, 0.16f), V(0.22f, 0.045f),
+            V(0.11f, 0.064f), V(0f, 0.042f), V(-0.11f, 0.064f),
+        ];
+        u.Rigid("body", Slab(MaterialSlot.Bone, 0.14f, 0.016f, skullBrow), At(0f, 0.022f, 0.045f) * frame);
+
+        Vector3 eyeAt = Vector3.Transform(new Vector3(0f, 0.012f, 0.154f), frame);
+        Vector3 eyeDir = Vector3.Normalize(Vector3.TransformNormal(Vector3.UnitZ, frame));
+        var eyes = Faces.ScuttlerEyes(Vector3.Zero);
+        u.Face("body", eyeAt, eyeDir, eyes.Marks[0].Draw);
+
+        // Swept bone mandibles curving forward-down from the cheeks with glowing toxic tips!
+        float s = champion ? 1.32f : elite ? 1.15f : 1f;
+        Vector3[] mandible =
+        [
+            new(0.12f, -0.02f, 0.08f),
+            new(0.24f * s, -0.05f, 0.20f * s),
+            new(0.18f * s, -0.10f, 0.32f * s),
+            new(0.06f * s, -0.12f, 0.36f * s),
+        ];
+        Symmetry.Pair(u, "body", [
+            Tube(MaterialSlot.Bone, mandible, [0.036f * s, 0.032f * s, 0.024f * s, 0.010f], 7),
+            Ball(MaterialSlot.Energy, 0.028f * s, 7).Moved(At(mandible[^1])),
+        ], Id, frame);
+
+        if (!elite) return;
+        // Swept curved ivory skull-horns arcing cleanly above the brow!
+        Vector3[] browHorn = [new(0.11f, 0.14f, 0.02f), new(0.22f * s, 0.24f * s, -0.02f), new(0.28f * s, 0.36f * s, -0.04f)];
+        Symmetry.Pair(u, "body", Tube(MaterialSlot.Bone, browHorn, [0.030f, 0.024f, 0.010f], 6), Id, frame);
+    }
+
+    private static void AttachBoneDroneApexCrest(UnitBuild u)
+    {
+        // Champion: wide jagged bone carapace wing-plates + twin glowing dorsal bio-spore chimneys!
+        Matrix4x4 crest = ViewerFrame.On(u, "body", new Vector3(0f, 0.54f, -0.12f), behind: 0.06f);
+        Vector2[] wing =
+        [
+            V(0.14f, -0.04f), V(0.50f, 0.04f), V(0.66f, 0.34f),
+            V(0.46f, 0.44f), V(0.26f, 0.26f), V(0.14f, 0.14f),
+        ];
+        Symmetry.Pair(u, "body", [
+            Slab(MaterialSlot.Bone, 0.046f, 0.010f, wing),
+            Spike(MaterialSlot.Bone, 0.036f, 0.28f, 5).Moved(Rot(0f, 0f, -46f) * At(0.46f, 0.22f, 0.01f)),
+        ], Id, crest);
+
+        // Twin glowing bio-spore chimney vents rising cleanly flanking the central bone spike!
+        Vector3[] stack = [new(0.28f, 0.12f, -0.10f), new(0.40f, 0.38f, -0.14f), new(0.46f, 0.56f, -0.16f)];
+        Symmetry.Pair(u, "body", [
+            Tube(MaterialSlot.Armor, stack, [0.064f, 0.056f, 0.050f], 8),
+            Torus.Of(MaterialSlot.Bone, 0.056f, 0.018f, 10, 5).Moved(Rot(0f, 0f, -18f) * At(stack[^1])),
+            Ball(MaterialSlot.Energy, 0.072f, 9).Moved(At(stack[^1] + new Vector3(0.02f, 0.05f, 0.02f))),
+        ], Id, crest);
     }
 }
