@@ -229,6 +229,11 @@ internal sealed class RunPolicy
     private static string AdvanceAct(RunSession session, RunSnapshot snapshot)
     {
         ActTransitionSnapshot transition = RunPhaseState.Require(snapshot.PhaseState.PendingActTransition, snapshot.Phase);
+        if (transition.CanExtract)
+        {
+            return Do(session.ExtractFromBreachThreshold(), "extract victory");
+        }
+
         if (!transition.ClaimedRelicId.HasValue && transition.RelicChoices.Count > 0)
         {
             RelicDefId relic = transition.RelicChoices[(snapshot.Progress.ActNumber - 1) % transition.RelicChoices.Count];

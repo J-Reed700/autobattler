@@ -36,12 +36,12 @@ internal static class TitleSnapshots
         RecordedRunInput solariusWin = WonInput(
             catalog,
             new WonRunSpec(Solarius, SolariusStamp, BattleModeKind.TacticalClash, BreachDepth: 1, Seed: 31337UL),
-            new RunOutcomeSnapshot(Victory: true, lastAct, BattlesWon: 13, ElitesDefeated: 3, FloorsCleared: 19),
+            new RunOutcomeInput(Victory: true, lastAct, BattlesWon: 13, ElitesDefeated: 3, FloorsCleared: 19),
             new DateTimeOffset(2026, 10, 20, 9, 0, 0, TimeSpan.Zero));
         RecordedRunInput seleneWin = WonInput(
             catalog,
             new WonRunSpec(Selene, SeleneStamp, BattleModeKind.RealtimeBlitz, BreachDepth: 3, Seed: 777UL),
-            new RunOutcomeSnapshot(Victory: true, lastAct, BattlesWon: 15, ElitesDefeated: 4, FloorsCleared: 21),
+            new RunOutcomeInput(Victory: true, lastAct, BattlesWon: 15, ElitesDefeated: 4, FloorsCleared: 21),
             new DateTimeOffset(2026, 10, 27, 9, 0, 0, TimeSpan.Zero));
 
         MetaProgression progression = MetaProgression.UnsavedFromRuns(
@@ -53,7 +53,7 @@ internal static class TitleSnapshots
     private static RecordedRunInput WonInput(
         IContentCatalog catalog,
         WonRunSpec spec,
-        RunOutcomeSnapshot outcome,
+        RunOutcomeInput outcome,
         DateTimeOffset completedAt)
     {
         CommanderDefinition commander = catalog.GetCommander(spec.CommanderId);
@@ -89,7 +89,12 @@ internal static class TitleSnapshots
             run.Settings.Mode,
             run.Settings.BreachDepth,
             new RecordedRunDetailsInput(
-                run.Outcome,
+                new RunOutcomeInput(
+                    run.Outcome.Victory,
+                    run.Outcome.ActReached,
+                    run.Outcome.BattlesWon,
+                    run.Outcome.ElitesDefeated,
+                    run.Outcome.FloorsCleared),
                 new RunPerformanceInput(
                     perf.Hull.RemainingHp,
                     perf.Hull.MaxHp,

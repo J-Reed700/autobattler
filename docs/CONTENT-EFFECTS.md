@@ -94,6 +94,7 @@ lists the problems of the rest of an entry, and what else stops the load.
 | status | `PlasmaBurn`, `RiftBleed`, `Stasis`, `Overload`, `Blight` |
 | stat | `Attack`, `Flux`, `Armor` |
 | anchor | `TargetHex` is the hex the card or ability was aimed at. `SourceHex` is the hex the effect comes from (the caller's, else the source unit's). `PrimaryTarget` is the primary target's hex. `Commander` is the acting faction's commander's hex. |
+| relocate strategy | `DensestEnemyRow`, `TargetHex`, `FurthestFromEnemies` |
 
 ### Hex point
 
@@ -103,7 +104,7 @@ that has one. An anchor has no hex when what it names is absent or off the board
 | Field | Type |
 |---|---|
 | `firstOf` | non-empty list of anchors |
-| `fallback` | optional. `{ "col": 0–6, "row": 0–5 }`. Used when no anchor has a hex. Without it, there is no hex. |
+| `fallback` | optional. `{ "col": 0–8, "row": 0–6 }`. Used when no anchor has a hex. Without it, there is no hex. |
 
 ### Status dose
 
@@ -161,12 +162,15 @@ Each selector chooses only living units.
 | `heal` | `amount`: amount | Heals by the amount, when it is above 0. |
 | `grantShield` | `amount`: amount | Shields by the amount, when it is above 0. |
 | `grantMana` | `mana`: int ≥ 1 | Gives that much mana. |
+| `drainMana` | `amount`: int ≥ 1 | Drains up to `amount` mana (clamped at 0). |
 | `fillMana` | none | Fills the mana pool, when the target has one and it is not full. |
 | `applyStatus` | `status`; `stacks`: int ≥ 1 | Applies the stacks. |
 | `cleanse` | none | Removes negative statuses. |
 | `stripShield` | none | Removes all shield. |
 | `promote` | none | Promotes the target one tier. Commanders are never promoted. |
 | `blink` | none | Moves the target to the target hex, when there is one. |
+| `despawn` | none | Cleanly removes the target from the battlefield without treating it as a kill (no `UnitDiedEvent`, no on-death triggers, and no kill rewards). |
+| `relocate` | `strategy`: relocate strategy; `destination`: hex point (required when `strategy` is `TargetHex`, omitted otherwise) | Relocates the target (including multi-hex immovable units) to a valid anchor chosen by `strategy`, displacing any single-hex occupants on the destination footprint to their nearest open hexes. |
 | `buff` | `modifier`: stat modifier | Raises stats by the modifier for the rest of the battle. |
 | `buffStat` | `stat`; `amount`: amount | Raises one stat by the amount for the rest of the battle, when it is above 0. |
 | `execute` | `healthThreshold`: number 0–1 | Kills the target with a True hit when its health is at most this fraction of its maximum (half that for bosses). |
@@ -203,6 +207,16 @@ Each selector chooses only living units.
 | `statusOnHit` | `status`; `stacks`: int ≥ 1 | Every hit also applies the stacks to a victim that survives it. |
 | `rewardOnKill` | `energy`, `cards`: int ≥ 0 | When a hit of the step killed a unit, the player gains energy and draws cards. |
 | `shiftPolarityAfter` | `bonusConduit`: int ≥ 0 | Shifts the battle's polarity after the step, with extra conduit. |
+
+## Trigger reactions (`augments.json`)
+
+An augment or innate trigger that reacts to a domain event declares `eventKind`, `priority`, `scope` and `effects`,
+and may also state two optional countdown controls:
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `afterActivations` | int ≥ 1 | `1` | Number of matching event activations on that trigger instance before its effects fire. |
+| `fireOnce` | bool | `false` | When `true`, the trigger fires once (on reaching `afterActivations`) and then deactivates for the rest of the battle. |
 
 ## Example
 

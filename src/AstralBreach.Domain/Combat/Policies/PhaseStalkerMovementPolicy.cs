@@ -16,8 +16,8 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         PositionedUnit actor = situation.Actor;
         if (!actor.Unit.HasPerformedOpeningBlink && situation.Enemies.Count > 0)
         {
-            HexCoord anchorPos = ChooseAnchor(actor, situation.Enemies);
-            if (ChooseBlinkHex(actor, anchorPos, situation.Enemies, situation.Grid) is { } blinkDest)
+            PositionedUnit anchor = ChooseAnchor(actor, situation.Enemies);
+            if (ChooseBlinkHex(actor, anchor, situation.Enemies, situation.Grid) is { } blinkDest)
             {
                 return MovementDecision.BlinkTo(blinkDest);
             }
@@ -26,7 +26,7 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         return approach.DecideMove(situation);
     }
 
-    private static HexCoord ChooseAnchor(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
+    private static PositionedUnit ChooseAnchor(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
     {
         TargetingPriority priority = actor.Unit.TargetingPriority;
         if (priority == TargetingPriority.CommanderHunter)
@@ -34,19 +34,19 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
             PositionedUnit? commander = enemies.Where(e => e.Unit.IsCommander).OrderBy(e => e.Unit.Id).Cast<PositionedUnit?>().FirstOrDefault();
             if (commander.HasValue)
             {
-                return commander.Value.Pos;
+                return commander.Value;
             }
         }
 
         IReadOnlyList<PositionedUnit> pool = CommanderScreening.Filter(actor.Unit, enemies);
         return priority == TargetingPriority.LowestHp
-            ? pool.OrderBy(e => e.Unit.CurrentHp + e.Unit.Shield).ThenBy(e => e.Unit.Id).First().Pos
-            : pool.OrderByDescending(e => actor.Pos.DistanceTo(e.Pos)).ThenBy(e => e.Unit.Id).First().Pos;
+            ? pool.OrderBy(e => e.Unit.CurrentHp + e.Unit.Shield).ThenBy(e => e.Unit.Id).First()
+            : pool.OrderByDescending(e => actor.DistanceTo(e)).ThenBy(e => e.Unit.Id).First();
     }
 
     private static HexCoord? ChooseBlinkHex(
         PositionedUnit actor,
-        HexCoord anchorPos,
+        PositionedUnit anchor,
         IReadOnlyList<PositionedUnit> enemies,
         IHexGridReadOnly grid)
     {
@@ -54,7 +54,11 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
             .Where(e => e.Unit.MovementArchetype == MovementArchetype.Bulwark)
             .ToList();
 
-        return grid.GetValidNeighbors(anchorPos)
+        IEnumerable<HexCoord> candidates = grid.GetUnitPosition(anchor.Unit.Id).HasValue
+            ? grid.NeighborsOf(anchor.Unit.Id)
+            : grid.GetValidNeighbors(anchor.Pos);
+
+        return candidates
             .Where(h => !grid.IsOccupied(h))
             .OrderByDescending(h => IsOutsideBulwarkTaunt(h, bulwarks) ? 1 : 0)
             .ThenByDescending(h => MinBulwarkDistance(h, bulwarks))
@@ -65,8 +69,8 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
     }
 
     private static bool IsOutsideBulwarkTaunt(HexCoord hex, List<PositionedUnit> bulwarks) =>
-        bulwarks.All(b => hex.DistanceTo(b.Pos) > ThreatTuning.BulwarkTauntRadius);
+        bulwarks.All(b => b.DistanceTo(hex) > ThreatTuning.BulwarkTauntRadius);
 
     private static int MinBulwarkDistance(HexCoord hex, List<PositionedUnit> bulwarks) =>
-        bulwarks.Count == 0 ? int.MaxValue : bulwarks.Min(b => hex.DistanceTo(b.Pos));
+        bulwarks.Count == 0 ? int.MaxValue : bulwarks.Min(b => b.DistanceTo(hex));
 }

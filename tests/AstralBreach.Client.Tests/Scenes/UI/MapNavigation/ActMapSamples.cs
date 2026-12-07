@@ -64,8 +64,7 @@ internal sealed class ActMapSamples
     /// </summary>
     public static ActMapSnapshot Diamond(int? current, int[] visited, int[] reachable) => new(
         ActNumber: 1,
-        TotalFloors: 4,
-        LanesPerFloor: 2,
+        new ActMapLayoutSnapshot(TotalFloors: 4, LanesPerFloor: 2, BossFloor: 3, VaultFloor: null, ForgeFloor: null, []),
         [Node(1, 0, 2, 3), Node(2, 1, 4), Node(3, 1, 4), Node(4, 2, 5), Node(5, 3, MapNodeType.Boss)],
         Id(5),
         new MapRouteSnapshot(current is { } at ? Id(at) : null, [.. visited.Select(Id)], [.. reachable.Select(Id)]));

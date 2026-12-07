@@ -20,18 +20,26 @@ internal sealed class RunPlayabilityChecks
         _catalog = catalog;
     }
 
-    /// <summary>Each act of a run has a skirmish, an elite and a boss to draw its battles from.</summary>
+    /// <summary>
+    /// Each standard campaign act (1–3) has a skirmish, an elite and a boss; Act 4 (the Mythic Breach) requires an
+    /// elite and a boss.
+    /// </summary>
     public void EveryActHasEveryTier()
     {
         string section = _log.Section(nameof(IContentCatalog.Encounters));
         for (int act = RunActs.First; act <= RunActs.Total; act++)
         {
-            foreach (EncounterTier tier in Enum.GetValues<EncounterTier>())
+            CheckRequiredTiers(section, act);
+        }
+    }
+
+    private void CheckRequiredTiers(string section, int act)
+    {
+        foreach (EncounterTier tier in ActMapLayout.ForAct(act).RequiredEncounterTiers)
+        {
+            if (!_catalog.Encounters.Values.Any(encounter => encounter.ActNumber == act && encounter.Tier == tier))
             {
-                if (!_catalog.Encounters.Values.Any(encounter => encounter.ActNumber == act && encounter.Tier == tier))
-                {
-                    _log.Report(ContentProblemKind.ActWithoutTier, section, $"Act {act} {tier}");
-                }
+                _log.Report(ContentProblemKind.ActWithoutTier, section, $"Act {act} {tier}");
             }
         }
     }

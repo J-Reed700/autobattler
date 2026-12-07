@@ -15,9 +15,16 @@ public sealed class SiblingBranchDiversityRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
+        if (RunActs.IsMythicBreach(map.ActNumber))
+        {
+            // Mythic Breach has fixed milestone floors only, with no rolled branching floors.
+            return;
+        }
+
+        const int lastCheckedFloor = ActMapLayout.PreBossForgeFloor - 1;
         foreach (MapNode parent in map.Nodes)
         {
-            if (parent.NextNodeIds.Count >= 2 && parent.Placement.Floor < ActMapLayout.PreBossForgeFloor - 1)
+            if (parent.NextNodeIds.Count >= 2 && parent.Placement.Floor < lastCheckedFloor)
             {
                 CheckBranch(map, parent, violations);
             }

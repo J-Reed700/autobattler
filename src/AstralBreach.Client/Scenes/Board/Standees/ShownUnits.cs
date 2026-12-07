@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.Board.Effects;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -9,12 +10,16 @@ internal sealed class ShownUnits : IBoardUnits
 {
     private readonly StandeeRoster _roster;
     private readonly RemovedUnits _removed;
+    private readonly Func<BoardSpace> _currentSpace;
 
-    public ShownUnits(StandeeRoster roster, RemovedUnits removed)
+    public ShownUnits(StandeeRoster roster, RemovedUnits removed, Func<BoardSpace> currentSpace)
     {
         _roster = roster;
         _removed = removed;
+        _currentSpace = currentSpace;
     }
+
+    public BoardSpace Space => _currentSpace();
 
     public IEnumerable<BoardUnit> Standees => _roster.Units;
 

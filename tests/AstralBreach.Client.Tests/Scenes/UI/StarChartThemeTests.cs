@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI;
 public sealed class StarChartThemeTests
 {
     [Fact]
-    public void EveryActOfARunHasEveryReading()
+    public void EveryCampaignActHasEveryReading()
     {
         foreach (int act in Enumerable.Range(RunActs.First, RunActs.Total))
         {
@@ -19,23 +19,25 @@ public sealed class StarChartThemeTests
             _ = StarChartTheme.GetFolioPaperDark(act);
             _ = StarChartTheme.GetFolioEdgeTint(act);
             _ = StarChartTheme.GetFolioInkColor(act);
-            Assert.NotEmpty(StarChartTheme.GetSectorSpan(act, 0).Title);
+            Assert.NotEmpty(StarChartTheme.GetSectorTitles(act));
         }
     }
 
     [Fact]
-    public void TheSectorSpansTileTheActsFloorsAndMarkTheVaultTheForgeAndTheBoss()
+    public void EveryCampaignActDefinesOneTitlePerDomainSectorSpan()
     {
-        (string, int, int)[] spans = [.. Enumerable.Range(0, 6).Select(span => StarChartTheme.GetSectorSpan(1, span))];
-
-        Assert.Equal([(0, 2), (3, 5), (6, 6), (7, 9), (10, 10), (11, 11)], spans.Select(span => (span.Item2, span.Item3)));
-        Assert.Equal(11, spans[^1].Item3);
+        for (int act = RunActs.First; act <= RunActs.Total; act++)
+        {
+            ActMapSpec spec = ActMapLayout.ForAct(act);
+            Assert.Equal(spec.SectorSpans.Length, StarChartTheme.GetSectorTitles(act).Length);
+            Assert.All(StarChartTheme.GetSectorTitles(act), Assert.NotEmpty);
+        }
     }
 
     [Theory]
     [InlineData(RunActs.First - 1)]
     [InlineData(RunActs.Total + 1)]
-    public void AnActNoRunReachesIsRefusedByEveryReading(int act)
+    public void AnActWithNoStarChartThemeIsRefusedByEveryReading(int act)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetActTitle(act));
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetActSubtitle(act));
@@ -45,7 +47,7 @@ public sealed class StarChartThemeTests
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetFolioPaperDark(act));
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetFolioEdgeTint(act));
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetFolioInkColor(act));
-        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSectorSpan(act, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSectorTitles(act));
     }
 
     [Fact]
@@ -97,8 +99,6 @@ public sealed class StarChartThemeTests
         }
 
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetModifierColor((SectorModifier)99));
-        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSectorSpan(1, -1));
-        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSectorSpan(1, 6));
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSketchInkColor((SketchInk)99));
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSketchSwatchColor((SketchInk)99));
     }

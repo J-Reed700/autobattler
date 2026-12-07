@@ -13,7 +13,7 @@ internal sealed class SwapRunner : ActionRunner<SwapAction>
 {
     protected override void Apply(SwapAction action, StepRun run, Unit target)
     {
-        if (PartnerFor(run, target) is not Unit partner)
+        if (target.IsImmovable || PartnerFor(run, target) is not Unit partner)
         {
             return;
         }
@@ -39,16 +39,16 @@ internal sealed class SwapRunner : ActionRunner<SwapAction>
     private static Unit? PartnerFor(StepRun run, Unit target)
     {
         EffectContext context = run.Context;
-        if (run.Battle.GetCommander(context.SourceFaction) is { IsAlive: true } commander && commander.Id != target.Id)
+        if (run.Battle.GetCommander(context.SourceFaction) is { IsAlive: true, IsImmovable: false } commander && commander.Id != target.Id)
         {
             return commander;
         }
 
-        HexCoord? from = context.PositionOf(target);
+        bool hasTargetPos = run.Battle.Grid.GetUnitPosition(target.Id).HasValue;
         return run.Battle.GetAliveUnits(context.SourceFaction)
-            .Where(unit => unit.Id != target.Id)
-            .OrderByDescending(unit => from.HasValue && context.PositionOf(unit) is HexCoord position
-                ? from.Value.DistanceTo(position)
+            .Where(unit => unit.Id != target.Id && !unit.IsImmovable)
+            .OrderByDescending(unit => hasTargetPos && run.Battle.Grid.GetUnitPosition(unit.Id).HasValue
+                ? run.Battle.Grid.DistanceBetween(target.Id, unit.Id)
                 : -1)
             .ThenBy(unit => unit.Id)
             .FirstOrDefault();

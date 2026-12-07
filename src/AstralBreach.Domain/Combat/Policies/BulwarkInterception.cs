@@ -13,8 +13,8 @@ internal static class BulwarkInterception
     public static TargetSelection? FindDirectTaunt(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
     {
         PositionedUnit? taunter = enemies
-            .Where(e => IsBulwark(e) && actor.Pos.DistanceTo(e.Pos) <= ThreatTuning.BulwarkTauntRadius)
-            .OrderBy(e => actor.Pos.DistanceTo(e.Pos))
+            .Where(e => IsBulwark(e) && actor.DistanceTo(e) <= ThreatTuning.BulwarkTauntRadius)
+            .OrderBy(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
             .FirstOrDefault();
@@ -36,9 +36,9 @@ internal static class BulwarkInterception
         PositionedUnit? bodyguard = allEnemies
             .Where(e => IsBulwark(e) &&
                         e.Unit.Id != chosen.Target.Unit.Id &&
-                        chosen.Target.Pos.DistanceTo(e.Pos) <= ThreatTuning.BulwarkGuardRadius &&
-                        actor.Pos.DistanceTo(e.Pos) <= range)
-            .OrderBy(e => actor.Pos.DistanceTo(e.Pos))
+                        chosen.Target.DistanceTo(e) <= ThreatTuning.BulwarkGuardRadius &&
+                        actor.DistanceTo(e) <= range)
+            .OrderBy(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
             .FirstOrDefault();

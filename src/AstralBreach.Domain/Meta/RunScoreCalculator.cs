@@ -13,7 +13,7 @@ public static class RunScoreCalculator
     public static int BossesDefeated(RunOutcome outcome)
     {
         ArgumentNullException.ThrowIfNull(outcome);
-        return outcome.Victory ? RunActs.Total : outcome.ActReached - 1;
+        return outcome.Victory ? outcome.ActReached : outcome.ActReached - 1;
     }
 
     /// <summary>Commander's remaining hull percentage rounded to the nearest whole percent.</summary>

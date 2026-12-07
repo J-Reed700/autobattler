@@ -20,7 +20,7 @@ public sealed class ActMapGoldenTests
         var lines = new List<string>();
         foreach (MapScenario scenario in MapScenarios.All())
         {
-            for (int act = RunActs.First; act <= RunActs.Total; act++)
+            foreach (int act in scenario.Acts)
             {
                 foreach (ulong seed in scenario.Seeds)
                 {

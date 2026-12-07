@@ -154,6 +154,10 @@
   .card:hover { border-color: #42506d; }
   .card.status-approved { border-color: rgba(56, 201, 118, 0.45); }
   .card.status-flagged { border-color: rgba(255, 92, 108, 0.7); box-shadow: 0 0 0 1px rgba(255, 92, 108, 0.25); }
+  @media (min-width: 1020px) {
+    .card.colossal { grid-column: span 2; }
+  }
+  .badge.colossal { color: #ffcf6e; border-color: rgba(255, 196, 77, 0.6); background: rgba(255, 180, 48, 0.14); font-weight: 700; }
 
   .card-head {
     display: flex;
@@ -550,6 +554,7 @@
     <input class="search" id="searchInput" type="text" placeholder="Search unit id (e.g. archon, warden)..." />
     <div class="filter-group" id="statusFilters">
       <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="new">New / Unbaked</button>
       <button class="filter-btn" data-filter="unreviewed">Unreviewed</button>
       <button class="filter-btn" data-filter="flagged">Flagged</button>
       <button class="filter-btn" data-filter="approved">Approved</button>
@@ -748,6 +753,7 @@ function applyFilters() {
     if (q && !u.id.toLowerCase().includes(q)) return false;
     if (activeFaction !== "all" && u.faction !== activeFaction) return false;
     const e = feedback.units[u.id] || { status: "unreviewed", pins: [], note: "" };
+    if (activeFilter === "new") return !u.hasOriginal;
     if (activeFilter === "unreviewed") return e.status === "unreviewed" && !hasAnyFeedback(u.id);
     if (activeFilter === "flagged") return e.status === "flagged" || (e.pins && e.pins.length > 0) || (e.note && e.note.trim());
     if (activeFilter === "approved") return e.status === "approved";
@@ -766,10 +772,11 @@ function renderGrid() {
   filtered.forEach((u, idx) => {
     const e = feedback.units[u.id] || { status: "unreviewed", pins: [], note: "" };
     const card = document.createElement("div");
-    card.className = `card status-${e.status}`;
+    card.className = `card status-${e.status}${u.isColossal ? " colossal" : ""}`;
     card.dataset.uid = u.id;
 
     const pinCount = (e.pins || []).length;
+    const colossalBadge = u.isColossal ? `<span class="badge colossal">COLOSSAL · 4-HEX (2×)</span>` : "";
     const diffBadge = u.diffPct !== null && u.diffPct > 0.1
       ? `<span class="badge diff">Δ ${u.diffPct}%</span>` : "";
     const pfoBadge = u.hasOverride ? `<span class="badge pfo">.pfo</span>` : "";
@@ -809,7 +816,7 @@ function renderGrid() {
       <div class="card-head">
         <span class="unit-id" title="${u.id}">${u.id}</span>
         <div class="spacer"></div>
-        ${pinBadge}${pfoBadge}${diffBadge}
+        ${colossalBadge}${pinBadge}${pfoBadge}${diffBadge}
       </div>
       <div class="card-sprites ${gridView === "compare" ? "compare-mode" : ""}">${spritesHtml}</div>
       <div class="card-foot">
@@ -897,7 +904,8 @@ function renderModal() {
   const stage = document.getElementById("tiersStage");
   stage.innerHTML = "";
   const tiersToShow = modalTierFocus === "all" ? TIERS : [modalTierFocus];
-  const pxSize = modalTierFocus === "all" ? modalZoomPx : Math.max(modalZoomPx, 450);
+  const basePxSize = modalTierFocus === "all" ? modalZoomPx : Math.max(modalZoomPx, 450);
+  const pxSize = u.isColossal ? Math.round(basePxSize * 1.4) : basePxSize;
   document.getElementById("zoomLabel").textContent = `${(pxSize / 150).toFixed(1)}×`;
 
   tiersToShow.forEach(tier => {
@@ -1306,6 +1314,17 @@ async function init() {
     opt.textContent = `Faction: ${f}`;
     sel.appendChild(opt);
   });
+
+  const newCount = roster.filter(u => !u.hasOriginal).length;
+  const newBtn = document.querySelector('#statusFilters [data-filter="new"]');
+  if (newBtn) newBtn.textContent = `New / Unbaked (${newCount})`;
+
+  const urlFilter = new URLSearchParams(window.location.search).get("filter");
+  if (urlFilter && document.querySelector(`#statusFilters [data-filter="${urlFilter}"]`)) {
+    activeFilter = urlFilter;
+    document.querySelectorAll("#statusFilters .filter-btn").forEach(b =>
+      b.classList.toggle("active", b.dataset.filter === activeFilter));
+  }
 
   applyFilters();
 }

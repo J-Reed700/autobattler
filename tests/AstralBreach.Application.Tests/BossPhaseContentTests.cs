@@ -8,6 +8,9 @@ using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
+using AstralBreach.Domain.Content.Effects.Actions;
+using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -28,7 +31,7 @@ public sealed class BossPhaseContentTests
             .Where(u => u.Profile.UnitClass == UnitClass.Boss)
             .ToList();
 
-        Assert.Equal(9, bosses.Count);
+        Assert.Equal(12, bosses.Count);
         foreach (UnitDefinition boss in bosses)
         {
             Assert.NotEmpty(boss.Kit.Phases);
@@ -65,6 +68,54 @@ public sealed class BossPhaseContentTests
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.BossPhasesOnNonBoss);
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.BossPhaseThresholdsNotDescending);
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.ValueOutOfRange && p.Location.EndsWith("HpThresholdPercent", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Act4MythicBossesDefineIndexedPhaseAbilitiesWaveSurgesAndScheduledReinforcements()
+    {
+        (string BossId, string EncounterId)[] mythicBosses =
+        [
+            ("boss_sol_maw", "enc_act4_boss_sol_maw"),
+            ("boss_malakor", "enc_act4_boss_malakor"),
+            ("boss_charybdis", "enc_act4_boss_charybdis")
+        ];
+
+        foreach ((string bossId, string encounterId) in mythicBosses)
+        {
+            UnitDefinition boss = _catalog.GetUnit(new UnitDefId(bossId));
+            Assert.Equal(2, boss.Kit.Phases.Count);
+            foreach (BossPhaseDefinition phase in boss.Kit.Phases)
+            {
+                Assert.True(phase.Transition.SurgeNextWave);
+                AbilityDefinition ability = Assert.IsType<AbilityDefinition>(phase.PhaseAbility);
+                Assert.True(_catalog.Abilities.ContainsKey(ability.Id));
+            }
+
+            EncounterDefinition encounter = _catalog.GetEncounter(new EncounterDefId(encounterId));
+            Assert.Equal(BattlefieldLayout.Colossal9x7, encounter.BoardLayout);
+            Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 2);
+            Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 3);
+        }
+    }
+
+    [Fact]
+    public void ValidationRejectsManaLoopInsideBossPhaseAbility()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(_catalog);
+        UnitDefinition boss = _catalog.GetUnit(new UnitDefId("boss_sol_maw"));
+        var loopingAbility = new AbilityDefinition(
+            new AbilityDefId("ab_boss_loop_test"),
+            "Infinite Loop",
+            "Refills own mana.",
+            [new TargetedStep(new SelfSelector(), [new FillManaAction()], [])]);
+        BossPhaseDefinition badPhase = boss.Kit.Phases[0] with { PhaseAbility = loopingAbility };
+
+        catalog.Put(boss with { Kit = boss.Kit with { BossPhases = [badPhase, boss.Kit.Phases[1]] } });
+
+        ContentValidationReport report = ContentValidator.CreateDefault().Validate(
+            new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources()));
+
+        Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.UnitManaLoop && p.Location.Contains("PhaseAbility", StringComparison.Ordinal));
     }
 
     [Fact]

@@ -20,10 +20,17 @@ internal static class ActMapSnapshotBuilder
             ? [.. map.GetReachableNodes(run.CurrentNodeId).Select(n => n.Id)]
             : [];
         var route = new MapRouteSnapshot(run.CurrentNodeId, [.. run.VisitedNodeIds.Order()], reachable);
-        return new ActMapSnapshot(
-            map.ActNumber,
+        ActMapSpec spec = ActMapLayout.ForAct(map.ActNumber);
+        var layout = new ActMapLayoutSnapshot(
             map.TotalFloors,
             map.LanesPerFloor,
+            spec.BossFloor,
+            spec.MidActVaultFloor,
+            spec.PreBossForgeFloor,
+            [.. spec.SectorSpans.Select(static span => new MapSectorSpanSnapshot(span.StartFloor, span.EndFloor))]);
+        return new ActMapSnapshot(
+            map.ActNumber,
+            layout,
             [.. map.Nodes.Select(node => ToSnapshot(node, run, catalog))],
             map.BossNodeId,
             route);

@@ -1,4 +1,3 @@
-using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -21,7 +20,7 @@ internal static class BoardUnitQueries
 
         if (units.TryGetRemoved(id, out RemovedUnit removed))
         {
-            location = new UnitLocation(removed.Position, BoardGeometry.World3DToHex(removed.Position));
+            location = new UnitLocation(removed.Position, units.Space.World3DToHex(removed.Position));
             return true;
         }
 
@@ -35,5 +34,5 @@ internal static class BoardUnitQueries
 
     /// <summary>Where the unit is, or the floor of <paramref name="fallback"/> when the board doesn't know.</summary>
     public static Vector3 LocateOr(this IBoardUnits units, UnitId id, HexCoord fallback) =>
-        units.TryLocate(id, out UnitLocation location) ? location.Position : BoardGeometry.FloorOf(fallback);
+        units.TryLocate(id, out UnitLocation location) ? location.Position : units.Space.FloorOf(fallback);
 }

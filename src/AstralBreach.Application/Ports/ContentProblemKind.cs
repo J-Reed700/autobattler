@@ -175,5 +175,8 @@ public enum ContentProblemKind
     BossPhasesOnNonBoss = 36,
 
     /// <summary>A boss phase states an HP threshold that is not strictly lower than the phase before it.</summary>
-    BossPhaseThresholdsNotDescending = 37
+    BossPhaseThresholdsNotDescending = 37,
+
+    /// <summary>An encounter places a multi-hex unit's footprint overlapping another spawn's occupied hexes.</summary>
+    OverlappingSpawnFootprint = 38
 }

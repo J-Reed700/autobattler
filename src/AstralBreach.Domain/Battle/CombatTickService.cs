@@ -149,7 +149,7 @@ public sealed class CombatTickService : ICombatTickService
         TargetSelection selection,
         IReadOnlyList<PositionedUnit> enemies)
     {
-        if (!actor.Unit.CanCastAbility || actor.Unit.Definition.Kit.ActiveAbility is not { } ability)
+        if (!actor.Unit.CanCastAbility || actor.Unit.ActiveAbility is not { } ability)
         {
             return false;
         }
@@ -178,14 +178,14 @@ public sealed class CombatTickService : ICombatTickService
         IReadOnlyList<PositionedUnit> enemies)
     {
         int range = actor.Unit.Stats.Range;
-        if (actor.Pos.DistanceTo(selection.Target.Pos) <= range || selection.Reason == TargetReason.Taunted)
+        if (actor.DistanceTo(selection.Target) <= range || selection.Reason == TargetReason.Taunted)
         {
             return selection.Target;
         }
 
         PositionedUnit? reachableFallback = CommanderScreening.Filter(actor.Unit, enemies)
-            .Where(e => actor.Pos.DistanceTo(e.Pos) <= range)
-            .OrderBy(e => actor.Pos.DistanceTo(e.Pos))
+            .Where(e => actor.DistanceTo(e) <= range)
+            .OrderBy(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
             .FirstOrDefault();
@@ -243,7 +243,7 @@ public sealed class CombatTickService : ICombatTickService
 
         // Every branch that moves the unit or casts has already returned, so the position read
         // at the top of this turn still holds.
-        if (actor.Pos.DistanceTo(target.Pos) <= unit.Stats.Range)
+        if (actor.DistanceTo(target) <= unit.Stats.Range)
         {
             ExecuteBasicAttack(battle, unit, target.Unit);
             battle.EventBus.Flush();
@@ -252,7 +252,7 @@ public sealed class CombatTickService : ICombatTickService
 
     private void ExecuteAbilityCast(BattleAggregate battle, Unit caster, Unit target, HexCoord targetPos)
     {
-        var ability = caster.Definition.Kit.ActiveAbility!;
+        var ability = caster.ActiveAbility!;
         caster.ConsumeManaForCast();
 
         battle.EventBus.Publish(new AbilityCastEvent(battle.CurrentTick, caster.Id, ability.Id, target.Id));

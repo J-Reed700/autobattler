@@ -41,7 +41,7 @@ internal static class SystemsContent
         new(
             id,
             id.Value,
-            new UnitProfile(unitClass, MovementArchetype.Anchor, TargetingPriority.Nearest, Traits: [.. traits ?? []], SwarmSummonFor: swarmSummonFor),
+            new UnitProfile(unitClass, MovementArchetype.Anchor, TargetingPriority.Nearest, Traits: [.. traits ?? []], SwarmSummonFor: swarmSummonFor, Footprint: UnitFootprint.Single),
             stats ?? DefaultStats,
             Reforming: reforming,
             Kit: new UnitKit(InnateTriggers: [], CommandPhaseEnergyBonus: commandPhaseEnergyBonus));

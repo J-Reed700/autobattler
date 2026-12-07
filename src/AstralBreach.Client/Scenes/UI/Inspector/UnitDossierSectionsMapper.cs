@@ -18,7 +18,9 @@ internal static class UnitDossierSectionsMapper
     public static UnitDossierSectionsModel Map(UnitSnapshot unit, UnitDefinition definition, IContentCatalog catalog)
     {
         UnitKit kit = definition.Kit;
-        AbilityDefinition? active = kit.ActiveAbility;
+        AbilityDefinition? active = unit.Condition.BossPhase is { } bossPhase
+            ? bossPhase.ActiveAbility
+            : kit.ActiveAbility;
         return new UnitDossierSectionsModel(
             AscensionCardMapper.Map(unit.Loadout, definition.Promotion),
             active is null ? null : DossierSubCardModel.Titled(UnitDossierText.Active(active.Name), active.Description, AstralPalette.ManaBlue),

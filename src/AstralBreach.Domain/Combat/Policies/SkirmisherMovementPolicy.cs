@@ -19,17 +19,17 @@ public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMoveme
         IReadOnlyList<PositionedUnit> enemies = situation.Enemies;
         IHexGridReadOnly grid = situation.Grid;
 
-        bool threatenedInMelee = enemies.Any(e => actor.Pos.DistanceTo(e.Pos) == 1);
+        bool threatenedInMelee = enemies.Any(e => actor.DistanceTo(e) == 1);
         if (threatenedInMelee && actor.Unit.SkirmishDashCooldownTicks <= 0)
         {
-            HexCoord targetPos = situation.Target.Pos;
+            PositionedUnit target = situation.Target;
             int range = actor.Unit.Stats.Range;
             HexCoord? retreatHex = grid.AllHexes
                 .Where(h => actor.Pos.DistanceTo(h) == DashHexes &&
                             !grid.IsOccupied(h) &&
-                            enemies.Min(e => h.DistanceTo(e.Pos)) > 1)
-                .OrderByDescending(h => h.DistanceTo(targetPos) <= range ? 1 : 0)
-                .ThenByDescending(h => enemies.Min(e => h.DistanceTo(e.Pos)))
+                            enemies.Min(e => e.DistanceTo(h)) > 1)
+                .OrderByDescending(h => target.DistanceTo(h) <= range ? 1 : 0)
+                .ThenByDescending(h => enemies.Min(e => e.DistanceTo(h)))
                 .ThenBy(h => h)
                 .Cast<HexCoord?>()
                 .FirstOrDefault();

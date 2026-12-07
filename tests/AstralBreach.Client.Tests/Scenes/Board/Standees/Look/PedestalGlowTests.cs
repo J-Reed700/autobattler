@@ -29,5 +29,5 @@ public sealed class PedestalGlowTests
         Assert.Equal(new PedestalGlow(Rim.Lerp(AstralPalette.TierApexGold, 0.55f), 1.85f), PedestalGlow.Of(Rim, AtStage(PromotionStage.Apex), framed: true));
     }
 
-    private static StandeeRank AtStage(PromotionStage stage) => new(Large: false, Hero: false, stage);
+    private static StandeeRank AtStage(PromotionStage stage) => new(Large: false, Hero: false, stage, UnitFootprint.Single);
 }

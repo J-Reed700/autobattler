@@ -114,7 +114,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_null_warden",
         "col": 6,
         "row": 1,
         "spawnPulse": 3
@@ -140,7 +140,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_brood_spark",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
@@ -152,7 +152,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_brood_spark",
         "col": 5,
         "row": 3,
         "spawnPulse": 2
@@ -166,13 +166,13 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -198,19 +198,19 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_blight_acolyte",
         "col": 6,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_blight_acolyte",
         "col": 6,
         "row": 0,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_blight_stalker",
         "col": 6,
         "row": 4,
         "spawnPulse": 1
@@ -222,7 +222,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 5,
         "row": 2,
         "spawnPulse": 2
@@ -237,26 +237,26 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 6,
         "row": 2,
         "spawnPulse": 1,
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_null_zealot",
         "col": 5,
         "row": 0,
         "spawnPulse": 2
@@ -268,7 +268,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_null_warden",
         "col": 5,
         "row": 3,
         "spawnPulse": 3
@@ -283,7 +283,7 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_blight_stalker",
         "col": 5,
         "row": 0,
         "spawnPulse": 1
@@ -302,13 +302,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_vector_skirmisher",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_brood_spark",
         "col": 4,
         "row": 2,
         "spawnPulse": 2
@@ -320,7 +320,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_vector_blinker",
         "col": 6,
         "row": 2,
         "spawnPulse": 2
@@ -346,13 +346,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_ironclad_ram",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 6,
         "row": 1,
         "spawnPulse": 1
@@ -364,7 +364,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 5,
         "row": 2,
         "spawnPulse": 2
@@ -384,7 +384,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_brood_conduit",
         "col": 6,
         "row": 1,
         "spawnPulse": 1
@@ -396,13 +396,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_brood_mantis",
         "col": 4,
         "row": 4,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_brood_matron",
         "col": 5,
         "row": 0,
         "spawnPulse": 2
@@ -416,25 +416,25 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_ironclad_ram",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 6,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 6,
         "row": 1,
         "spawnPulse": 2
@@ -454,25 +454,25 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_brood_matron",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_brood_mantis",
         "col": 4,
         "row": 0,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_blight_stalker",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_brood_conduit",
         "col": 6,
         "row": 2,
         "spawnPulse": 1
@@ -484,7 +484,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_brood_mantis",
         "col": 5,
         "row": 1,
         "spawnPulse": 2
@@ -506,19 +506,19 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_ironclad_ram",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 6,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 6,
         "row": 4,
         "spawnPulse": 2
@@ -530,7 +530,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 5,
         "row": 3,
         "spawnPulse": 2
@@ -545,7 +545,7 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_brood_matron",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -558,34 +558,28 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_brood_conduit",
         "col": 6,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_brood_mantis",
         "col": 4,
         "row": 4,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_null_siphon",
         "col": 5,
         "row": 0,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_null_reaver",
         "col": 6,
         "row": 2,
         "spawnPulse": 2
-      },
-      {
-        "unitDefId": "void_inquisitor",
-        "col": 6,
-        "row": 0,
-        "spawnPulse": 3
       }
     ]
   },
@@ -660,7 +654,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_brood_matron",
         "col": 6,
         "row": 3,
         "spawnPulse": 1
@@ -672,7 +666,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_vector_sniper",
         "col": 4,
         "row": 4,
         "spawnPulse": 2
@@ -736,7 +730,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 6,
         "row": 4,
         "spawnPulse": 1
@@ -748,7 +742,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_null_reaver",
         "col": 5,
         "row": 4,
         "spawnPulse": 2
@@ -801,7 +795,7 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_blight_archon",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -814,7 +808,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "horizon_wraith",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 5,
         "row": 5,
         "spawnPulse": 1
@@ -853,7 +847,7 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_ironclad_centurion",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -872,7 +866,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 6,
         "row": 1,
         "spawnPulse": 1
@@ -896,7 +890,7 @@
         "spawnPulse": 3
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_null_inquisitor",
         "col": 5,
         "row": 3,
         "spawnPulse": 3
@@ -930,13 +924,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_null_reaver",
         "col": 5,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_vector_sniper",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -962,7 +956,7 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_null_warden",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -980,13 +974,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_blight_acolyte",
         "col": 6,
         "row": 5,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_vector_skirmisher",
         "col": 4,
         "row": 4,
         "spawnPulse": 2
@@ -1000,19 +994,19 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_vector_skirmisher",
         "col": 5,
         "row": 0,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_vector_blinker",
         "col": 5,
         "row": 5,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_vector_skirmisher",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -1024,7 +1018,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_brood_conduit",
         "col": 6,
         "row": 2,
         "spawnPulse": 2
@@ -1039,26 +1033,26 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_null_warden",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_null_zealot",
         "col": 6,
         "row": 1,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_null_zealot",
         "col": 6,
         "row": 4,
         "spawnPulse": 1,
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_blight_acolyte",
         "col": 4,
         "row": 0,
         "spawnPulse": 1
@@ -1070,7 +1064,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_brood_conduit",
         "col": 6,
         "row": 2,
         "spawnPulse": 3
@@ -1090,19 +1084,19 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 6,
         "row": 0,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 6,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 6,
         "row": 4,
         "spawnPulse": 1
@@ -1134,13 +1128,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_ironclad_ram",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_vector_lancer",
         "col": 4,
         "row": 5,
         "spawnPulse": 1
@@ -1152,7 +1146,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_vector_blinker",
         "col": 5,
         "row": 0,
         "spawnPulse": 2
@@ -1173,7 +1167,7 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_null_warden",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -1186,13 +1180,13 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_null_siphon",
         "col": 6,
         "row": 1,
         "spawnPulse": 1
@@ -1204,7 +1198,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_null_reaver",
         "col": 5,
         "row": 5,
         "spawnPulse": 1
@@ -1230,13 +1224,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "horizon_wraith",
+        "unitDefId": "enemy_null_reaver",
         "col": 5,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "horizon_wraith",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 5,
         "row": 5,
         "spawnPulse": 1
@@ -1268,7 +1262,7 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_ironclad_centurion",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -1280,13 +1274,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 6,
         "row": 0,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_brood_matron",
         "col": 6,
         "row": 3,
         "spawnPulse": 1
@@ -1326,13 +1320,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_brood_overmind",
         "col": 5,
         "row": 5,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_brood_matron",
         "col": 6,
         "row": 1,
         "spawnPulse": 1
@@ -1430,7 +1424,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_blight_censor",
         "col": 6,
         "row": 4,
         "spawnPulse": 2
@@ -1464,7 +1458,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "enemy_kinetic_breacher",
+        "unitDefId": "enemy_vector_executioner",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -1509,7 +1503,7 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "enemy_starforged_praetorian",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -1540,7 +1534,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 5,
         "row": 4,
         "spawnPulse": 3
@@ -1562,13 +1556,13 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "enemy_kinetic_breacher",
+        "unitDefId": "enemy_vector_lancer",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_vector_sniper",
         "col": 6,
         "row": 2,
         "spawnPulse": 1
@@ -1580,7 +1574,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_vector_blinker",
         "col": 6,
         "row": 4,
         "spawnPulse": 2
@@ -1607,13 +1601,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_starforged_praetorian",
+        "unitDefId": "enemy_ironclad_centurion",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_vector_sniper",
         "col": 6,
         "row": 0,
         "spawnPulse": 1
@@ -1625,7 +1619,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_kinetic_breacher",
+        "unitDefId": "enemy_vector_executioner",
         "col": 5,
         "row": 2,
         "spawnPulse": 1
@@ -1664,13 +1658,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_chitin_scuttler",
+        "unitDefId": "enemy_brood_spark",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_brood_conduit",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -1740,7 +1734,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_blight_spitter",
+        "unitDefId": "enemy_blight_acolyte",
         "col": 6,
         "row": 2,
         "spawnPulse": 1
@@ -1752,7 +1746,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_blight_stalker",
         "col": 6,
         "row": 1,
         "spawnPulse": 2
@@ -1810,13 +1804,13 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_vector_skirmisher",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_null_zealot",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
@@ -1898,13 +1892,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_null_zealot",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -1949,13 +1943,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_brood_conduit",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_chitin_scuttler",
+        "unitDefId": "enemy_brood_spark",
         "col": 4,
         "row": 3,
         "spawnPulse": 2
@@ -2008,7 +2002,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_starforged_praetorian",
+        "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 1,
         "spawnPulse": 2
@@ -2020,7 +2014,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_ironclad_welder",
         "col": 5,
         "row": 1,
         "spawnPulse": 3
@@ -2054,19 +2048,19 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_blight_stalker",
         "col": 4,
         "row": 4,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "enemy_rift_phantom",
+        "unitDefId": "enemy_null_zealot",
         "col": 4,
         "row": 0,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_inquisitor",
+        "unitDefId": "enemy_vector_blinker",
         "col": 5,
         "row": 2,
         "spawnPulse": 3
@@ -2204,19 +2198,19 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_vector_sniper",
         "col": 6,
         "row": 2,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_vector_blinker",
         "col": 5,
         "row": 3,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "breach_trooper",
+        "unitDefId": "enemy_vector_lancer",
         "col": 4,
         "row": 3,
         "spawnPulse": 2
@@ -2346,13 +2340,13 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "plasma_marksman",
+        "unitDefId": "enemy_brood_conduit",
         "col": 6,
         "row": 1,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 5,
         "row": 3,
         "spawnPulse": 2
@@ -2374,7 +2368,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "unitDefId": "enemy_blight_censor",
         "col": 5,
         "row": 2,
         "spawnPulse": 1
@@ -2386,13 +2380,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_kinetic_breacher",
+        "unitDefId": "enemy_blight_stalker",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_chrono_slip_stalker",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 4,
         "row": 1,
         "spawnPulse": 2
@@ -2418,13 +2412,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_chrono_slip_stalker",
+        "unitDefId": "enemy_vector_lancer",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_vector_blinker",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
@@ -2508,7 +2502,7 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "unitDefId": "enemy_null_warden",
         "col": 5,
         "row": 2,
         "spawnPulse": 1
@@ -2526,13 +2520,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "slag_juggernaut",
+        "unitDefId": "enemy_null_siphon",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_null_reaver",
         "col": 5,
         "row": 1,
         "spawnPulse": 2
@@ -2675,13 +2669,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_slag_cinder_drone",
+        "unitDefId": "enemy_blight_censor",
         "col": 6,
         "row": 3,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 5,
         "row": 2,
         "spawnPulse": 1
@@ -2700,7 +2694,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "enemy_chrono_slip_stalker",
+        "unitDefId": "enemy_blight_stalker",
         "col": 4,
         "row": 3,
         "spawnPulse": 2
@@ -2935,7 +2929,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "aegis_corruptor",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -2988,7 +2982,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "horizon_wraith",
+        "unitDefId": "enemy_vector_sniper",
         "col": 4,
         "row": 1,
         "spawnPulse": 2
@@ -3000,7 +2994,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "void_assassin",
+        "unitDefId": "enemy_null_reaver",
         "col": 4,
         "row": 4,
         "spawnPulse": 2
@@ -3060,7 +3054,7 @@
     "tier": "Skirmish",
     "spawns": [
       {
-        "unitDefId": "enemy_rift_ravager",
+        "unitDefId": "enemy_vector_blinker",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -3072,13 +3066,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_rift_ravager",
+        "unitDefId": "enemy_vector_executioner",
         "col": 4,
         "row": 1,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "rift_hound",
+        "unitDefId": "enemy_null_reaver",
         "col": 4,
         "row": 4,
         "spawnPulse": 1
@@ -3087,12 +3081,6 @@
         "unitDefId": "enemy_eclipse_penumbra_sentinel",
         "col": 5,
         "row": 2,
-        "spawnPulse": 2
-      },
-      {
-        "unitDefId": "horizon_wraith",
-        "col": 4,
-        "row": 0,
         "spawnPulse": 2
       }
     ]
@@ -3205,7 +3193,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_horizon_gravity_obelisk",
+        "unitDefId": "enemy_brood_overmind",
         "col": 6,
         "row": 3,
         "spawnPulse": 1
@@ -3264,7 +3252,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "enemy_plague_reaper",
+        "unitDefId": "enemy_blight_archon",
         "col": 5,
         "row": 3,
         "spawnPulse": 1
@@ -3276,7 +3264,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_rift_ravager",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
@@ -3321,7 +3309,7 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_singularity_bulwark",
+        "unitDefId": "enemy_ironclad_centurion",
         "col": 4,
         "row": 3,
         "spawnPulse": 1
@@ -3340,7 +3328,7 @@
         "isDoctrineBearer": true
       },
       {
-        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "unitDefId": "enemy_null_inquisitor",
         "col": 6,
         "row": 2,
         "spawnPulse": 2
@@ -3352,7 +3340,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "arc_conductor",
+        "unitDefId": "enemy_ironclad_mortar",
         "col": 5,
         "row": 3,
         "spawnPulse": 2
@@ -3373,7 +3361,7 @@
     "tier": "Elite",
     "spawns": [
       {
-        "unitDefId": "enemy_rift_ravager",
+        "unitDefId": "enemy_vector_executioner",
         "col": 4,
         "row": 2,
         "spawnPulse": 1
@@ -3391,13 +3379,13 @@
         "spawnPulse": 1
       },
       {
-        "unitDefId": "enemy_horizon_rift_weaver",
+        "unitDefId": "enemy_brood_conduit",
         "col": 5,
         "row": 2,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "enemy_plague_reaper",
+        "unitDefId": "enemy_null_inquisitor",
         "col": 5,
         "row": 3,
         "spawnPulse": 2
@@ -3408,12 +3396,6 @@
         "row": 1,
         "spawnPulse": 1,
         "isDoctrineBearer": true
-      },
-      {
-        "unitDefId": "enemy_horizon_gravity_obelisk",
-        "col": 6,
-        "row": 2,
-        "spawnPulse": 3
       }
     ]
   },
@@ -3471,6 +3453,348 @@
         "unitDefId": "enemy_horizon_rift_weaver",
         "col": 5,
         "row": 1,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_elite_wyrmkin_vanguard",
+    "name": "Wyrmkin Vanguard",
+    "actNumber": 4,
+    "doctrineId": "doctrine_feedback_loop",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_wyrmkin",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_clutch_egg",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_elite_ossuary_guard",
+    "name": "Ossuary Ritual Guard",
+    "actNumber": 4,
+    "doctrineId": "doctrine_venom_lash",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "mythic_flesh_abomination",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_ritual_acolyte",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 4,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_elite_abyssal_tide",
+    "name": "Abyssal Tide-Pack",
+    "actNumber": 4,
+    "doctrineId": "doctrine_umbral_mark",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_boss_sol_maw",
+    "name": "Crucible of Sol-Maw",
+    "actNumber": 4,
+    "doctrineId": "doctrine_slow_burn",
+    "tier": "Boss",
+    "boardLayout": "Colossal9x7",
+    "spawns": [
+      {
+        "unitDefId": "boss_sol_maw",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_wyrmkin",
+        "col": 8,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_clutch_egg",
+        "col": 8,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_ember_whelp",
+        "col": 8,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_dragonspawn",
+        "col": 8,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "mythic_wyrmkin",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_boss_malakor",
+    "name": "Cathedra of Malakor",
+    "actNumber": 4,
+    "doctrineId": "doctrine_martyrs_wake",
+    "tier": "Boss",
+    "boardLayout": "Colossal9x7",
+    "spawns": [
+      {
+        "unitDefId": "boss_malakor",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_flesh_abomination",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 8,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_risen_ghoul",
+        "col": 8,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_ritual_acolyte",
+        "col": 8,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_flesh_abomination",
+        "col": 8,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "mythic_blight_cultist",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act4_boss_charybdis",
+    "name": "Maelstrom of Charybdis",
+    "actNumber": 4,
+    "doctrineId": "doctrine_blood_in_the_water",
+    "tier": "Boss",
+    "boardLayout": "Colossal9x7",
+    "spawns": [
+      {
+        "unitDefId": "boss_charybdis",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 8,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 8,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_tide_spawn",
+        "col": 8,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "mythic_deep_caller",
+        "col": 8,
+        "row": 4,
         "spawnPulse": 3
       }
     ]

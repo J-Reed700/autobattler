@@ -78,7 +78,8 @@ public sealed class BalanceArgumentParserTests
     [InlineData("1", 1)]
     [InlineData("2", 2)]
     [InlineData("3", 3)]
-    public void ActsAreOneToThreeOrAll(string text, int? expected)
+    [InlineData("4", 4)]
+    public void ActsAreOneToFourOrAll(string text, int? expected)
     {
         Assert.Equal(expected, Options("--act", text).ActFilter);
         Assert.Equal(expected, Options($"--act={text}").ActFilter);
@@ -179,13 +180,13 @@ public sealed class BalanceArgumentParserTests
     }
 
     [Theory]
-    [InlineData("4")]
+    [InlineData("5")]
     [InlineData("0")]
     [InlineData("first")]
     [InlineData("")]
     public void AnUnknownActIsRejectedWithItsText(string text)
     {
-        Assert.Equal($"Invalid act '{text}'. Expected 1, 2, 3, or all.", Error("--act", text));
+        Assert.Equal($"Invalid act '{text}'. Expected 1, 2, 3, 4, or all.", Error("--act", text));
     }
 
     [Theory]

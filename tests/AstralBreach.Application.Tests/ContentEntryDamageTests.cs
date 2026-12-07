@@ -116,7 +116,7 @@ public sealed class ContentEntryDamageTests
     // A number outside its range, which loaded as the lowest one in range: an act before the first or after the
     // last, a spawn before the first pulse and a critical multiplier below 1.
     [InlineData(Skirmish + " set /actNumber 0", "ValueOutOfRange at " + SkirmishAt + ".ActNumber: '0'")]
-    [InlineData(Skirmish + " set /actNumber 4", "ValueOutOfRange at " + SkirmishAt + ".ActNumber: '4'")]
+    [InlineData(Skirmish + " set /actNumber 5", "ValueOutOfRange at " + SkirmishAt + ".ActNumber: '5'")]
     [InlineData(Skirmish + " set /spawns/0/spawnPulse 0", "ValueOutOfRange at " + SkirmishAt + ".Spawns[0].SpawnPulse: '0'")]
     [InlineData(Lancer + " set /baseStats/critMultiplier 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritMultiplier: '0'")]
     [InlineData(Lancer + " set /baseStats/critMultiplier 0.99", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritMultiplier: '0.99'")]

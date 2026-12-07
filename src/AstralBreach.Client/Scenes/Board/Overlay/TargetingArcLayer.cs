@@ -43,7 +43,7 @@ internal sealed class TargetingArcLayer : IOverlayLayer
     private void PaintPickupArc(OverlayFrame frame, UnitId pickedUp)
     {
         UnitSnapshot? pickedUnit = frame.Snapshot.Battlefield.Units.FirstOrDefault(u => u.Id == pickedUp);
-        if (pickedUnit is null || !frame.TryProject(Above(HexToWorld3D(pickedUnit.Position), HexTopY + 0.35f), out Vector2 originScreen))
+        if (pickedUnit is null || !frame.TryProject(Above(frame.Space.HexToWorld3D(pickedUnit.Position), HexTopY + 0.35f), out Vector2 originScreen))
         {
             return;
         }
@@ -61,7 +61,7 @@ internal sealed class TargetingArcLayer : IOverlayLayer
         if (_interaction.Gesture.HoveredHex is HexCoord hovered &&
             _battle.Rules is not null &&
             _battle.Rules.IsValidRepositionDestination(pickedUp, hovered) &&
-            frame.TryProject(Above(HexToWorld3D(hovered), HexTopY + 0.12f), out Vector2 snappedScreen))
+            frame.TryProject(Above(frame.Space.HexToWorld3D(hovered), HexTopY + 0.12f), out Vector2 snappedScreen))
         {
             return snappedScreen;
         }

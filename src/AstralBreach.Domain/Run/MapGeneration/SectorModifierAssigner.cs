@@ -70,7 +70,7 @@ internal static class SectorModifierAssigner
         }
     }
 
-    /// <summary>The generator refuses a number that is no act before any pass runs, so only an act reaches here.</summary>
+    /// <summary>The generator only runs this pass for standard acts (1–3); Mythic Breach is built separately.</summary>
     private static double HazardChance(int actNumber) => actNumber switch
     {
         1 => 0.34,

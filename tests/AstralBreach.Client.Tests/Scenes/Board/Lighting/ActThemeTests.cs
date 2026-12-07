@@ -6,17 +6,17 @@ namespace AstralBreach.Client.Tests.Scenes.Board.Lighting;
 public sealed class ActThemeTests
 {
     [Fact]
-    public void EveryActOfARunHasATheme()
+    public void EveryCampaignActHasATheme()
     {
         Assert.Equal(
-            [ActTheme.AstralPerimeter, ActTheme.SunkenForgeSpire, ActTheme.SingularitySanctum],
+            [ActTheme.AstralPerimeter, ActTheme.SunkenForgeSpire, ActTheme.SingularitySanctum, ActTheme.MythicBreach],
             Enumerable.Range(RunActs.First, RunActs.Total).Select(ActTheme.For));
     }
 
     [Theory]
     [InlineData(RunActs.First - 1)]
     [InlineData(RunActs.Total + 1)]
-    public void AnActNoRunReachesFailsLoudly(int actNumber)
+    public void AnActWithNoThemeFailsLoudly(int actNumber)
     {
         ArgumentOutOfRangeException failure = Assert.Throws<ArgumentOutOfRangeException>(() => ActTheme.For(actNumber));
 

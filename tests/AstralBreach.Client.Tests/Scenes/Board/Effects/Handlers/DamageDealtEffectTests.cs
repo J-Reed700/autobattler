@@ -7,6 +7,7 @@ using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using Godot;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects.Handlers;
@@ -170,7 +171,7 @@ public sealed class DamageDealtEffectTests
     {
         List<IBoardCue> cues = EffectCues.Of(_effect, Damage(5), _units);
 
-        Assert.Equal(Above(FloorOf(_victim.Position), 0.75f), cues.OfType<FlashCue>().Single().Position);
+        Assert.Equal(Above(BoardGeometry.Standard.FloorOf(_victim.Position), 0.75f), cues.OfType<FlashCue>().Single().Position);
         Assert.DoesNotContain(cues, cue => cue is HitFlashCue);
     }
 

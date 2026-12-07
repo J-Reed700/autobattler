@@ -5,6 +5,7 @@ using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using Godot;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects.Handlers;
@@ -26,7 +27,7 @@ public sealed class UnitDeployedEffectTests
         List<IBoardCue> cues = Show(unit);
 
         Color color = faction == Faction.Player ? AstralPalette.PlayerAccent : AstralPalette.EnemyAccent;
-        Assert.Equal<IBoardCue>([new SpawnDropCue(unit.Id), new RingCue(Above(FloorOf(Hex), 0.07f), color, 0.30f, 1.15f, 0.34f)], cues);
+        Assert.Equal<IBoardCue>([new SpawnDropCue(unit.Id), new RingCue(Above(BoardGeometry.Standard.FloorOf(Hex), 0.07f), color, 0.30f, 1.15f, 0.34f)], cues);
     }
 
     [Fact]
@@ -40,7 +41,7 @@ public sealed class UnitDeployedEffectTests
         Assert.Equal<Type>(
             [typeof(SpawnDropCue), typeof(RingCue), typeof(SparkBurstCue), typeof(FlashCue), typeof(CameraPunchCue), typeof(HitstopCue), typeof(ShockwaveCue)],
             EffectCues.Kinds(cues));
-        Assert.Equal(new ShockwaveCue(FloorOf(Hex), boss.Id, 0.14f), cues[^1]);
+        Assert.Equal(new ShockwaveCue(BoardGeometry.Standard.FloorOf(Hex), boss.Id, 0.14f), cues[^1]);
         Assert.Equal(new CameraPunchCue(0.68f), cues[4]);
     }
 

@@ -11,10 +11,13 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
 {
     private const int SecondAct = 2;
     private const int ThirdAct = 3;
+    private const int FourthAct = 4;
     private const int UpgradedCardsInSecondAct = 3;
     private const int UpgradedCardsInThirdAct = 6;
+    private const int UpgradedCardsInFourthAct = 8;
     private const int MaxHpBonusInSecondAct = 10;
     private const int MaxHpBonusInThirdAct = 20;
+    private const int MaxHpBonusInFourthAct = 30;
 
     /// <summary>The commander's profile when it enters <paramref name="actNumber"/>.</summary>
     public ProgressionProfile Build(CommanderDefinition commander, int actNumber)
@@ -29,11 +32,23 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
             CommanderEquippedItemIds: BuildItems(actNumber));
     }
 
-    private static int MaxHpBonus(int actNumber) =>
-        actNumber >= ThirdAct ? MaxHpBonusInThirdAct : actNumber == SecondAct ? MaxHpBonusInSecondAct : 0;
+    private static int MaxHpBonus(int actNumber) => actNumber switch
+    {
+        1 => 0,
+        SecondAct => MaxHpBonusInSecondAct,
+        ThirdAct => MaxHpBonusInThirdAct,
+        FourthAct => MaxHpBonusInFourthAct,
+        _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no progression profile.")
+    };
 
-    private static int UpgradedCardCount(int actNumber) =>
-        actNumber >= ThirdAct ? UpgradedCardsInThirdAct : actNumber == SecondAct ? UpgradedCardsInSecondAct : 0;
+    private static int UpgradedCardCount(int actNumber) => actNumber switch
+    {
+        1 => 0,
+        SecondAct => UpgradedCardsInSecondAct,
+        ThirdAct => UpgradedCardsInThirdAct,
+        FourthAct => UpgradedCardsInFourthAct,
+        _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no progression profile.")
+    };
 
     private List<BattleDeckCard> BuildDeck(CommanderDefinition commander, CommanderProgressionAdditions additions, int actNumber)
     {

@@ -24,10 +24,14 @@ public sealed record AnvilPauldrons : IPart
     /// <summary>Adds a stepped outer shoulder plate edged in gold for an elite rank.</summary>
     public bool Double { get; init; }
 
+    /// <summary>Mirrored bind-space offset from the shoulder joint (+X shifts both pauldrons outward, +Y raises both).</summary>
+    public Vector3 Offset { get; init; }
+
     public void Attach(UnitBuild u)
     {
-        Matrix4x4 grow = Matrix4x4.CreateScale(Size, Joint);
-        Matrix4x4 seat = Rot(0, 0, -20f) * At(Joint) * grow;
+        Vector3 joint = Joint + Offset;
+        Matrix4x4 grow = Matrix4x4.CreateScale(Size, joint);
+        Matrix4x4 seat = Rot(0, 0, -20f) * At(joint) * grow;
         Seat.Pair(u, Dome(Plate, 0.135f, 0.095f, seg: 16, lip: 0.015f), seat);
         Vector2[] anvil =
         [
@@ -39,7 +43,7 @@ public sealed record AnvilPauldrons : IPart
         Seat.Pair(u, Spike(Horns, 0.03f, 0.07f, 6).Moved(Rot(0, 0, 76f)), At(-0.115f, 0.155f, 0) * seat);
         if (Double)
         {
-            Matrix4x4 step = Rot(0, 0, -28f) * At(Joint + new Vector3(0.055f, -0.035f, 0)) * grow;
+            Matrix4x4 step = Rot(0, 0, -28f) * At(joint + new Vector3(0.055f, -0.035f, 0)) * grow;
             Seat.Pair(u, Dome(Plate, 0.145f, 0.085f, seg: 16, lip: 0.018f), step);
             Seat.Pair(u, Shell(Horns, [V(0.144f, -0.02f), V(0.149f, 0.002f)], 0.012f, 360f, null, 90f, 16), step);
         }

@@ -38,6 +38,11 @@ internal static class BossPhaseText
             clauses.Add(order);
         }
 
+        if (phase.PhaseAbility is { } ability)
+        {
+            clauses.Add($"Ability: {ability.Name} — {ability.Description}");
+        }
+
         return string.Join(". ", clauses) + ".";
     }
 

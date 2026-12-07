@@ -39,17 +39,42 @@ public sealed class BattleCompletionTests
     }
 
     [Fact]
-    public void AnActThreeBossVictoryWinsTheCampaignWithActThreeScaledSalvage()
+    public void AnActThreeBossVictoryOpensTheBreachThresholdWithExtractionAllowed()
     {
-        // Act 3 Boss transitions to campaign Victory with Act 3 scaled salvage (+80).
+        // Act 3 Boss opens the Breach Threshold transition (CanExtract = true -> Standard Victory, or descend to Act 4).
         RunAggregate act3WinRun = StartOnABoss(actNumber: 3, seed: 14UL);
 
         Assert.Equal(RunOperationError.None, act3WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
+        Assert.Equal(RunPhase.ActTransition, act3WinRun.Phase);
+        Assert.NotNull(act3WinRun.PendingActTransition);
+        Assert.Equal(3, act3WinRun.PendingActTransition!.CompletedActNumber);
+        Assert.Equal(4, act3WinRun.PendingActTransition.NextActNumber);
+        Assert.True(act3WinRun.PendingActTransition.CanExtract);
+        Assert.Equal(110, act3WinRun.MaxHp);
+        Assert.Equal(95, act3WinRun.CurrentHp);
+        Assert.Equal(80 + BattleSalvage.ForBoss(3), act3WinRun.Salvage);
+        Assert.Equal(1, act3WinRun.BattlesWon);
+
+        CosmeticDefId? trophy = act3WinRun.PendingActTransition.CosmeticReward;
+        Assert.Equal(RunOperationError.None, act3WinRun.ExtractFromBreachThreshold());
         Assert.Equal(RunPhase.Victory, act3WinRun.Phase);
         Assert.Null(act3WinRun.PendingActTransition);
-        Assert.Equal(40, act3WinRun.CurrentHp);
-        Assert.Equal(80 + BattleSalvage.BossReward + 90, act3WinRun.Salvage);
-        Assert.Equal(1, act3WinRun.BattlesWon);
+        Assert.False(act3WinRun.IsMythicVictory);
+        Assert.Equal(trophy, act3WinRun.VictoryCosmeticReward);
+    }
+
+    [Fact]
+    public void AnActFourBossVictoryWinsTheMythicBreachDirectly()
+    {
+        RunAggregate act4WinRun = StartOnABoss(actNumber: 4, seed: 15UL);
+
+        Assert.Equal(RunOperationError.None, act4WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
+        Assert.Equal(RunPhase.Victory, act4WinRun.Phase);
+        Assert.Null(act4WinRun.PendingActTransition);
+        Assert.True(act4WinRun.IsMythicVictory);
+        Assert.Equal(40, act4WinRun.CurrentHp);
+        Assert.Equal(80 + BattleSalvage.ForBoss(4), act4WinRun.Salvage);
+        Assert.Equal(1, act4WinRun.BattlesWon);
     }
 
     [Fact]

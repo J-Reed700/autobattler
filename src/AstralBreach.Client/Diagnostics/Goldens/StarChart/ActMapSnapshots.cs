@@ -43,6 +43,6 @@ internal static class ActMapSnapshots
                 ? each with { Threat = each.Threat with { Sector = SectorModifierRules.For(SectorModifier.FluxSurge) } }
                 : each),
         ];
-        return run with { Map = new ActMapSnapshot(map.ActNumber, map.TotalFloors, map.LanesPerFloor, nodes, map.BossNodeId, map.Route) };
+        return run with { Map = new ActMapSnapshot(map.ActNumber, map.Layout, nodes, map.BossNodeId, map.Route) };
     }
 }

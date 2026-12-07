@@ -28,7 +28,7 @@ internal sealed class HoveredCueLayer : IOverlayLayer
 
         HexHighlightKind highlight = new HexHighlighter(_battle.Rules, frame.Snapshot, _interaction.Selection).Classify(hovered);
         if (HoveredCue.For(highlight, _interaction.Selection, frame.Snapshot.Battlefield.UnitAt(hovered)) is not HoveredCue cue ||
-            !frame.TryProject(Above(HexToWorld3D(hovered), HexTopY + 0.35f), out Vector2 pt))
+            !frame.TryProject(Above(frame.Space.HexToWorld3D(hovered), HexTopY + 0.35f), out Vector2 pt))
         {
             return;
         }

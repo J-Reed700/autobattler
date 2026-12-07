@@ -2,7 +2,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Domain.Primitives;
 using Godot;
-using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
+using AstralBreach.Client.Scenes.Board.Geometry;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects;
 
@@ -14,7 +14,7 @@ public sealed class BoardUnitQueriesTests
     [Fact]
     public void AStandingUnitIsWhereItsStandeeStandsOnItsSnapshotsHex()
     {
-        Vector3 between = FloorOf(new HexCoord(3, 2)).Lerp(FloorOf(new HexCoord(4, 2)), 0.6f);
+        Vector3 between = BoardGeometry.Standard.FloorOf(new HexCoord(3, 2)).Lerp(BoardGeometry.Standard.FloorOf(new HexCoord(4, 2)), 0.6f);
         _units.StandAt(_unit, between);
 
         Assert.True(_units.TryLocate(_unit.Id, out UnitLocation location));
@@ -25,10 +25,10 @@ public sealed class BoardUnitQueriesTests
     public void AUnitJustRemovedIsWhereItFellOnTheHexBeneath()
     {
         var fell = new HexCoord(5, 1);
-        _units.Remove(_unit.Id, FloorOf(fell), isHighValue: false);
+        _units.Remove(_unit.Id, BoardGeometry.Standard.FloorOf(fell), isHighValue: false);
 
         Assert.True(_units.TryLocate(_unit.Id, out UnitLocation location));
-        Assert.Equal(new UnitLocation(FloorOf(fell), fell), location);
+        Assert.Equal(new UnitLocation(BoardGeometry.Standard.FloorOf(fell), fell), location);
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public sealed class BoardUnitQueriesTests
     {
         var fallback = new HexCoord(6, 3);
 
-        Assert.Equal(FloorOf(fallback), _units.LocateOr(_unit.Id, fallback));
+        Assert.Equal(BoardGeometry.Standard.FloorOf(fallback), _units.LocateOr(_unit.Id, fallback));
     }
 
     [Theory]
@@ -58,7 +58,7 @@ public sealed class BoardUnitQueriesTests
     [InlineData(false, false)]
     public void AUnitJustRemovedWasHighValueOnlyIfItsStandeeShowedOne(bool isHighValue, bool expected)
     {
-        _units.Remove(_unit.Id, FloorOf(_unit.Position), isHighValue);
+        _units.Remove(_unit.Id, BoardGeometry.Standard.FloorOf(_unit.Position), isHighValue);
 
         Assert.Equal(expected, _units.WasHighValue(_unit.Id));
     }
