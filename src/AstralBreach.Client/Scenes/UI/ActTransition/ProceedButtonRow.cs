@@ -1,10 +1,14 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.ActTransition;
 
-/// <summary>The primary call to action: ADVANCE TO NEXT ACT, or at the Act 3 Breach Threshold, EXTRACT or DESCEND.</summary>
+/// <summary>
+/// The primary call to action: ADVANCE TO NEXT ACT, the Act 3 Breach Threshold decision, or the Act 4 Void Portal
+/// decision (extract for Mythic Victory or enter the Void Dimension).
+/// </summary>
 internal sealed class ProceedButtonRow
 {
     private readonly Action _proceed;
@@ -30,28 +34,36 @@ internal sealed class ProceedButtonRow
         rootCol.AddChild(_host);
     }
 
-    /// <summary>Populates the CTA row for either a standard act advance or the Act 3 Breach Threshold decision.</summary>
-    public void Show(bool canExtract)
+    /// <summary>Populates the CTA row for the transition's <paramref name="kind"/>.</summary>
+    public void Show(ActTransitionKind kind)
     {
         NodeChildren.Clear(_host);
 
-        if (canExtract)
+        switch (kind)
         {
-            Button extractBtn = AstralUiKit.CreateSecondaryButton("EXTRACT · CLAIM VICTORY", minHeight: 48f, fontSize: 14);
-            extractBtn.CustomMinimumSize = new Vector2(280f, 48f);
-            extractBtn.Pressed += _extract;
-            _host.AddChild(extractBtn);
-
-            Button descendBtn = AstralUiKit.CreatePrimaryButton("DESCEND INTO MYTHIC BREACH", minHeight: 48f, fontSize: 15);
-            descendBtn.CustomMinimumSize = new Vector2(320f, 48f);
-            descendBtn.Pressed += _proceed;
-            _host.AddChild(descendBtn);
-            return;
+            case ActTransitionKind.Standard:
+                AddButton(AstralUiKit.CreatePrimaryButton("ADVANCE TO NEXT ACT", minHeight: 48f, fontSize: 15), 340f, _proceed);
+                break;
+            case ActTransitionKind.BreachThreshold:
+                AddButton(AstralUiKit.CreateSecondaryButton("EXTRACT · CLAIM VICTORY", minHeight: 48f, fontSize: 14), 280f, _extract);
+                AddButton(AstralUiKit.CreatePrimaryButton("DESCEND INTO MYTHIC BREACH", minHeight: 48f, fontSize: 15), 320f, _proceed);
+                break;
+            case ActTransitionKind.VoidPortal:
+                AddButton(AstralUiKit.CreateSecondaryButton("EXTRACT · CLAIM MYTHIC VICTORY", minHeight: 48f, fontSize: 14), 310f, _extract);
+                AddButton(
+                    AstralUiKit.CreateActionButton("ENTER THE VOID PORTAL", ActTransitionPalette.VoidPortalMagenta, minHeight: 48f, fontSize: 15, primary: true),
+                    320f,
+                    _proceed);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown act transition kind.");
         }
+    }
 
-        Button proceedBtn = AstralUiKit.CreatePrimaryButton("ADVANCE TO NEXT ACT", minHeight: 48f, fontSize: 15);
-        proceedBtn.CustomMinimumSize = new Vector2(340f, 48f);
-        proceedBtn.Pressed += _proceed;
-        _host.AddChild(proceedBtn);
+    private void AddButton(Button button, float minWidth, Action onPressed)
+    {
+        button.CustomMinimumSize = new Vector2(minWidth, 48f);
+        button.Pressed += onPressed;
+        _host.AddChild(button);
     }
 }

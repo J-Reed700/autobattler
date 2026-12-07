@@ -15,17 +15,23 @@ public static class BattlefieldLayouts
     public const int ColossalPlayerDeployColumns = 4;
     public const int ColossalEnemyMinColumn = 5;
 
+    public const int LeviathanColumns = 11;
+    public const int LeviathanRows = 8;
+    public const int LeviathanPlayerDeployColumns = 5;
+    public const int LeviathanEnemyMinColumn = 6;
+
     /// <summary>Widest column count of any supported layout, for content-level fallback coordinate bounds.</summary>
-    public const int MaxColumns = ColossalColumns;
+    public const int MaxColumns = LeviathanColumns;
 
     /// <summary>Tallest row count of any supported layout, for content-level fallback coordinate bounds.</summary>
-    public const int MaxRows = ColossalRows;
+    public const int MaxRows = LeviathanRows;
 
     /// <summary>Number of columns in <paramref name="layout"/>.</summary>
     public static int Columns(BattlefieldLayout layout) => layout switch
     {
         BattlefieldLayout.Standard7x6 => StandardColumns,
         BattlefieldLayout.Colossal9x7 => ColossalColumns,
+        BattlefieldLayout.Leviathan11x8 => LeviathanColumns,
         _ => throw new ArgumentOutOfRangeException(nameof(layout), layout, "Unknown battlefield layout.")
     };
 
@@ -34,6 +40,7 @@ public static class BattlefieldLayouts
     {
         BattlefieldLayout.Standard7x6 => StandardRows,
         BattlefieldLayout.Colossal9x7 => ColossalRows,
+        BattlefieldLayout.Leviathan11x8 => LeviathanRows,
         _ => throw new ArgumentOutOfRangeException(nameof(layout), layout, "Unknown battlefield layout.")
     };
 
@@ -42,6 +49,7 @@ public static class BattlefieldLayouts
     {
         BattlefieldLayout.Standard7x6 => StandardPlayerDeployColumns,
         BattlefieldLayout.Colossal9x7 => ColossalPlayerDeployColumns,
+        BattlefieldLayout.Leviathan11x8 => LeviathanPlayerDeployColumns,
         _ => throw new ArgumentOutOfRangeException(nameof(layout), layout, "Unknown battlefield layout.")
     };
 
@@ -50,6 +58,7 @@ public static class BattlefieldLayouts
     {
         BattlefieldLayout.Standard7x6 => StandardEnemyMinColumn,
         BattlefieldLayout.Colossal9x7 => ColossalEnemyMinColumn,
+        BattlefieldLayout.Leviathan11x8 => LeviathanEnemyMinColumn,
         _ => throw new ArgumentOutOfRangeException(nameof(layout), layout, "Unknown battlefield layout.")
     };
 

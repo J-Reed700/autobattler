@@ -9,6 +9,7 @@ public sealed class PathPacingConstraintRule : IActMapRule
 {
     public const int MinCombatsPerPath = 4;
     public const int MythicMinCombatsPerPath = 1;
+    public const int VoidMinCombatsPerPath = 2;
     public const int MaxVoidMarketsPerPath = 3;
     public const int MaxAnomalyShrinesPerPath = 3;
 
@@ -16,7 +17,9 @@ public sealed class PathPacingConstraintRule : IActMapRule
 
     /// <summary>The minimum non-boss combat encounters a path through <paramref name="actNumber"/> must contain.</summary>
     public static int MinCombatsFor(int actNumber) =>
-        RunActs.IsMythicBreach(actNumber) ? MythicMinCombatsPerPath : MinCombatsPerPath;
+        RunActs.IsMythicBreach(actNumber) ? MythicMinCombatsPerPath
+        : RunActs.IsVoidDimension(actNumber) ? VoidMinCombatsPerPath
+        : MinCombatsPerPath;
 
     public void Validate(ActMap map, List<ActMapRuleViolation> violations)
     {

@@ -48,7 +48,7 @@ internal static class RunPhaseStateMapper
         [.. transition.RelicChoices],
         transition.ClaimedRelicId,
         transition.CosmeticReward,
-        transition.CanExtract);
+        transition.Kind);
 
     private static ShopPriceSnapshot Price(int price, RunAggregate run) => new(price, run.CanAfford(price));
 

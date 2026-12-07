@@ -41,7 +41,7 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Progress.ElitesDefeated, actual.Progress.ElitesDefeated);
         Assert.Equal(expected.Progress.TotalActs, actual.Progress.TotalActs);
         Assert.Equal(expected.Progress.FloorsCleared, actual.Progress.FloorsCleared);
-        Assert.Equal(expected.Progress.IsMythicVictory, actual.Progress.IsMythicVictory);
+        Assert.Equal(expected.Progress.VictoryTier, actual.Progress.VictoryTier);
     }
 
     private static void AssertRoute(RunSnapshot expected, RunSnapshot actual)
@@ -101,6 +101,7 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Awards.MaxHpBonus, actual.Awards.MaxHpBonus);
         Assert.Equal(expected.RelicChoices, actual.RelicChoices);
         Assert.Equal(expected.ClaimedRelicId, actual.ClaimedRelicId);
+        Assert.Equal(expected.Kind, actual.Kind);
         Assert.Equal(expected.CanExtract, actual.CanExtract);
     }
 

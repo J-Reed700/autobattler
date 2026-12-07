@@ -31,6 +31,9 @@ public sealed class RunPlayabilityChecksTests
     [InlineData(3, EncounterTier.Skirmish)]
     [InlineData(4, EncounterTier.Elite)]
     [InlineData(4, EncounterTier.Boss)]
+    [InlineData(5, EncounterTier.Skirmish)]
+    [InlineData(5, EncounterTier.Elite)]
+    [InlineData(5, EncounterTier.Boss)]
     public void AnActWithNoEncounterOfATierIsReportedOnceNamingTheActAndTier(int act, EncounterTier missing)
     {
         SyntheticContentCatalog catalog = Real();

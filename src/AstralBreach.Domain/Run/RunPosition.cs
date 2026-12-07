@@ -47,7 +47,7 @@ internal sealed record RunPosition(ActMap Map, MapNodeId? CurrentNodeId, Immutab
 
     public CosmeticDefId? VictoryCosmeticReward => (Room as VictoryRoom)?.CosmeticReward;
 
-    public bool IsMythicVictory => Room is VictoryRoom { IsMythicVictory: true };
+    public RunVictoryTier VictoryTier => Room is VictoryRoom victory ? victory.VictoryTier : RunVictoryTier.None;
 
     /// <summary>
     /// The cosmetic the battle just won dropped, whichever room it led to: an elite's trophy on its reward, a boss's on the

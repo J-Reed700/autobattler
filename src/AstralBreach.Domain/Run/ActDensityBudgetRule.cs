@@ -26,7 +26,7 @@ public sealed class ActDensityBudgetRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        if (RunActs.IsMythicBreach(map.ActNumber))
+        if (RunActs.IsMythicBreach(map.ActNumber) || RunActs.IsVoidDimension(map.ActNumber))
         {
             if (ApexEliteCount(map) < MinApexElites)
             {
@@ -54,6 +54,11 @@ public sealed class ActDensityBudgetRule : IActMapRule
         if (RunActs.IsMythicBreach(map.ActNumber))
         {
             return map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.MythicBossFloor);
+        }
+
+        if (RunActs.IsVoidDimension(map.ActNumber))
+        {
+            return map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.VoidBossFloor);
         }
 
         return map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.BossFloor

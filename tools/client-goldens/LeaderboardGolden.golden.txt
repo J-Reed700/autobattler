@@ -7043,7 +7043,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (218.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -8059,7 +8059,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -8265,7 +8265,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -8471,7 +8471,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -8902,7 +8902,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 15
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 80.0000)
@@ -8963,7 +8963,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 4/4"
+  text = "ACT 5/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (153.0000, 0.0000)
   size = (147.0000, 41.0000)
@@ -9398,7 +9398,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "×4"
+  text = "×5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[3]~/[2]~ Label visible
@@ -9410,7 +9410,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "+1,000"
+  text = "+1,250"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[4]~ HBoxContainer visible
@@ -10499,7 +10499,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[2]~
--- checkpoint 11 at frame 12: #9a77ed0a3322b222 over 372 blocks
+-- checkpoint 11 at frame 12: #176fbe95aea8eb58 over 372 blocks
 == checkpoint 12 at frame 13: inspected #1 vaelis run dossier
 resource StyleBoxFlat#e6b457f673d95fa5
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -10679,7 +10679,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (222.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -11112,7 +11112,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -11368,7 +11368,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 15
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 80.0000)
@@ -11429,7 +11429,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 4/4"
+  text = "ACT 5/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (160.0000, 0.0000)
   size = (154.0000, 41.0000)
@@ -11864,7 +11864,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "×4"
+  text = "×5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[3]~/[2]~ Label visible
@@ -11876,7 +11876,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "+1,000"
+  text = "+1,250"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[4]~ HBoxContainer visible
@@ -12897,7 +12897,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "LOAD SEED 5005 ON TITLE"
--- checkpoint 13 at frame 14: #2523c8e3097a5391 over 407 blocks
+-- checkpoint 13 at frame 14: #24538cb6d5c73560 over 407 blocks
 == checkpoint 14 at frame 15: filtered by commander Selene
 resource StyleBoxFlat#cef48edbf4721ca9
   content_margin_left = 14.0000
@@ -13097,7 +13097,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (218.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -13617,7 +13617,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -13802,7 +13802,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 15
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 80.0000)
@@ -13863,7 +13863,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 4/4"
+  text = "ACT 5/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (153.0000, 0.0000)
   size = (147.0000, 41.0000)
@@ -14298,7 +14298,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "×4"
+  text = "×5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[3]~/[2]~ Label visible
@@ -14310,7 +14310,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "+1,000"
+  text = "+1,250"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[4]~ HBoxContainer visible
@@ -15088,7 +15088,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[2]~
--- checkpoint 15 at frame 16: #754313af6b6cdcb1 over 313 blocks
+-- checkpoint 15 at frame 16: #a33bcb99c0f2b196 over 313 blocks
 == checkpoint 16 at frame 17: restored all commanders
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -15260,7 +15260,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -15466,7 +15466,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -15672,7 +15672,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -15949,7 +15949,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "INSPECT"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 17 at frame 18: #6af1d08010d5e03a over 372 blocks
+-- checkpoint 17 at frame 18: #f438f4fb33d3af0b over 372 blocks
 == checkpoint 18 at frame 19: filtered to Real-Time Blitz
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -16115,7 +16115,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (222.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -16605,7 +16605,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -16811,7 +16811,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -17027,7 +17027,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 15
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 80.0000)
@@ -17088,7 +17088,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 4/4"
+  text = "ACT 5/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (160.0000, 0.0000)
   size = (154.0000, 41.0000)
@@ -17523,7 +17523,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "×4"
+  text = "×5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[3]~/[2]~ Label visible
@@ -17535,7 +17535,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "+1,000"
+  text = "+1,250"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[4]~ HBoxContainer visible
@@ -18596,7 +18596,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[7]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[8]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[9]~
--- checkpoint 19 at frame 20: #8b0869594b9f78c7 over 368 blocks
+-- checkpoint 19 at frame 20: #47a913b5341314e8 over 368 blocks
 == checkpoint 20 at frame 21: filtered to Victories
 resource StyleBoxFlat#92bbb2bedb1004e0
   content_margin_left = 14.0000
@@ -18670,7 +18670,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#6d9b349f1af0aba6
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "VICTORIES"
--- checkpoint 21 at frame 22: #9f49f42adefcfafa over 368 blocks
+-- checkpoint 21 at frame 22: #b96234f1c20e468c over 368 blocks
 == checkpoint 22 at frame 23: filtered to Breach Depth 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[8]~ Button visible
   position = (534.0000, 0.0000)
@@ -18749,7 +18749,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[7]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[8]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[9]~
--- checkpoint 23 at frame 24: #f4a1d989bd4034e8 over 348 blocks
+-- checkpoint 23 at frame 24: #0ab9b16c593de6ce over 348 blocks
 == checkpoint 24 at frame 25: filters reset to default
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
@@ -19027,7 +19027,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -19233,7 +19233,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -19510,7 +19510,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "INSPECT"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 25 at frame 26: #d8c3f50b7d126beb over 407 blocks
+-- checkpoint 25 at frame 26: #d993a3bc99e189c8 over 407 blocks
 == checkpoint 26 at frame 27: sorted by remaining hull percentage
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -19550,7 +19550,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#bebdb932ced7f824
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "HULL %"
--- checkpoint 27 at frame 28: #38549d2ccf310011 over 407 blocks
+-- checkpoint 27 at frame 28: #e1a10f3caf08c653 over 407 blocks
 == checkpoint 28 at frame 29: sorted by completion time
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[4]~ Button visible
   position = (293.0000, 0.0000)
@@ -19590,7 +19590,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#bebdb932ced7f824
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "RECENT"
--- checkpoint 29 at frame 30: #b26b5afe7f5e5ef8 over 407 blocks
+-- checkpoint 29 at frame 30: #32071b47583eed6f over 407 blocks
 == checkpoint 30 at frame 31: restored score sort
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -19630,7 +19630,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "RECENT"
--- checkpoint 31 at frame 32: #2be04f2065ecc45e over 407 blocks
+-- checkpoint 31 at frame 32: #611626f409c246f2 over 407 blocks
 == checkpoint 32 at frame 33: commanders standings tab
 resource StyleBoxFlat#eef8edae1a4c2b33
   bg_color = rgba(0.1055, 0.0981, 0.0890, 0.8820)
@@ -19809,7 +19809,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (206.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -20497,7 +20497,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[4]~ Button visible
   position = (986.0000, 10.0000)
@@ -20687,7 +20687,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "5,338 [S+]"
+  text = "5,713 [S+]"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[4]~ Button visible
   position = (986.0000, 10.0000)
@@ -20877,7 +20877,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "4,540 [S]"
+  text = "4,865 [S]"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[4]~ Button visible
   position = (986.0000, 10.0000)
@@ -21780,7 +21780,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[2]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[12]~
--- checkpoint 33 at frame 34: #65dc4e8015f297d8 over 218 blocks
+-- checkpoint 33 at frame 34: #0f99203627168b39 over 218 blocks
 == checkpoint 34 at frame 35: sorted commanders by win rate
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (112.0000, 0.0000)
@@ -21820,7 +21820,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "WIN RATE"
--- checkpoint 35 at frame 36: #ba136a9a5c9e19e7 over 218 blocks
+-- checkpoint 35 at frame 36: #adc2d997d313eb4e over 218 blocks
 == checkpoint 36 at frame 37: jumped from Vexia standing card to filtered rankings
 resource StyleBoxFlat#0ab51402eb2f1b6b
   content_margin_left = 14.0000
@@ -22020,7 +22020,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (218.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -23341,7 +23341,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 2/4"
+  text = "ACT 2/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (153.0000, 0.0000)
   size = (146.0000, 41.0000)
@@ -24715,7 +24715,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[4]~
--- checkpoint 37 at frame 38: #c67d4fb063ec550f over 292 blocks
+-- checkpoint 37 at frame 38: #7df7aac18f0e0acc over 292 blocks
 == checkpoint 38 at frame 39: cleared commander filter
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -24917,7 +24917,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -25123,7 +25123,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -25329,7 +25329,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -25606,7 +25606,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "VIEWING"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 39 at frame 40: #2fb668a60db8b90d over 351 blocks
+-- checkpoint 39 at frame 40: #1c030f36ff61ed4b over 351 blocks
 == checkpoint 40 at frame 41: records, conquest matrix, grade distribution, mode split
 resource StyleBoxFlat#3420488bc83ed6b2
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -25785,7 +25785,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (206.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -26246,7 +26246,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600"
+  text = "12,100"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~ Label visible
   position = (0.0000, 43.0000)
   size = (249.0000, 14.0000)
@@ -27947,7 +27947,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "WIN RATE 50% (1/2)  ·  BEST SCORE 5,338  ·  DEEPEST DEPTH 3"
+  text = "WIN RATE 50% (1/2)  ·  BEST SCORE 5,713  ·  DEEPEST DEPTH 3"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~ PanelContainer visible
   position = (0.0000, 77.0000)
   size = (522.0000, 47.0000)
@@ -27989,7 +27989,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "WIN RATE 100% (2/2)  ·  BEST SCORE 11,600  ·  DEEPEST DEPTH 5"
+  text = "WIN RATE 100% (2/2)  ·  BEST SCORE 12,100  ·  DEEPEST DEPTH 5"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[2]~
@@ -28248,7 +28248,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[2]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[12]~
--- checkpoint 41 at frame 42: #ca31d7a2603f508e over 272 blocks
+-- checkpoint 41 at frame 42: #5872d1e151c22c44 over 272 blocks
 == checkpoint 42 at frame 43: jumped from Deepest Victory plaque to dossier
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -28414,7 +28414,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (222.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -29430,7 +29430,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -29636,7 +29636,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -29842,7 +29842,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -30273,7 +30273,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 15
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 80.0000)
@@ -30334,7 +30334,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 4/4"
+  text = "ACT 5/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (160.0000, 0.0000)
   size = (154.0000, 41.0000)
@@ -30769,7 +30769,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "×4"
+  text = "×5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[3]~/[2]~ Label visible
@@ -30781,7 +30781,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "+1,000"
+  text = "+1,250"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[4]~ HBoxContainer visible
@@ -32268,7 +32268,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~
--- checkpoint 43 at frame 44: #35cf10a567714a18 over 407 blocks
+-- checkpoint 43 at frame 44: #bc11a09614f3637d over 407 blocks
 == checkpoint 44 at frame 45: chronological recent history and scoring rubric
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -32434,7 +32434,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (206.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -32930,7 +32930,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[5]~ Label visible
@@ -32954,7 +32954,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "ACT 4/4"
+  text = "ACT 5/5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[7]~ Label visible
@@ -33065,7 +33065,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
@@ -33089,7 +33089,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "ACT 4/4"
+  text = "ACT 5/5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
@@ -33200,7 +33200,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[5]~ Label visible
@@ -33224,7 +33224,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "ACT 4/4"
+  text = "ACT 5/5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[7]~ Label visible
@@ -33359,7 +33359,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "ACT 2/4"
+  text = "ACT 2/5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[7]~ Label visible
@@ -34641,7 +34641,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[2]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[12]~
--- checkpoint 45 at frame 46: #65fd0acd6efe7842 over 233 blocks
+-- checkpoint 45 at frame 46: #7d0e337c68da0a0a over 233 blocks
 == checkpoint 46 at frame 47: jumped from history row to dossier
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -34807,7 +34807,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (219.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -35823,7 +35823,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -36029,7 +36029,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -36235,7 +36235,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -36666,7 +36666,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 15
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 80.0000)
@@ -36727,7 +36727,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 4/4"
+  text = "ACT 5/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (155.0000, 0.0000)
   size = (149.0000, 41.0000)
@@ -37162,7 +37162,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "×4"
+  text = "×5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[3]~/[2]~ Label visible
@@ -37174,7 +37174,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "+1,000"
+  text = "+1,250"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[4]~ HBoxContainer visible
@@ -38293,29 +38293,29 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[2]~
--- checkpoint 47 at frame 48: #c813dc94adff1ea6 over 370 blocks
+-- checkpoint 47 at frame 48: #c8b8e6a5332aff16 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 48 at frame 49: #ce7daab28ede4e23 over 370 blocks
+-- checkpoint 48 at frame 49: #c0efa0c84d6c2347 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 49 at frame 50: #b610f4ba74a9bfdc over 370 blocks
+-- checkpoint 49 at frame 50: #afc95a3e28a490e3 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 50 at frame 51: #b47c219b0d81a23d over 370 blocks
+-- checkpoint 50 at frame 51: #6798238d79b3cb83 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 51 at frame 52: #31cf8f033795751f over 370 blocks
+-- checkpoint 51 at frame 52: #ff352cd28a76fb9c over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 52 at frame 53: #3dd3517cc846e7c9 over 370 blocks
+-- checkpoint 52 at frame 53: #ce5b3f815dab193c over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 53 at frame 54: #96045185cdcf17ee over 370 blocks
+-- checkpoint 53 at frame 54: #0ecac4b7f8a6e788 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 54 at frame 55: #0c8f98db1f419bda over 370 blocks
+-- checkpoint 54 at frame 55: #63244d3a2cb9e6bf over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 55 at frame 56: #7284159cf646a355 over 370 blocks
+-- checkpoint 55 at frame 56: #547bebb645d459a7 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 56 at frame 57: #f753a4a7f86c0deb over 370 blocks
+-- checkpoint 56 at frame 57: #a6b8c1a2a61bdcf2 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 57 at frame 58: #dba708dd3bedb1e6 over 370 blocks
+-- checkpoint 57 at frame 58: #0133dc1c0150c48f over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 58 at frame 59: #412d507441e716d7 over 370 blocks
+-- checkpoint 58 at frame 59: #fd77aa7f34748112 over 370 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
 == checkpoint 59 at frame 60: scrolled into view for: loaded selected run seed onto title screen
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~ ScrollContainer visible
@@ -38337,7 +38337,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_constants/margin_top = 12
   theme_override_constants/margin_right = 14
   theme_override_constants/margin_bottom = 12
--- checkpoint 60 at frame 61: #686ba299458e4061 over 370 blocks
+-- checkpoint 60 at frame 61: #a210161d5dbc83c3 over 370 blocks
 event ReplaySeedRequested(kaelen, RealtimeBlitz, 2002, 2)
 == checkpoint 61 at frame 62: loaded selected run seed onto title screen
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverlay) hidden
@@ -38519,7 +38519,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "11,600 [S+]"
+  text = "12,100 [S+]"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (222.0000, 4.0000)
   size = (1.0000, 28.0000)
@@ -38952,7 +38952,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -39090,7 +39090,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5,338"
+  text = "5,713"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -39228,7 +39228,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "4,540"
+  text = "4,865"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -39452,7 +39452,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 15
-  text = "11,600"
+  text = "12,100"
   horizontal_alignment = 2
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 80.0000)
@@ -39513,7 +39513,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "ACT 4/4"
+  text = "ACT 5/5"
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
   position = (160.0000, 0.0000)
   size = (154.0000, 41.0000)
@@ -39948,7 +39948,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
-  text = "×4"
+  text = "×5"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[3]~/[2]~ Label visible
@@ -39960,7 +39960,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "+1,000"
+  text = "+1,250"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[5]~/[0]~/[0]~/[4]~ HBoxContainer visible
@@ -40964,7 +40964,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "LOAD SEED 5005 ON TITLE"
 event CloseRequested()
--- checkpoint 63 at frame 64: #24ef874a008129b5 over 407 blocks
+-- checkpoint 63 at frame 64: #2d9ce656aa75cb0c over 407 blocks
 event unhandled input: "Escape"
 == checkpoint 64 at frame 65: closed leaderboard via Escape
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverlay) hidden
@@ -40975,6 +40975,6 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverla
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 event unhandled input: "Escape"
--- checkpoint 65 at frame 66: #24ef874a008129b5 over 407 blocks
+-- checkpoint 65 at frame 66: #2d9ce656aa75cb0c over 407 blocks
 event unhandled input: "Escape"
 == checkpoint 66 at frame 67: Escape after closing falls through to unhandled sentinel

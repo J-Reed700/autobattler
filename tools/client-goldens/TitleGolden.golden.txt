@@ -2400,7 +2400,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "[url=breach_depth][u][color=#dac08c]Breach Depth[/color][/u][/url] 0: Standard campaign rules across Acts 1–4."
+  text = "[url=breach_depth][u][color=#dac08c]Breach Depth[/color][/u][/url] 0: Standard campaign rules across Acts 1–5."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4150,7 +4150,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
 event unhandled input: "Escape"
--- checkpoint 2 at frame 3: #b4445f763bb0b420 over 385 blocks
+-- checkpoint 2 at frame 3: #fee87b35ff4d43b2 over 385 blocks
 event unhandled input: "Escape"
 == checkpoint 3 at frame 4: Escape with nothing open, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -4192,7 +4192,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 4 at frame 5: #5dbc5dd2d1f45e9c over 385 blocks
+-- checkpoint 4 at frame 5: #480ca2dae79f8611 over 385 blocks
 event OpenLeaderboardRequested()
 == checkpoint 5 at frame 6: LEADERBOARD button pressed on empty profile
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -4234,7 +4234,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #429d9cd6f969b0e7 over 385 blocks
+-- checkpoint 6 at frame 7: #07fd90deaccd24b6 over 385 blocks
 == checkpoint 7 at frame 8: WARDROBE: every trophy locked
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -5716,7 +5716,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 8 at frame 9: #e01f00ebc978d674 over 385 blocks
+-- checkpoint 8 at frame 9: #cc86af6b262d6ba6 over 385 blocks
 event unhandled input: "Escape"
 == checkpoint 9 at frame 10: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -5766,7 +5766,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 10 at frame 11: #d29f30b3b8496251 over 385 blocks
+-- checkpoint 10 at frame 11: #211bbba969c3ba11 over 385 blocks
 == checkpoint 11 at frame 12: SELECT COMMANDER on Kaelen
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -5953,7 +5953,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 12 at frame 13: #ef139612bf87a059 over 385 blocks
+-- checkpoint 12 at frame 13: #1b4e9888936d5ee8 over 385 blocks
 == checkpoint 13 at frame 14: SELECT COMMANDER on Vexia
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -6140,7 +6140,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 14 at frame 15: #8178da2b0912bea3 over 385 blocks
+-- checkpoint 14 at frame 15: #ed0a80bfef2f70dc over 385 blocks
 == checkpoint 15 at frame 16: SELECT COMMANDER on Solarius
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9921, 0.0000)
@@ -6541,7 +6541,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 16 at frame 17: #7191cb8ce70036ef over 385 blocks
+-- checkpoint 16 at frame 17: #924f345c78ad4b45 over 385 blocks
 == checkpoint 17 at frame 18: SELECT COMMANDER on Selene
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9899, 0.0000)
@@ -6728,7 +6728,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 18 at frame 19: #0475e4d2fc66cdd4 over 385 blocks
+-- checkpoint 18 at frame 19: #641798d9c1fa39e7 over 385 blocks
 == checkpoint 19 at frame 20: SELECT COMMANDER on Varek
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9874, 0.0000)
@@ -6985,7 +6985,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
--- checkpoint 20 at frame 21: #9ff93033d22ac0f2 over 385 blocks
+-- checkpoint 20 at frame 21: #672ff75edcbb2217 over 385 blocks
 == checkpoint 21 at frame 22: SELECT COMMANDER on Vaelis again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9846, 0.0000)
@@ -7333,7 +7333,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
--- checkpoint 22 at frame 23: #b420deb8a2c8a891 over 385 blocks
+-- checkpoint 22 at frame 23: #21013693b1f1cc2f over 385 blocks
 == checkpoint 23 at frame 24: Real-Time Blitz
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -7424,7 +7424,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Continuous combat with regenerating Energy, instant deployment, and card-hover Bullet-Time."
   autowrap_mode = 3
--- checkpoint 24 at frame 25: #80c9db5bdce9a7db over 385 blocks
+-- checkpoint 24 at frame 25: #bd115eb08de41c3b over 385 blocks
 == checkpoint 25 at frame 26: Tactical Clash again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9782, 0.0000)
@@ -7515,7 +7515,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Paused Command Phase (5 Energy opening / 4 Energy pulses, 1-hex Commander step) + 5.0s Clash Pulses."
   autowrap_mode = 3
--- checkpoint 26 at frame 27: #d94db528606e59f8 over 385 blocks
+-- checkpoint 26 at frame 27: #d5557e5b99389bdd over 385 blocks
 == checkpoint 27 at frame 28: Real-Time Blitz for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -7606,7 +7606,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Continuous combat with regenerating Energy, instant deployment, and card-hover Bullet-Time."
   autowrap_mode = 3
--- checkpoint 28 at frame 29: #d5a1f205ed6c4b7c over 385 blocks
+-- checkpoint 28 at frame 29: #383f6d21f26bdb96 over 385 blocks
 == checkpoint 29 at frame 30: - at depth 0, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
@@ -7647,7 +7647,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 30 at frame 31: #87bb5a5d79321331 over 385 blocks
+-- checkpoint 30 at frame 31: #9eaeabb53ee3f411 over 385 blocks
 == checkpoint 31 at frame 32: +: depth 1
 resource StyleBoxFlat#810949c4d6cf9859
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -17624,7 +17624,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[2]~
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "LEADERBOARD · 5,836"
+  text = "LEADERBOARD · 6,211"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ VBoxContainer visible
   position = (0.0000, -422.0000)
   size = (864.0000, 1003.0000)
@@ -19009,7 +19009,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 166 at frame 167: #04fc2f06f8fdbf74 over 390 blocks
+-- checkpoint 166 at frame 167: #c04e875383b2b526 over 390 blocks
 event OpenLeaderboardRequested()
 == checkpoint 167 at frame 168: LEADERBOARD requested with victories
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -20641,7 +20641,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[2]~
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "LEADERBOARD · 5,836"
+  text = "LEADERBOARD · 6,211"
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[3]~ Button visible
   position = (827.0000, 0.0000)
   size = (174.0000, 46.0000)
@@ -20661,7 +20661,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[3]~
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "WARDROBE (3/24)"
--- checkpoint 169 at frame 170: #16fda9a72e972355 over 390 blocks
+-- checkpoint 169 at frame 170: #80b3d28fb57d63a3 over 390 blocks
 == checkpoint 170 at frame 171: the seed field focused, for the seed 7
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0230, 0.0000)
@@ -20720,13 +20720,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 3
--- checkpoint 171 at frame 172: #8f8388b65d38c2f5 over 390 blocks
+-- checkpoint 171 at frame 172: #65acbd833bb86dcd over 390 blocks
 event unhandled input: "Backspace"
--- checkpoint 172 at frame 173: #cb0b6c9420d1a2ff over 390 blocks
+-- checkpoint 172 at frame 173: #e134ffc90f238e69 over 390 blocks
 event unhandled input: "Backspace"
--- checkpoint 173 at frame 174: #8d7a6ebd6d4394da over 390 blocks
+-- checkpoint 173 at frame 174: #65d0af4f9242616d over 390 blocks
 event unhandled input: "Backspace"
--- checkpoint 174 at frame 175: #a6b3f400669d69bf over 390 blocks
+-- checkpoint 174 at frame 175: #161cbe185f0a5243 over 390 blocks
 event unhandled input: "7"
 == checkpoint 175 at frame 176: the seed 7 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -20786,7 +20786,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 1
--- checkpoint 176 at frame 177: #b8effc7f74a270ec over 390 blocks
+-- checkpoint 176 at frame 177: #5147fa0cdf519c70 over 390 blocks
 == checkpoint 177 at frame 178: WARDROBE, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9439, 0.0000)
@@ -22228,7 +22228,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 178 at frame 179: #5c598eb577084dc6 over 390 blocks
+-- checkpoint 178 at frame 179: #eec945dd5c5e7b41 over 390 blocks
 event unhandled input: "Escape"
 == checkpoint 179 at frame 180: the wardrobe closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible

@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Domain.Meta;
@@ -10,6 +11,6 @@ namespace AstralBreach.Domain.Meta;
 /// <param name="FloorsCleared">The total floors cleared across the run.</param>
 public sealed record RunOutcome(bool Victory, int ActReached, int BattlesWon, int ElitesDefeated, int FloorsCleared)
 {
-    /// <summary>Whether the run won by clearing the Act 4 Mythic Breach rather than extracting after Act 3.</summary>
-    public bool IsMythicVictory => Victory && RunActs.IsMythicBreach(ActReached);
+    /// <summary>The victory tier achieved by this run, or <see cref="RunVictoryTier.None"/> on defeat.</summary>
+    public RunVictoryTier VictoryTier => Victory ? RunActs.VictoryTierFor(ActReached) : RunVictoryTier.None;
 }

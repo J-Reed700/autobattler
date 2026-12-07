@@ -104,11 +104,11 @@ public sealed class EffectFieldCheckTests
     // Empty lists, where a list must hold something.
     [InlineData(Part.Step, """{ "kind": "targeted", "targets": { "kind": "self" }, "actions": [] }""", "Actions", TooFew, NoneOfOne)]
     [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": [] }, "distance": 1 }""", "Toward.FirstOf", TooFew, NoneOfOne)]
-    // The fallback hex must lie within the largest supported battlefield layout (9 columns by 7 rows).
+    // The fallback hex must lie within the largest supported battlefield layout (11 columns by 8 rows).
     [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": -1, "row": 0 } }, "distance": 1 }""", "Toward.Fallback.Col", Range, "-1")]
-    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 9, "row": 0 } }, "distance": 1 }""", "Toward.Fallback.Col", Range, "9")]
+    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 11, "row": 0 } }, "distance": 1 }""", "Toward.Fallback.Col", Range, "11")]
     [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 0, "row": -1 } }, "distance": 1 }""", "Toward.Fallback.Row", Range, "-1")]
-    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 0, "row": 7 } }, "distance": 1 }""", "Toward.Fallback.Row", Range, "7")]
+    [InlineData(Part.Action, """{ "kind": "pull", "toward": { "firstOf": ["SourceHex"], "fallback": { "col": 0, "row": 8 } }, "distance": 1 }""", "Toward.Fallback.Row", Range, "8")]
     // Empty text names nothing: a kind or a unit ID that is empty or only spaces.
     [InlineData(Part.Step, """{ "kind": "" }""", "Kind", Range, "\"\"")]
     [InlineData(Part.Amount, """{ "kind": "  ", "value": 1 }""", "Kind", Range, "\"  \"")]

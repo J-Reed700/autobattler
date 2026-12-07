@@ -17,6 +17,7 @@ public static class ClientShaders
     private static readonly Lazy<Shader> VfxSlashArcShader = Bundled("vfx_slash_arc");
     private static readonly Lazy<Shader> VfxEnergyBeamShader = Bundled("vfx_energy_beam");
     private static readonly Lazy<Shader> VfxImpactBurstShader = Bundled("vfx_impact_burst");
+    private static readonly Lazy<Shader> VoidPortalShader = Bundled("void_portal");
 
     public static Shader CardArtBanner => CardArtBannerShader.Value;
     public static Shader MapMedallionClip => MapMedallionClipShader.Value;
@@ -27,6 +28,7 @@ public static class ClientShaders
     public static Shader VfxSlashArc => VfxSlashArcShader.Value;
     public static Shader VfxEnergyBeam => VfxEnergyBeamShader.Value;
     public static Shader VfxImpactBurst => VfxImpactBurstShader.Value;
+    public static Shader VoidPortal => VoidPortalShader.Value;
 
     private static Lazy<Shader> Bundled(string name) =>
         new(() => BundledFiles.LoadShader($"res://Shaders/{name}.gdshader"));

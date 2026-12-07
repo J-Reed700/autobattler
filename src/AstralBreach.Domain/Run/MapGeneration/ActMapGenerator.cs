@@ -77,6 +77,11 @@ public sealed class ActMapGenerator : IActMapGenerator
             return MythicBreachMapBuilder.Build(actNumber, pools, rng);
         }
 
+        if (RunActs.IsVoidDimension(actNumber))
+        {
+            return VoidDimensionMapBuilder.Build(actNumber, pools, events, rng);
+        }
+
         MapDraft draft = DraftPlacement.Place(RandomWalkCarver.Carve(rng), rng);
         NodeTypeAssigner.Assign(draft, rng);
         SectorModifierAssigner.Assign(actNumber, draft, rng);

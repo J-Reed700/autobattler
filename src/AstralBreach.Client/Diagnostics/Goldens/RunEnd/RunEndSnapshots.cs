@@ -55,6 +55,7 @@ internal static class RunEndSnapshots
         {
             ActNumber = lost.Progress.TotalActs,
             FloorsCleared = lost.Progress.TotalActs * lost.Map.TotalFloors,
+            VictoryTier = RunVictoryTier.VoidAscendant,
         },
         PhaseState = lost.PhaseState with { VictoryCosmeticReward = trophy },
     };

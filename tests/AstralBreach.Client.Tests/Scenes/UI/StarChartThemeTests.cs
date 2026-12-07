@@ -35,10 +35,21 @@ public sealed class StarChartThemeTests
     [Fact]
     public void Act4MythicBreachHasThreeGauntletSectorSpans()
     {
-        Assert.Equal(3, StarChartTheme.GetSectorSpanCount(RunActs.Total));
-        (string, int, int)[] spans = [.. Enumerable.Range(0, 3).Select(span => StarChartTheme.GetSectorSpan(RunActs.Total, span))];
+        Assert.Equal(3, StarChartTheme.GetSectorSpanCount(RunActs.MythicFinal));
+        (string, int, int)[] spans = [.. Enumerable.Range(0, 3).Select(span => StarChartTheme.GetSectorSpan(RunActs.MythicFinal, span))];
 
         Assert.Equal([(0, 0), (1, 1), (2, 2)], spans.Select(span => (span.Item2, span.Item3)));
+    }
+
+    [Fact]
+    public void Act5VoidDimensionHasSixSingleFloorSectorSpans()
+    {
+        Assert.Equal(6, StarChartTheme.GetSectorSpanCount(RunActs.Total));
+        (string, int, int)[] spans = [.. Enumerable.Range(0, 6).Select(span => StarChartTheme.GetSectorSpan(RunActs.Total, span))];
+
+        Assert.Equal([(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5)], spans.Select(span => (span.Item2, span.Item3)));
+        Assert.Equal("THE VOID DIMENSION", StarChartTheme.GetActTitle(RunActs.Total));
+        Assert.Equal("bg_act5_void_dimension", StarChartTheme.GetActBackdropKey(RunActs.Total));
     }
 
     [Theory]

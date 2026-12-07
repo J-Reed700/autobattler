@@ -48,6 +48,15 @@ internal sealed record ActTheme(
         BoardPalette.MythicLeftRunes,
         BoardPalette.MythicRightRunes);
 
+    /// <summary>Act 5: The Void Dimension.</summary>
+    public static readonly ActTheme VoidDimension = new(
+        new SkyPalette(BoardPalette.VoidSkyIndigo, BoardPalette.VoidSkyViolet, BoardPalette.VoidSkyMagenta),
+        BoardPalette.VoidKey,
+        BoardPalette.VoidPlayerRim,
+        BoardPalette.VoidEnemyRim,
+        BoardPalette.VoidLeftRunes,
+        BoardPalette.VoidRightRunes);
+
     /// <summary>The theme of act <paramref name="actNumber"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="actNumber"/> is not an act of a run.</exception>
     public static ActTheme For(int actNumber) => actNumber switch
@@ -56,6 +65,7 @@ internal sealed record ActTheme(
         2 => SunkenForgeSpire,
         3 => SingularitySanctum,
         4 => MythicBreach,
+        5 => VoidDimension,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, "No act of a run has this number.")
     };
 }

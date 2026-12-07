@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Scenes.UI.ActTransition;
 /// <param name="Trophy">The cosmetic the boss dropped; null when it dropped none.</param>
 /// <param name="CommanderId">The commander the trophy would dress.</param>
 /// <param name="Readiness">The act readiness strip.</param>
-/// <param name="CanExtract">Whether the player may extract here for a standard campaign victory instead of descending into Act 4.</param>
+/// <param name="Kind">Which threshold this transition represents (Standard, BreachThreshold, or VoidPortal).</param>
 internal sealed record ActTransitionModel(
     string BackdropKey,
     TransitionHeaderModel Header,
@@ -17,4 +17,13 @@ internal sealed record ActTransitionModel(
     CosmeticDefId? Trophy,
     CommanderDefId CommanderId,
     TransitionReadinessModel Readiness,
-    bool CanExtract);
+    ActTransitionKind Kind)
+{
+    /// <summary>Whether extraction is offered at this threshold.</summary>
+    public bool CanExtract => Kind switch
+    {
+        ActTransitionKind.Standard => false,
+        ActTransitionKind.BreachThreshold or ActTransitionKind.VoidPortal => true,
+        _ => throw new ArgumentOutOfRangeException(nameof(Kind), Kind, "Unknown act transition kind.")
+    };
+}

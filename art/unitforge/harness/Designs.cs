@@ -220,6 +220,15 @@ public static partial class Designs
         ["enemy_ironclad_ram"] = EnemyIroncladRam,
         ["enemy_ironclad_mortar"] = EnemyIroncladMortar,
         ["enemy_ironclad_centurion"] = EnemyIroncladCenturion,
+        ["boss_ocularis_unseen"] = BossOcularis,
+        ["boss_yogg_vael"] = BossYoggVael,
+        ["boss_khathun_architect"] = BossKhathun,
+        ["nether_void_stalker"] = NetherVoidStalker,
+        ["nether_eye_watcher"] = NetherEyeWatcher,
+        ["nether_maw_hound"] = NetherMawHound,
+        ["nether_rift_acolyte"] = NetherRiftAcolyte,
+        ["nether_shard_sentinel"] = NetherShardSentinel,
+        ["nether_abyssal_hulker"] = NetherAbyssalHulker,
     }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>A design by name, optionally escalated ("rift_hound", "rift_hound@elite", "rift_hound@champion").</summary>

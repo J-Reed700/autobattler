@@ -27,8 +27,10 @@ internal static class TrialEncounters
     private static int TierFloor(int actNumber, EncounterTier tier) => tier switch
     {
         EncounterTier.Boss => ActMapLayout.ForAct(actNumber).BossFloor,
-        EncounterTier.Elite => RunActs.IsMythicBreach(actNumber) ? ActMapLayout.MythicVanguardFloor : EliteFloor,
-        EncounterTier.Skirmish => SkirmishFloor,
+        EncounterTier.Elite => RunActs.IsMythicBreach(actNumber) ? ActMapLayout.MythicVanguardFloor
+            : RunActs.IsVoidDimension(actNumber) ? ActMapLayout.VoidVanguardFloor
+            : EliteFloor,
+        EncounterTier.Skirmish => RunActs.IsVoidDimension(actNumber) ? ActMapLayout.VoidSkirmishFloor : SkirmishFloor,
         _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Unknown encounter tier.")
     };
 }

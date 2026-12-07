@@ -104,7 +104,7 @@ that has one. An anchor has no hex when what it names is absent or off the board
 | Field | Type |
 |---|---|
 | `firstOf` | non-empty list of anchors |
-| `fallback` | optional. `{ "col": 0–8, "row": 0–6 }`. Used when no anchor has a hex. Without it, there is no hex. |
+| `fallback` | optional. `{ "col": 0–10, "row": 0–7 }`. Used when no anchor has a hex. Without it, there is no hex. |
 
 ### Status dose
 

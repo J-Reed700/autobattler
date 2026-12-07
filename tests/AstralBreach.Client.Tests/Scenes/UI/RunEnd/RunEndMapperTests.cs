@@ -45,14 +45,35 @@ public sealed class RunEndMapperTests
     [Fact]
     public void AMythicVictoryCelebratesConqueringTheMythicBreach()
     {
-        RunSnapshot mythicWin = _runs.Ended(RunPhase.Victory, RunActs.Total);
-        mythicWin = mythicWin with { Progress = mythicWin.Progress with { IsMythicVictory = true } };
+        RunSnapshot mythicWin = _runs.Ended(RunPhase.Victory, RunActs.MythicFinal);
 
         RunEndModel model = RunEndMapper.Map(mythicWin, fatalSummary: null, fatalLog: [], _runs.Standing(mythicWin, rank: 1));
 
         Assert.Equal("MYTHIC BREACH CONQUERED", model.Outcome.Title);
-        Assert.Contains("Act 4 of 4 cleared", model.Outcome.Subtitle);
+        Assert.Contains($"Act 4 of {RunActs.Total} cleared", model.Outcome.Subtitle);
         Assert.True(model.Debrief.Victory);
+    }
+
+    [Fact]
+    public void AVoidAscendantVictoryCelebratesConqueringTheVoidDimension()
+    {
+        RunSnapshot voidWin = _runs.Ended(RunPhase.Victory, RunActs.Total);
+
+        RunEndModel model = RunEndMapper.Map(voidWin, fatalSummary: null, fatalLog: [], _runs.Standing(voidWin, rank: 1));
+
+        Assert.Equal("bg_act5_void_dimension", model.BackdropKey);
+        Assert.Equal("VOID DIMENSION CONQUERED · VOID ASCENDANT", model.Outcome.Title);
+        Assert.Contains($"Act 5 of {RunActs.Total} cleared", model.Outcome.Subtitle);
+        Assert.True(model.Debrief.Victory);
+    }
+
+    [Fact]
+    public void AVictoryRunWithoutAVictoryTierThrows()
+    {
+        RunSnapshot invalid = _runs.Ended(RunPhase.Victory, 3);
+        invalid = invalid with { Progress = invalid.Progress with { VictoryTier = RunVictoryTier.None } };
+
+        Assert.Throws<InvalidOperationException>(() => RunEndMapper.Map(invalid, fatalSummary: null, fatalLog: [], _runs.Standing(invalid)));
     }
 
     [Theory]
@@ -60,6 +81,7 @@ public sealed class RunEndMapperTests
     [InlineData(2, "bg_act2_forge_spire")]
     [InlineData(3, "bg_act3_singularity")]
     [InlineData(4, "bg_act4_mythic_breach")]
+    [InlineData(5, "bg_act5_void_dimension")]
     public void ALostRunShowsTheBackdropOfTheActItEndedIn(int actNumber, string backdropKey)
     {
         RunSnapshot loss = _runs.Ended(RunPhase.Defeat, actNumber);

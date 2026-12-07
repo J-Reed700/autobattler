@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Snapshots;
@@ -10,6 +11,6 @@ public sealed record RunOutcomeSnapshot(
     int ElitesDefeated,
     int FloorsCleared)
 {
-    /// <summary>Whether the run won by clearing the Act 4 Mythic Breach rather than extracting after Act 3.</summary>
-    public bool IsMythicVictory => Victory && RunActs.IsMythicBreach(ActReached);
+    /// <summary>The victory tier achieved by this run, or <see cref="RunVictoryTier.None"/> on defeat.</summary>
+    public RunVictoryTier VictoryTier => Victory ? RunActs.VictoryTierFor(ActReached) : RunVictoryTier.None;
 }

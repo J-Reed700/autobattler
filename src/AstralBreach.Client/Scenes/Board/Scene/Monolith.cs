@@ -6,16 +6,21 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 /// <summary>A floating fractured obsidian pillar with a glowing rune strip, bobbing gently in place.</summary>
 internal sealed class Monolith
 {
+    private const float BaseRadiusX = 8.1f;
+    private const float BaseRadiusZ = 5.6f;
+
     private readonly StandardMaterial3D _runes;
+    private readonly float _angleRad;
     private readonly bool _isLeftSide;
     private readonly float _baseY;
     private readonly float _phase;
     private readonly float _speed;
 
-    private Monolith(Node3D node, StandardMaterial3D runes, bool isLeftSide, float baseY, float phase, float speed)
+    private Monolith(Node3D node, StandardMaterial3D runes, float angleRad, bool isLeftSide, float baseY, float phase, float speed)
     {
         Node = node;
         _runes = runes;
+        _angleRad = angleRad;
         _isLeftSide = isLeftSide;
         _baseY = baseY;
         _phase = phase;
@@ -24,12 +29,12 @@ internal sealed class Monolith
 
     public Node3D Node { get; }
 
-    /// <summary>Raises the <paramref name="index"/>th pillar on the perimeter ellipse at <paramref name="angleDeg"/>.</summary>
-    public static Monolith Raise(int index, float angleDeg, Material bodyMaterial)
+    /// <summary>Raises the <paramref name="index"/>th pillar on the perimeter ellipse at <paramref name="angleDeg"/>, scaled by (<paramref name="scaleX"/>, <paramref name="scaleZ"/>).</summary>
+    public static Monolith Raise(int index, float angleDeg, Material bodyMaterial, float scaleX, float scaleZ)
     {
         float rad = Mathf.DegToRad(angleDeg);
-        float x = Mathf.Cos(rad) * 8.1f;
-        float z = Mathf.Sin(rad) * 5.6f;
+        float x = Mathf.Cos(rad) * BaseRadiusX * scaleX;
+        float z = Mathf.Sin(rad) * BaseRadiusZ * scaleZ;
         float baseY = -0.55f + ((index % 3) * 0.25f);
         float height = 2.2f + ((index % 4) * 0.55f);
 
@@ -54,7 +59,16 @@ internal sealed class Monolith
         });
 
         StandardMaterial3D runes = AddRunes(pillar, height, x < 0.0f ? AstralPalette.PlayerAccent : AstralPalette.FluxViolet);
-        return new Monolith(pillar, runes, x < 0.0f, baseY, index * 0.85f, 1.15f + ((index % 3) * 0.2f));
+        return new Monolith(pillar, runes, rad, x < 0.0f, baseY, index * 0.85f, 1.15f + ((index % 3) * 0.2f));
+    }
+
+    /// <summary>Repositions the pillar onto an ellipse scaled by (<paramref name="scaleX"/>, <paramref name="scaleZ"/>) for larger arenas.</summary>
+    public void Reframe(float scaleX, float scaleZ)
+    {
+        Vector3 p = Node.Position;
+        p.X = Mathf.Cos(_angleRad) * BaseRadiusX * scaleX;
+        p.Z = Mathf.Sin(_angleRad) * BaseRadiusZ * scaleZ;
+        Node.Position = p;
     }
 
     public void Bob(float animTime)
