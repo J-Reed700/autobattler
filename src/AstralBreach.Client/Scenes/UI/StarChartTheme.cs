@@ -91,7 +91,18 @@ internal static class StarChartTheme
                 new Color(0.54f, 0.40f, 0.42f, 1.0f),
                 new Color(0.22f, 0.08f, 0.10f, 1.0f),
                 new Color(0.24f, 0.09f, 0.11f, 1.0f)),
-            ["BREACH PREP", "VANGUARD", "MYTHIC LAIR"])
+            ["BREACH PREP", "VANGUARD", "MYTHIC LAIR"]),
+        new StarChartAct(
+            "THE VOID DIMENSION",
+            "Beyond the Astral Horizon",
+            "bg_act5_void_dimension",
+            new Color(0.84f, 0.32f, 0.96f, 1.0f),
+            new FolioPalette(
+                new Color(0.76f, 0.68f, 0.84f, 1.0f),
+                new Color(0.42f, 0.30f, 0.54f, 1.0f),
+                new Color(0.16f, 0.05f, 0.24f, 1.0f),
+                new Color(0.18f, 0.07f, 0.26f, 1.0f)),
+            ["VOID PREP", "OUTER RIFT", "CHASM FORK", "SANCTUM", "VANGUARD", "LEVIATHAN"])
     ];
 
     public static string GetActTitle(int actNumber) => Of(actNumber).Title;
@@ -199,7 +210,7 @@ internal static class StarChartTheme
         }
 
         string title = titles[spanIndex];
-        if (titles.Length == 3)
+        if (titles.Length == 3 || actNumber == 5)
         {
             return (title, spanIndex, spanIndex);
         }

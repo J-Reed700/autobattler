@@ -150,12 +150,14 @@ public sealed class RunScoreCalculatorTests
     public void CountsStandardExtractionAsThreeBossesAndMythicClearAsFour()
     {
         var act3Win = new RunOutcome(Victory: true, ActReached: RunActs.StandardFinal, BattlesWon: 10, ElitesDefeated: 2, FloorsCleared: 36);
-        var act4Win = new RunOutcome(Victory: true, ActReached: RunActs.Total, BattlesWon: 12, ElitesDefeated: 3, FloorsCleared: 39);
-        var act4Loss = new RunOutcome(Victory: false, ActReached: RunActs.Total, BattlesWon: 11, ElitesDefeated: 3, FloorsCleared: 38);
+        var act4Win = new RunOutcome(Victory: true, ActReached: RunActs.MythicFinal, BattlesWon: 12, ElitesDefeated: 3, FloorsCleared: 39);
+        var act5Win = new RunOutcome(Victory: true, ActReached: RunActs.Total, BattlesWon: 16, ElitesDefeated: 5, FloorsCleared: 45);
+        var act5Loss = new RunOutcome(Victory: false, ActReached: RunActs.Total, BattlesWon: 15, ElitesDefeated: 5, FloorsCleared: 44);
 
         Assert.Equal(RunActs.StandardFinal, RunScoreCalculator.BossesDefeated(act3Win));
-        Assert.Equal(RunActs.Total, RunScoreCalculator.BossesDefeated(act4Win));
-        Assert.Equal(RunActs.StandardFinal, RunScoreCalculator.BossesDefeated(act4Loss));
+        Assert.Equal(RunActs.MythicFinal, RunScoreCalculator.BossesDefeated(act4Win));
+        Assert.Equal(RunActs.Total, RunScoreCalculator.BossesDefeated(act5Win));
+        Assert.Equal(RunActs.MythicFinal, RunScoreCalculator.BossesDefeated(act5Loss));
     }
 
     [Theory]

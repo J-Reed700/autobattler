@@ -61,11 +61,13 @@ internal sealed class LiveBoard
         _input = new BoardInput(state.Interaction, state.Battle, projection, _refresh, signals);
     }
 
-    /// <summary>Rebuilds the 3D hex slabs and reframes the camera when a battle uses a different board layout (such as 9x7 Colossal).</summary>
+    /// <summary>Rebuilds the 3D hex slabs, reframes backdrop/monoliths, and adjusts the camera for different board layouts (7x6, 9x7, 11x8).</summary>
     public void SetBoard(BattleBoardSnapshot board)
     {
         _state.SetBoard(board);
         _scene.Slabs.Rebuild(_state.Space);
+        _scene.Backdrop.Sky.Reframe(_state.Space);
+        _scene.Backdrop.Monoliths.Reframe(_state.Space);
         _scene.Camera.Show(_state.CameraMotion.PoseAt(_clock.Elapsed));
     }
 

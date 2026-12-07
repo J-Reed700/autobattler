@@ -27,9 +27,9 @@ public sealed class MythicBreachMapTests
     [Fact]
     public void ActFourGeneratesThreeFloorPrepForkVanguardBossLayoutWithoutSkirmishesOrEvents()
     {
-        ActMap map = _generator.Generate(RunActs.Total, 12345UL, ActFourEncounters, []);
+        ActMap map = _generator.Generate(RunActs.MythicFinal, 12345UL, ActFourEncounters, []);
 
-        Assert.Equal(RunActs.Total, map.ActNumber);
+        Assert.Equal(RunActs.MythicFinal, map.ActNumber);
         Assert.Equal(ActMapLayout.MythicTotalFloors, map.TotalFloors);
         Assert.Equal(ActMapLayout.LanesPerFloor, map.LanesPerFloor);
         Assert.Equal(4, map.Nodes.Count);
@@ -58,8 +58,8 @@ public sealed class MythicBreachMapTests
     [Fact]
     public void ActFourGenerationIsDeterministicForSameSeed()
     {
-        ActMap first = _generator.Generate(RunActs.Total, 0xABCD1234UL, ActFourEncounters, []);
-        ActMap second = _generator.Generate(RunActs.Total, 0xABCD1234UL, ActFourEncounters, []);
+        ActMap first = _generator.Generate(RunActs.MythicFinal, 0xABCD1234UL, ActFourEncounters, []);
+        ActMap second = _generator.Generate(RunActs.MythicFinal, 0xABCD1234UL, ActFourEncounters, []);
 
         Assert.Equal(first.Nodes.Count, second.Nodes.Count);
         for (int i = 0; i < first.Nodes.Count; i++)
@@ -81,7 +81,7 @@ public sealed class MythicBreachMapTests
         EncounterDefinition[] incomplete = [.. ActFourEncounters.Where(e => e.Tier != missing)];
 
         InvalidOperationException failure = Assert.Throws<InvalidOperationException>(
-            () => _generator.Generate(RunActs.Total, 1UL, incomplete, []));
+            () => _generator.Generate(RunActs.MythicFinal, 1UL, incomplete, []));
 
         Assert.Contains($"Act 4 has no {missing}", failure.Message, StringComparison.Ordinal);
     }
@@ -89,7 +89,7 @@ public sealed class MythicBreachMapTests
     [Fact]
     public void TamperedActFourMapsAreRejectedByPlayableMapRules()
     {
-        ActMap valid = _generator.Generate(RunActs.Total, 77UL, ActFourEncounters, []);
+        ActMap valid = _generator.Generate(RunActs.MythicFinal, 77UL, ActFourEncounters, []);
         MapNode vanguard = Assert.Single(valid.GetFloorNodes(ActMapLayout.MythicVanguardFloor));
 
         // Removing Overclocked from the Vanguard Elite violates ActDensityBudgetRule.

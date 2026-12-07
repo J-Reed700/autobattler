@@ -4,7 +4,8 @@ namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// The grid every act map is laid out on, and the floors whose role is fixed: standard acts (1–3) use a 12-floor
-/// star-chart, while the Mythic Breach (Act 4) uses a 3-floor gauntlet (Prep Fork, Breach Vanguard, Mythic Lair).
+/// star-chart, the Mythic Breach (Act 4) uses a 3-floor gauntlet, and the Void Dimension (Act 5) uses a 6-floor rift
+/// ascent culminating in a Leviathan Boss.
 /// </summary>
 public static class ActMapLayout
 {
@@ -19,6 +20,14 @@ public static class ActMapLayout
     public const int MythicVanguardFloor = 1;
     public const int MythicBossFloor = 2;
 
+    public const int VoidTotalFloors = 6;
+    public const int VoidPrepFloor = 0;
+    public const int VoidSkirmishFloor = 1;
+    public const int VoidRiftFloor = 2;
+    public const int VoidVaultFloor = 3;
+    public const int VoidVanguardFloor = 4;
+    public const int VoidBossFloor = 5;
+
     private static readonly ActMapSpec StandardSpec = new(
         TotalFloors,
         LanesPerFloor,
@@ -31,12 +40,19 @@ public static class ActMapLayout
         MythicBossFloor,
         [EncounterTier.Elite, EncounterTier.Boss]);
 
+    private static readonly ActMapSpec VoidSpec = new(
+        VoidTotalFloors,
+        LanesPerFloor,
+        VoidBossFloor,
+        [EncounterTier.Skirmish, EncounterTier.Elite, EncounterTier.Boss]);
+
     /// <summary>The floor dimensions and required encounter tiers for <paramref name="actNumber"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="actNumber"/> is not an act of a run.</exception>
     public static ActMapSpec ForAct(int actNumber) => actNumber switch
     {
         >= RunActs.First and <= RunActs.StandardFinal => StandardSpec,
-        RunActs.Total => MythicSpec,
+        RunActs.MythicFinal => MythicSpec,
+        RunActs.Total => VoidSpec,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"{actNumber} is not an act; {RunActs.PlayedRange}.")
     };
 

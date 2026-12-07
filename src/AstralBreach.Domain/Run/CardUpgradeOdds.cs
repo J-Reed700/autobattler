@@ -10,9 +10,11 @@ internal static class CardUpgradeOdds
     private const int RewardChanceGrowsInAct = 2;
     private const int LateRewardAct = 3;
     private const int MythicRewardAct = 4;
+    private const int VoidRewardAct = 5;
     private const double EarlyRewardChance = 0.25;
     private const double LateRewardChance = 0.50;
     private const double MythicRewardChance = 0.75;
+    private const double VoidRewardChance = 0.90;
 
     /// <summary>The chance a battle reward's card comes upgraded outside a sector that upgrades every one.</summary>
     public static double ForReward(int actNumber) => actNumber switch
@@ -21,6 +23,7 @@ internal static class CardUpgradeOdds
         RewardChanceGrowsInAct => EarlyRewardChance,
         LateRewardAct => LateRewardChance,
         MythicRewardAct => MythicRewardChance,
+        VoidRewardAct => VoidRewardChance,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no card upgrade odds.")
     };
 

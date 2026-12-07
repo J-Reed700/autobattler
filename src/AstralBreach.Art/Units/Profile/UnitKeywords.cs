@@ -25,6 +25,7 @@ internal static class UnitKeywords
         ("ironclad", UnitFaction.Forge), ("vector", UnitFaction.Chrono), ("brood", UnitFaction.Ossuary), ("null", UnitFaction.Void),
         ("bastion", UnitFaction.Aegis), ("medic", UnitFaction.Aegis), ("sapper", UnitFaction.Forge), ("sergeant", UnitFaction.Kinetic),
         ("adept", UnitFaction.Chrono), ("ballista", UnitFaction.Forge), ("paragon", UnitFaction.Aegis),
+        ("nether", UnitFaction.Void), ("ocularis", UnitFaction.Void), ("yogg", UnitFaction.Void), ("khathun", UnitFaction.Void),
     ]);
 
     public static KeywordTable<StructureKind> Structures { get; } = new(
@@ -49,6 +50,7 @@ internal static class UnitKeywords
         ("overmind", BodyPlan.Heavy), ("mantis", BodyPlan.Insectoid), ("matron", BodyPlan.Insectoid), ("spark", BodyPlan.Flyer),
         ("sergeant", BodyPlan.Armoured), ("paragon", BodyPlan.Armoured), ("aeon", BodyPlan.Armoured), ("orbital", BodyPlan.Armoured),
         ("ram", BodyPlan.Armoured), ("null_warden", BodyPlan.Armoured),
+        ("hulker", BodyPlan.Heavy), ("architect", BodyPlan.Armoured), ("yogg", BodyPlan.Beast), ("ocularis", BodyPlan.Flyer),
     ]);
 
     public static KeywordTable<WeaponKind> Weapons { get; } = new(
@@ -74,6 +76,7 @@ internal static class UnitKeywords
         ("tyrant", WeaponKind.Greatsword), ("seraph", WeaponKind.Staff), ("welder", WeaponKind.Hammer), ("centurion", WeaponKind.Greatsword),
         ("censor", WeaponKind.Staff), ("harbinger", WeaponKind.Scythe), ("blinker", WeaponKind.TwinBlades), ("conduit", WeaponKind.Staff),
         ("mantis", WeaponKind.Claws), ("overmind", WeaponKind.Staff), ("zealot", WeaponKind.TwinBlades), ("reaver", WeaponKind.Scythe),
+        ("watcher", WeaponKind.Staff), ("hulker", WeaponKind.Gauntlets), ("architect", WeaponKind.Staff),
     ]);
 
     public static KeywordTable<OffHandKind> OffHands { get; } = new(
@@ -101,6 +104,7 @@ internal static class UnitKeywords
         ("penumbra", HeadKind.Hood), ("seraph", HeadKind.Haloed), ("welder", HeadKind.Monoeye), ("centurion", HeadKind.Crested),
         ("censor", HeadKind.Hood), ("harbinger", HeadKind.Skull), ("blinker", HeadKind.Visor), ("overmind", HeadKind.Haloed),
         ("zealot", HeadKind.Hood), ("reaver", HeadKind.Hood),
+        ("ocularis", HeadKind.Monoeye), ("watcher", HeadKind.Monoeye), ("architect", HeadKind.Haloed),
     ]);
 
     public static KeywordTable<BackKind> Backs { get; } = new(

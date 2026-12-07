@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-06T08:46:07.8438720Z",
-  "unitCount": 197,
+  "exportedAt": "2026-12-07T01:54:22.7093000Z",
+  "unitCount": 206,
   "units": [
     {
       "unitId": "aegis_arc_dragoon",
@@ -270,6 +270,20 @@
       }
     },
     {
+      "unitId": "boss_khathun_architect",
+      "spec": "u:boss_khathun_architect:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/boss_khathun_architect_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/boss_khathun_architect_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/boss_khathun_architect_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_khathun_architect_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_khathun_architect_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_khathun_architect_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/boss_khathun_architect_strip.png"
+      }
+    },
+    {
       "unitId": "boss_kinetic_dreadnought",
       "spec": "u:boss_kinetic_dreadnought:Sword_Idle:0.3",
       "hasOverride": false,
@@ -295,6 +309,20 @@
         "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_malakor_cutout_elite.png",
         "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_malakor_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_malakor_strip.png"
+      }
+    },
+    {
+      "unitId": "boss_ocularis_unseen",
+      "spec": "u:boss_ocularis_unseen:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/boss_ocularis_unseen_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/boss_ocularis_unseen_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/boss_ocularis_unseen_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_ocularis_unseen_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_ocularis_unseen_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_ocularis_unseen_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/boss_ocularis_unseen_strip.png"
       }
     },
     {
@@ -337,6 +365,20 @@
         "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_cutout_elite.png",
         "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_strip.png"
+      }
+    },
+    {
+      "unitId": "boss_yogg_vael",
+      "spec": "u:boss_yogg_vael:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/boss_yogg_vael_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/boss_yogg_vael_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/boss_yogg_vael_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/boss_yogg_vael_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/boss_yogg_vael_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/boss_yogg_vael_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/boss_yogg_vael_strip.png"
       }
     },
     {
@@ -2213,6 +2255,90 @@
         "cutout_elite": "src/AstralBreach.Client/Assets/Units/nanite_wisp_cutout_elite.png",
         "cutout_champion": "src/AstralBreach.Client/Assets/Units/nanite_wisp_cutout_champion.png",
         "strip": "src/AstralBreach.Client/Assets/Units/nanite_wisp_strip.png"
+      }
+    },
+    {
+      "unitId": "nether_abyssal_hulker",
+      "spec": "u:nether_abyssal_hulker:Sword_Idle:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_strip.png"
+      }
+    },
+    {
+      "unitId": "nether_eye_watcher",
+      "spec": "u:nether_eye_watcher:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/nether_eye_watcher_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/nether_eye_watcher_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/nether_eye_watcher_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/nether_eye_watcher_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/nether_eye_watcher_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/nether_eye_watcher_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/nether_eye_watcher_strip.png"
+      }
+    },
+    {
+      "unitId": "nether_maw_hound",
+      "spec": "u:nether_maw_hound:Idle:0.2",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/nether_maw_hound_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/nether_maw_hound_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/nether_maw_hound_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/nether_maw_hound_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/nether_maw_hound_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/nether_maw_hound_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/nether_maw_hound_strip.png"
+      }
+    },
+    {
+      "unitId": "nether_rift_acolyte",
+      "spec": "u:nether_rift_acolyte:Spell_Simple_Idle_Loop:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_strip.png"
+      }
+    },
+    {
+      "unitId": "nether_shard_sentinel",
+      "spec": "u:nether_shard_sentinel:Idle:0",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/nether_shard_sentinel_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/nether_shard_sentinel_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/nether_shard_sentinel_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/nether_shard_sentinel_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/nether_shard_sentinel_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/nether_shard_sentinel_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/nether_shard_sentinel_strip.png"
+      }
+    },
+    {
+      "unitId": "nether_void_stalker",
+      "spec": "u:nether_void_stalker:Sword_Idle:0.3",
+      "hasOverride": false,
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_strip.png"
       }
     },
     {

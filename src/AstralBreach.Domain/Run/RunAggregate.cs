@@ -49,7 +49,7 @@ public sealed class RunAggregate
     public RoomOutcome? LastOutcome => _state.Position.LastOutcome;
     public ActTransitionState? PendingActTransition => _state.Position.PendingActTransition;
     public CosmeticDefId? VictoryCosmeticReward => _state.Position.VictoryCosmeticReward;
-    public bool IsMythicVictory => _state.Position.IsMythicVictory;
+    public RunVictoryTier VictoryTier => _state.Position.VictoryTier;
     public CosmeticDefId? CosmeticDrop => _state.Position.CosmeticDrop;
     public int BattlesWon => _state.Progress.BattlesWon;
     public int ElitesDefeated => _state.Progress.ElitesDefeated;

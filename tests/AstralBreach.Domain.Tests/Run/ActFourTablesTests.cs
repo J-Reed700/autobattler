@@ -29,6 +29,14 @@ public sealed class ActFourTablesTests
         Assert.True(act4.EnemyStats.DamageMultiplier > act3.EnemyStats.DamageMultiplier);
         Assert.True(act4.EnemyStats.BonusArmor > act3.EnemyStats.BonusArmor);
         Assert.True(act4.EnemyStats.BonusHaste > act3.EnemyStats.BonusHaste);
+
+        SectorCombatScaling act5 = SectorScalingPolicy.Compute(5, 0, false, SectorModifier.None, 0);
+        Assert.Equal(1.74, act5.EnemyStats.HpMultiplier, precision: 4);
+        Assert.Equal(1.52, act5.EnemyStats.DamageMultiplier, precision: 4);
+        Assert.Equal(4, act5.EnemyStats.BonusArmor);
+        Assert.Equal(0.12, act5.EnemyStats.BonusHaste, precision: 4);
+        Assert.True(act5.EnemyStats.HpMultiplier > act4.EnemyStats.HpMultiplier);
+        Assert.True(act5.EnemyStats.DamageMultiplier > act4.EnemyStats.DamageMultiplier);
     }
 
     [Fact]
@@ -69,7 +77,7 @@ public sealed class ActFourTablesTests
 
     [Theory]
     [InlineData(0)]
-    [InlineData(5)]
+    [InlineData(6)]
     public void OutOfRangeActsFailLoudlyInScalingAndMapGeneration(int invalidAct)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => SectorScalingPolicy.Compute(invalidAct, 0, false, SectorModifier.None, 0));
@@ -86,6 +94,6 @@ public sealed class ActFourTablesTests
             new(new EncounterDefId("enc_a4_elite"), "Breach Vanguard", [], EncounterTier.Elite, ActNumber: 4),
             new(new EncounterDefId("enc_a4_boss"), "Mythic Sovereign", [], EncounterTier.Boss, ActNumber: 4)
         ];
-        return generator.Generate(RunActs.Total, seed, encounters, []);
+        return generator.Generate(RunActs.MythicFinal, seed, encounters, []);
     }
 }

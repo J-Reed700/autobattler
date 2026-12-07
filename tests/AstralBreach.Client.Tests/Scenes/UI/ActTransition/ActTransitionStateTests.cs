@@ -46,5 +46,5 @@ public sealed class ActTransitionStateTests
         Trophy: null,
         new CommanderDefId("vaelis"),
         new TransitionReadinessModel("60/75", TransitionTone.HpGreen, "120", "0 CARDS", "D0"),
-        CanExtract: false);
+        ActTransitionKind.Standard);
 }

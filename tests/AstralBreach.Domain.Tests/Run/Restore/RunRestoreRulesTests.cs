@@ -106,7 +106,8 @@ public sealed class RunRestoreRulesTests
         Assert.Equal(RunLoadout.MaxItemsPerUnit, geared.Loadout.CommanderItems.Length);
         Assert.Contains(geared.Deck.Cards, static card => card.EquippedItemIds.Count == RunLoadout.MaxItemsPerUnit && card.EnchantmentId is not null);
         ActTransitionState intoLastAct = RestoreFixture.AtTransitionIntoLastAct().Memento.Position.Room.PendingActTransition!;
-        Assert.Equal((RunActs.StandardFinal, RunActs.Total), (intoLastAct.CompletedActNumber, intoLastAct.NextActNumber));
+        Assert.Equal((RunActs.MythicFinal, RunActs.Total), (intoLastAct.CompletedActNumber, intoLastAct.NextActNumber));
+        Assert.Equal(ActTransitionKind.VoidPortal, intoLastAct.Kind);
         Assert.True(intoLastAct.CanExtract);
         Assert.Equal(RunActs.Total, RestoreFixture.OnTheLastBoss().Memento.Position.ActNumber);
     }

@@ -3,16 +3,17 @@ using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Domain.Tests.Run;
 
-/// <summary>Verifies Act 1–4 progression queries and per-act star-chart layout specifications.</summary>
+/// <summary>Verifies Act 1–5 progression queries, victory tiers, transition kinds, and per-act star-chart layout specifications.</summary>
 public sealed class RunActsTests
 {
     [Fact]
-    public void ActConstantsDefineThreeStandardActsAndMythicBreachFourthAct()
+    public void ActConstantsDefineStandardMythicAndVoidDimensionActs()
     {
         Assert.Equal(1, RunActs.First);
         Assert.Equal(3, RunActs.StandardFinal);
-        Assert.Equal(4, RunActs.Total);
-        Assert.Equal("a run is played in Acts 1 to 4", RunActs.PlayedRange);
+        Assert.Equal(4, RunActs.MythicFinal);
+        Assert.Equal(5, RunActs.Total);
+        Assert.Equal("a run is played in Acts 1 to 5", RunActs.PlayedRange);
     }
 
     [Theory]
@@ -22,24 +23,28 @@ public sealed class RunActsTests
     [InlineData(2, true)]
     [InlineData(3, true)]
     [InlineData(4, true)]
-    [InlineData(5, false)]
-    public void IsActAcceptsOnlyActsOneThroughFour(int actNumber, bool expected) =>
+    [InlineData(5, true)]
+    [InlineData(6, false)]
+    public void IsActAcceptsOnlyActsOneThroughFive(int actNumber, bool expected) =>
         Assert.Equal(expected, RunActs.IsAct(actNumber));
 
     [Theory]
-    [InlineData(1, false, false, true, false, false)]
-    [InlineData(2, false, false, true, false, false)]
-    [InlineData(3, false, true, true, false, true)]
-    [InlineData(4, true, false, false, true, true)]
-    public void ActQueriesDistinguishStandardActsBreachThresholdAndMythicBreach(
+    [InlineData(1, false, false, false, true, false, false)]
+    [InlineData(2, false, false, false, true, false, false)]
+    [InlineData(3, false, false, true, true, false, true)]
+    [InlineData(4, true, false, true, true, false, true)]
+    [InlineData(5, false, true, false, false, true, true)]
+    public void ActQueriesDistinguishStandardMythicAndVoidDimensionActs(
         int actNumber,
         bool isMythic,
+        bool isVoid,
         bool allowsExtraction,
         bool hasNext,
         bool isLast,
         bool canWin)
     {
         Assert.Equal(isMythic, RunActs.IsMythicBreach(actNumber));
+        Assert.Equal(isVoid, RunActs.IsVoidDimension(actNumber));
         Assert.Equal(allowsExtraction, RunActs.AllowsExtractionAfterBoss(actNumber));
         Assert.Equal(hasNext, RunActs.HasNext(actNumber));
         Assert.Equal(isLast, RunActs.IsLast(actNumber));
@@ -47,10 +52,43 @@ public sealed class RunActsTests
     }
 
     [Theory]
+    [InlineData(3, RunVictoryTier.Standard)]
+    [InlineData(4, RunVictoryTier.Mythic)]
+    [InlineData(5, RunVictoryTier.VoidAscendant)]
+    public void VictoryTierForMapsEachWinningActAndThrowsForOthers(int actNumber, RunVictoryTier expected)
+    {
+        Assert.Equal(expected, RunActs.VictoryTierFor(actNumber));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(6)]
+    public void VictoryTierForThrowsOnNonWinningActs(int actNumber) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => RunActs.VictoryTierFor(actNumber));
+
+    [Theory]
+    [InlineData(1, ActTransitionKind.Standard)]
+    [InlineData(2, ActTransitionKind.Standard)]
+    [InlineData(3, ActTransitionKind.BreachThreshold)]
+    [InlineData(4, ActTransitionKind.VoidPortal)]
+    public void TransitionKindAfterMapsEveryTransitionAct(int completedAct, ActTransitionKind expected) =>
+        Assert.Equal(expected, RunActs.TransitionKindAfter(completedAct));
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(5)]
+    [InlineData(6)]
+    public void TransitionKindAfterThrowsWhenNoNextActExists(int actNumber) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => RunActs.TransitionKindAfter(actNumber));
+
+    [Theory]
     [InlineData(1, 0, 12, 11)]
     [InlineData(2, 12, 12, 11)]
     [InlineData(3, 24, 12, 11)]
     [InlineData(4, 36, 3, 2)]
+    [InlineData(5, 39, 6, 5)]
     public void ActMapLayoutReturnsExactFloorSpecsAndCumulativePriorFloors(
         int actNumber,
         int expectedFloorsBefore,
@@ -66,7 +104,7 @@ public sealed class RunActsTests
     }
 
     [Fact]
-    public void RequiredEncounterTiersOmitSkirmishInActFour()
+    public void RequiredEncounterTiersOmitSkirmishOnlyInActFour()
     {
         for (int act = RunActs.First; act <= RunActs.StandardFinal; act++)
         {
@@ -77,12 +115,16 @@ public sealed class RunActsTests
 
         Assert.Equal<EncounterTier>(
             [EncounterTier.Elite, EncounterTier.Boss],
+            ActMapLayout.ForAct(RunActs.MythicFinal).RequiredEncounterTiers);
+
+        Assert.Equal<EncounterTier>(
+            [EncounterTier.Skirmish, EncounterTier.Elite, EncounterTier.Boss],
             ActMapLayout.ForAct(RunActs.Total).RequiredEncounterTiers);
     }
 
     [Theory]
     [InlineData(0)]
-    [InlineData(5)]
+    [InlineData(6)]
     public void ActMapLayoutThrowsForOutOfRangeActs(int actNumber)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => ActMapLayout.ForAct(actNumber));

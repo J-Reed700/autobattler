@@ -13,6 +13,9 @@ internal readonly record struct StandeeRank(bool Large, bool Hero, PromotionStag
     /// <summary>True when the unit occupies more than one board hex.</summary>
     public bool Colossal => Footprint != UnitFootprint.Single;
 
+    /// <summary>True when the unit occupies the 7-hex Leviathan ring footprint.</summary>
+    public bool Leviathan => Footprint == UnitFootprint.LeviathanRing;
+
     /// <summary>True from the Veteran stage.</summary>
     public bool Veteran => Stage.IsPromoted();
 

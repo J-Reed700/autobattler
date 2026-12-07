@@ -115,6 +115,30 @@ public sealed class BoardGeometryTests
 
         Assert.True(colossalPose.Position.Y > standardPose.Position.Y);
         Assert.True(colossalPose.Position.Z > standardPose.Position.Z);
+
+        camera.FrameFor(BattleFactory.BoardFor(BattlefieldLayout.Leviathan11x8));
+        CameraPose leviathanPose = camera.PoseAt(0.0f);
+        Assert.True(leviathanPose.Position.Y > colossalPose.Position.Y);
+        Assert.True(leviathanPose.Position.Z > colossalPose.Position.Z);
+    }
+
+    [Fact]
+    public void Leviathan11x8BoardSpaceCentersAll88HexesAndRoundTripsEveryHex()
+    {
+        BattleBoardSnapshot leviathan = BattleFactory.BoardFor(BattlefieldLayout.Leviathan11x8);
+        var space = new BoardSpace(leviathan);
+
+        Assert.Equal(88, leviathan.Hexes.Count);
+        Assert.True(space.Matches(leviathan));
+
+        Vector3[] centres = [.. leviathan.Hexes.Select(space.HexToWorld3D)];
+        Assert.Equal(0.0f, centres.Min(c => c.X) + centres.Max(c => c.X), Tolerance);
+        Assert.Equal(0.0f, centres.Min(c => c.Z) + centres.Max(c => c.Z), Tolerance);
+
+        foreach (HexCoord hex in leviathan.Hexes)
+        {
+            Assert.Equal(hex, space.World3DToHex(space.HexToWorld3D(hex)));
+        }
     }
 
     [Fact]

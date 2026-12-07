@@ -12,12 +12,15 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
     private const int SecondAct = 2;
     private const int ThirdAct = 3;
     private const int FourthAct = 4;
+    private const int FifthAct = 5;
     private const int UpgradedCardsInSecondAct = 3;
     private const int UpgradedCardsInThirdAct = 6;
     private const int UpgradedCardsInFourthAct = 8;
+    private const int UpgradedCardsInFifthAct = 10;
     private const int MaxHpBonusInSecondAct = 10;
     private const int MaxHpBonusInThirdAct = 20;
     private const int MaxHpBonusInFourthAct = 30;
+    private const int MaxHpBonusInFifthAct = 40;
 
     /// <summary>The commander's profile when it enters <paramref name="actNumber"/>.</summary>
     public ProgressionProfile Build(CommanderDefinition commander, int actNumber)
@@ -38,6 +41,7 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
         SecondAct => MaxHpBonusInSecondAct,
         ThirdAct => MaxHpBonusInThirdAct,
         FourthAct => MaxHpBonusInFourthAct,
+        FifthAct => MaxHpBonusInFifthAct,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no progression profile.")
     };
 
@@ -47,6 +51,7 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
         SecondAct => UpgradedCardsInSecondAct,
         ThirdAct => UpgradedCardsInThirdAct,
         FourthAct => UpgradedCardsInFourthAct,
+        FifthAct => UpgradedCardsInFifthAct,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no progression profile.")
     };
 

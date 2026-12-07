@@ -59,22 +59,41 @@ public sealed class BattleCompletionTests
         Assert.Equal(RunOperationError.None, act3WinRun.ExtractFromBreachThreshold());
         Assert.Equal(RunPhase.Victory, act3WinRun.Phase);
         Assert.Null(act3WinRun.PendingActTransition);
-        Assert.False(act3WinRun.IsMythicVictory);
+        Assert.Equal(RunVictoryTier.Standard, act3WinRun.VictoryTier);
         Assert.Equal(trophy, act3WinRun.VictoryCosmeticReward);
     }
 
     [Fact]
-    public void AnActFourBossVictoryWinsTheMythicBreachDirectly()
+    public void AnActFourBossVictoryOpensTheVoidPortalWithMythicExtractionAllowed()
     {
         RunAggregate act4WinRun = StartOnABoss(actNumber: 4, seed: 15UL);
 
         Assert.Equal(RunOperationError.None, act4WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
-        Assert.Equal(RunPhase.Victory, act4WinRun.Phase);
-        Assert.Null(act4WinRun.PendingActTransition);
-        Assert.True(act4WinRun.IsMythicVictory);
-        Assert.Equal(40, act4WinRun.CurrentHp);
+        Assert.Equal(RunPhase.ActTransition, act4WinRun.Phase);
+        Assert.NotNull(act4WinRun.PendingActTransition);
+        Assert.Equal(4, act4WinRun.PendingActTransition!.CompletedActNumber);
+        Assert.Equal(5, act4WinRun.PendingActTransition.NextActNumber);
+        Assert.Equal(ActTransitionKind.VoidPortal, act4WinRun.PendingActTransition.Kind);
+        Assert.True(act4WinRun.PendingActTransition.CanExtract);
         Assert.Equal(80 + BattleSalvage.ForBoss(4), act4WinRun.Salvage);
-        Assert.Equal(1, act4WinRun.BattlesWon);
+
+        Assert.Equal(RunOperationError.None, act4WinRun.ExtractFromBreachThreshold());
+        Assert.Equal(RunPhase.Victory, act4WinRun.Phase);
+        Assert.Equal(RunVictoryTier.Mythic, act4WinRun.VictoryTier);
+    }
+
+    [Fact]
+    public void AnActFiveBossVictoryWinsTheVoidDimensionDirectly()
+    {
+        RunAggregate act5WinRun = StartOnABoss(actNumber: 5, seed: 16UL);
+
+        Assert.Equal(RunOperationError.None, act5WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
+        Assert.Equal(RunPhase.Victory, act5WinRun.Phase);
+        Assert.Null(act5WinRun.PendingActTransition);
+        Assert.Equal(RunVictoryTier.VoidAscendant, act5WinRun.VictoryTier);
+        Assert.Equal(40, act5WinRun.CurrentHp);
+        Assert.Equal(80 + BattleSalvage.ForBoss(5), act5WinRun.Salvage);
+        Assert.Equal(1, act5WinRun.BattlesWon);
     }
 
     [Fact]

@@ -52,16 +52,16 @@ public sealed class ActFourBreachFlowTests : IDisposable
         RunSession resumed = ResumeAndAssertMatch(atThreshold, runRepo, meta);
         Assert.Equal(RunOperationError.None, resumed.ExtractFromBreachThreshold().Error);
         RunSnapshot won = resumed.GetSnapshot();
-        Assert.Equal((RunPhase.Victory, 3, false), (won.Phase, won.Progress.ActNumber, won.Progress.IsMythicVictory));
+        Assert.Equal((RunPhase.Victory, 3, RunVictoryTier.Standard), (won.Phase, won.Progress.ActNumber, won.Progress.VictoryTier));
         Assert.False(File.Exists(runPath));
 
         meta.RecordFinishedRun(resumed, new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero));
         RunHistorySnapshot recorded = Assert.Single(MetaProgression.Load(metaRepo, _catalog).Progression.GetSnapshot().RecentRuns);
-        Assert.Equal((true, 3, false), (recorded.Outcome.Victory, recorded.Outcome.ActReached, recorded.Outcome.IsMythicVictory));
+        Assert.Equal((true, 3, RunVictoryTier.Standard), (recorded.Outcome.Victory, recorded.Outcome.ActReached, recorded.Outcome.VictoryTier));
     }
 
     [Fact]
-    public void DescendingIntoActFourPersistsMidActFourAndRecordsMythicVictoryOnBossClear()
+    public void DescendingIntoActFourOpensVoidPortalAndAllowsMythicExtractionOrVoidAscendantVictory()
     {
         string runPath = _directory.PathFor("breach_mythic.json");
         var runRepo = new JsonRunRepository(runPath);
@@ -72,7 +72,7 @@ public sealed class ActFourBreachFlowTests : IDisposable
         Assert.Equal(RunOperationError.None, session.ProceedToNextAct().Error);
 
         RunSnapshot enteredAct4 = session.GetSnapshot();
-        Assert.Equal((RunPhase.MapNavigation, RunActs.Total, ActMapLayout.MythicTotalFloors, 36),
+        Assert.Equal((RunPhase.MapNavigation, RunActs.MythicFinal, ActMapLayout.MythicTotalFloors, 36),
             (enteredAct4.Phase, enteredAct4.Progress.ActNumber, enteredAct4.Map.TotalFloors, enteredAct4.Progress.FloorsCleared));
 
         RunSession active = ResumeAndAssertMatch(enteredAct4, runRepo, meta);
@@ -82,14 +82,25 @@ public sealed class ActFourBreachFlowTests : IDisposable
         Assert.Equal(RunOperationError.None, active.LeaveShop().Error);
 
         ClearActFourCombatFloors(active);
-        RunSnapshot mythicWin = active.GetSnapshot();
-        Assert.Equal((RunPhase.Victory, RunActs.Total, true, 39),
-            (mythicWin.Phase, mythicWin.Progress.ActNumber, mythicWin.Progress.IsMythicVictory, mythicWin.Progress.FloorsCleared));
+        RunSnapshot voidPortal = active.GetSnapshot();
+        Assert.Equal((RunPhase.ActTransition, RunActs.MythicFinal, ActTransitionKind.VoidPortal, 39),
+            (voidPortal.Phase, voidPortal.Progress.ActNumber, voidPortal.PhaseState.PendingActTransition!.Kind, voidPortal.Progress.FloorsCleared));
+
+        active = ResumeAndAssertMatch(voidPortal, runRepo, meta);
+        Assert.Equal(RunOperationError.None, active.ProceedToNextAct().Error);
+        RunSnapshot enteredAct5 = active.GetSnapshot();
+        Assert.Equal((RunPhase.MapNavigation, RunActs.Total, ActMapLayout.VoidTotalFloors, 39),
+            (enteredAct5.Phase, enteredAct5.Progress.ActNumber, enteredAct5.Map.TotalFloors, enteredAct5.Progress.FloorsCleared));
+
+        ClearActFiveToBoss(active);
+        RunSnapshot voidWin = active.GetSnapshot();
+        Assert.Equal((RunPhase.Victory, RunActs.Total, RunVictoryTier.VoidAscendant, 45),
+            (voidWin.Phase, voidWin.Progress.ActNumber, voidWin.Progress.VictoryTier, voidWin.Progress.FloorsCleared));
         Assert.False(File.Exists(runPath));
 
         meta.RecordFinishedRun(active, new DateTimeOffset(2026, 12, 1, 1, 0, 0, TimeSpan.Zero));
         RunHistorySnapshot recorded = Assert.Single(MetaProgression.Load(metaRepo, _catalog).Progression.GetSnapshot().RecentRuns);
-        Assert.Equal((true, RunActs.Total, true), (recorded.Outcome.Victory, recorded.Outcome.ActReached, recorded.Outcome.IsMythicVictory));
+        Assert.Equal((true, RunActs.Total, RunVictoryTier.VoidAscendant), (recorded.Outcome.Victory, recorded.Outcome.ActReached, recorded.Outcome.VictoryTier));
     }
 
     private RunSession ResumeAndAssertMatch(RunSnapshot expected, JsonRunRepository runRepo, MetaProgression meta)
@@ -109,6 +120,15 @@ public sealed class ActFourBreachFlowTests : IDisposable
 
         Assert.Equal(RunOperationError.None, session.SelectMapNode(session.GetSnapshot().Map.BossNodeId).Error);
         WinActiveBattle(session);
+    }
+
+    private void ClearActFiveToBoss(RunSession session)
+    {
+        foreach (MapNodeId nodeId in RoutePlanner.FindAnyPathToBoss(session.GetSnapshot().Map))
+        {
+            Assert.Equal(RunOperationError.None, session.SelectMapNode(nodeId).Error);
+            ResolveRoom(session);
+        }
     }
 
     private RunSession PlayToActThreeBreachThreshold(JsonRunRepository repository)

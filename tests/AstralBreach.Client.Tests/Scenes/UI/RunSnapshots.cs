@@ -37,7 +37,7 @@ internal static class RunSnapshots
         phase,
         new RunSettingsSnapshot(new RunId("run_test"), Seed: 1, BattleModeKind.TacticalClash, BreachDepth: 0),
         commander,
-        new RunProgressSnapshot(ActNumber: 1, TotalActs: RunActs.Total, FloorsCleared: 0, BattlesWon: 0, ElitesDefeated: 0, LastOutcome: null, IsMythicVictory: false),
+        new RunProgressSnapshot(ActNumber: 1, TotalActs: RunActs.Total, FloorsCleared: 0, BattlesWon: 0, ElitesDefeated: 0, LastOutcome: null, VictoryTier: RunVictoryTier.None),
         new ActMapSnapshot(ActNumber: 1, TotalFloors: 1, LanesPerFloor: 1, Nodes: [], BossNodeId: new MapNodeId(1), new MapRouteSnapshot(CurrentNodeId: null, VisitedNodeIds: [], ReachableNodeIds: [])),
         inventory,
         phaseState);

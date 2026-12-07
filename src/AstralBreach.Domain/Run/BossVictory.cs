@@ -27,7 +27,7 @@ internal static class BossVictory
         bool preferMythic = RunActs.CanWinIn(actNumber);
         CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic, isBoss: true);
         return lastAct
-            ? stepped.In(new VictoryRoom(cosmetic, IsMythicVictory: true))
+            ? stepped.In(new VictoryRoom(cosmetic, RunActs.VictoryTierFor(actNumber)))
             : TowardsNextAct(stepped, content, rng, salvage, cosmetic);
     }
 
