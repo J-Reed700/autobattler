@@ -112,6 +112,13 @@ public sealed class RunAggregate
     /// <summary>Whether the run's Salvage covers <paramref name="price"/>.</summary>
     public bool CanAfford(int price) => _state.Resources.CanAfford(price);
 
+    /// <summary>Whether the current act's Boss node can be awakened into an Overclocked encounter.</summary>
+    public bool CanAwakenActBoss() => BossAwakening.CanAwaken(_state);
+
+    /// <summary>Awakens the current act's Boss node as an Overclocked encounter.</summary>
+    /// <exception cref="InvalidOperationException">The act's boss cannot currently be awakened.</exception>
+    public void AwakenActBoss() => _state = BossAwakening.Awaken(_state);
+
     public RunOperationError SetMode(BattleModeKind mode) => Apply(BattleModeChoice.Choose(_state, mode));
 
     public RunOperationError EquipItemOnCard(RunCardId runCardId, ItemDefId itemId) =>

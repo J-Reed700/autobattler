@@ -13,11 +13,18 @@ public sealed class SectorPreviewMapperTests
 
     private SectorPreview Preview(MapNodeSnapshot node) => SectorPreviewMapper.Map(node, _samples.Source);
 
+    private static SectorThreatSnapshot Threat(
+        SectorModifier modifier = SectorModifier.None,
+        double hp = 1.0,
+        double atk = 1.0,
+        int waves = 1) =>
+        new(SectorModifierRules.For(modifier), hp, atk, waves, PromotionStage.Base, CanAwaken: false);
+
     private static MapNodeSnapshot Fighting(EncounterDefinition encounter, SectorThreatSnapshot? threat = null) =>
         Node(1, 0) with
         {
             EncounterId = encounter.Id,
-            Threat = threat ?? new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), 1.0, 1.0, 1)
+            Threat = threat ?? Threat()
         };
 
     private EncounterDefinition Encounter(Func<EncounterDefinition, bool> where) => _samples.Catalog.Encounters.Values.First(where);
@@ -27,7 +34,7 @@ public sealed class SectorPreviewMapperTests
     {
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
 
-        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), 1.0, 1.0, 3)));
+        SectorPreview preview = Preview(Fighting(encounter, Threat(waves: 3)));
 
         Assert.Equal($"{encounter.Name} • 3 Waves", preview.Headline);
         Assert.Equal($"{encounter.Spawns.Count} Hostiles • Threat +0% HP / +0% ATK.", preview.Detail);
@@ -38,7 +45,7 @@ public sealed class SectorPreviewMapperTests
     {
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Max(spawn => spawn.SpawnPulse) >= 3);
 
-        SectorPreview hastened = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), 1.0, 1.0, 2)));
+        SectorPreview hastened = Preview(Fighting(encounter, Threat(waves: 2)));
 
         Assert.EndsWith(" • 2 Waves", hastened.Headline);
     }
@@ -49,7 +56,7 @@ public sealed class SectorPreviewMapperTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("lone_hostile"), "Lone Drone", [new EnemySpawnSpec(new UnitDefId("drone"), 0, 0)]);
 
-        SectorPreview preview = SectorPreviewMapper.Battle(new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), 1.0, 1.0, 1), encounter);
+        SectorPreview preview = SectorPreviewMapper.Battle(Threat(), encounter);
 
         Assert.Equal("Lone Drone • 1 Wave", preview.Headline);
         Assert.Equal("1 Hostile • Threat +0% HP / +0% ATK.", preview.Detail);
@@ -80,7 +87,7 @@ public sealed class SectorPreviewMapperTests
     {
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
 
-        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), hp, attack, 1)));
+        SectorPreview preview = Preview(Fighting(encounter, Threat(hp: hp, atk: attack)));
 
         Assert.EndsWith(expected, preview.Detail);
     }
@@ -91,9 +98,23 @@ public sealed class SectorPreviewMapperTests
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
         SectorModifierInfo info = SectorModifierInfo.For(SectorModifierRules.For(SectorModifier.IonStorm));
 
-        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.IonStorm), 1.0, 1.0, 1)));
+        SectorPreview preview = Preview(Fighting(encounter, Threat(SectorModifier.IonStorm)));
 
         Assert.EndsWith($"Threat +0% HP / +0% ATK — {info.Title}: {info.CombatRule} Reward: {info.RewardBonus}", preview.Detail);
+    }
+
+    [Fact]
+    public void AnOverclockedBossPreviewsTheAwakenedBossRewardBonus()
+    {
+        EncounterDefinition bossEncounter = Encounter(candidate => candidate.IsBoss);
+        SectorModifierRule overclocked = SectorModifierRules.For(SectorModifier.Overclocked);
+        SectorModifierInfo info = SectorModifierInfo.For(overclocked);
+
+        SectorPreview preview = Preview(Fighting(bossEncounter, Threat(SectorModifier.Overclocked)));
+
+        Assert.EndsWith(
+            $"— {info.Title}: {info.CombatRule} Reward: {BossAwakeningText.BossOverclockRewardBonus(overclocked)}",
+            preview.Detail);
     }
 
     [Fact]

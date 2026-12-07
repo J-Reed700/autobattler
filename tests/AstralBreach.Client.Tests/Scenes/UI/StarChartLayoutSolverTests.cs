@@ -46,6 +46,8 @@ public sealed class StarChartLayoutSolverTests
         Detail = "Details",
         StatusText = "LOCKED",
         StatusColor = Colors.White,
+        FeaturedUnitStage = PromotionStage.Base,
+        CanAwaken = false,
         SquadUnitDefIds = [],
     };
 }

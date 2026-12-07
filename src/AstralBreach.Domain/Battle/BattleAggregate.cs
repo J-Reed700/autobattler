@@ -98,6 +98,30 @@ public sealed class BattleAggregate : IBattleCombatContext
     public Unit PlayerCommander => _a.Roster.Get(PlayerCommanderId);
 
     public Unit GetUnit(UnitId id) => _a.Roster.Get(id);
+
+    /// <summary>
+    /// The visual promotion stage <paramref name="unit"/> displays on the board and in its dossier: a player unit's
+    /// promotion stage, or an enemy's encounter-driven visual tier without altering combat stats.
+    /// </summary>
+    public PromotionStage VisualStageOf(Unit unit)
+    {
+        ArgumentNullException.ThrowIfNull(unit);
+        return unit.Faction switch
+        {
+            Faction.Player => unit.Stage,
+            Faction.Enemy => PromotionStages.Furthest(
+                unit.Stage,
+                EncounterTierRules.EnemyVisualStageFor(
+                    Encounter.Tier,
+                    ActNumber,
+                    BreachDepth,
+                    SectorModifier,
+                    unit.Definition.Profile.UnitClass,
+                    isDoctrineBearer: DoctrineBearerId == unit.Id)),
+            _ => throw new ArgumentOutOfRangeException(nameof(unit), unit.Faction, "A unit fights for the player or the enemy.")
+        };
+    }
+
     public IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction) => _a.Roster.LivingNeighbours(hex, faction);
 
     /// <summary>Every unit placed, alive or dead, in id order; <see cref="GetAliveUnits"/> drops the fallen and keeps arrival order.</summary>

@@ -23,7 +23,11 @@ public static class BattleSalvage
     private const int SkirmishBonusPerFloor = 3;
     private const int EliteBonusPerFloor = 4;
 
-    public static int ForBoss(int actNumber) => BossReward + ((actNumber - 1) * BossRisePerAct);
+    public static int ForBoss(int actNumber) => ForBoss(actNumber, SectorModifier.None);
+
+    /// <summary>The Salvage a boss won in <paramref name="actNumber"/> under <paramref name="modifier"/> pays.</summary>
+    public static int ForBoss(int actNumber, SectorModifier modifier) =>
+        SectorModifierRules.For(modifier).Salvage.Apply(BossReward + ((actNumber - 1) * BossRisePerAct));
 
     /// <summary>The Salvage a skirmish or elite won on <paramref name="node"/> pays.</summary>
     public static int ForBattle(MapNode node, int actNumber)

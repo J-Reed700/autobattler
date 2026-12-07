@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
@@ -107,5 +108,16 @@ public sealed class ActMap
 
         reachable.Sort(static (a, b) => a.Placement.Lane.CompareTo(b.Placement.Lane));
         return reachable;
+    }
+
+    /// <summary>Returns a new map with <paramref name="nodeId"/> carrying <paramref name="modifier"/>.</summary>
+    /// <exception cref="KeyNotFoundException"><paramref name="nodeId"/> is not on this map.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="modifier"/> is not a defined sector modifier.</exception>
+    public ActMap WithNodeModifier(MapNodeId nodeId, SectorModifier modifier)
+    {
+        _ = SectorModifierRules.For(modifier);
+        _ = GetNode(nodeId);
+        List<MapNode> updated = [.. _nodes.Select(node => node.Id == nodeId ? node with { Modifier = modifier } : node)];
+        return new ActMap(ActNumber, TotalFloors, LanesPerFloor, updated, BossNodeId);
     }
 }

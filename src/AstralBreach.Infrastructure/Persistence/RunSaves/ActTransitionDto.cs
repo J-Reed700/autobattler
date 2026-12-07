@@ -13,6 +13,7 @@ internal sealed class ActTransitionDto
     public required int SalvageAwarded { get; init; }
     public required int HpRestored { get; init; }
     public required int MaxHpBonus { get; init; }
+    public RelicDefId? BonusRelicId { get; init; }
     public required IReadOnlyList<RelicDefId> RelicChoices { get; init; }
     public required RelicDefId? ClaimedRelicId { get; init; }
     public required CosmeticDefId? CosmeticReward { get; init; }
@@ -27,6 +28,7 @@ internal sealed class ActTransitionDto
             SalvageAwarded = transition.Awards.SalvageAwarded,
             HpRestored = transition.Awards.HpRestored,
             MaxHpBonus = transition.Awards.MaxHpBonus,
+            BonusRelicId = transition.Awards.BonusRelicId,
             RelicChoices = transition.RelicChoices,
             ClaimedRelicId = transition.ClaimedRelicId,
             CosmeticReward = transition.CosmeticReward
@@ -36,7 +38,7 @@ internal sealed class ActTransitionDto
     public ActTransitionState ToDomain() => new(
         CompletedActNumber,
         NextActNumber,
-        new ActTransitionAwards(SalvageAwarded, HpRestored, MaxHpBonus),
+        new ActTransitionAwards(SalvageAwarded, HpRestored, MaxHpBonus, BonusRelicId),
         RelicChoices,
         ClaimedRelicId,
         CosmeticReward);

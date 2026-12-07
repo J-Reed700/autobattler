@@ -18,13 +18,14 @@ internal static class SquadMapper
         ArgumentNullException.ThrowIfNull(catalog);
         if (node.EncounterId is not { } encounterId)
         {
-            return new SquadPreview(null, null, []);
+            return new SquadPreview(null, null, null, []);
         }
 
         EncounterDefinition enc = catalog.GetEncounter(encounterId);
 
         UnitDefId? bossId = null;
         string? bossName = null;
+        UnitDefId? doctrineBearerId = null;
         var seen = new HashSet<UnitDefId>();
         var squad = new List<UnitDefId>();
 
@@ -35,6 +36,11 @@ internal static class SquadMapper
                 squad.Add(spawn.UnitDefId);
             }
 
+            if (!doctrineBearerId.HasValue && spawn.IsDoctrineBearer)
+            {
+                doctrineBearerId = spawn.UnitDefId;
+            }
+
             UnitDefinition def = catalog.GetUnit(spawn.UnitDefId);
             if (!bossId.HasValue && def.Profile.UnitClass == UnitClass.Boss)
             {
@@ -43,6 +49,7 @@ internal static class SquadMapper
             }
         }
 
-        return new SquadPreview(bossName, bossId, squad);
+        UnitDefId? featuredId = enc.IsBoss ? bossId : doctrineBearerId;
+        return new SquadPreview(bossName, bossId, featuredId, squad);
     }
 }

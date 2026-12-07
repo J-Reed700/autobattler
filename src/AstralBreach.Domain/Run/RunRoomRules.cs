@@ -18,7 +18,7 @@ internal static class RunRoomRules
 
         if (memento.Position.Room.PendingActTransition is { } transition)
         {
-            CheckTransition(transition, memento.Position.ActNumber);
+            CheckTransition(transition, memento.Position.ActNumber, memento.Loadout.Relics);
         }
 
         if (memento.Position.Room.ActiveVault is { } vault)
@@ -74,7 +74,7 @@ internal static class RunRoomRules
     /// Beating the boss of any act before the last opens the transition to the next act, paying out Salvage, healing and
     /// raising max HP. Only one of the offered relics can be claimed.
     /// </summary>
-    private static void CheckTransition(ActTransitionState transition, int actNumber)
+    private static void CheckTransition(ActTransitionState transition, int actNumber, IReadOnlyList<RelicDefId> ownedRelics)
     {
         UnreachableStateException.ThrowUnless(
             RunActs.HasNext(actNumber),
@@ -91,6 +91,9 @@ internal static class RunRoomRules
         UnreachableStateException.ThrowUnless(
             transition.ClaimedRelicId is not { } claimed || transition.RelicChoices.Contains(claimed),
             $"Saved transition has relic {transition.ClaimedRelicId} claimed, which it didn't offer.");
+        UnreachableStateException.ThrowUnless(
+            transition.Awards.BonusRelicId is not { } bonus || ownedRelics.Contains(bonus),
+            $"Saved transition records bonus relic {transition.Awards.BonusRelicId}, which the run does not own.");
     }
 
     private static void RequireAwardNotNegative(int award, string what) =>

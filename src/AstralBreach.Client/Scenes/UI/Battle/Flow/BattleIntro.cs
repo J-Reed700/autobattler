@@ -25,6 +25,6 @@ internal sealed record BattleIntro(string Toast, bool IsBossFight, BossArrival? 
         return new BattleIntro(
             $"Entered {battle.Encounter.Name}.",
             battle.Encounter.IsBoss,
-            boss is null ? null : new BossArrival(boss.Profile.DefId, boss.Profile.Name));
+            boss is null ? null : new BossArrival(boss.Profile.DefId, boss.Profile.Name, boss.Loadout.VisualStage));
     }
 }

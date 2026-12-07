@@ -37,13 +37,14 @@ internal static class UnitDossierMapper
         string side = unit.Profile.UnitClass == UnitClass.Boss
             ? UnitDossierText.BossSide
             : unit.Faction == Faction.Player ? UnitDossierText.AllySide : UnitDossierText.HostileSide;
+        int displayTier = Math.Max(unit.Loadout.Tier, unit.Loadout.VisualStage.Stars());
         return new UnitDossierHeaderModel(
             accent,
-            UnitDossierText.Eyebrow(side, unit.Loadout.Tier, unit.Profile.MovementArchetype),
+            UnitDossierText.Eyebrow(side, displayTier, unit.Profile.MovementArchetype),
             accent.Lerp(AstralPalette.TextSecondary, 0.35f),
             unit.Profile.Name,
             unit.Profile.DefId,
-            unit.Loadout.Stage);
+            unit.Loadout.VisualStage);
     }
 
     private static DossierTagRowModel Tags(UnitSnapshot unit, UnitDefinition definition)
@@ -54,7 +55,7 @@ internal static class UnitDossierMapper
             leading.Add(DossierBadges.Badge(UnitDossierText.Hero, AstralPalette.AccentBrass, DossierGlossaryIds.LegendaryHero));
         }
 
-        leading.Add(TierBadge(unit.Loadout.Stage));
+        leading.Add(TierBadge(unit.Loadout.VisualStage));
 
         MovementArchetype archetype = unit.Profile.MovementArchetype;
         List<DossierBadgeModel> trailing =

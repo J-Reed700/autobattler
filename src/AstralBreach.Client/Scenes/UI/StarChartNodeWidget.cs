@@ -20,6 +20,7 @@ internal sealed partial class StarChartNodeWidget : Control
     private bool _spotlighted;
 
     public event Action<MapNodeId>? Clicked;
+    public event Action<MapNodeId>? BossDossierPinned;
     public event Action<StarChartNodeView?>? HoveredChanged;
 
     public StarChartNodeWidget(ArtLibrary art, StarChartNodeView node)
@@ -105,7 +106,7 @@ internal sealed partial class StarChartNodeWidget : Control
 
     private Texture2D ResolveTexture(StarChartNodeView node) =>
         node.NodeType == MapNodeType.Boss && node.BossUnitDefId.HasValue
-            ? _art.GetUnitPortrait(node.BossUnitDefId.Value)
+            ? _art.GetUnitPortrait(node.BossUnitDefId.Value, node.FeaturedUnitStage)
             : _art.GetMapIcon(StarChartTheme.GetNodeIconKey(node.NodeType));
 
     private void ConfigureMaterial(StarChartNodeView node)
@@ -175,7 +176,8 @@ internal sealed partial class StarChartNodeWidget : Control
             CustomMinimumSize = new Vector2(210f, 0f),
             Position = new Vector2((diameter - 210f) * 0.5f, diameter + 8f)
         };
-        var cartouche = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
+        var cartouche = new PanelContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand };
+        cartouche.GuiInput += OnBossNameplateInput;
         cartouche.AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.AccentBrass, cornerRadius: 3, borderWidth: 1, shadowSize: 8));
@@ -243,9 +245,28 @@ internal sealed partial class StarChartNodeWidget : Control
 
     private void OnGuiInput(InputEvent @event)
     {
-        if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed && _node.IsReachable)
+        if (@event is not InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+        {
+            return;
+        }
+
+        if (_node.IsReachable)
         {
             Clicked?.Invoke(_node.Id);
+            AcceptEvent();
+        }
+        else if (_node.NodeType == MapNodeType.Boss)
+        {
+            BossDossierPinned?.Invoke(_node.Id);
+            AcceptEvent();
+        }
+    }
+
+    private void OnBossNameplateInput(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+        {
+            BossDossierPinned?.Invoke(_node.Id);
             AcceptEvent();
         }
     }

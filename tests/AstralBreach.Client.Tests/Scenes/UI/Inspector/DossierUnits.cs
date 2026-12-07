@@ -20,7 +20,19 @@ internal static class DossierUnits
 
     /// <summary><paramref name="unit"/> at <paramref name="tier"/>, with the summary every promotion unlocks.</summary>
     public static UnitSnapshot AtTier(this UnitSnapshot unit, int tier) =>
-        unit with { Loadout = unit.Loadout with { Tier = tier, UnlockedTierBonuses = tier >= 2 ? new UnlockedTierBonuses(VeteranBonus.For(MovementArchetype.Skirmisher), Apex: null) : UnlockedTierBonuses.None } };
+        unit with
+        {
+            Loadout = unit.Loadout with
+            {
+                Tier = tier,
+                UnlockedTierBonuses = tier >= 2 ? new UnlockedTierBonuses(VeteranBonus.For(MovementArchetype.Skirmisher), Apex: null) : UnlockedTierBonuses.None,
+                VisualStage = PromotionTiers.StageOf(tier)
+            }
+        };
+
+    /// <summary><paramref name="unit"/> displaying <paramref name="stage"/> visually without changing its promotion tier.</summary>
+    public static UnitSnapshot WithVisualStage(this UnitSnapshot unit, PromotionStage stage) =>
+        unit with { Loadout = unit.Loadout with { VisualStage = stage } };
 
     /// <summary><paramref name="unit"/> as a legendary hero.</summary>
     public static UnitSnapshot AsLegendaryHero(this UnitSnapshot unit) =>

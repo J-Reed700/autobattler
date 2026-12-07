@@ -95,6 +95,18 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
     internal void OnMapNodeSelected(MapNodeId nodeId) =>
         ExecuteRunAction(s => s.SelectMapNode(nodeId), sfx => sfx.PlayDeploy());
 
+    internal void OnAwakenActBossRequested()
+    {
+        if (_runSession is null)
+        {
+            return;
+        }
+
+        _runSession.AwakenActBoss();
+        _sfx.PlayWaveHorn();
+        SyncCurrentPhaseScreen();
+    }
+
     internal void OnToggleRunMode()
     {
         if (_runSession is null)
