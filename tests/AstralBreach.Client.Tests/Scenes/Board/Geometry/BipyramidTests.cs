@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using AstralBreach.Client.Scenes.Board.Geometry;
-using AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 using Godot;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Geometry;
@@ -10,19 +9,25 @@ public sealed class BipyramidTests
     private static readonly ImmutableArray<Vector3> Square = [new(0.0f, 0.0f, -1.0f), new(1.0f, 0.0f, 0.0f), new(0.0f, 0.0f, 1.0f), new(-1.0f, 0.0f, 0.0f)];
 
     public static TheoryData<string> Shapes() =>
-        ["diamond", "tall diamond", "right fin", "left fin", "right short fin", "left short fin", "three-sided"];
+        ["diamond", "tall diamond", "tilted right", "tilted left", "three-sided"];
 
     private static ImmutableArray<Triangle> Build(string shape) => shape switch
     {
         "diamond" => Bipyramid.Diamond(0.1f, 0.05f),
         "tall diamond" => Bipyramid.Diamond(2.0f, 0.3f),
-        "right fin" => MantleCosmetic.FinFaces(0.42f, 1),
-        "left fin" => MantleCosmetic.FinFaces(0.42f, -1),
-        "right short fin" => MantleCosmetic.FinFaces(0.32f, 1),
-        "left short fin" => MantleCosmetic.FinFaces(0.32f, -1),
+        "tilted right" => Bipyramid.Faces(new(0.21f, 0.03f, 0.0f), new(-0.24f, 0.0f, 0.0f), TiltedRing(-0.21f)),
+        "tilted left" => Bipyramid.Faces(new(-0.21f, 0.03f, 0.0f), new(0.24f, 0.0f, 0.0f), TiltedRing(0.21f)),
         "three-sided" => Bipyramid.Faces(Vector3.Up, Vector3.Down, [new(1.0f, 0.0f, 0.0f), new(-0.5f, 0.0f, 0.8f), new(-0.5f, 0.0f, -0.8f)]),
         _ => throw new ArgumentOutOfRangeException(nameof(shape), shape, "Not a shape."),
     };
+
+    private static Vector3[] TiltedRing(float rootX) =>
+    [
+        new(rootX, 0.068f, 0.0f),
+        new(rootX, 0.0f, 0.022f),
+        new(rootX, -0.068f, 0.0f),
+        new(rootX, 0.0f, -0.022f),
+    ];
 
     [Theory]
     [MemberData(nameof(Shapes))]

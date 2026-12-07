@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
@@ -63,6 +64,24 @@ public sealed class UnitDeployedEffectTests
     public void AUnitWithNoStandeeShowsNothing()
     {
         Assert.Empty(Show(TestBattle.Unit(1, Faction.Player, Hex)));
+    }
+
+    [Fact]
+    public void AnEquippedPlayerCommanderDeploysInItsCosmeticAccentColors()
+    {
+        UnitSnapshot commander = TestBattle.Unit(1, Faction.Player, Hex).AsClass(UnitClass.Commander);
+        _units.Stand(commander);
+        var accent = new CommanderVfxAccent(new Color(0.95f, 0.35f, 0.15f), new Color(1.0f, 0.85f, 0.20f));
+
+        List<IBoardCue> cues = EffectCues.Of(
+            new UnitDeployedEffect(),
+            new UnitDeployedEvent(1, commander.Id, commander.Profile.DefId, commander.Faction, commander.Position),
+            EffectCues.Batch(_units, snapshot: null, accent));
+
+        Assert.Equal<Type>([typeof(SpawnDropCue), typeof(RingCue), typeof(SparkBurstCue), typeof(FlashCue)], EffectCues.Kinds(cues));
+        Assert.Equal(accent.Primary, Assert.IsType<RingCue>(cues[1]).Color);
+        Assert.Equal(accent.Secondary, Assert.IsType<SparkBurstCue>(cues[2]).Color);
+        Assert.Equal(accent.Primary, Assert.IsType<FlashCue>(cues[3]).Color);
     }
 
     private List<IBoardCue> Show(UnitSnapshot unit) =>

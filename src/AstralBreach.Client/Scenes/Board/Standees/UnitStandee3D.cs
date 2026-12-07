@@ -21,6 +21,7 @@ public sealed partial class UnitStandee3D : Node3D
     private readonly StandeeMotion _motion = new();
     private readonly StandeeCosmetics _cosmetics;
     private StandeeBody? _body;
+    private CommanderFrameEcho? _frameEcho;
 
     // Whether the standee has stood on its unit's hex yet; until it has, a sync puts it there at once.
     private bool _placed;
@@ -42,6 +43,14 @@ public sealed partial class UnitStandee3D : Node3D
 
     /// <summary>World-space anchor above the standee's head for projected 2D telemetry.</summary>
     public Vector3 HeadWorldPosition => GlobalPosition + new Vector3(0.0f, Size.HeadHeight, 0.0f);
+
+    /// <summary>True when a crown cosmetic is worn so overhead HUD telemetry clears it.</summary>
+    public bool HasCrown => _cosmetics.HasCrown;
+
+    internal CommanderFrameEcho? EquippedFrameEcho =>
+        _cosmetics.Frame is { } frame ? new CommanderFrameEcho(frame.Primary, frame.Secondary) : null;
+
+    internal Color? ConsecrationColor => _cosmetics.ConsecrationColor;
 
     // The rank of the standee's unit, or null before the first sync.
     private StandeeRank? Rank => Snapshot is { } unit ? StandeeRank.Of(unit) : null;
@@ -68,7 +77,7 @@ public sealed partial class UnitStandee3D : Node3D
         StandeeBody body = Build();
         body.Pose(pose, _motion.Beat, size.HaloScale);
         body.FadeHitFlash(dt);
-        _cosmetics.Animate(_motion.Beat);
+        _cosmetics.Animate(pose, _motion.Beat);
     }
 
     /// <summary>Synchronizes visual state and target world position from a domain snapshot.</summary>
@@ -76,6 +85,7 @@ public sealed partial class UnitStandee3D : Node3D
     {
         Build();
         Snapshot = snapshot;
+        _cosmetics.RestAt(Size.CardRestHeight);
         _motion.Track(snapshot.Id, targetWorldPos);
         if (!_placed || instant)
         {
@@ -96,7 +106,32 @@ public sealed partial class UnitStandee3D : Node3D
     {
         ArgumentNullException.ThrowIfNull(cosmetics);
         Build();
-        if (_cosmetics.Wear(cosmetics) && Snapshot is { } unit)
+        if (_cosmetics.Wear(cosmetics, Size.CardRestHeight) && Snapshot is { } unit)
+        {
+            Show(unit);
+        }
+    }
+
+    /// <summary>Applies active set-resonance visuals (outer harmonic sigil ring and heightened frame/crown pulse).</summary>
+    public void ApplySetResonance(ActiveCosmeticSetSnapshot? activeSet)
+    {
+        Build();
+        if (_cosmetics.ApplySetResonance(activeSet) && Snapshot is { } unit)
+        {
+            Show(unit);
+        }
+    }
+
+    /// <summary>Applies or clears the player commander's frame echo on allied standees and banners.</summary>
+    internal void ApplyCommanderFrameEcho(CommanderFrameEcho? echo)
+    {
+        if (Equals(_frameEcho, echo))
+        {
+            return;
+        }
+
+        _frameEcho = echo;
+        if (Snapshot is { } unit)
         {
             Show(unit);
         }
@@ -144,5 +179,6 @@ public sealed partial class UnitStandee3D : Node3D
     // synced or dressed or flashed before that.
     private StandeeBody Build() => _body ??= new StandeeBody(_art, this);
 
-    private void Show(UnitSnapshot unit) => Build().Show(StandeeLook.Of(unit, _cosmetics.Frame), unit.Profile.DefId);
+    private void Show(UnitSnapshot unit) =>
+        Build().Show(StandeeLook.Of(unit, _cosmetics.Frame, _cosmetics.SetResonance, _frameEcho), unit.Profile.DefId);
 }

@@ -172,13 +172,7 @@ public static class AstralUiKit
         _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not a card rarity.")
     };
 
-    public static Color ForCosmeticRarity(CosmeticRarity rarity) => rarity switch
-    {
-        CosmeticRarity.Uncommon => AstralPalette.PlayerAccent,
-        CosmeticRarity.Rare => AstralPalette.EclipseViolet,
-        CosmeticRarity.Mythic => AstralPalette.TierApexGold,
-        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not a cosmetic rarity.")
-    };
+    public static Color ForCosmeticRarity(CosmeticRarity rarity) => CosmeticColor.ForRarity(rarity);
 
     public static Color ParseHexSafe(string? hex, Color fallback) =>
         !string.IsNullOrWhiteSpace(hex) && Color.HtmlIsValid(hex) ? Color.FromHtml(hex) : fallback;
@@ -190,9 +184,8 @@ public static class AstralUiKit
         [.. cosmetics.EquippedFor(commanderId).Values.Select(catalog.GetCosmetic)];
 
     public static PanelContainer BuildCosmeticDropShowcase(
-        HeroCosmeticDefinition cosmetic,
-        bool isEquipped,
-        string headerLabel,
+        ArtLibrary art,
+        CosmeticDropShowcaseModel model,
         Action onToggleEquip) =>
-        UiCosmeticShowcase.Build(cosmetic, isEquipped, headerLabel, onToggleEquip);
+        UiCosmeticShowcase.Build(art, model, onToggleEquip);
 }

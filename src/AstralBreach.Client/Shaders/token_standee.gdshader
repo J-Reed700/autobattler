@@ -14,6 +14,10 @@ uniform float overload_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float tier_glow : hint_range(0.0, 1.0) = 0.0;
 uniform float shield_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float is_commander : hint_range(0.0, 1.0) = 0.0;
+uniform int frame_style = 0;
+uniform vec4 frame_primary : source_color = vec4(1.0, 0.84, 0.32, 1.0);
+uniform vec4 frame_secondary : source_color = vec4(1.0, 0.95, 0.72, 1.0);
+uniform float set_resonance : hint_range(0.0, 1.0) = 0.0;
 // Mirrors the sprite left to right: unit art faces left, and the player's units face right, toward the enemy.
 uniform bool mirrored = false;
 
@@ -65,6 +69,42 @@ float hash21(vec2 p) {
 	return fract(p.x * p.y);
 }
 
+vec3 frameStyleColor(int style, vec2 uv, vec2 centered) {
+	if (style == 1) {
+		// BrassBevel: brushed metallic sweep between primary and secondary.
+		float sweep = 0.5 + 0.5 * sin((uv.x * 0.9 + uv.y * 1.1) * 7.0 - TIME * 2.2);
+		float top_lit = smoothstep(0.95, 0.05, uv.y) * 0.35;
+		return mix(frame_primary.rgb, frame_secondary.rgb, clamp(sweep * 0.72 + top_lit, 0.0, 1.0));
+	} else if (style == 2) {
+		// PrismFoil: animated iridescent foil wave across primary, secondary, and spectral prism.
+		float phase = uv.x * 7.5 + uv.y * 5.5 - TIME * 2.8;
+		vec3 prism = 0.55 + 0.45 * cos(vec3(0.0, 2.094395, 4.18879) + phase);
+		float t = 0.5 + 0.5 * sin(phase);
+		vec3 base = mix(frame_primary.rgb, frame_secondary.rgb, t);
+		return mix(base, prism, 0.42);
+	} else if (style == 3) {
+		// MoltenRim: surging upward forge heat veins and glowing ember core.
+		float wave = 0.5 + 0.5 * sin(uv.y * 15.0 - TIME * 4.5 + sin(uv.x * 11.0) * 1.6);
+		return mix(frame_primary.rgb, frame_secondary.rgb, pow(wave, 1.4));
+	} else if (style == 4) {
+		// LunarRim: twin-phase solstice sweep around the frame perimeter.
+		float ang = atan(centered.y, centered.x);
+		float phase = 0.5 + 0.5 * cos(ang * 2.0 - TIME * 1.8);
+		return mix(frame_primary.rgb, frame_secondary.rgb, phase);
+	} else if (style == 5) {
+		// HazardRim: crisp scrolling 45-degree track stripes.
+		float band = fract((uv.x + uv.y) * 8.5 - TIME * 1.6);
+		float stripe = smoothstep(0.44, 0.52, band) * (1.0 - smoothstep(0.88, 0.96, band));
+		return mix(frame_primary.rgb, frame_secondary.rgb, stripe);
+	} else {
+		// JadeRim: clockwork radial notches with a rotating chronometer sweep.
+		float ang = atan(centered.y, centered.x);
+		float notch = step(0.0, sin(ang * 12.0));
+		float hand = pow(max(0.0, cos(ang - TIME * 2.4)), 6.0);
+		return mix(frame_primary.rgb, frame_secondary.rgb, clamp(notch * 0.45 + hand * 0.85, 0.0, 1.0));
+	}
+}
+
 void fragment() {
 	vec2 p_uv = (UV - 0.5) / 0.96 + 0.5;
 	if (mirrored) {
@@ -75,7 +115,11 @@ void fragment() {
 	vec4 tex = sampleTex(p_uv);
 
 	float near_a = maxNeighborAlpha(p_uv, texel * 1.8);
-	float outer_a = maxNeighborAlpha(p_uv, texel * 3.0);
+	float frame_reach = frame_style > 0 ? mix(3.8, 5.0, set_resonance) : 3.0;
+	float outer_a = maxNeighborAlpha(p_uv, texel * frame_reach);
+	float shield_outer_a = (frame_style > 0 && shield_amount > 0.001)
+		? maxNeighborAlpha(p_uv, texel * (frame_reach + 1.5))
+		: 0.0;
 	float inner_edge = clamp(1.0 - minNeighborAlpha(p_uv, texel * 2.6), 0.0, 1.0);
 
 	float foil_active = max(tier_glow, is_commander > 0.5 ? 0.75 : 0.0);
@@ -132,8 +176,10 @@ void fragment() {
 			float luma = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
 			float diag = (UV.x * 1.25 + UV.y * 0.95) * 8.5 - TIME * 2.4;
 			float shimmer = pow(max(0.0, sin(diag)), 6.0) * smoothstep(0.42, 0.88, luma);
-			vec3 gold_col = vec3(1.0, 0.84, 0.32);
-			base_col = mix(base_col, gold_col, clamp(foil_active * (shimmer * 0.42 + inner_edge * 0.22), 0.0, 0.55));
+			vec3 foil_col = frame_style > 0 ? frameStyleColor(frame_style, UV, centered) : vec3(1.0, 0.84, 0.32);
+			float edge_w = frame_style > 0 ? 0.28 : 0.22;
+			float max_w = frame_style > 0 ? 0.58 : 0.55;
+			base_col = mix(base_col, foil_col, clamp(foil_active * (shimmer * 0.42 + inner_edge * edge_w), 0.0, max_w));
 		}
 
 		out_rgb = mix(base_col, hit_flash_color * 1.45, hit_flash);
@@ -146,7 +192,20 @@ void fragment() {
 		vec3 halo_col = rim_color.rgb;
 		float halo_alpha = 0.36;
 
-		if (shield_amount > 0.001) {
+		if (frame_style > 0) {
+			float res_hdr = 1.42 + 0.38 * set_resonance;
+			halo_col = frameStyleColor(frame_style, UV, centered) * res_hdr;
+			halo_alpha = max(halo_alpha, 0.84);
+			if (overload_amount > 0.001) {
+				halo_col = mix(halo_col, vec3(0.76, 0.42, 1.0) * 1.35, 0.45 * overload_amount);
+			}
+			if (shield_amount > 0.001) {
+				float outer_shield_ring = smoothstep(0.12, 0.48, shield_outer_a) * (1.0 - smoothstep(0.32, 0.72, outer_a));
+				halo_mask = max(halo_mask, outer_shield_ring * (1.0 - ink_mask));
+				halo_col = mix(halo_col, vec3(0.24, 0.92, 1.0) * 1.45, clamp(outer_shield_ring * 1.35 * shield_amount, 0.0, 0.95));
+				halo_alpha = max(halo_alpha, 0.86 * shield_amount);
+			}
+		} else if (shield_amount > 0.001) {
 			halo_col = mix(halo_col, vec3(0.24, 0.92, 1.0), 0.78);
 			halo_alpha = max(halo_alpha, 0.72 * shield_amount);
 		} else if (overload_amount > 0.001) {

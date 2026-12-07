@@ -17,6 +17,10 @@ public static class ClientShaders
     private static readonly Lazy<Shader> VfxSlashArcShader = Bundled("vfx_slash_arc");
     private static readonly Lazy<Shader> VfxEnergyBeamShader = Bundled("vfx_energy_beam");
     private static readonly Lazy<Shader> VfxImpactBurstShader = Bundled("vfx_impact_burst");
+    private static readonly Lazy<Shader> CosmeticMantleShader = Bundled("cosmetic_mantle");
+    private static readonly Lazy<Shader> CosmeticAuraSigilShader = Bundled("cosmetic_aura_sigil");
+    private static readonly Lazy<Shader> CosmeticBadgeShader = Bundled("cosmetic_badge");
+    private static readonly Lazy<Shader> CosmeticPortraitFrameShader = Bundled("cosmetic_portrait_frame");
 
     public static Shader CardArtBanner => CardArtBannerShader.Value;
     public static Shader MapMedallionClip => MapMedallionClipShader.Value;
@@ -27,6 +31,10 @@ public static class ClientShaders
     public static Shader VfxSlashArc => VfxSlashArcShader.Value;
     public static Shader VfxEnergyBeam => VfxEnergyBeamShader.Value;
     public static Shader VfxImpactBurst => VfxImpactBurstShader.Value;
+    public static Shader CosmeticMantle => CosmeticMantleShader.Value;
+    public static Shader CosmeticAuraSigil => CosmeticAuraSigilShader.Value;
+    public static Shader CosmeticBadge => CosmeticBadgeShader.Value;
+    public static Shader CosmeticPortraitFrame => CosmeticPortraitFrameShader.Value;
 
     private static Lazy<Shader> Bundled(string name) =>
         new(() => BundledFiles.LoadShader($"res://Shaders/{name}.gdshader"));

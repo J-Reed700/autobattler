@@ -18,12 +18,24 @@ internal static class RoomPassage
     /// <exception cref="InvalidOperationException">The node's room can't be passed, or didn't lead back to the map.</exception>
     public static void Through(RunSession run, MetaProgression meta)
     {
+        if (!TryThrough(run, meta))
+        {
+            throw new InvalidOperationException("The golden run's battle ended in Defeat.");
+        }
+    }
+
+    /// <summary>Attempts to pass the current room back to the map; returns false if an active battle ends in non-victory.</summary>
+    public static bool TryThrough(RunSession run, MetaProgression meta)
+    {
         ArgumentNullException.ThrowIfNull(run);
         RunPhase phase = run.GetSnapshot().Phase;
         switch (phase)
         {
             case RunPhase.InBattle:
-                RoomBattle.Win(run, meta);
+                if (!RoomBattle.TryWin(run, meta))
+                {
+                    return false;
+                }
                 break;
             case RunPhase.VoidMarket:
                 RoomRequire.Succeeded(run.LeaveShop(), "leaving the market");
@@ -49,6 +61,8 @@ internal static class RoomPassage
         {
             throw new InvalidOperationException($"Passing a {phase} node left the golden run in {after}, not on the map.");
         }
+
+        return true;
     }
 
     /// <summary>

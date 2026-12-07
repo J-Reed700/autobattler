@@ -57,7 +57,7 @@ internal sealed class LeaderboardCommandersPage
         NodeChildren.Clear(_list);
 
         IReadOnlyList<LeaderboardCommanderCardModel> cards =
-            LeaderboardAnalyticsMapper.Commanders(state.SortedCommanders(), state.Catalog);
+            LeaderboardAnalyticsMapper.Commanders(state.SortedCommanders(), state.Catalog, state.Meta.Cosmetics);
         foreach (LeaderboardCommanderCardModel card in cards)
         {
             AddCard(card);
@@ -90,7 +90,7 @@ internal sealed class LeaderboardCommandersPage
     {
         Color factionColor = AstralPalette.ForFaction(card.FactionTag);
         HBoxContainer row = LeaderboardChrome.AddHorizontalTray(_list, factionColor, padX: 12, padY: 8, separation: 12);
-        LeaderboardChrome.AddPortrait(_art, row, card.UnitId, 48.0f);
+        LeaderboardChrome.AddPortrait(_art, row, card.UnitId, 48.0f, card.Cosmetics.Look);
 
         AddIdentityColumn(row, card, factionColor);
         AddMetricsColumns(row, card, factionColor);
@@ -106,9 +106,18 @@ internal sealed class LeaderboardCommandersPage
         col.AddThemeConstantOverride("separation", 4);
         row.AddChild(col);
 
+        var nameRow = new HBoxContainer();
+        nameRow.AddThemeConstantOverride("separation", 8);
+        col.AddChild(nameRow);
+
         var nameLbl = new Label { Text = card.Name };
         AstralUiKit.StyleBodyLabel(nameLbl, 14, AstralPalette.TextPrimary, semiBold: true);
-        col.AddChild(nameLbl);
+        nameRow.AddChild(nameLbl);
+
+        nameRow.AddChild(AstralUiKit.CreateBadge(
+            card.Cosmetics.TrophyPip,
+            card.Cosmetics.Look.HasAny ? AstralPalette.EclipseViolet : AstralPalette.TextDim,
+            fontSize: 9));
 
         var summaryLbl = new Label { Text = card.Metrics.CombatSummary };
         AstralUiKit.StyleMonoLabel(summaryLbl, 10, AstralPalette.TextSecondary);

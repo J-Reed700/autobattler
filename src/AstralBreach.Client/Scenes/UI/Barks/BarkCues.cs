@@ -14,9 +14,18 @@ internal static class BarkCues
 
     /// <summary>The bark of the commander <paramref name="commanderId"/> saying <paramref name="line"/>, in its faction's accent.</summary>
     public static BarkCue ForCommander(UnitDefId commanderId, string speaker, string factionTag, string line) =>
-        new(commanderId, speaker, CommanderBarkText.Quoted(line), AstralPalette.ForFaction(factionTag));
+        ForCommander(commanderId, speaker, factionTag, line, CommanderCosmeticLook.Empty);
+
+    /// <summary>The bark of the commander <paramref name="commanderId"/> wearing <paramref name="cosmetics"/>.</summary>
+    public static BarkCue ForCommander(
+        UnitDefId commanderId,
+        string speaker,
+        string factionTag,
+        string line,
+        CommanderCosmeticLook cosmetics) =>
+        new(commanderId, speaker, CommanderBarkText.Quoted(line), AstralPalette.ForFaction(factionTag), cosmetics);
 
     /// <summary>The taunt of the boss <paramref name="bossId"/> saying <paramref name="line"/>, in the enemy's accent.</summary>
     public static BarkCue ForBoss(UnitDefId bossId, string displayName, string line) =>
-        new(bossId, CommanderBarkText.BossSpeaker(displayName), CommanderBarkText.Quoted(line), AstralPalette.EnemyAccent);
+        new(bossId, CommanderBarkText.BossSpeaker(displayName), CommanderBarkText.Quoted(line), AstralPalette.EnemyAccent, CommanderCosmeticLook.Empty);
 }

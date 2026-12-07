@@ -79,8 +79,8 @@ internal static class RestoreContent
 
     public static IReadOnlyList<HeroCosmeticDefinition> Cosmetics { get; } =
     [
-        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop"),
-        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop")
+        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook(CosmeticStyle.HaloTorus, HexColor.Parse("#FFFFFF"), HexColor.Parse("#000000")), new CosmeticAcquisition(CosmeticSetId.MachVanguard, CosmeticUnlockRule.EliteAndBoss)),
+        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook(CosmeticStyle.CoronaRings, HexColor.Parse("#FFFFFF"), HexColor.Parse("#000000")), new CosmeticAcquisition(CosmeticSetId.EclipseSolstice, CosmeticUnlockRule.ActBoss))
     ];
 
     /// <summary>A skirmish pair, an elite and a boss for each act, as the generator draws them.</summary>

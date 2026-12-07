@@ -26,10 +26,18 @@ internal static class DeckViewerFrame
         return AddColumn(AddDrawer(outerMargin));
     }
 
-    /// <summary>Adds the scrolling host of the open tab's page to the foot of <paramref name="column"/>, and returns it.</summary>
-    public static VBoxContainer AddPageHost(VBoxContainer column)
+    /// <summary>Adds the horizontal body row and scrolling host of the open tab's page to the foot of <paramref name="column"/>.</summary>
+    public static (HBoxContainer BodyRow, VBoxContainer PageHost) AddPageHost(VBoxContainer column)
     {
         ArgumentNullException.ThrowIfNull(column);
+        var bodyRow = new HBoxContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill
+        };
+        bodyRow.AddThemeConstantOverride("separation", 16);
+        column.AddChild(bodyRow);
+
         var scroll = new ScrollContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
@@ -37,7 +45,7 @@ internal static class DeckViewerFrame
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
             VerticalScrollMode = ScrollContainer.ScrollMode.Auto
         };
-        column.AddChild(scroll);
+        bodyRow.AddChild(scroll);
 
         var pageHost = new VBoxContainer
         {
@@ -45,7 +53,7 @@ internal static class DeckViewerFrame
         };
         pageHost.AddThemeConstantOverride("separation", 16);
         scroll.AddChild(pageHost);
-        return pageHost;
+        return (bodyRow, pageHost);
     }
 
     private static VBoxContainer AddDrawer(MarginContainer outerMargin)

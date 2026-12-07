@@ -15,8 +15,8 @@ public sealed class HeroCosmeticsTests
 
     private static IReadOnlyList<HeroCosmeticDefinition> CreateCosmeticPool() =>
     [
-        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook("halo_torus", "#FF8C3B", "#B8C4D4"), "Elite & Boss Trophy Drop"),
-        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook("corona_rings", "#FFB347", "#A66BFF"), "Elite & Boss Trophy Drop")
+        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook(CosmeticStyle.HaloTorus, HexColor.Parse("#FF8C3B"), HexColor.Parse("#B8C4D4")), new CosmeticAcquisition(CosmeticSetId.MachVanguard, CosmeticUnlockRule.EliteAndBoss)),
+        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook(CosmeticStyle.CoronaRings, HexColor.Parse("#FFB347"), HexColor.Parse("#A66BFF")), new CosmeticAcquisition(CosmeticSetId.EclipseSolstice, CosmeticUnlockRule.ActBoss))
     ];
 
     private static CommanderDefinition CreateCommander() =>

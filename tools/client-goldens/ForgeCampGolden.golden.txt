@@ -415,16 +415,20 @@ resource StyleBoxFlat#8b7077f47f9afd90
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Shader#b3c50808d29438bd
-  code = text[1385] #7e729e7d36cca1a3
-resource ShaderMaterial#7057c1f68d02d4ad
-  shader = Shader#b3c50808d29438bd
+resource Shader#034ec07f8c19c6d1
+  code = text[2398] #ec64aa2a694a33c0
+resource ShaderMaterial#08df19caace9c1f0
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
   shader_parameter/accent_color: Color = Color rgba(0.4350, 0.6450, 0.7750, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#667ccea97a7fe187
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d5f661cae56527dc}
 resource ImageTexture#232c70584ada3a13
@@ -506,14 +510,18 @@ resource StyleBoxFlat#4ad1551a568f4aa6
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource ShaderMaterial#8d7b6e3278ed37e6
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#5bf52164bf48a50e
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
   shader_parameter/accent_color: Color = Color rgba(0.5950, 0.5050, 0.7250, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#7424c22860e94b49
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
 resource ImageTexture#4317512428274764
@@ -552,14 +560,18 @@ resource StyleBoxFlat#53d530481e764551
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource ShaderMaterial#5cf7df9d57d4856f
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#cc13f3f426759101
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
   shader_parameter/accent_color: Color = Color rgba(0.3950, 0.6550, 0.5450, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#2e3e40fdb1dd6197
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b18d78d1c45abdd6}
 resource ImageTexture#ba77cb7552c2b001
@@ -577,14 +589,18 @@ resource StyleBoxFlat#f7705eeab73c3563
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource ShaderMaterial#a14465a00915ee89
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#c5ab0d2b26749ee4
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
   shader_parameter/accent_color: Color = Color rgba(0.8050, 0.6400, 0.3650, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#91401be281918353
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #8a0d9e8ce342bc64}
 resource ImageTexture#19fa999512b40252
@@ -1257,7 +1273,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -1441,7 +1457,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -1625,7 +1641,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -1809,7 +1825,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -1993,7 +2009,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -2177,7 +2193,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -2390,7 +2406,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -2574,7 +2590,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -2787,7 +2803,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -2971,7 +2987,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -3155,7 +3171,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -3339,7 +3355,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -3524,7 +3540,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -3660,7 +3676,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -3796,7 +3812,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -3932,7 +3948,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -4068,7 +4084,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -4204,7 +4220,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -4340,7 +4356,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -5458,7 +5474,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   disabled = true
   text = "APPLY ENCHANTMENT"
 node /ForgeCampGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #fd07b31bdc31b3be over 472 blocks
+-- checkpoint 2 at frame 3: #bd73b83e361474a1 over 472 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -5500,7 +5516,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #86eef630e58b91b5 over 472 blocks
+-- checkpoint 4 at frame 5: #84c60a77c3a61747 over 472 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the forge leaves alone
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -5542,7 +5558,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #568d72f19530b725 over 472 blocks
+-- checkpoint 6 at frame 7: #70df898269453019 over 472 blocks
 == checkpoint 7 at frame 8: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -5773,7 +5789,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -5948,7 +5964,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -6123,7 +6139,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -6298,7 +6314,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -6473,7 +6489,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -6648,7 +6664,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -6852,7 +6868,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -7027,7 +7043,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -7231,7 +7247,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -7406,7 +7422,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -7581,7 +7597,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -7756,7 +7772,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -7857,7 +7873,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 8 at frame 9: #3dbcd493bd01bca8 over 472 blocks
+-- checkpoint 8 at frame 9: #210f0f7b7f08fe13 over 472 blocks
 == checkpoint 9 at frame 10: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -8028,7 +8044,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -8164,7 +8180,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -8300,7 +8316,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -8436,7 +8452,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -8572,7 +8588,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -8708,7 +8724,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -8844,7 +8860,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -9961,7 +9977,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "APPLY ENCHANTMENT"
--- checkpoint 10 at frame 11: #7eb480d02d3ad490 over 472 blocks
+-- checkpoint 10 at frame 11: #58919def8af15b9f over 472 blocks
 == checkpoint 11 at frame 12: back to the rest tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -10055,7 +10071,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   theme_override_constants/separation = 12
--- checkpoint 12 at frame 13: #7338a3653a7294f8 over 472 blocks
+-- checkpoint 12 at frame 13: #088722625b4c1982 over 472 blocks
 event RestRequested()
 == checkpoint 13 at frame 14: REPAIR HULL: rested and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -10271,7 +10287,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -10446,7 +10462,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -10621,7 +10637,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -10796,7 +10812,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -10971,7 +10987,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -11146,7 +11162,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -11350,7 +11366,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -11525,7 +11541,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -11729,7 +11745,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -11904,7 +11920,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -12079,7 +12095,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -12254,7 +12270,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -12361,7 +12377,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -12497,7 +12513,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -12633,7 +12649,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -12769,7 +12785,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -12905,7 +12921,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -13041,7 +13057,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -13177,7 +13193,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -14232,7 +14248,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 15 at frame 16: #d727361c1a0a6944 over 472 blocks
+-- checkpoint 15 at frame 16: #5a8d94e74b4bd082 over 472 blocks
 == checkpoint 16 at frame 17: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -14446,7 +14462,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -14621,7 +14637,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -14796,7 +14812,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -14971,7 +14987,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -15146,7 +15162,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -15321,7 +15337,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -15525,7 +15541,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -15700,7 +15716,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -15904,7 +15920,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -16079,7 +16095,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -16254,7 +16270,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -16429,7 +16445,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -16493,7 +16509,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 17 at frame 18: #62663a4a69ffb879 over 472 blocks
+-- checkpoint 17 at frame 18: #d70707bbf4c553e0 over 472 blocks
 == checkpoint 18 at frame 19: UPGRADE SCHEMATIC with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -16534,7 +16550,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #563bfd96b392d19f over 472 blocks
+-- checkpoint 19 at frame 20: #ee939f382d94c985 over 472 blocks
 == checkpoint 20 at frame 21: the second card selected
 resource StyleBoxFlat#b706a2f3ebd3a039
   bg_color = rgba(0.1220, 0.1420, 0.1840, 0.9800)
@@ -16701,7 +16717,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UPGRADE SCHEMATIC"
--- checkpoint 21 at frame 22: #3b9a998ae3b038cf over 472 blocks
+-- checkpoint 21 at frame 22: #d16562731ff9f4e3 over 472 blocks
 == checkpoint 22 at frame 23: the fourth card selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -16909,7 +16925,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Flux Battery] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 23 at frame 24: #ad0bcf8ebf3b33f5 over 472 blocks
+-- checkpoint 23 at frame 24: #c520b31c1685c6d9 over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
 == checkpoint 24 at frame 25: the schematics a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -16969,19 +16985,19 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 12
   columns = 4
--- checkpoint 25 at frame 26: #1978564b2e9c4d11 over 472 blocks
+-- checkpoint 25 at frame 26: #d8dc4db93de52495 over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 26 at frame 27: #052b76f23c4c65ef over 472 blocks
+-- checkpoint 26 at frame 27: #cbfdc2f801812b62 over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 27 at frame 28: #5176557a8bf0e167 over 472 blocks
+-- checkpoint 27 at frame 28: #4d431cdb8b7134f0 over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 28 at frame 29: #853a935850d2dee7 over 472 blocks
+-- checkpoint 28 at frame 29: #1445316674dc572c over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 29 at frame 30: #4fa2a06c1296df05 over 472 blocks
+-- checkpoint 29 at frame 30: #4400449f83b7b059 over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 30 at frame 31: #ba194364ab04f586 over 472 blocks
+-- checkpoint 30 at frame 31: #56e88ae794b6b0cb over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 31 at frame 32: #6ea894e85ecf9653 over 472 blocks
+-- checkpoint 31 at frame 32: #404f94516ee0d9a3 over 472 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
 == checkpoint 32 at frame 33: the schematics a row down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -17041,7 +17057,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 12
   columns = 4
--- checkpoint 33 at frame 34: #e9026ee0ba02144f over 472 blocks
+-- checkpoint 33 at frame 34: #77dd2610f0786c95 over 472 blocks
 == checkpoint 34 at frame 35: the sixth card selected
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9596, 0.0000)
@@ -17249,7 +17265,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Bulkhead Drop] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 35 at frame 36: #ef4eeb04df12900d over 472 blocks
+-- checkpoint 35 at frame 36: #171c4295ab6512c9 over 472 blocks
 event UpgradeCardRequested(6)
 == checkpoint 36 at frame 37: UPGRADE SCHEMATIC: upgraded and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -17457,7 +17473,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 38 at frame 39: #832ae63062a0fa41 over 472 blocks
+-- checkpoint 38 at frame 39: #ed3dee0aaa25df6d over 472 blocks
 == checkpoint 39 at frame 40: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9469, 0.0000)
@@ -17595,7 +17611,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -17731,7 +17747,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -17867,7 +17883,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -18003,7 +18019,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -18139,7 +18155,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -18275,7 +18291,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -18411,7 +18427,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -19466,7 +19482,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 40 at frame 41: #9e530e876f94b893 over 472 blocks
+-- checkpoint 40 at frame 41: #6d982625ffd73b6a over 472 blocks
 == checkpoint 41 at frame 42: APPLY ENCHANTMENT with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9413, 0.0000)
@@ -19507,7 +19523,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 42 at frame 43: #9f63df31b6c6e821 over 472 blocks
+-- checkpoint 42 at frame 43: #0539400fddd1c24f over 472 blocks
 == checkpoint 43 at frame 44: the first unit selected, no enchantment yet
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -19633,7 +19649,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   custom_minimum_size = (0.0000, 76.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
--- checkpoint 44 at frame 45: #746561f797ea6714 over 472 blocks
+-- checkpoint 44 at frame 45: #e3ea7d753d78a481 over 472 blocks
 == checkpoint 45 at frame 46: the second enchantment selected: ready
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
@@ -19759,7 +19775,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "APPLY ENCHANTMENT"
--- checkpoint 46 at frame 47: #7bc0bb71a097cff1 over 472 blocks
+-- checkpoint 46 at frame 47: #0fd526969f95590c over 472 blocks
 event unhandled input: WheelDown release at (941.0000, 504.0000)
 == checkpoint 47 at frame 48: the enchantments a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -19817,7 +19833,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
--- checkpoint 48 at frame 49: #24591618583a4c7e over 472 blocks
+-- checkpoint 48 at frame 49: #4e1c74b614e8088f over 472 blocks
 == checkpoint 49 at frame 50: the fourth enchantment selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9163, 0.0000)
@@ -20023,7 +20039,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Bind [Hardlight Capacitor] onto [Aegis Bulwark]."
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #6371f205dd376522 over 472 blocks
+-- checkpoint 50 at frame 51: #ac2fc88545222d58 over 472 blocks
 == checkpoint 51 at frame 52: the second unit selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9093, 0.0000)
@@ -20136,7 +20152,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED ✓"
--- checkpoint 52 at frame 53: #1f20309d0be52d06 over 472 blocks
+-- checkpoint 52 at frame 53: #c9ac5a83e1f08f42 over 472 blocks
 event EnchantCardRequested(2, ench_capacitor)
 == checkpoint 53 at frame 54: APPLY ENCHANTMENT: enchanted and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -20352,7 +20368,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -20527,7 +20543,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -20702,7 +20718,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -20877,7 +20893,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -21052,7 +21068,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -21227,7 +21243,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -21431,7 +21447,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -21606,7 +21622,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -21810,7 +21826,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -21985,7 +22001,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -22160,7 +22176,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -22335,7 +22351,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -22832,7 +22848,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 356.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -22983,7 +22999,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   custom_minimum_size = (0.0000, 76.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
--- checkpoint 56 at frame 57: #42756c6f5754d594 over 478 blocks
+-- checkpoint 56 at frame 57: #863d7adacaaf57aa over 478 blocks
 == checkpoint 57 at frame 58: the upgrade tab, showing the enchantment
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8868, 0.0000)
@@ -23190,7 +23206,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -23394,7 +23410,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -23569,7 +23585,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -23744,7 +23760,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -23919,7 +23935,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -24094,7 +24110,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -24298,7 +24314,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -24473,7 +24489,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -24677,7 +24693,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -24852,7 +24868,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -25027,7 +25043,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -25202,7 +25218,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (184.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -25470,7 +25486,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -25606,7 +25622,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -25742,7 +25758,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -25878,7 +25894,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -26014,7 +26030,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -26150,7 +26166,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -26286,7 +26302,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 48.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -27569,7 +27585,7 @@ gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~
--- checkpoint 59 at frame 60: #b86fb8644baadd85 over 250 blocks
+-- checkpoint 59 at frame 60: #b7b57cbe3aeb386c over 250 blocks
 == checkpoint 60 at frame 61: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8746, 0.0000)
@@ -27707,7 +27723,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -27843,7 +27859,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -27979,7 +27995,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -28115,7 +28131,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -28251,7 +28267,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -28387,7 +28403,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -28523,7 +28539,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -29773,7 +29789,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -29986,7 +30002,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -30199,7 +30215,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -30383,7 +30399,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -30567,7 +30583,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -30967,7 +30983,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -31106,7 +31122,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -31245,7 +31261,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -31384,7 +31400,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -31523,7 +31539,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -31688,7 +31704,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -31901,7 +31917,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -32085,7 +32101,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
@@ -32298,7 +32314,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001
@@ -32482,7 +32498,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#a14465a00915ee89
+  material = ShaderMaterial#c5ab0d2b26749ee4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
@@ -32666,7 +32682,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
@@ -32850,7 +32866,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (0.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#8d7b6e3278ed37e6
+  material = ShaderMaterial#5bf52164bf48a50e
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
@@ -32989,7 +33005,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -33125,7 +33141,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#232c70584ada3a13
@@ -33261,7 +33277,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -33397,7 +33413,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 70.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#9af2f658e5fa174e
@@ -33533,7 +33549,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ab56d741dff684a5
@@ -33669,7 +33685,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#7057c1f68d02d4ad
+  material = ShaderMaterial#08df19caace9c1f0
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a05106a9f683987a
@@ -33805,7 +33821,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   position = (0.0000, 0.0000)
   size = (60.0000, 92.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#5cf7df9d57d4856f
+  material = ShaderMaterial#cc13f3f426759101
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#ba77cb7552c2b001

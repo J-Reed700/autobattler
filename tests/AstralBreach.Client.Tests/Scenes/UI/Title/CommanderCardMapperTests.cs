@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -31,7 +32,8 @@ public sealed class CommanderCardMapperTests
                 new UnitDefId("commander_vaelis"),
                 "aegis",
                 "Vaelis, The Aegis-Conduit",
-                "Hardlight Bastion & Orbital Mechs"),
+                "Hardlight Bastion & Orbital Mechs",
+                CommanderCosmeticLook.Empty),
             card.Identity);
         Assert.Equal(new CommanderStatsModel("88 HP  ·  12 CARDS", null), card.Stats);
         Assert.Equal(_catalog.Commanders[new CommanderDefId("vaelis")].Blurb.Description, card.Description);

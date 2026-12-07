@@ -27,11 +27,18 @@ internal static class LeaderboardAnalyticsMapper
 
     public static IReadOnlyList<LeaderboardCommanderCardModel> Commanders(
         IReadOnlyList<CommanderStandingSnapshot> standings,
-        IContentCatalog catalog)
+        IContentCatalog catalog) =>
+        Commanders(standings, catalog, HeroCosmeticsSnapshot.Empty);
+
+    public static IReadOnlyList<LeaderboardCommanderCardModel> Commanders(
+        IReadOnlyList<CommanderStandingSnapshot> standings,
+        IContentCatalog catalog,
+        HeroCosmeticsSnapshot cosmetics)
     {
         ArgumentNullException.ThrowIfNull(standings);
         ArgumentNullException.ThrowIfNull(catalog);
-        return [.. standings.Select(s => CommanderCard(s, catalog.GetCommander(s.CommanderId)))];
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        return [.. standings.Select(s => CommanderCard(s, catalog.GetCommander(s.CommanderId), catalog, cosmetics))];
     }
 
     public static IReadOnlyList<LeaderboardRecordPlaqueModel> RecordPlaques(MetaSnapshot meta)
@@ -117,10 +124,19 @@ internal static class LeaderboardAnalyticsMapper
         ];
     }
 
-    private static LeaderboardCommanderCardModel CommanderCard(CommanderStandingSnapshot s, CommanderDefinition commander)
+    private static LeaderboardCommanderCardModel CommanderCard(
+        CommanderStandingSnapshot s,
+        CommanderDefinition commander,
+        IContentCatalog catalog,
+        HeroCosmeticsSnapshot cosmetics)
     {
         float ratio = s.Runs > 0 ? (float)s.Victories / s.Runs : 0.0f;
         int winPct = WholePercent(s.Victories, s.Runs);
+        int wornCount = cosmetics.EquippedFor(s.CommanderId).Count;
+        int slotCount = Enum.GetValues<CosmeticSlot>().Length;
+        string trophyPip = wornCount > 0
+            ? string.Create(CultureInfo.InvariantCulture, $"{wornCount}/{slotCount} WORN · {cosmetics.UnlockedIds.Count}/{catalog.Cosmetics.Count} TROPHIES")
+            : string.Create(CultureInfo.InvariantCulture, $"{cosmetics.UnlockedIds.Count}/{catalog.Cosmetics.Count} TROPHIES");
         return new LeaderboardCommanderCardModel(
             s.CommanderId,
             commander.UnitDefId,
@@ -133,7 +149,10 @@ internal static class LeaderboardAnalyticsMapper
                 string.Create(CultureInfo.InvariantCulture, $"{winPct}% ({s.Victories}/{s.Runs})"),
                 s.Best.Score is int best ? RunScoreText.FormatScore(best) : "—",
                 s.Depths.HighestCleared is int bestDepth ? BreachDepthText.Badge(bestDepth) : "NONE",
-                string.Create(CultureInfo.InvariantCulture, $"{s.Runs} RUNS · {s.Combat.TotalBattlesWon}W · {s.Combat.TotalElitesDefeated} ELITES")));
+                string.Create(CultureInfo.InvariantCulture, $"{s.Runs} RUNS · {s.Combat.TotalBattlesWon}W · {s.Combat.TotalElitesDefeated} ELITES")),
+            new LeaderboardCommanderCosmeticsModel(
+                CommanderCosmeticLook.From(cosmetics, s.CommanderId, catalog),
+                trophyPip));
     }
 
     private static LeaderboardRecordPlaqueModel MilestonePlaque(

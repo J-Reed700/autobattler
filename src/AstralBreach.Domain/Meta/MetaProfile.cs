@@ -169,6 +169,24 @@ public sealed record MetaProfile
     public MetaProfile UnlockCosmetic(CosmeticDefId id) =>
         IsCosmeticUnlocked(id) ? this : this with { UnlockedCosmeticIds = [.. UnlockedCosmeticIds, id] };
 
+    /// <summary>Adds every cosmetic in <paramref name="ids"/> not yet owned; returns this profile when none is new.</summary>
+    public MetaProfile UnlockCosmetics(IEnumerable<CosmeticDefId> ids)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        HashSet<CosmeticDefId> owned = [.. UnlockedCosmeticIds];
+        List<CosmeticDefId>? added = null;
+        foreach (CosmeticDefId id in ids)
+        {
+            if (owned.Add(id))
+            {
+                added ??= [];
+                added.Add(id);
+            }
+        }
+
+        return added is null ? this : this with { UnlockedCosmeticIds = [.. UnlockedCosmeticIds, .. added] };
+    }
+
     /// <summary>
     /// Dresses the commander in the cosmetic, in the slot it is made for. Returns this profile when the commander wears it
     /// already.
@@ -213,6 +231,22 @@ public sealed record MetaProfile
             RetainRuns(entry),
             [.. UnlockedCosmeticIds],
             AsImmutableEquipped());
+    }
+
+    /// <summary>Records <paramref name="entry"/> and unlocks any prestige-mastery cosmetics earned by it.</summary>
+    public MetaProfile RecordRun(RunHistoryEntry entry, IContentDefinitions catalog)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        ArgumentNullException.ThrowIfNull(catalog);
+        if (HasRecordedRun(entry.Identity.RunId))
+        {
+            return this;
+        }
+
+        MetaProfile recorded = RecordRun(entry);
+        HashSet<CosmeticDefId> owned = [.. recorded.UnlockedCosmeticIds];
+        ImmutableArray<CosmeticDefId> earned = MetaCosmeticUnlocks.EarnedFromRun(entry, catalog, owned);
+        return recorded.UnlockCosmetics(earned);
     }
 
     public bool Equals(MetaProfile? other) =>

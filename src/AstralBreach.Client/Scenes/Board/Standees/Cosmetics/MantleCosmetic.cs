@@ -1,87 +1,98 @@
-using System.Collections.Immutable;
-using AstralBreach.Client.Scenes.Board.Geometry;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Standees.Motion;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 
 /// <summary>
-/// A mantle of fins spreading from behind a commander's card and swaying, leaned back with it. Each side has a fin in
-/// the primary color, and for some styles a shorter one under it in the secondary.
+/// Wide, camera-pitched 2.5D shader/energy wings extending past the commander's cutout silhouette in one of six
+/// animated SDF styles, swaying and breathing with the card mount.
 /// </summary>
 internal sealed class MantleCosmetic
 {
-    // Where behind the card the mantle spreads from: this high, and this far back.
-    private const float Height = 1.00f;
-    private const float Back = -0.28f;
+    // Card-mount local placement so wings span x = +-0.41..+-1.63m (clearly outside the 2.00m cutout) and y = ~0.72..1.68m.
+    private const float LocalCenterX = 1.02f;
+    private const float LocalCenterY = 0.34f;
+    private const float LocalBackZ = -0.05f;
+    private static readonly Vector2 WingSize = new(1.22f, 1.08f);
 
-    // How far the mantle leans back, as a share of the card's tilt.
-    private const float Lean = 0.45f;
-
-    // How far the mantle sways, in degrees, and how fast, in radians a second.
-    private const float Sway = 2.6f;
+    private const float SwayDegrees = 3.2f;
     private const float SwaySpeed = 2.4f;
 
-    // A fin's shape: its tip sits this far above its length's middle line, its root cap this far past the ring, and the
-    // ring around its root is this tall and this deep from its middle.
-    private const float FinTipRise = 0.032f;
-    private const float FinRootCap = 0.03f;
-    private const float FinRootHalfHeight = 0.068f;
-    private const float FinRootHalfDepth = 0.022f;
+    private readonly Node3D _pivot = new() { Name = "CosmeticMantlePivot", Position = new Vector3(0.0f, LocalCenterY, LocalBackZ) };
+    private readonly MeshInstance3D _leftWing;
+    private readonly MeshInstance3D _rightWing;
+    private readonly ShaderMaterial _leftMat;
+    private readonly ShaderMaterial _rightMat;
 
-    private readonly Node3D _pivot = new() { Name = "CosmeticMantlePivot", Position = new Vector3(0.0f, Height, Back) };
-
-    /// <summary>Builds a mantle of <paramref name="style"/> in <paramref name="paint"/> onto <paramref name="root"/>.</summary>
-    public MantleCosmetic(Node3D root, string style, CosmeticPaint paint)
+    /// <summary>Builds shader wings of <paramref name="style"/> in <paramref name="paint"/> onto <paramref name="cardMount"/>.</summary>
+    public MantleCosmetic(Node3D cardMount, CosmeticStyle style, CosmeticPaint paint)
     {
-        int tiers = TiersOf(style);
-        root.AddChild(_pivot);
-        StandardMaterial3D primary = paint.PrimaryMetal(0.90f);
-        StandardMaterial3D secondary = paint.SecondaryMetal(0.75f);
-        for (int side = -1; side <= 1; side += 2)
-        {
-            for (int t = 0; t < tiers; t++)
-            {
-                _pivot.AddChild(new MeshInstance3D
-                {
-                    Mesh = FaceMesh.Create(FinFaces(0.42f - (t * 0.10f), side)),
-                    MaterialOverride = t == 0 ? primary : secondary,
-                    Position = new Vector3(side * (0.72f - (t * 0.06f)), 0.14f - (t * 0.22f), -0.04f),
-                    RotationDegrees = new Vector3(0.0f, -side * 16.0f, side * (22.0f - (t * 18.0f)))
-                });
-            }
-        }
+        int styleCode = StyleCodeOf(style);
+        cardMount.AddChild(_pivot);
+        _leftMat = WingMaterial(styleCode, paint, mirrored: true);
+        _rightMat = WingMaterial(styleCode, paint, mirrored: false);
+        _leftWing = AddWing(_pivot, side: -1, _leftMat);
+        _rightWing = AddWing(_pivot, side: 1, _rightMat);
     }
 
-    /// <summary>The faces of a fin <paramref name="length"/> long that spreads toward <paramref name="side"/>, 1 for the right and -1 for the left.</summary>
-    internal static ImmutableArray<Triangle> FinFaces(float length, int side)
+    /// <summary>Maps a mantle <paramref name="style"/> to its shader style code (1..6). Throws for any non-mantle style.</summary>
+    public static int StyleCodeOf(CosmeticStyle style) => style switch
     {
-        float halfLen = length * 0.5f;
-        float rootX = -side * halfLen;
-        var rootCap = new Vector3(rootX - (side * FinRootCap), 0.0f, 0.0f);
-        var tip = new Vector3(side * halfLen, FinTipRise, 0.0f);
-        Vector3[] ring =
-        [
-            new Vector3(rootX, FinRootHalfHeight, 0.0f),
-            new Vector3(rootX, 0.0f, FinRootHalfDepth),
-            new Vector3(rootX, -FinRootHalfHeight, 0.0f),
-            new Vector3(rootX, 0.0f, -FinRootHalfDepth),
-        ];
-
-        return Bipyramid.Faces(tip, rootCap, ring);
-    }
-
-    /// <summary>
-    /// How many fins a side a mantle of <paramref name="style"/> has. No mantle is drawn in any other style, which
-    /// throws.
-    /// </summary>
-    public static int TiersOf(string style) => style switch
-    {
-        "wing_pinions" or "clock_blades" or "bone_spines" => 2,
-        "anvil_shoulders" or "moon_arcs" or "jet_fins" => 1,
-        _ => throw new InvalidOperationException($"No mantle is drawn in the style '{style}'."),
+        CosmeticStyle.WingPinions => 1,
+        CosmeticStyle.ClockBlades => 2,
+        CosmeticStyle.AnvilShoulders => 3,
+        CosmeticStyle.BoneSpines => 4,
+        CosmeticStyle.MoonArcs => 5,
+        CosmeticStyle.JetFins => 6,
+        CosmeticStyle.HaloTorus or CosmeticStyle.TriSpire or CosmeticStyle.EmberCrest
+            or CosmeticStyle.CrescentHorns or CosmeticStyle.LaurelArc or CosmeticStyle.OrbitDiadem
+            or CosmeticStyle.HexShards or CosmeticStyle.CinderRing or CosmeticStyle.FrostOrbit
+            or CosmeticStyle.SporeMotes or CosmeticStyle.CoronaRings or CosmeticStyle.KineticBands
+            or CosmeticStyle.BrassBevel or CosmeticStyle.PrismFoil or CosmeticStyle.MoltenRim
+            or CosmeticStyle.LunarRim or CosmeticStyle.HazardRim or CosmeticStyle.JadeRim =>
+            throw new InvalidOperationException($"No mantle is drawn in the style '{style}'."),
+        _ => throw new ArgumentOutOfRangeException(nameof(style), style, "Not a cosmetic style."),
     };
 
-    public void Animate(StandeeBeat beat) =>
-        _pivot.RotationDegrees = new Vector3(StandeeMotion.CardTiltDegrees * Lean, 0.0f, Sway * beat.Wave(SwaySpeed));
+    /// <summary>Updates shader resonance intensity.</summary>
+    public void ApplyResonance(float setResonance)
+    {
+        _leftMat.SetShaderParameter("set_resonance", setResonance);
+        _rightMat.SetShaderParameter("set_resonance", setResonance);
+    }
+
+    /// <summary>Sways both wings gently to <paramref name="beat"/>.</summary>
+    public void Animate(StandeeBeat beat)
+    {
+        float wave = beat.Wave(SwaySpeed);
+        _leftWing.RotationDegrees = new Vector3(0.0f, 8.0f + (2.5f * wave), -SwayDegrees * wave);
+        _rightWing.RotationDegrees = new Vector3(0.0f, -(8.0f + (2.5f * wave)), SwayDegrees * wave);
+    }
+
+    private static ShaderMaterial WingMaterial(int styleCode, CosmeticPaint paint, bool mirrored)
+    {
+        var material = new ShaderMaterial { Shader = ClientShaders.CosmeticMantle };
+        material.SetShaderParameter("mantle_style", styleCode);
+        material.SetShaderParameter("primary_color", paint.Primary);
+        material.SetShaderParameter("secondary_color", paint.Secondary);
+        material.SetShaderParameter("set_resonance", 0.0f);
+        material.SetShaderParameter("mirrored", mirrored);
+        return material;
+    }
+
+    private static MeshInstance3D AddWing(Node3D pivot, int side, ShaderMaterial material)
+    {
+        var wing = new MeshInstance3D
+        {
+            Name = side < 0 ? "LeftMantleWing" : "RightMantleWing",
+            Mesh = new QuadMesh { Size = WingSize },
+            MaterialOverride = material,
+            Position = new Vector3(side * LocalCenterX, 0.0f, 0.0f),
+            RotationDegrees = new Vector3(0.0f, -side * 8.0f, 0.0f)
+        };
+        pivot.AddChild(wing);
+        return wing;
+    }
 }

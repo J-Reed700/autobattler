@@ -129,20 +129,36 @@ public sealed class RunAggregateThresholdTests
     }
 
     [Theory]
-    [InlineData(26UL, true)]
-    [InlineData(17UL, false)]
-    public void AnEliteDropsATrophyOnFourRollsInFive(ulong seed, bool drops)
+    [InlineData(2UL, SectorModifier.None, true)]
+    [InlineData(1UL, SectorModifier.None, false)]
+    [InlineData(4UL, SectorModifier.Overclocked, true)]
+    [InlineData(3UL, SectorModifier.Overclocked, false)]
+    public void AnEliteDropsATrophyAtItsTierOdds(ulong seed, SectorModifier modifier, bool drops)
     {
-        // Seed 26's trophy roll lands just under 0.80 and seed 17's just over.
         var trophy = new HeroCosmeticDefinition(
             new CosmeticDefId("cos_trophy"),
             "Trophy",
             "Trophy",
             CosmeticSlot.Crown,
             CosmeticRarity.Rare,
-            new CosmeticLook("trophy", "#000000", "#FFFFFF"),
-            "Elite & Boss Trophy Drop");
-        ActMap map = MapOf(1, MapNodeType.Elite);
+            new CosmeticLook(CosmeticStyle.HaloTorus, HexColor.Parse("#000000"), HexColor.Parse("#FFFFFF")),
+            new CosmeticAcquisition(CosmeticSetId.MachVanguard, CosmeticUnlockRule.EliteAndBoss));
+        var eliteNode = new MapNode(
+            FirstRoomId,
+            new MapNodePlacement(0, 0),
+            MapNodeType.Elite,
+            new EncounterDefId("enc_elite"),
+            EventId: null,
+            NextNodeIds: [new MapNodeId(2)],
+            Modifier: modifier);
+        var bossNode = new MapNode(
+            new MapNodeId(2),
+            new MapNodePlacement(1, 0),
+            MapNodeType.Boss,
+            new EncounterDefId("enc_boss"),
+            EventId: null,
+            NextNodeIds: []);
+        var map = new ActMap(1, 2, 1, [eliteNode, bossNode], bossNode.Id);
         TestContent content = ContentFor(map, RarityPool) with { Cosmetics = new Dictionary<CosmeticDefId, HeroCosmeticDefinition> { [trophy.Id] = trophy } };
         RunAggregate run = Start(map, content, seed);
         Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));

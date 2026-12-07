@@ -197,7 +197,7 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
         _screens.DeckOverlay.ShowDeck(snap, _catalog, HeroCosmetics);
         if (_screens.ActMap.Visible)
         {
-            _screens.ActMap.Refresh(snap, _catalog);
+            _screens.ActMap.Refresh(snap, _catalog, HeroCosmetics);
         }
     }
 
@@ -218,7 +218,7 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
     {
         switch (snap.Phase)
         {
-            case RunPhase.MapNavigation: ShowScreen(_screens.ActMap, () => _screens.ActMap.Refresh(snap, _catalog)); break;
+            case RunPhase.MapNavigation: ShowScreen(_screens.ActMap, () => _screens.ActMap.Refresh(snap, _catalog, HeroCosmetics)); break;
             case RunPhase.InBattle:
             case RunPhase.BattleReward: ShowScreen(_screens.Battle, () => _screens.Battle.BindRunBattle(_runSession!, _catalog, _sfx, HeroCosmetics, BattleCompletion(_runSession!))); break;
             case RunPhase.ForgeCamp: ShowScreen(_screens.ForgeCamp, () => _screens.ForgeCamp.Refresh(snap, _catalog)); break;
@@ -251,11 +251,12 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
 
     private void ShowRunEnd(RunSnapshot snap, RunSession session)
     {
+        IReadOnlyList<CosmeticDefId> masteryUnlocks = _metaProgression.EarnedMasteryUnlocks(session);
         _metaProgression.RecordFinishedRun(session, DateTimeOffset.UtcNow);
         ShowMetaProgress();
         RunStandingSnapshot standing = _metaProgression.StandingOf(snap.Settings.RunId);
         ShowScreen(_screens.RunEnd, () => _screens.RunEnd.ShowSummary(
-            snap, _catalog, HeroCosmetics, _screens.Battle.LastKillingBlowSummary, _screens.Battle.LastCommanderDamageEvents, standing));
+            snap, _catalog, HeroCosmetics, _screens.Battle.LastKillingBlowSummary, _screens.Battle.LastCommanderDamageEvents, standing, masteryUnlocks));
     }
 
     private void ShowTitleScreen()

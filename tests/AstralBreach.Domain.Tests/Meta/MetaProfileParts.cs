@@ -109,5 +109,12 @@ internal sealed record MetaProfileParts(
         Career, RecordedRuns, UnlockedCosmeticIds, EquippedCosmeticsByCommander, Content);
 
     private static HeroCosmeticDefinition CosmeticOf(CosmeticDefId id, CosmeticSlot slot) =>
-        new(id, id.Value, "Test cosmetic.", slot, CosmeticRarity.Uncommon, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop");
+        new(
+            id,
+            id.Value,
+            "Test cosmetic.",
+            slot,
+            CosmeticRarity.Uncommon,
+            new CosmeticLook(slot == CosmeticSlot.Crown ? CosmeticStyle.HaloTorus : CosmeticStyle.HexShards, HexColor.Parse("#FFFFFF"), HexColor.Parse("#000000")),
+            new CosmeticAcquisition(CosmeticSetId.CitadelCommand, CosmeticUnlockRule.EliteAndBoss));
 }

@@ -5,48 +5,80 @@ using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Standees.Cosmetics;
 
-/// <summary>The styles each cosmetic slot draws, and that content holds only those.</summary>
+/// <summary>The distinct styles each cosmetic slot draws, and that content holds only those.</summary>
 public sealed class CosmeticStylesTests
 {
     [Fact]
-    public void EachCrownStyleHasItsShape()
+    public void EachCrownStyleHasADistinctCode()
     {
-        Assert.Equal(CrownShape.Spires, CrownCosmetic.ShapeOf("tri_spire"));
-        Assert.Equal(CrownShape.Spires, CrownCosmetic.ShapeOf("ember_crest"));
-        Assert.Equal(CrownShape.Horns, CrownCosmetic.ShapeOf("crescent_horns"));
-        Assert.Equal(CrownShape.Horns, CrownCosmetic.ShapeOf("laurel_arc"));
-        Assert.Equal(CrownShape.Orbits, CrownCosmetic.ShapeOf("orbit_diadem"));
-        Assert.Equal(CrownShape.Halo, CrownCosmetic.ShapeOf("halo_torus"));
+        int[] codes =
+        [
+            CrownCosmetic.StyleCodeOf(CosmeticStyle.HaloTorus),
+            CrownCosmetic.StyleCodeOf(CosmeticStyle.TriSpire),
+            CrownCosmetic.StyleCodeOf(CosmeticStyle.EmberCrest),
+            CrownCosmetic.StyleCodeOf(CosmeticStyle.CrescentHorns),
+            CrownCosmetic.StyleCodeOf(CosmeticStyle.LaurelArc),
+            CrownCosmetic.StyleCodeOf(CosmeticStyle.OrbitDiadem),
+        ];
+
+        Assert.Equal([1, 2, 3, 4, 5, 6], codes);
     }
 
     [Fact]
-    public void EachAuraStyleHasItsShape()
+    public void EachAuraStyleHasADistinctCode()
     {
-        Assert.Equal(AuraShape.Shards, AuraCosmetic.ShapeOf("frost_orbit"));
-        Assert.Equal(AuraShape.Shards, AuraCosmetic.ShapeOf("hex_shards"));
-        Assert.Equal(AuraShape.Orbs, AuraCosmetic.ShapeOf("cinder_ring"));
-        Assert.Equal(AuraShape.Orbs, AuraCosmetic.ShapeOf("spore_motes"));
-        Assert.Equal(AuraShape.BandedOrbs, AuraCosmetic.ShapeOf("corona_rings"));
-        Assert.Equal(AuraShape.BandedOrbs, AuraCosmetic.ShapeOf("kinetic_bands"));
+        int[] codes =
+        [
+            AuraCosmetic.StyleCodeOf(CosmeticStyle.HexShards),
+            AuraCosmetic.StyleCodeOf(CosmeticStyle.CinderRing),
+            AuraCosmetic.StyleCodeOf(CosmeticStyle.FrostOrbit),
+            AuraCosmetic.StyleCodeOf(CosmeticStyle.SporeMotes),
+            AuraCosmetic.StyleCodeOf(CosmeticStyle.CoronaRings),
+            AuraCosmetic.StyleCodeOf(CosmeticStyle.KineticBands),
+        ];
+
+        Assert.Equal([1, 2, 3, 4, 5, 6], codes);
     }
 
     [Fact]
-    public void EachMantleStyleHasItsFins()
+    public void EachMantleStyleHasADistinctCode()
     {
-        Assert.Equal(2, MantleCosmetic.TiersOf("wing_pinions"));
-        Assert.Equal(2, MantleCosmetic.TiersOf("clock_blades"));
-        Assert.Equal(2, MantleCosmetic.TiersOf("bone_spines"));
-        Assert.Equal(1, MantleCosmetic.TiersOf("anvil_shoulders"));
-        Assert.Equal(1, MantleCosmetic.TiersOf("moon_arcs"));
-        Assert.Equal(1, MantleCosmetic.TiersOf("jet_fins"));
+        int[] codes =
+        [
+            MantleCosmetic.StyleCodeOf(CosmeticStyle.WingPinions),
+            MantleCosmetic.StyleCodeOf(CosmeticStyle.ClockBlades),
+            MantleCosmetic.StyleCodeOf(CosmeticStyle.AnvilShoulders),
+            MantleCosmetic.StyleCodeOf(CosmeticStyle.BoneSpines),
+            MantleCosmetic.StyleCodeOf(CosmeticStyle.MoonArcs),
+            MantleCosmetic.StyleCodeOf(CosmeticStyle.JetFins),
+        ];
+
+        Assert.Equal([1, 2, 3, 4, 5, 6], codes);
+    }
+
+    [Fact]
+    public void EachFrameStyleHasADistinctCode()
+    {
+        int[] codes =
+        [
+            FrameCosmeticLook.StyleCodeOf(CosmeticStyle.BrassBevel),
+            FrameCosmeticLook.StyleCodeOf(CosmeticStyle.PrismFoil),
+            FrameCosmeticLook.StyleCodeOf(CosmeticStyle.MoltenRim),
+            FrameCosmeticLook.StyleCodeOf(CosmeticStyle.LunarRim),
+            FrameCosmeticLook.StyleCodeOf(CosmeticStyle.HazardRim),
+            FrameCosmeticLook.StyleCodeOf(CosmeticStyle.JadeRim),
+        ];
+
+        Assert.Equal([1, 2, 3, 4, 5, 6], codes);
     }
 
     [Fact]
     public void AStyleNoSlotDrawsThrows()
     {
-        Assert.Throws<InvalidOperationException>(() => CrownCosmetic.ShapeOf("hex_shards"));
-        Assert.Throws<InvalidOperationException>(() => AuraCosmetic.ShapeOf("jet_fins"));
-        Assert.Throws<InvalidOperationException>(() => MantleCosmetic.TiersOf("halo_torus"));
+        Assert.Throws<InvalidOperationException>(() => CrownCosmetic.StyleCodeOf(CosmeticStyle.HexShards));
+        Assert.Throws<InvalidOperationException>(() => AuraCosmetic.StyleCodeOf(CosmeticStyle.JetFins));
+        Assert.Throws<InvalidOperationException>(() => MantleCosmetic.StyleCodeOf(CosmeticStyle.HaloTorus));
+        Assert.Throws<InvalidOperationException>(() => FrameCosmeticLook.StyleCodeOf(CosmeticStyle.WingPinions));
     }
 
     [Fact]
@@ -57,8 +89,8 @@ public sealed class CosmeticStylesTests
         {
             try
             {
-                _ = CosmeticPaint.Of(cosmetic);
-                Draw(cosmetic);
+                CosmeticPaint paint = CosmeticPaint.Of(cosmetic);
+                Draw(cosmetic, paint);
             }
             catch (InvalidOperationException error)
             {
@@ -69,21 +101,21 @@ public sealed class CosmeticStylesTests
         Assert.True(broken.Count == 0, string.Join(Environment.NewLine, broken));
     }
 
-    // A frame colors the rim and draws nothing of its own, whatever its style.
-    private static void Draw(HeroCosmeticDefinition cosmetic)
+    private static void Draw(HeroCosmeticDefinition cosmetic, CosmeticPaint paint)
     {
         switch (cosmetic.Slot)
         {
             case CosmeticSlot.Crown:
-                _ = CrownCosmetic.ShapeOf(cosmetic.Look.VisualStyleKey);
+                _ = CrownCosmetic.StyleCodeOf(cosmetic.Look.Style);
                 break;
             case CosmeticSlot.Aura:
-                _ = AuraCosmetic.ShapeOf(cosmetic.Look.VisualStyleKey);
+                _ = AuraCosmetic.StyleCodeOf(cosmetic.Look.Style);
                 break;
             case CosmeticSlot.Mantle:
-                _ = MantleCosmetic.TiersOf(cosmetic.Look.VisualStyleKey);
+                _ = MantleCosmetic.StyleCodeOf(cosmetic.Look.Style);
                 break;
             case CosmeticSlot.Frame:
+                _ = FrameCosmeticLook.Of(cosmetic.Look.Style, paint);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(cosmetic), cosmetic.Slot, "Not a cosmetic slot.");
