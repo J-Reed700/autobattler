@@ -69,7 +69,11 @@ public sealed class CardCostSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
-            Position = m.Position with { Phase = RunPhase.ForgeCamp },
+            Position = m.Position with
+            {
+                Phase = RunPhase.ForgeCamp,
+                Room = m.Position.Room with { Stops = m.Position.Room.Stops with { Forge = new ForgeCampState([ForgeAscensionTributeKind.AstralBullion]) } },
+            },
             Deck = m.Deck with { Cards = [m.Deck.Cards[0] with { UpgradeLevel = CardUpgradeLevel.Upgraded }, .. m.Deck.Cards.Skip(1)] },
         });
         RunSession forge = Resume();
@@ -92,7 +96,7 @@ public sealed class CardCostSnapshotTests
         CardDefId xCard = XCostCard().Id;
         BattleSetupConfig setup = TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId) with
         {
-            Deck = [.. Enumerable.Range(0, 8).Select(i => new BattleDeckCard(xCard, UpgradeLevel: i % 2, EnchantmentId: null, EquippedItemIds: []))]
+            Deck = [.. Enumerable.Range(0, 8).Select(i => new BattleDeckCard(xCard, UpgradeLevel: i % 2, PromotionTiers.Base, EnchantmentId: null, EquippedItemIds: []))]
         };
 
         IReadOnlyList<CardSnapshot> hand = TestHelpers.CreateBattle(_catalog, setup).GetSnapshot().Deck.Hand;
@@ -135,7 +139,7 @@ public sealed class CardCostSnapshotTests
                 {
                     PendingReward = new BattleRewardState(
                         10,
-                        new CardDraft([card, card], UpgradeLevels: [0, 1], Claimed: false),
+                        new CardDraft([card, card], UpgradeLevels: [0, 1], StartingTiers: [PromotionTiers.Base, PromotionTiers.Base], Claimed: false),
                         new MajorSpoils(Relic: null, RelicClaimed: false, Item: null, ItemClaimed: false, AllowBoth: room.IsApex),
                         CosmeticReward: null),
                 },
@@ -154,14 +158,17 @@ public sealed class CardCostSnapshotTests
                 Phase = RunPhase.VoidMarket,
                 Room = m.Position.Room with
                 {
-                    ActiveShop = new ShopState(
-                        [new ShopCardOffer(0, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 0), new ShopCardOffer(1, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 1)],
-                        [],
-                        ShopPricing.CardRemovalBasePrice,
-                        CardRemovalUsed: false,
-                        [],
-                        ShopPricing.RerollBasePrice,
-                        RerollCount: 0),
+                    Stops = m.Position.Room.Stops with
+                    {
+                        Shop = new ShopState(
+                            [new ShopCardOffer(0, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 0, PromotionTiers.Base), new ShopCardOffer(1, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 1, PromotionTiers.Base)],
+                            [],
+                            ShopPricing.CardRemovalBasePrice,
+                            CardRemovalUsed: false,
+                            [],
+                            ShopPricing.RerollBasePrice,
+                            RerollCount: 0),
+                    },
                 },
             },
         });
@@ -176,7 +183,7 @@ public sealed class CardCostSnapshotTests
             Position = m.Position with
             {
                 Phase = RunPhase.ArmoryRelay,
-                Room = m.Position.Room with { ActiveArmory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1) },
+                Room = m.Position.Room with { Stops = m.Position.Room.Stops with { Armory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1) } },
             },
         });
         return Resume().GetSnapshot();

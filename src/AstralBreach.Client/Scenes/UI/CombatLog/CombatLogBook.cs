@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.CombatLog;
 /// </summary>
 internal sealed class CombatLogBook
 {
-    private const int MaxEntries = 140;
+    private const int MaxEntries = 240;
     private const int MaxCommanderEvents = 12;
 
     private readonly CombatLogFormatters _formatters = new();
@@ -38,7 +38,8 @@ internal sealed class CombatLogBook
         _roster.Index(initialSnapshot);
         Append(new CombatLogEntry(
             CombatLogMarkup.BattleEngaged(initialSnapshot.Forecast.CurrentWave, initialSnapshot.Forecast.TotalWaves),
-            IsCommanderFocus: true));
+            IsCommanderFocus: true,
+            CombatLogCategory.System));
     }
 
     /// <summary>Logs <paramref name="events"/> in order, naming units as <paramref name="currentSnapshot"/> shows them.</summary>
@@ -53,14 +54,34 @@ internal sealed class CombatLogBook
         }
     }
 
-    /// <summary>What the log shows with the commander filter on or off.</summary>
-    public CombatLogDisplay Display(bool commanderOnly)
+    /// <summary>What the log shows under <paramref name="filter"/> and <paramref name="searchQuery"/>.</summary>
+    public CombatLogDisplay Display(CombatLogFilter filter, string searchQuery)
     {
-        List<string> visibleLines = _entries.Where(entry => !commanderOnly || entry.IsCommanderFocus).Select(entry => entry.BbLine).ToList();
-        string text = visibleLines.Count > 0 ? string.Join("\n", visibleLines) : CombatLogMarkup.NothingForTheCommander;
-        string count = commanderOnly ? $"{visibleLines.Count}/{_entries.Count}" : $"{_entries.Count}";
+        ArgumentNullException.ThrowIfNull(searchQuery);
+        string trimmed = searchQuery.Trim();
+        bool filtered = filter != CombatLogFilter.All || trimmed.Length > 0;
+        List<string> visibleLines = _entries
+            .Where(entry => MatchesFilter(entry, filter) && MatchesSearch(entry, trimmed))
+            .Select(entry => entry.BbLine)
+            .ToList();
+        string text = visibleLines.Count > 0 ? string.Join("\n", visibleLines) : CombatLogMarkup.NothingMatching(filter, trimmed);
+        string count = filtered ? $"{visibleLines.Count}/{_entries.Count}" : $"{_entries.Count}";
         return new CombatLogDisplay(text, count);
     }
+
+    private static bool MatchesFilter(CombatLogEntry entry, CombatLogFilter filter) => filter switch
+    {
+        CombatLogFilter.All => true,
+        CombatLogFilter.Cast => entry.Category == CombatLogCategory.Cast,
+        CombatLogFilter.Heal => entry.Category == CombatLogCategory.Heal,
+        CombatLogFilter.Damage => entry.Category == CombatLogCategory.Damage,
+        CombatLogFilter.Commander => entry.IsCommanderFocus,
+        _ => throw new ArgumentOutOfRangeException(nameof(filter), filter, "Unknown combat log filter."),
+    };
+
+    private static bool MatchesSearch(CombatLogEntry entry, string trimmedQuery) =>
+        trimmedQuery.Length == 0
+        || CombatLogMarkup.StripBbCode(entry.BbLine).Contains(trimmedQuery, StringComparison.OrdinalIgnoreCase);
 
     private void Take(LoggedEvent logged, CombatLogRoster roster)
     {

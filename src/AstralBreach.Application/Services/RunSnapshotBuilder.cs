@@ -57,9 +57,11 @@ internal static class RunSnapshotBuilder
             Cost: EnergyCostMapper.AtUpgradeLevel(cardDef, entry.UpgradeLevel),
             Forge: new RunCardForgeSnapshot(
                 Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
-                CanTakeEnchantment: RunCardKinds.CanTakeEnchantment(cardDef)),
+                CanTakeEnchantment: RunCardKinds.CanTakeEnchantment(cardDef),
+                CanAscend: entry.CanAscend(cardDef)),
             Loadout: new RunCardLoadoutSnapshot(
                 UpgradeLevel: entry.UpgradeLevel,
+                StartingTier: entry.StartingTier,
                 Enchantment: enchantment,
                 Gear: new RunCardGearSnapshot(
                     CanCarryItems: RunCardKinds.CanCarryItems(cardDef),
@@ -68,10 +70,12 @@ internal static class RunSnapshotBuilder
 
     private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(
         PendingReward: run.PendingReward is { } reward ? RunPhaseStateMapper.ToSnapshot(reward, catalog) : null,
-        ActiveShop: run.ActiveShop is { } shop ? RunPhaseStateMapper.ToSnapshot(shop, run, catalog) : null,
         ActiveEvent: run.ActiveEventId is { } eventId ? catalog.GetAnomalyEvent(eventId) : null,
-        ActiveVault: run.ActiveVault is { } vault ? RunPhaseStateMapper.ToSnapshot(vault) : null,
-        ActiveArmory: run.ActiveArmory is { } armory ? RunPhaseStateMapper.ToSnapshot(armory, catalog) : null,
         PendingActTransition: run.PendingActTransition is { } transition ? RunPhaseStateMapper.ToSnapshot(transition) : null,
-        VictoryCosmeticReward: run.VictoryCosmeticReward);
+        VictoryCosmeticReward: run.VictoryCosmeticReward,
+        Stops: new RunStopRoomsSnapshot(
+            ActiveShop: run.ActiveShop is { } shop ? RunPhaseStateMapper.ToSnapshot(shop, run, catalog) : null,
+            ActiveVault: run.ActiveVault is { } vault ? RunPhaseStateMapper.ToSnapshot(vault) : null,
+            ActiveArmory: run.ActiveArmory is { } armory ? RunPhaseStateMapper.ToSnapshot(armory, catalog) : null,
+            ActiveForge: run.ActiveForge is { } forge ? ForgeCampSnapshotMapper.ToSnapshot(forge, run, catalog) : null));
 }

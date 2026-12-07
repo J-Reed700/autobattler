@@ -10,13 +10,16 @@ public sealed class CardInstance
         CardDefinition definition,
         int upgradeLevel = 0,
         CardEnchantmentDefinition? enchantment = null,
-        IReadOnlyList<ItemDefinition>? equippedItems = null)
+        IReadOnlyList<ItemDefinition>? equippedItems = null,
+        int startingTier = PromotionTiers.Base)
     {
         ArgumentNullException.ThrowIfNull(definition);
         Id = id;
         Definition = definition;
         RequireUpgradeLevel(upgradeLevel);
+        RequireStartingTier(definition, startingTier);
         UpgradeLevel = upgradeLevel;
+        StartingTier = startingTier;
         Enchantment = enchantment;
         EquippedItems = equippedItems is { Count: > 0 } ? [.. equippedItems] : [];
     }
@@ -24,6 +27,8 @@ public sealed class CardInstance
     public CardInstanceId Id { get; }
     public CardDefinition Definition { get; }
     public int UpgradeLevel { get; }
+    public int StartingTier { get; }
+    public PromotionStage StartingStage => PromotionTiers.StageOf(StartingTier);
     public CardEnchantmentDefinition? Enchantment { get; private set; }
     public IReadOnlyList<ItemDefinition> EquippedItems { get; }
     public UnitId? DeployedUnitId { get; private set; }
@@ -91,6 +96,25 @@ public sealed class CardInstance
         {
             throw new ArgumentOutOfRangeException(
                 nameof(upgradeLevel), upgradeLevel, $"A card is unupgraded (0) or upgraded ({CardUpgradeLevel.Upgraded}).");
+        }
+    }
+
+    private static void RequireStartingTier(CardDefinition definition, int startingTier)
+    {
+        if (!PromotionTiers.IsDeckStartingTier(startingTier))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(startingTier),
+                startingTier,
+                $"A card's starting tier is {PromotionTiers.Base} to {PromotionTiers.Apex}.");
+        }
+
+        if (startingTier > PromotionTiers.Base && definition.Play.CardType != CardType.Unit)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(startingTier),
+                startingTier,
+                $"Only Unit cards can start above tier {PromotionTiers.Base}; {definition.Id} is {definition.Play.CardType}.");
         }
     }
 }

@@ -18,7 +18,7 @@ internal static class RunPhaseStateMapper
         CardDraft cards = reward.CardDraft;
         return new BattleRewardSnapshot(
             reward.SalvageReward,
-            [.. cards.Choices.Select((cardId, index) => Offer(cardId, cards.UpgradeLevel(index), catalog))],
+            [.. cards.Choices.Select((cardId, index) => Offer(cardId, cards.UpgradeLevel(index), cards.StartingTier(index), catalog))],
             cards.Claimed,
             ToSnapshot(reward.MajorSpoils),
             reward.CosmeticReward);
@@ -26,7 +26,11 @@ internal static class RunPhaseStateMapper
 
     public static ShopSnapshot ToSnapshot(ShopState shop, RunAggregate run, IContentCatalog catalog) => new(
         [.. shop.Cards.Select(o => new ShopCardOfferSnapshot(
-            o.OfferIndex, o.CardDefId, Price(o.Price, run), o.IsPurchased, o.IsExotic, o.UpgradeLevel, CostAt(o.CardDefId, o.UpgradeLevel, catalog)))],
+            o.OfferIndex,
+            Offer(o.CardDefId, o.UpgradeLevel, o.StartingTier, catalog),
+            Price(o.Price, run),
+            o.IsPurchased,
+            o.IsExotic))],
         [.. shop.Relics.Select(o => new ShopRelicOfferSnapshot(o.OfferIndex, o.RelicDefId, Price(o.Price, run), o.IsPurchased))],
         [.. shop.Items.Select(o => new ShopItemOfferSnapshot(o.OfferIndex, o.ItemDefId, Price(o.Price, run), o.IsPurchased))],
         new ShopCardRemovalSnapshot(Price(shop.CardRemovalPrice, run), shop.CardRemovalUsed, run.DeckCanLoseCard),
@@ -39,7 +43,7 @@ internal static class RunPhaseStateMapper
 
     public static ArmoryRelaySnapshot ToSnapshot(ArmoryRelayState armory, IContentCatalog catalog) => new(
         [.. armory.GearChoices],
-        [.. armory.RequisitionCards.Select(cardId => Offer(cardId, armory.RequisitionUpgradeLevel, catalog))]);
+        [.. armory.RequisitionCards.Select(cardId => Offer(cardId, armory.RequisitionUpgradeLevel, PromotionTiers.Base, catalog))]);
 
     public static ActTransitionSnapshot ToSnapshot(ActTransitionState transition) => new(
         transition.CompletedActNumber,
@@ -71,8 +75,8 @@ internal static class RunPhaseStateMapper
         : spoils.AllowBoth ? MajorSpoilsOffer.Both
         : MajorSpoilsOffer.EitherOne;
 
-    private static OfferedCardSnapshot Offer(CardDefId cardId, int upgradeLevel, IContentCatalog catalog) =>
-        new(cardId, upgradeLevel, CostAt(cardId, upgradeLevel, catalog), catalog.GetCard(cardId).IsHero(catalog.Units));
+    private static OfferedCardSnapshot Offer(CardDefId cardId, int upgradeLevel, int startingTier, IContentCatalog catalog) =>
+        new(cardId, upgradeLevel, startingTier, CostAt(cardId, upgradeLevel, catalog), catalog.GetCard(cardId).IsHero(catalog.Units));
 
     private static EnergyCostSnapshot CostAt(CardDefId cardId, int upgradeLevel, IContentCatalog catalog) =>
         EnergyCostMapper.AtUpgradeLevel(catalog.GetCard(cardId), upgradeLevel);

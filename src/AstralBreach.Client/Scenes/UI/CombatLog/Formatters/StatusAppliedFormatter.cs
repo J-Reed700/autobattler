@@ -15,6 +15,7 @@ internal sealed class StatusAppliedFormatter : CombatLogFormatter<StatusAppliedE
         string victim = names.NameOf(ev.TargetId);
         return LoggedEvent.Line(
             $"{CombatLogMarkup.TimeTag(ev.Tick)} [color={CombatLogInk.Shield}]STASIS[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(victim)}[/color] [color={CombatLogInk.Shield}]frozen[/color]",
-            isCommanderFocus: false);
+            isCommanderFocus: false,
+            CombatLogCategory.Damage);
     }
 }

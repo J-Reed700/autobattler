@@ -19,14 +19,14 @@ internal sealed class DamageDealtFormatter : CombatLogFormatter<DamageDealtEvent
         if (names.IsCommander(ev.TargetId) && ev.Damage.HpDamage > 0)
         {
             string summary = $"{CombatLogMarkup.Stamp(ev.Tick)} {sourceName} hit {targetName} for {DamageBreakdown.Plain(ev.Damage)} ({ev.Damage.DamageType})";
-            var warning = new CombatLogEntry($"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]WARN[/color][/b] {hit}", IsCommanderFocus: true);
+            var warning = new CombatLogEntry($"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]WARN[/color][/b] {hit}", IsCommanderFocus: true, CombatLogCategory.Damage);
             return new LoggedEvent(warning, summary, KillingBlow: null, Sighting: null);
         }
 
         // Keep non-commander basic log concise so log stays readable without noise.
         if (ev.Damage.HpDamage >= NotableHpDamage || ev.Damage.IsAbilityDamage || !targetIsPlayer)
         {
-            return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} {hit}", isCommanderFocus: false);
+            return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} {hit}", isCommanderFocus: false, CombatLogCategory.Damage);
         }
 
         return LoggedEvent.Nothing;

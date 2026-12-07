@@ -17,6 +17,7 @@ internal sealed class BattleRewardDto
     public required ItemDefId? ItemReward { get; init; }
     public required bool ItemClaimed { get; init; }
     public required IReadOnlyList<int> CardUpgradeLevels { get; init; }
+    public required IReadOnlyList<int> CardStartingTiers { get; init; }
     public required bool AllowBothMajorSpoils { get; init; }
     public required CosmeticDefId? CosmeticReward { get; init; }
 
@@ -35,6 +36,7 @@ internal sealed class BattleRewardDto
             ItemReward = spoils.Item,
             ItemClaimed = spoils.ItemClaimed,
             CardUpgradeLevels = cards.UpgradeLevels,
+            CardStartingTiers = cards.StartingTiers,
             AllowBothMajorSpoils = spoils.AllowBoth,
             CosmeticReward = reward.CosmeticReward
         };
@@ -42,7 +44,7 @@ internal sealed class BattleRewardDto
 
     public BattleRewardState ToDomain() => new(
         SalvageReward,
-        new CardDraft(CardChoices, CardUpgradeLevels, CardClaimed),
+        new CardDraft(CardChoices, CardUpgradeLevels, CardStartingTiers, CardClaimed),
         new MajorSpoils(RelicReward, RelicClaimed, ItemReward, ItemClaimed, AllowBothMajorSpoils),
         CosmeticReward);
 }

@@ -45,7 +45,6 @@ public sealed class Rig : ISkeleton
     private readonly Dictionary<Node, int> _jointOf;
     private readonly Matrix4x4[] _inverseBind;
     private readonly Vector3[] _axisLocal;
-    private IReadOnlyDictionary<int, Quaternion> _tilts = new Dictionary<int, Quaternion>();
 
     public Rig(string path)
     {
@@ -152,21 +151,20 @@ public sealed class Rig : ISkeleton
 
     private Dictionary<Node, Matrix4x4> Walked(Animation? clip, float time, Matrix4x4[] deform, IReadOnlyDictionary<int, Quaternion>? tilts)
     {
-        _tilts = tilts ?? new Dictionary<int, Quaternion>();
         var world = new Dictionary<Node, Matrix4x4>();
-        foreach (Node root in Model.DefaultScene.VisualChildren) Walk(root, Matrix4x4.Identity, Matrix4x4.Identity, clip, time, deform, world);
+        foreach (Node root in Model.DefaultScene.VisualChildren) Walk(root, Matrix4x4.Identity, Matrix4x4.Identity, clip, time, deform, tilts, world);
         return world;
     }
 
-    private void Walk(Node node, Matrix4x4 parentWorld, Matrix4x4 parentDeform, Animation? clip, float time, Matrix4x4[] deform, Dictionary<Node, Matrix4x4> world)
+    private void Walk(Node node, Matrix4x4 parentWorld, Matrix4x4 parentDeform, Animation? clip, float time, Matrix4x4[] deform, IReadOnlyDictionary<int, Quaternion>? tilts, Dictionary<Node, Matrix4x4> world)
     {
         Matrix4x4 local = clip is null ? node.LocalMatrix : node.GetLocalTransform(clip, time).Matrix;
-        if (_jointOf.TryGetValue(node, out int tj) && _tilts.TryGetValue(tj, out Quaternion tilt)) local = Matrix4x4.CreateFromQuaternion(tilt) * local;
+        if (tilts is not null && _jointOf.TryGetValue(node, out int tj) && tilts.TryGetValue(tj, out Quaternion tilt)) local = Matrix4x4.CreateFromQuaternion(tilt) * local;
         local.Translation = Vector3.TransformNormal(local.Translation, parentDeform);
         Matrix4x4 w = local * parentWorld;
         world[node] = w;
         Matrix4x4 mine = _jointOf.TryGetValue(node, out int j) ? deform[j] : Matrix4x4.Identity;
-        foreach (Node child in node.VisualChildren) Walk(child, w, mine, clip, time, deform, world);
+        foreach (Node child in node.VisualChildren) Walk(child, w, mine, clip, time, deform, tilts, world);
     }
 
     /// <summary>Scales across the bone by Thick and along it by Length, about the bone head, in bone-local space.</summary>

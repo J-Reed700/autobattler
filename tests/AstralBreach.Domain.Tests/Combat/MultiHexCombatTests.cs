@@ -160,7 +160,7 @@ public sealed class MultiHexCombatTests
     }
 
     private static Unit DeployPlayerUnit(BattleAggregate battle, UnitDefId defId, HexCoord pos) =>
-        battle.TryDeployUnitFromCard(defId, Faction.Player, pos, new CardInstanceId(99), 0, null, [])
+        battle.TryDeployUnitFromCard(defId, Faction.Player, pos, new CardInstanceId(99), DeployedCardLoadout.Plain)
         ?? throw new InvalidOperationException($"Failed to deploy test unit at {pos}.");
 
     private static BattleAggregate BuildColossalBattle(HexCoord bossAnchor)

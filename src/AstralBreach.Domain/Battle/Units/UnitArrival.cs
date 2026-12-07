@@ -19,6 +19,9 @@ internal sealed record UnitArrival(
     /// <summary>The triggers of the encounter's doctrine, which only its bearer arrives with.</summary>
     public IReadOnlyList<TriggerDefinition> DoctrineTriggers { get; init; } = [];
 
+    /// <summary>The promotion tier the unit arrives at (<c>1</c> Base, <c>2</c> Veteran, <c>3</c> Apex).</summary>
+    public int StartingTier { get; init; } = PromotionTiers.Base;
+
     /// <summary>A unit that enters at full health from no card: an enemy, a summon or a construct.</summary>
     public static UnitArrival Fresh(UnitDefinition definition, Faction faction, HexCoord position) =>
         new(definition, faction, position, SourceCardId: null, StartingHp: null, RunMaxHp: null);

@@ -65,7 +65,7 @@ internal sealed class DeckSamples
         RunPhase.MapNavigation,
         RunSnapshots.Commander(Commander, currentHp: 60, maxHp: 75),
         inventory,
-        new RunPhaseStateSnapshot(null, null, null, null, null, null, null));
+        new RunPhaseStateSnapshot(null, null, null, null, RunStopRoomsSnapshot.None));
 
     /// <summary><paramref name="run"/> with its commander carrying <paramref name="items"/>.</summary>
     public static RunSnapshot CommanderCarrying(RunSnapshot run, params ItemDefId[] items) =>

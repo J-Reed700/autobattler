@@ -22,21 +22,27 @@ internal sealed record DraftCardModel(
     string Name,
     bool IsUpgraded)
 {
+    public PromotionStage StartingStage { get; init; } = PromotionStage.Base;
+
     /// <summary>The draft card of <paramref name="offer"/>, defined by <paramref name="definition"/>.</summary>
     public static DraftCardModel For(OfferedCardSnapshot offer, CardDefinition definition) =>
         new(
             offer.CardDefId,
             definition,
             CardCostText.For(offer.Cost),
-            TypeLine(definition),
+            TypeLine(offer, definition),
             offer.IsHero,
             CardNameText.WithUpgrade(definition.Name, offer.UpgradeLevel),
-            offer.UpgradeLevel > 0);
+            offer.UpgradeLevel > 0)
+        {
+            StartingStage = offer.StartingStage
+        };
 
     // A Starter card shows no rarity, as on every other card face.
-    private static string TypeLine(CardDefinition definition)
+    private static string TypeLine(OfferedCardSnapshot offer, CardDefinition definition)
     {
         string type = BadgeText.For(definition.Play.CardType);
-        return BadgeText.ForCardRarity(definition.Rarity) is { } rarity ? $"{type} · {rarity}" : type;
+        string withRarity = BadgeText.ForCardRarity(definition.Rarity) is { } rarity ? $"{type} · {rarity}" : type;
+        return CardStartingTierText.PromotedBadge(offer.StartingTier) is { } stars ? $"{withRarity} · {stars}" : withRarity;
     }
 }

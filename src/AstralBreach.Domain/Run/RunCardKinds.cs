@@ -15,6 +15,9 @@ public static class RunCardKinds
     /// <summary>Only Unit and Banner cards take a forge enchantment.</summary>
     public static bool CanTakeEnchantment(CardDefinition card) => IsFielded(card.Play.CardType);
 
+    /// <summary>Only Unit cards can permanently ascend their starting deployment tier.</summary>
+    public static bool CanAscend(CardDefinition card) => card.Play.CardType == CardType.Unit;
+
     /// <summary>Only Unit and Banner cards are upgraded as they are drafted by a relic that upgrades drafted units.</summary>
     public static bool TakesDraftUpgrade(CardType cardType) => IsFielded(cardType);
 

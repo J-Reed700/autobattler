@@ -50,7 +50,7 @@ public sealed class ForgeConstructTests
         int cardId = 1;
         foreach (HexCoord hex in battle.Grid.AllHexes.Where(hex => battle.Grid.IsInStartingZone(Faction.Player, hex) && hex != CommanderStart).ToList())
         {
-            Assert.NotNull(battle.TryDeployUnitFromCard(fillerId, Faction.Player, hex, new CardInstanceId(cardId++), 0, null, []));
+            Assert.NotNull(battle.TryDeployUnitFromCard(fillerId, Faction.Player, hex, new CardInstanceId(cardId++), DeployedCardLoadout.Plain));
         }
 
         battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);

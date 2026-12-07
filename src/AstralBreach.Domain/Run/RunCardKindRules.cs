@@ -16,6 +16,7 @@ internal static class RunCardKindRules
     {
         CheckGear(memento.Deck.Cards, content);
         CheckSpoils(memento, content);
+        CheckOfferedStartingTiers(memento, content);
     }
 
     /// <summary>Equipping an item and the forge's enchantment both refuse a card that can't take them.</summary>
@@ -34,6 +35,12 @@ internal static class RunCardKindRules
             UnreachableStateException.ThrowUnless(
                 card.EnchantmentId is null || RunCardKinds.CanTakeEnchantment(definition),
                 $"Saved deck card {card.RunCardId} is enchanted, but {definition.Play.CardType} cards can't be.");
+            UnreachableStateException.ThrowUnless(
+                PromotionTiers.IsDeckStartingTier(card.StartingTier),
+                $"Saved deck card {card.RunCardId} is at starting tier {card.StartingTier}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.");
+            UnreachableStateException.ThrowUnless(
+                card.StartingTier == PromotionTiers.Base || RunCardKinds.CanAscend(definition),
+                $"Saved deck card {card.RunCardId} is at starting tier {card.StartingTier}, but {definition.Play.CardType} cards can't ascend.");
         }
     }
 
@@ -54,6 +61,38 @@ internal static class RunCardKindRules
             UnreachableStateException.ThrowUnless(
                 !content.Cards.TryGetValue(cardId, out CardDefinition? definition) || !definition.IsStarter,
                 $"Saved {holder} {cardId} is a starter card, which spoils never offer.");
+        }
+    }
+
+    private static void CheckOfferedStartingTiers(RunMemento memento, IContentDefinitions content)
+    {
+        if (memento.Position.Room.PendingReward is { } reward)
+        {
+            for (int i = 0; i < reward.CardDraft.Choices.Count; i++)
+            {
+                CheckStartingTier($"reward card choice {i}", reward.CardDraft.Choices[i], reward.CardDraft.StartingTier(i), content);
+            }
+        }
+
+        if (memento.Position.Room.ActiveShop is { } shop)
+        {
+            foreach (ShopCardOffer offer in shop.Cards)
+            {
+                CheckStartingTier($"Void Market card offer {offer.OfferIndex}", offer.CardDefId, offer.StartingTier, content);
+            }
+        }
+    }
+
+    private static void CheckStartingTier(string holder, CardDefId cardId, int startingTier, IContentDefinitions content)
+    {
+        UnreachableStateException.ThrowUnless(
+            PromotionTiers.IsDeckStartingTier(startingTier),
+            $"Saved {holder} is at starting tier {startingTier}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.");
+        if (content.Cards.TryGetValue(cardId, out CardDefinition? definition))
+        {
+            UnreachableStateException.ThrowUnless(
+                startingTier == PromotionTiers.Base || RunCardKinds.CanAscend(definition),
+                $"Saved {holder} is at starting tier {startingTier}, but {definition.Play.CardType} cards can't ascend.");
         }
     }
 }

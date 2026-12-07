@@ -16,7 +16,8 @@ public sealed class DamageDealtFormatterTests
             new LoggedEvent(
                 new CombatLogEntry(
                     $"{CombatLogMarkup.TimeTag(406)} [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Commander Vaelis[/color]: [color=#7CB5D1]-6 shd[/color] [color=#C85360]-9 HP[/color]",
-                    IsCommanderFocus: true),
+                    IsCommanderFocus: true,
+                    CombatLogCategory.Damage),
                 $"{CombatLogMarkup.Stamp(406)} Rift Hound hit Commander Vaelis for 15 (6 shd, 9 HP) (Kinetic)",
                 KillingBlow: null,
                 Sighting: null),
@@ -37,7 +38,8 @@ public sealed class DamageDealtFormatterTests
         Assert.Equal(
             LoggedEvent.Line(
                 $"{CombatLogMarkup.TimeTag(406)} [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Astral Railgunner[/color]: [color=#C85360]-{hp} HP[/color]",
-                isCommanderFocus: false),
+                isCommanderFocus: false,
+                CombatLogCategory.Damage),
             _formatter.Format(Hit(LogUnits.Hound.Id, LogUnits.Railgunner, Landed(shield: 0, hp) with { Origin = isAbilityDamage ? DamageOrigin.Ability : DamageOrigin.Attack }), _names));
 
     [Fact]

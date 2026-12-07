@@ -29,16 +29,15 @@ internal static class ArmoryDossier
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
-        bodyMargin.AddThemeConstantOverride("margin_left", 32);
-        bodyMargin.AddThemeConstantOverride("margin_right", 32);
-        bodyMargin.AddThemeConstantOverride("margin_top", 20);
-        bodyMargin.AddThemeConstantOverride("margin_bottom", 24);
+        bodyMargin.AddThemeConstantOverride("margin_left", 28);
+        bodyMargin.AddThemeConstantOverride("margin_right", 28);
+        bodyMargin.AddThemeConstantOverride("margin_top", 14);
+        bodyMargin.AddThemeConstantOverride("margin_bottom", 18);
         outerCol.AddChild(bodyMargin);
 
         var dossierPanel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(1040f, 0f),
-            SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter,
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
         dossierPanel.AddThemeStyleboxOverride(

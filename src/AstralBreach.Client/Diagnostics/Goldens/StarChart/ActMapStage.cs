@@ -129,16 +129,26 @@ internal sealed class ActMapStage
     /// </summary>
     public void PassRoom()
     {
-        if (Run.GetSnapshot().Phase == RunPhase.InBattle)
+        RunSnapshot snap = Run.GetSnapshot();
+        if (snap.Phase == RunPhase.InBattle)
         {
             RoomBattle.Fight(Run, _meta);
-            BattleRewardSnapshot? reward = Run.GetSnapshot().PhaseState.PendingReward;
-            if (reward is { CardChoices.Count: > 0 })
-            {
-                RoomRequire.Succeeded(Run.ClaimRewardCard(reward.CardChoices[0].CardDefId), "claiming the battle's first card reward");
-            }
-
-            RoomRequire.Succeeded(Run.FinishReward(), "leaving the battle's reward");
+            RoomPassage.ClaimAllSpoils(Run);
+            RoomPassage.EquipStashGear(Run);
+        }
+        else if (snap.Phase == RunPhase.ForgeCamp && TryPowerUpAtForge(snap))
+        {
+        }
+        else if (snap.Phase == RunPhase.ArmoryRelay && snap.PhaseState.ActiveArmory is { GearChoices.Count: > 0 } armory)
+        {
+            RoomRequire.Succeeded(Run.ClaimArmoryGear(armory.GearChoices[0]), "claiming gear at the armory");
+            RoomPassage.EquipStashGear(Run);
+        }
+        else if (snap.Phase == RunPhase.VoidMarket)
+        {
+            BuyShopItems();
+            RoomRequire.Succeeded(Run.LeaveShop(), "leaving the market");
+            RoomPassage.EquipStashGear(Run);
         }
         else
         {
@@ -146,6 +156,35 @@ internal sealed class ActMapStage
         }
 
         Sync();
+    }
+
+    private bool TryPowerUpAtForge(RunSnapshot snap)
+    {
+        if (snap.Commander.CurrentHp * 10 < snap.Commander.MaxHp * 7)
+        {
+            return false;
+        }
+
+        if (snap.Inventory.Deck.FirstOrDefault(static c => c.Forge.Upgrade is not null) is { } upgradable)
+        {
+            RoomRequire.Succeeded(Run.UseForgeUpgrade(upgradable.RunCardId), "upgrading a card at the forge");
+            return true;
+        }
+
+        return false;
+    }
+
+    private void BuyShopItems()
+    {
+        while (Run.GetSnapshot().PhaseState.ActiveShop?.Relics.FirstOrDefault(static r => !r.IsPurchased && r.Price.IsAffordable) is { } relic)
+        {
+            RoomRequire.Succeeded(Run.BuyShopRelic(relic.OfferIndex), "buying a relic at the market");
+        }
+
+        while (Run.GetSnapshot().PhaseState.ActiveShop?.Items.FirstOrDefault(static i => !i.IsPurchased && i.Price.IsAffordable) is { } item)
+        {
+            RoomRequire.Succeeded(Run.BuyShopItem(item.OfferIndex), "buying gear at the market");
+        }
     }
 
     /// <summary>
@@ -167,8 +206,32 @@ internal sealed class ActMapStage
         }
     }
 
-    /// <summary>The node the golden run takes next on its way to the act's boss, as the room goldens' route picks it.</summary>
-    public MapNodeId NextTowardBoss() => RoomRoute.Next(Map, MapNodeType.Boss);
+    /// <summary>The node the golden run takes next on its way to the act's boss, avoiding Act 2+ elite spikes.</summary>
+    public MapNodeId NextTowardBoss()
+    {
+        if (Run.GetSnapshot().Progress.ActNumber < 2)
+        {
+            return RoomRoute.Next(Map, MapNodeType.Boss);
+        }
+
+        return Map.Route.ReachableNodeIds
+            .OrderBy(id => ActTwoNodePriority(Map.GetNode(id)))
+            .ThenBy(static id => id.Value)
+            .First();
+    }
+
+    private static int ActTwoNodePriority(MapNodeSnapshot node) => node.NodeType switch
+    {
+        MapNodeType.ForgeCamp
+            or MapNodeType.ArmoryRelay
+            or MapNodeType.TreasureVault
+            or MapNodeType.VoidMarket
+            or MapNodeType.AnomalyShrine => 0,
+        MapNodeType.Skirmish => 5,
+        MapNodeType.Elite => 6,
+        MapNodeType.Boss => 7,
+        _ => throw new ArgumentOutOfRangeException(nameof(node), node.NodeType, "Unknown map node type.")
+    };
 
     /// <summary>
     /// Fights the boss battle the run has entered, as the room goldens fight, then on the act transition takes its

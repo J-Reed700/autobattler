@@ -42,4 +42,60 @@ internal static class ForgeConfirmMapper
             ?? throw new InvalidOperationException($"The enchantment picked on the enchant tab ({enchantment.Value}) isn't one the enchant tab shows.");
         return new ForgeConfirmModel(true, ForgeSelectionText.EnchantReady(enchantmentName, cardName));
     }
+
+    /// <summary>The ascend tab's bar: ready once a tribute offer, an affordable target unit, and any required sacrifice are picked.</summary>
+    public static ForgeConfirmModel Ascend(ForgeCampModel forge, ForgeSelection selection)
+    {
+        ArgumentNullException.ThrowIfNull(forge);
+        ArgumentNullException.ThrowIfNull(selection);
+        if (forge.Ascension is not { Offers.Count: > 0 } ascension)
+        {
+            return new ForgeConfirmModel(false, string.Empty);
+        }
+
+        if (selection.AscendTribute is not ForgeAscensionTributeKind tribute)
+        {
+            return new ForgeConfirmModel(false, "Choose 1 of the 3 Forge tribute options above.");
+        }
+
+        ForgeAscendOfferModel offer = ascension.Offers.FirstOrDefault(o => o.Tribute == tribute)
+            ?? throw new InvalidOperationException($"The tribute picked on the ascend tab ({tribute}) isn't one the ascend tab offers.");
+        if (selection.AscendTarget is not RunCardId targetId)
+        {
+            return new ForgeConfirmModel(false, ForgeAscensionText.Waiting(offer.Tribute, targetPicked: false));
+        }
+
+        ForgeAscendTargetModel target = offer.Choices.Targets.FirstOrDefault(t => t.Card.RunCardId == targetId)
+            ?? throw new InvalidOperationException($"The unit picked on the ascend tab ({targetId}) isn't one the ascend tab shows.");
+        return AscendForTarget(offer, target, selection.AscendSacrifice);
+    }
+
+    private static ForgeConfirmModel AscendForTarget(
+        ForgeAscendOfferModel offer,
+        ForgeAscendTargetModel target,
+        ForgeAscendSacrificeKey? pickedSacrifice)
+    {
+        if (!target.CanAscendNow)
+        {
+            return new ForgeConfirmModel(false, ForgeAscensionText.CannotAfford(offer.Tribute));
+        }
+
+        if (!offer.RequiresSacrificePick)
+        {
+            return new ForgeConfirmModel(true, ForgeAscensionText.ReadySummary(target.Name, target.NextTier, target.CostSummary, sacrificeLabel: null));
+        }
+
+        if (pickedSacrifice is not ForgeAscendSacrificeKey sacrificeKey)
+        {
+            return new ForgeConfirmModel(false, ForgeAscensionText.Waiting(offer.Tribute, targetPicked: true));
+        }
+
+        IReadOnlyList<ForgeAscendSacrificeRowModel> candidates = offer.Choices.SharedSacrifices.Items.Count > 0
+            ? offer.Choices.SharedSacrifices.Items
+            : target.Options.CardSacrifices;
+        ForgeAscendSacrificeRowModel? sacrifice = candidates.FirstOrDefault(item => item.Key == sacrificeKey);
+        return sacrifice is null
+            ? new ForgeConfirmModel(false, ForgeAscensionText.Waiting(offer.Tribute, targetPicked: true))
+            : new ForgeConfirmModel(true, ForgeAscensionText.ReadySummary(target.Name, target.NextTier, target.CostSummary, sacrifice.Title));
+    }
 }

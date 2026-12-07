@@ -56,7 +56,7 @@ public sealed class PromotionTests
         }
 
         BattleAggregate battle = builder.Build();
-        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
+        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), DeployedCardLoadout.Plain);
         Assert.NotNull(unit);
 
         Assert.True(battle.TryPromoteUnit(unit.Id));
@@ -147,7 +147,7 @@ public sealed class PromotionTests
         UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").UnlockingAtTier2(UnlockId).Build();
         var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", null, new TriggerAttachment(StatBonuses: new StatModifier { Attack = bonusAttack }));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithAugment(UnlockId, unlock).Build();
-        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
+        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), DeployedCardLoadout.Plain);
         Assert.NotNull(unit);
         return (battle, unit);
     }

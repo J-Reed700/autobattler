@@ -38,6 +38,7 @@ internal sealed class RunDto
     public required int RarePityOffset { get; init; }
     public required VaultCacheDto? ActiveVault { get; init; }
     public required ArmoryRelayDto? ActiveArmory { get; init; }
+    public required ForgeCampDto? ActiveForge { get; init; }
     public required IReadOnlyList<CardDefId> RecentlyOfferedCardIds { get; init; }
 
     public static RunDto FromDomain(RunMemento memento)
@@ -73,6 +74,7 @@ internal sealed class RunDto
             RarePityOffset = memento.Offers.RarePityOffset,
             ActiveVault = memento.Position.Room.ActiveVault is null ? null : VaultCacheDto.FromDomain(memento.Position.Room.ActiveVault),
             ActiveArmory = memento.Position.Room.ActiveArmory is null ? null : ArmoryRelayDto.FromDomain(memento.Position.Room.ActiveArmory),
+            ActiveForge = memento.Position.Room.ActiveForge is null ? null : ForgeCampDto.FromDomain(memento.Position.Room.ActiveForge),
             RecentlyOfferedCardIds = memento.Offers.RecentlyOffered
         };
     }
@@ -92,10 +94,12 @@ internal sealed class RunDto
             Phase,
             new RunRoomMemento(
                 PendingReward?.ToDomain(),
-                ActiveShop?.ToDomain(),
                 ActiveEventId,
                 LastOutcome?.ToDomain(),
                 PendingActTransition?.ToDomain(),
-                ActiveVault?.ToDomain(),
-                ActiveArmory?.ToDomain())));
+                new RunRoomStops(
+                    ActiveShop?.ToDomain(),
+                    ActiveVault?.ToDomain(),
+                    ActiveArmory?.ToDomain(),
+                    ActiveForge?.ToDomain()))));
 }

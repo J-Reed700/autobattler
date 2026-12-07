@@ -212,6 +212,7 @@ internal sealed class BattleSnapshotBuilder
                 StarsGranted: c.Definition.Play.StarsGranted),
             Loadout: new CardLoadoutSnapshot(
                 UpgradeLevel: c.UpgradeLevel,
+                StartingTier: c.StartingTier,
                 EnchantmentId: c.Enchantment?.Id,
                 EnchantmentName: c.Enchantment?.Name,
                 EquippedItemIds: c.EquippedItems.Select(i => i.Id).ToList()));

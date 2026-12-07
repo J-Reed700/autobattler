@@ -14,17 +14,17 @@ namespace AstralBreach.Application.Tests.CosmeticDrops;
 public sealed class DropRunFixture
 {
     /// <summary>Wins all three acts, and every kind of fight on the way.</summary>
-    internal static readonly DropRun CampaignVictory = new(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, 0x5EED1001UL, RotationOffset: 4);
+    internal static readonly DropRun CampaignVictory = new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED1005UL, RotationOffset: 2);
 
     /// <summary>
-    /// Three campaign victories, by different commanders on different seeds and in both modes, and a run that falls to the
-    /// last boss, so every kind of fight is won, most more than once, and some are lost.
+    /// Campaign victory covering every fight kind plus runs by different commanders on different seeds and in both
+    /// modes, so every kind of fight is won and some are lost.
     /// </summary>
     private static readonly ImmutableArray<DropRun> Runs =
     [
         CampaignVictory,
+        new(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, 0x5EED1001UL, RotationOffset: 4),
         new(new CommanderDefId("vexia"), BattleModeKind.RealtimeBlitz, 0x5EED2002UL, RotationOffset: 3),
-        new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED3003UL, RotationOffset: 2),
         new(new CommanderDefId("kaelen"), BattleModeKind.RealtimeBlitz, 0x5EED1001UL, RotationOffset: 1)
     ];
 

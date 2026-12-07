@@ -8,16 +8,23 @@ namespace AstralBreach.Client.Scenes.UI.Parts;
 public static class CostSquare
 {
     private const float Side = 32f;
+    private const float UpgradeHorizontalPadding = 8f;
     private const int FontSize = 13;
 
     /// <summary>The square showing <paramref name="cost"/> as the bare figure, e.g. "2" or "X", inked for <paramref name="tone"/>.</summary>
-    public static PanelContainer Create(EnergyCostSnapshot cost, CostTone tone) => Build(CardCostText.For(cost), InkOf(tone));
+    public static PanelContainer Create(EnergyCostSnapshot cost, CostTone tone) =>
+        Build(CardCostText.For(cost), InkOf(tone), AstralUiKit.MakeInsetTrayStyle(InkOf(tone), 2));
 
-    /// <summary>The square showing a card's cost <paramref name="now"/> and <paramref name="after"/> its upgrade, e.g. "2 → 1".</summary>
-    public static PanelContainer Upgrade(EnergyCostSnapshot now, EnergyCostSnapshot after) =>
-        Build($"{CardCostText.For(now)} → {CardCostText.For(after)}", AstralPalette.AccentBrass);
+    /// <summary>The badge showing a card's cost <paramref name="now"/> and <paramref name="after"/> its upgrade, e.g. "2 → 1".</summary>
+    public static PanelContainer Upgrade(EnergyCostSnapshot now, EnergyCostSnapshot after)
+    {
+        StyleBoxFlat style = AstralUiKit.MakeInsetTrayStyle(AstralPalette.AccentBrass, 2);
+        style.ContentMarginLeft = UpgradeHorizontalPadding;
+        style.ContentMarginRight = UpgradeHorizontalPadding;
+        return Build($"{CardCostText.For(now)} → {CardCostText.For(after)}", AstralPalette.AccentBrass, style);
+    }
 
-    private static PanelContainer Build(string costText, Color ink)
+    private static PanelContainer Build(string costText, Color ink, StyleBoxFlat panelStyle)
     {
         var square = new PanelContainer
         {
@@ -25,7 +32,7 @@ public static class CostSquare
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
-        square.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(ink, 2));
+        square.AddThemeStyleboxOverride("panel", panelStyle);
 
         var label = new Label
         {

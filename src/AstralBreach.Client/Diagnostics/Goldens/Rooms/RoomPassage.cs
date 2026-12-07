@@ -74,6 +74,79 @@ internal static class RoomPassage
         throw new InvalidOperationException($"The run met no battle in {MaxNodesToBattle} nodes.");
     }
 
+    /// <summary>Claims the battle's relic or gear spoil and first card choice, then closes the reward.</summary>
+    public static void ClaimAllSpoils(RunSession run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        BattleRewardSnapshot? reward = run.GetSnapshot().PhaseState.PendingReward;
+        if (reward is null)
+        {
+            return;
+        }
+
+        if (reward.MajorSpoils.Relic is { Claimed: false, Forfeited: false })
+        {
+            RoomRequire.Succeeded(run.ClaimRewardRelic(), "claiming the battle's relic");
+        }
+        else if (reward.MajorSpoils.Item is { Claimed: false, Forfeited: false })
+        {
+            RoomRequire.Succeeded(run.ClaimRewardItem(), "claiming the battle's gear");
+        }
+
+        FinishCardAndReward(run);
+    }
+
+    private static void FinishCardAndReward(RunSession run)
+    {
+        if (run.GetSnapshot().PhaseState.PendingReward is { CardClaimed: false, CardChoices.Count: > 0 } after)
+        {
+            OfferedCardSnapshot pick = after.CardChoices.FirstOrDefault(static c => c.IsHero)
+                ?? after.CardChoices.FirstOrDefault(static c => c.StartingTier > PromotionTiers.Base)
+                ?? after.CardChoices[0];
+            RoomRequire.Succeeded(run.ClaimRewardCard(pick.CardDefId), "claiming the battle's card");
+        }
+
+        if (run.GetSnapshot().Phase == RunPhase.BattleReward)
+        {
+            RoomRequire.Succeeded(run.FinishReward(), "leaving the battle's reward");
+        }
+    }
+
+    /// <summary>Mounts stashed Cybernetic Gear onto the commander and then onto deck units while slots remain open.</summary>
+    public static void EquipStashGear(RunSession run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        while (TryEquipOneGear(run))
+        {
+        }
+    }
+
+    private static bool TryEquipOneGear(RunSession run)
+    {
+        RunSnapshot snapshot = run.GetSnapshot();
+        if (snapshot.Phase != RunPhase.MapNavigation || snapshot.Inventory.ItemStash.Count == 0)
+        {
+            return false;
+        }
+
+        ItemDefId item = snapshot.Inventory.ItemStash[0];
+        if (snapshot.Commander.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit)
+        {
+            RoomRequire.Succeeded(run.EquipItemOnCommander(item), "equipping stash gear on commander");
+            return true;
+        }
+
+        RunCardSnapshot? unit = snapshot.Inventory.Deck.FirstOrDefault(c =>
+            c.Loadout.Gear.CanCarryItems && c.Loadout.Gear.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
+        if (unit is null)
+        {
+            return false;
+        }
+
+        RoomRequire.Succeeded(run.EquipItemOnCard(unit.RunCardId, item), "equipping stash gear on unit card");
+        return true;
+    }
+
     private static void ChooseAtShrine(RunSession run)
     {
         RunSnapshot snapshot = run.GetSnapshot();

@@ -27,6 +27,28 @@ internal static class RunRoomRules
                 vault.SalvageOffer >= 0,
                 $"Saved vault offers {vault.SalvageOffer} Salvage; a cache never takes Salvage away.");
         }
+
+        if (memento.Position.Room.ActiveForge is { } forge)
+        {
+            CheckForge(forge);
+        }
+    }
+
+    private static void CheckForge(ForgeCampState forge)
+    {
+        UnreachableStateException.ThrowUnless(
+            forge.AscensionTributes.Count > 0,
+            "Saved forge camp offers no ascension tributes; a forge camp always offers at least one.");
+        var seen = new HashSet<ForgeAscensionTributeKind>();
+        foreach (ForgeAscensionTributeKind tribute in forge.AscensionTributes)
+        {
+            UnreachableStateException.ThrowUnless(
+                Enum.IsDefined(tribute),
+                $"Saved forge camp holds unknown ascension tribute '{tribute}'.");
+            UnreachableStateException.ThrowUnless(
+                seen.Add(tribute),
+                $"Saved forge camp offers duplicate ascension tribute '{tribute}'.");
+        }
     }
 
     /// <summary>

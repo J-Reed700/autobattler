@@ -78,7 +78,7 @@ public sealed class KnockbackTests
         BattleAggregate battle = builder.Build();
         for (int i = 0; i < allies.Length; i++)
         {
-            Assert.NotNull(battle.TryDeployUnitFromCard(allies[i], Faction.Player, HexCoord.FromOffset(0, i), new CardInstanceId(i + 1), 0, null, []));
+            Assert.NotNull(battle.TryDeployUnitFromCard(allies[i], Faction.Player, HexCoord.FromOffset(0, i), new CardInstanceId(i + 1), DeployedCardLoadout.Plain));
         }
 
         return battle;

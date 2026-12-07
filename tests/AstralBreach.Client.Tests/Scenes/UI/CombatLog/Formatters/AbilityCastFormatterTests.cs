@@ -13,13 +13,14 @@ public sealed class AbilityCastFormatterTests
     public void ThePlayersCastIsTaggedInTheAllyInkUnderTheAbilitysName() =>
         Assert.Equal(
             LoggedEvent.Line(
-                $"{CombatLogMarkup.TimeTag(20)} [color=#6FACCF]CAST[/color] [color=#ECEFF4]Astral Railgunner[/color] [color=#636E80]·[/color] [color=#9EAABB]Hypervelocity Lance[/color]",
-                isCommanderFocus: false),
+                $"{CombatLogMarkup.TimeTag(20)} [b][color=#6FACCF]CAST[/color][/b] [color=#ECEFF4]Astral Railgunner[/color] [color=#636E80]·[/color] [color=#9EAABB]Hypervelocity Lance[/color]",
+                isCommanderFocus: false,
+                CombatLogCategory.Cast),
             _formatter.Format(new AbilityCastEvent(20, LogUnits.Railgunner.Id, new AbilityDefId("ab_rail_pierce"), LogUnits.Hound.Id), LogUnits.Roster()));
 
     [Fact]
     public void AnEnemysCastIsTaggedInTheSecondaryInk() =>
         Assert.Equal(
-            $"{CombatLogMarkup.TimeTag(20)} [color=#9EAABB]CAST[/color] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]",
+            $"{CombatLogMarkup.TimeTag(20)} [b][color=#9EAABB]CAST[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]",
             _formatter.Format(new AbilityCastEvent(20, LogUnits.Hound.Id, new AbilityDefId("ab_aegis_bastion"), PrimaryTargetId: null), LogUnits.Roster()).Entry!.BbLine);
 }

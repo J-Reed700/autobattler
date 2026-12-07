@@ -19,6 +19,8 @@ internal sealed class CombatLogFormatters
         new UnitPromotedFormatter(),
         new AttackExecutedFormatter(),
         new AbilityCastFormatter(),
+        new HealAppliedFormatter(),
+        new ShieldGainedFormatter(),
         new DamageDealtFormatter(),
         new CommanderDamagedFormatter(),
         new UnitDiedFormatter(),

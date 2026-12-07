@@ -40,7 +40,8 @@ internal static class DraftCard
             card.Definition.Play.DeployUnitDefId,
             null,
             card.Definition.Name,
-            card.Definition.Description);
+            card.Definition.Description,
+            card.StartingStage);
         column.AddChild(CardBannerBuilder.CreateArtBanner(banner, typeColor, 60f, drafted ? BannerBrightness.Dimmed : BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         AddText(column, card);

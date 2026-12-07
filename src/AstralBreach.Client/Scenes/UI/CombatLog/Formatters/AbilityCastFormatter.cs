@@ -11,7 +11,8 @@ internal sealed class AbilityCastFormatter : CombatLogFormatter<AbilityCastEvent
         string abilityName = names.AbilityName(ev.AbilityId);
         string tagColor = names.IsPlayerUnit(ev.CasterId) ? CombatLogInk.Ally : CombatLogInk.Secondary;
         return LoggedEvent.Line(
-            $"{CombatLogMarkup.TimeTag(ev.Tick)} [color={tagColor}]CAST[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(caster)}[/color] [color={CombatLogInk.Dim}]·[/color] [color={CombatLogInk.Secondary}]{CombatLogMarkup.Escape(abilityName)}[/color]",
-            isCommanderFocus: false);
+            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={tagColor}]CAST[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(caster)}[/color] [color={CombatLogInk.Dim}]·[/color] [color={CombatLogInk.Secondary}]{CombatLogMarkup.Escape(abilityName)}[/color]",
+            isCommanderFocus: false,
+            CombatLogCategory.Cast);
     }
 }

@@ -19,7 +19,7 @@ public sealed class RepositionMoveTests
         battle.BeginCommandPhase();
         HexCoord origin = HexCoord.FromOffset(1, 0);
         HexCoord destination = HexCoord.FromOffset(1, 1);
-        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, origin, new CardInstanceId(1), 0, null, []);
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, origin, new CardInstanceId(1), DeployedCardLoadout.Plain);
         Assert.NotNull(ally);
         RecordingEventListener events = RecordingEventListener.AttachTo(battle.EventBus);
 

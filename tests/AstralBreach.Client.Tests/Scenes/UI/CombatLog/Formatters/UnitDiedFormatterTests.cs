@@ -19,7 +19,8 @@ public sealed class UnitDiedFormatterTests
             new LoggedEvent(
                 new CombatLogEntry(
                     $"{CombatLogMarkup.TimeTag(410)} [b][color=#C85360]FATAL[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#C85360]slain by[/color] [color=#ECEFF4]Rift Hound[/color]",
-                    IsCommanderFocus: true),
+                    IsCommanderFocus: true,
+                    CombatLogCategory.Damage),
                 summary,
                 new KillingBlow(summary, ReplacesEarlier: true),
                 Sighting: null),
@@ -31,7 +32,8 @@ public sealed class UnitDiedFormatterTests
         Assert.Equal(
             LoggedEvent.Line(
                 $"{CombatLogMarkup.TimeTag(410)} [b][color=#C85360]KILL[/color][/b] [color=#ECEFF4]Astral Railgunner[/color] [color=#636E80]by[/color] [color=#ECEFF4]Rift Hound[/color]",
-                isCommanderFocus: true),
+                isCommanderFocus: true,
+                CombatLogCategory.Damage),
             _formatter.Format(Death(LogUnits.Railgunner, LogUnits.Hound.Id), _names));
 
     [Fact]

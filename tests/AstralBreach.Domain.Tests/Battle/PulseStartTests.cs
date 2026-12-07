@@ -58,7 +58,7 @@ public sealed class PulseStartTests
             .WithUnit(commander)
             .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
             .Build();
-        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), 0, null, []));
+        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), DeployedCardLoadout.Plain));
         int stars = battle.Stars;
         int pulseStars = battle.SynergiesOf(Faction.Player).ForgePulseStars;
         Assert.True(pulseStars > 0);

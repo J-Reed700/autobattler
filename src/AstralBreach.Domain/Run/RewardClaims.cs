@@ -14,7 +14,7 @@ internal static class RewardClaims
         RunOperationError refusal = draft.ClaimRefusal(cardId);
         return refusal != RunOperationError.None
             ? RunChange.Refused(refusal)
-            : RunChange.To(DraftedCards.Joining(state, content, cardId, draft.UpgradeLevelOf(cardId))
+            : RunChange.To(DraftedCards.JoiningAtTier(state, content, cardId, draft.UpgradeLevelOf(cardId), draft.StartingTierOf(cardId))
                 .In(new RewardRoom(reward with { CardDraft = draft with { Claimed = true } })));
     });
 

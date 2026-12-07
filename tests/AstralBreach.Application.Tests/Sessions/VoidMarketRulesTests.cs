@@ -66,7 +66,7 @@ public sealed class VoidMarketRulesTests : IClassFixture<RealContentFixture>
             Position = m.Position with
             {
                 Phase = RunPhase.VoidMarket,
-                Room = m.Position.Room with { ActiveShop = Stock(_content.Catalog.Cards.Values.First(static c => !c.IsStarter).Id) },
+                Room = m.Position.Room with { Stops = m.Position.Room.Stops with { Shop = Stock(_content.Catalog.Cards.Values.First(static c => !c.IsStarter).Id) } },
             },
         }));
         return _content.Resume(_repository).GetSnapshot().PhaseState.ActiveShop!;
@@ -88,5 +88,5 @@ public sealed class VoidMarketRulesTests : IClassFixture<RealContentFixture>
         RerollCount: 0);
 
     private static ShopCardOffer Card(int offerIndex, CardDefId card, int price) =>
-        new(offerIndex, card, price, IsPurchased: false, IsExotic: false, UpgradeLevel: 0);
+        new(offerIndex, card, price, IsPurchased: false, IsExotic: false, UpgradeLevel: 0, PromotionTiers.Base);
 }

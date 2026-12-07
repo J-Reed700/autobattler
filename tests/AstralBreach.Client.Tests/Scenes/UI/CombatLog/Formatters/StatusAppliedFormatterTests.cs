@@ -14,7 +14,8 @@ public sealed class StatusAppliedFormatterTests
         Assert.Equal(
             LoggedEvent.Line(
                 $"{CombatLogMarkup.TimeTag(30)} [color=#7CB5D1]STASIS[/color] [color=#ECEFF4]Rift Hound[/color] [color=#7CB5D1]frozen[/color]",
-                isCommanderFocus: false),
+                isCommanderFocus: false,
+                CombatLogCategory.Damage),
             _formatter.Format(Applied(triggeredFreeze: true), LogUnits.Roster()));
 
     [Fact]

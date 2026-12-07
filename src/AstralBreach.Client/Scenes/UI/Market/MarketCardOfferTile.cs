@@ -22,7 +22,8 @@ internal static class MarketCardOfferTile
         col.AddChild(TopRow(offer, typeColor, rarityColor));
 
         CardArtSubject subject = offer.Face.Art;
-        Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description);
+        Texture2D cardArt = art.ResolveCardArtwork(
+            subject.Type, subject.DeployUnit, null, subject.Name, subject.Description, subject.StartingStage);
         col.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 62f, sold ? BannerBrightness.Dimmed : BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = offer.Face.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart };

@@ -40,11 +40,13 @@ internal static class RunMementoMapping
                 position.Phase,
                 new RunRoomMemento(
                     position.PendingReward,
-                    position.ActiveShop,
                     position.ActiveEventId,
                     position.LastOutcome,
                     position.PendingActTransition,
-                    position.ActiveVault,
-                    position.ActiveArmory)));
+                    new RunRoomStops(
+                        position.ActiveShop,
+                        position.ActiveVault,
+                        position.ActiveArmory,
+                        position.ActiveForge))));
     }
 }

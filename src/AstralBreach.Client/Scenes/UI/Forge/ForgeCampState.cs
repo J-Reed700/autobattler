@@ -17,11 +17,15 @@ internal sealed class ForgeCampState
     /// <exception cref="InvalidOperationException">The forge hasn't been refreshed yet.</exception>
     public ForgeCampModel Shown => _model ?? throw new InvalidOperationException("The forge hasn't been refreshed yet.");
 
-    /// <summary>Takes what a refresh shows, which drops the picks made on the last one.</summary>
+    /// <summary>Takes what a refresh shows, which drops the picks made on the last one and selects the first Ascension tribute.</summary>
     public void Refresh(ForgeCampModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
         _model = model;
         Selection.Clear();
+        if (model.Ascension is { Offers.Count: > 0 } ascension)
+        {
+            Selection.PickAscendTribute(ascension.Offers[0].Tribute);
+        }
     }
 }

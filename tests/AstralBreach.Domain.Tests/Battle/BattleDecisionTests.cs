@@ -159,7 +159,7 @@ public sealed class BattleDecisionTests
             .WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build())
             .Build();
         battle.BeginCommandPhase();
-        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9), 0, null, []);
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9), DeployedCardLoadout.Plain);
         Assert.NotNull(ally);
 
         Assert.True(battle.TryRepositionUnit(ally.Id, PlayerZoneHex));

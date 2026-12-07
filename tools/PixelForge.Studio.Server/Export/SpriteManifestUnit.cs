@@ -12,6 +12,9 @@ public sealed class SpriteManifestUnit
     /// <summary>Whether saved <c>.pfo.json</c> overrides were applied.</summary>
     public bool HasOverride { get; init; }
 
-    /// <summary>Exported PNG paths keyed by tier (<c>standard</c>, <c>elite</c>, <c>champion</c>, <c>board</c>).</summary>
+    /// <summary>Deterministic SHA-256 fingerprint of the bake inputs used for incremental skipping.</summary>
+    public string ContentHash { get; init; } = string.Empty;
+
+    /// <summary>Exported PNG paths keyed by output role (<c>standard</c>, <c>elite</c>, <c>champion</c>, <c>cutout_*</c>, <c>strip</c>).</summary>
     public Dictionary<string, string> Files { get; init; } = new(StringComparer.OrdinalIgnoreCase);
 }

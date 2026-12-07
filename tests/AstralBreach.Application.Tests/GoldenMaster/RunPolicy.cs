@@ -142,11 +142,16 @@ internal sealed class RunPolicy
 
     private string UseForge(RunSession session, RunSnapshot snapshot)
     {
-        const int forgeOptions = 3;
+        const int forgeOptions = 4;
         int option = _forgeVisits++ % forgeOptions;
         RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.Forge.Upgrade is not null);
         RunCardSnapshot? enchantable = snapshot.Inventory.Deck.FirstOrDefault(c =>
             c.Forge.CanTakeEnchantment && c.Loadout.Enchantment is null);
+
+        if (option == 3 && TryAscendAtForge(session, snapshot) is { } ascended)
+        {
+            return ascended;
+        }
 
         if (option == 1 && unupgraded is not null)
         {
@@ -165,6 +170,36 @@ internal sealed class RunPolicy
         }
 
         return Do(session.UseForgeRest(), "forge rest");
+    }
+
+    private static string? TryAscendAtForge(RunSession session, RunSnapshot snapshot)
+    {
+        if (snapshot.PhaseState.ActiveForge is not { } forge)
+        {
+            return null;
+        }
+
+        foreach (ForgeAscensionOfferSnapshot offer in forge.AscensionOffers)
+        {
+            if (offer.AscensionOptions.FirstOrDefault(static o => o.CanAscendNow) is not { } target)
+            {
+                continue;
+            }
+
+            ForgeAscensionPayment payment = offer.Sacrifices.RequiresCard
+                ? ForgeAscensionPayment.WithCard(offer.Tribute, target.EligibleSacrificeCardIds[0])
+                : offer.Sacrifices.RequiresGear
+                    ? ForgeAscensionPayment.WithGear(offer.Tribute, offer.Sacrifices.EligibleGear[0])
+                    : offer.Sacrifices.RequiresRelic
+                        ? ForgeAscensionPayment.WithRelic(offer.Tribute, offer.Sacrifices.EligibleRelics[0])
+                        : ForgeAscensionPayment.ResourceOnly(offer.Tribute);
+
+            return Do(
+                session.UseForgeAscend(target.TargetCardId, payment),
+                Describe($"forge ascend card {target.TargetCardId} via {offer.Tribute}"));
+        }
+
+        return null;
     }
 
     private string ResolveAnomaly(RunSession session, RunSnapshot snapshot)

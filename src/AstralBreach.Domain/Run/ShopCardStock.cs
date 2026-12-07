@@ -12,6 +12,7 @@ namespace AstralBreach.Domain.Run;
 internal static class ShopCardStock
 {
     private const double UpgradedPriceMarkup = 1.20;
+    private const double VeteranPriceMarkup = 1.60;
 
     /// <summary>From this act on, the shop rolls its cards' rarity at elite odds.</summary>
     private const int EliteOddsFromAct = 2;
@@ -24,10 +25,11 @@ internal static class ShopCardStock
         // The shop rolls rarity at the act's odds without moving the rare pity, which only battle rewards count towards.
         ShopCardSlot[] slots = FillSlots(shelves, picker, eliteOdds: state.ActNumber >= EliteOddsFromAct);
         double upgradeChance = CardUpgradeOdds.ForShop(state.ActNumber);
+        double veteranChance = CardStartingTierOdds.ForShop(state.ActNumber);
         ImmutableArray<ShopCardOffer>.Builder offers = ImmutableArray.CreateBuilder<ShopCardOffer>(slots.Length);
         foreach (ShopCardSlot slot in slots)
         {
-            offers.Add(Offer(offers.Count, slot, upgradeChance, rng, pricing));
+            offers.Add(Offer(offers.Count, slot, upgradeChance, veteranChance, rng, pricing));
         }
 
         return (offers.ToImmutable(), picker.History.Recording(offers.Select(static offer => offer.CardDefId)));
@@ -53,17 +55,26 @@ internal static class ShopCardStock
         return slots;
     }
 
-    private static ShopCardOffer Offer(int offerIndex, ShopCardSlot slot, double upgradeChance, DeterministicRng rng, ShopPricing pricing)
+    private static ShopCardOffer Offer(
+        int offerIndex,
+        ShopCardSlot slot,
+        double upgradeChance,
+        double veteranChance,
+        DeterministicRng rng,
+        ShopPricing pricing)
     {
         int basePrice = ShopPriceRanges.ForCard(slot.Card.Rarity).Roll(rng);
         bool upgraded = upgradeChance > 0.0 && rng.NextDouble() < upgradeChance;
-        int price = upgraded ? (int)Math.Round(basePrice * UpgradedPriceMarkup) : basePrice;
+        int startingTier = CardStartingTierOdds.RollForUnit(RunCardKinds.CanAscend(slot.Card), veteranChance, rng);
+        double markup = (upgraded ? UpgradedPriceMarkup : 1.0) * (startingTier > PromotionTiers.Base ? VeteranPriceMarkup : 1.0);
+        int price = (int)Math.Round(basePrice * markup);
         return new ShopCardOffer(
             offerIndex,
             slot.Card.Id,
             pricing.Price(price),
             IsPurchased: false,
             slot.IsExotic,
-            upgraded ? CardUpgradeLevel.Upgraded : 0);
+            upgraded ? CardUpgradeLevel.Upgraded : 0,
+            startingTier);
     }
 }

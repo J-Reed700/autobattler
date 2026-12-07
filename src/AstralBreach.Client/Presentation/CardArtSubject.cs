@@ -10,4 +10,10 @@ namespace AstralBreach.Client.Presentation;
 /// <param name="DeployUnit">The unit the card deploys, whose portrait is its art; null for a card that deploys none.</param>
 /// <param name="Name">The name the art is keyed on; null when there is none.</param>
 /// <param name="Description">The description the art is keyed on; null when there is none.</param>
-public sealed record CardArtSubject(CardType Type, UnitDefId? DeployUnit, string? Name, string? Description);
+/// <param name="StartingStage">The promotion stage whose portrait to show for a Unit card (defaults to Base).</param>
+public sealed record CardArtSubject(
+    CardType Type,
+    UnitDefId? DeployUnit,
+    string? Name,
+    string? Description,
+    PromotionStage StartingStage = PromotionStage.Base);

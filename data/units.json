@@ -135,7 +135,7 @@
     "activeAbility": {
       "id": "ab_aegis_bastion",
       "name": "Hardlight Bastion",
-      "description": "Fortify self with 30 Shield and discharge a 14 Flux shockwave at adjacent enemies.",
+      "description": "Fortify self with 24 Shield and discharge a 14 Flux shockwave at adjacent enemies.",
       "effects": [
         {
           "kind": "targeted",
@@ -147,7 +147,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 30,
+                "base": 24,
                 "fluxRatio": 0.5
               }
             }
@@ -199,7 +199,7 @@
       "flux": 18,
       "haste": 0.9,
       "armor": 1,
-      "maxMana": 60,
+      "maxMana": 65,
       "manaRegen": 6.0,
       "critChance": 0.05,
       "critMultiplier": 1.5,
@@ -210,7 +210,7 @@
     "activeAbility": {
       "id": "ab_flux_discharge",
       "name": "Capacitor Surge",
-      "description": "Recharge adjacent allies with 25 Mana and shock the target for 6 Flux damage with Overload.",
+      "description": "Recharge adjacent allies with 20 Mana and shock the target for 6 Flux damage with Overload.",
       "effects": [
         {
           "kind": "targeted",
@@ -227,7 +227,7 @@
           "actions": [
             {
               "kind": "grantMana",
-              "mana": 25
+              "mana": 20
             }
           ]
         },
@@ -10012,7 +10012,7 @@
     "activeAbility": {
       "id": "ab_boss_malakor_soul_harvest",
       "name": "Soul Harvest",
-      "description": "Strikes the lowest-health enemy for 16 (+50% Flux) Flux damage and 2 Blight, lashes the most Blighted foe for 10 (+35% Flux) Flux damage and 1 Blight, and heals Malakor for 18 (+40% Flux).",
+      "description": "Shatters the lowest-health enemy's Shield, strikes them for 16 (+50% Flux) Flux damage and 2 Blight, lashes the most Blighted foe for 10 (+35% Flux) Flux damage and 1 Blight, and heals Malakor for 18 (+40% Flux).",
       "effects": [
         {
           "kind": "targeted",
@@ -10021,6 +10021,9 @@
             "side": "Enemies"
           },
           "actions": [
+            {
+              "kind": "stripShield"
+            },
             {
               "kind": "damage",
               "damageType": "Flux",
@@ -10338,7 +10341,7 @@
     "activeAbility": {
       "id": "ab_boss_charybdis_crushing_maelstrom",
       "name": "Crushing Maelstrom",
-      "description": "Drags the furthest enemy 2 hexes and all foes 1 hex toward Charybdis, then cleaves every enemy within 2 hexes for 18 (+35% Flux) Kinetic damage and 2 Rift Bleed.",
+      "description": "Drags the furthest enemy 2 hexes, shatters their Shield, pulls all foes 1 hex toward Charybdis, then cleaves every enemy within 2 hexes for 18 (+35% Flux) Kinetic damage and 2 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -10354,6 +10357,9 @@
                 ]
               },
               "distance": 2
+            },
+            {
+              "kind": "stripShield"
             }
           ]
         },

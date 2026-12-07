@@ -266,12 +266,16 @@ export interface PartSummary {
 export interface GodotExportRequest {
   unitId?: string;
   onlyOverridden?: boolean;
+  force?: boolean;
 }
 
 export interface GodotExportResponse {
   exportDir: string;
   manifestPath: string;
   exportedUnits: number;
+  bakedUnits: number;
+  cachedUnits: number;
+  elapsedMs: number;
   files: string[];
 }
 

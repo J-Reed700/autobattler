@@ -19,8 +19,8 @@ public sealed class CombatLogFormattersTests
         Assert.Equal<string>(
             [
                 nameof(AbilityCastEvent), nameof(AttackExecutedEvent), nameof(BossPhaseShiftedEvent), nameof(CommanderDamagedEvent),
-                nameof(DamageDealtEvent), nameof(PulseStartedEvent), nameof(StatusAppliedEvent), nameof(UnitDeployedEvent),
-                nameof(UnitDiedEvent), nameof(UnitPromotedEvent)
+                nameof(DamageDealtEvent), nameof(HealAppliedEvent), nameof(PulseStartedEvent), nameof(ShieldGainedEvent),
+                nameof(StatusAppliedEvent), nameof(UnitDeployedEvent), nameof(UnitDiedEvent), nameof(UnitPromotedEvent)
             ],
             written);
     }
@@ -35,11 +35,13 @@ public sealed class CombatLogFormattersTests
 
     [Fact]
     public void ShowsNothingForAnEventWithNoFormatter() =>
-        Assert.Same(LoggedEvent.Nothing, _formatters.Format(new HealAppliedEvent(40, null, LogUnits.Railgunner.Id, 4), _names));
+        Assert.Same(LoggedEvent.Nothing, _formatters.Format(new ManaChangedEvent(40, null, LogUnits.Railgunner.Id, 10, 20), _names));
 
     [Fact]
     public void ALineIsAnEntryAndNothingElse() =>
-        Assert.Equal(new LoggedEvent(new CombatLogEntry("line", IsCommanderFocus: true), null, null, null), LoggedEvent.Line("line", isCommanderFocus: true));
+        Assert.Equal(
+            new LoggedEvent(new CombatLogEntry("line", IsCommanderFocus: true, CombatLogCategory.System), null, null, null),
+            LoggedEvent.Line("line", isCommanderFocus: true, CombatLogCategory.System));
 
     [Fact]
     public void AnEventNamingAUnitTheLogNeverSawIsRefused()

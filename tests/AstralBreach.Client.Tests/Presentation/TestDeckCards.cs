@@ -28,9 +28,10 @@ internal static class TestDeckCards
             new CardPlay(CardType.Order, CardTargetRule.None)),
         IsHero: false,
         cost,
-        new RunCardForgeSnapshot(upgraded is null ? null : new CardUpgradeSnapshot(UpgradedLevel, upgraded), CanTakeEnchantment: false),
+        new RunCardForgeSnapshot(upgraded is null ? null : new CardUpgradeSnapshot(UpgradedLevel, upgraded), CanTakeEnchantment: false, CanAscend: false),
         new RunCardLoadoutSnapshot(
             UpgradeLevel: upgraded is null ? UpgradedLevel : 0,
+            StartingTier: PromotionTiers.Base,
             Enchantment: null,
             new RunCardGearSnapshot(CanCarryItems: false, EquippedItemIds: [])));
 }

@@ -122,7 +122,7 @@ public sealed class TierAscensionTests
     public void PromoteToTier3SetsApexAbilityMultiplierAndScalesActiveAbilityDamage()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit caster = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(60), 0, null, [])!;
+        Unit caster = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(60), DeployedCardLoadout.Plain)!;
         Unit enemy = battle.GetUnit(battle.Grid.GetOccupant(HexCoord.FromOffset(6, 3))!.Value)!;
 
         Assert.Equal(1.0, caster.ApexAbilityMultiplier, precision: 6);
@@ -158,7 +158,7 @@ public sealed class TierAscensionTests
     public void AttachingArmamentImmediatelyRaisesUnitStatsThornsAndShield()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit target = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(70), 0, null, [])!;
+        Unit target = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(70), DeployedCardLoadout.Plain)!;
 
         int baseAtk = target.Stats.Offense.Attack;
         int baseArmor = target.Stats.Armor;
@@ -183,7 +183,7 @@ public sealed class TierAscensionTests
     }
 
     private static Unit DeployBulwark(BattleAggregate battle) =>
-        battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(50), 0, null, [])!;
+        battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(50), DeployedCardLoadout.Plain)!;
 
     private static Unit Promoted(int id, MovementArchetype archetype, UnitStats? stats = null)
     {

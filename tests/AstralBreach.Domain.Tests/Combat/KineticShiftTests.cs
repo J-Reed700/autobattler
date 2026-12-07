@@ -33,7 +33,7 @@ public sealed class KineticShiftTests
 
         HexCoord commanderStart = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
         HexCoord allyStart = HexCoord.FromOffset(2, 2);
-        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, allyStart, new CardInstanceId(99), 0, null, [])!;
+        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, allyStart, new CardInstanceId(99), DeployedCardLoadout.Plain)!;
 
         int commanderAtkBefore = battle.PlayerCommander.Stats.Offense.Attack;
         int allyAtkBefore = ally.Stats.Offense.Attack;
@@ -107,8 +107,8 @@ public sealed class KineticShiftTests
         battle.BeginCommandPhase();
 
         // Deploy 2 unique Kinetic units -> activates Kinetic Tier 1 (+6 Shield, +1 ATK per shift, capped per pulse).
-        Unit kineticA = battle.TryDeployUnitFromCard(AllyKineticADefId, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(10), 0, null, [])!;
-        _ = battle.TryDeployUnitFromCard(AllyKineticBDefId, Faction.Player, HexCoord.FromOffset(1, 4), new CardInstanceId(11), 0, null, [])!;
+        Unit kineticA = battle.TryDeployUnitFromCard(AllyKineticADefId, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(10), DeployedCardLoadout.Plain)!;
+        _ = battle.TryDeployUnitFromCard(AllyKineticBDefId, Faction.Player, HexCoord.FromOffset(1, 4), new CardInstanceId(11), DeployedCardLoadout.Plain)!;
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 

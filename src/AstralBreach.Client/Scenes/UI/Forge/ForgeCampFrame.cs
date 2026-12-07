@@ -22,10 +22,10 @@ internal sealed class ForgeCampFrame
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
-        bodyMargin.AddThemeConstantOverride("margin_left", 24);
-        bodyMargin.AddThemeConstantOverride("margin_right", 24);
-        bodyMargin.AddThemeConstantOverride("margin_top", 16);
-        bodyMargin.AddThemeConstantOverride("margin_bottom", 20);
+        bodyMargin.AddThemeConstantOverride("margin_left", 20);
+        bodyMargin.AddThemeConstantOverride("margin_right", 20);
+        bodyMargin.AddThemeConstantOverride("margin_top", 12);
+        bodyMargin.AddThemeConstantOverride("margin_bottom", 16);
         shellCol.AddChild(bodyMargin);
 
         var rootCol = new VBoxContainer
@@ -33,7 +33,7 @@ internal sealed class ForgeCampFrame
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
-        rootCol.AddThemeConstantOverride("separation", 14);
+        rootCol.AddThemeConstantOverride("separation", 12);
         bodyMargin.AddChild(rootCol);
 
         RestTab = AddTabs(rootCol, tabs);
@@ -46,7 +46,7 @@ internal sealed class ForgeCampFrame
     /// <summary>The stack the tabs' pages are built into, one over another.</summary>
     public Control Workspace { get; }
 
-    // Sleek 3-Segment Horizontal Tab Bar
+    // Sleek 4-Segment Horizontal Tab Bar
     private static Button AddTabs(VBoxContainer rootCol, SegmentedTabs<ForgeTab> tabs)
     {
         var tabRow = new HBoxContainer();
@@ -56,6 +56,7 @@ internal sealed class ForgeCampFrame
         Button restTab = AddTab(tabRow, tabs, ForgeTab.Rest, "REPAIR HULL", tooltip: string.Empty);
         AddTab(tabRow, tabs, ForgeTab.Upgrade, "UPGRADE SCHEMATIC", "Upgrade one unupgraded schematic");
         AddTab(tabRow, tabs, ForgeTab.Enchant, "ENCHANT CHASSIS", "Bind a Forge Enchantment to a Unit/Banner");
+        AddTab(tabRow, tabs, ForgeTab.Ascend, ForgeAscensionText.AscendTabLabel, ForgeAscensionText.AscendTabTooltip);
         return restTab;
     }
 
@@ -78,16 +79,19 @@ internal sealed class ForgeCampFrame
         workspacePanel.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 3));
         rootCol.AddChild(workspacePanel);
 
-        var wsMargin = new MarginContainer();
-        wsMargin.AddThemeConstantOverride("margin_left", 22);
-        wsMargin.AddThemeConstantOverride("margin_right", 22);
-        wsMargin.AddThemeConstantOverride("margin_top", 20);
-        wsMargin.AddThemeConstantOverride("margin_bottom", 20);
+        var wsMargin = new MarginContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill
+        };
+        wsMargin.AddThemeConstantOverride("margin_left", 16);
+        wsMargin.AddThemeConstantOverride("margin_right", 16);
+        wsMargin.AddThemeConstantOverride("margin_top", 14);
+        wsMargin.AddThemeConstantOverride("margin_bottom", 14);
         workspacePanel.AddChild(wsMargin);
 
         var wsStack = new Control
         {
-            CustomMinimumSize = new Vector2(0f, 340f),
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };

@@ -14,7 +14,8 @@ internal sealed class CommanderDamagedFormatter : CombatLogFormatter<CommanderDa
         string summary = $"{CombatLogMarkup.Stamp(ev.Tick)} {commanderName} took {ev.HpDamage} HP damage (Remaining HP: {ev.RemainingHp})";
         var entry = new CombatLogEntry(
             $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]CMD -{ev.HpDamage} HP[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(commanderName)}[/color] [color={CombatLogInk.Secondary}]({ev.RemainingHp} left)[/color]",
-            IsCommanderFocus: true);
+            IsCommanderFocus: true,
+            CombatLogCategory.Damage);
         KillingBlow? killingBlow = ev.RemainingHp <= 0 ? new KillingBlow(summary, ReplacesEarlier: false) : null;
         return new LoggedEvent(entry, summary, killingBlow, Sighting: null);
     }

@@ -13,6 +13,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 internal sealed class RoomEntrance : IRoomEntrance
 {
     private const ulong Seed = 7;
+    private const ulong BossWalkSeed = 15;
     private const int MaxNodes = 24;
     private static readonly CommanderDefId Commander = new("vaelis");
 
@@ -36,8 +37,9 @@ internal sealed class RoomEntrance : IRoomEntrance
         // and the golden can't touch the player's profile through it.
         MetaProgression meta = MetaProgression.Unsaved(catalog);
         GoldenRunStore slot = GoldenRunStore.Empty();
+        ulong walkSeed = room == MapNodeType.Boss ? BossWalkSeed : Seed;
         RunSession run = RunSession.StartNewRun(
-            new NewRunRequest(Commander, BattleModeKind.TacticalClash, Seed, BreachDepth: 0), catalog, new BattleFactory(catalog), slot.Store);
+            new NewRunRequest(Commander, BattleModeKind.TacticalClash, walkSeed, BreachDepth: 0), catalog, new BattleFactory(catalog), slot.Store);
         for (int nodes = 0; nodes < MaxNodes; nodes++)
         {
             MapNodeId next = RoomRoute.Next(run.GetSnapshot().Map, room);
@@ -48,10 +50,32 @@ internal sealed class RoomEntrance : IRoomEntrance
                 return new RoomEntrance(catalog, meta, slot.Latest);
             }
 
-            RoomPassage.Through(run, meta);
+            if (room == MapNodeType.Boss)
+            {
+                PassTowardBoss(run, meta);
+            }
+            else
+            {
+                RoomPassage.Through(run, meta);
+            }
         }
 
         throw new InvalidOperationException($"The golden run met no {room} in {MaxNodes} nodes.");
+    }
+
+    // Walking all the way to the act boss drafts battle spoils and equips found gear so the run enters the boss armed.
+    private static void PassTowardBoss(RunSession run, MetaProgression meta)
+    {
+        if (run.GetSnapshot().Phase == RunPhase.InBattle)
+        {
+            RoomBattle.Fight(run, meta);
+            RoomPassage.ClaimAllSpoils(run);
+            RoomPassage.EquipStashGear(run);
+        }
+        else
+        {
+            RoomPassage.Through(run, meta);
+        }
     }
 
     /// <summary>

@@ -124,6 +124,7 @@ public sealed class BattleFactory
                 _catalog.GetCard(card.CardId),
                 card.UpgradeLevel,
                 card.EnchantmentId.HasValue ? _catalog.GetEnchantment(card.EnchantmentId.Value) : null,
-                ResolveItems(card.EquippedItemIds)))
+                ResolveItems(card.EquippedItemIds),
+                card.StartingTier))
             .ToList();
 }

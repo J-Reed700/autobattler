@@ -37,12 +37,13 @@ internal static class BattleSpoils
             content.CardPool,
             new RewardCardDraw(CardChoiceCount, EliteOdds: elite, HeroicFirst: apex, TracksPity: true));
         ImmutableArray<int> upgradeLevels = UpgradeLevels(cards.Cards.Length, SectorModifierRules.For(node.Modifier), stepped.ActNumber, rng);
+        ImmutableArray<int> startingTiers = StartingTiers(cards.Cards, stepped.ActNumber, rng);
         RelicDefId? relic = elite ? EliteRelic(stepped, content, rng, apex) : null;
         ItemDefId? item = ItemDrop(stepped, content, node, rng);
         CosmeticDefId? cosmetic = elite ? EliteTrophy(stepped, content, rng, apex, ownedCosmeticIds) : null;
         var reward = new BattleRewardState(
             SalvageReward: salvage,
-            CardDraft: new CardDraft([.. cards.Cards.Select(static card => card.Id)], upgradeLevels, Claimed: false),
+            CardDraft: new CardDraft([.. cards.Cards.Select(static card => card.Id)], upgradeLevels, startingTiers, Claimed: false),
             MajorSpoils: new MajorSpoils(relic, RelicClaimed: false, item, ItemClaimed: false, AllowBoth: apex),
             CosmeticReward: cosmetic);
         return (stepped with { Offers = cards.History }).In(new RewardRoom(reward));
@@ -60,6 +61,18 @@ internal static class BattleSpoils
         }
 
         return levels.MoveToImmutable();
+    }
+
+    private static ImmutableArray<int> StartingTiers(ImmutableArray<CardDefinition> cards, int actNumber, DeterministicRng rng)
+    {
+        double veteranChance = CardStartingTierOdds.ForReward(actNumber);
+        ImmutableArray<int>.Builder tiers = ImmutableArray.CreateBuilder<int>(cards.Length);
+        foreach (CardDefinition card in cards)
+        {
+            tiers.Add(CardStartingTierOdds.RollForUnit(RunCardKinds.CanAscend(card), veteranChance, rng));
+        }
+
+        return tiers.MoveToImmutable();
     }
 
     private static RelicDefId? EliteRelic(RunState state, RunContent content, DeterministicRng rng, bool apex)

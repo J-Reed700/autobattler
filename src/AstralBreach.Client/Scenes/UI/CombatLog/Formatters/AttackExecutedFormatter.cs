@@ -19,6 +19,7 @@ internal sealed class AttackExecutedFormatter : CombatLogFormatter<AttackExecute
         string target = names.NameOf(ev.TargetId);
         return LoggedEvent.Line(
             $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.BrassBright}]CRIT[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(attacker)}[/color] [color={CombatLogInk.Dim}]→[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(target)}[/color] [color={CombatLogInk.BrassBright}]({ev.Damage})[/color]",
-            isCommanderFocus: names.IsCommander(ev.TargetId));
+            isCommanderFocus: names.IsCommander(ev.TargetId),
+            CombatLogCategory.Damage);
     }
 }

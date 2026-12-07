@@ -58,7 +58,7 @@ public sealed class RunRestoreRulesTests
             RerollPrice = ShopPricing.MinimumPrice
         })),
         ("reward of no Salvage", static () => RestoreFixture.AtReward(static reward => reward with { SalvageReward = 0 })),
-        ("vault of no Salvage", static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = 0 } })),
+        ("vault of no Salvage", static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { SalvageOffer = 0 } } })),
         ("transition awarding nothing", static () => RestoreFixture.AtTransition(static transition => transition with
         {
             Awards = transition.Awards with { SalvageAwarded = 0, HpRestored = 0, MaxHpBonus = 0 }

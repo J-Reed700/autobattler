@@ -4,166 +4,201 @@ using PixelForge.Palette;
 using PixelForge.Sdf;
 using PixelForge.Shading;
 using static Kit;
+using static MutedStyles;
 
 /// <summary>
-/// Rift Phantom (<c>enemy_rift_phantom</c>): a hovering legless Reaper void-shroud wraith assassin on <c>Ual</c>.
-/// Wrapped in a sleek tapered deep-plum spectral shroud hovering cleanly above the ground with a deep cowl and
-/// burning magenta-crimson rift eyes, wielding twin glowing rift-bleed curved energy blades in a wide predatory
-/// guard. Elite adds void-steel chest plating, flared spectral wing-pauldrons, wider shroud skirts, and longer
-/// blades; Champion unleashes a towering horned crown, sweeping spectral cloak, and blazing rift fins.
+/// Rift Phantom (<c>enemy_rift_phantom</c>): a sinister hovering Void/Rift Spectre in a deep hooded obsidian cowl
+/// with burning magenta eyes, an external pale rib-plate torso over a glowing rift-tear core, tattered hovering
+/// shadow-shroud tails over a glowing vortex base ring, and twin curved rift blades gripped cleanly in contrasting
+/// gauntleted hands. Standard levitates in a sleek hooded shadow cowl and tattered cloak with twin rift daggers;
+/// Elite adds graceful curved spectral horns, a single razor-thin glowing magenta eclipse ring framing the cowl, and
+/// longer blazing rift blades; Champion rises into the Abyssal Rift Sovereign with taller curved horns, a sweeping
+/// magenta-trimmed tattered cloak, twin blazing rift-scimitars, and a pure double-concentric magenta portal ring.
 /// </summary>
 public static partial class Designs
 {
-    /// <summary>Builds the hovering Reaper enemy Rift Phantom across its tier progression.</summary>
     private static UnitBuild EnemyRiftPhantom(Tier tier)
     {
-        bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
-        float girth = elite ? 1.10f : 1f;
-        var u = new UnitBuild(Ual, UnitFaction.Void)
+        bool elite = tier >= Tier.Elite, king = tier == Tier.Champion;
+        var u = EnemyRiftPalette(new UnitBuild(Ual, UnitFaction.Void)
             .Standing("Idle_Loop", 0.3f)
             .Body(["head", "thigh.L", "thigh.R", "shin.L", "shin.R", "foot.L", "foot.R", "toe.L", "toe.R"],
                 ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Abyss))
-            .Paint(MaterialSlot.Armor, "forearm.L", "forearm.R")
-            .Paint(MaterialSlot.Hide, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(0.92f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(0.90f * girth, 1.06f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.06f, 1.06f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Tilt("spine.001", 8f).Tilt("spine.002", 8f).Tilt("spine.003", 6f)
-            .Style(MaterialSlot.Cloth, TwoTone.Of("#2c183c", 0.10f, 0.05f))
-            .Style(MaterialSlot.Hide, SurfaceStyle.Matte(Rgb.FromHex("#1a1026")))
-            .Style(MaterialSlot.Armor, TwoTone.Of("#4c3266", 0.09f, 0.05f))
-            .Style(MaterialSlot.Plate, TwoTone.Of("#a894c8", 0.08f, 0.04f))
-            .Style(MaterialSlot.Trim, TwoTone.Of("#c26ad8", 0.08f, 0.05f))
-            .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0a0612")))
-            .Glow(Rgb.FromHex("#ff3a8a"))
-            .Style(MaterialSlot.Energy, MutedStyles.Capped("#ff3a8a"))
-            .Backdropped(Rgb.FromHex("#1c0a24"))
-            .Lifted(0.22f)
-            .Scaled(1.04f * tier.Size());
-
-        TokenStance.Square(u, knees: 14f, headOn: true);
+            .Paint(MaterialSlot.Abyss, "neck")
+            .Paint(MaterialSlot.Armor, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(king ? 1.10f : elite ? 1.06f : 1.00f, 1.05f, "spine.001")
+            .Bones(king ? 1.16f : elite ? 1.10f : 1.04f, 1.07f, "spine.002", "spine.003")
+            .Bones(1.02f, 1.04f, "shoulder.L", "shoulder.R")
+            .Bones(1.06f, 1.05f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.22f, 1.22f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Scaled(1.10f * tier.Size()));
         ChestSquare.Level(u);
-        PoseRiftPhantom(u);
-        AttachPhantomCowlAndCore(u, elite, champion);
-        AttachPhantomShroud(u, elite, champion);
-        AttachPhantomBlades(u, elite, champion);
+        TokenStance.Square(u, headOn: true);
+        u.Lifted(u.Lift + 0.24f);
+        EnemyRiftPose(u);
+        EnemyRiftCowlAndPortal(u, elite, king);
+        EnemyRiftRibs(u);
+        EnemyRiftShoulders(u, elite, king);
+        EnemyRiftShroud(u, elite, king);
+        EnemyRiftBlades(u, tier);
         return u;
     }
 
-    /// <summary>Poses both arms wide and forward in a fierce dual-blade stalker guard.</summary>
-    private static void PoseRiftPhantom(UnitBuild u)
+    private static UnitBuild EnemyRiftPalette(UnitBuild u) => u
+        .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#221232")))
+        .Style(MaterialSlot.Hide, SurfaceStyle.Matte(Rgb.FromHex("#381c52")))
+        .Style(MaterialSlot.Armor, Dulled("#50346e", 0.12f))
+        .Style(MaterialSlot.Plate, Dulled("#c0acd8", 0.14f))
+        .Style(MaterialSlot.Trim, Dulled("#d45ce0", 0.12f))
+        .Style(MaterialSlot.Gunmetal, Dulled("#2a2038", 0.10f))
+        .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#090510")))
+        .Style(MaterialSlot.Energy, Capped("#ff2a94"))
+        .Glow(Rgb.FromHex("#ff2a94"))
+        .Backdropped(Rgb.FromHex("#180822"));
+
+    private static void EnemyRiftPose(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) * 0.5f;
         foreach (float side in new[] { 1f, -1f })
         {
             string arm = side > 0f ? ".L" : ".R";
-            Vector3 shoulder = Limbs.Head(u, "upper_arm" + arm);
-            float rise = ScreenPlane.Lift(u, shoulder - chest) - (side > 0f ? 0.26f : 0.34f);
-            Vector3 fist = shoulder + ScreenPlane.Mirrored(u, side, 0.36f, rise)
-                + (ScreenPlane.Toward(u) * 0.22f);
-            Limbs.Reach(u, arm, fist, ScreenPlane.Mirrored(u, side, 0.58f, -0.34f));
+            Vector3 sh = Limbs.Head(u, "upper_arm" + arm);
+            float rise = ScreenPlane.Lift(u, sh - chest) - 0.28f;
+            Vector3 fist = sh + ScreenPlane.Mirrored(u, side, 0.34f, rise) + (ScreenPlane.Toward(u) * 0.24f);
+            Limbs.Reach(u, arm, fist, ScreenPlane.Mirrored(u, side, 0.42f, -0.66f));
         }
     }
 
-    /// <summary>Mounts the deep shadowed cowl, burning rift eyes, void cuirass, and champion crown.</summary>
-    private static void AttachPhantomCowlAndCore(UnitBuild u, bool elite, bool champion)
+    private static void EnemyRiftCowlAndPortal(UnitBuild u, bool elite, bool king)
     {
-        float eyeY = 1.675f;
         u.With(
             new DeepCowl
             {
-                Cloth = MaterialSlot.Cloth, Rim = MaterialSlot.Trim, Shadow = MaterialSlot.Abyss,
-                Band = elite ? MaterialSlot.Plate : null, Plating = champion ? MaterialSlot.Armor : null,
-                Tail = champion ? 1.55f : elite ? 1.35f : 1.15f, MantleSweep = 300f,
-                MantleWidth = elite ? 1.08f : 0.96f, ShoulderMantle = elite ? MaterialSlot.Armor : null,
+                Cloth = MaterialSlot.Cloth, Shadow = MaterialSlot.Abyss, Rim = MaterialSlot.Armor,
+                Band = elite ? MaterialSlot.Plate : MaterialSlot.Trim,
+                Plating = elite ? MaterialSlot.Armor : null,
+                Tail = king ? 1.08f : elite ? 0.92f : 0.76f,
+                MantleSweep = 160f, MantleDepth = 0.66f, MantleWidth = 0.84f,
+                ShoulderMantle = MaterialSlot.Cloth,
             },
-            Faces.EnemyRiftPhantom(new Vector3(0f, eyeY, DeepCowl.EyeDepth(0f, eyeY))),
-            new Breastplate
-            {
-                Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
-                Keel = elite ? MaterialSlot.Energy : MaterialSlot.Trim,
-                Plackart = elite ? MaterialSlot.Cloth : null, PlackartTrim = false,
-            });
-        if (champion)
-        {
-            u.With(new VoidHornCrown
-            {
-                Anchor = new Vector3(0f, 1.75f, 0f), Behind = 0.025f, Size = 1.24f,
-                Horn = MaterialSlot.Plate, Trim = MaterialSlot.Energy,
-            });
-        }
-    }
+            Faces.Executioner("#ff2a94", "#ffecf6"));
 
-    /// <summary>Builds the sleek hovering spectral shroud skirt, flanking cloak wings, and shoulder blades.</summary>
-    private static void AttachPhantomShroud(UnitBuild u, bool elite, bool champion)
-    {
-        float hem = champion ? 0.20f : elite ? 0.28f : 0.36f;
-        float rimR = champion ? 0.42f : elite ? 0.35f : 0.28f;
-        float flare = champion ? 1.66f : elite ? 1.40f : 1.15f;
-        var plan = new Vector2(1f, 0.78f);
-        u.Soft(Shell(MaterialSlot.Cloth,
-            [V(0.165f, 1.06f), V(0.19f, 0.84f), V(rimR * 0.78f, 0.58f), V(rimR, hem)],
-            0.014f, 360f, plan, 90f, 20), At(0f, 0f, -0.01f), "spine.002", "spine.001", "hips");
-        u.Soft(Shell(MaterialSlot.Trim, [V(rimR, hem - 0.01f), V(rimR - 0.008f, hem + 0.032f)],
-            0.016f, 360f, plan, 90f, 20), At(0f, 0f, -0.01f), "spine.001", "hips");
-        u.Rigid("hips", Shell(MaterialSlot.Trim,
-            [V(0.194f, 0.986f), V(0.202f, 0.998f), V(0.202f, 1.044f), V(0.194f, 1.056f)],
-            0.024f, 360f, new(1.02f, 0.92f), 90f, 22), Id);
-        u.Rigid("hips", Cyl(MaterialSlot.Energy, 0.036f, 0.018f, 10).Moved(Rot(90f)), At(0f, 1.021f, 0.188f));
+        Matrix4x4 head = ViewerFrame.On(u, "head", new Vector3(0f, 1.78f, 0f));
         if (elite)
         {
-            u.With(new Cape
-            {
-                Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Collar = false,
-                Hem = hem, Torn = false, Flare = flare, Sweep = champion ? 210f : 170f,
-                Panels = 1, HemHeight = 0.036f,
-            });
+            float s = king ? 1.32f : 1.00f;
+            Vector3[] browHorn = [new(0.078f, 0.00f, 0.01f), new(0.152f * s, 0.070f * s, 0f),
+                new(0.124f * s, 0.195f * s, -0.01f)];
+            Symmetry.Pair(u, "head", Tube(MaterialSlot.Plate, browHorn, [0.022f, 0.016f, 0.007f], 7), Id, head);
         }
-        AttachPhantomWings(u, elite, champion);
+
+        if (king) EnemyRiftPortalHalo(u);
+        else if (elite) EnemyRiftCrescentArc(u);
     }
 
-    /// <summary>Adds swept jagged shoulder-blade pauldrons and glowing back rift fins on higher tiers.</summary>
-    private static void AttachPhantomWings(UnitBuild u, bool elite, bool champion)
+    private static void EnemyRiftCrescentArc(UnitBuild u)
     {
-        Matrix4x4 sh = Symmetry.ChestFrame(u, 1.48f, -0.04f);
-        float span = elite ? 0.46f : 0.34f, drop = elite ? -0.14f : -0.10f;
-        Vector2[] wing = [V(0f, -0.08f), V(span, 0.18f), V(span * 0.88f, drop), V(0.08f, -0.16f)];
-        Symmetry.Pair(u, "spine.003", Slab(MaterialSlot.Armor, 0.036f, 0.008f, wing),
-            At(0.14f, 0.02f, 0f), sh);
-        if (elite)
+        Matrix4x4 back = ViewerFrame.On(u, "head", new Vector3(0f, 1.76f, 0f), 0.22f);
+        u.Rigid("head", Torus.Of(MaterialSlot.Energy, 0.36f, 0.017f, 32, 8).Moved(Rot(90f)), back);
+    }
+
+    private static void EnemyRiftPortalHalo(UnitBuild u)
+    {
+        Matrix4x4 halo = ViewerFrame.On(u, "head", new Vector3(0f, 1.82f, 0f), 0.24f);
+        u.Rigid("head", Torus.Of(MaterialSlot.Energy, 0.44f, 0.020f, 34, 8).Moved(Rot(90f)), halo);
+        u.Rigid("head", Torus.Of(MaterialSlot.Trim, 0.34f, 0.014f, 30, 7).Moved(Rot(90f)),
+            At(0f, 0f, 0.010f) * halo);
+    }
+
+    private static void EnemyRiftRibs(UnitBuild u)
+    {
+        Matrix4x4 chest = Symmetry.ChestFrame(u, 1.30f, 0.175f, "spine.002");
+        u.Rigid("spine.002", Box(MaterialSlot.Abyss, 0.25f, 0.30f, 0.075f, 0.02f), chest);
+        u.Rigid("spine.002", Slab(MaterialSlot.Energy, 0.056f, 0.005f,
+            [V(0f, 0.130f), V(0.050f, 0.02f), V(0f, -0.140f), V(-0.050f, 0.02f)]), At(0f, 0f, 0.026f) * chest);
+        foreach (float dy in new[] { 0.090f, 0f, -0.090f })
         {
-            Vector2[] fin = [V(0.04f, -0.02f), V(span + 0.10f, 0.28f), V(span * 0.72f, 0.04f), V(0.06f, -0.08f)];
-            Symmetry.Pair(u, "spine.003", Slab(MaterialSlot.Energy, 0.024f, 0.006f, fin),
-                At(0.14f, 0.05f, -0.03f), sh);
-        }
-        if (champion)
-        {
-            Vector2[] plume = [V(0f, 0f), V(0.56f, 0.56f), V(0.44f, 0.14f), V(0.10f, -0.06f)];
-            Symmetry.Pair(u, "spine.003", Slab(MaterialSlot.Cloth, 0.044f, 0.01f, plume),
-                At(0.12f, 0.08f, -0.10f), sh);
+            Vector3[] rib = [new(0.042f, dy + 0.01f, 0.046f), new(0.125f, dy + 0.022f, 0.032f),
+                new(0.195f, dy - 0.012f, -0.024f)];
+            Symmetry.Pair(u, "spine.002", Tube(MaterialSlot.Plate, rib, [0.017f, 0.020f, 0.013f], 7), Id, chest);
         }
     }
 
-    /// <summary>Equips twin glowing rift-bleed energy blades angled cleanly outward in both hands.</summary>
-    private static void AttachPhantomBlades(UnitBuild u, bool elite, bool champion)
+    private static void EnemyRiftShoulders(UnitBuild u, bool elite, bool king)
     {
-        float len = champion ? 0.68f : elite ? 0.56f : 0.45f;
-        float width = champion ? 0.115f : elite ? 0.100f : 0.085f;
+        u.With(new DomePauldrons
+        {
+            Seat = Seat.On("shoulder.L").Then(At(0.01f, 0.01f, 0.01f)),
+            Plate = MaterialSlot.Armor,
+            Size = king ? 0.94f : elite ? 0.86f : 0.78f,
+        });
+    }
+
+    private static void EnemyRiftShroud(UnitBuild u, bool elite, bool king)
+    {
+        float tipY = king ? 0.14f : elite ? 0.19f : 0.26f;
+        Vector2[] tail = [V(0.02f, tipY), V(0.085f, tipY + 0.18f), V(0.155f, 0.68f), V(0.168f, 0.96f), V(0.155f, 1.14f)];
+        u.Soft(Shell(MaterialSlot.Cloth, tail, 0.016f, 360f, new(1f, 0.80f), 90f, 18),
+            At(0f, 0f, -0.01f), "spine.002", "spine.001", "hips");
+        for (int k = 0; k < 7; k++)
+        {
+            float a = (20f + (k * 51.4f)) * MathF.PI / 180f;
+            float drop = (k % 2 == 0 ? 0.42f : 0.28f) * (king ? 1.22f : elite ? 1.10f : 0.96f);
+            Shape tatter = Slab(k % 2 == 0 ? MaterialSlot.Hide : MaterialSlot.Cloth, 0.020f, 0.004f,
+                V(-0.064f, 0.04f), V(0.064f, 0.04f), V(0.026f, -drop * 0.72f), V(0f, -drop), V(-0.030f, -drop * 0.66f));
+            u.Rigid("hips", tatter.Moved(Rot(0f, (MathF.PI / 2f) - a) * Rot(16f)),
+                At(0.175f * MathF.Cos(a), 0.92f, 0.140f * MathF.Sin(a)));
+        }
+        u.Rigid("hips", Shell(MaterialSlot.Armor, [V(0.176f, 0.97f), V(0.186f, 1.03f)], 0.022f, 360f,
+            new(1.02f, 0.88f), 90f, 20), Id);
+        u.Rigid("hips", Slab(MaterialSlot.Energy, 0.034f, 0.005f,
+            [V(0f, 0.055f), V(0.045f, 0f), V(0f, -0.055f), V(-0.045f, 0f)]), At(0f, 1.00f, 0.178f));
         u.With(
-            new VoidBlade
+            new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, Size = elite ? 1.08f : 1.00f, ClosedCuff = true },
+            new Cape { Cloth = MaterialSlot.Cloth, Trim = king ? MaterialSlot.Energy : MaterialSlot.Trim, Collar = false, Torn = true,
+                Hem = king ? 0.12f : elite ? 0.20f : 0.30f, Flare = king ? 2.04f : elite ? 1.58f : 1.24f,
+                Sweep = king ? 206f : elite ? 174f : 148f, BackOffset = 0.04f });
+        EnemyRiftVortexRing(u, elite, king);
+    }
+
+    private static void EnemyRiftVortexRing(UnitBuild u, bool elite, bool king)
+    {
+        Matrix4x4 frame = LimbFrame.Square(u, "hips", new Vector3(0f, 0.04f, 0f), ScreenPlane.Toward(u), Vector3.UnitY);
+        Matrix4x4 disc = Rot(-62f, 0f, 0f) * frame;
+        float r = king ? 0.31f : elite ? 0.25f : 0.20f;
+        u.Rigid("hips", Torus.Of(MaterialSlot.Energy, r, 0.024f, 26, 8).Moved(Rot(90f)), disc);
+        if (king)
+        {
+            u.Rigid("hips", Torus.Of(MaterialSlot.Energy, r * 0.64f, 0.016f, 22, 6).Moved(Rot(90f)),
+                At(0f, 0f, 0.01f) * disc);
+        }
+    }
+
+    private static void EnemyRiftBlades(UnitBuild u, Tier tier)
+    {
+        float len = tier == Tier.Champion ? 0.74f : tier == Tier.Elite ? 0.58f : 0.44f;
+        float w = tier == Tier.Champion ? 0.108f : tier == Tier.Elite ? 0.092f : 0.080f;
+        foreach (float side in new[] { 1f, -1f })
+        {
+            string hand = side > 0f ? "hand.L" : "hand.R";
+            Vector3 point = Vector3.Normalize(
+                ScreenPlane.Mirrored(u, side, 0.42f, -0.88f) + (ScreenPlane.Toward(u) * 0.20f));
+            u.With(new VoidBlade
             {
-                Hand = "hand.R", Point = new Vector3(-0.62f, -0.58f, 0.28f),
-                Face = new Vector3(0.18f, 0.25f, 1f), CurveSide = -1f,
-                Length = len, Width = width, Blade = MaterialSlot.Armor,
-                Edge = MaterialSlot.Energy, Guard = MaterialSlot.Trim, Haft = MaterialSlot.Hide,
-            },
-            new VoidBlade
-            {
-                Hand = "hand.L", Point = new Vector3(0.60f, 0.62f, 0.28f),
-                Face = new Vector3(-0.18f, 0.25f, 1f), CurveSide = 1f,
-                Length = len, Width = width, Blade = MaterialSlot.Armor,
-                Edge = MaterialSlot.Energy, Guard = MaterialSlot.Trim, Haft = MaterialSlot.Hide,
+                Hand = hand,
+                Point = point,
+                Face = ScreenPlane.Toward(u),
+                CurveSide = side,
+                Length = len,
+                Width = w,
+                Thickness = 0.020f,
+                Blade = MaterialSlot.Plate,
+                Edge = tier >= Tier.Elite ? MaterialSlot.Energy : MaterialSlot.Trim,
+                Guard = tier == Tier.Champion ? MaterialSlot.Energy : MaterialSlot.Trim,
+                Haft = MaterialSlot.Gunmetal,
             });
+        }
     }
 }
