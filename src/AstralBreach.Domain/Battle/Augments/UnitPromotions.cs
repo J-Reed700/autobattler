@@ -37,6 +37,25 @@ internal sealed class UnitPromotions(
         return true;
     }
 
+    /// <summary>
+    /// Brings a newly deployed player unit up to its card's permanent <paramref name="startingTier"/>, fitting each
+    /// unlocked promotion augment without publishing mid-battle promotion events.
+    /// </summary>
+    public void PromoteToStartingTier(Unit unit, int startingTier)
+    {
+        ArgumentNullException.ThrowIfNull(unit);
+        if (!PromotionTiers.IsDeckStartingTier(startingTier))
+        {
+            throw new ArgumentOutOfRangeException(nameof(startingTier), startingTier, "A deck card's starting tier is 1 to 3.");
+        }
+
+        for (int tier = PromotionTiers.Base; tier < startingTier; tier++)
+        {
+            unit.Promote();
+            UnlockTier(unit);
+        }
+    }
+
     private void UnlockTier(Unit unit)
     {
         switch (unit.Stage)

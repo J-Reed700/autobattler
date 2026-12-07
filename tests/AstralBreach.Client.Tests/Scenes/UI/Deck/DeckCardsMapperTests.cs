@@ -73,6 +73,7 @@ public sealed class DeckCardsMapperTests
                 Banner: null,
                 new DeckUnitInsetModel(
                     deployed,
+                    PromotionStage.Base,
                     new DeckUnitStatsModel(
                         $"HP {stats.MaxHp}  ·  ATK {stats.Offense.Attack}",
                         $"FLX {stats.Offense.Flux}  ·  ARM {stats.Armor}  ·  RNG {stats.Range}"))),

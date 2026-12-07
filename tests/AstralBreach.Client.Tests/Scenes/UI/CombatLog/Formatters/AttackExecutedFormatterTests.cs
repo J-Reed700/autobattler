@@ -18,7 +18,8 @@ public sealed class AttackExecutedFormatterTests
         Assert.Equal(
             LoggedEvent.Line(
                 $"{CombatLogMarkup.TimeTag(20)} [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Astral Railgunner[/color] [color=#636E80]→[/color] [color=#ECEFF4]Rift Hound[/color] [color=#E6BE78](14)[/color]",
-                isCommanderFocus: false),
+                isCommanderFocus: false,
+                CombatLogCategory.Damage),
             _formatter.Format(Attack(LogUnits.Railgunner, LogUnits.Hound, isCritical: true), _names));
 
     [Fact]

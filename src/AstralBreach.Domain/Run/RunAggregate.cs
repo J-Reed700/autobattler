@@ -46,6 +46,7 @@ public sealed class RunAggregate
     public AnomalyEventDefId? ActiveEventId => _state.Position.ActiveEventId;
     public VaultCacheState? ActiveVault => _state.Position.ActiveVault;
     public ArmoryRelayState? ActiveArmory => _state.Position.ActiveArmory;
+    public ForgeCampState? ActiveForge => _state.Position.ActiveForge;
     public RoomOutcome? LastOutcome => _state.Position.LastOutcome;
     public ActTransitionState? PendingActTransition => _state.Position.PendingActTransition;
     public CosmeticDefId? VictoryCosmeticReward => _state.Position.VictoryCosmeticReward;
@@ -181,6 +182,9 @@ public sealed class RunAggregate
 
     public RunOperationError UseForgeEnchant(RunCardId runCardId, EnchantmentDefId enchantmentId) =>
         Apply(ForgeActions.Enchant(_state, _content, runCardId, enchantmentId));
+
+    public RunOperationError UseForgeAscend(RunCardId runCardId, ForgeAscensionPayment payment) =>
+        Apply(ForgeActions.Ascend(_state, _content, runCardId, payment));
 
     public RunOperationError BuyShopCard(int offerIndex) => Apply(ShopTransactions.BuyCard(_state, _content, offerIndex));
 

@@ -56,7 +56,7 @@ public sealed class DarkPactTests
             .WithStatusHandlers([new OverloadHandler()])
             .Build();
         HexCoord adjacentHex = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value.GetNeighbors().First(battle.Grid.IsInBounds);
-        Unit ally = battle.TryDeployUnitFromCard(allyId, Faction.Player, adjacentHex, new CardInstanceId(99), 0, null, [])!;
+        Unit ally = battle.TryDeployUnitFromCard(allyId, Faction.Player, adjacentHex, new CardInstanceId(99), DeployedCardLoadout.Plain)!;
         int allyHpBefore = ally.CurrentHp;
         battle.ApplyStatus(null, battle.PlayerCommanderId, StatusType.Overload, 2);
 

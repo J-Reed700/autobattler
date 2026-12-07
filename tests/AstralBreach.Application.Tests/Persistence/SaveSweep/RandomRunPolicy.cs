@@ -121,6 +121,26 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
         EnchantmentDefId enchantment = Pick(session.Catalog.Enchantments.Keys.OrderBy(static id => id.Value, StringComparer.Ordinal).ToList());
         Offer($"forge upgrade card {runCardId}", () => session.UseForgeUpgrade(runCardId));
         Offer($"forge enchant card {runCardId} with {enchantment}", () => session.UseForgeEnchant(runCardId, enchantment));
+        if (snapshot.PhaseState.ActiveForge is { } forge)
+        {
+            foreach (ForgeAscensionOfferSnapshot offer in forge.AscensionOffers)
+            {
+                if (offer.AscensionOptions.FirstOrDefault(static o => o.CanAscendNow) is not { } target)
+                {
+                    continue;
+                }
+
+                ForgeAscensionPayment payment = offer.Sacrifices.RequiresCard
+                    ? ForgeAscensionPayment.WithCard(offer.Tribute, target.EligibleSacrificeCardIds[0])
+                    : offer.Sacrifices.RequiresGear
+                        ? ForgeAscensionPayment.WithGear(offer.Tribute, offer.Sacrifices.EligibleGear[0])
+                        : offer.Sacrifices.RequiresRelic
+                            ? ForgeAscensionPayment.WithRelic(offer.Tribute, offer.Sacrifices.EligibleRelics[0])
+                            : ForgeAscensionPayment.ResourceOnly(offer.Tribute);
+                Offer($"forge ascend card {target.TargetCardId} via {offer.Tribute}", () => session.UseForgeAscend(target.TargetCardId, payment));
+            }
+        }
+
         OfferLast("forge rest", session.UseForgeRest);
     }
 

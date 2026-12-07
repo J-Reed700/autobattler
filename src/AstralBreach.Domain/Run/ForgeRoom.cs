@@ -2,10 +2,8 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
 
-/// <summary>At the forge, choosing one service: rest, upgrade or enchant.</summary>
-internal sealed record ForgeRoom : RunRoom
+/// <summary>At the forge, choosing one service: rest, upgrade, enchant, or permanently ascend a unit.</summary>
+internal sealed record ForgeRoom(ForgeCampState Forge) : RunRoom
 {
-    public static ForgeRoom Entered { get; } = new();
-
     public override RunPhase Phase => RunPhase.ForgeCamp;
 }

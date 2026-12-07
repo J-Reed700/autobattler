@@ -32,6 +32,8 @@ internal sealed class UnitSpawner(
             return null;
         }
 
+        PromoteToStartingTier(unit, arrival.StartingTier);
+
         foreach (TriggerDefinition carried in arrival.Definition.Kit.InnateTriggers.Concat(arrival.DoctrineTriggers))
         {
             triggers.Register(carried, unit.Id, arrival.Faction);
@@ -69,5 +71,18 @@ internal sealed class UnitSpawner(
         }
 
         synergies.Recount(unit.Faction);
+    }
+
+    private static void PromoteToStartingTier(Unit unit, int startingTier)
+    {
+        if (startingTier < PromotionTiers.Base)
+        {
+            throw new ArgumentOutOfRangeException(nameof(startingTier), startingTier, "A unit's starting tier cannot be below 1.");
+        }
+
+        for (int tier = PromotionTiers.Base; tier < startingTier; tier++)
+        {
+            unit.Promote();
+        }
     }
 }

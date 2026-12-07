@@ -18,6 +18,21 @@ public static class PromotionTiers
     /// </summary>
     public const int PastApex = 4;
 
+    /// <summary>Whether a deck card can permanently carry <paramref name="tier"/>: Base (1), Veteran (2) or Apex (3).</summary>
+    public static bool IsDeckStartingTier(int tier) => tier is >= Base and <= Apex;
+
+    /// <summary>Whether a deck unit card at <paramref name="tier"/> can still ascend to a higher starting tier.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is not a valid deck starting tier.</exception>
+    public static bool CanAscendFrom(int tier)
+    {
+        if (!IsDeckStartingTier(tier))
+        {
+            throw new ArgumentOutOfRangeException(nameof(tier), tier, $"A deck unit's starting tier is {Base} to {Apex}.");
+        }
+
+        return tier < Apex;
+    }
+
     /// <summary>The stage a unit of <paramref name="tier"/> stands at.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is below the base tier.</exception>
     public static PromotionStage StageOf(int tier) => tier switch

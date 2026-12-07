@@ -124,7 +124,8 @@ public sealed class CardPlayService : ICardPlayService
 
         SpendCardCosts(battle, card);
 
-        Unit deployed = battle.TryDeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, card.UpgradeLevel, card.Enchantment, card.EquippedItems)
+        var loadout = new DeployedCardLoadout(card.UpgradeLevel, card.StartingTier, card.Enchantment, card.EquippedItems);
+        Unit deployed = battle.TryDeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, loadout)
             ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy onto {hex}, which the board then refused.");
 
         battle.PlayableDeck.MoveFromHandToDeployed(card.Id, deployed.Id);

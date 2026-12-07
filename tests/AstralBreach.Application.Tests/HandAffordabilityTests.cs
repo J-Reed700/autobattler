@@ -87,7 +87,7 @@ public sealed class HandAffordabilityTests
         [
             BattleDeckCard.Unmodified(BastionProtocolId),
             BattleDeckCard.Unmodified(BastionProtocolId),
-            new BattleDeckCard(BastionProtocolId, UpgradeLevel: 1, EnchantmentId: null, EquippedItemIds: [])
+            new BattleDeckCard(BastionProtocolId, UpgradeLevel: 1, PromotionTiers.Base, EnchantmentId: null, EquippedItemIds: [])
         ]);
 
         // An X-cost card spends all the whole Energy, so this leaves none, and a few ticks regenerate a fraction of one.

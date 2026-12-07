@@ -51,7 +51,7 @@ internal static class DeckCardArt
 
         unitRow.AddChild(new TextureRect
         {
-            Texture = library.GetUnitPortrait(unit.Unit),
+            Texture = library.GetUnitPortrait(unit.Unit, unit.Stage),
             CustomMinimumSize = new Vector2(44f, 44f),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,

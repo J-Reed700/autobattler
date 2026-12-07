@@ -7,5 +7,6 @@ internal sealed class PulseStartedFormatter : CombatLogFormatter<PulseStartedEve
 {
     public override LoggedEvent Format(PulseStartedEvent ev, ICombatLogNames names) => LoggedEvent.Line(
         $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Brass}]── PULSE {ev.PulseNumber} ──[/color][/b]",
-        isCommanderFocus: true);
+        isCommanderFocus: true,
+        CombatLogCategory.System);
 }

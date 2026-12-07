@@ -33,7 +33,8 @@ internal static class EncounterMapper
         Col: fields.Stated(nameof(spawn.Col), spawn.Col),
         Row: fields.Stated(nameof(spawn.Row), spawn.Row),
         SpawnPulse: fields.Stated(nameof(spawn.SpawnPulse), spawn.SpawnPulse),
-        IsDoctrineBearer: spawn.IsDoctrineBearer);
+        IsDoctrineBearer: spawn.IsDoctrineBearer,
+        StartingTier: spawn.Tier ?? PromotionTiers.Base);
 
     private sealed class EncounterDto : ContentEntry
     {
@@ -52,5 +53,6 @@ internal static class EncounterMapper
         public int? Row { get; init; }
         public int? SpawnPulse { get; init; }
         public bool IsDoctrineBearer { get; init; }
+        public int? Tier { get; init; }
     }
 }

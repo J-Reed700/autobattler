@@ -38,6 +38,7 @@ public static partial class Designs
         u.Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")]);
         u.Paint(MaterialSlot.Cloth, ["neck"]);
         VexiaAttire(u, elite, king);
+        AttachVexiaBodice(u);
         VexiaCollarAndProps(u, elite, king);
         return u;
     }
@@ -68,7 +69,6 @@ public static partial class Designs
                 Flare = -0.22f, Dome = 0.88f, Visor = 0.022f, VisorSweep = 84f, Recess = MaterialSlot.Abyss,
                 Slit = MaterialSlot.Abyss },
             Faces.StraightVisor(),
-            new Bodice { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Point = 0.04f },
             new Tabard { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = null, Top = 1.01f,
                 Hem = 0.56f, Sweep = 62f, Plated = elite ? MaterialSlot.Armor : null },
             new Cape { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Collar = false,
@@ -145,5 +145,40 @@ public static partial class Designs
             new(0.83f, 1.47f, -0.066f),
         ];
         u.Rigid("hand.L", Tube(MaterialSlot.Energy, loop, 0.017f, 6), Id);
+    }
+
+    /// <summary>
+    /// Fitted teal bodice with a gold waist girdle projected in a level viewer-aligned frame on <c>hips</c> so the
+    /// belt and its front V-point sit dead-centre across the waist midline on all tiers.
+    /// </summary>
+    private static void AttachVexiaBodice(UnitBuild u)
+    {
+        const float T = 0.016f, Point = 0.04f;
+        Vector2 plan = new(1f, 0.92f);
+        string[] torso = ["spine.003", "spine.002", "spine.001", "hips"];
+        Vector2[] fall = [V(0.176f, 1.02f), V(0.172f, 1.1f), V(0.192f, 1.2f), V(0.214f, 1.3f), V(0.206f, 1.37f)];
+        Matrix4x4 waist = At(-0.014f, 0f, 0f) * Symmetry.ChestFrame(u, 1.02f, 0f, "hips");
+        float Dip(float ang, float front)
+        {
+            float d = MathF.Atan2(MathF.Sin(ang - front), MathF.Cos(ang - front));
+            return Point * MathF.Max(0f, 1f - (MathF.Abs(d) / (58f * MathF.PI / 180f)));
+        }
+        Vector2[] plateShell =
+        [
+            fall[0] with { X = fall[0].X - T }, fall[0], .. fall[1..^1], fall[^1],
+            fall[^1] with { X = fall[^1].X - T }, fall[0] with { X = fall[0].X - T },
+        ];
+        u.Soft(Shape.Lathe(MaterialSlot.Armor, plateShell, 28, smoothProfile: false, faceted: false, radii: plan,
+            sweepDegrees: 360f, startDegrees: -90f,
+            dipY: (k, ang) => k is 0 or 1 or 7 ? Dip(ang, MathF.PI * 0.5f) : 0f), Id, torso);
+        float r = fall[0].X;
+        Vector2[] girdle =
+        [
+            V(r - 0.008f, -0.026f), V(r + 0.024f, -0.024f),
+            V(r + 0.024f, 0.024f), V(r - 0.008f, 0.026f),
+            V(r - 0.008f, -0.026f),
+        ];
+        u.Rigid("hips", Shape.Lathe(MaterialSlot.Trim, girdle, 28, smoothProfile: false, faceted: false, radii: plan,
+            sweepDegrees: 360f, startDegrees: -90f, dipY: (_, ang) => Dip(ang, MathF.PI * 0.5f)), waist);
     }
 }

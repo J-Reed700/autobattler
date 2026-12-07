@@ -128,7 +128,7 @@ internal static class RestoreFixture
 
     public static RunMemento AtReward(Func<BattleRewardState, BattleRewardState> change) => AtReward().WithRoom(room => room with { PendingReward = change(Reward) });
 
-    public static RunMemento AtShop(Func<ShopState, ShopState> change) => AtShop().WithRoom(room => room with { ActiveShop = change(Shop) });
+    public static RunMemento AtShop(Func<ShopState, ShopState> change) => AtShop().WithRoom(room => room with { Stops = room.Stops with { Shop = change(Shop) } });
 
     public static RunMemento AtTransition(Func<ActTransitionState, ActTransitionState> change) =>
         AtTransition().WithRoom(room => room with { PendingActTransition = change(Transition) });

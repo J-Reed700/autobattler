@@ -46,7 +46,7 @@ internal sealed class DraftRun
     }
 
     public void AddCard(CardDefId cardId, int upgradeLevel) =>
-        _deck.Add(new BattleDeckCard(cardId, upgradeLevel, EnchantmentId: null, EquippedItemIds: []));
+        _deck.Add(new BattleDeckCard(cardId, upgradeLevel, PromotionTiers.Base, EnchantmentId: null, EquippedItemIds: []));
 
     public void AddRelic(RelicDefId relicId) => _relics.Add(relicId);
 

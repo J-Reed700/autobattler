@@ -17,7 +17,8 @@ internal sealed class BossPhaseShiftedFormatter : CombatLogFormatter<BossPhaseSh
             : string.Empty;
         string phaseTag = string.Create(CultureInfo.InvariantCulture, $"PHASE {ev.PhaseNumber}");
         return LoggedEvent.Line(
-            $"{CombatLogMarkup.TimeTag(ev.Tick)} [color={CombatLogInk.Damage}]{phaseTag}[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(boss)}[/color] [color={CombatLogInk.Dim}]·[/color] [color={CombatLogInk.Secondary}]{CombatLogMarkup.Escape(ev.PhaseName)}[/color]{surge}{order}",
-            isCommanderFocus: false);
+            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]{phaseTag}[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(boss)}[/color] [color={CombatLogInk.Dim}]·[/color] [color={CombatLogInk.Secondary}]{CombatLogMarkup.Escape(ev.PhaseName)}[/color]{surge}{order}",
+            isCommanderFocus: false,
+            CombatLogCategory.Cast);
     }
 }

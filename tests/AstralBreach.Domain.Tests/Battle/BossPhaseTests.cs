@@ -311,7 +311,7 @@ public sealed class BossPhaseTests
 
     private static Unit DeployAlly(BattleAggregate battle, UnitDefId defId, HexCoord hex, double mana = 0)
     {
-        Unit unit = battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(hex.Q + 100), 0, null, [])!;
+        Unit unit = battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(hex.Q + 100), DeployedCardLoadout.Plain)!;
         if (mana > 0)
         {
             battle.GrantMana(unit.Id, unit.Id, mana);

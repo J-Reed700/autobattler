@@ -39,7 +39,7 @@ internal sealed class ArmorySamples
     /// The card offered for requisition at its printed cost, with <paramref name="upgradeLevel"/> upgrades, and not a
     /// hero, as no sample is.
     /// </summary>
-    public static OfferedCardSnapshot Offer(CardDefinition card, int upgradeLevel) => new(card.Id, upgradeLevel, RunSnapshots.PrintedCost(card), IsHero: false);
+    public static OfferedCardSnapshot Offer(CardDefinition card, int upgradeLevel) => new(card.Id, upgradeLevel, PromotionTiers.Base, RunSnapshots.PrintedCost(card), IsHero: false);
 
     public static RunInventorySnapshot Inventory(IReadOnlyList<RunCardSnapshot> deck) =>
         RunSnapshots.Inventory(salvage: 120, deck, relics: [], stash: [], minimumDeckSize: 2);
@@ -49,5 +49,5 @@ internal sealed class ArmorySamples
         RunPhase.ArmoryRelay,
         RunSnapshots.Commander(Commander, currentHp: 60, maxHp: 75),
         inventory,
-        new RunPhaseStateSnapshot(null, null, null, null, armory, null, null));
+        new RunPhaseStateSnapshot(null, null, null, null, new RunStopRoomsSnapshot(null, null, armory, null)));
 }

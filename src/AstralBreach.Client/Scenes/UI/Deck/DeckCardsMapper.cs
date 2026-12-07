@@ -54,9 +54,13 @@ internal static class DeckCardsMapper
     {
         CardRarity rarity = card.Definition.Rarity;
         int upgradeLevel = card.Loadout.UpgradeLevel;
+        string baseType = BadgeText.For(card.Definition.Play.CardType);
+        string type = CardStartingTierText.PromotedBadge(card.Loadout.StartingTier) is { } stars
+            ? $"{baseType} · {stars}"
+            : baseType;
         return new DeckCardBadges(
             CardCostText.For(card.Cost),
-            BadgeText.For(card.Definition.Play.CardType),
+            type,
             BadgeText.ForCardRarity(rarity),
             upgradeLevel > 0 ? string.Create(CultureInfo.InvariantCulture, $"+{upgradeLevel}") : null);
     }
@@ -73,7 +77,7 @@ internal static class DeckCardsMapper
         }
 
         DeckUnitStatsModel stats = Stats(catalog.GetUnit(unit), card.Loadout.UpgradeLevel);
-        return new DeckCardArtModel(Banner: null, new DeckUnitInsetModel(unit, stats));
+        return new DeckCardArtModel(Banner: null, new DeckUnitInsetModel(unit, card.Loadout.StartingStage, stats));
     }
 
     private static DeckUnitStatsModel Stats(UnitDefinition unit, int upgradeLevel)

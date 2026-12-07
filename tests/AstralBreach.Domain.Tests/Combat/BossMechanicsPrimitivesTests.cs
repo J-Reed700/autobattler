@@ -254,7 +254,7 @@ public sealed class BossMechanicsPrimitivesTests
     }
 
     private static Unit DeployPlayer(BattleAggregate battle, UnitDefId defId, HexCoord hex) =>
-        battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(50), 0, null, [])
+        battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(50), DeployedCardLoadout.Plain)
         ?? throw new InvalidOperationException($"Could not deploy at {hex}.");
 
     private static BattleAggregate BuildBattle(

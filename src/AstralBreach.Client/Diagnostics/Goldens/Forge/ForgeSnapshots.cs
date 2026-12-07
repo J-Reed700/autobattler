@@ -34,6 +34,31 @@ internal static class ForgeSnapshots
         return forge with { Commander = commander with { CurrentHp = hull, ForgeRest = rest } };
     }
 
-    private static RunSnapshot WithDeck(RunSnapshot forge, IEnumerable<RunCardSnapshot> deck) =>
-        forge with { Inventory = forge.Inventory with { Deck = [.. deck] } };
+    private static RunSnapshot WithDeck(RunSnapshot forge, IEnumerable<RunCardSnapshot> deck)
+    {
+        RunCardSnapshot[] nextDeck = [.. deck];
+        HashSet<Domain.Primitives.RunCardId> ids = nextDeck.Select(static c => c.RunCardId).ToHashSet();
+        ForgeCampSnapshot? nextForge = forge.PhaseState.ActiveForge is { } active
+            ? new ForgeCampSnapshot(active.AscensionOffers
+                .Select(offer => offer with
+                {
+                    AscensionOptions = offer.AscensionOptions
+                        .Where(option => ids.Contains(option.TargetCardId))
+                        .Select(option => option with
+                        {
+                            EligibleSacrificeCardIds = option.EligibleSacrificeCardIds.Where(ids.Contains).ToList()
+                        })
+                        .ToList()
+                })
+                .ToList())
+            : null;
+        return forge with
+        {
+            Inventory = forge.Inventory with { Deck = nextDeck },
+            PhaseState = forge.PhaseState with
+            {
+                Stops = forge.PhaseState.Stops with { ActiveForge = nextForge }
+            }
+        };
+    }
 }

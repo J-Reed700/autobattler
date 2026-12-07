@@ -43,6 +43,8 @@ internal sealed record RunPosition(ActMap Map, MapNodeId? CurrentNodeId, Immutab
 
     public ArmoryRelayState? ActiveArmory => (Room as ArmoryRoom)?.Armory;
 
+    public ForgeCampState? ActiveForge => (Room as ForgeRoom)?.Forge;
+
     public ActTransitionState? PendingActTransition => (Room as ActTransitionRoom)?.Transition;
 
     public CosmeticDefId? VictoryCosmeticReward => (Room as VictoryRoom)?.CosmeticReward;

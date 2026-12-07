@@ -38,4 +38,12 @@ public sealed class CombatLogMarkupTests
     [Fact]
     public void SaysWhenTheCommanderHasNoLines() =>
         Assert.Equal("[color=#636E80]No Commander-focus telemetry recorded yet.[/color]", CombatLogMarkup.NothingForTheCommander);
+
+    [Fact]
+    public void StripsBbCodeTagsAndRestoresEscapedBracketsForSearch()
+    {
+        string line = "[color=#636E80][9.1s][/color] [b][color=#5BAF86]HEAL[/color][/b] [color=#ECEFF4][lb]Field] Medic[/color]";
+
+        Assert.Equal("[9.1s] HEAL [Field] Medic", CombatLogMarkup.StripBbCode(line));
+    }
 }

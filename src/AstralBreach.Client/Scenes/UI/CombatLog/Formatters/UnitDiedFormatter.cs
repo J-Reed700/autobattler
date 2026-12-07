@@ -20,13 +20,15 @@ internal sealed class UnitDiedFormatter : CombatLogFormatter<UnitDiedEvent>
             string summary = $"{CombatLogMarkup.Stamp(ev.Tick)} FATAL BLOW: {victim} was slain by {killer}!";
             var entry = new CombatLogEntry(
                 $"{timeTag} [b][color={CombatLogInk.Damage}]FATAL[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(victim)}[/color] [color={CombatLogInk.Damage}]slain by[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(killer)}[/color]",
-                IsCommanderFocus: true);
+                IsCommanderFocus: true,
+                CombatLogCategory.Damage);
             return new LoggedEvent(entry, summary, new KillingBlow(summary, ReplacesEarlier: true), Sighting: null);
         }
 
         string killColor = ev.Faction == Faction.Player ? CombatLogInk.Damage : CombatLogInk.KillEnemy;
         return LoggedEvent.Line(
             $"{timeTag} [b][color={killColor}]KILL[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(victim)}[/color] [color={CombatLogInk.Dim}]by[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(killer)}[/color]",
-            isCommanderFocus: true);
+            isCommanderFocus: true,
+            CombatLogCategory.Damage);
     }
 }

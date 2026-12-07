@@ -74,7 +74,7 @@ internal sealed class SquadBattle
         var playerSquad = new List<Unit>();
         for (int i = 0; i < _playerSquad.Count; i++)
         {
-            Unit? deployed = battle.TryDeployUnitFromCard(_playerSquad[i], Faction.Player, PlayerSquadHexes[i], new CardInstanceId(i + 1), 0, null, []);
+            Unit? deployed = battle.TryDeployUnitFromCard(_playerSquad[i], Faction.Player, PlayerSquadHexes[i], new CardInstanceId(i + 1), DeployedCardLoadout.Plain);
             playerSquad.Add(deployed ?? throw new InvalidOperationException($"{_playerSquad[i]} was not deployed."));
         }
 

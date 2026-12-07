@@ -25,6 +25,10 @@ internal sealed class MarketOfferMapper
         ArgumentNullException.ThrowIfNull(offer);
         CardDefinition card = _catalog.GetCard(offer.CardDefId);
         CardType type = card.Play.CardType;
+        string baseType = BadgeText.For(type);
+        string typeBadge = CardStartingTierText.PromotedBadge(offer.StartingTier) is { } stars
+            ? $"{baseType} · {stars}"
+            : baseType;
         return new MarketCardOfferModel(
             offer.OfferIndex,
             type,
@@ -35,9 +39,9 @@ internal sealed class MarketOfferMapper
                 offer.Cost.IsBelowPrintedCost(card),
                 offer.IsExotic ? Faction(card) : null,
                 BadgeText.ForCardRarity(card.Rarity),
-                BadgeText.For(type)),
+                typeBadge),
             new MarketCardFaceModel(
-                new CardArtSubject(type, card.Play.DeployUnitDefId, card.Name, card.Description),
+                new CardArtSubject(type, card.Play.DeployUnitDefId, card.Name, card.Description, offer.StartingStage),
                 CardNameText.WithUpgrade(card.Name, offer.UpgradeLevel),
                 offer.UpgradeLevel > 0,
                 card.Description),

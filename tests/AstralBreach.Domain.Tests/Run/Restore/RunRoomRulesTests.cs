@@ -56,7 +56,7 @@ public sealed class RunRoomRulesTests
         RestoreCase.OnMap("transition relic claimed but not offered", $"Saved transition has relic {RestoreContent.StartingRelic} claimed, which it didn't offer.",
             static () => RestoreFixture.AtTransition(static transition => transition with { ClaimedRelicId = RestoreContent.StartingRelic })),
         RestoreCase.OnMap("vault taking Salvage away", "Saved vault offers -1 Salvage; a cache never takes Salvage away.",
-            static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = -1 } }))
+            static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { SalvageOffer = -1 } } }))
     ];
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));

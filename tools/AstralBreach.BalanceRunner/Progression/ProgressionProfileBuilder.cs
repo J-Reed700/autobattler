@@ -15,6 +15,11 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
     private const int UpgradedCardsInSecondAct = 3;
     private const int UpgradedCardsInThirdAct = 6;
     private const int UpgradedCardsInFourthAct = 8;
+    private const int VeteranUnitsInSecondAct = 2;
+    private const int ApexUnitsInThirdAct = 1;
+    private const int VeteranUnitsInThirdAct = 2;
+    private const int ApexUnitsInFourthAct = 3;
+    private const int VeteranUnitsInFourthAct = 3;
     private const int MaxHpBonusInSecondAct = 10;
     private const int MaxHpBonusInThirdAct = 20;
     private const int MaxHpBonusInFourthAct = 30;
@@ -65,15 +70,40 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
         }
 
         int upgradeCount = UpgradedCardCount(actNumber);
+        (int apexRemaining, int veteranRemaining) = AscendedUnitCounts(actNumber);
         List<BattleDeckCard> deck = new(cardIds.Count);
         for (int i = 0; i < cardIds.Count; i++)
         {
             int upgradeLevel = i < upgradeCount ? CardUpgradeLevel.Upgraded : 0;
-            deck.Add(new BattleDeckCard(cardIds[i], upgradeLevel, EnchantmentId: null, EquippedItemIds: []));
+            int startingTier = PromotionTiers.Base;
+            if (catalog.GetCard(cardIds[i]).Play.CardType == CardType.Unit)
+            {
+                if (apexRemaining > 0)
+                {
+                    startingTier = PromotionTiers.Apex;
+                    apexRemaining--;
+                }
+                else if (veteranRemaining > 0)
+                {
+                    startingTier = PromotionTiers.Veteran;
+                    veteranRemaining--;
+                }
+            }
+
+            deck.Add(new BattleDeckCard(cardIds[i], upgradeLevel, startingTier, EnchantmentId: null, EquippedItemIds: []));
         }
 
         return deck;
     }
+
+    private static (int Apex, int Veteran) AscendedUnitCounts(int actNumber) => actNumber switch
+    {
+        1 => (0, 0),
+        SecondAct => (0, VeteranUnitsInSecondAct),
+        ThirdAct => (ApexUnitsInThirdAct, VeteranUnitsInThirdAct),
+        FourthAct => (ApexUnitsInFourthAct, VeteranUnitsInFourthAct),
+        _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no ascension profile.")
+    };
 
     private List<RelicDefId> BuildRelics(CommanderDefinition commander, CommanderProgressionAdditions additions, int actNumber)
     {
