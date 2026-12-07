@@ -7,12 +7,15 @@ namespace AstralBreach.Domain.Spatial;
 /// </summary>
 public sealed class AStarHexPathfinder : IHexPathfinder
 {
-    public HexCoord? FindNextStep(IHexGridReadOnly grid, HexCoord start, HexCoord goal, int desiredRange)
+    public HexCoord? FindNextStep(IHexGridReadOnly grid, HexCoord start, HexCoord goal, int desiredRange) =>
+        FindNextStep(grid, start, goal, UnitFootprint.Single, desiredRange);
+
+    public HexCoord? FindNextStep(IHexGridReadOnly grid, HexCoord start, HexCoord goalAnchor, UnitFootprint goalFootprint, int desiredRange)
     {
         ArgumentNullException.ThrowIfNull(grid);
 
-        return start.DistanceTo(goal) <= desiredRange
+        return UnitFootprints.DistanceToHex(goalFootprint, goalAnchor, start) <= desiredRange
             ? null
-            : HexPathSearch.FirstStep(grid, start, goal, desiredRange);
+            : HexPathSearch.FirstStep(grid, start, goalAnchor, goalFootprint, desiredRange);
     }
 }

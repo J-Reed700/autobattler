@@ -31,7 +31,7 @@ internal sealed record RunPosition(ActMap Map, MapNodeId? CurrentNodeId, Immutab
     /// the node it stands on until it wins that node's battle or leaves its room for the map. The node the commander fell
     /// on stays uncleared.
     /// </summary>
-    public int FloorsCleared => ((ActNumber - 1) * ActMapLayout.TotalFloors) + VisitedNodeIds.Count - (OnUnclearedNode ? 1 : 0);
+    public int FloorsCleared => ActMapLayout.FloorsBeforeAct(ActNumber) + VisitedNodeIds.Count - (OnUnclearedNode ? 1 : 0);
 
     public BattleRewardState? PendingReward => (Room as RewardRoom)?.Reward;
 
@@ -46,6 +46,8 @@ internal sealed record RunPosition(ActMap Map, MapNodeId? CurrentNodeId, Immutab
     public ActTransitionState? PendingActTransition => (Room as ActTransitionRoom)?.Transition;
 
     public CosmeticDefId? VictoryCosmeticReward => (Room as VictoryRoom)?.CosmeticReward;
+
+    public bool IsMythicVictory => RunActs.IsMythicVictory(Room is VictoryRoom, ActNumber);
 
     /// <summary>
     /// The cosmetic the battle just won dropped, whichever room it led to: an elite's trophy on its reward, a boss's on the

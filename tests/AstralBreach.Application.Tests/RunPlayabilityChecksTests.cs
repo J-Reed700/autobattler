@@ -29,6 +29,8 @@ public sealed class RunPlayabilityChecksTests
     [InlineData(2, EncounterTier.Elite)]
     [InlineData(3, EncounterTier.Boss)]
     [InlineData(3, EncounterTier.Skirmish)]
+    [InlineData(4, EncounterTier.Elite)]
+    [InlineData(4, EncounterTier.Boss)]
     public void AnActWithNoEncounterOfATierIsReportedOnceNamingTheActAndTier(int act, EncounterTier missing)
     {
         SyntheticContentCatalog catalog = Real();
@@ -37,6 +39,29 @@ public sealed class RunPlayabilityChecksTests
         Assert.Equal(
             [new ContentProblem(ContentProblemKind.ActWithoutTier, EncountersSection, $"Act {act} {missing}")],
             Problems(catalog, ContentProblemKind.ActWithoutTier));
+    }
+
+    [Fact]
+    public void ActFourWithNoEncountersReportsBothEliteAndBossMissing()
+    {
+        SyntheticContentCatalog catalog = Real();
+        catalog.RetainEncounters(static encounter => encounter.ActNumber != 4);
+
+        Assert.Equal(
+            [
+                new ContentProblem(ContentProblemKind.ActWithoutTier, EncountersSection, "Act 4 Elite"),
+                new ContentProblem(ContentProblemKind.ActWithoutTier, EncountersSection, "Act 4 Boss")
+            ],
+            Problems(catalog, ContentProblemKind.ActWithoutTier));
+    }
+
+    [Fact]
+    public void ActFourWithEliteAndBossNeedsNoSkirmish()
+    {
+        SyntheticContentCatalog catalog = Real();
+        catalog.RetainEncounters(static encounter => !(encounter.ActNumber == 4 && encounter.Tier == EncounterTier.Skirmish));
+
+        Assert.Empty(Problems(catalog, ContentProblemKind.ActWithoutTier));
     }
 
     [Fact]

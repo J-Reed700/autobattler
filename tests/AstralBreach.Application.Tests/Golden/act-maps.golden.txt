@@ -3346,6 +3346,181 @@ candidate 2 returned
   34 f10 l4 x=0.055582557 y=0.1620206 ForgeCamp None encounter=- event=- next=[36]
   35 f10 l5 x=-0.016452495 y=-0.14491673 ForgeCamp None encounter=- event=- next=[36]
   36 f11 l2 x=0 y=0 Boss None encounter=enc_act3_boss_void_harvester event=- next=[]
+=== game content act=4 seed=000000005EED1001
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_sol_maw event=- next=[]
+=== game content act=4 seed=000000005EED2002
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=0000000000000001
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_wyrmkin_vanguard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=0000000000000002
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=0000000000000003
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_wyrmkin_vanguard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_sol_maw event=- next=[]
+=== game content act=4 seed=0000000000000004
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_sol_maw event=- next=[]
+=== game content act=4 seed=0000000000000005
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_sol_maw event=- next=[]
+=== game content act=4 seed=0000000000000006
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=0000000000000007
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_sol_maw event=- next=[]
+=== game content act=4 seed=0000000000000008
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=0000000000000009
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_wyrmkin_vanguard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=000000000000000A
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=000000000000000B
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_sol_maw event=- next=[]
+=== game content act=4 seed=000000000000000C
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=000000000000000D
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=000000000000000E
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_wyrmkin_vanguard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=000000000000000F
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_wyrmkin_vanguard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_sol_maw event=- next=[]
+=== game content act=4 seed=0000000000000010
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=00000000000000EF
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=000000000000012D
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=00000000000002C1
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=0000000000000505
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_charybdis event=- next=[]
+=== game content act=4 seed=00000000000009D0
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_ossuary_guard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=000000000000231E
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_abyssal_tide event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
+=== game content act=4 seed=000000000000012E
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=enc_act4_elite_wyrmkin_vanguard event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=enc_act4_boss_malakor event=- next=[]
 === one encounter a tier act=1 seed=0000000000000001
 candidate 1 returned
   map act=1 floors=12 lanes=6 boss=43 nodes=43
@@ -3611,6 +3786,20 @@ candidate 1 returned
   38 f10 l3 x=0.11102131 y=-0.10079262 ForgeCamp None encounter=- event=- next=[40]
   39 f10 l5 x=-0.033682786 y=0.019009165 ForgeCamp None encounter=- event=- next=[40]
   40 f11 l2 x=0 y=0 Boss None encounter=a3b1 event=- next=[]
+=== one encounter a tier act=4 seed=0000000000000001
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=a4e1 event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=a4b1 event=- next=[]
+=== one encounter a tier act=4 seed=0000000000000002
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=a4e1 event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=a4b1 event=- next=[]
 === no events act=1 seed=0000000000000001
 gives up: Failed to generate a valid Act 1 map for seed 1 after 96 attempts: [MapContentAssignment] AnomalyShrine node Node#11 has no event.; [MapContentAssignment] AnomalyShrine node Node#21 has no event.; [MapContentAssignment] AnomalyShrine node Node#34 has no event.; [MapContentAssignment] AnomalyShrine node Node#36 has no event.
 candidate 1 rejected, 3 violations, lines hash B8333B49EA36970A
@@ -4485,3 +4674,17 @@ candidate 96 rejected
   40 f10 l2 x=0.1747081 y=0.20713302 ForgeCamp None encounter=- event=- next=[42]
   41 f10 l4 x=-0.0038501127 y=0.007956192 ForgeCamp None encounter=- event=- next=[42]
   42 f11 l2 x=0 y=0 Boss None encounter=a3b1 event=- next=[]
+=== no events act=4 seed=0000000000000001
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=a4e1 event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=a4b1 event=- next=[]
+=== no events act=4 seed=0000000000000002
+candidate 1 returned
+  map act=4 floors=3 lanes=6 boss=4 nodes=4
+  1 f0 l1 x=0 y=0 ForgeCamp None encounter=- event=- next=[3]
+  2 f0 l4 x=0 y=0 VoidMarket None encounter=- event=- next=[3]
+  3 f1 l2 x=0 y=0 Elite Overclocked encounter=a4e1 event=- next=[4]
+  4 f2 l2 x=0 y=0 Boss None encounter=a4b1 event=- next=[]

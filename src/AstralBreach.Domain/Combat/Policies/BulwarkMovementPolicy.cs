@@ -17,13 +17,13 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
     public MovementDecision DecideMove(MovementSituation situation)
     {
         PositionedUnit actor = situation.Actor;
-        bool alreadyEngaged = situation.Enemies.Any(e => actor.Pos.DistanceTo(e.Pos) <= actor.Unit.Stats.Range);
+        bool alreadyEngaged = situation.Enemies.Any(e => actor.DistanceTo(e) <= actor.Unit.Stats.Range);
         if (!alreadyEngaged &&
             FindThreatenedVip(situation) is (PositionedUnit vip, PositionedUnit threat) &&
-            actor.Pos.DistanceTo(vip.Pos) > ThreatTuning.BulwarkGuardRadius &&
-            actor.Pos.DistanceTo(threat.Pos) > ThreatTuning.BulwarkTauntRadius)
+            actor.DistanceTo(vip) > ThreatTuning.BulwarkGuardRadius &&
+            actor.DistanceTo(threat) > ThreatTuning.BulwarkTauntRadius)
         {
-            HexCoord? intercept = ChooseInterceptHex(actor.Pos, vip.Pos, threat.Pos, situation.Grid);
+            HexCoord? intercept = ChooseInterceptHex(actor.Pos, vip.Pos, threat, situation.Grid);
             if (intercept.HasValue && pathfinder.FindNextStep(situation.Grid, actor.Pos, intercept.Value, 0) is { } next)
             {
                 return MovementDecision.StepTo(next);
@@ -44,8 +44,8 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
         foreach (PositionedUnit vip in vips)
         {
             PositionedUnit? threat = situation.Enemies
-                .Where(e => vip.Pos.DistanceTo(e.Pos) <= VipThreatRadius)
-                .OrderBy(e => vip.Pos.DistanceTo(e.Pos))
+                .Where(e => vip.DistanceTo(e) <= VipThreatRadius)
+                .OrderBy(e => vip.DistanceTo(e))
                 .ThenBy(e => e.Unit.Id)
                 .Cast<PositionedUnit?>()
                 .FirstOrDefault();
@@ -63,10 +63,10 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
         unit.MovementArchetype != MovementArchetype.Bulwark &&
         unit.CurrentHp / (double)unit.Stats.MaxHp < ProtectedAllyHpRatio;
 
-    private static HexCoord? ChooseInterceptHex(HexCoord actorPos, HexCoord vipPos, HexCoord threatPos, IHexGridReadOnly grid) =>
+    private static HexCoord? ChooseInterceptHex(HexCoord actorPos, HexCoord vipPos, PositionedUnit threat, IHexGridReadOnly grid) =>
         grid.GetValidNeighbors(vipPos)
             .Where(h => !grid.IsOccupied(h))
-            .OrderBy(h => h.DistanceTo(threatPos))
+            .OrderBy(h => threat.DistanceTo(h))
             .ThenBy(h => actorPos.DistanceTo(h))
             .ThenBy(h => h)
             .Cast<HexCoord?>()

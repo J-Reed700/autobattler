@@ -69,8 +69,17 @@ internal sealed class CampaignScenario
         while (_stage.Run.ActiveBattle?.GetSnapshot() is { Flow.Outcome: BattleOutcome.InProgress } snapshot)
         {
             string phase = $"{name}, command phase {snapshot.Flow.Pulse.Number + 1}";
+            foreach (GoldenCue cue in _greedy.PlayHand(phase))
+            {
+                yield return cue;
+            }
+
+            if (_stage.Run.ActiveBattle?.GetSnapshot() is not { Flow.Outcome: BattleOutcome.InProgress })
+            {
+                yield break;
+            }
+
             foreach (GoldenCue cue in RoomSteps.InOrder(
-                () => _greedy.PlayHand(phase),
                 () => SpentOut(phase),
                 () => In.Click(In.Button("START CLASH"), $"{phase}: clash started"),
                 () => BattleWatch.Pulse(_stage, $"{phase}: pulse over")))

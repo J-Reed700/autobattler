@@ -38,6 +38,11 @@ internal sealed class BossPhaseChecks(ContentProblemLog log, ValueChecks values,
             }
 
             effects.Effects($"{phaseAt}.TransitionEffects", phase.TransitionEffects);
+            if (phase.PhaseAbility is { } ability)
+            {
+                effects.Effects($"{phaseAt}.PhaseAbility.Effects", ability.Effects);
+                effects.NoManaLoop($"{phaseAt}.PhaseAbility.Effects", unit, ability);
+            }
         }
     }
 }

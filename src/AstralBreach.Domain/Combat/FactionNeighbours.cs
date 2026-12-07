@@ -16,6 +16,7 @@ public static class FactionNeighbours
         .. grid.GetValidNeighbors(hex)
             .Select(grid.GetOccupant)
             .OfType<UnitId>()
+            .Distinct()
             .Select(unitOf)
             .Where(unit => unit.IsAlive && unit.Faction == faction)
             .OrderBy(unit => unit.Id),

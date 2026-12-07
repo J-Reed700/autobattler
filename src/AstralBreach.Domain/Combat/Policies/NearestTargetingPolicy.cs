@@ -12,7 +12,7 @@ public sealed class NearestTargetingPolicy : ITargetingPolicy
 
         PositionedUnit? chosen = context.Enemies
             .OrderBy(e => LethalConfirm.CanKillWithBasicAttack(actor, e) ? 0 : 1)
-            .ThenBy(e => actor.Pos.DistanceTo(e.Pos))
+            .ThenBy(e => actor.DistanceTo(e))
             .ThenBy(e => lockedId.HasValue && e.Unit.Id == lockedId.Value ? 0 : 1)
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()

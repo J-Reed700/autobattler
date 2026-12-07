@@ -115,10 +115,10 @@ internal sealed class BattleSnapshotBuilder
                 DefId: u.Definition.Id,
                 Name: u.Definition.Name,
                 UnitClass: u.Definition.Profile.UnitClass,
-                MovementArchetype: u.MovementArchetype,
-                TargetingPriority: u.TargetingPriority,
+                Behavior: new UnitBehaviorSnapshot(u.MovementArchetype, u.TargetingPriority),
                 Traits: u.Definition.Profile.Traits,
-                IsLegendaryHero: u.IsLegendaryHero),
+                IsLegendaryHero: u.IsLegendaryHero,
+                Footprint: _battle.Grid.FootprintOf(u.Id)),
             Condition: new UnitConditionSnapshot(
                 CurrentHp: u.CurrentHp,
                 Shield: u.Shield,
@@ -171,7 +171,8 @@ internal sealed class BattleSnapshotBuilder
             ActivePhaseName: u.ActivePhase?.Name,
             NextThresholdPercent: next?.HpThresholdPercent,
             NextPhaseName: next?.Name,
-            Thresholds: phases.Select(p => p.HpThresholdPercent).ToList());
+            Thresholds: phases.Select(p => p.HpThresholdPercent).ToList(),
+            ActiveAbility: u.ActiveAbility);
     }
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it

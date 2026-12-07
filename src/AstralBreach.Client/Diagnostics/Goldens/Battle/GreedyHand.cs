@@ -33,20 +33,43 @@ internal sealed class GreedyHand
     }
 
     /// <summary>One command phase played, the clash started, and the pulse watched to its end.</summary>
-    public IEnumerable<GoldenCue> PlayPulse(string label) => RoomSteps.InOrder(
-        () => PlayHand(label),
-        () => _stage.Input.Click(_stage.Input.Button("START CLASH"), $"{label}: clash started"),
-        () => BattleWatch.Pulse(_stage, $"{label}: pulse over"));
+    public IEnumerable<GoldenCue> PlayPulse(string label)
+    {
+        foreach (GoldenCue cue in PlayHand(label))
+        {
+            yield return cue;
+        }
+
+        if (!IsInProgress)
+        {
+            yield break;
+        }
+
+        foreach (GoldenCue cue in _stage.Input.Click(_stage.Input.Button("START CLASH"), $"{label}: clash started"))
+        {
+            yield return cue;
+        }
+
+        foreach (GoldenCue cue in BattleWatch.Pulse(_stage, $"{label}: pulse over"))
+        {
+            yield return cue;
+        }
+    }
 
     /// <summary>The hand played by the greedy rule, as far as it plays.</summary>
     public IEnumerable<GoldenCue> PlayHand(string label)
     {
         var refused = new HashSet<CardInstanceId>();
-        for (int plays = 0; plays < GreedyPick.MostPlays && Next(refused) is { } play;)
+        for (int plays = 0; plays < GreedyPick.MostPlays && IsInProgress && Next(refused) is { } play;)
         {
             foreach (GoldenCue cue in Cast(play.Card, play.Hex, label))
             {
                 yield return cue;
+            }
+
+            if (!IsInProgress)
+            {
+                yield break;
             }
 
             if (_stage.Snapshot.Deck.Hand.Any(card => card.InstanceId == play.Card.InstanceId))
@@ -64,6 +87,8 @@ internal sealed class GreedyHand
             plays++;
         }
     }
+
+    private bool IsInProgress => _stage.Run.ActiveBattle?.GetSnapshot() is { Flow.Outcome: BattleOutcome.InProgress };
 
     private IEnumerable<GoldenCue> Cast(CardSnapshot card, HexCoord hex, string label) => RoomSteps.InOrder(
         () => _stage.Input.Click(_stage.Input.Card(card), $"{label}: {card.Profile.Name} selected"),

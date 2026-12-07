@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
@@ -10,4 +11,11 @@ public sealed record UnitSnapshot(
     UnitProfileSnapshot Profile,
     UnitConditionSnapshot Condition,
     UnitStatsSnapshot Stats,
-    UnitLoadoutSnapshot Loadout);
+    UnitLoadoutSnapshot Loadout)
+{
+    /// <summary>How many hexes the unit occupies, anchored at <see cref="Position"/>.</summary>
+    public UnitFootprint Footprint => Profile.Footprint;
+
+    /// <summary>Every board hex occupied by this unit.</summary>
+    public ImmutableArray<HexCoord> OccupiedHexes => UnitFootprints.OccupiedHexes(Profile.Footprint, Position);
+}

@@ -114,20 +114,24 @@ internal sealed class EnemyWaves
 
     private Unit? Spawn(EnemySpawnSpec spawn)
     {
+        UnitDefinition definition = _units.Get(spawn.UnitDefId);
+        UnitFootprint footprint = definition.Profile.Footprint;
         HexCoord preferred = HexCoord.FromOffset(spawn.Col, spawn.Row);
-        if (!_roster.Grid.IsInBounds(preferred))
+        if (!UnitFootprints.OccupiedHexes(footprint, preferred).All(_roster.Grid.IsInBounds))
         {
             throw new InvalidOperationException($"The spawn of {spawn.UnitDefId.Value} names hex ({spawn.Col}, {spawn.Row}), which is off the board.");
         }
 
-        HexCoord? hex = _roster.Grid.IsOccupied(preferred) ? _roster.Grid.FindNearestOpenHex(preferred) : preferred;
+        HexCoord? hex = _roster.Grid.CanPlace(preferred, footprint)
+            ? preferred
+            : _roster.Grid.FindNearestOpenAnchor(preferred, footprint);
         if (!hex.HasValue)
         {
             _skipped.Add(new SkippedSpawn(spawn, SpawnSkipReason.NoOpenHex));
             return null;
         }
 
-        Unit unit = _spawner.TrySpawn(_doctrine.ArrivalOf(spawn, _units.Get(spawn.UnitDefId), hex.Value))
+        Unit unit = _spawner.TrySpawn(_doctrine.ArrivalOf(spawn, definition, hex.Value))
             ?? throw new InvalidOperationException($"The spawn of {spawn.UnitDefId.Value} found hex {hex.Value} open, yet it was not placed.");
         _doctrine.Arrived(spawn, unit);
         return unit;

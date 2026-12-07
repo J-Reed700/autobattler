@@ -194,7 +194,14 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
             Offer($"claim act relic {relic}", () => session.ClaimActTransitionRelic(relic));
         }
 
-        OfferLeaving("next act", session.ProceedToNextAct, usuallyLast: 0.7);
+        if (transition.CanExtract)
+        {
+            OfferLeaving("extract victory", session.ExtractFromBreachThreshold, usuallyLast: 0.7);
+        }
+        else
+        {
+            OfferLeaving("next act", session.ProceedToNextAct, usuallyLast: 0.7);
+        }
     }
 
     private string TakeFirstAccepted(RunPhase phase)

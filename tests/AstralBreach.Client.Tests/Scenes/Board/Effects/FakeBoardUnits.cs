@@ -17,10 +17,12 @@ internal sealed class FakeBoardUnits : IBoardUnits
     private readonly Dictionary<UnitId, BoardUnit> _standees = [];
     private readonly Dictionary<UnitId, RemovedUnit> _removed = [];
 
+    public BoardSpace Space { get; } = BoardGeometry.Standard;
+
     public IEnumerable<BoardUnit> Standees => _standees.Values;
 
     /// <summary>Stands <paramref name="unit"/> on its hex and returns where it stands.</summary>
-    public Vector3 Stand(UnitSnapshot unit) => StandAt(unit, BoardGeometry.FloorOf(unit.Position));
+    public Vector3 Stand(UnitSnapshot unit) => StandAt(unit, Space.FloorOf(unit.Position));
 
     /// <summary>Stands <paramref name="unit"/>'s standee at <paramref name="position"/>, as one still moving to its hex does.</summary>
     public Vector3 StandAt(UnitSnapshot unit, Vector3 position)

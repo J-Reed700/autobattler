@@ -53,8 +53,8 @@ internal static class LeaderboardSnapshots
         CommanderDefinition cmd = catalog.GetCommander(new CommanderDefId(spec.CommanderKey));
         int maxHp = catalog.GetUnit(cmd.UnitDefId).BaseStats.MaxHp;
         var outcome = spec.Victory
-            ? new RunOutcomeSnapshot(true, RuleFigures.Current.Run.LastAct, 12 + spec.Depth, 2 + (spec.Depth / 2), 18 + (spec.Depth / 2))
-            : new RunOutcomeSnapshot(false, 2, 6, 1, 10);
+            ? new RunOutcomeInput(true, RuleFigures.Current.Run.LastAct, 12 + spec.Depth, 2 + (spec.Depth / 2), 18 + (spec.Depth / 2))
+            : new RunOutcomeInput(false, 2, 6, 1, 10);
         RelicDefId[] relics =
         [
             cmd.StartingKit.RelicId,

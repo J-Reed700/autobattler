@@ -56,14 +56,14 @@ internal sealed class MiniCombatContext : IBattleCombatContext
         var def = new UnitDefinition(
             new UnitDefId($"u_{id}"),
             $"U{id}",
-            new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
+            new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: [], Footprint: UnitFootprint.Single),
             new UnitStats(maxHp, new UnitOffense(10, 10, 1.0, 0, 1.5), armor, new UnitMana(maxMana, 0), 0, 3, 10),
             Reforming: false,
             new UnitKit(InnateTriggers: []));
 
         var unit = new Unit(new UnitId(id), def, faction);
         _units[unit.Id] = unit;
-        Assert.True(_grid.TryPlace(unit.Id, pos));
+        Assert.True(_grid.TryPlace(unit.Id, pos, UnitFootprint.Single));
         return unit;
     }
 
@@ -175,6 +175,21 @@ internal sealed class MiniCombatContext : IBattleCombatContext
         KnockbackCalls.Add((sourceId, targetId));
 
     public bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => throw MovesNoUnits();
+
+    public bool DespawnUnit(UnitId targetId)
+    {
+        Unit target = GetUnit(targetId);
+        if (!target.IsAlive)
+        {
+            return false;
+        }
+
+        target.MarkDespawned();
+        _grid.Remove(targetId);
+        return true;
+    }
+
+    public bool TryRelocateUnit(UnitId targetId, RelocateStrategy strategy) => false;
 
     public void ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus) =>
         throw new NotSupportedException("MiniCombatContext forges no constructs.");

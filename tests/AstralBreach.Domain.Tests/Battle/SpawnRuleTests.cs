@@ -18,7 +18,7 @@ public sealed class SpawnRuleTests
         int next = 900;
         foreach (HexCoord hex in builder.Grid.AllHexes.Where(hex => hex != CommanderStart))
         {
-            builder.Grid.TryPlace(new UnitId(next++), hex);
+            builder.Grid.TryPlace(new UnitId(next++), hex, UnitFootprint.Single);
         }
 
         return builder;

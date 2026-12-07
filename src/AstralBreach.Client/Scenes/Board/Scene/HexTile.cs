@@ -18,7 +18,7 @@ internal sealed class HexTile
 
     public HexCoord Coord { get; }
 
-    public static HexTile AddTo(Node3D boardRoot, HexCoord coord, Mesh slabMesh, Shader hexShader)
+    public static HexTile AddTo(Node3D boardRoot, HexCoord coord, Mesh slabMesh, Shader hexShader, BoardSpace space)
     {
         (int col, int row) = coord.ToOffset();
         var material = new ShaderMaterial { Shader = hexShader };
@@ -28,7 +28,7 @@ internal sealed class HexTile
             Name = $"Hex_{col}_{row}",
             Mesh = slabMesh,
             MaterialOverride = material,
-            Position = BoardGeometry.HexToWorld3D(coord)
+            Position = space.HexToWorld3D(coord)
         });
         return new HexTile(coord, material);
     }

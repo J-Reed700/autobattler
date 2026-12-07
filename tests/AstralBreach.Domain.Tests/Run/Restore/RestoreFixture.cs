@@ -103,15 +103,16 @@ internal static class RestoreFixture
         return player.Do(player.Run.ClaimActTransitionRelic(player.Run.PendingActTransition!.RelicChoices[0])).Memento();
     }
 
-    /// <summary>The Act 2 boss beaten, which opens the transition to the last act.</summary>
+    /// <summary>The Act 3 boss beaten, which opens the Breach Threshold transition to the last act (Act 4).</summary>
     public static (RunMemento Memento, ActMap Map) AtTransitionIntoLastAct()
     {
         RunPlayer player = GearedOnTheBoss().WinBattle().AdvanceAct(Seed);
+        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
         player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle();
         return (player.Memento(), player.Run.Map);
     }
 
-    /// <summary>In battle on the last act's boss.</summary>
+    /// <summary>In battle on the last act's boss (Act 4, the Mythic Breach).</summary>
     public static (RunMemento Memento, ActMap Map) OnTheLastBoss()
     {
         RunPlayer player = GearedOnTheLastBoss();
@@ -147,6 +148,7 @@ internal static class RestoreFixture
     private static RunPlayer GearedOnTheLastBoss()
     {
         RunPlayer player = GearedOnTheBoss().WinBattle().AdvanceAct(Seed);
+        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
         player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
         return player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId));
     }

@@ -1,5 +1,9 @@
 using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Scenes.Board;
+using AstralBreach.Client.Scenes.Board.Camera;
 using AstralBreach.Client.Scenes.Board.Geometry;
+using AstralBreach.Client.Scenes.Board.Highlight;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -14,7 +18,7 @@ public sealed class BoardGeometryTests
     {
         foreach (HexCoord hex in BattleFactory.Board.Hexes)
         {
-            Assert.Equal(hex, BoardGeometry.World3DToHex(BoardGeometry.HexToWorld3D(hex)));
+            Assert.Equal(hex, BoardGeometry.Standard.World3DToHex(BoardGeometry.Standard.HexToWorld3D(hex)));
         }
     }
 
@@ -33,7 +37,7 @@ public sealed class BoardGeometryTests
                 float bearing = Mathf.Tau * step / Bearings;
                 var offset = new Vector3(Mathf.Cos(bearing), 0.0f, Mathf.Sin(bearing)) * reach;
 
-                Assert.Equal(hex, BoardGeometry.World3DToHex(BoardGeometry.HexToWorld3D(hex) + offset));
+                Assert.Equal(hex, BoardGeometry.Standard.World3DToHex(BoardGeometry.Standard.HexToWorld3D(hex) + offset));
             }
         }
     }
@@ -41,7 +45,7 @@ public sealed class BoardGeometryTests
     [Fact]
     public void TheBoardIsCentredOnTheOrigin()
     {
-        Vector3[] centres = [.. BattleFactory.Board.Hexes.Select(BoardGeometry.HexToWorld3D)];
+        Vector3[] centres = [.. BattleFactory.Board.Hexes.Select(BoardGeometry.Standard.HexToWorld3D)];
 
         Assert.Equal(0.0f, centres.Min(c => c.X) + centres.Max(c => c.X), Tolerance);
         Assert.Equal(0.0f, centres.Min(c => c.Z) + centres.Max(c => c.Z), Tolerance);
@@ -57,7 +61,7 @@ public sealed class BoardGeometryTests
 
         foreach (HexCoord neighbour in new[] { new HexCoord(hex.Q + 1, hex.R), new HexCoord(hex.Q, hex.R + 1), new HexCoord(hex.Q - 1, hex.R + 1) })
         {
-            Assert.Equal(HexWidth, BoardGeometry.HexToWorld3D(hex).DistanceTo(BoardGeometry.HexToWorld3D(neighbour)), Tolerance);
+            Assert.Equal(HexWidth, BoardGeometry.Standard.HexToWorld3D(hex).DistanceTo(BoardGeometry.Standard.HexToWorld3D(neighbour)), Tolerance);
         }
     }
 
@@ -66,9 +70,9 @@ public sealed class BoardGeometryTests
     {
         // A slab 0.34 tall, centred on y = 0, has its top face 0.17 up.
         HexCoord hex = BattleFactory.Board.Hexes[^1];
-        Vector3 centre = BoardGeometry.HexToWorld3D(hex);
+        Vector3 centre = BoardGeometry.Standard.HexToWorld3D(hex);
 
-        Assert.Equal(new Vector3(centre.X, 0.17f, centre.Z), BoardGeometry.FloorOf(hex));
+        Assert.Equal(new Vector3(centre.X, 0.17f, centre.Z), BoardGeometry.Standard.FloorOf(hex));
     }
 
     [Fact]
@@ -77,5 +81,53 @@ public sealed class BoardGeometryTests
         var point = new Vector3(1.5f, 0.25f, -2.0f);
 
         Assert.Equal(new Vector3(1.5f, 1.0f, -2.0f), BoardGeometry.Above(point, 0.75f));
+    }
+
+    [Fact]
+    public void Colossal9x7BoardSpaceCentersAll63HexesAndRoundTripsEveryHex()
+    {
+        BattleBoardSnapshot colossal = BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7);
+        var space = new BoardSpace(colossal);
+
+        Assert.Equal(63, colossal.Hexes.Count);
+        Assert.False(BoardGeometry.Standard.Matches(colossal));
+        Assert.True(space.Matches(colossal));
+
+        Vector3[] centres = [.. colossal.Hexes.Select(space.HexToWorld3D)];
+        Assert.Equal(0.0f, centres.Min(c => c.X) + centres.Max(c => c.X), Tolerance);
+        Assert.Equal(0.0f, centres.Min(c => c.Z) + centres.Max(c => c.Z), Tolerance);
+
+        foreach (HexCoord hex in colossal.Hexes)
+        {
+            Assert.Equal(hex, space.World3DToHex(space.HexToWorld3D(hex)));
+        }
+    }
+
+    [Fact]
+    public void CameraMotionFramesColossalBoardFurtherBackWhileStandardBoardKeepsBasePosition()
+    {
+        var camera = new CameraMotion();
+        camera.FrameFor(BattleFactory.Board);
+        CameraPose standardPose = camera.PoseAt(0.0f);
+
+        camera.FrameFor(BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7));
+        CameraPose colossalPose = camera.PoseAt(0.0f);
+
+        Assert.True(colossalPose.Position.Y > standardPose.Position.Y);
+        Assert.True(colossalPose.Position.Z > standardPose.Position.Z);
+    }
+
+    [Fact]
+    public void ColossalOccupiedTileUsesColossalFootprintPalette()
+    {
+        BattleBoardSnapshot colossal = BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7);
+        HexCoord bossHex = HexCoord.FromOffset(6, 3);
+
+        HexTileLook normal = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: false);
+        HexTileLook footprint = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: true);
+
+        Assert.Equal(BoardPalette.EnemyZoneBase, normal.BaseColor);
+        Assert.Equal(BoardPalette.ColossalFootprintBase, footprint.BaseColor);
+        Assert.Equal(BoardPalette.ColossalFootprintEdge, footprint.EdgeColor);
     }
 }

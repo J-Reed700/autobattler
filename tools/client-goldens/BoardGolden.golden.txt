@@ -68352,15 +68352,15 @@ resource ShaderMaterial#14c500b07061dce6
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource Image#5c3fe3d6f880993a
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #d47a314a64ebbf69}
-resource ImageTexture#aaaf7c00b8d4020f
-  image = Image#5c3fe3d6f880993a
-resource ShaderMaterial#1ee53fd7f3d43724
+resource Image#48594f4a5fa01b00
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #bcd6ccfaa908ec2e}
+resource ImageTexture#2b6ea9becf303177
+  image = Image#48594f4a5fa01b00
+resource ShaderMaterial#2b354962a540eefd
   shader = Shader#01a7e02f36b1121a
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#aaaf7c00b8d4020f
+  shader_parameter/portrait_tex: Object = Object ImageTexture#2b6ea9becf303177
   shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
@@ -68970,7 +68970,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_328/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#1ee53fd7f3d43724
+  material_override = ShaderMaterial#2b354962a540eefd
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_328/[5]HeroAuraLight OmniLight3D hidden
@@ -70251,7 +70251,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_328/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0018, 0.0000, 0.0000) y:(0.0000, 0.8964, -0.4372) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7775, 0.0000)]
-  material_override = ShaderMaterial#1ee53fd7f3d43724
+  material_override = ShaderMaterial#2b354962a540eefd
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 overlay draw calls of Board: 251

@@ -61,11 +61,24 @@ public sealed class ActTransitionMapperTests
     }
 
     [Fact]
+    public void TheAct3BreachThresholdOffersExtractionAndMythicDescent()
+    {
+        ActTransitionSnapshot transition = Transition([], claimed: null) with { CompletedActNumber = 3, NextActNumber = 4, CanExtract = true };
+        ActTransitionModel model = ActTransitionMapper.Map(AtTransition(transition), _samples.Catalog);
+
+        Assert.True(model.CanExtract);
+        Assert.Equal("bg_act4_mythic_breach", model.BackdropKey);
+        Assert.Equal("ACT III COMPLETE  ·  BREACH THRESHOLD", model.Header.Eyebrow);
+        Assert.Equal(StarChartTheme.GetActTitle(4), model.Header.Title);
+        Assert.Contains("Extract now", model.Header.Subtitle);
+    }
+
+    [Fact]
     public void ATransitionAfterTheLastActFailsLoudly()
     {
-        ActTransitionSnapshot transition = Transition([], claimed: null) with { CompletedActNumber = 3, NextActNumber = 4 };
+        ActTransitionSnapshot transition = Transition([], claimed: null) with { CompletedActNumber = 4, NextActNumber = 5 };
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => ActTransitionMapper.Header(transition, totalActs: 3));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ActTransitionMapper.Header(transition, totalActs: 4));
     }
 
     [Fact]
@@ -155,7 +168,7 @@ public sealed class ActTransitionMapperTests
     }
 
     private static ActTransitionSnapshot Transition(IReadOnlyList<RelicDefId> relics, RelicDefId? claimed) =>
-        new(CompletedActNumber: 1, NextActNumber: 2, Repaired, relics, claimed, CosmeticReward: null);
+        new(CompletedActNumber: 1, NextActNumber: 2, Repaired, relics, claimed, CosmeticReward: null, CanExtract: false);
 
     private RunSnapshot AtTransition(ActTransitionSnapshot transition)
     {

@@ -1,28 +1,27 @@
 using System.Collections.Frozen;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Snapshots;
 
-/// <summary>The current act's map: its nodes, laid out on floors and lanes, and the route the run has taken through it.</summary>
+/// <summary>The current act's map: its nodes, Domain-owned floor layout, and the route the run has taken through it.</summary>
 public sealed record ActMapSnapshot(
     int ActNumber,
-    int TotalFloors,
-    int LanesPerFloor,
+    ActMapLayoutSnapshot Layout,
     IReadOnlyList<MapNodeSnapshot> Nodes,
     MapNodeId BossNodeId,
     MapRouteSnapshot Route)
 {
     private readonly FrozenDictionary<MapNodeId, MapNodeSnapshot> _nodesById = Nodes.ToFrozenDictionary(n => n.Id);
 
-    /// <summary>The floor of the mid-act vault, whose role every act map fixes.</summary>
-    public static int VaultFloor => ActMapLayout.MidActVaultFloor;
+    public int TotalFloors => Layout.TotalFloors;
 
-    /// <summary>The floor of the forge before the boss, whose role every act map fixes.</summary>
-    public static int ForgeFloor => ActMapLayout.PreBossForgeFloor;
+    public int LanesPerFloor => Layout.LanesPerFloor;
 
-    /// <summary>The floor of the act's boss: the last of the act's floors.</summary>
-    public static int BossFloor => ActMapLayout.BossFloor;
+    public int BossFloor => Layout.BossFloor;
+
+    public int? VaultFloor => Layout.VaultFloor;
+
+    public int? ForgeFloor => Layout.ForgeFloor;
 
     public MapNodeSnapshot GetNode(MapNodeId id) =>
         _nodesById.TryGetValue(id, out MapNodeSnapshot? node)

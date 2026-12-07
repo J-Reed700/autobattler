@@ -5,6 +5,7 @@ using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using Godot;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects.Handlers;
@@ -26,7 +27,7 @@ public sealed class BoardChangeEffectTests
         List<IBoardCue> cues = EffectCues.Of(new UnitBlinkedEffect(), new UnitBlinkedEvent(1, _unit.Id, From, To), _units);
 
         Assert.Equal<Type>([typeof(BeamCue), typeof(RingCue), typeof(BlinkCue)], EffectCues.Kinds(cues));
-        Assert.Equal(new BlinkCue(_unit.Id, FloorOf(To)), cues[2]);
+        Assert.Equal(new BlinkCue(_unit.Id, BoardGeometry.Standard.FloorOf(To)), cues[2]);
     }
 
     [Fact]
@@ -56,12 +57,12 @@ public sealed class BoardChangeEffectTests
     [InlineData(Faction.Enemy, true, 0.52f, 0.075f)]
     public void ADeathBurstsWhereTheUnitFellAndALargeOrHeroDeathHitsHarder(Faction faction, bool isHighValue, float punch, float hitstop)
     {
-        _units.Remove(_unit.Id, FloorOf(From), isHighValue);
+        _units.Remove(_unit.Id, BoardGeometry.Standard.FloorOf(From), isHighValue);
 
         List<IBoardCue> cues = EffectCues.Of(new UnitDiedEffect(), new UnitDiedEvent(1, _unit.Id, null, faction, From), _units);
 
         Color color = faction == Faction.Player ? AstralPalette.HpRed : AstralPalette.FluxViolet;
-        Assert.Equal(new RingCue(Above(FloorOf(From), 0.08f), color, 0.35f, 1.45f, 0.45f), cues[0]);
+        Assert.Equal(new RingCue(Above(BoardGeometry.Standard.FloorOf(From), 0.08f), color, 0.35f, 1.45f, 0.45f), cues[0]);
         Assert.Equal<IBoardCue>([new CameraShakeCue(0.42f), new CameraPunchCue(punch), new HitstopCue(hitstop)], cues.TakeLast(3));
     }
 

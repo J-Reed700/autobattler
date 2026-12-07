@@ -30,6 +30,7 @@ from pngread import load as load_png  # noqa: E402
 
 FORGE_SH = ROOT / "art/unitforge/scripts/forge.sh"
 UNITS_TXT = ROOT / "art/unitforge/units.txt"
+UNITS_JSON = ROOT / "data/units.json"
 OVERRIDES_DIR = ROOT / "art/unitforge/overrides"
 BAKED_DIR = ROOT / "src/AstralBreach.Client/Assets/Units"
 RENDER_DIR = ROOT / "art/unitforge/renders/review"
@@ -40,8 +41,21 @@ HTML_FILE = Path(__file__).resolve().parent / "index.html"
 
 TIERS = ("standard", "elite", "champion")
 TILE_SIZE = 150
+COLOSSAL_TILE_SIZE = 300
 GUTTER = 2
 RENDER_LOCK = threading.Lock()
+
+
+def load_colossal_ids() -> set[str]:
+    if not UNITS_JSON.exists():
+        return set()
+    data = json.loads(UNITS_JSON.read_text())
+    entries = data if isinstance(data, list) else data.get("units", [])
+    return {
+        u["id"]
+        for u in entries
+        if isinstance(u, dict) and u.get("footprint") and u.get("footprint") != "Single"
+    }
 
 
 def write_png_rgba(path: Path, w: int, h: int, rows: list[bytes]) -> None:
@@ -66,6 +80,7 @@ def parse_units() -> list[dict]:
     units: list[dict] = []
     if not UNITS_TXT.exists():
         return units
+    colossal_ids = load_colossal_ids()
     for raw in UNITS_TXT.read_text().splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
@@ -78,6 +93,7 @@ def parse_units() -> list[dict]:
             "id": uid,
             "spec": line,
             "faction": infer_faction(uid),
+            "isColossal": uid in colossal_ids,
             "hasOverride": (OVERRIDES_DIR / f"{uid}.pfo.json").exists(),
             "hasOriginal": (BAKED_DIR / f"{uid}_champion.png").exists(),
         })
@@ -97,24 +113,27 @@ def infer_faction(uid: str) -> str:
     return "core"
 
 
-def slice_ladder_png(ladder_path: Path, unit_ids: list[str]) -> None:
+def slice_ladder_png(ladder_path: Path, unit_ids: list[str], tile_size: int = TILE_SIZE) -> None:
     w, h, rows = load_png(str(ladder_path))
-    step = TILE_SIZE + GUTTER
+    step = tile_size + GUTTER
     for row_idx, uid in enumerate(unit_ids):
         y0 = row_idx * step
-        if y0 + TILE_SIZE > h:
+        if y0 + tile_size > h:
             break
         for col_idx, tier in enumerate(TIERS):
             x0 = col_idx * step
-            if x0 + TILE_SIZE > w:
+            if x0 + tile_size > w:
                 break
-            tile_rows = [bytes(rows[y][x0 * 4:(x0 + TILE_SIZE) * 4]) for y in range(y0, y0 + TILE_SIZE)]
-            write_png_rgba(RENDER_DIR / f"{uid}_{tier}.png", TILE_SIZE, TILE_SIZE, tile_rows)
+            tile_rows = [bytes(rows[y][x0 * 4:(x0 + tile_size) * 4]) for y in range(y0, y0 + tile_size)]
+            write_png_rgba(RENDER_DIR / f"{uid}_{tier}.png", tile_size, tile_size, tile_rows)
 
 
 def render_specs(specs: list[tuple[str, str]], use_overrides: bool = False) -> None:
     if not specs:
         return
+    colossal_ids = load_colossal_ids()
+    normal_specs = [(uid, s) for uid, s in specs if uid not in colossal_ids]
+    colossal_specs = [(uid, s) for uid, s in specs if uid in colossal_ids]
     with RENDER_LOCK:
         RENDER_DIR.mkdir(parents=True, exist_ok=True)
         env = os.environ.copy()
@@ -122,17 +141,19 @@ def render_specs(specs: list[tuple[str, str]], use_overrides: bool = False) -> N
             env["UNITFORGE_NO_OVERRIDES"] = "1"
         else:
             env.pop("UNITFORGE_NO_OVERRIDES", None)
-        # Render in chunks of 36 to keep memory/time snappy
-        chunk_size = 36
-        for i in range(0, len(specs), chunk_size):
-            batch = specs[i:i + chunk_size]
-            ladder_tmp = RENDER_DIR / f"_ladder_batch_{i}.png"
-            cmd = [str(FORGE_SH), str(ladder_tmp), str(TILE_SIZE), "1", "ladder", *[s for _, s in batch]]
-            proc = subprocess.run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True)
-            if proc.returncode != 0:
-                raise RuntimeError(f"forge.sh failed:\n{proc.stderr}\n{proc.stdout}")
-            slice_ladder_png(ladder_tmp, [uid for uid, _ in batch])
-            ladder_tmp.unlink(missing_ok=True)
+        for group, tile_size, chunk_size in (
+            (normal_specs, TILE_SIZE, 36),
+            (colossal_specs, COLOSSAL_TILE_SIZE, 6),
+        ):
+            for i in range(0, len(group), chunk_size):
+                batch = group[i:i + chunk_size]
+                ladder_tmp = RENDER_DIR / f"_ladder_batch_{tile_size}_{i}.png"
+                cmd = [str(FORGE_SH), str(ladder_tmp), str(tile_size), "1", "ladder", *[s for _, s in batch]]
+                proc = subprocess.run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True)
+                if proc.returncode != 0:
+                    raise RuntimeError(f"forge.sh failed:\n{proc.stderr}\n{proc.stdout}")
+                slice_ladder_png(ladder_tmp, [uid for uid, _ in batch], tile_size=tile_size)
+                ladder_tmp.unlink(missing_ok=True)
 
 
 def compute_diff_pct(uid: str) -> float | None:
@@ -268,13 +289,21 @@ class ReviewAppState:
             if uid not in self.diff_cache:
                 self.diff_cache[uid] = compute_diff_pct(uid)
 
+    def version_for(self, uid: str) -> int:
+        mtime = 0
+        for tier in TIERS:
+            p = RENDER_DIR / f"{uid}_{tier}.png"
+            if p.exists():
+                mtime = max(mtime, int(p.stat().st_mtime))
+        return max(mtime, self.render_version.get(uid, 1))
+
     def rerender_one(self, uid: str) -> bool:
         spec = self.spec_by_id.get(uid)
         if not spec:
             return False
         render_specs([(uid, spec)])
         self.diff_cache[uid] = compute_diff_pct(uid)
-        self.render_version[uid] = self.render_version.get(uid, 0) + 1
+        self.render_version[uid] = max(self.version_for(uid), self.render_version.get(uid, 0)) + 1
         return True
 
 
@@ -317,7 +346,7 @@ class Handler(BaseHTTPRequestHandler):
                 items.append({
                     **u,
                     "diffPct": STATE.diff_cache.get(uid),
-                    "v": STATE.render_version.get(uid, 1),
+                    "v": STATE.version_for(uid),
                 })
             self._send_json({
                 "total": len(items),
@@ -338,7 +367,7 @@ class Handler(BaseHTTPRequestHandler):
             if not target.exists():
                 self.send_error(404, "Image not found")
                 return
-            self._send_bytes(target.read_bytes(), "image/png", cache="no-cache")
+            self._send_bytes(target.read_bytes(), "image/png", cache="no-store")
             return
 
         self.send_error(404, "Not found")
@@ -370,7 +399,7 @@ class Handler(BaseHTTPRequestHandler):
                     "ok": True,
                     "id": uid,
                     "diffPct": STATE.diff_cache.get(uid),
-                    "v": STATE.render_version.get(uid, 1),
+                    "v": STATE.version_for(uid),
                 })
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, code=500)

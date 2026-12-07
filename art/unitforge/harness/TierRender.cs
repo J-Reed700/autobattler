@@ -29,7 +29,7 @@ public sealed record TierRender(
         LightRig light,
         PaintedOverrides? overrides)
     {
-        OrthoCamera fitted = TokenFraming.Fit(tris);
+        OrthoCamera fitted = TokenFraming.Fit(tris, src.TokenSize);
         PixelOverrideSet? set = overrides?.ForRender(unitId, $"{tier} token", fitted.Width, fitted.Height);
         return Shade(fitted, set, src, tris, marks, light);
     }

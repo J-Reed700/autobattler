@@ -62,9 +62,9 @@ public sealed class TacticalMovementAndAbilityTests
 
         HexCoord cmdPos = HexCoord.FromOffset(2, 2);
         HexCoord frontBulPos = HexCoord.FromOffset(4, 2);
-        grid.TryPlace(hunter.Id, HexCoord.FromOffset(6, 2));
-        grid.TryPlace(cmd.Id, cmdPos);
-        grid.TryPlace(frontBulwark.Id, frontBulPos);
+        grid.TryPlace(hunter.Id, HexCoord.FromOffset(6, 2), UnitFootprint.Single);
+        grid.TryPlace(cmd.Id, cmdPos, UnitFootprint.Single);
+        grid.TryPlace(frontBulwark.Id, frontBulPos, UnitFootprint.Single);
 
         MovementDecision blink = policy.DecideMove(new MovementSituation(
             new PositionedUnit(hunter, HexCoord.FromOffset(6, 2)),
@@ -101,10 +101,10 @@ public sealed class TacticalMovementAndAbilityTests
 
         HexCoord allyPos = HexCoord.FromOffset(4, 2);
         HexCoord bulPos = HexCoord.FromOffset(1, 2);
-        grid.TryPlace(stalker.Id, HexCoord.FromOffset(6, 2));
-        grid.TryPlace(cmd.Id, HexCoord.FromOffset(0, 2));
-        grid.TryPlace(woundedAlly.Id, allyPos);
-        grid.TryPlace(distantBulwark.Id, bulPos);
+        grid.TryPlace(stalker.Id, HexCoord.FromOffset(6, 2), UnitFootprint.Single);
+        grid.TryPlace(cmd.Id, HexCoord.FromOffset(0, 2), UnitFootprint.Single);
+        grid.TryPlace(woundedAlly.Id, allyPos, UnitFootprint.Single);
+        grid.TryPlace(distantBulwark.Id, bulPos, UnitFootprint.Single);
 
         MovementDecision blink = policy.DecideMove(new MovementSituation(
             new PositionedUnit(stalker, HexCoord.FromOffset(6, 2)),
@@ -128,9 +128,9 @@ public sealed class TacticalMovementAndAbilityTests
         Unit threatB = NewUnit(3, Faction.Enemy).Build();
 
         HexCoord skPos = HexCoord.FromOffset(1, 2);
-        grid.TryPlace(skirmisher.Id, skPos);
-        grid.TryPlace(threatA.Id, HexCoord.FromOffset(1, 1));
-        grid.TryPlace(threatB.Id, HexCoord.FromOffset(3, 2));
+        grid.TryPlace(skirmisher.Id, skPos, UnitFootprint.Single);
+        grid.TryPlace(threatA.Id, HexCoord.FromOffset(1, 1), UnitFootprint.Single);
+        grid.TryPlace(threatB.Id, HexCoord.FromOffset(3, 2), UnitFootprint.Single);
 
         MovementDecision retreat = policy.DecideMove(new MovementSituation(
             new PositionedUnit(skirmisher, skPos),
@@ -160,9 +160,9 @@ public sealed class TacticalMovementAndAbilityTests
         HexCoord farBulPos = HexCoord.FromOffset(0, 2);
         Assert.Equal(2, cmdPos.DistanceTo(foePos));
         Assert.True(farBulPos.DistanceTo(foePos) > ThreatTuning.BulwarkTauntRadius);
-        grid.TryPlace(bulwark.Id, farBulPos);
-        grid.TryPlace(cmd.Id, cmdPos);
-        grid.TryPlace(assassin.Id, foePos);
+        grid.TryPlace(bulwark.Id, farBulPos, UnitFootprint.Single);
+        grid.TryPlace(cmd.Id, cmdPos, UnitFootprint.Single);
+        grid.TryPlace(assassin.Id, foePos, UnitFootprint.Single);
 
         MovementDecision intercept = policy.DecideMove(new MovementSituation(
             new PositionedUnit(bulwark, farBulPos),
@@ -189,9 +189,9 @@ public sealed class TacticalMovementAndAbilityTests
         HexCoord cmdPos = HexCoord.FromOffset(1, 2);
         HexCoord foePos = HexCoord.FromOffset(3, 2);
         Assert.True(bulPos.DistanceTo(foePos) <= ThreatTuning.BulwarkTauntRadius);
-        grid.TryPlace(bulwark.Id, bulPos);
-        grid.TryPlace(cmd.Id, cmdPos);
-        grid.TryPlace(assassin.Id, foePos);
+        grid.TryPlace(bulwark.Id, bulPos, UnitFootprint.Single);
+        grid.TryPlace(cmd.Id, cmdPos, UnitFootprint.Single);
+        grid.TryPlace(assassin.Id, foePos, UnitFootprint.Single);
 
         MovementDecision engage = policy.DecideMove(new MovementSituation(
             new PositionedUnit(bulwark, bulPos),

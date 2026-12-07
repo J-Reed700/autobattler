@@ -20,8 +20,12 @@ internal sealed class DashAndCleaveRunner : ActionRunner<DashAndCleaveAction>
 
         Faction enemies = run.Context.EnemyFaction;
         Unit? nearest = UnitQueries.NearestFirst(battle, enemies, start).FirstOrDefault();
-        if (nearest is not null && battle.Grid.GetUnitPosition(nearest.Id) is HexCoord enemyHex)
+        if (nearest is not null && battle.Grid.GetUnitPosition(nearest.Id).HasValue)
         {
+            HexCoord enemyHex = battle.Grid.OccupiedHexesOf(nearest.Id)
+                .OrderBy(hex => start.DistanceTo(hex))
+                .ThenBy(hex => hex)
+                .First();
             battle.TryDashUnitToward(target.Id, enemyHex, action.DashDistance);
         }
 

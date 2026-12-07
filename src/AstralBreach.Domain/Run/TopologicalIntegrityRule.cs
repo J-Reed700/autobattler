@@ -14,28 +14,35 @@ public sealed class TopologicalIntegrityRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        CheckFloorCount(map, violations);
+        if (!RunActs.IsAct(map.ActNumber))
+        {
+            violations.Add(new ActMapRuleViolation(Name, $"Act map is for Act {map.ActNumber}; {RunActs.PlayedRange}."));
+            return;
+        }
+
+        ActMapSpec spec = ActMapLayout.ForAct(map.ActNumber);
+        CheckFloorCount(map, spec, violations);
         foreach (MapNode node in map.Nodes)
         {
             CheckLinksOut(map, node, violations);
         }
 
         CheckLinksIn(map, violations);
-        CheckBossFloor(map, violations);
-        CheckPreBossLinks(map, violations);
+        CheckBossFloor(map, spec, violations);
+        CheckPreBossLinks(map, spec, violations);
         for (int floor = 0; floor < map.TotalFloors - 1; floor++)
         {
             CheckFloorLanes(map, floor, violations);
         }
     }
 
-    private void CheckFloorCount(ActMap map, List<ActMapRuleViolation> violations)
+    private void CheckFloorCount(ActMap map, ActMapSpec spec, List<ActMapRuleViolation> violations)
     {
-        if (map.TotalFloors != ActMapLayout.TotalFloors)
+        if (map.TotalFloors != spec.TotalFloors)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Act map must have {ActMapLayout.TotalFloors} floors, found {map.TotalFloors}."));
+                $"Act map must have {spec.TotalFloors} floors, found {map.TotalFloors}."));
         }
     }
 
@@ -83,26 +90,27 @@ public sealed class TopologicalIntegrityRule : IActMapRule
         }
     }
 
-    private void CheckBossFloor(ActMap map, List<ActMapRuleViolation> violations)
+    private void CheckBossFloor(ActMap map, ActMapSpec spec, List<ActMapRuleViolation> violations)
     {
         MapNode bossNode = map.GetNode(map.BossNodeId);
-        if (bossNode.Placement.Floor != ActMapLayout.BossFloor)
+        if (bossNode.Placement.Floor != spec.BossFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Boss node {bossNode.Id} must reside on floor {ActMapLayout.BossFloor}, found floor {bossNode.Placement.Floor}."));
+                $"Boss node {bossNode.Id} must reside on floor {spec.BossFloor}, found floor {bossNode.Placement.Floor}."));
         }
     }
 
-    private void CheckPreBossLinks(ActMap map, List<ActMapRuleViolation> violations)
+    private void CheckPreBossLinks(ActMap map, ActMapSpec spec, List<ActMapRuleViolation> violations)
     {
-        foreach (MapNode preNode in map.GetFloorNodes(ActMapLayout.PreBossForgeFloor))
+        int preBossFloor = spec.BossFloor - 1;
+        foreach (MapNode preNode in map.GetFloorNodes(preBossFloor))
         {
             if (!preNode.NextNodeIds.Contains(map.BossNodeId))
             {
                 violations.Add(new ActMapRuleViolation(
                     Name,
-                    $"Floor {ActMapLayout.PreBossForgeFloor} node {preNode.Id} does not connect to Boss node {map.BossNodeId}."));
+                    $"Floor {preBossFloor} node {preNode.Id} does not connect to Boss node {map.BossNodeId}."));
             }
         }
     }

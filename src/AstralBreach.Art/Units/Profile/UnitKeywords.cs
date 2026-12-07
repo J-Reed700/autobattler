@@ -19,6 +19,12 @@ internal static class UnitKeywords
         ("breacher", UnitFaction.Kinetic), ("apex", UnitFaction.Kinetic), ("void", UnitFaction.Void), ("obsidian", UnitFaction.Void),
         ("singularity", UnitFaction.Void), ("horizon", UnitFaction.Void), ("rift", UnitFaction.Void), ("vex9", UnitFaction.Void),
         ("corruptor", UnitFaction.Void), ("aether", UnitFaction.Void),
+        ("sol", UnitFaction.Forge), ("clutch", UnitFaction.Forge), ("ember", UnitFaction.Forge), ("dragonspawn", UnitFaction.Forge), ("wyrmkin", UnitFaction.Forge),
+        ("malakor", UnitFaction.Ossuary), ("ghoul", UnitFaction.Ossuary), ("ritual", UnitFaction.Ossuary), ("abomination", UnitFaction.Ossuary),
+        ("charybdis", UnitFaction.Void), ("abyssal", UnitFaction.Void), ("tide", UnitFaction.Void), ("deep", UnitFaction.Void),
+        ("ironclad", UnitFaction.Forge), ("vector", UnitFaction.Chrono), ("brood", UnitFaction.Ossuary), ("null", UnitFaction.Void),
+        ("bastion", UnitFaction.Aegis), ("medic", UnitFaction.Aegis), ("sapper", UnitFaction.Forge), ("sergeant", UnitFaction.Kinetic),
+        ("adept", UnitFaction.Chrono), ("ballista", UnitFaction.Forge), ("paragon", UnitFaction.Aegis),
     ]);
 
     public static KeywordTable<StructureKind> Structures { get; } = new(
@@ -39,6 +45,10 @@ internal static class UnitKeywords
         ("titan", BodyPlan.Heavy), ("dreadnought", BodyPlan.Heavy), ("mech", BodyPlan.Heavy), ("mortar", BodyPlan.Heavy),
         ("bulwark", BodyPlan.Armoured), ("sovereign", BodyPlan.Armoured), ("obsidian_warden", BodyPlan.Armoured), ("chrono_warden", BodyPlan.Armoured),
         ("brawler", BodyPlan.Armoured), ("impact_warden", BodyPlan.Armoured), ("praetorian", BodyPlan.Armoured),
+        ("ballista", BodyPlan.Heavy), ("tyrant", BodyPlan.Heavy), ("centurion", BodyPlan.Heavy), ("harbinger", BodyPlan.Heavy),
+        ("overmind", BodyPlan.Heavy), ("mantis", BodyPlan.Insectoid), ("matron", BodyPlan.Insectoid), ("spark", BodyPlan.Flyer),
+        ("sergeant", BodyPlan.Armoured), ("paragon", BodyPlan.Armoured), ("aeon", BodyPlan.Armoured), ("orbital", BodyPlan.Armoured),
+        ("ram", BodyPlan.Armoured), ("null_warden", BodyPlan.Armoured),
     ]);
 
     public static KeywordTable<WeaponKind> Weapons { get; } = new(
@@ -59,6 +69,11 @@ internal static class UnitKeywords
         ("acolyte", WeaponKind.Staff), ("chantress", WeaponKind.Staff), ("pyromancer", WeaponKind.Staff), ("archon", WeaponKind.Staff),
         ("inquisitor", WeaponKind.Staff), ("tactician", WeaponKind.Staff), ("corruptor", WeaponKind.Staff), ("conductor", WeaponKind.Staff),
         ("sentinel", WeaponKind.Staff), ("harvest", WeaponKind.Scythe), ("mech", WeaponKind.Sword),
+        ("medic", WeaponKind.Staff), ("sapper", WeaponKind.Hammer), ("sergeant", WeaponKind.Sword), ("adept", WeaponKind.Staff),
+        ("ballista", WeaponKind.ShoulderCannon), ("paragon", WeaponKind.Greatsword), ("cleric", WeaponKind.Staff), ("alchemist", WeaponKind.Staff),
+        ("tyrant", WeaponKind.Greatsword), ("seraph", WeaponKind.Staff), ("welder", WeaponKind.Hammer), ("centurion", WeaponKind.Greatsword),
+        ("censor", WeaponKind.Staff), ("harbinger", WeaponKind.Scythe), ("blinker", WeaponKind.TwinBlades), ("conduit", WeaponKind.Staff),
+        ("mantis", WeaponKind.Claws), ("overmind", WeaponKind.Staff), ("zealot", WeaponKind.TwinBlades), ("reaver", WeaponKind.Scythe),
     ]);
 
     public static KeywordTable<OffHandKind> OffHands { get; } = new(
@@ -67,6 +82,9 @@ internal static class UnitKeywords
         ("knight", OffHandKind.Shield), ("praetorian", OffHandKind.Shield), ("moon_sentinel", OffHandKind.Shield), ("arc_sentinel", OffHandKind.EnergyBarrier),
         ("aegis_bulwark", OffHandKind.EnergyBarrier), ("chrono_warden", OffHandKind.EnergyBarrier), ("oracle", OffHandKind.Orb), ("weaver", OffHandKind.Orb),
         ("pyromancer", OffHandKind.Orb), ("chantress", OffHandKind.Orb),
+        ("medic", OffHandKind.Orb), ("sergeant", OffHandKind.Shield), ("adept", OffHandKind.Orb), ("paragon", OffHandKind.EnergyBarrier),
+        ("cleric", OffHandKind.Orb), ("alchemist", OffHandKind.Orb), ("seraph", OffHandKind.Orb), ("centurion", OffHandKind.Shield),
+        ("censor", OffHandKind.Orb), ("conduit", OffHandKind.Orb), ("null_warden", OffHandKind.Shield),
     ]);
 
     public static KeywordTable<HeadKind> Heads { get; } = new(
@@ -78,6 +96,11 @@ internal static class UnitKeywords
         ("oracle", HeadKind.Haloed), ("golem", HeadKind.Monoeye), ("scrap", HeadKind.Monoeye), ("sniper", HeadKind.Monoeye),
         ("marksman", HeadKind.Monoeye), ("aegis", HeadKind.Crested), ("seraphina", HeadKind.Crested), ("forge", HeadKind.Horned), ("starforged", HeadKind.Horned),
         ("kinetic", HeadKind.Visor), ("chrono", HeadKind.Visor),
+        ("medic", HeadKind.Visor), ("sapper", HeadKind.Monoeye), ("paragon", HeadKind.Haloed), ("cleric", HeadKind.Haloed),
+        ("solaris", HeadKind.Haloed), ("alchemist", HeadKind.Hood), ("tyrant", HeadKind.Crowned), ("aeon", HeadKind.Visor),
+        ("penumbra", HeadKind.Hood), ("seraph", HeadKind.Haloed), ("welder", HeadKind.Monoeye), ("centurion", HeadKind.Crested),
+        ("censor", HeadKind.Hood), ("harbinger", HeadKind.Skull), ("blinker", HeadKind.Visor), ("overmind", HeadKind.Haloed),
+        ("zealot", HeadKind.Hood), ("reaver", HeadKind.Hood),
     ]);
 
     public static KeywordTable<BackKind> Backs { get; } = new(
@@ -87,15 +110,19 @@ internal static class UnitKeywords
         ("tactician", BackKind.BannerPole), ("templar", BackKind.Cape), ("ronin", BackKind.Cape), ("inquisitor", BackKind.Cape),
         ("ossuary", BackKind.Spines), ("plague", BackKind.Spines), ("forge", BackKind.Reactor), ("starforged", BackKind.Reactor), ("mech", BackKind.Reactor),
         ("juggernaut", BackKind.Reactor), ("sovereign", BackKind.Cape), ("knight", BackKind.Cape),
+        ("sapper", BackKind.Reactor), ("sergeant", BackKind.BannerPole), ("paragon", BackKind.Wings), ("tyrant", BackKind.Spines),
+        ("aeon", BackKind.Cape), ("starfire", BackKind.Reactor), ("seraph", BackKind.Wings), ("orbital", BackKind.Thrusters),
+        ("welder", BackKind.Reactor), ("centurion", BackKind.Cape), ("harbinger", BackKind.Wings), ("blinker", BackKind.Thrusters),
     ]);
 
     public static KeywordTable<FlyerRole> FlyerRoles { get; } = new(
     [
-        ("moth", FlyerRole.Moth), ("wisp", FlyerRole.Wisp), ("spore", FlyerRole.Sac),
+        ("moth", FlyerRole.Moth), ("wisp", FlyerRole.Wisp), ("spore", FlyerRole.Sac), ("spark", FlyerRole.Wisp),
     ]);
 
     public static KeywordTable<InsectRole> InsectRoles { get; } = new(
     [
         ("reaver", InsectRole.Reaver), ("spitter", InsectRole.Spitter), ("brood", InsectRole.Brood),
+        ("mantis", InsectRole.Reaver), ("matron", InsectRole.Brood),
     ]);
 }
