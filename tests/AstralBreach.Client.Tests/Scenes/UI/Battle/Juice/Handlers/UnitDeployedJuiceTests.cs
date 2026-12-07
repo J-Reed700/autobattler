@@ -53,7 +53,7 @@ public sealed class UnitDeployedJuiceTests
     {
         JuicePlan plan = Deploy(Warden, Faction.Enemy, tick: 120);
 
-        Assert.Equal(new BossArrival(Warden, "Obsidian Warden"), plan.BossTaunt);
+        Assert.Equal(new BossArrival(Warden, "Obsidian Warden", PromotionStage.Base), plan.BossTaunt);
         Assert.Equal(new MomentCue("BOSS CONTACT", BattleTone.EnemyAccent), plan.Callout);
         Assert.Equal<SfxCueId>([SfxCueId.WaveHorn], plan.Sounds);
     }

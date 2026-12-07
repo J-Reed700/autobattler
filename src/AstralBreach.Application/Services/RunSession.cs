@@ -134,6 +134,14 @@ public sealed class RunSession
         return result;
     }
 
+    /// <summary>Awakens the current act's Boss node as an Overclocked encounter and saves the updated run.</summary>
+    /// <exception cref="InvalidOperationException">The act's boss cannot currently be awakened.</exception>
+    public void AwakenActBoss()
+    {
+        Run.AwakenActBoss();
+        Save();
+    }
+
     /// <summary>
     /// Settles the finished battle into the run and rolls its spoils. The game completes a battle through
     /// <see cref="BattleCompleter"/>, which also collects the fight's cosmetic drop; tests that play a run without a

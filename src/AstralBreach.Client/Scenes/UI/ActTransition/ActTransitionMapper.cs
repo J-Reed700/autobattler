@@ -29,7 +29,7 @@ internal static class ActTransitionMapper
             Vault(transition, catalog),
             transition.CosmeticReward,
             run.Commander.Definition.Id,
-            Readiness(run, transition.Awards),
+            Readiness(run, transition.Awards, catalog),
             transition.Kind);
     }
 
@@ -96,14 +96,16 @@ internal static class ActTransitionMapper
     }
 
     /// <summary>The run's readiness for the next act, after the transition's <paramref name="awards"/>.</summary>
-    public static TransitionReadinessModel Readiness(RunSnapshot run, ActTransitionAwardsSnapshot awards)
+    public static TransitionReadinessModel Readiness(RunSnapshot run, ActTransitionAwardsSnapshot awards, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(awards);
+        ArgumentNullException.ThrowIfNull(catalog);
         RunCommanderSnapshot commander = run.Commander;
         string hull = HullReadoutText.For(commander.CurrentHp, commander.MaxHp);
         int salvage = run.Inventory.Salvage;
         int depth = run.Settings.BreachDepth;
+        string? bonusRelicName = awards.BonusRelicId is { } relicId ? catalog.GetRelic(relicId).Name : null;
         return new TransitionReadinessModel(
             awards.MaxHpBonus > 0
                 ? string.Create(CultureInfo.InvariantCulture, $"{hull}  (+{awards.HpRestored} HP, +{awards.MaxHpBonus} MAX)")
@@ -113,7 +115,8 @@ internal static class ActTransitionMapper
                 ? $"{SalvageAmountText.For(salvage)}  ({SalvageAmountText.Delta(awards.SalvageAwarded)})"
                 : SalvageAmountText.For(salvage),
             string.Create(CultureInfo.InvariantCulture, $"{run.Inventory.Deck.Count} CARDS"),
-            BreachDepthText.Compact(BreachDepthModifiers.ForDepth(depth)));
+            BreachDepthText.Compact(BreachDepthModifiers.ForDepth(depth)),
+            bonusRelicName);
     }
 
     // The act the transition follows, in Roman numerals. Acts I–IV can transition onward; Act V ends the run.

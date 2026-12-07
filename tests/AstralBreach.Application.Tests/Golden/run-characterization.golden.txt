@@ -667,6 +667,7 @@
       run.battlesWon=6
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_chrono_jade"
@@ -713,6 +714,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -1327,6 +1329,7 @@
       run.battlesWon=6
       run.currentHp=84
       run.maxHp=84
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_chrono_jade"
@@ -1350,6 +1353,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -1886,6 +1890,7 @@
       run.battlesWon=12
       run.currentHp=94
       run.maxHp=94
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_crown_scrapyard_halo"
@@ -1913,6 +1918,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -2343,6 +2349,7 @@
       run.battlesWon=19
       run.currentHp=112
       run.maxHp=112
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
       run.pendingActTransition.cosmeticReward="cos_aura_solar_corona"
@@ -2846,6 +2853,7 @@
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
@@ -2869,6 +2877,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -3369,6 +3378,7 @@
       run.battlesWon=15
       run.currentHp=100
       run.maxHp=100
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_frame_chrono_jade"
@@ -3396,6 +3406,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -3877,6 +3888,7 @@
       run.battlesWon=20
       run.currentHp=124
       run.maxHp=124
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
       run.pendingActTransition.cosmeticReward="cos_mantle_umbral_crescents"
@@ -4428,6 +4440,7 @@
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_mantle_umbral_crescents"
@@ -4455,6 +4468,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -4904,6 +4918,7 @@
       run.battlesWon=15
       run.currentHp=114
       run.maxHp=114
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_crown_scrapyard_halo"
@@ -4927,6 +4942,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -5760,6 +5776,7 @@
       run.battlesWon=6
       run.currentHp=86
       run.maxHp=86
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_chrono_jade"
@@ -5783,6 +5800,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -6282,6 +6300,7 @@
       run.battlesWon=11
       run.currentHp=96
       run.maxHp=96
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
@@ -6309,6 +6328,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -6745,6 +6765,7 @@
       run.battlesWon=18
       run.currentHp=114
       run.maxHp=114
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
       run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
@@ -7235,6 +7256,7 @@
       run.battlesWon=5
       run.currentHp=80
       run.maxHp=80
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_hazard_crimson"
@@ -7258,6 +7280,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -7649,6 +7672,7 @@
       run.battlesWon=10
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_mantle_umbral_crescents"
@@ -7676,6 +7700,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -8402,6 +8427,7 @@
       run.battlesWon=7
       run.currentHp=86
       run.maxHp=86
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -8425,6 +8451,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -9448,6 +9475,7 @@
       run.battlesWon=6
       run.currentHp=98
       run.maxHp=98
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -9471,6 +9499,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -9925,6 +9954,7 @@
       run.battlesWon=13
       run.currentHp=108
       run.maxHp=108
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward=null
@@ -9952,6 +9982,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -10515,6 +10546,7 @@
       run.battlesWon=21
       run.currentHp=118
       run.maxHp=118
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
       run.pendingActTransition.cosmeticReward=null
@@ -11209,6 +11241,7 @@
       run.battlesWon=8
       run.currentHp=88
       run.maxHp=88
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -11232,6 +11265,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -12321,6 +12355,7 @@
       run.battlesWon=6
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_brushed_brass"
@@ -12348,6 +12383,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -13061,6 +13097,7 @@
       run.battlesWon=7
       run.currentHp=98
       run.maxHp=98
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
@@ -13084,6 +13121,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -13830,6 +13868,7 @@
       run.battlesWon=7
       run.currentHp=88
       run.maxHp=88
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
@@ -13853,6 +13892,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -14403,6 +14443,7 @@
       run.battlesWon=15
       run.currentHp=74
       run.maxHp=92
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_mantle_starforged_pauldrons"
@@ -14429,6 +14470,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -15014,6 +15056,7 @@
       run.battlesWon=6
       run.currentHp=82
       run.maxHp=82
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_mantle_pendulum_blades"
@@ -15041,6 +15084,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -15657,6 +15701,7 @@
       run.battlesWon=14
       run.currentHp=92
       run.maxHp=92
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_frame_eclipse_silver"
@@ -15679,6 +15724,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -16076,6 +16122,7 @@
       run.battlesWon=19
       run.currentHp=102
       run.maxHp=102
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
       run.pendingActTransition.cosmeticReward="cos_aura_spore_orbit"
@@ -16588,6 +16635,7 @@
       run.battlesWon=6
       run.currentHp=92
       run.maxHp=92
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_eclipse_silver"
@@ -16611,6 +16659,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -17106,6 +17155,7 @@
       run.battlesWon=5
       run.currentHp=94
       run.maxHp=94
+      run.pendingActTransition.bonusRelicId=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -17129,6 +17179,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.bonusRelicId
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward

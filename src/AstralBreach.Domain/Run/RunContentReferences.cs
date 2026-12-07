@@ -76,6 +76,7 @@ internal static class RunContentReferences
         {
             check.RequireAll(content.Relics, transition.RelicChoices, "act transition relic choice");
             check.Require(content.Relics, transition.ClaimedRelicId, "act transition claimed relic");
+            check.Require(content.Relics, transition.Awards.BonusRelicId, "act transition bonus relic");
             check.Require(content.Cosmetics, transition.CosmeticReward, "act transition cosmetic");
         }
 

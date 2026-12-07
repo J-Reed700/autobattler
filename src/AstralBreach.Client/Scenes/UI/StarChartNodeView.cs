@@ -28,5 +28,8 @@ internal sealed class StarChartNodeView
     public required Color StatusColor { get; init; }
     public string? BossDisplayName { get; init; }
     public UnitDefId? BossUnitDefId { get; init; }
+    public UnitDefId? FeaturedUnitDefId { get; init; }
+    public required PromotionStage FeaturedUnitStage { get; init; }
+    public required bool CanAwaken { get; init; }
     public required IReadOnlyList<UnitDefId> SquadUnitDefIds { get; init; }
 }

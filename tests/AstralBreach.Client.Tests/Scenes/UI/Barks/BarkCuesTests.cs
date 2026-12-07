@@ -12,7 +12,7 @@ public sealed class BarkCuesTests
         var vaelis = new UnitDefId("commander_vaelis");
 
         Assert.Equal(
-            new BarkCue(vaelis, "VAELIS", "\"Hold the line.\"", AstralPalette.ForFaction("aegis")),
+            new BarkCue(vaelis, PromotionStage.Base, "VAELIS", "\"Hold the line.\"", AstralPalette.ForFaction("aegis")),
             BarkCues.ForCommander(vaelis, "VAELIS", "aegis", "Hold the line."));
     }
 
@@ -22,7 +22,7 @@ public sealed class BarkCuesTests
         var harvester = new UnitDefId("boss_void_harvester");
 
         Assert.Equal(
-            new BarkCue(harvester, "VOID HARVESTER", "\"Kneel.\"", AstralPalette.EnemyAccent),
-            BarkCues.ForBoss(harvester, "Void Harvester", "Kneel."));
+            new BarkCue(harvester, PromotionStage.Veteran, "VOID HARVESTER", "\"Kneel.\"", AstralPalette.EnemyAccent),
+            BarkCues.ForBoss(harvester, PromotionStage.Veteran, "Void Harvester", "Kneel."));
     }
 }

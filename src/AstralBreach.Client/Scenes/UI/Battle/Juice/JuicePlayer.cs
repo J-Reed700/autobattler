@@ -52,11 +52,11 @@ internal sealed class JuicePlayer
         {
             if (boss.PhaseNumber is int phaseNumber)
             {
-                _barks.ShowBossPhaseTaunt(boss.DefId, boss.Name, phaseNumber);
+                _barks.ShowBossPhaseTaunt(boss.DefId, boss.Name, phaseNumber, boss.VisualStage);
             }
             else
             {
-                _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntOnArrivalSeconds);
+                _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntOnArrivalSeconds, boss.VisualStage);
             }
         }
 

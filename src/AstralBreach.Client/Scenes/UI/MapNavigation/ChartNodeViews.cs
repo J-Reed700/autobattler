@@ -16,7 +16,8 @@ internal static class ChartNodeViews
             JitterX = map.Placement.JitterX, JitterY = map.Placement.JitterY, IsVisited = node.Standing.IsVisited, IsCurrent = node.Standing.IsCurrent,
             IsReachable = node.Standing.IsReachable, IsInLiveSubgraph = node.Standing.IsInLiveSubgraph, NextNodeIds = map.NextNodeIds,
             Headline = node.Preview.Headline, Detail = node.Preview.Detail, StatusText = node.StatusText, StatusColor = ActMapPalette.Status(node.Status),
-            BossDisplayName = node.Squad.BossName, BossUnitDefId = node.Squad.BossUnitId, SquadUnitDefIds = node.Squad.Units
+            BossDisplayName = node.Squad.BossName, BossUnitDefId = node.Squad.BossUnitId, FeaturedUnitDefId = node.Squad.FeaturedUnitId,
+            FeaturedUnitStage = map.FeaturedUnitStage, CanAwaken = map.CanAwaken, SquadUnitDefIds = node.Squad.Units
         };
     }
 }

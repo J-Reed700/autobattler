@@ -32,4 +32,17 @@ public sealed class StandeeRankTests
         Assert.Equal(veteran, rank.Veteran);
         Assert.Equal(apex, rank.Apex);
     }
+
+    [Theory]
+    [InlineData(PromotionStage.Base, false, false)]
+    [InlineData(PromotionStage.Veteran, true, false)]
+    [InlineData(PromotionStage.Apex, true, true)]
+    public void AnUnpromotedEnemyUsesItsVisualStageForStandeeRank(PromotionStage visualStage, bool veteran, bool apex)
+    {
+        StandeeRank rank = StandeeRank.Of(StandeeUnits.Of(Faction.Enemy).AsClass(UnitClass.Boss).WithVisualStage(visualStage));
+
+        Assert.Equal(visualStage, rank.Stage);
+        Assert.Equal(veteran, rank.Veteran);
+        Assert.Equal(apex, rank.Apex);
+    }
 }

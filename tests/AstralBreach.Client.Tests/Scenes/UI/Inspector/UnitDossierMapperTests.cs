@@ -146,5 +146,22 @@ public sealed class UnitDossierMapperTests
         new VitalBarModel("MANA", "37 / 100", 37.9, 100, AstralPalette.ManaBlue),
         Map(DossierUnits.Ally.WithMana(37.9, 100)).Vitals.Mana);
 
+    [Theory]
+    [InlineData(PromotionStage.Veteran, "BOSS · T2 · VANGUARD", "★★ VETERAN")]
+    [InlineData(PromotionStage.Apex, "BOSS · T3 · VANGUARD", "★★★ APEX")]
+    public void ATierOneBossWithEscalatedVisualStageShowsItsVisualPortraitBadgeAndEyebrow(
+        PromotionStage visualStage,
+        string expectedEyebrow,
+        string expectedBadge)
+    {
+        UnitSnapshot boss = DossierUnits.Hostile.AsClass(UnitClass.Boss).WithVisualStage(visualStage);
+
+        UnitDossierModel dossier = Map(boss);
+
+        Assert.Equal(visualStage, dossier.Header.Stage);
+        Assert.Equal(expectedEyebrow, dossier.Header.Eyebrow);
+        Assert.Equal(expectedBadge, Assert.Single(dossier.Tags.Leading).Text);
+    }
+
     private UnitDossierModel Map(UnitSnapshot unit) => UnitDossierMapper.Map(unit, DossierDefinitions.Plain, _catalog);
 }

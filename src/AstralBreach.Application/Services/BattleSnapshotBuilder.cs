@@ -143,7 +143,7 @@ internal sealed class BattleSnapshotBuilder
             ThornsDamage: u.ThornsDamage,
             Strike: new UnitStrikeSnapshot(Range: u.Stats.Range, Haste: u.Stats.Offense.Haste));
 
-    private static UnitLoadoutSnapshot BuildLoadout(Unit u)
+    private UnitLoadoutSnapshot BuildLoadout(Unit u)
     {
         UnitStats baseline = u.TierBaseline;
         return new UnitLoadoutSnapshot(
@@ -156,7 +156,8 @@ internal sealed class BattleSnapshotBuilder
                 Range: baseline.Range,
                 Haste: baseline.Offense.Haste),
             AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
-            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
+            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList(),
+            VisualStage: _battle.VisualStageOf(u));
     }
 
     private static BossPhaseSnapshot? BuildBossPhase(Unit u)

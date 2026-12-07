@@ -13,7 +13,10 @@ internal static class StandeeUnits
         unit with { Profile = unit.Profile with { IsLegendaryHero = true } };
 
     public static UnitSnapshot AtTier(this UnitSnapshot unit, int tier) =>
-        unit with { Loadout = unit.Loadout with { Tier = tier } };
+        unit with { Loadout = unit.Loadout with { Tier = tier, VisualStage = PromotionTiers.StageOf(tier) } };
+
+    public static UnitSnapshot WithVisualStage(this UnitSnapshot unit, PromotionStage stage) =>
+        unit with { Loadout = unit.Loadout with { VisualStage = stage } };
 
     public static UnitSnapshot WithTraits(this UnitSnapshot unit, IReadOnlyList<UnitTrait>? traits) =>
         unit with { Profile = unit.Profile with { Traits = traits } };

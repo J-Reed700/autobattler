@@ -46,7 +46,21 @@ public sealed class SquadMapperTests
         SquadPreview squad = Squad(encounter, MapNodeType.Boss);
 
         Assert.Equal(boss, squad.BossUnitId);
+        Assert.Equal(boss, squad.FeaturedUnitId);
         Assert.Equal(_samples.Catalog.Units[boss].Name, squad.BossName);
+    }
+
+    [Fact]
+    public void AnEliteEncounterFeaturesItsDoctrineBearer()
+    {
+        EncounterDefinition elite = _samples.Catalog.Encounters.Values.First(candidate =>
+            candidate.Tier == EncounterTier.Elite && candidate.Spawns.Any(spawn => spawn.IsDoctrineBearer));
+        UnitDefId bearer = elite.Spawns.First(spawn => spawn.IsDoctrineBearer).UnitDefId;
+
+        SquadPreview squad = Squad(elite, MapNodeType.Elite);
+
+        Assert.Null(squad.BossUnitId);
+        Assert.Equal(bearer, squad.FeaturedUnitId);
     }
 
     [Fact]

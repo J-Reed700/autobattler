@@ -10,4 +10,11 @@ public sealed record MapNodeSnapshot(
     IReadOnlyList<MapNodeId> NextNodeIds,
     EncounterDefId? EncounterId,
     AnomalyEventDefId? EventId,
-    SectorThreatSnapshot Threat);
+    SectorThreatSnapshot Threat)
+{
+    /// <summary>The Domain-computed visual promotion stage of the node's featured enemy unit.</summary>
+    public PromotionStage FeaturedUnitStage => Threat.FeaturedUnitStage;
+
+    /// <summary>Whether the player can currently awaken this node as an Overclocked Act Boss.</summary>
+    public bool CanAwaken => Threat.CanAwaken;
+}

@@ -13,21 +13,30 @@ internal sealed class ChartMedallions
     private readonly ArtLibrary _art;
     private readonly Control _layer;
     private readonly Action<MapNodeId> _select;
+    private readonly Action<MapNodeId> _pinBossDossier;
     private readonly Action<StarChartNodeView?> _hover;
     private readonly List<StarChartNodeWidget> _medallions = [];
 
     /// <summary>
     /// Keeps the medallions on <paramref name="layer"/>: a click selects a medallion's node through
-    /// <paramref name="select"/>, and <paramref name="hover"/> hears of the node the pointer enters, or (with null) leaves.
+    /// <paramref name="select"/>, clicking the Boss sanctum pins its dossier through <paramref name="pinBossDossier"/>,
+    /// and <paramref name="hover"/> hears of the node the pointer enters, or (with null) leaves.
     /// </summary>
-    public ChartMedallions(ArtLibrary art, Control layer, Action<MapNodeId> select, Action<StarChartNodeView?> hover)
+    public ChartMedallions(
+        ArtLibrary art,
+        Control layer,
+        Action<MapNodeId> select,
+        Action<MapNodeId> pinBossDossier,
+        Action<StarChartNodeView?> hover)
     {
         _art = art;
         ArgumentNullException.ThrowIfNull(layer);
         ArgumentNullException.ThrowIfNull(select);
+        ArgumentNullException.ThrowIfNull(pinBossDossier);
         ArgumentNullException.ThrowIfNull(hover);
         _layer = layer;
         _select = select;
+        _pinBossDossier = pinBossDossier;
         _hover = hover;
     }
 
@@ -39,6 +48,7 @@ internal sealed class ChartMedallions
         {
             StarChartNodeWidget existing = _medallions[i];
             existing.Clicked -= _select;
+            existing.BossDossierPinned -= _pinBossDossier;
             existing.HoveredChanged -= _hover;
             _layer.RemoveChild(existing);
             existing.QueueFree();
@@ -49,6 +59,7 @@ internal sealed class ChartMedallions
         {
             var medallion = new StarChartNodeWidget(_art, node);
             medallion.Clicked += _select;
+            medallion.BossDossierPinned += _pinBossDossier;
             medallion.HoveredChanged += _hover;
             _layer.AddChild(medallion);
             _medallions.Add(medallion);

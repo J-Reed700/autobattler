@@ -6,9 +6,11 @@ namespace AstralBreach.Client.Scenes.UI.ActTransition;
 /// <param name="Salvage">The run's Salvage with what the transition awarded, e.g. "140  (+60)".</param>
 /// <param name="Deck">The deck's size, e.g. "14 CARDS".</param>
 /// <param name="Depth">The run's breach depth and its title, e.g. "D2 · FRACTURED".</param>
+/// <param name="AwakenedBonusRelic">The bonus relic granted for defeating an Awakened Boss, or null if none.</param>
 internal sealed record TransitionReadinessModel(
     string Hull,
     TransitionTone HullTone,
     string Salvage,
     string Deck,
-    string Depth);
+    string Depth,
+    string? AwakenedBonusRelic = null);

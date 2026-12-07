@@ -39,6 +39,12 @@ internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
                 return;
             }
 
+            if (run.SeeksApexElites && snapshot.Map.GetNode(snapshot.Map.BossNodeId).CanAwaken)
+            {
+                session.AwakenActBoss();
+                continue;
+            }
+
             if (!run.SeeksApexElites || ApexEliteSeeker.TryEnter(session, snapshot) is null)
             {
                 policy.Act(session, snapshot);

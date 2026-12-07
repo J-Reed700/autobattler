@@ -51,7 +51,7 @@ internal static class SectorPreviewMapper
         int waveCount = threat.TotalWaves;
         string waveTag = $" • {waveCount} {(waveCount == 1 ? "Wave" : "Waves")}";
         string hostileLabel = $"{encounter.Spawns.Count} {(encounter.Spawns.Count == 1 ? "Hostile" : "Hostiles")}";
-        return new SectorPreview($"{encounter.Name}{waveTag}", $"{hostileLabel} • {ThreatSummary(threat)}{ModifierSuffix(threat.Sector)}");
+        return new SectorPreview($"{encounter.Name}{waveTag}", $"{hostileLabel} • {ThreatSummary(threat)}{ModifierSuffix(threat.Sector, encounter.IsBoss)}");
     }
 
     private static SectorPreview Room(MapNodeType nodeType, RunSnapshot run) => nodeType switch
@@ -76,7 +76,7 @@ internal static class SectorPreviewMapper
         return $"Threat {(hpPct >= 0 ? "+" : string.Empty)}{hpPct}% HP / {(atkPct >= 0 ? "+" : string.Empty)}{atkPct}% ATK";
     }
 
-    private static string ModifierSuffix(SectorModifierRule sector)
+    private static string ModifierSuffix(SectorModifierRule sector, bool isBoss)
     {
         if (sector.Modifier == SectorModifier.None)
         {
@@ -84,6 +84,9 @@ internal static class SectorPreviewMapper
         }
 
         SectorModifierInfo modInfo = SectorModifierInfo.For(sector);
-        return $" — {modInfo.Title}: {modInfo.CombatRule} Reward: {modInfo.RewardBonus}";
+        string rewardBonus = isBoss && sector.IsApex
+            ? BossAwakeningText.BossOverclockRewardBonus(sector)
+            : modInfo.RewardBonus;
+        return $" — {modInfo.Title}: {modInfo.CombatRule} Reward: {rewardBonus}";
     }
 }

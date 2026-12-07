@@ -56,7 +56,13 @@ internal sealed class ActMapSamples
         [.. leadsTo.Select(Id)],
         EncounterOf(type),
         EventId: null,
-        new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), EnemyHpMultiplier: 1.0, EnemyDamageMultiplier: 1.0, TotalWaves: 0));
+        new SectorThreatSnapshot(
+            SectorModifierRules.For(SectorModifier.None),
+            EnemyHpMultiplier: 1.0,
+            EnemyDamageMultiplier: 1.0,
+            TotalWaves: 0,
+            FeaturedUnitStage: PromotionStage.Base,
+            CanAwaken: false));
 
     /// <summary>
     /// A map of three floors: node 1 leads to 2 and 3, which both lead to 4, which leads to the boss 5. The commander

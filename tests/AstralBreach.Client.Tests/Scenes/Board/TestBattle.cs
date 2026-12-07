@@ -47,7 +47,8 @@ internal static class TestBattle
             UnlockedTierBonuses: UnlockedTierBonuses.None,
             new UnitTierBaselineSnapshot(Attack: 5, Flux: 0, Armor: 0, Range: 1, Haste: 1.0),
             AttachedAugments: [],
-            EquippedItemIds: []));
+            EquippedItemIds: [],
+            VisualStage: PromotionStage.Base));
 
     /// <summary><paramref name="unit"/> as a unit of <paramref name="unitClass"/>.</summary>
     public static UnitSnapshot AsClass(this UnitSnapshot unit, UnitClass unitClass) =>

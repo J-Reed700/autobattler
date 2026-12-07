@@ -8,9 +8,11 @@ namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 /// <param name="ToggleMode">The player pressed the mode pill.</param>
 /// <param name="SaveAndReturnToTitle">The player pressed MENU.</param>
 /// <param name="DismissToast">The player pressed the toast's ✕.</param>
+/// <param name="AwakenActBoss">The player pressed the Awakened Boss pact button on the Boss Dossier.</param>
 internal sealed record ActMapSignals(
     Action<MapNodeId> SelectNode,
     Action ViewDeck,
     Action ToggleMode,
     Action SaveAndReturnToTitle,
-    Action DismissToast);
+    Action DismissToast,
+    Action AwakenActBoss);

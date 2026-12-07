@@ -50,6 +50,14 @@ internal static class ActMapSnapshotBuilder
         int totalWaves = encounter is null
             ? 0
             : ReinforcementWaves.Total(encounter.Spawns, BreachDepthModifiers.ForDepth(run.BreachDepth).Enemies);
-        return new SectorThreatSnapshot(SectorModifierRules.For(node.Modifier), scaling.EnemyStats.HpMultiplier, scaling.EnemyStats.DamageMultiplier, totalWaves);
+        PromotionStage featuredStage = EncounterTierRules.FeaturedUnitStageFor(node.NodeType, run.ActNumber, run.BreachDepth, node.Modifier);
+        bool canAwaken = node.Id == run.Map.BossNodeId && run.CanAwakenActBoss();
+        return new SectorThreatSnapshot(
+            SectorModifierRules.For(node.Modifier),
+            scaling.EnemyStats.HpMultiplier,
+            scaling.EnemyStats.DamageMultiplier,
+            totalWaves,
+            featuredStage,
+            canAwaken);
     }
 }
