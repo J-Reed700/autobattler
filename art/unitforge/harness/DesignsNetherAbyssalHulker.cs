@@ -6,228 +6,269 @@ using PixelForge.Shading;
 using static Kit;
 
 /// <summary>
-/// Nether Behemoth (<c>nether_abyssal_hulker</c>): a massive corrupted Act 5 Void Dimension abyssal juggernaut on
-/// <c>Ual</c>. Built with a broad V-tapered obsidian torso, towering armored void-flesh and obsidian shoulders, an
-/// exposed pale cosmic-bone ribcage framing a blazing magenta rift-furnace core in its chest, a terrifying horned
-/// eldritch skull-helm with fierce glowing magenta V-slit eyes, and a massive obsidian-crystal void maul gripped
-/// firmly in an unmistakable bright pale-bone armored right gauntlet. Elite raises taller spiked obsidian shoulder
-/// ramparts, heavy plated greaves with bone knee spikes, larger curved skull-helm horns, a spiked left crusher
-/// gauntlet, and a banded obsidian-crystal great-maul; Champion erupts with twin back-mounted blazing obsidian
-/// monolith spires, a multi-horned sovereign dread-crown, bone-armored hip tassets, and a colossal cataclysm
-/// double-crystal void maul.
+/// Abyssal Hulker (<c>nether_abyssal_hulker</c>): a hulking, asymmetrical Act 5 Void Dimension abyssal crab-behemoth /
+/// living-obsidian rift-golem on <see cref="SpiderRig"/>. A massive low-slung, hunched boulder-carapace body cracked
+/// with glowing void fissures sits on four heavy armored crustacean limbs, featuring a sunken glowing furnace-maw
+/// lined with razor pale-bone fangs and glinting brow eyes embedded directly into its broad craggy carapace front,
+/// erupting dorsal magenta-and-cyan void-crystal clusters bursting through cracked obsidian plates along its back,
+/// one enormous raised asymmetrical crystallized abyssal crusher-claw / volcanic pincer, and a smaller jagged rending
+/// shard-claw on the opposite side. Escalates across Standard, Elite, and Champion with thicker layered obsidian
+/// carapace armor, larger erupting dorsal crystal formations, a wider roaring furnace-maw, and a gargantuan blazing
+/// crystallized crusher-claw.
 /// </summary>
 public static partial class Designs
 {
+    private static LegPlan AbyssalHulkerLegs => new(
+        Angles: [36f, 144f, -38f, -142f],
+        Hip: V(0.32f, 0.46f),
+        Knee: V(0.62f, 0.50f),
+        Ankle: V(0.78f, 0.20f),
+        Toe: V(0.86f, 0f));
+
     private static UnitBuild NetherAbyssalHulker(Tier tier)
     {
         bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
-        float girth = champion ? 1.14f : elite ? 1.07f : 1f;
-        var magRamp = new RampStyle(4, 0.24f, 0.05f, 8f, 1.25f);
-        var cyanRamp = new RampStyle(3, 0.22f, 0.04f, 6f, 1.25f);
-        var u = new UnitBuild(Ual, UnitFaction.Void)
-            .Standing("Sword_Idle", 0.3f)
-            .Body(["head"], ("M_Main", MaterialSlot.Hide), ("M_Joints", MaterialSlot.Gunmetal))
-            .Paint(MaterialSlot.Armor, "forearm.L", "forearm.R")
-            .Paint(MaterialSlot.Bone, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.36f * girth, 1.02f, "spine.001", "spine.002", "spine.003", "hips")
-            .Bones(1.16f, 1.44f, "shoulder.L", "shoulder.R")
-            .Bones(1.26f * girth, 1.04f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.28f * girth, 1.02f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.26f, 1.26f, "hand.L", "hand.R")
-            .Bones(1.54f, 1.26f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
-            .Style(MaterialSlot.Gunmetal, TwoTone.Of("#161124", 0.10f, 0.04f))
-            .Style(MaterialSlot.Cloth, TwoTone.Of("#1c1430", 0.10f, 0.04f))
-            .Style(MaterialSlot.Hide, TwoTone.Of("#2e1e48", 0.10f, 0.05f))
-            .Style(MaterialSlot.Armor, TwoTone.Of("#4a2c70", 0.11f, 0.05f))
-            .Style(MaterialSlot.Plate, TwoTone.Of("#7a58a8", 0.10f, 0.05f))
-            .Style(MaterialSlot.Bone, TwoTone.Of("#dcd4e8", 0.10f, 0.04f))
-            .Style(MaterialSlot.Trim, TwoTone.Of("#b45cff", 0.12f, 0.05f))
-            .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#07040d")))
-            .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#ff2e93"), magRamp), 0f, 1f, true))
-            .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#4ef2ff"), cyanRamp), 0f, 1f, true))
-            .Glow(Rgb.FromHex("#ff2e93")).Backdropped(Rgb.FromHex("#12081c")).Scaled(1.28f * tier.Size());
+        var magRamp = new RampStyle(4, 0.22f, 0.05f, 7f, 1.25f);
+        var cyanRamp = new RampStyle(3, 0.22f, 0.04f, 6f, 1.24f);
+        var u = new UnitBuild(new SpiderRig(AbyssalHulkerLegs, hub: 0.46f, top: 1.28f), UnitFaction.Void)
+            .Standing(ProceduralRig.Idle, 0f)
+            .Faced(-16f)
+            .Style(MaterialSlot.Gunmetal, TwoTone.Of("#151024", 0.10f, 0.04f))
+            .Style(MaterialSlot.Hide, TwoTone.Of("#26193e", 0.10f, 0.05f))
+            .Style(MaterialSlot.Armor, TwoTone.Of("#40276a", 0.11f, 0.05f))
+            .Style(MaterialSlot.Plate, TwoTone.Of("#7a5aa4", 0.10f, 0.05f))
+            .Style(MaterialSlot.Bone, TwoTone.Of("#e4dcf2", 0.10f, 0.04f))
+            .Style(MaterialSlot.Trim, TwoTone.Of("#a854ff", 0.12f, 0.05f))
+            .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#06030c")))
+            .Style(MaterialSlot.Energy, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#ff2e93"), magRamp), 0f, 1f, true))
+            .Style(MaterialSlot.Crystal, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#4cf4ff"), cyanRamp), 0f, 1f, true))
+            .Glow(Rgb.FromHex("#ff2e93"))
+            .Backdropped(Rgb.FromHex("#11071c"))
+            .Scaled(1.12f * tier.Size());
 
-        ChestSquare.Level(u);
-        TokenStance.Square(u, knees: 22f, headOn: true);
-        PoseBehemothArms(u);
-        AttachBehemothTorsoAndRibcage(u, elite, champion);
-        AttachBehemothSkullHelm(u, elite, champion);
-        AttachBehemothMaulAndGauntlets(u, elite, champion);
+        AttachHulkerCrustaceanLegs(u, elite, champion);
+        AttachHulkerBoulderCarapace(u, elite, champion);
+        AttachHulkerFurnaceMawAndEyes(u, elite, champion);
+        AttachHulkerDorsalCrystals(u, elite, champion);
+        AttachHulkerAsymmetricalClaws(u, elite, champion);
         return u;
     }
 
-    private static void PoseBehemothArms(UnitBuild u)
+    private static void AttachHulkerCrustaceanLegs(UnitBuild u, bool elite, bool champion)
     {
-        Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.62f, -0.72f, 0.22f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.46f, 0.14f, 0.84f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.66f, -0.68f, 0.18f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.54f, -0.06f, 0.78f));
-        Hands.Curl(u, "hand.L", 78f);
-    }
-
-    private static void AttachBehemothTorsoAndRibcage(UnitBuild u, bool elite, bool champion)
-    {
-        // Heroic V-tapered obsidian juggernaut torso with recessed Abyss chest cavity and blazing magenta rift core!
-        Matrix4x4 chest = Symmetry.ChestFrame(u, 1.28f, 0.03f, "spine.002");
-        float w = champion ? 0.35f : elite ? 0.32f : 0.29f;
-        Vector2[] vTorso =
-        [
-            V(-w * 0.70f, -0.25f), V(w * 0.70f, -0.25f), V(w * 1.04f, 0.12f),
-            V(w * 0.90f, 0.26f), V(-w * 0.90f, 0.26f), V(-w * 1.04f, 0.12f),
-        ];
-        u.Rigid("spine.002", Slab(MaterialSlot.Gunmetal, 0.36f, 0.038f, vTorso), chest);
-        u.Rigid("spine.002", Box(MaterialSlot.Abyss, 0.25f, 0.34f, 0.12f, 0.016f), At(0f, 0.02f, 0.16f) * chest);
-        u.Rigid("spine.002", Box(MaterialSlot.Energy, elite ? 0.115f : 0.092f, 0.29f, 0.085f, 0.014f),
-            At(0f, 0.02f, 0.200f) * chest);
-
-        // Three curved pairs of pale cosmic-bone ribs arching across the blazing magenta rift-furnace core.
-        foreach (float ry in new[] { 0.11f, 0.01f, -0.09f })
+        float g = champion ? 1.18f : elite ? 1.09f : 1f;
+        // Heavy armored crustacean legs tapering down to sharp pale-bone crab-claws (never blunt marshmallows!).
+        for (int k = 1; k <= 4; k++)
         {
-            Vector3[] rib = [new(0.24f, ry + 0.03f, 0.08f), new(0.18f, ry + 0.01f, 0.215f), new(0.062f, ry - 0.02f, 0.250f)];
-            Symmetry.Pair(u, "spine.002", Tube(MaterialSlot.Bone, rib, [0.026f, 0.024f, 0.018f], 6), Id, chest);
-        }
+            string thigh = LegBones.Thigh(k), shin = LegBones.Shin(k), foot = LegBones.Foot(k);
+            Vector3 hip = u.Rig.Head[u.Rig[thigh]];
+            Vector3 knee = u.Rig.Head[u.Rig[shin]];
+            Vector3 ankle = u.Rig.Head[u.Rig[foot]];
+            Vector3 toe = u.Rig.Tail[u.Rig[foot]];
+            float side = knee.X >= 0f ? 1f : -1f;
 
-        AttachBehemothShouldersAndLegs(u, elite, champion);
+            u.Rigid(thigh, Tube(MaterialSlot.Hide, [hip, knee], [0.108f * g, 0.098f * g], 8), Id);
+            u.Rigid(thigh, Ball(MaterialSlot.Gunmetal, 0.125f * g, 0.105f * g, 0.125f * g, 9, 6), At(knee));
+            u.Rigid(shin, Tube(MaterialSlot.Gunmetal, [knee, ankle], [0.094f * g, 0.068f * g], 8), Id);
+            u.Rigid(foot, Tube(MaterialSlot.Armor, [ankle, toe], [0.068f * g, 0.026f], 7), Id);
+            u.Rigid(foot, Spike(MaterialSlot.Bone, 0.036f * g, 0.10f * g, 5)
+                .Moved(Rot(0f, 0f, -side * 155f)), At(ankle + new Vector3(side * 0.02f, -0.04f, 0f)));
+
+            if (elite)
+            {
+                u.Rigid(shin, Spike(MaterialSlot.Bone, 0.044f * g, champion ? 0.24f : 0.17f, 5)
+                    .Moved(Rot(0f, 0f, -side * 34f)), At(knee + new Vector3(side * 0.03f, 0.06f, 0f)));
+            }
+        }
     }
 
-    private static void AttachBehemothShouldersAndLegs(UnitBuild u, bool elite, bool champion)
+    private static void AttachHulkerBoulderCarapace(UnitBuild u, bool elite, bool champion)
     {
-        Matrix4x4 sh = Symmetry.ChestFrame(u, 1.54f, -0.02f);
-        float s = champion ? 1.32f : elite ? 1.16f : 1f;
-        Symmetry.Pair(u, "spine.003", [
-            Box(MaterialSlot.Gunmetal, 0.24f * s, 0.20f * s, 0.28f, 0.034f)
-                .Moved(Rot(0f, 0f, -16f) * At(0.38f, 0.02f, 0f)),
-            Box(MaterialSlot.Armor, 0.22f * s, 0.10f * s, 0.29f, 0.020f)
-                .Moved(Rot(0f, 0f, -16f) * At(0.40f, 0.08f, 0f)),
-            Spike(MaterialSlot.Bone, 0.044f * s, 0.26f * s, 5)
-                .Moved(Rot(0f, 0f, -28f) * At(0.44f, 0.12f, 0.02f)),
-            Spike(MaterialSlot.Bone, 0.036f * s, 0.18f * s, 5)
-                .Moved(Rot(0f, 0f, -56f) * At(0.48f, 0.04f, -0.02f)),
-        ], Id, sh);
+        float g = champion ? 1.14f : elite ? 1.07f : 1f;
+        // Massive low-slung, hunched boulder-carapace body (NO neck, NO helmet!) cracked with glowing rift-fissures!
+        u.Rigid("body", Ball(MaterialSlot.Hide, 0.56f * g, 0.44f * g, 0.52f * g, 16, 10), At(0f, 0.74f, -0.02f));
 
-        u.With(
-            new BoxTassets
-            {
-                Plate = MaterialSlot.Gunmetal, Edge = MaterialSlot.Bone, Belt = MaterialSlot.Armor,
-                Lames = champion ? 2 : 1,
-            },
-            new Greaves
-            {
-                Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Armor, Knee = MaterialSlot.Bone,
-                Pointed = true, Sabatons = elite ? 1.40f : 1.22f,
-            });
+        // Layered cracked obsidian tectonic boulder-plates with glowing magenta fissures peeking right between them!
+        Vector2[] upperDome =
+        [
+            V(-0.58f * g, 0f), V(-0.48f * g, 0.34f * g), V(-0.14f * g, 0.48f * g),
+            V(0.18f * g, 0.46f * g), V(0.50f * g, 0.30f * g), V(0.60f * g, -0.02f),
+            V(0.32f * g, 0.08f), V(0f, 0.12f), V(-0.32f * g, 0.08f),
+        ];
+        u.Rigid("body", Slab(MaterialSlot.Gunmetal, 0.58f * g, 0.034f, upperDome), Rot(-12f) * At(0f, 0.82f, -0.06f));
+        u.Rigid("body", Slab(MaterialSlot.Armor, 0.50f * g, 0.024f,
+            V(-0.44f * g, 0.06f), V(-0.30f * g, 0.34f * g), V(0.18f * g, 0.36f * g), V(0.44f * g, 0.10f)),
+            Rot(-16f) * At(0f, 0.90f, -0.14f));
+
+        // Glowing jagged magenta tectonic rift-cracks running visibly across the front-upper obsidian shell!
+        Vector3[] fissureL = [new(-0.38f * g, 0.94f, 0.22f), new(-0.18f * g, 1.06f * g, 0.24f), new(-0.04f, 1.12f * g, 0.16f)];
+        Vector3[] fissureR = [new(0.36f * g, 0.92f, 0.20f), new(0.18f * g, 1.04f * g, 0.24f), new(0.06f, 1.12f * g, 0.16f)];
+        u.Rigid("body", Tube(MaterialSlot.Energy, fissureL, [0.026f, 0.032f, 0.024f], 6), Id);
+        u.Rigid("body", Tube(MaterialSlot.Energy, fissureR, [0.024f, 0.030f, 0.022f], 6), Id);
+
+        // Heavy overhanging craggy obsidian brow-plate shading the sunken carapace furnace-maw!
+        Vector2[] brow =
+        [
+            V(-0.46f * g, 0f), V(-0.34f * g, 0.20f * g), V(0f, 0.24f * g), V(0.34f * g, 0.20f * g), V(0.46f * g, 0f),
+            V(0.18f * g, 0.04f), V(0f, 0.01f), V(-0.18f * g, 0.04f),
+        ];
+        u.Rigid("body", Slab(MaterialSlot.Gunmetal, 0.28f * g, 0.024f, brow), Rot(16f) * At(0f, 0.88f, 0.36f * g));
+        u.Rigid("body", Tube(MaterialSlot.Armor,
+            [new(-0.40f * g, 0.94f, 0.44f * g), new(0f, 1.04f * g, 0.48f * g), new(0.40f * g, 0.94f, 0.44f * g)],
+            [0.038f, 0.048f, 0.038f], 7), Id);
 
         if (elite)
         {
-            Symmetry.Pair(u, "spine.003", Box(MaterialSlot.Energy, 0.040f, 0.12f * s, 0.14f, 0.008f)
-                .Moved(Rot(0f, 0f, -16f) * At(0.40f, 0.02f, 0.09f)), Id, sh);
+            u.Pair("body", Spike(MaterialSlot.Bone, 0.058f, champion ? 0.34f : 0.22f, 5)
+                .Moved(Rot(24f, 0f, -34f)), At(0.36f * g, 1.02f, 0.24f));
         }
-        if (champion) AttachBehemothChampionSpires(u);
     }
 
-    private static void AttachBehemothChampionSpires(UnitBuild u)
+    private static void AttachHulkerFurnaceMawAndEyes(UnitBuild u, bool elite, bool champion)
     {
-        Matrix4x4 back = Symmetry.ChestFrame(u, 1.56f, -0.15f);
-        Symmetry.Pair(u, "spine.003", [
-            Slab(MaterialSlot.Gunmetal, 0.075f, 0.014f,
-                V(0.18f, -0.04f), V(0.36f, 0.04f), V(0.52f, 0.56f), V(0.32f, 0.62f), V(0.20f, 0.28f)),
-            Slab(MaterialSlot.Energy, 0.082f, 0.008f,
-                V(0.30f, 0.10f), V(0.38f, 0.10f), V(0.48f, 0.54f), V(0.38f, 0.50f)),
-            Flame(MaterialSlot.Crystal, new Vector3(0.42f, 0.56f, 0f),
-                new Vector3(0.22f, 1f, 0f), Vector3.UnitZ, 0.28f, 0.068f),
-        ], Id, back);
+        float g = champion ? 1.16f : elite ? 1.08f : 1f;
+        Matrix4x4 front = At(0f, 0.68f, 0.44f * g);
+
+        // Sunken Abyss furnace-maw embedded directly into the broad hunched carapace front!
+        Vector2[] mawHole =
+        [
+            V(-0.32f * g, 0.08f * g), V(-0.22f * g, 0.17f * g), V(0f, 0.19f * g), V(0.22f * g, 0.17f * g),
+            V(0.32f * g, 0.08f * g), V(0.24f * g, -0.15f * g), V(0f, -0.19f * g), V(-0.24f * g, -0.15f * g),
+        ];
+        Vector2[] furnaceGlow = mawHole.Select(p => p * 0.72f).ToArray();
+        u.Rigid("body", Slab(MaterialSlot.Abyss, 0.18f, 0.016f, mawHole), front);
+        u.Rigid("body", Slab(MaterialSlot.Energy, 0.10f, 0.010f, furnaceGlow), At(0f, 0f, 0.08f) * front);
+        if (champion)
+        {
+            u.Rigid("body", Slab(MaterialSlot.Crystal, 0.08f, 0.008f, mawHole.Select(p => p * 0.42f).ToArray()),
+                At(0f, 0f, 0.12f) * front);
+        }
+
+        // Heavy armored lower jaw rim + jagged interlocking upper & lower razor pale-bone fangs!
+        u.Rigid("body", Tube(MaterialSlot.Armor,
+            [new(-0.34f * g, 0.02f, 0.08f), new(-0.18f * g, -0.18f * g, 0.12f),
+                new(0.18f * g, -0.18f * g, 0.12f), new(0.34f * g, 0.02f, 0.08f)],
+            [0.056f, 0.068f, 0.068f, 0.056f], 7), front);
+        foreach (float x in new[] { -0.22f, -0.11f, 0f, 0.11f, 0.22f })
+        {
+            float len = (MathF.Abs(x) < 0.05f ? 0.14f : 0.17f) * g;
+            u.Rigid("body", Spike(MaterialSlot.Bone, 0.032f * g, len, 5).Moved(Rot(170f)),
+                At(x * g, 0.17f * g, 0.13f) * front);
+            if (MathF.Abs(x) > 0.04f)
+            {
+                u.Rigid("body", Spike(MaterialSlot.Bone, 0.030f * g, len * 0.90f, 5).Moved(Rot(12f)),
+                    At(x * g * 0.92f, -0.15f * g, 0.14f) * front);
+            }
+        }
+
+        // Glinting cyan/magenta predator brow eyes tucked menacingly under the craggy obsidian carapace brow!
+        u.Pair("body", Ball(MaterialSlot.Abyss, 0.064f * g, 0.044f * g, 0.046f, 8, 5),
+            At(0.18f * g, 0.92f, 0.48f * g));
+        u.Pair("body", Slab(MaterialSlot.Crystal, 0.032f, 0.005f,
+            V(-0.054f * g, 0.022f), V(0.050f * g, -0.018f), V(0.026f * g, -0.030f), V(-0.044f * g, 0f)),
+            At(0.18f * g, 0.92f, 0.525f * g));
+        if (elite)
+        {
+            u.Pair("body", Ball(MaterialSlot.Energy, 0.032f * g, 7), At(0.31f * g, 0.89f, 0.44f * g));
+        }
     }
 
-    private static void AttachBehemothSkullHelm(UnitBuild u, bool elite, bool champion)
+    private static void AttachHulkerDorsalCrystals(UnitBuild u, bool elite, bool champion)
     {
-        Matrix4x4 head = ViewerFrame.On(u, "head", new Vector3(0f, 1.70f, 0.03f));
-        // Menacing tapered obsidian-and-bone eldritch skull-helm with generous Abyss recess so all 6/6 eye px land!
-        u.Rigid("head", Box(MaterialSlot.Gunmetal, 0.24f, 0.25f, 0.23f, 0.036f), head);
-        u.Rigid("head", Slab(MaterialSlot.Bone, 0.064f, 0.012f,
-            V(0f, -0.15f), V(0.088f, -0.09f), V(0.118f, 0.05f), V(0.085f, 0.135f),
-            V(0f, 0.155f), V(-0.085f, 0.135f), V(-0.118f, 0.05f), V(-0.088f, -0.09f)),
-            At(0f, 0f, 0.085f) * head);
-        u.Rigid("head", Box(MaterialSlot.Armor, 0.23f, 0.048f, 0.11f, 0.010f), At(0f, 0.105f, 0.085f) * head);
-        u.Rigid("head", Box(MaterialSlot.Abyss, 0.185f, 0.108f, 0.068f, 0.010f), At(0f, 0.020f, 0.114f) * head);
+        float h = champion ? 1.56f : elite ? 1.28f : 1.04f;
+        // Bold faceted dorsal void-crystal clusters erupting through cracked obsidian carapace craters!
+        AttachCrystalSpire(u, At(0.04f, 1.12f, -0.08f), Rot(-10f, 8f, -6f), 0.115f, 0.50f * h, MaterialSlot.Energy);
+        AttachCrystalSpire(u, At(-0.22f, 1.06f, -0.14f), Rot(-14f, 0f, 24f), 0.098f, 0.44f * h, MaterialSlot.Crystal);
+        AttachCrystalSpire(u, At(0.28f, 1.02f, -0.12f), Rot(-12f, 0f, -26f), 0.094f, 0.38f * h, MaterialSlot.Energy);
 
-        Vector3 eyeAt = Vector3.Transform(new Vector3(0f, 0.022f, 0.150f), head);
-        Vector3 eyeNorm = Vector3.Normalize(Vector3.TransformNormal(Vector3.UnitZ, head));
-        u.With(Faces.NetherSlitEyes(eyeAt, eyeNorm) with { Seat = Seat.On("head") });
-
-        float h = champion ? 1.56f : elite ? 1.24f : 0.92f;
-        Vector3[] horn = new Curve(
-            new(0.10f, 0.06f, 0f), new(0.24f * h, 0.12f * h, -0.02f),
-            new(0.28f * h, 0.28f * h, -0.02f), new(0.18f * h, 0.42f * h, 0f)).Path(6);
-        Symmetry.Pair(u, "head",
-            Tube(MaterialSlot.Bone, horn, [0.044f, 0.038f, 0.032f, 0.024f, 0.018f, 0.010f], 7), Id, head);
+        if (!elite) return;
+        AttachCrystalSpire(u, At(-0.40f, 0.96f, 0.02f), Rot(-6f, 0f, 44f), 0.084f, 0.36f * h, MaterialSlot.Energy);
+        AttachCrystalSpire(u, At(0.42f, 0.94f, -0.02f), Rot(-8f, 0f, -46f), 0.086f, 0.36f * h, MaterialSlot.Crystal);
 
         if (!champion) return;
-        u.Rigid("head", Spike(MaterialSlot.Energy, 0.036f, 0.22f, 5), At(0f, 0.14f, 0.04f) * head);
-        Symmetry.Pair(u, "head", Spike(MaterialSlot.Bone, 0.028f, 0.22f, 5)
-            .Moved(Rot(0f, 0f, -18f) * At(0.09f, 0.12f, 0.01f)), Id, head);
+        AttachCrystalSpire(u, At(-0.08f, 1.10f, -0.26f), Rot(-26f, 0f, 12f), 0.118f, 0.60f * h, MaterialSlot.Crystal);
+        AttachCrystalSpire(u, At(0.18f, 1.08f, -0.24f), Rot(-24f, 0f, -18f), 0.108f, 0.54f * h, MaterialSlot.Energy);
     }
 
-    private static void AttachBehemothMaulAndGauntlets(UnitBuild u, bool elite, bool champion)
+    private static void AttachCrystalSpire(
+        UnitBuild u, Matrix4x4 pos, Matrix4x4 tilt, float r, float height, MaterialSlot slot)
     {
-        // Contrasting indigo-violet armored gauntlets over bright pale-bone gripping fists!
-        u.With(new Gauntlets
-        {
-            Sides = Sides.Both, Plate = MaterialSlot.Armor, Trim = MaterialSlot.Bone,
-            Size = champion ? 1.40f : elite ? 1.28f : 1.18f,
-            Couter = MaterialSlot.Bone, ClosedCuff = true, HandPlate = false,
-        });
+        Vector2[] crystal = [V(0f, 0f), V(r, height * 0.24f), V(r * 0.78f, height * 0.68f), V(0f, height)];
+        u.Rigid("top", Shape.Lathe(MaterialSlot.Gunmetal, [V(0f, -0.04f), V(r * 1.24f, 0f), V(r * 0.92f, height * 0.26f), V(0f, height * 0.22f)],
+            6, faceted: true), tilt * pos);
+        u.Rigid("top", Shape.Lathe(slot, crystal, 5, faceted: true), tilt * pos);
+    }
 
-        if (elite)
-        {
-            Vector3 palmL = Vector3.Lerp(u.Rig.Head[u.Rig["hand.L"]], u.Rig.Tail[u.Rig["hand.L"]], 0.50f);
-            Matrix4x4 fistL = LimbFrame.Square(u, "hand.L", palmL, ScreenPlane.Toward(u), Vector3.UnitY);
-            float gs = champion ? 1.32f : 1.08f;
-            u.Rigid("hand.L", Box(MaterialSlot.Gunmetal, 0.16f * gs, 0.18f * gs, 0.16f * gs, 0.022f), fistL);
-            u.Rigid("hand.L", Spike(MaterialSlot.Energy, 0.036f * gs, 0.20f * gs, 5)
-                .Moved(Rot(0f, 0f, -72f)), At(0.08f * gs, 0f, 0.02f) * fistL);
-        }
+    private static void AttachHulkerAsymmetricalClaws(UnitBuild u, bool elite, bool champion)
+    {
+        float s = champion ? 1.22f : elite ? 1.12f : 1.02f;
 
-        Vector3 aim = Vector3.Normalize(new Vector3(-0.22f, 0.96f, 0.16f));
-        Matrix4x4 fistR = Hands.Grip(u, "hand.R", aim);
-        float haftTop = champion ? 0.88f : elite ? 0.78f : 0.68f;
-        Vector3[] haft =
+        // ENORMOUS RAISED ASYMMETRICAL CRYSTALLIZED ABYSSAL CRUSHER-CLAW (+X, viewer-right kaiju pincer)!
+        // Raised high & wide OUTWARD with wide-open serrated volcanic jaws so its silhouette is 100% iconic!
+        Vector3 rSh = new(0.46f, 0.76f, 0.14f);
+        Vector3 rEl = new(0.86f * s, 0.84f, 0.18f);
+        Vector3 rWr = new(1.04f * s, 1.00f * s, 0.34f);
+        u.Rigid("body", Ball(MaterialSlot.Gunmetal, 0.18f * s, 0.16f * s, 0.18f * s, 10, 6), At(rSh));
+        u.Rigid("body", Tube(MaterialSlot.Hide, [rSh, rEl, rWr], [0.145f * s, 0.155f * s, 0.160f * s], 8), Id);
+        u.Rigid("body", Ball(MaterialSlot.Armor, 0.175f * s, 10), At(rEl));
+        u.Rigid("body", Spike(MaterialSlot.Bone, 0.048f * s, 0.24f * s, 5)
+            .Moved(Rot(0f, 0f, -54f)), At(rEl + new Vector3(0.08f, 0.04f, 0f)));
+
+        // Massive wide-open volcanic crusher pincer: huge arched obsidian upper dome + curved serrated lower jaw!
+        Matrix4x4 claw = Rot(8f, -12f, 26f) * At(rWr);
+        Vector2[] upperPincer =
         [
-            new(0f, -0.44f, 0f), new(0f, -0.075f, 0f), new(0f, -0.055f, 0f),
-            new(0f, 0.055f, 0f), new(0f, 0.075f, 0f), new(0f, haftTop, 0f),
+            V(-0.18f * s, -0.02f), V(-0.04f * s, 0.30f * s), V(0.30f * s, 0.44f * s),
+            V(0.62f * s, 0.34f * s), V(0.72f * s, 0.10f * s), V(0.56f * s, 0.04f),
+            V(0.34f * s, 0.18f * s), V(0.06f * s, 0.10f * s),
         ];
-        u.Rigid("hand.R", Tube(MaterialSlot.Plate, haft, [0.028f, 0.028f, 0.015f, 0.015f, 0.028f, 0.034f], 8), fistR);
-        u.Rigid("hand.R", Ball(MaterialSlot.Armor, 0.044f, 8), At(0f, -0.46f, 0f) * fistR);
-        u.Rigid("hand.R", Cyl(MaterialSlot.Bone, 0.046f, 0.065f, 8), At(0f, haftTop - 0.18f, 0f) * fistR);
+        Vector2[] lowerPincer =
+        [
+            V(-0.14f * s, -0.08f * s), V(0.16f * s, -0.14f * s), V(0.48f * s, -0.22f * s),
+            V(0.62f * s, -0.08f * s), V(0.44f * s, -0.34f * s), V(0.12f * s, -0.36f * s),
+            V(-0.14f * s, -0.24f * s),
+        ];
+        u.Rigid("body", Slab(MaterialSlot.Gunmetal, 0.26f * s, 0.026f, upperPincer), claw);
+        u.Rigid("body", Slab(MaterialSlot.Armor, 0.28f * s, 0.016f,
+            V(0.00f, 0.12f * s), V(0.28f * s, 0.36f * s), V(0.54f * s, 0.28f * s), V(0.62f * s, 0.12f * s), V(0.24f * s, 0.16f * s)), claw);
+        u.Rigid("body", Slab(MaterialSlot.Gunmetal, 0.20f * s, 0.020f, lowerPincer), claw);
 
-        Matrix4x4 head = LimbFrame.Square(u, "hand.R", Vector3.Transform(new Vector3(0f, haftTop, 0f), fistR),
-            ScreenPlane.Toward(u), aim);
-        AttachVoidMaulHead(u, head, elite, champion);
-    }
+        // Glowing blazing magenta & cyan rift-veins + serrated pale-bone crusher fangs gleaming inside the open jaws!
+        u.Rigid("body", Slab(MaterialSlot.Energy, 0.29f * s, 0.008f,
+            V(0.08f * s, 0.18f * s), V(0.32f * s, 0.30f * s), V(0.54f * s, 0.22f * s), V(0.28f * s, 0.18f * s)), claw);
+        u.Rigid("body", Slab(MaterialSlot.Crystal, 0.22f * s, 0.006f,
+            V(0.14f * s, -0.26f * s), V(0.42f * s, -0.26f * s), V(0.54f * s, -0.14f * s), V(0.36f * s, -0.31f * s)), claw);
+        foreach (float cx in new[] { 0.18f, 0.36f, 0.52f })
+        {
+            u.Rigid("body", Spike(MaterialSlot.Bone, 0.036f * s, 0.13f * s, 5).Moved(Rot(176f)),
+                At(cx * s, 0.14f * s, 0f) * claw);
+            u.Rigid("body", Spike(MaterialSlot.Bone, 0.032f * s, 0.12f * s, 5),
+                At(cx * s, -0.20f * s, 0f) * claw);
+        }
 
-    private static void AttachVoidMaulHead(UnitBuild u, Matrix4x4 head, bool elite, bool champion)
-    {
-        float s = champion ? 1.32f : elite ? 1.15f : 1f;
-        float w = 0.42f * s, h = 0.25f * s, d = 0.23f * s;
-        u.Rigid("hand.R", Box(MaterialSlot.Gunmetal, w, h, d, 0.028f), head);
-        u.Rigid("hand.R", Box(MaterialSlot.Energy, w * 0.86f, 0.048f * s, d + 0.024f, 0.008f), head);
-        u.Rigid("hand.R", Box(MaterialSlot.Armor, w * 0.24f, h * 1.14f, d * 1.12f, 0.018f),
-            At(-w * 0.36f, 0f, 0f) * head);
-        u.Rigid("hand.R", Box(MaterialSlot.Armor, w * 0.24f, h * 1.14f, d * 1.12f, 0.018f),
-            At(w * 0.36f, 0f, 0f) * head);
-        u.Rigid("hand.R", Spike(MaterialSlot.Energy, 0.056f * s, 0.22f * s, 5), At(0f, h * 0.48f, 0f) * head);
-
+        // Erupting void-crystal barbs bursting straight out of the colossal crusher-claw's back!
+        u.Rigid("body", Spike(MaterialSlot.Crystal, 0.056f * s, champion ? 0.42f : elite ? 0.30f : 0.20f, 5)
+            .Moved(Rot(0f, 0f, -18f)), At(0.24f * s, 0.36f * s, 0f) * claw);
         if (elite)
         {
-            Symmetry.Pair(u, "hand.R", [
-                Box(MaterialSlot.Bone, 0.048f, h * 1.24f, d * 1.20f, 0.010f).Moved(At(w * 0.44f, 0f, 0f)),
-                Spike(MaterialSlot.Crystal, 0.052f * s, 0.16f * s, 5).Moved(Rot(0f, 0f, -90f) * At(w * 0.50f, 0f, 0f)),
-            ], Id, head);
+            u.Rigid("body", Spike(MaterialSlot.Energy, 0.050f * s, champion ? 0.34f : 0.22f, 5)
+                .Moved(Rot(0f, 0f, -44f)), At(0.46f * s, 0.30f * s, 0f) * claw);
         }
-        if (!champion) return;
-        u.Rigid("hand.R", Slab(MaterialSlot.Crystal, 0.044f, 0.008f,
-            V(-0.07f, 0f), V(0.07f, 0f), V(0f, 0.34f)), At(0f, h * 0.52f, 0.02f) * head);
-        Symmetry.Pair(u, "hand.R", Spike(MaterialSlot.Energy, 0.046f, 0.22f, 5)
-            .Moved(Rot(0f, 0f, -40f) * At(w * 0.34f, h * 0.48f, 0f)), Id, head);
+
+        // SMALLER JAGGED RENDING SHARD-CLAW on the left (-X, viewer-left) for sharp asymmetrical silhouette!
+        Vector3 lSh = new(-0.46f, 0.68f, 0.16f);
+        Vector3 lEl = new(-0.74f * s, 0.60f, 0.26f);
+        Vector3 lWr = new(-0.82f * s, 0.50f, 0.46f * s);
+        u.Rigid("body", Tube(MaterialSlot.Hide, [lSh, lEl, lWr], [0.115f * s, 0.105f * s, 0.095f * s], 7), Id);
+        u.Rigid("body", Ball(MaterialSlot.Armor, 0.115f * s, 8), At(lEl));
+        Matrix4x4 shardClaw = Rot(14f, 18f, 18f) * At(lWr);
+        Vector2[] shearTop = [V(0.06f, 0.04f), V(-0.18f * s, 0.14f * s), V(-0.46f * s, -0.02f), V(-0.16f * s, -0.04f)];
+        Vector2[] shearBot = [V(0.04f, -0.04f), V(-0.16f * s, -0.14f * s), V(-0.38f * s, -0.22f * s), V(-0.10f * s, -0.18f * s)];
+        u.Rigid("body", Slab(MaterialSlot.Gunmetal, 0.11f * s, 0.014f, shearTop), shardClaw);
+        u.Rigid("body", Slab(MaterialSlot.Crystal, 0.065f * s, 0.008f, shearTop.Select(p => p * 0.92f).ToArray()),
+            At(-0.04f, 0.02f, 0.02f) * shardClaw);
+        u.Rigid("body", Slab(MaterialSlot.Bone, 0.09f * s, 0.010f, shearBot), shardClaw);
     }
 }

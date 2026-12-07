@@ -1177,15 +1177,15 @@ resource StyleBoxFlat#e44e4b1527bd9fbb
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#802309720d942751
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #df816bdae1f3e56c}
-resource Image#3c97b8a836a08c3e
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #f58c05cec2aa0b04}
-resource ImageTexture#7c2a1526b773d4e5
-  image = Image#3c97b8a836a08c3e
-resource ImageTexture#5ac3e8e98ba4d437
-  image = Image#802309720d942751
-  metadata/pixelforge_strip = ImageTexture#7c2a1526b773d4e5
+resource Image#2908964e59f83534
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #4468c6e6b1610025}
+resource Image#52a5bcc4e91139a9
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #14398301a3c391b9}
+resource ImageTexture#a1858fc801a0faf8
+  image = Image#52a5bcc4e91139a9
+resource ImageTexture#f703345e2e1ccf96
+  image = Image#2908964e59f83534
+  metadata/pixelforge_strip = ImageTexture#a1858fc801a0faf8
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -1234,7 +1234,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/
   custom_minimum_size = (48.0000, 48.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#5ac3e8e98ba4d437
+  texture = ImageTexture#f703345e2e1ccf96
   expand_mode = 1
   stretch_mode = 5
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -1988,15 +1988,15 @@ resource StyleBoxFlat#cb66b632cf0d18f8
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#ecd93cac4ab4c0ac
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #85523627233d482c}
-resource Image#a38317cb8cde85f7
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #0fd9926536b0a984}
-resource ImageTexture#fb57b74029a2fd67
-  image = Image#a38317cb8cde85f7
-resource ImageTexture#3614ff89c0c4bf26
-  image = Image#ecd93cac4ab4c0ac
-  metadata/pixelforge_strip = ImageTexture#fb57b74029a2fd67
+resource Image#d224ad6f650f6101
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6facb3dec04d4510}
+resource Image#1fc9f500feb6a133
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a23c639d46328a2e}
+resource ImageTexture#0d3438f0b5d146e3
+  image = Image#1fc9f500feb6a133
+resource ImageTexture#0e64213d6f810f0f
+  image = Image#d224ad6f650f6101
+  metadata/pixelforge_strip = ImageTexture#0d3438f0b5d146e3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~ PanelContainer visible
   position = (-22.5624, 0.0000)
   size = (263.0000, 64.0000)
@@ -2034,7 +2034,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/
   custom_minimum_size = (48.0000, 48.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#3614ff89c0c4bf26
+  texture = ImageTexture#0e64213d6f810f0f
   expand_mode = 1
   stretch_mode = 5
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -3116,15 +3116,15 @@ resource StyleBoxFlat#30b1d9425e27ed3c
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#384656c5c8ff807c
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8ee287cbd112de16}
-resource Image#2c971d71251da773
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #83272ef7d3a60836}
-resource ImageTexture#bc147f1954d7176c
-  image = Image#2c971d71251da773
-resource ImageTexture#dd8bd3891db8bdad
-  image = Image#384656c5c8ff807c
-  metadata/pixelforge_strip = ImageTexture#bc147f1954d7176c
+resource Image#199ff18e23fcacbf
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #db8287c40a21aa8d}
+resource Image#1aa9e3992af22162
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #2f403fef6cdebddf}
+resource ImageTexture#32c6f795b377a047
+  image = Image#1aa9e3992af22162
+resource ImageTexture#3aa9bc498a71b161
+  image = Image#199ff18e23fcacbf
+  metadata/pixelforge_strip = ImageTexture#32c6f795b377a047
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~ PanelContainer visible
   position = (-22.5624, 0.0000)
   size = (263.0000, 64.0000)
@@ -3162,7 +3162,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/
   custom_minimum_size = (48.0000, 48.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#dd8bd3891db8bdad
+  texture = ImageTexture#3aa9bc498a71b161
   expand_mode = 1
   stretch_mode = 5
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ Label visible
@@ -4041,15 +4041,15 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[1]~ Color
   color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
 event bark shown in the boss slot: BLIGHT BROOD MOTHER says "The hive is waking. Every hatchling smells fresh meat."
 == checkpoint 245 at frame 706: boss_chitin_brood_queen's entrance taunt as its battle opens
-resource Image#d61a5022726352d8
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #826a386e925e4663}
-resource Image#b02bb3f5d67f1c2a
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #951bf21d029d361a}
-resource ImageTexture#78a6df4242b4ed4b
-  image = Image#b02bb3f5d67f1c2a
-resource ImageTexture#b9374f63aeea3534
-  image = Image#d61a5022726352d8
-  metadata/pixelforge_strip = ImageTexture#78a6df4242b4ed4b
+resource Image#2ae961a699e8a7c2
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #5c35998a13e21aed}
+resource Image#c8d4d54a1dc28abf
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #93c4efc59ba7154d}
+resource ImageTexture#0eecdcc99a1808b2
+  image = Image#c8d4d54a1dc28abf
+resource ImageTexture#1d2b745eef88558b
+  image = Image#2ae961a699e8a7c2
+  metadata/pixelforge_strip = ImageTexture#0eecdcc99a1808b2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -4162,7 +4162,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   custom_minimum_size = (48.0000, 48.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b9374f63aeea3534
+  texture = ImageTexture#1d2b745eef88558b
   expand_mode = 1
   stretch_mode = 5
 event bark shown in the boss slot: BLIGHT BROOD MOTHER says "Breathe deep. The spore cloud settles in your lungs first."
@@ -4484,15 +4484,15 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   autowrap_mode = 3
 event bark shown in the boss slot: KHA'THUN, THE UNRAVELER says "Your angles are crude, Commander. Let me fold this grid inside out."
 == checkpoint 251 at frame 712: boss_khathun_architect's entrance taunt as its battle opens
-resource Image#f3f4a355f06155f0
-  data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #a20f6418d9f209bc}
-resource Image#cc41ce920412dd60
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #5b7c0ea828eb2fde}
-resource ImageTexture#78ffa7322466b0ed
-  image = Image#cc41ce920412dd60
-resource ImageTexture#2bb009cf41ec851e
-  image = Image#f3f4a355f06155f0
-  metadata/pixelforge_strip = ImageTexture#78ffa7322466b0ed
+resource Image#d89502bf0968bb28
+  data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #beae8f8b2bb244e8}
+resource Image#908da848143eff2a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #3539a6ca608365e5}
+resource ImageTexture#bb1470771f46b1e6
+  image = Image#908da848143eff2a
+resource ImageTexture#51ec72cde5c07080
+  image = Image#d89502bf0968bb28
+  metadata/pixelforge_strip = ImageTexture#bb1470771f46b1e6
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -4604,7 +4604,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   custom_minimum_size = (48.0000, 48.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2bb009cf41ec851e
+  texture = ImageTexture#51ec72cde5c07080
   expand_mode = 1
   stretch_mode = 5
 event bark shown in the boss slot: KHA'THUN, THE UNRAVELER says "Every law of this arena was drafted by my hand — and I am erasing it."

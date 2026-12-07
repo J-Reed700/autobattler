@@ -43,8 +43,8 @@ public static partial class Designs
             .Scaled((champion ? 1.44f : elite ? 1.32f : 1.14f) * tier.Size());
 
         u.Tilt("spine.001", -4f).Tilt("spine.002", -4f).Tilt("spine.003", -2f);
-        AlignChest(u);
         ChestSquare.Level(u);
+        AlignChest(u);
         TokenStance.Square(u, knees: 10f, headOn: true);
         NullWardenPose(u, elite, champion);
         AttachNullWardenArmor(u, elite, champion);
@@ -139,7 +139,8 @@ public static partial class Designs
 
     private static void AttachNullWardenInsigniaAndCrown(UnitBuild u, bool elite, bool champion)
     {
-        Matrix4x4 chest = Symmetry.ChestFrame(u, 1.35f, champion ? 0.260f : elite ? 0.248f : 0.228f);
+        Matrix4x4 chest = At(0.036f, 0f, 0f) * Symmetry.ChestFrame(u, champion ? 1.33f : elite ? 1.32f : 1.31f,
+            champion ? 0.262f : elite ? 0.248f : 0.228f);
         u.Rigid("spine.003", Box(MaterialSlot.Energy, champion ? 0.040f : 0.032f,
             champion ? 0.165f : 0.135f, 0.032f, 0.005f), chest);
         if (elite)
@@ -180,7 +181,7 @@ public static partial class Designs
         if (!champion) return;
 
         // Blazing void-core chest bezel + towering gothic cathedral shoulder buttresses + silver-trimmed mantle!
-        Matrix4x4 chest = Symmetry.ChestFrame(u, 1.36f, 0.266f);
+        Matrix4x4 chest = At(0.036f, 0f, 0f) * Symmetry.ChestFrame(u, 1.33f, 0.268f);
         u.Rigid("spine.003", Slab(MaterialSlot.Trim, 0.030f, 0.006f,
             V(0f, 0.100f), V(0.082f, 0f), V(0f, -0.100f), V(-0.082f, 0f)), chest);
         u.Rigid("spine.003", Ball(MaterialSlot.Energy, 0.048f, 10), At(0f, 0f, 0.016f) * chest);

@@ -307,10 +307,10 @@ resource ShaderMaterial#7057c1f68d02d4ad
   shader_parameter/accent_color: Color = Color rgba(0.4350, 0.6450, 0.7750, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
-resource Image#1d91b45492350160
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #2e94bc8ca9c0084f}
-resource ImageTexture#2139211dbf72040d
-  image = Image#1d91b45492350160
+resource Image#708457b3ef9daa11
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #65b06c524fa54234}
+resource ImageTexture#e269bc8a62f53de9
+  image = Image#708457b3ef9daa11
 resource StyleBoxFlat#0db80561232e76d5
   content_margin_left = 14.0000
   content_margin_top = 6.0000
@@ -366,10 +366,10 @@ resource StyleBoxFlat#c81372aa861e6d20
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.4800)
   shadow_size = 10
   shadow_offset = (0.0000, 2.0000)
-resource Image#a6bc3c3619b5bb9b
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bf9be2094512a7bb}
-resource ImageTexture#28131c3edaf9a293
-  image = Image#a6bc3c3619b5bb9b
+resource Image#8f41648b88bebd27
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #ea115aac8eb546d3}
+resource ImageTexture#bf9eba8a48269e52
+  image = Image#8f41648b88bebd27
 resource StyleBoxFlat#4ad1551a568f4aa6
   bg_color = rgba(0.0872, 0.0864, 0.1187, 0.8820)
   border_width_left = 2
@@ -437,10 +437,10 @@ resource StyleBoxFlat#4ced02d4055066e0
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#840b5d6d894d6931
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #75c870dd6733d0f7}
-resource ImageTexture#f0d77655537364c3
-  image = Image#840b5d6d894d6931
+resource Image#e59d0f1f874314db
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #7c6d98a5bca1a883}
+resource ImageTexture#731e0272ea1cfc21
+  image = Image#e59d0f1f874314db
 resource Shader#56964ebf58a895dd
   code = text[2938] #0c4903c4ed77023d
 resource ShaderMaterial#c6fab4ad5ad14ceb
@@ -509,15 +509,15 @@ resource StyleBoxFlat#9a9ba8c827231660
   corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#0cc6f8ab165d4b62
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #774f027b7175cbd2}
-resource Image#667ccea97a7fe187
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d5f661cae56527dc}
-resource ImageTexture#232c70584ada3a13
-  image = Image#667ccea97a7fe187
-resource ImageTexture#ce48e2f13dff6f17
-  image = Image#0cc6f8ab165d4b62
-  metadata/pixelforge_strip = ImageTexture#232c70584ada3a13
+resource Image#a604f68f2da1a38a
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #988ce86ff32abb30}
+resource Image#d765a74a89c9984a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a47254ee26bbf78d}
+resource ImageTexture#19656d30153d040d
+  image = Image#d765a74a89c9984a
+resource ImageTexture#734e5c9741c266ff
+  image = Image#a604f68f2da1a38a
+  metadata/pixelforge_strip = ImageTexture#19656d30153d040d
 resource Image#459058c2d1f5a707
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0e576c525b4c7dfe}
 resource Image#95b201a9a3b2ab81
@@ -536,24 +536,24 @@ resource ImageTexture#ab56d741dff684a5
 resource ImageTexture#6e48e1787d5903ed
   image = Image#30c918608c194ac3
   metadata/pixelforge_strip = ImageTexture#ab56d741dff684a5
-resource Image#bfe63f7a808618bd
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #d385e3b58ce29416}
-resource Image#bfaa3e6ca4405c65
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bbba58a818de3eab}
-resource ImageTexture#a05106a9f683987a
-  image = Image#bfaa3e6ca4405c65
-resource ImageTexture#bf2c850ae2ae1e8f
-  image = Image#bfe63f7a808618bd
-  metadata/pixelforge_strip = ImageTexture#a05106a9f683987a
-resource Image#f98bc9b9f78290c9
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0e3a1964e49c1a49}
-resource Image#2e3e40fdb1dd6197
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b18d78d1c45abdd6}
-resource ImageTexture#ba77cb7552c2b001
-  image = Image#2e3e40fdb1dd6197
-resource ImageTexture#49d11c0c9e87bb4c
-  image = Image#f98bc9b9f78290c9
-  metadata/pixelforge_strip = ImageTexture#ba77cb7552c2b001
+resource Image#ff04cd5edef05368
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #61b9e9ae1cbf4727}
+resource Image#565277fa030c629e
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bb3e2c0e53ee7a4c}
+resource ImageTexture#dc0db79b3c25858e
+  image = Image#565277fa030c629e
+resource ImageTexture#6d98d692c412cdfe
+  image = Image#ff04cd5edef05368
+  metadata/pixelforge_strip = ImageTexture#dc0db79b3c25858e
+resource Image#174c1d4ff4506e72
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #c7c3807f26b27231}
+resource Image#c6efca67c03fa65e
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #17de4ed3e0cb3100}
+resource ImageTexture#69a60175894f51b2
+  image = Image#c6efca67c03fa65e
+resource ImageTexture#6eb2ca316b6cef16
+  image = Image#174c1d4ff4506e72
+  metadata/pixelforge_strip = ImageTexture#69a60175894f51b2
 node /VoidMarketGolden Node (VoidMarketGoldenScene)
 node /VoidMarketGolden/[0]Main Control visible
   position = (0.0000, 0.0000)
@@ -1117,7 +1117,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2139211dbf72040d
+  texture = ImageTexture#e269bc8a62f53de9
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -1340,7 +1340,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#28131c3edaf9a293
+  texture = ImageTexture#bf9eba8a48269e52
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -2291,7 +2291,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f0d77655537364c3
+  texture = ImageTexture#731e0272ea1cfc21
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -3442,7 +3442,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (0.0000, 0.0000)
@@ -3465,7 +3465,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -3578,7 +3578,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (0.0000, 0.0000)
@@ -3622,7 +3622,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (0.0000, 0.0000)
@@ -3688,7 +3688,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
 node /VoidMarketGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #1c67a3df5623c399 over 306 blocks
+-- checkpoint 2 at frame 3: #55c16fe1c397c051 over 306 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -3730,7 +3730,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #d547304ab7bcf653 over 306 blocks
+-- checkpoint 4 at frame 5: #64ab52eff3d70ad8 over 306 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the market leaves alone
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3772,13 +3772,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #039820ef6986b539 over 306 blocks
+-- checkpoint 6 at frame 7: #d69fe0f9d48791db over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 7 at frame 8: #f9876f20900372e0 over 306 blocks
+-- checkpoint 7 at frame 8: #a8733c3067b18d38 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 8 at frame 9: #56243ea6a1ec140b over 306 blocks
+-- checkpoint 8 at frame 9: #e97e4d5ba68e34dc over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 9 at frame 10: #6fa2552e332cef3a over 306 blocks
+-- checkpoint 9 at frame 10: #2ae40b476d3f490d over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 10 at frame 11: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3836,7 +3836,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 11 at frame 12: #3dc3f18013c56298 over 306 blocks
+-- checkpoint 11 at frame 12: #8a10b242c330aad5 over 306 blocks
 == checkpoint 12 at frame 13: PURGE CARD: the deck picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9950, 0.0000)
@@ -3980,7 +3980,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (318.0000, 0.0000)
@@ -4003,7 +4003,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (636.0000, 0.0000)
@@ -4116,7 +4116,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (954.0000, 78.0000)
@@ -4160,7 +4160,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (318.0000, 156.0000)
@@ -4225,7 +4225,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
--- checkpoint 13 at frame 14: #fb8a4684b23dd2a3 over 306 blocks
+-- checkpoint 13 at frame 14: #e2ec41fc47c16ecb over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 14 at frame 15: scrolled down to the deck picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4283,7 +4283,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 15 at frame 16: #b4dae727971a6e45 over 306 blocks
+-- checkpoint 15 at frame 16: #e22cdd2609a6b88a over 306 blocks
 == checkpoint 16 at frame 17: CANCEL: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -4347,7 +4347,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 17 at frame 18: #5e58e45cbcfe86c5 over 306 blocks
+-- checkpoint 17 at frame 18: #83f9abb7b2c33c87 over 306 blocks
 == checkpoint 18 at frame 19: PURGE CARD again: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -4402,7 +4402,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 19 at frame 20: #8b3bc9a6b81da44e over 306 blocks
+-- checkpoint 19 at frame 20: #95b450b508f2698b over 306 blocks
 == checkpoint 20 at frame 21: PURGE CARD once more: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -4457,7 +4457,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 21 at frame 22: #60aa0d018cfd936d over 306 blocks
+-- checkpoint 21 at frame 22: #926b62628bb490c9 over 306 blocks
 == checkpoint 22 at frame 23: PURGE CARD: the picker open to pick from
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -4512,13 +4512,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 23 at frame 24: #13588ebbaaa265cd over 306 blocks
+-- checkpoint 23 at frame 24: #17200460fedcae8f over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 24 at frame 25: #07c579aa4fba9d08 over 306 blocks
+-- checkpoint 24 at frame 25: #1674ebb4b6b028ce over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 25 at frame 26: #91c45cd829472288 over 306 blocks
+-- checkpoint 25 at frame 26: #89ee0607164effb1 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 26 at frame 27: #8f41b83723dc9fc7 over 306 blocks
+-- checkpoint 26 at frame 27: #9e0328f8f2da698f over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 27 at frame 28: scrolled down to the whole picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4576,7 +4576,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 28 at frame 29: #28f00e073fcdade7 over 306 blocks
+-- checkpoint 28 at frame 29: #3d86592f5c0c32b5 over 306 blocks
 event unhandled input: WheelDown release at (717.0000, 742.0000)
 == checkpoint 29 at frame 30: the deck picker a notch down
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4637,7 +4637,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 8
   columns = 4
--- checkpoint 30 at frame 31: #25d25e1faacc7201 over 306 blocks
+-- checkpoint 30 at frame 31: #844793268581d25b over 306 blocks
 event RemoveCardRequested(6)
 event unhandled input: Left release at (555.0000, 730.0000)
 == checkpoint 31 at frame 32: a deck card picked: purged, the picker closed and the purge used
@@ -4820,7 +4820,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (0.0000, 0.0000)
@@ -4843,7 +4843,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -4935,7 +4935,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[6]~ Button visible
   position = (0.0000, 0.0000)
@@ -4979,7 +4979,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[8]~ Button visible
   position = (0.0000, 0.0000)
@@ -5085,7 +5085,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 33 at frame 34: #1d66eae8e917eaf8 over 305 blocks
+-- checkpoint 33 at frame 34: #9217e0ff09f3ca88 over 305 blocks
 event BuyCardRequested(3)
 event unhandled input: Left release at (302.0000, 369.0000)
 == checkpoint 34 at frame 35: ACQUIRE a schematic: sold
@@ -5232,7 +5232,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[24] #1bbe5d9320a52bc4
--- checkpoint 35 at frame 36: #c83cbfb22da204a1 over 306 blocks
+-- checkpoint 35 at frame 36: #50a4f2dc0086859a over 306 blocks
 == checkpoint 36 at frame 37: its SOLD button, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9548, 0.0000)
@@ -5313,7 +5313,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 38 at frame 39: #19e3fbb62fa6e0b8 over 306 blocks
+-- checkpoint 38 at frame 39: #a8ca684ed73647ad over 306 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1069.5000, 603.0000)
 == checkpoint 39 at frame 40: ACQUIRE a gear module: sold
@@ -5461,7 +5461,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 41 at frame 42: #7472d45ca098e6a6 over 306 blocks
+-- checkpoint 41 at frame 42: #ceb840a1bc7a2264 over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 827.0000)
 == checkpoint 42 at frame 43: ACQUIRE the Merchant's Cipher: sold, and its badge shows
@@ -5661,13 +5661,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 43 at frame 44: #07220a119d62c9fd over 306 blocks
+-- checkpoint 43 at frame 44: #c55d2f834b97bdc0 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 44 at frame 45: #b4a6112de9fcb49a over 306 blocks
+-- checkpoint 44 at frame 45: #be1c347455855748 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 45 at frame 46: #fe510c95c75fc96b over 306 blocks
+-- checkpoint 45 at frame 46: #9e7218618300aee3 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 46 at frame 47: #8cc699a240be61d4 over 306 blocks
+-- checkpoint 46 at frame 47: #fe7808469357f9b5 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 47 at frame 48: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -5724,7 +5724,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 48 at frame 49: #ddcd1fb8cd2cea61 over 306 blocks
+-- checkpoint 48 at frame 49: #974d1d3841e4171a over 306 blocks
 event RerollShopRequested()
 == checkpoint 49 at frame 50: RESTOCK: a fresh stock, the first relic restocked out of reach
 resource StyleBoxFlat#d2a1dbef7bf1f6b8
@@ -6869,13 +6869,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "107 ◈"
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #5a221554fb9ff15c over 306 blocks
+-- checkpoint 50 at frame 51: #4e23a6d10d825723 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 51 at frame 52: #cb5f3cbd7c118f1d over 306 blocks
+-- checkpoint 51 at frame 52: #05c8ba7137043200 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 52 at frame 53: #81984074bc91e0a7 over 306 blocks
+-- checkpoint 52 at frame 53: #092a44d4cd63eb51 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 53 at frame 54: #3916b540e8fc3376 over 306 blocks
+-- checkpoint 53 at frame 54: #669428fee53d079d over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 54 at frame 55: scrolled down to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -6933,7 +6933,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 55 at frame 56: #98e441aa5ea4354b over 306 blocks
+-- checkpoint 55 at frame 56: #32977b5e377821e8 over 306 blocks
 == checkpoint 56 at frame 57: a LOCKED relic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8907, 0.0000)
@@ -6974,7 +6974,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 57 at frame 58: #30c383d8e6c3dda0 over 306 blocks
+-- checkpoint 57 at frame 58: #f157098691ee6153 over 306 blocks
 event LeaveShopRequested()
 == checkpoint 58 at frame 59: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -7339,7 +7339,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2139211dbf72040d
+  texture = ImageTexture#e269bc8a62f53de9
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -7480,7 +7480,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#28131c3edaf9a293
+  texture = ImageTexture#bf9eba8a48269e52
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -7848,7 +7848,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f0d77655537364c3
+  texture = ImageTexture#731e0272ea1cfc21
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -8258,7 +8258,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (0.0000, 0.0000)
@@ -8302,7 +8302,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (0.0000, 0.0000)
@@ -8407,7 +8407,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 61 at frame 62: #f357e773ab76f006 over 306 blocks
+-- checkpoint 61 at frame 62: #96a80716042d4ec8 over 306 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.0000, 827.0000)
 == checkpoint 62 at frame 63: ACQUIRE the first relic
@@ -8515,7 +8515,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 63 at frame 64: #b1fe98c08b2b74ac over 306 blocks
+-- checkpoint 63 at frame 64: #6380d8148fea1ca0 over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 827.0000)
 == checkpoint 64 at frame 65: ACQUIRE the Merchant's Cipher
@@ -8697,7 +8697,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 66 at frame 67: #11a1283ba7c6fdf4 over 306 blocks
+-- checkpoint 66 at frame 67: #754a5aa146d0ca03 over 306 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (411.5000, 603.0000)
 == checkpoint 67 at frame 68: ACQUIRE the first gear module
@@ -8876,7 +8876,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 68 at frame 69: #befaf4d8a0109bd4 over 306 blocks
+-- checkpoint 68 at frame 69: #b07036b7a183fd3a over 306 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1069.5000, 603.0000)
 == checkpoint 69 at frame 70: ACQUIRE the second: the schematics and the purge out of reach
@@ -9248,7 +9248,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 70 at frame 71: #bcd3012b0b603f03 over 306 blocks
+-- checkpoint 70 at frame 71: #863f263f527abf95 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 71 at frame 72: scrolled up to the schematics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9306,7 +9306,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 72 at frame 73: #91c560118740bb28 over 306 blocks
+-- checkpoint 72 at frame 73: #6ab80d24ba300b92 over 306 blocks
 == checkpoint 73 at frame 74: a LOCKED schematic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8148, 0.0000)
@@ -9347,7 +9347,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 74 at frame 75: #a4454fe795c00b28 over 306 blocks
+-- checkpoint 74 at frame 75: #af44b37fc3267a88 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 75 at frame 76: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9405,7 +9405,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 76 at frame 77: #44464811d62df08e over 306 blocks
+-- checkpoint 76 at frame 77: #ea49845f0e888c54 over 306 blocks
 == checkpoint 77 at frame 78: the purge out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7941, 0.0000)
@@ -9446,13 +9446,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 78 at frame 79: #e03b5ca34cabdf52 over 306 blocks
+-- checkpoint 78 at frame 79: #d365453b4454a8c9 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 79 at frame 80: #a250047450cee0ba over 306 blocks
+-- checkpoint 79 at frame 80: #c459ee6b58120fc3 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 80 at frame 81: #a881c8ba64683670 over 306 blocks
+-- checkpoint 80 at frame 81: #2d1e7a53727d066c over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 81 at frame 82: #a78ef40cca000888 over 306 blocks
+-- checkpoint 81 at frame 82: #cc14f2394f298136 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 82 at frame 83: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9509,7 +9509,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 83 at frame 84: #32521f407d67153a over 306 blocks
+-- checkpoint 83 at frame 84: #37181940fa5b3f81 over 306 blocks
 event RerollShopRequested()
 == checkpoint 84 at frame 85: RESTOCK with the last of the salvage: every new offer out of reach
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10551,7 +10551,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "LOCKED"
--- checkpoint 85 at frame 86: #d6aa9b88d816fc8f over 306 blocks
+-- checkpoint 85 at frame 86: #7460e1e42969fb68 over 306 blocks
 == checkpoint 86 at frame 87: RESTOCK out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7436, 0.0000)
@@ -10592,7 +10592,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 87 at frame 88: #883ea0589657bc6a over 306 blocks
+-- checkpoint 87 at frame 88: #39af029c07b2e2b1 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 88 at frame 89: scrolled down to the gear
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10650,7 +10650,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 89 at frame 90: #3f5f5c7b27ddd35f over 306 blocks
+-- checkpoint 89 at frame 90: #70cf6ef162192b32 over 306 blocks
 == checkpoint 90 at frame 91: a LOCKED gear module, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7194, 0.0000)
@@ -10691,7 +10691,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 91 at frame 92: #86607a017f155f8a over 306 blocks
+-- checkpoint 91 at frame 92: #084b06e6067dfbfd over 306 blocks
 event LeaveShopRequested()
 == checkpoint 92 at frame 93: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -11056,7 +11056,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2139211dbf72040d
+  texture = ImageTexture#e269bc8a62f53de9
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -11223,7 +11223,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#28131c3edaf9a293
+  texture = ImageTexture#bf9eba8a48269e52
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -11695,7 +11695,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f0d77655537364c3
+  texture = ImageTexture#731e0272ea1cfc21
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -12063,11 +12063,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "PURGE CARD — 60 ◈"
--- checkpoint 94 at frame 95: #7034baa075f3d16f over 306 blocks
+-- checkpoint 94 at frame 95: #73d80ce5f2646405 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 95 at frame 96: #2dd40759b0b6acc8 over 306 blocks
+-- checkpoint 95 at frame 96: #5b273535babc0447 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 96 at frame 97: #fdf0b3c5ba87d963 over 306 blocks
+-- checkpoint 96 at frame 97: #c067289db9007f29 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 97 at frame 98: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -12125,7 +12125,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 98 at frame 99: #17a9a7bf57be3cb4 over 306 blocks
+-- checkpoint 98 at frame 99: #c21bb053d35951c0 over 306 blocks
 == checkpoint 99 at frame 100: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6612, 0.0000)
@@ -12201,7 +12201,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (318.0000, 0.0000)
@@ -12224,7 +12224,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (636.0000, 0.0000)
@@ -12337,7 +12337,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (954.0000, 78.0000)
@@ -12381,7 +12381,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (318.0000, 156.0000)
@@ -12446,7 +12446,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
--- checkpoint 100 at frame 101: #2ae47f699d1f757b over 306 blocks
+-- checkpoint 100 at frame 101: #84a21de20f7efb3a over 306 blocks
 event LeaveShopRequested()
 == checkpoint 101 at frame 102: LEAVE MARKET with the picker open: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -12577,7 +12577,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (0.0000, 0.0000)
@@ -12600,7 +12600,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -12713,7 +12713,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (0.0000, 0.0000)
@@ -12757,7 +12757,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (0.0000, 0.0000)
@@ -12862,7 +12862,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 104 at frame 105: #4307c0b435083178 over 306 blocks
+-- checkpoint 104 at frame 105: #1aef5d853591e02f over 306 blocks
 == checkpoint 105 at frame 106: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6194, 0.0000)
@@ -12938,7 +12938,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (318.0000, 0.0000)
@@ -12961,7 +12961,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (636.0000, 0.0000)
@@ -13074,7 +13074,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (954.0000, 78.0000)
@@ -13118,7 +13118,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (318.0000, 156.0000)
@@ -13313,7 +13313,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (0.0000, 0.0000)
@@ -13336,7 +13336,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -13449,7 +13449,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (0.0000, 0.0000)
@@ -13493,7 +13493,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (0.0000, 0.0000)
@@ -13598,7 +13598,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 109 at frame 110: #31030e17423ddb9f over 306 blocks
+-- checkpoint 109 at frame 110: #e1781b5b8af2a581 over 306 blocks
 == checkpoint 110 at frame 111: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5828, 0.0000)
@@ -13674,7 +13674,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (318.0000, 0.0000)
@@ -13697,7 +13697,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (636.0000, 0.0000)
@@ -13810,7 +13810,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (954.0000, 78.0000)
@@ -13854,7 +13854,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (318.0000, 156.0000)
@@ -14047,7 +14047,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (0.0000, 0.0000)
@@ -14070,7 +14070,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -14183,7 +14183,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (0.0000, 0.0000)
@@ -14227,7 +14227,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (0.0000, 0.0000)
@@ -14448,7 +14448,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[43] #4122a02f6e8ed0f0
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 == checkpoint 113 at frame 114: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -14490,7 +14490,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 114 at frame 115: #85b759314f83d856 over 306 blocks
+-- checkpoint 114 at frame 115: #6512317b01fe42e4 over 306 blocks
 == checkpoint 115 at frame 116: PURGE CARD: the picker shows the enchanted card
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5446, 0.0000)
@@ -14566,7 +14566,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[43] #4122a02f6e8ed0f0
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (318.0000, 0.0000)
@@ -14589,7 +14589,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (636.0000, 0.0000)
@@ -14702,7 +14702,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (954.0000, 78.0000)
@@ -14746,7 +14746,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (318.0000, 156.0000)
@@ -15096,7 +15096,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 == checkpoint 117 at frame 118: made: the deck at its minimum size, the picker still open
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -15445,7 +15445,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (320.0000, 0.0000)
@@ -15468,7 +15468,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (640.0000, 0.0000)
@@ -15707,7 +15707,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (318.0000, 0.0000)
@@ -15730,7 +15730,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (636.0000, 0.0000)
@@ -15843,7 +15843,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (954.0000, 78.0000)
@@ -15887,7 +15887,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (318.0000, 156.0000)
@@ -16390,7 +16390,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (320.0000, 0.0000)
@@ -16413,7 +16413,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (640.0000, 0.0000)
@@ -16526,7 +16526,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (959.0000, 78.0000)
@@ -16570,7 +16570,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (320.0000, 156.0000)
@@ -17117,7 +17117,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2139211dbf72040d
+  texture = ImageTexture#e269bc8a62f53de9
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -17340,7 +17340,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#28131c3edaf9a293
+  texture = ImageTexture#bf9eba8a48269e52
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -18291,7 +18291,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   material = ShaderMaterial#7057c1f68d02d4ad
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f0d77655537364c3
+  texture = ImageTexture#731e0272ea1cfc21
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[2]~ Label visible
@@ -19411,7 +19411,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
   position = (318.0000, 0.0000)
@@ -19434,7 +19434,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#ce48e2f13dff6f17
+  icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
   position = (636.0000, 0.0000)
@@ -19547,7 +19547,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#bf2c850ae2ae1e8f
+  icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
   position = (954.0000, 78.0000)
@@ -19591,7 +19591,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #df38b47549a639c9
-  icon = ImageTexture#49d11c0c9e87bb4c
+  icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
   position = (318.0000, 156.0000)
@@ -19656,13 +19656,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
--- checkpoint 121 at frame 122: #810eb3de12d78e18 over 306 blocks
+-- checkpoint 121 at frame 122: #b8f1df57e1cca472 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 122 at frame 123: #fe519cdd10c3edc6 over 306 blocks
+-- checkpoint 122 at frame 123: #a6913f68f62ec5c4 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 123 at frame 124: #d967d3a101a3bd19 over 306 blocks
+-- checkpoint 123 at frame 124: #e46bfa6d111f82ee over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 124 at frame 125: #61d0b885c1c61cc1 over 306 blocks
+-- checkpoint 124 at frame 125: #cf4cf958d92e69f5 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 125 at frame 126: scrolled to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -19720,7 +19720,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 126 at frame 127: #1a3c969d6a2f278d over 306 blocks
+-- checkpoint 126 at frame 127: #02086b461db4acd5 over 306 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.0000, 769.0000)
 == checkpoint 127 at frame 128: ACQUIRE the first relic
@@ -19828,7 +19828,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 128 at frame 129: #4d4fe2fb2e8bcb0a over 306 blocks
+-- checkpoint 128 at frame 129: #afb8d7853d9cbc57 over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 769.0000)
 == checkpoint 129 at frame 130: ACQUIRE the Merchant's Cipher
@@ -20010,7 +20010,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 131 at frame 132: #49b45ca07438b506 over 306 blocks
+-- checkpoint 131 at frame 132: #44ac3ff8ac36302a over 306 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (411.5000, 545.0000)
 == checkpoint 132 at frame 133: ACQUIRE the first gear module
@@ -20189,7 +20189,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 133 at frame 134: #03b293e8550fef22 over 306 blocks
+-- checkpoint 133 at frame 134: #a99fac6d795609fd over 306 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1069.5000, 545.0000)
 == checkpoint 134 at frame 135: ACQUIRE the second: the purge out of reach, the picker still open
@@ -20561,11 +20561,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 135 at frame 136: #1d6f582baa7d1e57 over 306 blocks
+-- checkpoint 135 at frame 136: #280981bd46a11b35 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 136 at frame 137: #420b040532765fea over 306 blocks
+-- checkpoint 136 at frame 137: #74b87a6a865effaf over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 137 at frame 138: #9e541b1c8a4e101c over 306 blocks
+-- checkpoint 137 at frame 138: #d87cf06051c4fedb over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 138 at frame 139: scrolled down to the picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -20663,7 +20663,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 140 at frame 141: #820825c4b8f3694b over 306 blocks
+-- checkpoint 140 at frame 141: #fc16fe6e5aaec883 over 306 blocks
 event RemoveCardRequested(1)
 == checkpoint 141 at frame 142: a deck card picked with the purge out of reach: refused, the picker closed
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible

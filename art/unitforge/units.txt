@@ -236,9 +236,9 @@ u:boss_yogg_vael:Idle:0
 u:boss_khathun_architect:Idle:0
 
 # Act 5 Void Dimension Nether Beings (native 256x256)
-u:nether_void_stalker:Sword_Idle:0.3
+u:nether_void_stalker:Idle:0
 u:nether_eye_watcher:Idle:0
 u:nether_maw_hound:Idle:0.2
-u:nether_rift_acolyte:Spell_Simple_Idle_Loop:0.3
+u:nether_rift_acolyte:Idle:0
 u:nether_shard_sentinel:Idle:0
-u:nether_abyssal_hulker:Sword_Idle:0.3
+u:nether_abyssal_hulker:Idle:0

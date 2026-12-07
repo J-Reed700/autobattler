@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-07T01:54:22.7093000Z",
+  "exportedAt": "2026-12-07T23:18:25.5182910Z",
   "unitCount": 206,
   "units": [
     {
@@ -2259,7 +2259,7 @@
     },
     {
       "unitId": "nether_abyssal_hulker",
-      "spec": "u:nether_abyssal_hulker:Sword_Idle:0.3",
+      "spec": "u:nether_abyssal_hulker:Idle:0",
       "hasOverride": false,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/nether_abyssal_hulker_standard.png",
@@ -2301,7 +2301,7 @@
     },
     {
       "unitId": "nether_rift_acolyte",
-      "spec": "u:nether_rift_acolyte:Spell_Simple_Idle_Loop:0.3",
+      "spec": "u:nether_rift_acolyte:Idle:0",
       "hasOverride": false,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/nether_rift_acolyte_standard.png",
@@ -2329,7 +2329,7 @@
     },
     {
       "unitId": "nether_void_stalker",
-      "spec": "u:nether_void_stalker:Sword_Idle:0.3",
+      "spec": "u:nether_void_stalker:Idle:0",
       "hasOverride": false,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/nether_void_stalker_standard.png",
