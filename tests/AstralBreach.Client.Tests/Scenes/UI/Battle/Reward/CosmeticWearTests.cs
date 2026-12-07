@@ -43,5 +43,6 @@ public sealed class CosmeticWearTests
         new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>
         {
             [commander] = new Dictionary<CosmeticSlot, CosmeticDefId> { [_cosmetic.Slot] = worn },
-        });
+        },
+        FrozenDictionary<CommanderDefId, ActiveCosmeticSetSnapshot>.Empty);
 }

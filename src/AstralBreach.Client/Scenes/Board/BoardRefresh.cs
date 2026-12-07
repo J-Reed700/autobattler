@@ -39,9 +39,13 @@ internal sealed class BoardRefresh
         _roster.ShowPickup(_interaction.Selection.PickedUpUnitId, dragPreview);
     }
 
-    /// <summary>Lights the slabs for the current selection, the hovered hex and the breaches due.</summary>
+    /// <summary>Lights the slabs for the current selection, the hovered hex, the breaches due, and commander consecration.</summary>
     public void Tiles() =>
-        _slabs.Show(new HexHighlighter(_battle.Rules, _battle.Snapshot, _interaction.Selection), _interaction.Gesture.HoveredHex, _battle.Snapshot);
+        _slabs.Show(
+            new HexHighlighter(_battle.Rules, _battle.Snapshot, _interaction.Selection),
+            _interaction.Gesture.HoveredHex,
+            _battle.Snapshot,
+            _roster.CommanderConsecrationColor);
 
     public void Overlay() => _overlay.Redraw();
 

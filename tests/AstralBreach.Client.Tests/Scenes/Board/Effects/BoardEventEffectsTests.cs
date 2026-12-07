@@ -68,10 +68,11 @@ public sealed class BoardEventEffectsTests
         UnitSnapshot shielded = _target with { Condition = _target.Condition with { Shield = 3 } };
         var damage = new DamageDealtEvent(1, _attacker.Id, _target.Id, _target.Position, new LandedDamage(4, ShieldAbsorbed: 2, HpDamage: 2, DamageType.Kinetic, DamageOrigin.Attack, false, false));
 
-        new BoardEventEffects(_stage.Stage).Play([damage], _units, TestBattle.With(shielded));
+        new BoardEventEffects(_stage.Stage).Play([damage], _units, TestBattle.With(shielded), commanderAccent: null);
 
         Assert.DoesNotContain(_stage.Played, cue => cue is FloatingTextCue { Text: "SHIELD BROKEN!" });
     }
 
-    private void Play(params IDomainEvent[] events) => new BoardEventEffects(_stage.Stage).Play(events, _units, snapshot: null);
+    private void Play(params IDomainEvent[] events) =>
+        new BoardEventEffects(_stage.Stage).Play(events, _units, snapshot: null, commanderAccent: null);
 }

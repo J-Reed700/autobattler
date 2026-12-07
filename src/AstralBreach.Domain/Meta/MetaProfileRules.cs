@@ -7,7 +7,7 @@ namespace AstralBreach.Domain.Meta;
 
 /// <summary>
 /// What a restored <see cref="MetaProfile"/> is checked against: every rule is one that recording runs
-/// (<see cref="MetaProfile.RecordRun"/>) and dressing commanders keep, so a damaged or hand-edited profile is refused
+/// (<see cref="MetaProfile.RecordRun(RunHistoryEntry)"/>) and dressing commanders keep, so a damaged or hand-edited profile is refused
 /// instead of showing records no player could have, without re-evaluating stored run scores against new tuning.
 /// </summary>
 internal static class MetaProfileRules

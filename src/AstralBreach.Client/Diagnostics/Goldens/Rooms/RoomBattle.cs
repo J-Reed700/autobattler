@@ -31,14 +31,50 @@ internal static class RoomBattle
         RoomRequire.Succeeded(run.FinishReward(), "leaving the battle's reward");
     }
 
+    /// <summary>Attempts to win the run's battle and leave its reward unclaimed; returns false on non-victory.</summary>
+    public static bool TryWin(RunSession run, MetaProgression meta)
+    {
+        if (!TryFight(run, meta))
+        {
+            return false;
+        }
+
+        RoomRequire.Succeeded(run.FinishReward(), "leaving the battle's reward");
+        return true;
+    }
+
     /// <summary>
     /// Wins the run's battle and completes it, which opens its reward, or after an act's boss, the act's transition.
     /// </summary>
     /// <exception cref="InvalidOperationException">The run has no battle, or the battle was lost or would not end.</exception>
     public static void Fight(RunSession run, MetaProgression meta)
     {
-        ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(meta);
+        BattleOutcome outcome = PlayBattle(run);
+        if (outcome != BattleOutcome.Victory)
+        {
+            throw new InvalidOperationException($"The golden run's battle ended in {outcome}.");
+        }
+
+        RoomRequire.Succeeded(BattleCompleter.CompleteActiveBattle(run, meta), "completing the won battle");
+    }
+
+    /// <summary>Attempts to win and complete the run's battle; returns false when the battle ends in non-victory.</summary>
+    public static bool TryFight(RunSession run, MetaProgression meta)
+    {
+        ArgumentNullException.ThrowIfNull(meta);
+        if (PlayBattle(run) != BattleOutcome.Victory)
+        {
+            return false;
+        }
+
+        RoomRequire.Succeeded(BattleCompleter.CompleteActiveBattle(run, meta), "completing the won battle");
+        return true;
+    }
+
+    private static BattleOutcome PlayBattle(RunSession run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
         BattleSession battle = run.ActiveBattle ?? throw new InvalidOperationException("The golden run has no battle to fight.");
         for (int phase = 1; battle.GetSnapshot().Flow.Outcome == BattleOutcome.InProgress; phase++)
         {
@@ -51,13 +87,7 @@ internal static class RoomBattle
             RunPulse(battle);
         }
 
-        BattleOutcome outcome = battle.GetSnapshot().Flow.Outcome;
-        if (outcome != BattleOutcome.Victory)
-        {
-            throw new InvalidOperationException($"The golden run's battle ended in {outcome}.");
-        }
-
-        RoomRequire.Succeeded(BattleCompleter.CompleteActiveBattle(run, meta), "completing the won battle");
+        return battle.GetSnapshot().Flow.Outcome;
     }
 
     private static void PlayHand(BattleSession battle)

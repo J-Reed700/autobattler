@@ -41,5 +41,7 @@ internal sealed class HexTile
         _shaderMat.SetShaderParameter("highlight_strength", look.HighlightStrength);
         _shaderMat.SetShaderParameter("hover_strength", look.HoverStrength);
         _shaderMat.SetShaderParameter("breach_strength", look.BreachStrength);
+        _shaderMat.SetShaderParameter("commander_consecrate_color", look.Consecration.Color);
+        _shaderMat.SetShaderParameter("commander_consecrate_strength", look.Consecration.Strength);
     }
 }

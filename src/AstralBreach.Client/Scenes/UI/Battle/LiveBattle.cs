@@ -51,7 +51,12 @@ internal sealed class LiveBattle
         _clash = new ClashControl(_state, toast, _refresh);
 
         _reward = new RewardView(art, _state, _scene.Reward, signals);
-        _binder = new RunBinder(_state, _scene.Inspector, _scene.Board, _scene.TopBar, _scene.Barks, _scene.Callout, _scene.Reward);
+        _binder = new RunBinder(
+            _state,
+            _scene.Board,
+            _scene.Callout,
+            _scene.Reward,
+            new BattleCosmeticTargets(_scene.TopBar, _scene.Barks, _scene.Inspector, _scene.Commands.Hand));
         _opening = new BattleOpening(_state, combatLog, _scene.Board, _scene.Barks, _scene.Callout, toast, _refresh);
         _frame = new BattleFrame(_state, _scene.Callout, new BattleEnding(_state, _scene.Barks, _reward, signals.RunEndedRequested), _refresh);
         _hotkeys = new BattleHotkeys(_scene.Reward, _refresh, _clash, commander);

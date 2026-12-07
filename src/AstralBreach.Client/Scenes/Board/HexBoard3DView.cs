@@ -2,6 +2,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Lighting;
+using AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -26,6 +27,7 @@ public sealed partial class HexBoard3DView : Control
 
     private ActTheme _actTheme = ActTheme.AstralPerimeter;
     private IReadOnlyList<HeroCosmeticDefinition> _commanderCosmetics = [];
+    private ActiveCosmeticSetSnapshot? _commanderSet;
     private LiveBoard? _live;
     private object? _validatedBoard;
 
@@ -73,7 +75,7 @@ public sealed partial class HexBoard3DView : Control
     {
         Attach(session, snapshot);
         SetPolarityTheme(snapshot.Flow.Polarity, PolarityPresence.IsActive(snapshot));
-        Live.ShowUnits(snapshot, instant: false, _commanderCosmetics);
+        Live.ShowUnits(snapshot, instant: false, _commanderCosmetics, _commanderSet);
         Live.RefreshAll();
     }
 
@@ -87,7 +89,7 @@ public sealed partial class HexBoard3DView : Control
         Attach(session, snapshot);
         Live.Reset();
         SnapPolarityTheme(snapshot.Flow.Polarity, PolarityPresence.IsActive(snapshot));
-        Live.ShowUnits(snapshot, instant: true, _commanderCosmetics);
+        Live.ShowUnits(snapshot, instant: true, _commanderCosmetics, _commanderSet);
         Live.RefreshAll();
     }
 
@@ -137,10 +139,17 @@ public sealed partial class HexBoard3DView : Control
         _live?.ApplyCommanderCosmetics(_commanderCosmetics);
     }
 
+    /// <summary>Updates active cosmetic set-resonance visuals on the player's Commander standee.</summary>
+    public void SetPlayerCommanderSetResonance(ActiveCosmeticSetSnapshot? activeSet)
+    {
+        _commanderSet = activeSet;
+        _live?.ApplyCommanderSetResonance(_commanderSet);
+    }
+
     public void ProcessVisualEvents(IReadOnlyList<IDomainEvent> events)
     {
         EnsureSceneBuilt();
-        Live.Play(events);
+        Live.Play(events, StandeeCosmetics.VfxAccentOf(_commanderCosmetics));
     }
 
     /// <summary>Clears any bound battle, standees, effects, and selection from the board.</summary>

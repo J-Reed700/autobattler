@@ -10,7 +10,7 @@ internal static class EffectCues
 {
     public static List<IBoardCue> Of<TEvent>(BoardEventEffect<TEvent> effect, TEvent ev, IBoardUnits units)
         where TEvent : IDomainEvent =>
-        Of(effect, ev, new EffectBatch(units, snapshot: null));
+        Of(effect, ev, new EffectBatch(units, snapshot: null, commanderAccent: null));
 
     public static List<IBoardCue> Of<TEvent>(BoardEventEffect<TEvent> effect, TEvent ev, EffectBatch batch)
         where TEvent : IDomainEvent
@@ -21,7 +21,12 @@ internal static class EffectCues
     }
 
     /// <summary>The batch on <paramref name="units"/>, with <paramref name="snapshot"/> after it.</summary>
-    public static EffectBatch Batch(IBoardUnits units, BattleSnapshot? snapshot) => new(units, snapshot);
+    public static EffectBatch Batch(IBoardUnits units, BattleSnapshot? snapshot) =>
+        new(units, snapshot, commanderAccent: null);
+
+    /// <summary>The batch on <paramref name="units"/> with commander VFX <paramref name="commanderAccent"/>.</summary>
+    public static EffectBatch Batch(IBoardUnits units, BattleSnapshot? snapshot, CommanderVfxAccent commanderAccent) =>
+        new(units, snapshot, commanderAccent);
 
     /// <summary>The types of <paramref name="cues"/>, in order, for asserting the shape of what an effect shows.</summary>
     public static Type[] Kinds(IEnumerable<IBoardCue> cues) => [.. cues.Select(cue => cue.GetType())];

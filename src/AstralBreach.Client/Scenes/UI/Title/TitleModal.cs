@@ -61,7 +61,7 @@ internal sealed class TitleModal
 
         var modalCard = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(920.0f, look.CardHeight),
+            CustomMinimumSize = new Vector2(look.CardWidth, look.CardHeight),
             MouseFilter = Control.MouseFilterEnum.Stop
         };
         modalCard.AddThemeStyleboxOverride(

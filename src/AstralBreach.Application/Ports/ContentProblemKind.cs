@@ -175,5 +175,17 @@ public enum ContentProblemKind
     BossPhasesOnNonBoss = 36,
 
     /// <summary>A boss phase states an HP threshold that is not strictly lower than the phase before it.</summary>
-    BossPhaseThresholdsNotDescending = 37
+    BossPhaseThresholdsNotDescending = 37,
+
+    /// <summary>A cosmetic color string is not a valid <c>#RRGGBB</c> hex color.</summary>
+    InvalidHexColor = 38,
+
+    /// <summary>A cosmetic's style belongs to a different slot than the cosmetic declares.</summary>
+    CosmeticStyleSlotMismatch = 39,
+
+    /// <summary>A cosmetic set does not contain exactly one piece for every slot.</summary>
+    InvalidCosmeticSet = 40,
+
+    /// <summary>A battle drop source has no eligible cosmetic in the catalog.</summary>
+    EmptyCosmeticDropPool = 41
 }

@@ -1,0 +1,100 @@
+using System.Globalization;
+using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Client.Presentation;
+
+/// <summary>Single owner for all player-facing cosmetic strings: set names, unlock rules, slot headings, and resonance labels.</summary>
+public static class CosmeticText
+{
+    public static string SetName(CosmeticSetId setId) => setId switch
+    {
+        CosmeticSetId.CitadelCommand => "Citadel Command",
+        CosmeticSetId.CrucibleForge => "Crucible Forge",
+        CosmeticSetId.EclipseSolstice => "Eclipse Solstice",
+        CosmeticSetId.MachVanguard => "Mach Vanguard",
+        CosmeticSetId.ChronoStasis => "Chrono Stasis",
+        CosmeticSetId.AbyssalPrism => "Abyssal Prism",
+        _ => throw new ArgumentOutOfRangeException(nameof(setId), setId, "Unknown cosmetic set.")
+    };
+
+    public static string SetNameCaps(CosmeticSetId setId) => SetName(setId).ToUpperInvariant();
+
+    public static string UnlockRule(CosmeticUnlockRule unlock)
+    {
+        ArgumentNullException.ThrowIfNull(unlock);
+        return unlock.Kind switch
+        {
+            CosmeticUnlockKind.EliteAndBossDrop => "Elite & Boss Trophy",
+            CosmeticUnlockKind.ApexOrBossDrop => "Apex Elite & Boss Trophy",
+            CosmeticUnlockKind.ActBossDrop => "Act Boss Trophy",
+            CosmeticUnlockKind.BreachDepthVictory => string.Create(CultureInfo.InvariantCulture, $"Clear Breach Depth {unlock.RequiredBreachDepth!.Value}+"),
+            CosmeticUnlockKind.RunGradeAchieved => string.Create(CultureInfo.InvariantCulture, $"Achieve Grade {RunScoreText.GradeBadge(unlock.RequiredGrade!.Value)} Run"),
+            _ => throw new ArgumentOutOfRangeException(nameof(unlock), unlock.Kind, "Unknown cosmetic unlock kind.")
+        };
+    }
+
+    public static string LockedDescription(CosmeticUnlockRule unlock) => $"LOCKED — {UnlockRule(unlock)}";
+
+    public static string SlotHeading(CosmeticSlot slot) => $"{BadgeText.For(slot)} SLOT";
+
+    public static string SlotTallyHeading(CosmeticSlot slot, int unlocked, int total) =>
+        string.Create(CultureInfo.InvariantCulture, $"{BadgeText.For(slot)} SLOT ({unlocked}/{total} UNLOCKED)");
+
+    public static string SetResonanceLabel(ActiveCosmeticSetSnapshot activeSet)
+    {
+        ArgumentNullException.ThrowIfNull(activeSet);
+        string setName = SetNameCaps(activeSet.SetId);
+        if (activeSet.IsComplete)
+        {
+            return string.Create(CultureInfo.InvariantCulture, $"{setName} · {activeSet.EquippedCount}/{activeSet.TotalPieces} COMPLETE SET");
+        }
+
+        return activeSet.HasResonance
+            ? string.Create(CultureInfo.InvariantCulture, $"{setName} · {activeSet.EquippedCount}/{activeSet.TotalPieces} SET RESONANCE")
+            : string.Create(CultureInfo.InvariantCulture, $"{setName} · {activeSet.EquippedCount}/{activeSet.TotalPieces}");
+    }
+
+    public static string SetStatusShort(ActiveCosmeticSetSnapshot? activeSet)
+    {
+        if (activeSet is null)
+        {
+            return string.Create(CultureInfo.InvariantCulture, $"EQUIP {CosmeticSetRules.ResonanceThreshold}+ FROM ONE SET FOR RESONANCE");
+        }
+
+        return activeSet.IsComplete
+            ? string.Create(CultureInfo.InvariantCulture, $"{activeSet.EquippedCount}/{activeSet.TotalPieces} COMPLETE SET")
+            : string.Create(CultureInfo.InvariantCulture, $"{activeSet.EquippedCount}/{activeSet.TotalPieces} SET RESONANCE");
+    }
+
+    public static string SetMembershipChip(CosmeticSetId setId, int ownedInSet, int totalInSet) =>
+        string.Create(CultureInfo.InvariantCulture, $"{SetNameCaps(setId)} SET · {ownedInSet}/{totalInSet} OWNED");
+
+    public static string WardrobeButtonText(IContentCatalog catalog, HeroCosmeticsSnapshot owned)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(owned);
+        return string.Create(CultureInfo.InvariantCulture, $"WARDROBE ({owned.UnlockedIds.Count}/{catalog.Cosmetics.Count})");
+    }
+
+    public static string WardrobeTabText(IContentCatalog catalog, HeroCosmeticsSnapshot owned, bool hasUnviewed)
+    {
+        string baseText = WardrobeButtonText(catalog, owned);
+        return hasUnviewed ? $"{baseText} · NEW" : baseText;
+    }
+
+    public static string WardrobeSubtitle(string commanderName, int equippedCount, int slotCount, int unlockedCount, int totalCosmetics) =>
+        string.Create(
+            CultureInfo.InvariantCulture,
+            $"Customizing {commanderName} — {equippedCount}/{slotCount} slots equipped, {unlockedCount}/{totalCosmetics} trophies unlocked (Battle Drops & Mastery).");
+
+    public static string PreviewTag(HeroCosmeticDefinition cosmetic, bool unlocked)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetic);
+        return unlocked
+            ? $"PREVIEWING · {cosmetic.Name.ToUpperInvariant()}"
+            : $"PREVIEWING · LOCKED ({UnlockRule(cosmetic.Acquisition.Unlock).ToUpperInvariant()})";
+    }
+}

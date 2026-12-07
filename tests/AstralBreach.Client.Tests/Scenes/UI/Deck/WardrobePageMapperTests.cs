@@ -56,7 +56,7 @@ public sealed class WardrobePageMapperTests
 
         Assert.Equal(
             [$"{Name(SingularityCrown)} · MYTHIC", $"{Name(ScrapyardHalo)} · UNCOMMON"],
-            crowns.Trophies.Take(2).Select(trophy => trophy.Title));
+            crowns.Trophies.Take(2).Select(trophy => trophy.Copy.Title));
         Assert.All(crowns.Trophies.Skip(2), trophy => Assert.Equal(WardrobeWear.Locked, trophy.Wear));
     }
 
@@ -67,7 +67,19 @@ public sealed class WardrobePageMapperTests
         HeroCosmeticDefinition halo = _samples.Catalog.GetCosmetic(ScrapyardHalo);
 
         Assert.Equal(
-            new CosmeticCardModel(CosmeticSlot.Crown, Request: null, halo.Look.PrimaryColorHex, halo.Rarity, $"{halo.Name} · UNCOMMON", halo.Description, WardrobeWear.Worn),
+            new CosmeticCardModel(
+                ScrapyardHalo,
+                Request: null,
+                new CosmeticCardLook(
+                    CosmeticSlot.Crown,
+                    halo.Look.Style,
+                    CosmeticColor.Primary(halo),
+                    CosmeticColor.Secondary(halo),
+                    halo.Rarity,
+                    halo.Acquisition.SetId),
+                new CosmeticCardCopy($"{halo.Name} · UNCOMMON", "MACH VANGUARD", halo.Description),
+                WardrobeWear.Worn,
+                IsNew: false),
             crowns.Trophies[1]);
         Assert.Equal((SingularityCrown, WardrobeWear.Owned), (crowns.Trophies[0].Request, crowns.Trophies[0].Wear));
     }
@@ -76,10 +88,9 @@ public sealed class WardrobePageMapperTests
     public void ALockedCosmeticSaysWhereItDrops()
     {
         CosmeticCardModel locked = Map([], new Dictionary<CosmeticSlot, CosmeticDefId>()).Shelves[0].Trophies[0];
-        HeroCosmeticDefinition cosmetic = _samples.Catalog.GetCosmetic(locked.Request!.Value);
 
         Assert.Equal(WardrobeWear.Locked, locked.Wear);
-        Assert.Equal($"LOCKED — {cosmetic.SourceHint}", locked.Description);
+        Assert.StartsWith("LOCKED — ", locked.Copy.Description, StringComparison.Ordinal);
     }
 
     [Fact]

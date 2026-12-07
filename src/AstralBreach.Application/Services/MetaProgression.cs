@@ -64,7 +64,7 @@ public sealed class MetaProgression
         {
             ArgumentNullException.ThrowIfNull(run);
             RunHistoryEntry entry = ToEntry(run);
-            profile = profile.RecordRun(entry);
+            profile = profile.RecordRun(entry, catalog);
         }
 
         MetaProfile validated = MetaProfile.Restore(
@@ -103,8 +103,7 @@ public sealed class MetaProgression
     }
 
     /// <summary>
-    /// Adds the cosmetic to the player's collection; a cosmetic they own already changes nothing. The game unlocks
-    /// cosmetics only through <see cref="CollectDrop"/>.
+    /// Adds the cosmetic to the player's collection; a cosmetic they own already changes nothing.
     /// </summary>
     internal void UnlockCosmetic(CosmeticDefId cosmeticId) => Apply(_profile.UnlockCosmetic(cosmeticId));
 
@@ -122,15 +121,28 @@ public sealed class MetaProgression
         Apply(_profile.ClearCosmetic(commanderId, slot));
 
     /// <summary>
-    /// Adds the session's run, finished at <paramref name="completedAtUtc"/>, to the player's history and records.
-    /// Recording the same run again changes nothing. The cosmetic a victory awards is already the player's: like every
-    /// fight's drop, it was collected when its battle completed (<see cref="CollectDrop"/>).
+    /// Returns the prestige-mastery cosmetics <paramref name="session"/> would newly unlock for the player right now,
+    /// without modifying the profile. Call before <see cref="RecordFinishedRun"/>.
+    /// </summary>
+    /// <exception cref="ArgumentException">The run has not ended in victory or defeat.</exception>
+    public IReadOnlyList<CosmeticDefId> EarnedMasteryUnlocks(RunSession session)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        RunHistoryEntry entry = session.ToHistoryEntry(DateTimeOffset.UnixEpoch);
+        return _profile.HasRecordedRun(entry.Identity.RunId)
+            ? []
+            : MetaCosmeticUnlocks.EarnedFromRun(entry, _catalog, _snapshot.Cosmetics.UnlockedIds);
+    }
+
+    /// <summary>
+    /// Adds the session's run, finished at <paramref name="completedAtUtc"/>, to the player's history, records, and
+    /// prestige-mastery cosmetic unlocks. Recording the same run again changes nothing.
     /// </summary>
     /// <exception cref="ArgumentException">The run has not ended in victory or defeat.</exception>
     public void RecordFinishedRun(RunSession session, DateTimeOffset completedAtUtc)
     {
         ArgumentNullException.ThrowIfNull(session);
-        Apply(_profile.RecordRun(session.ToHistoryEntry(completedAtUtc)));
+        Apply(_profile.RecordRun(session.ToHistoryEntry(completedAtUtc), _catalog));
     }
 
     private void Apply(MetaProfile updated)

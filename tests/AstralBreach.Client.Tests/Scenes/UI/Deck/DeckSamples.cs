@@ -77,7 +77,8 @@ internal sealed class DeckSamples
     /// <summary>A player who has unlocked <paramref name="unlocked"/>, and whose commander wears <paramref name="worn"/>.</summary>
     public HeroCosmeticsSnapshot Cosmetics(IEnumerable<CosmeticDefId> unlocked, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> worn) => new(
         unlocked.ToFrozenSet(),
-        new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> { [Commander.Id] = worn });
+        new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> { [Commander.Id] = worn },
+        FrozenDictionary<CommanderDefId, Application.Snapshots.ActiveCosmeticSetSnapshot>.Empty);
 
     /// <summary>A viewer shown <paramref name="source"/>.</summary>
     public static DeckViewerState Shown(DeckViewerSource source)

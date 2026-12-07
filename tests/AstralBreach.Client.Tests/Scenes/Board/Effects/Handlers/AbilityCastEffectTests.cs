@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
+using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
@@ -78,6 +79,25 @@ public sealed class AbilityCastEffectTests
     public void ACasterWithNoStandeeShowsNothing()
     {
         Assert.Empty(Show(_distant));
+    }
+
+    [Fact]
+    public void AnEquippedPlayerCommanderCastsInItsCosmeticColors()
+    {
+        UnitSnapshot commander = _caster.AsClass(UnitClass.Commander);
+        _units.Stand(commander);
+        _units.Stand(_distant);
+        var accent = new CommanderVfxAccent(new Color(0.92f, 0.30f, 0.55f), new Color(0.30f, 0.90f, 1.0f));
+
+        List<IBoardCue> cues = EffectCues.Of(
+            new AbilityCastEffect(),
+            new AbilityCastEvent(1, commander.Id, new AbilityDefId("ability_test"), _distant.Id),
+            EffectCues.Batch(_units, snapshot: null, accent));
+
+        Assert.Equal(accent.Secondary, Assert.IsType<RingCue>(cues[1]).Color);
+        Assert.Equal(accent.Primary, Assert.IsType<FlashCue>(cues[2]).Color);
+        Assert.Equal(accent.Primary, Assert.IsType<BeamCue>(cues[^2]).Color);
+        Assert.Equal(accent.Secondary, Assert.IsType<ImpactBurstCue>(cues[^1]).Color);
     }
 
     private List<IBoardCue> Show(UnitSnapshot? target) =>

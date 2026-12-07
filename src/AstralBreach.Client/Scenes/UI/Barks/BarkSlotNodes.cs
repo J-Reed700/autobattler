@@ -61,22 +61,8 @@ internal static class BarkSlotNodes
         return contentMargin;
     }
 
-    /// <summary>The speaker's empty portrait frame.</summary>
-    public static PanelContainer PortraitFrame() => new()
-    {
-        CustomMinimumSize = new Vector2(50.0f, 50.0f),
-        SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
-        MouseFilter = Control.MouseFilterEnum.Ignore
-    };
-
-    /// <summary>The speaker's empty portrait.</summary>
-    public static TextureRect PortraitRect() => new()
-    {
-        CustomMinimumSize = new Vector2(48.0f, 48.0f),
-        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-        StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-        MouseFilter = Control.MouseFilterEnum.Ignore
-    };
+    /// <summary>The speaker's empty 50x50 cosmetic-capable portrait frame.</summary>
+    public static CosmeticPortraitFrame Portrait() => new(50.0f, AstralPalette.Hairline, margin: 1.0f);
 
     /// <summary>The column holding the speaker tag over the line.</summary>
     public static VBoxContainer TextColumn()

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 
@@ -15,12 +16,16 @@ internal static class ActMapMapper
         ArgumentNullException.ThrowIfNull(state);
         ActMapSource source = state.Source;
         RunProgressSnapshot progress = source.Run.Progress;
+        CommanderCosmeticLook cosmetics = CommanderCosmeticLook.From(
+            state.Cosmetics,
+            source.Run.Commander.Definition.Id,
+            source.Catalog);
         return new ActMapModel(
             StarChartTheme.GetActBackdropKey(progress.ActNumber),
-            HudMapper.Map(source.Run),
+            HudMapper.Map(source.Run, cosmetics),
             Toast(progress.LastOutcome, state.DismissedOutcome),
             state.ShowsNewAct,
-            ChartMapper.Map(source));
+            ChartMapper.Map(source, cosmetics));
     }
 
     private static string? Toast(RoomOutcomeSnapshot? outcome, RoomOutcomeSnapshot? dismissed)

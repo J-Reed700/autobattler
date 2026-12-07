@@ -42,9 +42,13 @@ internal sealed class BoardEventEffects
     /// Plays the cues of each event in turn. An event's cues play before the next event is read, so it finds standees
     /// where the events before it left them.
     /// </summary>
-    public void Play(IReadOnlyList<IDomainEvent> events, IBoardUnits units, BattleSnapshot? snapshot)
+    public void Play(
+        IReadOnlyList<IDomainEvent> events,
+        IBoardUnits units,
+        BattleSnapshot? snapshot,
+        CommanderVfxAccent? commanderAccent)
     {
-        var batch = new EffectBatch(units, snapshot);
+        var batch = new EffectBatch(units, snapshot, commanderAccent);
         foreach (IDomainEvent ev in events)
         {
             if (_effects.TryGetValue(ev.GetType(), out IBoardEventEffect? effect))

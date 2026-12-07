@@ -6,8 +6,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// The campaign golden's spoils, claimed through the reward modal's own buttons. An elite offers a relic or a gear
 /// module: choosing one forfeits the other, and a card drafted after the choice ends the spoils, while one drafted
 /// before it leaves them open to continue. An apex elite offers both. A skirmish offers cards only, which may be
-/// skipped. A skirmish's gear is claimed outright. Elites drop a cosmetic, which the Scrap Garrison's spoils wear and
-/// take off again.
+/// skipped. A skirmish's gear is claimed outright.
 /// </summary>
 internal sealed class CampaignSpoils
 {
@@ -30,9 +29,6 @@ internal sealed class CampaignSpoils
     public IEnumerable<GoldenCue> Garrison() => RoomSteps.InOrder(
         () => In.Hover(In.Button("CHOOSE RELIC"), "the Scrap Garrison's spoils: hovering the relic's choice"),
         () => In.Click(In.Button("CHOOSE RELIC"), "the Scrap Garrison's spoils: the relic chosen, the gear forfeited"),
-        () => In.Hover(In.Button("EQUIP ON HERO"), "the Scrap Garrison's spoils: hovering the cosmetic's toggle"),
-        () => In.Click(In.Button("EQUIP ON HERO"), "the Scrap Garrison's spoils: the cosmetic worn"),
-        () => In.Click(In.Button("EQUIPPED ✓"), "the Scrap Garrison's spoils: the cosmetic taken off"),
         () => In.Click(_stage.DraftButton("card_astral_nova"), "the Scrap Garrison's spoils: Astral Nova drafted, spoils done"));
 
     public IEnumerable<GoldenCue> Phalanx() => RoomSteps.InOrder(

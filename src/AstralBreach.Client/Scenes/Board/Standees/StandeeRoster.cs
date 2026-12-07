@@ -2,6 +2,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Geometry;
+using AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -30,11 +31,18 @@ internal sealed class StandeeRoster
     /// <summary>The units with a standee, in no set order.</summary>
     public IEnumerable<BoardUnit> Units => _standees.Select(pair => UnitOf(pair.Key, pair.Value));
 
+    /// <summary>The player commander standee's equipped Aura/Frame consecration color, or null when unequipped.</summary>
+    public Color? CommanderConsecrationColor => CommanderStandee()?.ConsecrationColor;
+
     /// <summary>
     /// Adds a standee for each new unit, moves each standee to its unit's hex (at once when <paramref name="instant"/>;
     /// a new standee starts there), and removes the standees of units that are gone.
     /// </summary>
-    public void Sync(BattleSnapshot snapshot, bool instant, IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics)
+    public void Sync(
+        BattleSnapshot snapshot,
+        bool instant,
+        IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics,
+        ActiveCosmeticSetSnapshot? commanderSet)
     {
         _commander = snapshot.Commander.UnitId;
         var aliveIds = new HashSet<UnitId>();
@@ -46,20 +54,45 @@ internal sealed class StandeeRoster
             if (unit.Id == _commander)
             {
                 standee.ApplyHeroCosmetics(commanderCosmetics);
+                standee.ApplySetResonance(commanderSet);
             }
         }
 
         RemoveAllBut(aliveIds, instant);
+        SyncArmyFrameEcho();
     }
 
-    /// <summary>Updates the 3D Hero Cosmetic trophies rendered on the player's Commander standee.</summary>
+    /// <summary>Updates the 3D Hero Cosmetic trophies rendered on the player's Commander standee and allied echo.</summary>
     public void ApplyCommanderCosmetics(IReadOnlyList<HeroCosmeticDefinition> cosmetics)
     {
+        if (CommanderStandee() is { } commander)
+        {
+            commander.ApplyHeroCosmetics(cosmetics);
+        }
+
+        SyncArmyFrameEcho();
+    }
+
+    /// <summary>Updates active cosmetic set resonance visuals on the player's Commander standee.</summary>
+    public void ApplyCommanderSetResonance(ActiveCosmeticSetSnapshot? activeSet)
+    {
+        if (CommanderStandee() is { } commander)
+        {
+            commander.ApplySetResonance(activeSet);
+        }
+    }
+
+    private UnitStandee3D? CommanderStandee() =>
+        _commander is { } id && _standees.TryGetValue(id, out UnitStandee3D? standee) ? standee : null;
+
+    private void SyncArmyFrameEcho()
+    {
+        CommanderFrameEcho? echo = CommanderStandee()?.EquippedFrameEcho;
         foreach (UnitStandee3D standee in _standees.Values)
         {
-            if (standee.Snapshot is { } unit && unit.Id == _commander)
+            if (standee.Snapshot is { } unit && unit.Id != _commander)
             {
-                standee.ApplyHeroCosmetics(cosmetics);
+                standee.ApplyCommanderFrameEcho(unit.Faction == Faction.Player ? echo : null);
             }
         }
     }

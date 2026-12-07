@@ -13,10 +13,14 @@ internal sealed class UnitDiedEffect : BoardEventEffect<UnitDiedEvent>
     public override void Show(UnitDiedEvent ev, EffectBatch batch, ICollection<IBoardCue> cues)
     {
         Vector3 floor = FloorOf(ev.LastPosition);
-        Color color = ev.Faction == Faction.Player ? AstralPalette.HpRed : AstralPalette.FluxViolet;
-        cues.Add(new RingCue(Above(floor, 0.08f), color, 0.35f, 1.45f, 0.45f));
-        cues.Add(new SparkBurstCue(Above(floor, 0.70f), color, 12, 1.2f));
-        cues.Add(new FlashCue(Above(floor, 0.7f), color, 3.8f, 0.28f));
+        CommanderVfxAccent? accent = batch.CommanderAccentFor(ev.UnitId);
+        Color ringColor = accent?.Primary ?? (ev.Faction == Faction.Player ? AstralPalette.HpRed : AstralPalette.FluxViolet);
+        Color sparkColor = accent?.Secondary ?? ringColor;
+        Color flashColor = accent is { } a ? AstralPalette.HpRed.Lerp(a.Primary, 0.45f) : ringColor;
+
+        cues.Add(new RingCue(Above(floor, 0.08f), ringColor, 0.35f, 1.45f, 0.45f));
+        cues.Add(new SparkBurstCue(Above(floor, 0.70f), sparkColor, 12, 1.2f));
+        cues.Add(new FlashCue(Above(floor, 0.7f), flashColor, 3.8f, 0.28f));
         cues.Add(new CameraShakeCue(0.42f));
 
         bool isHighValue = batch.Units.WasHighValue(ev.UnitId);

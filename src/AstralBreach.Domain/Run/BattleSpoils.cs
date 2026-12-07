@@ -15,7 +15,8 @@ internal static class BattleSpoils
 {
     private const ulong RewardSalt = 0x243F6A8885A308D3UL;
     private const int CardChoiceCount = 3;
-    private const double EliteCosmeticChance = 0.80;
+    private const double EliteCosmeticChance = 0.25;
+    private const double ApexCosmeticChance = 0.60;
 
     /// <summary>Before <see cref="ItemEveryWinFromAct"/>, an ordinary battle drops an item on the first win and then on each one this many wins after the last.</summary>
     private const int AlternateWins = 2;
@@ -95,12 +96,13 @@ internal static class BattleSpoils
     private static CosmeticDefId? EliteTrophy(
         RunState state, RunContent content, DeterministicRng rng, bool apex, IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
     {
-        if (content.CosmeticPool.IsEmpty || !(apex || rng.NextDouble() < EliteCosmeticChance))
+        double chance = apex ? ApexCosmeticChance : EliteCosmeticChance;
+        if (content.CosmeticPool.IsEmpty || rng.NextDouble() >= chance)
         {
             return null;
         }
 
         bool preferMythic = state.ActNumber >= RarerDropsFromAct || apex;
-        return CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic, isBoss: false);
+        return CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic, isBoss: false, isApex: apex);
     }
 }

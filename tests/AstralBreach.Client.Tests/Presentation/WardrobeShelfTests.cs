@@ -64,9 +64,17 @@ public sealed class WardrobeShelfTests
     }
 
     private static HeroCosmeticDefinition Cosmetic(string id, string name, CosmeticSlot slot, CosmeticRarity rarity) =>
-        new(new CosmeticDefId(id), name, "A trophy.", slot, rarity, new CosmeticLook("halo_torus", "#FF8C3B", "#B8C4D4"), "Elite & Boss Trophy Drop");
+        new(
+            new CosmeticDefId(id),
+            name,
+            "A trophy.",
+            slot,
+            rarity,
+            new CosmeticLook(CosmeticStyle.HaloTorus, HexColor.Parse("#FF8C3B"), HexColor.Parse("#B8C4D4")),
+            new CosmeticAcquisition(CosmeticSetId.MachVanguard, CosmeticUnlockRule.EliteAndBoss));
 
     private static HeroCosmeticsSnapshot Owning(params HeroCosmeticDefinition[] cosmetics) => new(
         cosmetics.Select(cosmetic => cosmetic.Id).ToFrozenSet(),
-        FrozenDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>.Empty);
+        FrozenDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>.Empty,
+        FrozenDictionary<CommanderDefId, Application.Snapshots.ActiveCosmeticSetSnapshot>.Empty);
 }

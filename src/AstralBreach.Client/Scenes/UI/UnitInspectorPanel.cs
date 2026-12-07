@@ -17,6 +17,7 @@ public partial class UnitInspectorPanel : PanelContainer
 
     private DossierFrame? _frame;
     private IContentCatalog? _catalog;
+    private CommanderCosmeticLook _commanderCosmetics = CommanderCosmeticLook.Empty;
 
     private readonly ArtLibrary _art;
 
@@ -45,6 +46,13 @@ public partial class UnitInspectorPanel : PanelContainer
         _catalog = catalog;
     }
 
+    /// <summary>Sets the equipped cosmetics shown when inspecting the player's Commander.</summary>
+    public void SetCommanderCosmetics(CommanderCosmeticLook cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _commanderCosmetics = cosmetics;
+    }
+
     /// <summary>Shows the dossier of <paramref name="unit"/>, whose definition is <paramref name="def"/>.</summary>
     /// <exception cref="InvalidOperationException">The inspector has not joined the tree, or has no catalog bound.</exception>
     public void ShowUnit(UnitSnapshot unit, UnitDefinition def)
@@ -53,7 +61,7 @@ public partial class UnitInspectorPanel : PanelContainer
         ArgumentNullException.ThrowIfNull(def);
 
         DossierFrame frame = Frame();
-        UnitDossierModel dossier = UnitDossierMapper.Map(unit, def, BoundCatalog());
+        UnitDossierModel dossier = UnitDossierMapper.Map(unit, def, BoundCatalog(), _commanderCosmetics);
         frame.Reset(dossier.Header.Accent);
         UnitDossierView.Show(_art, frame.Content, dossier);
     }

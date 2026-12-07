@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.CardFace;
+using AstralBreach.Domain.Content;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -25,6 +26,7 @@ public partial class CardWidget : PanelContainer
     private CardFaceParts? _parts;
 
     private CardSnapshot? _card;
+    private HeroicCardCosmetic _heroicCosmetic = HeroicCardCosmetic.None;
     private bool _isSelected;
     private bool _isHovered;
 
@@ -90,6 +92,16 @@ public partial class CardWidget : PanelContainer
         _card = card;
         _isSelected = isSelected;
         RefreshVisuals();
+    }
+
+    /// <summary>Applies optional Commander Frame cosmetic and active set resonance styling to Heroic cards.</summary>
+    public void SetCommanderCosmetics(HeroCosmeticDefinition? frame, ActiveCosmeticSetSnapshot? activeSet)
+    {
+        _heroicCosmetic = new HeroicCardCosmetic(frame, activeSet);
+        if (_card?.Profile.IsHero == true)
+        {
+            RefreshVisuals();
+        }
     }
 
     public override void _GuiInput(InputEvent @event)
@@ -162,10 +174,10 @@ public partial class CardWidget : PanelContainer
 
         CardFaceLook look = CardFaceMapper.Map(_card, _isSelected, _isHovered);
         CardFrameLook frame = look.Frame;
-        _parts.TopStrip.Color = frame.Strip;
-        AddThemeStyleboxOverride("panel", CardFrameStyler.CreateCardShellStyle(frame.TypeColor, _isSelected, _isHovered, frame.IsAffordable, frame.IsHero));
+        _parts.TopStrip.Color = CardFrameStyler.ResolveHeroicStripColor(frame.Strip, frame.IsAffordable, frame.IsHero, _heroicCosmetic);
+        AddThemeStyleboxOverride("panel", CardFrameStyler.CreateCardShellStyle(frame.TypeColor, _isSelected, _isHovered, frame.IsAffordable, frame.IsHero, _heroicCosmetic));
         _parts.Header.Show(look.Header);
-        _parts.Body.Show(_card, frame, look.Body);
+        _parts.Body.Show(_card, frame, look.Body, _heroicCosmetic);
         _parts.Footer.Show(look.Footer);
         Modulate = frame.Modulate;
     }

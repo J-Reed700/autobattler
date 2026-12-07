@@ -13,16 +13,19 @@ public sealed class CosmeticCardMapperTests
     private readonly HeroCosmeticDefinition _halo = ShippedContent.Catalog.GetCosmetic(Halo);
 
     [Fact]
-    public void ACardIsTitledWithItsNameAndRarityOnTheSeparatorEveryBadgeLineUses()
+    public void ACardIsTitledWithItsNameAndRarityAndNamedWithItsSet()
     {
-        Assert.Equal($"{_halo.Name} · UNCOMMON", CosmeticCardMapper.For(_halo, WardrobeWear.Owned).Title);
+        CosmeticCardModel card = CosmeticCardMapper.For(_halo, WardrobeWear.Owned);
+
+        Assert.Equal($"{_halo.Name} · UNCOMMON", card.Copy.Title);
+        Assert.Equal("MACH VANGUARD", card.Copy.SetLabel);
     }
 
     [Fact]
     public void AnUnlockedCardDescribesTheCosmeticAndALockedOneSaysWhereItDrops()
     {
-        Assert.Equal(_halo.Description, CosmeticCardMapper.For(_halo, WardrobeWear.Worn).Description);
-        Assert.Equal($"LOCKED — {_halo.SourceHint}", CosmeticCardMapper.For(_halo, WardrobeWear.Locked).Description);
+        Assert.Equal(_halo.Description, CosmeticCardMapper.For(_halo, WardrobeWear.Worn).Copy.Description);
+        Assert.Equal("LOCKED — Elite & Boss Trophy", CosmeticCardMapper.For(_halo, WardrobeWear.Locked).Copy.Description);
     }
 
     [Fact]

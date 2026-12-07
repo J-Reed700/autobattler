@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
@@ -10,9 +11,13 @@ namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 internal static class ChartMapper
 {
     /// <summary>The star chart of the run <paramref name="source"/> holds.</summary>
-    public static ChartModel Map(ActMapSource source)
+    public static ChartModel Map(ActMapSource source) => Map(source, CommanderCosmeticLook.Empty);
+
+    /// <summary>The star chart of <paramref name="source"/> with <paramref name="cosmetics"/> on the pin.</summary>
+    public static ChartModel Map(ActMapSource source, CommanderCosmeticLook cosmetics)
     {
         ArgumentNullException.ThrowIfNull(source);
+        ArgumentNullException.ThrowIfNull(cosmetics);
         RunSnapshot run = source.Run;
         var route = new RouteStandings(run.Map);
         return new ChartModel(
@@ -22,7 +27,7 @@ internal static class ChartMapper
             [.. run.Map.Nodes.SelectMany(node => node.NextNodeIds.Select(next => route.Lane(node.Id, next)))],
             Floors(run.Map),
             unchecked((int)(run.Settings.Seed & 0x7FFFFFFFUL)),
-            new ChartPin(run.Commander.Definition.UnitDefId, run.Map.Route.CurrentNodeId));
+            new ChartPin(run.Commander.Definition.UnitDefId, run.Map.Route.CurrentNodeId, cosmetics));
     }
 
     private static ChartNodeModel Node(MapNodeSnapshot node, ChartNodeStanding standing, ActMapSource source)

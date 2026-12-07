@@ -1,4 +1,6 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
@@ -45,6 +47,15 @@ internal sealed class BoardCosmetics
 
         _stage.Board.SetPlayerCommanderCosmetics(worn);
         yield return GoldenCue.Checkpoint($"{Wearing(worn)} again");
+
+        List<HeroCosmeticDefinition> fullSet = [.. _stage.Catalog.Cosmetics.Values
+            .Where(c => c.Acquisition.SetId == CosmeticSetId.CrucibleForge)
+            .OrderBy(c => c.Slot)];
+        _stage.Board.SetPlayerCommanderCosmetics(fullSet);
+        _stage.Board.SetPlayerCommanderSetResonance(new ActiveCosmeticSetSnapshot(CosmeticSetId.CrucibleForge, 4, 4, HasResonance: true, IsComplete: true));
+        yield return GoldenCue.Checkpoint("the commander wearing a complete resonant set");
+        _stage.Board.SetPlayerCommanderSetResonance(null);
+        yield return GoldenCue.Checkpoint("the commander set resonance cleared");
     }
 
     private static string Wearing(List<HeroCosmeticDefinition> worn) =>

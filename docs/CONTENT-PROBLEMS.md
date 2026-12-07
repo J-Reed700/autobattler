@@ -34,6 +34,10 @@ everything else in an entry.
 | `DuplicateTierUnlock` | More than one augment is the tier 2 unlock of an archetype, or the apex unlock; it lies at each of them. | the archetype, or `apex` |
 | `DuplicateRosterOrder` | Two commanders state the same `rosterOrder`; it lies at each of them. | the place they share |
 | `DuplicateAbilityId` | Two units define active abilities with the same `id`; it lies at the later unit's `ActiveAbility.Id`. | the ability's ID |
+| `InvalidHexColor` | A cosmetic's color string is not a valid `#RRGGBB` hex color. | the color string, as stated |
+| `CosmeticStyleSlotMismatch` | A cosmetic's `style` belongs to a different `slot` than the cosmetic declares. | the `style` name |
+| `InvalidCosmeticSet` | A cosmetic set does not hold one piece for each of the four slots (`cosmetics.json: Cosmetics`). | the `setId` name |
+| `EmptyCosmeticDropPool` | A battle drop unlock tier has no eligible cosmetic in the catalog (`cosmetics.json: Cosmetics`). | the unlock kind |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
@@ -70,12 +74,12 @@ Each of these keys is a `MissingField` when left out or `null`, unless noted:
 - **an item:** `name`, `description` and `rarity`;
 - **a doctrine:** `name`, `description` and `triggerIds`, each a trigger in `augments.json` with `priority`
   `Doctrine`;
-- **a cosmetic:** `name`, `description`, `slot`, `rarity`, `visualStyleKey`, `primaryColorHex`,
-  `secondaryColorHex` and `sourceHint`.
+- **a cosmetic:** `name`, `description`, `slot`, `rarity`, `style`, `primaryColorHex`,
+  `secondaryColorHex`, `setId` and `unlock` (`kind`, plus `requiredBreachDepth` for `BreachDepthVictory` or
+  `requiredGrade` for `RunGradeAchieved`).
 
-A `factionTag` (`"neutral"` for a card, relic or commander that belongs to no faction), an ability's `id` and a
-cosmetic's `sourceHint` must not be blank either. The effect lists are stated as
-[CONTENT-EFFECTS.md](CONTENT-EFFECTS.md) says.
+A `factionTag` (`"neutral"` for a card, relic or commander that belongs to no faction) and an ability's `id` must not
+be blank either. The effect lists are stated as [CONTENT-EFFECTS.md](CONTENT-EFFECTS.md) says.
 
 ## What may be left out
 

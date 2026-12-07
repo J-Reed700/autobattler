@@ -1,3 +1,6 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Presentation;
@@ -78,6 +81,36 @@ public static class CardBannerBuilder
         mat.SetShaderParameter("accent_color", accentColor);
         mat.SetShaderParameter("fade_color", fadeColor);
         mat.SetShaderParameter("desaturate", brightness == BannerBrightness.Dimmed ? 0.72f : 0.0f);
+        mat.SetShaderParameter("foil_strength", 0.0f);
         rect.Material = mat;
+    }
+
+    public static void ApplyHeroicFoil(
+        TextureRect rect,
+        HeroCosmeticDefinition? frame,
+        ActiveCosmeticSetSnapshot? activeSet)
+    {
+        ArgumentNullException.ThrowIfNull(rect);
+        if (rect.Material is not ShaderMaterial mat)
+        {
+            return;
+        }
+
+        if (frame is null && activeSet is not { HasResonance: true })
+        {
+            mat.SetShaderParameter("foil_strength", 0.0f);
+            return;
+        }
+
+        Color primary = frame is not null ? CosmeticColor.Primary(frame) : CosmeticColor.ForSet(activeSet!.SetId);
+        Color secondary = frame is not null ? CosmeticColor.Secondary(frame) : primary.Lightened(0.28f);
+        float strength = activeSet is { IsComplete: true } || frame?.Rarity == CosmeticRarity.Mythic
+            ? 0.90f
+            : activeSet is { HasResonance: true } || frame?.Rarity == CosmeticRarity.Rare
+                ? 0.68f
+                : 0.52f;
+        mat.SetShaderParameter("foil_primary", primary);
+        mat.SetShaderParameter("foil_secondary", secondary);
+        mat.SetShaderParameter("foil_strength", strength);
     }
 }

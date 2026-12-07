@@ -3,7 +3,7 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run.Picking;
 
-/// <summary>Draws a hero trophy the player doesn't own yet, weighted by rarity; none when every trophy is owned.</summary>
+/// <summary>Draws an eligible unowned hero trophy weighted by rarity; none when every eligible trophy is owned.</summary>
 internal static class CosmeticDropPicker
 {
     public static CosmeticDefId? Pick(
@@ -11,9 +11,12 @@ internal static class CosmeticDropPicker
         IReadOnlySet<CosmeticDefId> owned,
         DeterministicRng rng,
         bool preferMythic,
-        bool isBoss)
+        bool isBoss,
+        bool isApex)
     {
-        var unowned = pool.Where(cosmetic => !owned.Contains(cosmetic.Id)).ToList();
+        var unowned = pool
+            .Where(cosmetic => !owned.Contains(cosmetic.Id) && cosmetic.Acquisition.Unlock.IsEligibleForDrop(isBoss, isApex))
+            .ToList();
         if (unowned.Count == 0)
         {
             return null;

@@ -1,123 +1,95 @@
 using AstralBreach.Client.Scenes.Board.Standees.Motion;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 
-/// <summary>A crown floating over a commander's card, bobbing and turning, in the shape its style names.</summary>
+/// <summary>
+/// A crown floating above a commander's card, tracking its live pose while staying upright, bobbing and turning in
+/// one of six dual-tone styles with HDR emission above the board's bloom threshold.
+/// </summary>
 internal sealed class CrownCosmetic
 {
-    // Where over the standee the crown floats before it bobs: this high, and this far back.
-    private const float Height = 1.88f;
-    private const float Back = -0.36f;
+    // In card-mount local space (rest height 0.91m, tilt -26 deg), y=1.28 places the crown around world y=2.05m.
+    private const float LocalHeight = 1.28f;
+    private const float LocalBack = -0.02f;
+    private const float BaseScale = 1.35f;
 
-    // How far the crown bobs and how fast, in radians a second.
+    // HDR energies cleanly above BoardEnvironment.GlowHdrThreshold (1.25f).
+    private const float PrimaryEnergy = 1.95f;
+    private const float SecondaryEnergy = 1.75f;
+
     private const float BobHeight = 0.032f;
     private const float BobSpeed = 3.1f;
-
-    // How fast the crown turns, in degrees a second.
     private const float TurnSpeed = 34.0f;
+    private const float OrbitSpinSpeed = 72.0f;
 
-    private readonly Node3D _pivot = new() { Name = "CosmeticCrownPivot", Position = new Vector3(0.0f, Height, Back) };
-
-    /// <summary>Builds a crown of <paramref name="style"/> in <paramref name="paint"/> onto <paramref name="root"/>.</summary>
-    public CrownCosmetic(Node3D root, string style, CosmeticPaint paint)
+    private readonly Node3D _pivot = new()
     {
-        CrownShape shape = ShapeOf(style);
-        root.AddChild(_pivot);
-        StandardMaterial3D primary = paint.PrimaryMetal(1.15f);
-        StandardMaterial3D secondary = paint.SecondaryMetal(0.95f);
-        switch (shape)
-        {
-            case CrownShape.Spires:
-                AddSpires(primary, secondary);
-                break;
-            case CrownShape.Horns:
-                AddHorns(primary, secondary);
-                break;
-            case CrownShape.Orbits:
-                AddOrbits(primary, secondary);
-                break;
-            case CrownShape.Halo:
-                AddHalo(primary);
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(style), shape, "Not a crown shape.");
-        }
-    }
-
-    /// <summary>The shape a crown of <paramref name="style"/> takes. No crown is drawn in any other style, which throws.</summary>
-    public static CrownShape ShapeOf(string style) => style switch
-    {
-        "tri_spire" or "ember_crest" => CrownShape.Spires,
-        "crescent_horns" or "laurel_arc" => CrownShape.Horns,
-        "orbit_diadem" => CrownShape.Orbits,
-        "halo_torus" => CrownShape.Halo,
-        _ => throw new InvalidOperationException($"No crown is drawn in the style '{style}'."),
+        Name = "CosmeticCrownPivot",
+        Position = new Vector3(0.0f, LocalHeight, LocalBack),
+        RotationDegrees = new Vector3(-StandeeMotion.CardTiltDegrees, 0.0f, 0.0f),
+        Scale = Vector3.One * BaseScale
     };
 
-    public void Animate(StandeeBeat beat)
+    private readonly Node3D _spinPivot = new() { Name = "CosmeticCrownSpin" };
+    private readonly StandardMaterial3D _primaryMat;
+    private readonly StandardMaterial3D _secondaryMat;
+    private readonly Node3D? _innerOrbit;
+    private readonly Node3D? _outerOrbit;
+
+    /// <summary>Builds a crown of <paramref name="style"/> in <paramref name="paint"/> onto <paramref name="cardMount"/>.</summary>
+    public CrownCosmetic(Node3D cardMount, CosmeticStyle style, CosmeticPaint paint)
     {
-        _pivot.Position = new Vector3(0.0f, Height + (BobHeight * beat.Wave(BobSpeed)), Back);
-        _pivot.RotationDegrees = new Vector3(0.0f, beat.Spin(TurnSpeed), 0.0f);
+        cardMount.AddChild(_pivot);
+        _pivot.AddChild(_spinPivot);
+        _primaryMat = paint.PrimaryMetal(PrimaryEnergy);
+        _secondaryMat = paint.SecondaryMetal(SecondaryEnergy);
+        (_innerOrbit, _outerOrbit) = CrownMeshes.Build(_spinPivot, style, _primaryMat, _secondaryMat);
     }
 
-    // The tall middle spire is in the primary color and the two leaning out beside it in the secondary.
-    private void AddSpires(StandardMaterial3D primary, StandardMaterial3D secondary)
+    /// <summary>Maps a crown <paramref name="style"/> to its style code (1..6). Throws for any non-crown style.</summary>
+    public static int StyleCodeOf(CosmeticStyle style) => style switch
     {
-        for (int i = 0; i < 3; i++)
+        CosmeticStyle.HaloTorus => 1,
+        CosmeticStyle.TriSpire => 2,
+        CosmeticStyle.EmberCrest => 3,
+        CosmeticStyle.CrescentHorns => 4,
+        CosmeticStyle.LaurelArc => 5,
+        CosmeticStyle.OrbitDiadem => 6,
+        CosmeticStyle.HexShards or CosmeticStyle.CinderRing or CosmeticStyle.FrostOrbit
+            or CosmeticStyle.SporeMotes or CosmeticStyle.CoronaRings or CosmeticStyle.KineticBands
+            or CosmeticStyle.BrassBevel or CosmeticStyle.PrismFoil or CosmeticStyle.MoltenRim
+            or CosmeticStyle.LunarRim or CosmeticStyle.HazardRim or CosmeticStyle.JadeRim
+            or CosmeticStyle.WingPinions or CosmeticStyle.ClockBlades or CosmeticStyle.AnvilShoulders
+            or CosmeticStyle.BoneSpines or CosmeticStyle.MoonArcs or CosmeticStyle.JetFins =>
+            throw new InvalidOperationException($"No crown is drawn in the style '{style}'."),
+        _ => throw new ArgumentOutOfRangeException(nameof(style), style, "Not a cosmetic style."),
+    };
+
+    /// <summary>Updates emission energy for <paramref name="setResonance"/>.</summary>
+    public void ApplyResonance(float setResonance)
+    {
+        _primaryMat.EmissionEnergyMultiplier = PrimaryEnergy + (setResonance * 0.45f);
+        _secondaryMat.EmissionEnergyMultiplier = SecondaryEnergy + (setResonance * 0.40f);
+    }
+
+    /// <summary>Bobs, spins and pulses the crown to <paramref name="beat"/> and <paramref name="setResonance"/>.</summary>
+    public void Animate(StandeeBeat beat, float setResonance)
+    {
+        _pivot.Position = new Vector3(0.0f, LocalHeight + (BobHeight * beat.Wave(BobSpeed)), LocalBack);
+        float pulse = 1.0f + (setResonance * 0.06f * beat.Wave(4.2f));
+        _pivot.Scale = Vector3.One * (BaseScale * (1.0f + (setResonance * 0.08f)) * pulse);
+        _spinPivot.RotationDegrees = new Vector3(0.0f, beat.Spin(TurnSpeed), 0.0f);
+
+        if (_innerOrbit is not null)
         {
-            float angle = Mathf.DegToRad((i - 1) * 32.0f);
-            _pivot.AddChild(new MeshInstance3D
-            {
-                Mesh = new PrismMesh { Size = new Vector3(0.11f, i == 1 ? 0.28f : 0.21f, 0.08f) },
-                MaterialOverride = i == 1 ? primary : secondary,
-                Position = new Vector3(Mathf.Sin(angle) * 0.18f, i == 1 ? 0.06f : 0.0f, Mathf.Cos(angle) * 0.05f),
-                RotationDegrees = new Vector3(0.0f, 0.0f, (1 - i) * 16.0f)
-            });
+            _innerOrbit.RotationDegrees = new Vector3(24.0f, beat.Spin(OrbitSpinSpeed), 16.0f);
+        }
+
+        if (_outerOrbit is not null)
+        {
+            _outerOrbit.RotationDegrees = new Vector3(-26.0f, -beat.Spin(OrbitSpinSpeed * 0.8f), -18.0f);
         }
     }
-
-    // The horns are in the primary color and the bead between them in the secondary.
-    private void AddHorns(StandardMaterial3D primary, StandardMaterial3D secondary)
-    {
-        for (int side = -1; side <= 1; side += 2)
-        {
-            _pivot.AddChild(new MeshInstance3D
-            {
-                Mesh = new CylinderMesh { TopRadius = 0.015f, BottomRadius = 0.055f, Height = 0.28f, RadialSegments = 8 },
-                MaterialOverride = primary,
-                Position = new Vector3(side * 0.20f, 0.05f, 0.0f),
-                RotationDegrees = new Vector3(0.0f, 0.0f, -side * 34.0f)
-            });
-        }
-
-        _pivot.AddChild(new MeshInstance3D
-        {
-            Mesh = new SphereMesh { Radius = 0.065f, RadialSegments = 12, Rings = 6 },
-            MaterialOverride = secondary,
-            Position = new Vector3(0.0f, 0.08f, 0.0f)
-        });
-    }
-
-    // The inner ring is in the primary color and the outer in the secondary.
-    private void AddOrbits(StandardMaterial3D primary, StandardMaterial3D secondary)
-    {
-        for (int r = 0; r < 2; r++)
-        {
-            _pivot.AddChild(new MeshInstance3D
-            {
-                Mesh = new TorusMesh { InnerRadius = 0.16f + (r * 0.05f), OuterRadius = 0.195f + (r * 0.05f), Rings = 20, RingSegments = 8 },
-                MaterialOverride = r == 0 ? primary : secondary,
-                RotationDegrees = new Vector3(r == 0 ? 18.0f : -22.0f, 0.0f, r == 0 ? 12.0f : -14.0f)
-            });
-        }
-    }
-
-    private void AddHalo(StandardMaterial3D primary) =>
-        _pivot.AddChild(new MeshInstance3D
-        {
-            Mesh = new TorusMesh { InnerRadius = 0.18f, OuterRadius = 0.225f, Rings = 20, RingSegments = 8 },
-            MaterialOverride = primary,
-            RotationDegrees = new Vector3(12.0f, 0.0f, 0.0f)
-        });
 }

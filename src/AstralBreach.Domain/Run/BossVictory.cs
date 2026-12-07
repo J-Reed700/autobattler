@@ -11,6 +11,7 @@ namespace AstralBreach.Domain.Run;
 internal static class BossVictory
 {
     private const ulong TransitionSalt = 0xA1B2C3D4E5F60718UL;
+    private const ulong CosmeticSalt = 0x9E3779B97F4A7C15UL;
     private const int RelicChoiceCount = 3;
     private const int MaxHpBonus = 10;
     private const int MinimumHeal = 30;
@@ -23,8 +24,16 @@ internal static class BossVictory
         // A boss victory resets the rare-card pity timer.
         RunState paid = state.Earning(salvage) with { Offers = state.Offers.WithPityReset() };
         (RunState stepped, DeterministicRng rng) = paid.Step(TransitionSalt);
+        // Isolate the cosmetic roll so cosmetic ownership never shifts boss relic choices.
+        (_, DeterministicRng cosmeticRng) = stepped.Step(CosmeticSalt);
         bool lastAct = !RunActs.HasNext(actNumber);
-        CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic: lastAct, isBoss: true);
+        CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(
+            content.CosmeticPool,
+            ownedCosmeticIds,
+            cosmeticRng,
+            preferMythic: lastAct,
+            isBoss: true,
+            isApex: false);
         return lastAct
             ? stepped.In(new VictoryRoom(cosmetic))
             : TowardsNextAct(stepped, content, rng, salvage, cosmetic);

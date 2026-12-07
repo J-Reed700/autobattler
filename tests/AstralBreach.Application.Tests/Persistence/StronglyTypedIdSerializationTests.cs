@@ -16,7 +16,7 @@ public sealed class StronglyTypedIdSerializationTests
     private static readonly StronglyTypedIdConverterFactory Factory = new();
 
     /// <summary>Primitives value types that are deliberately not IDs and serialize as JSON objects.</summary>
-    private static readonly FrozenSet<Type> NotIds = new[] { typeof(HexCoord) }.ToFrozenSet();
+    private static readonly FrozenSet<Type> NotIds = new[] { typeof(HexCoord), typeof(HexColor) }.ToFrozenSet();
 
     public static TheoryData<Type> IdTypes() => new(DiscoverIdTypes());
 

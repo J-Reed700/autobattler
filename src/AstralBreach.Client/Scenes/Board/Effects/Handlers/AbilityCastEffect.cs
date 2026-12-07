@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Scenes.Board.Effects.Handlers;
 
 /// <summary>
 /// An ability cast: the caster rises in a mana ring and flash, then cleaves an adjacent target or fires at a distant
-/// one. Bosses cast in their own color and shake the camera.
+/// one. Bosses cast in their own color and shake the camera; an equipped player commander casts in its cosmetic colors.
 /// </summary>
 internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
 {
@@ -22,20 +22,27 @@ internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
 
         cues.Add(new AbilityCastCue(ev.CasterId));
         WeaponVfxProfile profile = WeaponVfxProfiles.For(caster.Snapshot);
-        Color color = caster.IsBoss
+        CommanderVfxAccent? accent = batch.CommanderAccentFor(ev.CasterId);
+        Color primary = caster.IsBoss
             ? AstralPalette.BossAccent
-            : (profile.IsBio ? profile.PrimaryColor : AstralPalette.FluxViolet);
-        ShowWindUp(caster, profile, color, cues);
+            : (accent?.Primary ?? (profile.IsBio ? profile.PrimaryColor : AstralPalette.FluxViolet));
+        Color ringColor = accent?.Secondary ?? AstralPalette.ManaBlue;
+        ShowWindUp(caster, profile, primary, ringColor, cues);
 
         if (ev.PrimaryTargetId.HasValue && batch.Units.TryLocate(ev.PrimaryTargetId.Value, out UnitLocation target))
         {
-            ShowRelease(caster, target, profile, color, cues);
+            ShowRelease(caster, target, profile, new CommanderVfxAccent(primary, accent?.Secondary ?? primary), accent.HasValue, cues);
         }
     }
 
-    private static void ShowWindUp(BoardUnit caster, WeaponVfxProfile profile, Color color, ICollection<IBoardCue> cues)
+    private static void ShowWindUp(
+        BoardUnit caster,
+        WeaponVfxProfile profile,
+        Color color,
+        Color ringColor,
+        ICollection<IBoardCue> cues)
     {
-        cues.Add(new RingCue(Above(caster.Position, 0.10f), AstralPalette.ManaBlue, 0.50f, 1.55f, 0.42f));
+        cues.Add(new RingCue(Above(caster.Position, 0.10f), ringColor, 0.50f, 1.55f, 0.42f));
         cues.Add(new FlashCue(Above(caster.Position, 0.85f), color, 3.6f, 0.28f));
         cues.Add(new ImpactBurstCue(Above(caster.Position, 0.88f), color, profile.ImpactBurstStyle, caster.IsBoss ? 1.85f : 1.45f, 0.28f));
 
@@ -46,12 +53,20 @@ internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
         }
     }
 
-    private static void ShowRelease(BoardUnit caster, UnitLocation target, WeaponVfxProfile profile, Color color, ICollection<IBoardCue> cues)
+    private static void ShowRelease(
+        BoardUnit caster,
+        UnitLocation target,
+        WeaponVfxProfile profile,
+        CommanderVfxAccent colors,
+        bool hasCommanderAccent,
+        ICollection<IBoardCue> cues)
     {
         HexCoord fromHex = caster.Snapshot.Position;
         if (fromHex.DistanceTo(target.Hex) <= 1)
         {
-            Color cleave = caster.IsBoss ? AstralPalette.BossAccent : AstralPalette.Gold.Lerp(AstralPalette.FluxViolet, 0.45f);
+            Color cleave = caster.IsBoss
+                ? AstralPalette.BossAccent
+                : (hasCommanderAccent ? colors.Primary.Lerp(colors.Secondary, 0.35f) : AstralPalette.Gold.Lerp(AstralPalette.FluxViolet, 0.45f));
             cues.Add(new SlashArcCue(caster.Position, target.Position, cleave, IsCritical: true));
             return;
         }
@@ -60,13 +75,13 @@ internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
         Vector3 to = Above(target.Position, 0.78f);
         if (profile.UsesDirectionalBolt)
         {
-            cues.Add(new BoltCue(from, to, color, 0.14f, 1.65f, 0.56f));
+            cues.Add(new BoltCue(from, to, colors.Primary, 0.14f, 1.65f, 0.56f));
         }
         else
         {
-            cues.Add(new BeamCue(from, to, color, caster.IsBoss ? 0.62f : 0.48f, 0.24f));
+            cues.Add(new BeamCue(from, to, colors.Primary, caster.IsBoss ? 0.62f : 0.48f, 0.24f));
         }
 
-        cues.Add(new ImpactBurstCue(to, color, profile.ImpactBurstStyle, caster.IsBoss ? 1.75f : 1.45f, 0.26f));
+        cues.Add(new ImpactBurstCue(to, colors.Secondary, profile.ImpactBurstStyle, caster.IsBoss ? 1.75f : 1.45f, 0.26f));
     }
 }

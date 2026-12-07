@@ -14,36 +14,28 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Flow;
 internal sealed class RunBinder
 {
     private readonly BattleScreenState _state;
-    private readonly UnitInspectorPanel _inspector;
     private readonly HexBoard3DView _board;
-    private readonly TopBar _topBar;
-    private readonly CommanderBarkOverlay _barks;
     private readonly MomentCallout _callout;
     private readonly RewardModal _reward;
+    private readonly BattleCosmeticTargets _cosmeticTargets;
 
     /// <param name="state">What the screen keeps while it shows the run.</param>
-    /// <param name="inspector">Looks units up in the run's catalog.</param>
     /// <param name="board">Wears the commander's cosmetics and the act's theme.</param>
-    /// <param name="topBar">Wears the commander's faction and shows the run's readouts.</param>
-    /// <param name="barks">Starts the battle's barks afresh.</param>
     /// <param name="callout">Drops any callout still showing.</param>
     /// <param name="reward">Closes the reward modal.</param>
+    /// <param name="cosmeticTargets">Battle UI views styled with the commander's equipped cosmetics.</param>
     public RunBinder(
         BattleScreenState state,
-        UnitInspectorPanel inspector,
         HexBoard3DView board,
-        TopBar topBar,
-        CommanderBarkOverlay barks,
         MomentCallout callout,
-        RewardModal reward)
+        RewardModal reward,
+        BattleCosmeticTargets cosmeticTargets)
     {
         _state = state;
-        _inspector = inspector;
         _board = board;
-        _topBar = topBar;
-        _barks = barks;
         _callout = callout;
         _reward = reward;
+        _cosmeticTargets = cosmeticTargets;
     }
 
     /// <summary>Binds the screen to <paramref name="binding"/>'s run, whose player owns and wears <paramref name="cosmetics"/>.</summary>
@@ -51,16 +43,16 @@ internal sealed class RunBinder
     {
         _state.Bind(binding, cosmetics);
         RunSnapshot run = binding.Run.GetSnapshot();
-        _inspector.BindCatalog(binding.Catalog);
-        _inspector.Clear();
+        _cosmeticTargets.Inspector.BindCatalog(binding.Catalog);
+        _cosmeticTargets.Inspector.Clear();
         Dress(run);
         _reward.Close();
         _callout.Stop();
-        _topBar.ApplyTheme(run.Commander.Definition.FactionTag);
-        _topBar.Utilities.ShowSound(UtilityReadings.Sound(binding.Sfx?.Muted == true));
-        _barks.ResetForBattle();
+        _cosmeticTargets.TopBar.ApplyTheme(run.Commander.Definition.FactionTag);
+        _cosmeticTargets.TopBar.Utilities.ShowSound(UtilityReadings.Sound(binding.Sfx?.Muted == true));
+        _cosmeticTargets.Barks.ResetForBattle();
         _board.SetActTheme(run.Progress.ActNumber);
-        _topBar.ShowRun(run);
+        _cosmeticTargets.TopBar.ShowRun(run);
     }
 
     /// <summary>Takes up <paramref name="cosmetics"/>, the cosmetics the player now owns and wears, and dresses the commander in them once bound.</summary>
@@ -73,7 +65,14 @@ internal sealed class RunBinder
         }
     }
 
-    private void Dress(RunSnapshot run) =>
-        _board.SetPlayerCommanderCosmetics(
-            AstralUiKit.ResolveEquippedCosmeticList(_state.Cosmetics, run.Commander.Definition.Id, _state.Binding.Catalog));
+    private void Dress(RunSnapshot run)
+    {
+        CommanderCosmeticLook look = CommanderCosmeticLook.From(_state.Cosmetics, run.Commander.Definition.Id, _state.Binding.Catalog);
+        _board.SetPlayerCommanderCosmetics(look.EquippedList());
+        _board.SetPlayerCommanderSetResonance(look.ActiveSet);
+        _cosmeticTargets.TopBar.ApplyCosmetics(look);
+        _cosmeticTargets.Barks.SetCommanderCosmetics(look);
+        _cosmeticTargets.Inspector.SetCommanderCosmetics(look);
+        _cosmeticTargets.Hand.SetCommanderCosmetics(look.Frame, look.ActiveSet);
+    }
 }

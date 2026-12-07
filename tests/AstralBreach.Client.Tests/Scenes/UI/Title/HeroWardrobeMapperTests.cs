@@ -1,9 +1,11 @@
-using AstralBreach.Application.Ports;
+using System.Collections.Frozen;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Client.Scenes.UI.Title;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Title;
@@ -18,7 +20,7 @@ public sealed class HeroWardrobeMapperTests
     private static readonly CosmeticDefId Halo = new("cos_crown_scrapyard_halo");
     private static readonly CosmeticDefId Shards = new("cos_aura_hex_shards");
 
-    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void TheButtonTalliesTheTrophiesUnlocked()
@@ -31,10 +33,10 @@ public sealed class HeroWardrobeMapperTests
     public void TheSubtitleNamesWhoIsBeingDressedAndTalliesTheirSlotsAndTheTrophies()
     {
         Assert.Equal(
-            "Customizing Kaelen, The Reef Symbiont — 0/4 slots equipped, 0/24 trophies unlocked (Elite & Boss bonus drops).",
+            "Customizing Kaelen, The Reef Symbiont — 0/4 slots equipped, 0/24 trophies unlocked (Battle Drops & Mastery).",
             HeroWardrobeMapper.Map(_catalog, HeroCosmeticsSnapshot.Empty, Kaelen).Subtitle);
         Assert.Equal(
-            "Customizing Kaelen, The Reef Symbiont — 1/4 slots equipped, 3/24 trophies unlocked (Elite & Boss bonus drops).",
+            "Customizing Kaelen, The Reef Symbiont — 1/4 slots equipped, 3/24 trophies unlocked (Battle Drops & Mastery).",
             HeroWardrobeMapper.Map(_catalog, Owned(), Kaelen).Subtitle);
     }
 
@@ -68,7 +70,7 @@ public sealed class HeroWardrobeMapperTests
                 "Twin-Phase Crescent Horns · RARE",
                 "Void-Glass Tri-Spire · RARE",
             ],
-            crowns.Cosmetics.Select(cosmetic => cosmetic.Title));
+            crowns.Cosmetics.Select(cosmetic => cosmetic.Copy.Title));
         Assert.Equal(
             [
                 WardrobeWear.Owned,
@@ -84,17 +86,26 @@ public sealed class HeroWardrobeMapperTests
     [Fact]
     public void AWornCosmeticReadsItsNameItsRarityAndWhatItIs()
     {
+        HeroCosmeticDefinition def = _catalog.GetCosmetic(Laurel);
         CosmeticCardModel laurel = Find(HeroWardrobeMapper.Map(_catalog, Owned(), Kaelen), LaurelName);
 
         Assert.Equal(
             new CosmeticCardModel(
-                CosmeticSlot.Crown,
+                Laurel,
                 Request: null,
-                "#E3B857",
-                CosmeticRarity.Uncommon,
-                LaurelName,
-                "Hardlight command chevrons braided into an arched officer's wreath. Pure brass parade swagger.",
-                WardrobeWear.Worn),
+                new CosmeticCardLook(
+                    CosmeticSlot.Crown,
+                    def.Look.Style,
+                    CosmeticColor.Primary(def),
+                    CosmeticColor.Secondary(def),
+                    CosmeticRarity.Uncommon,
+                    def.Acquisition.SetId),
+                new CosmeticCardCopy(
+                    LaurelName,
+                    "CITADEL COMMAND",
+                    "Hardlight command chevrons braided into an arched officer's wreath. Pure brass parade swagger."),
+                WardrobeWear.Worn,
+                IsNew: false),
             laurel);
     }
 
@@ -113,7 +124,7 @@ public sealed class HeroWardrobeMapperTests
         CosmeticCardModel crown = Find(HeroWardrobeMapper.Map(_catalog, HeroCosmeticsSnapshot.Empty, Kaelen), "Singularity Crown · MYTHIC");
 
         Assert.Equal(WardrobeWear.Locked, crown.Wear);
-        Assert.Equal("LOCKED — Act Boss Trophy Drop", crown.Description);
+        Assert.Equal("LOCKED — Clear Breach Depth 5+", crown.Copy.Description);
     }
 
     [Fact]
@@ -130,8 +141,9 @@ public sealed class HeroWardrobeMapperTests
         new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>
         {
             [Kaelen] = new Dictionary<CosmeticSlot, CosmeticDefId> { [CosmeticSlot.Crown] = Laurel },
-        });
+        },
+        FrozenDictionary<CommanderDefId, ActiveCosmeticSetSnapshot>.Empty);
 
     private static CosmeticCardModel Find(HeroWardrobeModel wardrobe, string name) =>
-        wardrobe.Slots.SelectMany(slot => slot.Cosmetics).Single(candidate => candidate.Title == name);
+        wardrobe.Slots.SelectMany(slot => slot.Cosmetics).Single(candidate => candidate.Copy.Title == name);
 }

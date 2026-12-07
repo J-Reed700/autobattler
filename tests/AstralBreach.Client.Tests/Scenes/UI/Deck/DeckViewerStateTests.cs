@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Deck;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
@@ -55,5 +56,29 @@ public sealed class DeckViewerStateTests
         state.Select(DeckFilter.Banner);
 
         Assert.Equal((ManifestTab.Wardrobe, DeckFilter.Banner), (state.Tab, state.Filter));
+    }
+
+    [Fact]
+    public void MidRunCosmeticUnlocksAreMarkedNewUntilViewed()
+    {
+        var halo = new CosmeticDefId("cos_crown_scrapyard_halo");
+        var shards = new CosmeticDefId("cos_aura_hex_shards");
+        RunSnapshot run = _samples.Run(Inventory([], [], []));
+        var state = new DeckViewerState();
+
+        state.Show(new DeckViewerSource(run, _samples.Catalog, _samples.Cosmetics([halo], new Dictionary<CosmeticSlot, CosmeticDefId>())));
+        Assert.False(state.HasUnviewedCosmetics);
+
+        state.Show(new DeckViewerSource(run, _samples.Catalog, _samples.Cosmetics([halo, shards], new Dictionary<CosmeticSlot, CosmeticDefId>())));
+        Assert.True(state.HasUnviewedCosmetics);
+        Assert.False(state.IsCosmeticNew(halo));
+        Assert.True(state.IsCosmeticNew(shards));
+
+        state.Select(ManifestTab.Wardrobe);
+        Assert.True(state.IsCosmeticNew(shards));
+
+        state.MarkWardrobeViewedIfOpen();
+        Assert.False(state.HasUnviewedCosmetics);
+        Assert.False(state.IsCosmeticNew(shards));
     }
 }

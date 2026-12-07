@@ -34,13 +34,22 @@ internal sealed class HexSlabs
     private static Godot.Collections.Array MeshArrays() =>
         BeveledHexPrism.Arrays(BoardGeometry.SlabOuterRadius, BoardGeometry.SlabTopRadius, BoardGeometry.SlabHeight);
 
-    /// <summary>Lights each slab for <paramref name="highlighter"/>'s selection, the hovered hex, and the breaches due.</summary>
-    public void Show(HexHighlighter highlighter, HexCoord? hovered, BattleSnapshot? snapshot)
+    /// <summary>Lights each slab for <paramref name="highlighter"/>'s selection, the hovered hex, breaches due, and commander consecration.</summary>
+    public void Show(HexHighlighter highlighter, HexCoord? hovered, BattleSnapshot? snapshot, Color? commanderConsecrationColor)
     {
+        HexCoord? commanderHex = snapshot?.CommanderUnit?.Position;
         foreach (HexTile tile in _tiles)
         {
             bool breachIncoming = snapshot is not null && snapshot.Forecast.UpcomingBreaches.Any(b => b.Position == tile.Coord);
-            tile.Show(HexTileLook.For(tile.Coord, highlighter.Classify(tile.Coord), hovered.HasValue && hovered.Value == tile.Coord, breachIncoming));
+            HexConsecration consecration = commanderConsecrationColor is { } color && commanderHex == tile.Coord
+                ? new HexConsecration(color, 1.0f)
+                : HexConsecration.None;
+            tile.Show(HexTileLook.For(
+                tile.Coord,
+                highlighter.Classify(tile.Coord),
+                hovered.HasValue && hovered.Value == tile.Coord,
+                breachIncoming,
+                consecration));
         }
     }
 }
