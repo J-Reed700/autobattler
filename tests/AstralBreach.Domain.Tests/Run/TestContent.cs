@@ -16,7 +16,7 @@ internal sealed record TestContent : IContentDefinitions
         MapNode[] nodes = [.. maps.SelectMany(static map => map.Nodes)];
         Encounters = nodes
             .Select(static node => node.EncounterId).OfType<EncounterDefId>().Distinct()
-            .ToDictionary(static id => id, static id => new EncounterDefinition(id, id.Value, Spawns: []));
+            .ToDictionary(static id => id, static id => new EncounterDefinition(id, id.Value, Spawns: [], BattlefieldLayout.Standard7x6));
         AnomalyEvents = nodes
             .Select(static node => node.EventId).OfType<AnomalyEventDefId>().Distinct()
             .ToDictionary(static id => id, static id => new AnomalyEventDefinition(id, id.Value, id.Value, Choices: []));

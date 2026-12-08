@@ -206,9 +206,9 @@ public sealed class ActFourBreachFlowTests : IDisposable
         }
 
         catalog.Put(new EncounterDefinition(
-            new EncounterDefId("enc_test_act4_elite"), "Breach Vanguard", [new EnemySpawnSpec(weakEnemy.Id, 5, 2)], EncounterTier.Elite, ActNumber: 4));
+            new EncounterDefId("enc_test_act4_elite"), "Breach Vanguard", [new EnemySpawnSpec(weakEnemy.Id, 5, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: 4));
         catalog.Put(new EncounterDefinition(
-            new EncounterDefId("enc_test_act4_boss"), "Mythic Sovereign", [new EnemySpawnSpec(weakBoss.Id, 5, 2)], EncounterTier.Boss, ActNumber: 4));
+            new EncounterDefId("enc_test_act4_boss"), "Mythic Sovereign", [new EnemySpawnSpec(weakBoss.Id, 5, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: 4));
         return catalog;
     }
 }

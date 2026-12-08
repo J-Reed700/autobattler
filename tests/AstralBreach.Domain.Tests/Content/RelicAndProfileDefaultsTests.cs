@@ -28,7 +28,7 @@ public sealed class RelicAndProfileDefaultsTests
     [InlineData(EncounterTier.Boss, true, true)]
     public void AnEncountersTierDecidesWhetherItIsABossAndWhetherItIsEliteOrBoss(EncounterTier tier, bool boss, bool eliteOrBoss)
     {
-        var encounter = new EncounterDefinition(new EncounterDefId("e"), "E", [], tier);
+        var encounter = new EncounterDefinition(new EncounterDefId("e"), "E", [], BattlefieldLayout.Standard7x6, tier);
 
         Assert.Equal((boss, eliteOrBoss), (encounter.IsBoss, encounter.IsEliteOrBoss));
     }

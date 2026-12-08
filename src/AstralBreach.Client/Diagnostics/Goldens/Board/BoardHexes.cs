@@ -4,13 +4,17 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
-/// <summary>Finds the hexes and units a scenario step needs in the seeded battle, in the board's own hex order.</summary>
+/// <summary>Finds the hexes and units a scenario step needs in a seeded battle, in its board's own hex order.</summary>
 internal static class BoardHexes
 {
-    /// <summary>The first hex of the board that satisfies <paramref name="match"/>.</summary>
+    /// <summary>The first hex of the standard board that satisfies <paramref name="match"/>.</summary>
     /// <exception cref="InvalidOperationException">No hex does, so the scenario lost its way.</exception>
-    public static HexCoord First(string what, Func<HexCoord, bool> match) =>
-        BattleFactory.Board.Hexes.Where(match).Cast<HexCoord?>().FirstOrDefault()
+    public static HexCoord First(string what, Func<HexCoord, bool> match) => FirstOn(BattleFactory.Board, what, match);
+
+    /// <summary>The first hex of <paramref name="board"/> that satisfies <paramref name="match"/>.</summary>
+    /// <exception cref="InvalidOperationException">No hex does, so the scenario lost its way.</exception>
+    public static HexCoord FirstOn(BattleBoardSnapshot board, string what, Func<HexCoord, bool> match) =>
+        board.Hexes.Where(match).Cast<HexCoord?>().FirstOrDefault()
             ?? throw new InvalidOperationException($"The board has no {what}.");
 
     /// <summary>The first unit on the battlefield that satisfies <paramref name="match"/>.</summary>
@@ -39,11 +43,11 @@ internal static class BoardHexes
     public static HexCoord EmptyIn(BattleSnapshot snapshot, Faction faction) =>
         First($"empty hex in the {faction} zone", hex => IsEmpty(snapshot, hex) && BattleFactory.Board.IsInStartingZone(faction, hex));
 
-    /// <summary>The first empty hex the battle lets <paramref name="unit"/> move to.</summary>
+    /// <summary>The first empty hex of the battle's board that the battle lets <paramref name="unit"/> move to.</summary>
     public static HexCoord FreeMove(BattleSession session, UnitId unit)
     {
         BattleSnapshot snapshot = session.GetSnapshot();
-        return First("free hex to move to", hex => IsEmpty(snapshot, hex) && session.IsValidRepositionDestination(unit, hex));
+        return FirstOn(session.Board, "free hex to move to", hex => IsEmpty(snapshot, hex) && session.IsValidRepositionDestination(unit, hex));
     }
 
     /// <summary>Whether <paramref name="hex"/> is empty.</summary>

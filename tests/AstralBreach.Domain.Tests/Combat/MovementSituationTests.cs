@@ -19,7 +19,7 @@ public sealed class MovementSituationTests
         PositionedUnit actor = At(1, Faction.Player, 0, 2);
         PositionedUnit enemy = At(2, Faction.Enemy, 4, 2);
 
-        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, enemy, [enemy], [actor], new BattlefieldGrid()));
+        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, enemy, [enemy], [actor], new BattlefieldGrid(BattlefieldLayout.Standard7x6)));
     }
 
     [Fact]
@@ -29,7 +29,7 @@ public sealed class MovementSituationTests
         PositionedUnit enemy = At(2, Faction.Enemy, 4, 2);
         var actorElsewhere = new PositionedUnit(actor.Unit, HexCoord.FromOffset(1, 1));
 
-        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, enemy, [enemy], [actorElsewhere], new BattlefieldGrid()));
+        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, enemy, [enemy], [actorElsewhere], new BattlefieldGrid(BattlefieldLayout.Standard7x6)));
     }
 
     [Fact]
@@ -39,7 +39,7 @@ public sealed class MovementSituationTests
         PositionedUnit enemy = At(2, Faction.Enemy, 4, 2);
         PositionedUnit stranger = At(3, Faction.Enemy, 5, 2);
 
-        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, stranger, [enemy], [], new BattlefieldGrid()));
+        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, stranger, [enemy], [], new BattlefieldGrid(BattlefieldLayout.Standard7x6)));
     }
 
     [Fact]
@@ -49,7 +49,7 @@ public sealed class MovementSituationTests
         PositionedUnit enemy = At(2, Faction.Enemy, 4, 2);
         var enemyElsewhere = new PositionedUnit(enemy.Unit, HexCoord.FromOffset(4, 3));
 
-        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, enemyElsewhere, [enemy], [], new BattlefieldGrid()));
+        Assert.Throws<ArgumentException>(() => new MovementSituation(actor, enemyElsewhere, [enemy], [], new BattlefieldGrid(BattlefieldLayout.Standard7x6)));
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public sealed class MovementSituationTests
         PositionedUnit far = At(3, Faction.Enemy, 6, 2);
         PositionedUnit ally = At(4, Faction.Player, 0, 3);
 
-        var situation = new MovementSituation(actor, far, [near, far], [ally], new BattlefieldGrid());
+        var situation = new MovementSituation(actor, far, [near, far], [ally], new BattlefieldGrid(BattlefieldLayout.Standard7x6));
 
         Assert.Equal(far, situation.Target);
         Assert.Equal([ally], situation.Allies);
@@ -74,7 +74,7 @@ public sealed class MovementSituationTests
         PositionedUnit ally = At(3, Faction.Player, 0, 3);
         var enemies = new List<PositionedUnit> { enemy };
         var allies = new List<PositionedUnit> { ally };
-        var situation = new MovementSituation(actor, enemy, enemies, allies, new BattlefieldGrid());
+        var situation = new MovementSituation(actor, enemy, enemies, allies, new BattlefieldGrid(BattlefieldLayout.Standard7x6));
 
         enemies.Clear();
         allies.Add(actor);
@@ -89,7 +89,7 @@ public sealed class MovementSituationTests
         PositionedUnit actor = At(1, Faction.Player, 0, 2);
         PositionedUnit enemy = At(2, Faction.Enemy, 4, 2);
 
-        var thrown = Assert.Throws<ArgumentNullException>(() => new MovementSituation(actor, enemy, null!, [], new BattlefieldGrid()));
+        var thrown = Assert.Throws<ArgumentNullException>(() => new MovementSituation(actor, enemy, null!, [], new BattlefieldGrid(BattlefieldLayout.Standard7x6)));
 
         Assert.Equal("Enemies", thrown.ParamName);
     }
@@ -100,7 +100,7 @@ public sealed class MovementSituationTests
         PositionedUnit actor = At(1, Faction.Player, 0, 2);
         PositionedUnit enemy = At(2, Faction.Enemy, 4, 2);
 
-        var thrown = Assert.Throws<ArgumentNullException>(() => new MovementSituation(actor, enemy, [enemy], null!, new BattlefieldGrid()));
+        var thrown = Assert.Throws<ArgumentNullException>(() => new MovementSituation(actor, enemy, [enemy], null!, new BattlefieldGrid(BattlefieldLayout.Standard7x6)));
 
         Assert.Equal("Allies", thrown.ParamName);
     }

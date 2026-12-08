@@ -62,6 +62,7 @@ public sealed class UnitItemTests
                 new EnemySpawnSpec(EnemyDummyId, 5, 1),
                 new EnemySpawnSpec(EnemyBossId, 5, 3)
             ],
+            BattlefieldLayout.Standard7x6,
             EncounterTier.Boss);
 
         BattleAggregate battle = SystemsBattle.Create(new() { Encounter = encounter, CommanderItems = [execEdge] });

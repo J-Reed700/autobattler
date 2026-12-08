@@ -10,18 +10,6 @@ public static class DashPath
 {
     public static HexCoord Landing(
         HexCoord origin,
-        UnitFootprint footprint,
-        HexCoord towardHex,
-        int maxSteps,
-        Func<HexCoord, bool> isInBounds,
-        Func<HexCoord, bool> isOccupied,
-        int stopWithinDistance = 0) =>
-        UnitFootprints.IsImmovable(footprint)
-            ? origin
-            : Landing(origin, towardHex, maxSteps, isInBounds, isOccupied, stopWithinDistance);
-
-    public static HexCoord Landing(
-        HexCoord origin,
         HexCoord towardHex,
         int maxSteps,
         Func<HexCoord, bool> isInBounds,

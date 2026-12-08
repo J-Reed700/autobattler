@@ -15,9 +15,10 @@ everything else in an entry.
 | `MissingReference` | A reference the entry needs is left out, `null` or blank: a commander's `unitDefId` and `startingRelicId`, a spawn's `unitDefId`, a starter deck card, an innate trigger. A Unit or Banner card has no unit, or an Augment card no augment. Any other reference (`deployUnitDefId`, `augmentDefId`, a relic's `triggerId`, `tier2UnlockTriggerId`, `grantedAugmentId`) is blank: it is `null` for none. | (empty) |
 | `DanglingReference` | A reference names no definition of its kind. | the ID |
 | `TooFewEntries` | `commanders.json` with no commanders, a starter deck under the least run deck (4 cards), an event with no choices, an encounter with no spawns, or a doctrine with no triggers. | the count and the minimum |
-| `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–3), a spawn's `spawnPulse` below 1, a unit's `critMultiplier` not above 0, or an unlock's `tier` other than 2 or 3 (it lies at `unlocks.tier`). | the number, as stated |
+| `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–4), a spawn's `spawnPulse` below 1, an augment's `afterActivations` below 1, a unit's `critMultiplier` not above 0, or an unlock's `tier` other than 2 or 3 (it lies at `unlocks.tier`). | the number, as stated |
 | `RelicWithoutEffect` | A relic with neither a `triggerId` nor `modifiers`, which does nothing. | (empty) |
-| `SpawnOffBoard` | A spawn outside the battle's board: `col` 0–6, `row` 0–5. | the column and row, e.g. `7, 2` |
+| `SpawnOffBoard` | A spawn outside its encounter's board (`col` 0–6, `row` 0–5 on `Standard7x6`; `col` 0–8, `row` 0–6 on `Colossal9x7`), or a multi-hex unit any of whose hexes is. | the column and row, e.g. `7, 2` |
+| `OverlappingSpawnFootprint` | An encounter places a multi-hex unit's footprint overlapping another spawn's occupied hexes; it lies at the later spawn. | the earlier spawn and shared hex, e.g. `Spawns[0] at 6, 3` |
 | `NegativeCost` | A card's `energyCost` or `starCost` below 0. | the cost |
 | `NotADoctrineTrigger` | A doctrine's `triggerIds` names a trigger whose `priority` is not `Doctrine`. | the trigger's ID |
 | `DoctrineTriggerOffered` | A card's `augmentDefId`, a unit's `innateTriggerIds` or `tier2UnlockTriggerId`, an item's or enchantment's `grantedAugmentId` or a relic's `triggerId` names a doctrine trigger, which only an encounter's bearer may carry. | the trigger's ID |
@@ -26,14 +27,14 @@ everything else in an entry.
 | `BearerWithoutDoctrine` | An encounter with no `doctrineId` marks a spawn `isDoctrineBearer`; it lies at that spawn. | (empty) |
 | `MissingSwarmSummon` | No unit in `units.json` states `swarmSummonFor` for a side: the unit a side's Swarm synergy leaves where one of the side's units falls. It lies at the section, `units.json: Units`. | the side, `Player` or `Enemy` |
 | `DuplicateSwarmSummon` | A second unit states `swarmSummonFor` for a side that already has one; it lies at that unit. | the side, `Player` or `Enemy` |
-| `UnitManaLoop` | A unit's `activeAbility` uses `fillMana`, or `grantMana` or `siphonMana` (`minimumGrant`) of at least the unit's `maxMana`, whatever its targets. The cast spends the caster's mana before its effects run, so a refill that reaches the caster, or a copy of it in the same squad, makes it cast again next tick; a whole pool given to foes has no use. Cards and orders may use `fillMana`: the player pays Energy for them. | the action's kind, `fillMana`, `grantMana` or `siphonMana` |
+| `UnitManaLoop` | A unit's `activeAbility` (or a boss phase's `phaseAbility`) uses `fillMana`, or `grantMana` or `siphonMana` (`minimumGrant`) of at least the unit's `maxMana`, whatever its targets. The cast spends the caster's mana before its effects run, so a refill that reaches the caster, or a copy of it in the same squad, makes it cast again next tick; a whole pool given to foes has no use. Cards and orders may use `fillMana`: the player pays Energy for them. | the action's kind, `fillMana`, `grantMana` or `siphonMana` |
 | `UnknownEventKind` | An augment's `eventKind` names no event the battle publishes. | the name, as spelled |
-| `MissingEventKind` | An augment states effects, `priority` or `scope` but no `eventKind`; or a relic's `triggerId` or a unit's `innateTriggerIds` names an augment that states none, which only grants stats and so answers nothing. | (empty), or the augment's ID for a reference |
+| `MissingEventKind` | An augment states effects, `priority`, `scope`, `afterActivations` or `fireOnce` but no `eventKind`; or a relic's `triggerId` or a unit's `innateTriggerIds` names an augment that states none, which only grants stats and so answers nothing. | (empty), or the augment's ID for a reference |
 | `ScopeWithoutActor` | An augment is scoped `Allied` or `Owner` but its event is about no unit (such as `PulseStarted`), so it has no unit to be scoped by. | the scope |
 | `MissingTierUnlock` | No augment is the tier 2 unlock of a movement archetype, or the tier 3 apex unlock. It lies at `augments.json: Augments`. | the archetype, or `apex` |
 | `DuplicateTierUnlock` | More than one augment is the tier 2 unlock of an archetype, or the apex unlock; it lies at each of them. | the archetype, or `apex` |
 | `DuplicateRosterOrder` | Two commanders state the same `rosterOrder`; it lies at each of them. | the place they share |
-| `DuplicateAbilityId` | Two units define active abilities with the same `id`; it lies at the later unit's `ActiveAbility.Id`. | the ability's ID |
+| `DuplicateAbilityId` | Two units, or a boss phase's `phaseAbility`, define active abilities with the same `id`; it lies at the later unit's `ActiveAbility.Id` or `BossPhases[i].PhaseAbility.Id`. | the ability's ID |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
@@ -79,12 +80,14 @@ cosmetic's `sourceHint` must not be blank either. The effect lists are stated as
 
 ## What may be left out
 
-Every other key may be left out: a unit's `traits`, `isLegendaryHero`, `swarmSummonFor`, `commandPhaseEnergyBonus`,
-`tier2UnlockTriggerId`, `tier2BonusSummary` and `tier3BonusSummary`; a card's `isXCost`, `exhaustsOnPlay`,
-`starCost` and `starsGranted`; an augment's bonuses and `unlocks`; a relic's
-`triggerId` and `modifiers`, and each modifier; an encounter's `doctrineId` and a spawn's `isDoctrineBearer`; an
-enchantment's and an item's bonuses and `grantedAugmentId`; a choice's changes and grants. Every optional number
-left out is `0`, every optional flag is `false`, and an omitted `swarmSummonFor` is `null`.
+Every other key may be left out: a unit's `traits`, `isLegendaryHero`, `swarmSummonFor`, `footprint` (default
+`Single`), `commandPhaseEnergyBonus`, `tier2UnlockTriggerId`, `tier2BonusSummary`, `tier3BonusSummary` and a boss
+phase's `phaseAbility` (`null` to keep the base ability); a card's `isXCost`, `exhaustsOnPlay`, `starCost` and
+`starsGranted`; an augment's bonuses, `unlocks`, `afterActivations` (default `1`) and `fireOnce` (default `false`);
+a relic's `triggerId` and `modifiers`, and each modifier; an encounter's `boardLayout` (default `Standard7x6`),
+`doctrineId` and a spawn's `isDoctrineBearer`; an enchantment's and an item's bonuses and `grantedAugmentId`; a
+choice's changes and grants. Every optional number left out is `0`, every optional flag is `false`, and an omitted
+`swarmSummonFor` is `null`.
 
 A key that may be left out is still checked when it is stated: a bonus summary stated blank shows
 nothing, so it is a `MissingField`, and a blank reference is a `MissingReference`. A unit's `traits` stated as

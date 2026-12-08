@@ -235,7 +235,7 @@ public sealed class ContentValidatorTests
     {
         SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefId someUnit = catalog.Units.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
-        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)]));
+        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)], BattlefieldLayout.Standard7x6));
 
         ContentValidationReport report = Validate(catalog);
 
@@ -277,7 +277,7 @@ public sealed class ContentValidatorTests
             FactionTags.Neutral,
             new CardCost(EnergyCost),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, someUnit.Id, OrderEffects: [Strike()])));
-        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)]));
+        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)], BattlefieldLayout.Standard7x6));
         return catalog;
     }
 
@@ -310,7 +310,9 @@ public sealed class ContentValidatorTests
                 eventKind,
                 TriggerPriority.Augment,
                 scope,
-                Effects: [effect]),
+                Effects: [effect],
+                AfterActivations: 1,
+                FireOnce: false),
             new TriggerAttachment());
 
     /// <summary>Loads a copy of the real content with <paramref name="edit"/> applied to the entries of one file.</summary>

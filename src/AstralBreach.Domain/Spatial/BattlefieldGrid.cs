@@ -28,11 +28,6 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
     {
     }
 
-    public BattlefieldGrid()
-        : this(BattlefieldLayout.Standard7x6)
-    {
-    }
-
     private BattlefieldGrid(int columns, int rows, int playerDeployColumns, int enemyMinColumn)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(columns, 3);
@@ -81,8 +76,7 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         return UnitFootprints.OccupiedHexes(footprint, anchor);
     }
 
-    public bool CanPlace(HexCoord anchor, UnitFootprint footprint) =>
-        TryFindPlacementFailure(anchor, footprint, out _, out _) == PlacementFailure.None;
+    public bool CanPlace(HexCoord anchor, UnitFootprint footprint) => Fits(anchor, footprint, ignoringUnit: null);
 
     public int DistanceBetween(UnitId a, UnitId b)
     {
@@ -164,7 +158,7 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
             throw new InvalidOperationException($"Unit {unitId.Value} is already placed on the battlefield.");
         }
 
-        EnsureFootprintCanBePlaced(unitId, anchor, footprint);
+        EnsureFootprintCanBePlaced(unitId, anchor, footprint, ignoringUnit: null);
         WriteFootprint(unitId, anchor, footprint);
     }
 
@@ -177,7 +171,7 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
             return;
         }
 
-        EnsureFootprintCanBePlaced(unitId, destination, footprint);
+        EnsureFootprintCanBePlaced(unitId, destination, footprint, ignoringUnit: unitId);
         ClearFootprint(origin, footprint);
         WriteFootprint(unitId, destination, footprint);
     }
@@ -201,7 +195,7 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         }
 
         UnitFootprint footprint = _unitFootprints[unitId];
-        if (origin == destination || !CanPlace(destination, footprint))
+        if (origin == destination || !Fits(destination, footprint, ignoringUnit: unitId))
         {
             return false;
         }
@@ -245,9 +239,12 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
     }
 
     public HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null) =>
-        FindNearestOpenAnchor(origin, UnitFootprint.Single, preferCloserTo);
+        NearestOpenAnchor(origin, UnitFootprint.Single, preferCloserTo);
 
-    public HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint, HexCoord? preferCloserTo = null)
+    public HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint) =>
+        NearestOpenAnchor(origin, footprint, preferCloserTo: null);
+
+    private HexCoord? NearestOpenAnchor(HexCoord origin, UnitFootprint footprint, HexCoord? preferCloserTo)
     {
         HexCoord? best = null;
         int bestDist = int.MaxValue;
@@ -317,7 +314,11 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         Occupied
     }
 
-    private PlacementFailure TryFindPlacementFailure(HexCoord anchor, UnitFootprint footprint, out HexCoord failingHex, out UnitId? overlappingUnit)
+    /// <summary>Whether the footprint fits at the anchor, counting the hexes <paramref name="ignoringUnit"/> holds as free.</summary>
+    private bool Fits(HexCoord anchor, UnitFootprint footprint, UnitId? ignoringUnit) =>
+        TryFindPlacementFailure(anchor, footprint, ignoringUnit, out _, out _) == PlacementFailure.None;
+
+    private PlacementFailure TryFindPlacementFailure(HexCoord anchor, UnitFootprint footprint, UnitId? ignoringUnit, out HexCoord failingHex, out UnitId? overlappingUnit)
     {
         ImmutableArray<HexCoord> hexes = UnitFootprints.OccupiedHexes(footprint, anchor);
         for (int i = 0; i < hexes.Length; i++)
@@ -330,7 +331,7 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
                 return PlacementFailure.OutOfBounds;
             }
 
-            if (_occupants.TryGetValue(hex, out UnitId occupant))
+            if (_occupants.TryGetValue(hex, out UnitId occupant) && occupant != ignoringUnit)
             {
                 failingHex = hex;
                 overlappingUnit = occupant;
@@ -343,9 +344,9 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         return PlacementFailure.None;
     }
 
-    private void EnsureFootprintCanBePlaced(UnitId unitId, HexCoord anchor, UnitFootprint footprint)
+    private void EnsureFootprintCanBePlaced(UnitId unitId, HexCoord anchor, UnitFootprint footprint, UnitId? ignoringUnit)
     {
-        PlacementFailure failure = TryFindPlacementFailure(anchor, footprint, out HexCoord hex, out UnitId? occupant);
+        PlacementFailure failure = TryFindPlacementFailure(anchor, footprint, ignoringUnit, out HexCoord hex, out UnitId? occupant);
         switch (failure)
         {
             case PlacementFailure.None:

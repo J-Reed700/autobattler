@@ -3,6 +3,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Run.MapGeneration;
+using AstralBreach.Domain.Tests.Run.MapGeneration;
 using static AstralBreach.Domain.Tests.Run.TestRuns;
 
 namespace AstralBreach.Domain.Tests.Run;
@@ -78,14 +79,6 @@ public sealed class ActFourTablesTests
         Assert.Throws<ArgumentOutOfRangeException>(() => generator.Generate(invalidAct, 1UL, [], []));
     }
 
-    private static ActMap GenerateActFourMap(ulong seed)
-    {
-        var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
-        EncounterDefinition[] encounters =
-        [
-            new(new EncounterDefId("enc_a4_elite"), "Breach Vanguard", [], EncounterTier.Elite, ActNumber: 4),
-            new(new EncounterDefId("enc_a4_boss"), "Mythic Sovereign", [], EncounterTier.Boss, ActNumber: 4)
-        ];
-        return generator.Generate(RunActs.Total, seed, encounters, []);
-    }
+    private static ActMap GenerateActFourMap(ulong seed) =>
+        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(RunActs.Total, seed, GeneratorTestContent.ActFourEncounters, []);
 }

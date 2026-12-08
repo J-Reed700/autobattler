@@ -78,6 +78,7 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
             new EncounterDefId("zz_swarm_intent_encounter"),
             "Swarm Intent",
             [new EnemySpawnSpec(alpha.Id, 4, 2), new EnemySpawnSpec(beta.Id, 5, 2)],
+            BattlefieldLayout.Standard7x6,
             EncounterTier.Skirmish);
         catalog.Put(encounter);
 
@@ -105,6 +106,7 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
             new EncounterDefId("zz_frail_bearer_encounter"),
             "Frail Bearer",
             [new EnemySpawnSpec(frail.Id, 1, 3, IsDoctrineBearer: true), new EnemySpawnSpec(new UnitDefId("aegis_corruptor"), 6, 0)],
+            BattlefieldLayout.Standard7x6,
             EncounterTier.Elite,
             DoctrineId: new DoctrineDefId("doctrine_feedback_loop"));
         catalog.Put(encounter);

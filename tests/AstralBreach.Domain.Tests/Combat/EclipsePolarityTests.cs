@@ -126,7 +126,8 @@ public sealed class EclipsePolarityTests
                 new EnemySpawnSpec(EnemyDummyDefId, 4, 2), // Primary target
                 new EnemySpawnSpec(EnemyDummyDefId, 5, 2), // Adjacent (distance 1)
                 new EnemySpawnSpec(EnemyDummyDefId, 6, 5)  // Distant
-            ]);
+            ],
+            BattlefieldLayout.Standard7x6);
 
         var detonateDef = new CardDefinition(
             new CardDefId("card_test_corona_detonation"),

@@ -42,7 +42,7 @@ public sealed class BossPhasePresentationTests
     [Fact]
     public void BossPhaseBadgesReflectsOpeningAndEscalatedPhases()
     {
-        var p1 = new BossPhaseSnapshot(1, 2, ActivePhaseName: null, 0.60, "Breach Lockdown", [0.60], ActiveAbility: null);
+        var p1 = new BossPhaseSnapshot(1, 2, ActivePhaseName: null, 0.60, "Breach Lockdown", [0.60]);
         UnitSnapshot boss1 = TestBattle.Unit(9, Faction.Enemy, new HexCoord(5, 2)).AsClass(UnitClass.Boss);
         boss1 = boss1 with { Condition = boss1.Condition with { BossPhase = p1 } };
 
@@ -52,7 +52,7 @@ public sealed class BossPhasePresentationTests
         Assert.Equal(BattleTone.AccentBrass, badge1.Tone);
         Assert.Contains("60% HP", badge1.Tooltip);
 
-        var p2 = new BossPhaseSnapshot(2, 2, ActivePhaseName: "Breach Lockdown", null, null, [0.60], ActiveAbility: null);
+        var p2 = new BossPhaseSnapshot(2, 2, ActivePhaseName: "Breach Lockdown", null, null, [0.60]);
         UnitSnapshot boss2 = boss1 with { Condition = boss1.Condition with { BossPhase = p2 } };
         EncounterBadge? badge2 = BossPhaseBadges.Of(TestBattle.With(boss2));
         Assert.NotNull(badge2);
@@ -98,7 +98,7 @@ public sealed class BossPhasePresentationTests
         {
             Condition = snapshot.Condition with
             {
-                BossPhase = new BossPhaseSnapshot(2, 2, "Breach Lockdown", null, null, [0.60], warden.Kit.ActiveAbility)
+                BossPhase = new BossPhaseSnapshot(2, 2, "Breach Lockdown", null, null, [0.60])
             }
         };
 

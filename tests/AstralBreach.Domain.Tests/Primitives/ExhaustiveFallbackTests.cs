@@ -14,7 +14,7 @@ public sealed class ExhaustiveFallbackTests
         var unknownFaction = (Faction)99;
         var unknownSide = (TargetSide)99;
 
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         Assert.Throws<ArgumentOutOfRangeException>(() => grid.IsInStartingZone(unknownFaction, HexCoord.FromOffset(0, 0)));
 
         var context = new EffectContext(new MiniCombatContext(), null, Faction.Player, null, null, null, 0);

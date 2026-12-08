@@ -37,7 +37,9 @@ internal static class EnchantmentContent
                 DomainEventKinds.For<UnitDiedEvent>(),
                 TriggerPriority.Augment,
                 TriggerScope.Owner,
-                Effects: [TestSteps.DamageEnemiesAroundSource(20, radius: 1)]),
+                Effects: [TestSteps.DamageEnemiesAroundSource(20, radius: 1)],
+                AfterActivations: 1,
+                FireOnce: false),
             new TriggerAttachment()),
         [PulseBarrierId] = new TriggerDefinition(
             PulseBarrierId,
@@ -47,7 +49,9 @@ internal static class EnchantmentContent
                 DomainEventKinds.For<PulseStartedEvent>(),
                 TriggerPriority.Augment,
                 TriggerScope.Any,
-                Effects: [TestSteps.ShieldSelf(12)]),
+                Effects: [TestSteps.ShieldSelf(12)],
+                AfterActivations: 1,
+                FireOnce: false),
             new TriggerAttachment())
     };
 
