@@ -9,4 +9,5 @@ internal sealed record LeaderboardCommanderCardModel(
     string FactionTag,
     string Name,
     RunGrade? BestGrade,
-    LeaderboardCommanderMetricsModel Metrics);
+    LeaderboardCommanderMetricsModel Metrics,
+    LeaderboardCommanderCosmeticsModel Cosmetics);

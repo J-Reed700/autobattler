@@ -25,18 +25,20 @@ internal static class UnitDossierView
         AddSections(content, dossier.Sections);
     }
 
-    // Header: Inset Portrait + Mono Eyebrow + Chakra Petch Name
+    // Header: Inset Portrait + Mono Eyebrow + Chakra Petch Name + Optional Commander Cosmetic Strip
     private static void AddHeader(ArtLibrary art, VBoxContainer content, UnitDossierHeaderModel header)
     {
         HBoxContainer titleRow = DossierTitle.Row(10);
         content.AddChild(titleRow);
 
-        DossierPortrait.AddToTitleRow(titleRow, art.GetUnitPortrait(header.Portrait, header.Stage));
+        DossierPortrait.AddToTitleRow(titleRow, art.GetUnitPortrait(header.Portrait, header.Stage), header.Cosmetics);
 
         VBoxContainer headerCol = DossierTitle.Column(2);
         titleRow.AddChild(headerCol);
         headerCol.AddChild(DossierLabels.Eyebrow(header.Eyebrow, header.EyebrowInk));
         headerCol.AddChild(DossierLabels.Name(header.Name));
+
+        CosmeticTrophyChips.AddStrip(content, header.Cosmetics);
     }
 
     // Vitals: restrained sage HP, frosted steel Shield, slate cobalt Mana

@@ -35,6 +35,10 @@ everything else in an entry.
 | `DuplicateTierUnlock` | More than one augment is the tier 2 unlock of an archetype, or the apex unlock; it lies at each of them. | the archetype, or `apex` |
 | `DuplicateRosterOrder` | Two commanders state the same `rosterOrder`; it lies at each of them. | the place they share |
 | `DuplicateAbilityId` | Two units, or a boss phase's `phaseAbility`, define active abilities with the same `id`; it lies at the later unit's `ActiveAbility.Id` or `BossPhases[i].PhaseAbility.Id`. | the ability's ID |
+| `InvalidHexColor` | A cosmetic's color string is not a valid `#RRGGBB` hex color. | the color string, as stated |
+| `InvalidCosmeticSet` | A cosmetic set does not hold one piece for each slot (`cosmetics.json: Cosmetics`). A cosmetic's slot is the one its `style` is made for. | the `setId` name |
+| `EmptyCosmeticDropPool` | A battle trophy tier (`EliteAndBoss`, `ApexOrBoss` or `ActBoss`, the unlock kinds `EliteAndBossDrop`, `ApexOrBossDrop` and `ActBossDrop`) has no cosmetic in the catalog (`cosmetics.json: Cosmetics`). | the trophy tier |
+| `MisplacedUnlockRequirement` | A cosmetic's `unlock` states a requirement its `kind` does not use: `requiredBreachDepth` unless the kind is `BreachDepthVictory`, or `requiredGrade` unless it is `RunGradeAchieved`; it lies at the requirement. | the unlock kind |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
@@ -71,12 +75,12 @@ Each of these keys is a `MissingField` when left out or `null`, unless noted:
 - **an item:** `name`, `description` and `rarity`;
 - **a doctrine:** `name`, `description` and `triggerIds`, each a trigger in `augments.json` with `priority`
   `Doctrine`;
-- **a cosmetic:** `name`, `description`, `slot`, `rarity`, `visualStyleKey`, `primaryColorHex`,
-  `secondaryColorHex` and `sourceHint`.
+- **a cosmetic:** `name`, `description`, `rarity`, `style`, `primaryColorHex`,
+  `secondaryColorHex`, `setId` and `unlock` (`kind`, plus `requiredBreachDepth` for `BreachDepthVictory` or
+  `requiredGrade` for `RunGradeAchieved`).
 
-A `factionTag` (`"neutral"` for a card, relic or commander that belongs to no faction), an ability's `id` and a
-cosmetic's `sourceHint` must not be blank either. The effect lists are stated as
-[CONTENT-EFFECTS.md](CONTENT-EFFECTS.md) says.
+A `factionTag` (`"neutral"` for a card, relic or commander that belongs to no faction) and an ability's `id` must not
+be blank either. The effect lists are stated as [CONTENT-EFFECTS.md](CONTENT-EFFECTS.md) says.
 
 ## What may be left out
 

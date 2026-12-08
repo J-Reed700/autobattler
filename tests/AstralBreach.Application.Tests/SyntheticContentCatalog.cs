@@ -63,6 +63,7 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public void Put(ItemDefinition item) => _items[item.Id] = item;
     public void Put(AnomalyEventDefinition anomaly) => _anomalyEvents[anomaly.Id] = anomaly;
     public void Put(CardEnchantmentDefinition enchantment) => _enchantments[enchantment.Id] = enchantment;
+    public void Put(HeroCosmeticDefinition cosmetic) => _cosmetics[cosmetic.Id] = cosmetic;
 
     public void RetainCards(Func<CardDefinition, bool> keep) => Retain(_cards, keep);
     public void RetainRelics(Func<RelicDefinition, bool> keep) => Retain(_relics, keep);

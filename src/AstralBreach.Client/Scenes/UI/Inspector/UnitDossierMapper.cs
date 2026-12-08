@@ -15,15 +15,24 @@ internal static class UnitDossierMapper
 {
     /// <summary>
     /// The dossier of <paramref name="unit"/>, whose definition is <paramref name="definition"/> and whose augments and
-    /// items <paramref name="catalog"/> must define.
+    /// items <paramref name="catalog"/> must define, with <paramref name="commanderCosmetics"/> shown when it is the
+    /// player's Commander.
     /// </summary>
-    public static UnitDossierModel Map(UnitSnapshot unit, UnitDefinition definition, IContentCatalog catalog)
+    public static UnitDossierModel Map(
+        UnitSnapshot unit,
+        UnitDefinition definition,
+        IContentCatalog catalog,
+        CommanderCosmeticLook commanderCosmetics)
     {
         ArgumentNullException.ThrowIfNull(unit);
         ArgumentNullException.ThrowIfNull(definition);
+        ArgumentNullException.ThrowIfNull(commanderCosmetics);
         Color accent = unit.Faction == Faction.Player ? AstralPalette.PlayerAccent : AstralPalette.EnemyAccent;
+        CommanderCosmeticLook shownCosmetics = unit.Faction == Faction.Player && unit.Profile.UnitClass == UnitClass.Commander
+            ? commanderCosmetics
+            : CommanderCosmeticLook.Empty;
         return new UnitDossierModel(
-            Header(unit, accent),
+            Header(unit, accent, shownCosmetics),
             Tags(unit, definition),
             DossierBadges.Traits(unit.Profile.Traits),
             UnitDossierText.Targeting(unit.Profile.TargetingPriority),
@@ -32,7 +41,7 @@ internal static class UnitDossierMapper
             UnitDossierSectionsMapper.Map(unit, definition, catalog));
     }
 
-    private static UnitDossierHeaderModel Header(UnitSnapshot unit, Color accent)
+    private static UnitDossierHeaderModel Header(UnitSnapshot unit, Color accent, CommanderCosmeticLook cosmetics)
     {
         string side = unit.Profile.UnitClass == UnitClass.Boss
             ? UnitDossierText.BossSide
@@ -43,7 +52,8 @@ internal static class UnitDossierMapper
             accent.Lerp(AstralPalette.TextSecondary, 0.35f),
             unit.Profile.Name,
             unit.Profile.DefId,
-            unit.Loadout.Stage);
+            unit.Loadout.Stage,
+            cosmetics);
     }
 
     private static DossierTagRowModel Tags(UnitSnapshot unit, UnitDefinition definition)

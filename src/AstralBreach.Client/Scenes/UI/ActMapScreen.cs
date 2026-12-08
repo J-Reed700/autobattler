@@ -48,6 +48,23 @@ public sealed partial class ActMapScreen : Control
         Show(BuildUiIfNeeded());
     }
 
+    public void Refresh(RunSnapshot snapshot, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _state.SetCosmetics(cosmetics);
+        Refresh(snapshot, catalog);
+    }
+
+    public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _state.SetCosmetics(cosmetics);
+        if (_state.HasSource)
+        {
+            Show(BuildUiIfNeeded());
+        }
+    }
+
     private ActMapView BuildUiIfNeeded() => _view ??= new ActMapView(
         _art,
         this,

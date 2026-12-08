@@ -31,6 +31,10 @@ internal sealed class ShadedCardSurface
         _material.SetShaderParameter("tier_glow", paint.TierGlow);
         _material.SetShaderParameter("shield_amount", paint.Shield);
         _material.SetShaderParameter("is_commander", paint.Commander);
+        _material.SetShaderParameter("frame_style", paint.Frame.StyleCode);
+        _material.SetShaderParameter("frame_primary", paint.Frame.Primary);
+        _material.SetShaderParameter("frame_secondary", paint.Frame.Secondary);
+        _material.SetShaderParameter("set_resonance", paint.Frame.SetResonance);
         _material.SetShaderParameter("mirrored", paint.Mirrored);
     }
 

@@ -16,7 +16,7 @@ public sealed class HudMapperTests
     {
         RunSnapshot run = _samples.Run with { Progress = _samples.Run.Progress with { ActNumber = 2, TotalActs = 3 } };
 
-        ActHeaderModel act = HudMapper.Map(run).Act;
+        ActHeaderModel act = HudMapper.Map(run, CommanderCosmeticLook.Empty).Act;
 
         Assert.Equal(2, act.ActNumber);
         Assert.Equal("MOLTEN OBSIDIAN REACTOR", act.Eyebrow);
@@ -28,7 +28,7 @@ public sealed class HudMapperTests
     {
         CommanderDefinition commander = _samples.Run.Commander.Definition;
 
-        CommanderBadgeModel badge = HudMapper.Map(_samples.Run).Commander;
+        CommanderBadgeModel badge = HudMapper.Map(_samples.Run, CommanderCosmeticLook.Empty).Commander;
 
         Assert.Equal(commander.UnitDefId, badge.Portrait);
         Assert.Equal(commander.Name, badge.Name);
@@ -44,7 +44,7 @@ public sealed class HudMapperTests
             Inventory = _samples.Run.Inventory with { Salvage = 135 }
         };
 
-        TelemetryModel telemetry = HudMapper.Map(run).Telemetry;
+        TelemetryModel telemetry = HudMapper.Map(run, CommanderCosmeticLook.Empty).Telemetry;
 
         Assert.Equal(HullSalvageMapper.For(62, 88, 135), telemetry.HullSalvage);
     }
@@ -54,7 +54,7 @@ public sealed class HudMapperTests
     {
         RunSnapshot run = _samples.On(Diamond(current: null, visited: [], reachable: [1]));
 
-        Assert.Equal("FLOOR 0 / 4", HudMapper.Map(run).Telemetry.Floor);
+        Assert.Equal("FLOOR 0 / 4", HudMapper.Map(run, CommanderCosmeticLook.Empty).Telemetry.Floor);
     }
 
     [Fact]
@@ -62,13 +62,13 @@ public sealed class HudMapperTests
     {
         RunSnapshot run = _samples.On(Diamond(current: 4, visited: [1, 2, 4], reachable: [5]));
 
-        Assert.Equal("FLOOR 3 / 4", HudMapper.Map(run).Telemetry.Floor);
+        Assert.Equal("FLOOR 3 / 4", HudMapper.Map(run, CommanderCosmeticLook.Empty).Telemetry.Floor);
     }
 
     [Fact]
     public void AStandardBreachShowsNoDepthReadout()
     {
-        Assert.Null(HudMapper.Map(_samples.Run).Telemetry.Depth);
+        Assert.Null(HudMapper.Map(_samples.Run, CommanderCosmeticLook.Empty).Telemetry.Depth);
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public sealed class HudMapperTests
     {
         RunSnapshot run = _samples.Run with { Settings = _samples.Run.Settings with { BreachDepth = 4 } };
 
-        Assert.Equal(RunTelemetryMapper.Depth(4), HudMapper.Map(run).Telemetry.Depth);
+        Assert.Equal(RunTelemetryMapper.Depth(4), HudMapper.Map(run, CommanderCosmeticLook.Empty).Telemetry.Depth);
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public sealed class HudMapperTests
         RelicDefinition[] relics = [.. _samples.Catalog.Relics.Values.Take(3)];
         RunSnapshot run = _samples.Run with { Inventory = _samples.Run.Inventory with { Relics = relics } };
 
-        Assert.Equal([.. relics.Select(RunTelemetryMapper.Relic)], HudMapper.Map(run).Relics);
+        Assert.Equal([.. relics.Select(RunTelemetryMapper.Relic)], HudMapper.Map(run, CommanderCosmeticLook.Empty).Relics);
     }
 
     [Fact]
@@ -93,7 +93,7 @@ public sealed class HudMapperTests
     {
         RunSnapshot run = _samples.Run with { Inventory = _samples.Run.Inventory with { Relics = [] } };
 
-        Assert.Empty(HudMapper.Map(run).Relics);
+        Assert.Empty(HudMapper.Map(run, CommanderCosmeticLook.Empty).Relics);
     }
 
     [Theory]
@@ -103,7 +103,7 @@ public sealed class HudMapperTests
     {
         RunSnapshot run = _samples.Run with { Settings = _samples.Run.Settings with { Mode = mode } };
 
-        CommandButtonsModel buttons = HudMapper.Map(run).Buttons;
+        CommandButtonsModel buttons = HudMapper.Map(run, CommanderCosmeticLook.Empty).Buttons;
 
         Assert.Equal(BattleModeText.TopBarReading(mode), buttons.Mode);
         Assert.Equal(RunTelemetryMapper.Deck(run.Inventory), buttons.Deck);

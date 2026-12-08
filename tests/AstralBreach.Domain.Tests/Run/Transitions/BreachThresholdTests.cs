@@ -2,6 +2,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.TestSupport;
 using AstralBreach.Domain.Run.MapGeneration;
 using AstralBreach.Domain.Tests.Run.MapGeneration;
 using static AstralBreach.Domain.Tests.Run.TestRuns;
@@ -108,19 +109,21 @@ public sealed class BreachThresholdTests
     {
         var mythic = new CosmeticDefId("cos_mythic_crown");
         var rare = new CosmeticDefId("cos_rare_crown");
-        var look = new CosmeticLook("m", "#ffffff", "#000000");
+        HeroCosmeticDefinition BossCrown(CosmeticDefId id, CosmeticRarity rarity) =>
+            TestCosmetics.InStyle(id.Value, CosmeticStyle.HaloTorus).OfRarity(rarity).UnlockedBy(new BattleTrophyUnlock(TrophyTier.ActBoss));
         Dictionary<CosmeticDefId, HeroCosmeticDefinition> cosmetics = new()
         {
-            [mythic] = new(mythic, "Mythic Crown", "Boss", CosmeticSlot.Crown, CosmeticRarity.Mythic, look, "Boss"),
-            [rare] = new(rare, "Rare Crown", "Boss", CosmeticSlot.Crown, CosmeticRarity.Rare, look, "Boss")
+            [mythic] = BossCrown(mythic, CosmeticRarity.Mythic),
+            [rare] = BossCrown(rare, CosmeticRarity.Rare)
         };
 
+        const int Seeds = 100;
         int CountMythicDrops(int actNumber)
         {
             ActMap map = TestMaps.Linear(actNumber, (MapNodeType.Boss, new EncounterDefId($"enc_boss_{actNumber}"), null));
             TestContent content = VanguardWorld.Content(_commander, map) with { Cosmetics = cosmetics };
             int hits = 0;
-            for (ulong seed = 1; seed <= 100; seed++)
+            for (ulong seed = 1; seed <= Seeds; seed++)
             {
                 RunAggregate run = Start(_commander, map, seed, content);
                 Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
@@ -139,8 +142,10 @@ public sealed class BreachThresholdTests
         int act3MythicDrops = CountMythicDrops(RunActs.StandardFinal);
         int act4MythicDrops = CountMythicDrops(RunActs.Total);
 
-        Assert.True(act3MythicDrops > act2MythicDrops, $"Act 3 mythic drops ({act3MythicDrops}) should exceed Act 2 ({act2MythicDrops}).");
-        Assert.Equal(act3MythicDrops, act4MythicDrops);
+        // A winning act's boss leans mythic: it drops them a clear tenth of the seeds more often than an earlier act's.
+        const int Margin = Seeds / 10;
+        Assert.True(act3MythicDrops >= act2MythicDrops + Margin, $"Act 3 mythic drops ({act3MythicDrops}) should exceed Act 2 ({act2MythicDrops}) by {Margin}.");
+        Assert.True(act4MythicDrops >= act2MythicDrops + Margin, $"Act 4 mythic drops ({act4MythicDrops}) should exceed Act 2 ({act2MythicDrops}) by {Margin}.");
     }
 
     private RunAggregate BeatBossOf(int actNumber)

@@ -23,21 +23,32 @@ internal static class BossVictory
         // A boss victory resets the rare-card pity timer.
         RunState paid = state.Earning(salvage) with { Offers = state.Offers.WithPityReset() };
         (RunState stepped, DeterministicRng rng) = paid.Step(TransitionSalt);
-        bool mythicAct = RunActs.IsMythicBreach(actNumber);
-        bool preferMythic = RunActs.CanWinIn(actNumber);
-        CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic, isBoss: true);
-        return mythicAct
-            ? stepped.In(new VictoryRoom(cosmetic))
-            : TowardsNextAct(stepped, content, rng, salvage, cosmetic);
+        return RunActs.IsMythicBreach(actNumber)
+            ? stepped.In(new VictoryRoom(Trophy(stepped, content, rng, ownedCosmeticIds)))
+            : TowardsNextAct(stepped, content, rng, salvage, ownedCosmeticIds);
     }
 
-    private static RunState TowardsNextAct(RunState state, RunContent content, DeterministicRng rng, int salvage, CosmeticDefId? cosmetic)
+    /// <summary>
+    /// The boss's hero trophy, always the last draw of the boss's step, as the elite's is of its reward, so which
+    /// trophies the player owns never shifts a draw that comes before it, such as the boss relic offers.
+    /// </summary>
+    private static CosmeticDefId? Trophy(RunState state, RunContent content, DeterministicRng rng, IReadOnlySet<CosmeticDefId> ownedCosmeticIds) =>
+        CosmeticDropPicker.Pick(
+            content.CosmeticPool,
+            ownedCosmeticIds,
+            rng,
+            CosmeticDropSource.ActBoss,
+            CosmeticDropLeans.For(CosmeticDropSource.ActBoss, state.ActNumber));
+
+    private static RunState TowardsNextAct(
+        RunState state, RunContent content, DeterministicRng rng, int salvage, IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
     {
         RunResources before = state.Resources;
         int maxHp = before.MaxHp + MaxHpBonus;
         int heal = Math.Max(MinimumHeal, (int)Math.Round(maxHp * HealShareOfMaxHp));
         RunResources after = before with { MaxHp = maxHp, CurrentHp = Math.Min(maxHp, before.CurrentHp + heal) };
         ImmutableArray<RelicDefId> relicChoices = BossRelicChoices.Pick(content.RelicPool, state.Loadout.Relics, RelicChoiceCount, rng);
+        CosmeticDefId? cosmetic = Trophy(state, content, rng, ownedCosmeticIds);
         var transition = new ActTransitionState(
             CompletedActNumber: state.ActNumber,
             NextActNumber: state.ActNumber + 1,

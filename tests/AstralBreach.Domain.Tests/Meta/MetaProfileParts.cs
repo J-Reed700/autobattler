@@ -3,6 +3,7 @@ using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Tests.Run;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Domain.Tests.Meta;
 
@@ -27,6 +28,12 @@ internal sealed record MetaProfileParts(
     public static readonly CosmeticDefId Crown = new("cos_crown");
     public static readonly CosmeticDefId Aura = new("cos_aura");
 
+    /// <summary>A battle trophy, which no run's mastery can unlock.</summary>
+    public static readonly CosmeticDefId Trophy = new("cos_trophy");
+
+    /// <summary>Mastery for a victory deeper than any <see cref="Victory"/>.</summary>
+    public static readonly CosmeticDefId Deep = new("cos_deep");
+
     public static TestContent Content => new TestContent(
         new CommanderDefinition(Commander, 0, new UnitDefId("unit_cmd_vanguard"), "Kael", "vanguard", new CommanderBlurb("Breach Captain", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])))
     {
@@ -37,7 +44,13 @@ internal sealed record MetaProfileParts(
         {
             [StrikeCard] = new(StrikeCard, "Strike", "Test card.", "vanguard", new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None))
         },
-        Cosmetics = new[] { CosmeticOf(Crown, CosmeticSlot.Crown), CosmeticOf(Aura, CosmeticSlot.Aura) }.ToDictionary(static cosmetic => cosmetic.Id)
+        Cosmetics = new[]
+        {
+            TestCosmetics.InSlot(Crown.Value, CosmeticSlot.Crown).UnlockedBy(new RunGradeUnlock(RunGrade.D)),
+            TestCosmetics.InSlot(Aura.Value, CosmeticSlot.Aura).UnlockedBy(new BreachDepthVictoryUnlock(BreachDepthModifiers.MinBreachDepth)),
+            TestCosmetics.InSlot(Trophy.Value, CosmeticSlot.Frame).UnlockedBy(new BattleTrophyUnlock(TrophyTier.EliteAndBoss)),
+            TestCosmetics.InSlot(Deep.Value, CosmeticSlot.Mantle).UnlockedBy(new BreachDepthVictoryUnlock(BreachDepthModifiers.MaxBreachDepth))
+        }.ToDictionary(static cosmetic => cosmetic.Id)
     }.WithCommander(new CommanderDefinition(Rival, 1, new UnitDefId("unit_cmd_rival"), "Rhea", "vanguard", new CommanderBlurb("Breach Rival", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])));
 
     /// <summary>A victory at breach depth 2, which unlocked and dressed the commander in a crown.</summary>
@@ -107,7 +120,4 @@ internal sealed record MetaProfileParts(
 
     public MetaProfile Restore() => MetaProfile.Restore(
         Career, RecordedRuns, UnlockedCosmeticIds, EquippedCosmeticsByCommander, Content);
-
-    private static HeroCosmeticDefinition CosmeticOf(CosmeticDefId id, CosmeticSlot slot) =>
-        new(id, id.Value, "Test cosmetic.", slot, CosmeticRarity.Uncommon, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop");
 }

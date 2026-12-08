@@ -3,6 +3,7 @@ using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Domain.Tests.Run;
 
@@ -15,8 +16,9 @@ public sealed class HeroCosmeticsTests
 
     private static IReadOnlyList<HeroCosmeticDefinition> CreateCosmeticPool() =>
     [
-        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook("halo_torus", "#FF8C3B", "#B8C4D4"), "Elite & Boss Trophy Drop"),
-        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook("corona_rings", "#FFB347", "#A66BFF"), "Elite & Boss Trophy Drop")
+        TestCosmetics.InStyle(CrownId.Value, CosmeticStyle.HaloTorus).Named("Scrapyard Halo").OfRarity(CosmeticRarity.Uncommon),
+        TestCosmetics.InStyle(AuraId.Value, CosmeticStyle.CoronaRings).Named("Corona Orbit").OfRarity(CosmeticRarity.Mythic)
+            .InSet(CosmeticSetId.EclipseSolstice).UnlockedBy(new BattleTrophyUnlock(TrophyTier.ActBoss))
     ];
 
     private static CommanderDefinition CreateCommander() =>
@@ -58,16 +60,6 @@ public sealed class HeroCosmeticsTests
         new(new ItemDefId("item_armor"), "Alloy Plate", "Desc", ItemRarity.Common, new StatModifier { MaxHp = 20 })
     ];
 
-    private static ActMap CreateNodeTestMap(int actNumber = 1)
-    {
-        var nodes = new List<MapNode>
-        {
-            new(new MapNodeId(1), new MapNodePlacement(0, 0), MapNodeType.Elite, new EncounterDefId("enc_elite"), EventId: null, NextNodeIds: [new MapNodeId(2)], Modifier: SectorModifier.Overclocked),
-            new(new MapNodeId(2), new MapNodePlacement(1, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), EventId: null, NextNodeIds: [], Modifier: SectorModifier.None)
-        };
-        return new ActMap(actNumber, 2, 1, nodes, new MapNodeId(2));
-    }
-
     private static TestContent CreateContent(params ActMap[] maps) =>
         TestContent.ForRun(CreateCommander(), CreateCommanderUnit(), CreateCardPool(), CreateRelicPool(), maps) with
         {
@@ -78,7 +70,7 @@ public sealed class HeroCosmeticsTests
     [Fact]
     public void EliteDropRewardsCosmeticOnTopWithoutCompetingWithRelicOrGear()
     {
-        ActMap map = CreateNodeTestMap();
+        ActMap map = EdgeCaseRun.MapOf(1, MapNodeType.Elite, SectorModifier.Overclocked);
         RunAggregate run = TestRuns.Start(CreateCommander(), map, 42UL, CreateContent(map));
 
         Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
@@ -99,7 +91,7 @@ public sealed class HeroCosmeticsTests
     [Fact]
     public void BossVictoriesGuaranteeAdditiveCosmeticTrophyDrops()
     {
-        ActMap map = CreateNodeTestMap();
+        ActMap map = EdgeCaseRun.MapOf(1, MapNodeType.Elite, SectorModifier.Overclocked);
         RunAggregate run = TestRuns.Start(CreateCommander(), map, 77UL, CreateContent(map));
 
         WinTheActsBoss(run);
@@ -109,7 +101,7 @@ public sealed class HeroCosmeticsTests
         // Final Act 3 boss drops VictoryCosmeticReward cleanly.
         for (int act = 2; act <= RunActs.Total; act++)
         {
-            Assert.Equal(RunOperationError.None, run.AdvanceToNextAct(CreateNodeTestMap(act)));
+            Assert.Equal(RunOperationError.None, run.AdvanceToNextAct(EdgeCaseRun.MapOf(act, MapNodeType.Elite, SectorModifier.Overclocked)));
             WinTheActsBoss(run);
         }
 

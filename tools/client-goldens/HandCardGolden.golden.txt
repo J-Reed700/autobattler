@@ -313,16 +313,20 @@ resource StyleBoxFlat#4793cc1e1c14e771
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.4500)
   shadow_size = 4
   shadow_offset = (0.0000, 1.0000)
-resource Shader#b3c50808d29438bd
-  code = text[1385] #7e729e7d36cca1a3
-resource ShaderMaterial#36724090b8e8a7ea
-  shader = Shader#b3c50808d29438bd
+resource Shader#034ec07f8c19c6d1
+  code = text[2398] #ec64aa2a694a33c0
+resource ShaderMaterial#39666b455e2df778
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0680, 0.0800, 0.1040, 0.9800)
   shader_parameter/accent_color: Color = Color rgba(0.9400, 0.4600, 0.3200, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#647e0adb03587b46
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #fe8efee8796396fa}
 resource ImageTexture#aeba4da860bd3f0f
@@ -445,7 +449,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#36724090b8e8a7ea
+  material = ShaderMaterial#39666b455e2df778
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -502,14 +506,18 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 7 at frame 8: card_stoke_the_forge, opening
-resource ShaderMaterial#1888461afe12dbc1
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#22a10cde9ee8ebbe
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0680, 0.0800, 0.1040, 0.9800)
   shader_parameter/accent_color: Color = Color rgba(0.5950, 0.5050, 0.7250, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#7424c22860e94b49
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
 resource ImageTexture#4317512428274764
@@ -592,7 +600,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -660,14 +668,18 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
   horizontal_alignment = 1
   vertical_alignment = 1
 == checkpoint 8 at frame 9: card_hardlight_pylon, opening
-resource ShaderMaterial#f8e48a3a595ad015
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#76f0167fc1e5f973
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0680, 0.0800, 0.1040, 0.9800)
   shader_parameter/accent_color: Color = Color rgba(0.3950, 0.6550, 0.5450, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#c6efca67c03fa65e
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #17de4ed3e0cb3100}
 resource ImageTexture#69a60175894f51b2
@@ -750,7 +762,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#f8e48a3a595ad015
+  material = ShaderMaterial#76f0167fc1e5f973
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -844,14 +856,18 @@ resource StyleBoxFlat#1c49afec8306ce32
   corner_detail = 4
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_offset = (0.0000, 3.0000)
-resource ShaderMaterial#737d033b9ad80d02
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#0fa85a54a940cb3b
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0430, 0.0500, 0.0660, 0.9600)
   shader_parameter/accent_color: Color = Color rgba(0.5950, 0.5050, 0.7250, 1.0000)
   shader_parameter/desaturate: Float = Float 0.7200
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (160.0000, 226.0000)
@@ -963,7 +979,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#737d033b9ad80d02
+  material = ShaderMaterial#0fa85a54a940cb3b
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1108,7 +1124,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1150,14 +1166,18 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 11 at frame 12: card_aegis_bulwark, opening
-resource ShaderMaterial#ab146536212ec382
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#6bfbacb6567ffd16
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0680, 0.0800, 0.1040, 0.9800)
   shader_parameter/accent_color: Color = Color rgba(0.4350, 0.6450, 0.7750, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#d765a74a89c9984a
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a47254ee26bbf78d}
 resource ImageTexture#19656d30153d040d
@@ -1251,7 +1271,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#ab146536212ec382
+  material = ShaderMaterial#6bfbacb6567ffd16
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1370,7 +1390,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#ab146536212ec382
+  material = ShaderMaterial#6bfbacb6567ffd16
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1524,7 +1544,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1698,7 +1718,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#ab146536212ec382
+  material = ShaderMaterial#6bfbacb6567ffd16
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1857,7 +1877,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1998,7 +2018,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2131,7 +2151,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2266,7 +2286,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#ab146536212ec382
+  material = ShaderMaterial#6bfbacb6567ffd16
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2357,7 +2377,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#ab146536212ec382
+  material = ShaderMaterial#6bfbacb6567ffd16
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2490,7 +2510,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2577,14 +2597,18 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
   horizontal_alignment = 1
   vertical_alignment = 1
 == checkpoint 21 at frame 22: card_hardlight_link, opening
-resource ShaderMaterial#538b101a58919c80
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#183440790d2458e2
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0680, 0.0800, 0.1040, 0.9800)
   shader_parameter/accent_color: Color = Color rgba(0.8050, 0.6400, 0.3650, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#91401be281918353
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #8a0d9e8ce342bc64}
 resource ImageTexture#19fa999512b40252
@@ -2678,7 +2702,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#538b101a58919c80
+  material = ShaderMaterial#183440790d2458e2
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2754,14 +2778,18 @@ resource StyleBoxFlat#a77a3e054d2085f6
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 7
   shadow_offset = (0.0000, 3.0000)
-resource ShaderMaterial#3537e19a80f79020
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#63190109dcfec038
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0430, 0.0500, 0.0660, 0.9600)
   shader_parameter/accent_color: Color = Color rgba(0.4350, 0.6450, 0.7750, 1.0000)
   shader_parameter/desaturate: Float = Float 0.7200
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#ea86ca1aa046860b
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b9fa25a5fd23c33c}
 resource ImageTexture#84b6ba705882013f
@@ -2896,7 +2924,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#3537e19a80f79020
+  material = ShaderMaterial#63190109dcfec038
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3073,7 +3101,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3123,14 +3151,18 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 24 at frame 25: card_arm_gilded_plate, opening
-resource ShaderMaterial#7b58f101ef62bf42
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#0d96f8b47a033d0b
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0680, 0.0800, 0.1040, 0.9800)
   shader_parameter/accent_color: Color = Color rgba(0.4200, 0.7400, 0.8600, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -3229,7 +3261,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#7b58f101ef62bf42
+  material = ShaderMaterial#0d96f8b47a033d0b
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3271,14 +3303,18 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 25 at frame 26: card_arm_solar_aura_core, opening
-resource ShaderMaterial#b04f147289ee54fd
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#525ccbaf95a03a0b
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0680, 0.0800, 0.1040, 0.9800)
   shader_parameter/accent_color: Color = Color rgba(0.7400, 0.5200, 0.9600, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource Image#13b871ad7d0066f0
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #34d313c578ea059c}
 resource ImageTexture#aeec639e4e93261b
@@ -3372,7 +3408,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#b04f147289ee54fd
+  material = ShaderMaterial#525ccbaf95a03a0b
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3469,7 +3505,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#ab146536212ec382
+  material = ShaderMaterial#6bfbacb6567ffd16
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3648,7 +3684,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#737d033b9ad80d02
+  material = ShaderMaterial#0fa85a54a940cb3b
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3808,7 +3844,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3991,7 +4027,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4038,14 +4074,18 @@ resource StyleBoxFlat#cc3e0b03fa33efeb
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.4500)
   shadow_size = 4
   shadow_offset = (0.0000, 1.0000)
-resource ShaderMaterial#87d84ebf2dcd7b93
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#b652c021901f9672
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0430, 0.0500, 0.0660, 0.9600)
   shader_parameter/accent_color: Color = Color rgba(0.9400, 0.4600, 0.3200, 1.0000)
   shader_parameter/desaturate: Float = Float 0.7200
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (160.0000, 226.0000)
@@ -4166,7 +4206,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#87d84ebf2dcd7b93
+  material = ShaderMaterial#b652c021901f9672
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4208,14 +4248,18 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 32 at frame 33: card_hardlight_pylon, no Energy left
-resource ShaderMaterial#0c092909456849c3
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#12998d88b2599e2e
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0430, 0.0500, 0.0660, 0.9600)
   shader_parameter/accent_color: Color = Color rgba(0.3950, 0.6550, 0.5450, 1.0000)
   shader_parameter/desaturate: Float = Float 0.7200
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (158.0000, 2.0000)
@@ -4252,7 +4296,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#0c092909456849c3
+  material = ShaderMaterial#12998d88b2599e2e
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4368,7 +4412,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#737d033b9ad80d02
+  material = ShaderMaterial#0fa85a54a940cb3b
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4516,7 +4560,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#f8e48a3a595ad015
+  material = ShaderMaterial#76f0167fc1e5f973
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4645,7 +4689,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#1888461afe12dbc1
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4774,7 +4818,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#36724090b8e8a7ea
+  material = ShaderMaterial#39666b455e2df778
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4837,14 +4881,18 @@ resource StyleBoxFlat#afd5a445b7580de6
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 12
   shadow_offset = (0.0000, 3.0000)
-resource ShaderMaterial#9de0680691b53888
-  shader = Shader#b3c50808d29438bd
+resource ShaderMaterial#2ee429bad2dbf6a5
+  shader = Shader#034ec07f8c19c6d1
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
   shader_parameter/accent_color: Color = Color rgba(0.9400, 0.4600, 0.3200, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (160.0000, 226.0000)
@@ -4861,7 +4909,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#9de0680691b53888
+  material = ShaderMaterial#2ee429bad2dbf6a5
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4869,10 +4917,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 39 at frame 40: right-clicked: pressed
--- checkpoint 40 at frame 41: #7dc34bd1292ca57d over 25 blocks
+-- checkpoint 40 at frame 41: #e8d6836c2d8990f0 over 25 blocks
 event CardSelected(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0)
 == checkpoint 41 at frame 42: clicked: pressed
--- checkpoint 42 at frame 43: #7dc34bd1292ca57d over 25 blocks
+-- checkpoint 42 at frame 43: #e8d6836c2d8990f0 over 25 blocks
 == checkpoint 43 at frame 44: selected by its owner while hovered
 resource StyleBoxFlat#44ba342030667088
   content_margin_left = 1.0000
@@ -4929,7 +4977,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#36724090b8e8a7ea
+  material = ShaderMaterial#39666b455e2df778
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4953,7 +5001,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#9de0680691b53888
+  material = ShaderMaterial#2ee429bad2dbf6a5
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2

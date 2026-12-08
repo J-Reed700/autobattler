@@ -85,7 +85,7 @@ public sealed record MetaProfile
     /// Restores a saved profile, refusing one that recording runs and dressing commanders can't produce or that refers to
     /// commanders, relics, cards, or cosmetics <paramref name="content"/> doesn't define.
     /// </summary>
-    /// <exception cref="UnreachableStateException">The profile breaks one of the rules in <see cref="MetaProfileRules"/>.</exception>
+    /// <exception cref="UnreachableStateException">The profile breaks one of the rules in <see cref="MetaProfileRules"/> or <see cref="MetaProfileContentRules"/>.</exception>
     /// <exception cref="UnknownContentException">The profile refers to content <paramref name="content"/> doesn't define.</exception>
     public static MetaProfile Restore(
         CareerProgress career,
@@ -112,8 +112,9 @@ public sealed record MetaProfile
                 static byCommander => byCommander.Key,
                 static byCommander => (IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>)byCommander.Value.ToImmutableDictionary());
 
-        MetaProfileRules.Check(normalizedCareer, immutableRuns, immutableUnlocked, immutableEquipped, content);
+        MetaProfileRules.Check(normalizedCareer, immutableRuns, immutableUnlocked, immutableEquipped);
         MetaProfileContentReferences.Check(normalizedCareer, immutableRuns, immutableUnlocked, immutableEquipped, content);
+        MetaProfileContentRules.Check(immutableRuns, immutableUnlocked, immutableEquipped, content);
         return new MetaProfile(normalizedCareer, immutableRuns, immutableUnlocked, immutableEquipped);
     }
 
@@ -169,6 +170,24 @@ public sealed record MetaProfile
     public MetaProfile UnlockCosmetic(CosmeticDefId id) =>
         IsCosmeticUnlocked(id) ? this : this with { UnlockedCosmeticIds = [.. UnlockedCosmeticIds, id] };
 
+    /// <summary>Adds every cosmetic in <paramref name="ids"/> not yet owned; returns this profile when none is new.</summary>
+    public MetaProfile UnlockCosmetics(IEnumerable<CosmeticDefId> ids)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        HashSet<CosmeticDefId> owned = [.. UnlockedCosmeticIds];
+        List<CosmeticDefId>? added = null;
+        foreach (CosmeticDefId id in ids)
+        {
+            if (owned.Add(id))
+            {
+                added ??= [];
+                added.Add(id);
+            }
+        }
+
+        return added is null ? this : this with { UnlockedCosmeticIds = [.. UnlockedCosmeticIds, .. added] };
+    }
+
     /// <summary>
     /// Dresses the commander in the cosmetic, in the slot it is made for. Returns this profile when the commander wears it
     /// already.
@@ -194,25 +213,35 @@ public sealed record MetaProfile
             ? slots
             : ImmutableDictionary<CosmeticSlot, CosmeticDefId>.Empty;
 
-    public MetaProfile RecordRun(RunHistoryEntry entry)
+    /// <summary>
+    /// Records <paramref name="entry"/> and unlocks the prestige-mastery cosmetics it earns, which the recorded run keeps.
+    /// Returns this profile when the run is recorded already.
+    /// </summary>
+    /// <exception cref="ArgumentException"><paramref name="entry"/> already carries mastery unlocks, which only recording sets.</exception>
+    public MetaProfile RecordRun(RunHistoryEntry entry, IContentDefinitions catalog)
     {
         ArgumentNullException.ThrowIfNull(entry);
+        ArgumentNullException.ThrowIfNull(catalog);
+        if (entry.MasteryUnlocks.CosmeticIds.Length > 0)
+        {
+            throw new ArgumentException("A run that is not recorded yet cannot carry mastery unlocks.", nameof(entry));
+        }
+
         if (HasRecordedRun(entry.Identity.RunId))
         {
             return this;
         }
 
+        ImmutableArray<CosmeticDefId> earned = MetaCosmeticUnlocks.EarnedFromRun(entry, catalog, UnlockedCosmeticIds.ToHashSet());
+        RunHistoryEntry recorded = entry with { MasteryUnlocks = new RunMasteryUnlocks(earned) };
         var updatedCareer = new CareerProgress(
-            UpdateCommanderRecords(entry),
-            UpdateModeRecords(entry),
-            entry.Outcome.Victory ? Streaks.AfterVictory() : Streaks.AfterDefeat(),
-            CareerRecords.WithRun(entry));
+            UpdateCommanderRecords(recorded),
+            UpdateModeRecords(recorded),
+            recorded.Outcome.Victory ? Streaks.AfterVictory() : Streaks.AfterDefeat(),
+            CareerRecords.WithRun(recorded));
 
-        return new MetaProfile(
-            updatedCareer,
-            RetainRuns(entry),
-            [.. UnlockedCosmeticIds],
-            AsImmutableEquipped());
+        return new MetaProfile(updatedCareer, RetainRuns(recorded), [.. UnlockedCosmeticIds], AsImmutableEquipped())
+            .UnlockCosmetics(earned);
     }
 
     public bool Equals(MetaProfile? other) =>

@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.HandFan;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -19,6 +20,8 @@ public partial class CardHandView : Control
 
     private CardInstanceId? _selectedCardId;
     private CardInstanceId? _hoveredCardId;
+    private HeroCosmeticDefinition? _commanderFrame;
+    private ActiveCosmeticSetSnapshot? _activeSet;
 
     private readonly ArtLibrary _art;
 
@@ -75,9 +78,21 @@ public partial class CardHandView : Control
         RecalculateTargets();
     }
 
+    /// <summary>Updates Commander Frame and active set resonance styling applied to Heroic hand cards.</summary>
+    public void SetCommanderCosmetics(HeroCosmeticDefinition? frame, ActiveCosmeticSetSnapshot? activeSet)
+    {
+        _commanderFrame = frame;
+        _activeSet = activeSet;
+        foreach (HandFanSlot slot in _orderedSlots)
+        {
+            slot.Widget.SetCommanderCosmetics(frame, activeSet);
+        }
+    }
+
     private void AddSlot(CardInstanceId cardId)
     {
         var widget = new CardWidget(_art);
+        widget.SetCommanderCosmetics(_commanderFrame, _activeSet);
         widget.CardSelected += OnCardWidgetSelected;
         widget.CardHoverChanged += OnCardWidgetHoverChanged;
         AddChild(widget);

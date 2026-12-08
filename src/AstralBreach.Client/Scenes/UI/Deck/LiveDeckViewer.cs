@@ -1,38 +1,44 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Deck;
 
 /// <summary>
-/// The deck viewer's built scene: the drawer's header, navigation and armed module's bar, over the open tab's page. It
-/// shows what the viewer's state holds, and turns the player's picks into the state's tab, filter and armed module,
-/// and into the viewer's signals.
+/// The deck viewer's built scene: the drawer's header, navigation and armed module's bar, over the open tab's page and
+/// optional side-by-side 3D/2D Wardrobe preview.
 /// </summary>
 internal sealed class LiveDeckViewer
 {
     private readonly ArtLibrary _art;
+    private readonly Control _overlay;
     private readonly DeckViewerState _state;
     private readonly DeckViewerSignals _signals;
     private readonly DeckViewerHeader _header;
     private readonly DeckNavigation _navigation;
     private readonly ArmedModuleBar _armed;
+    private readonly HBoxContainer _bodyRow;
     private readonly VBoxContainer _pageHost;
+    private HeroWardrobePreview? _wardrobePreview;
 
     /// <summary>Builds the viewer's scene into <paramref name="overlay"/>, showing nothing yet.</summary>
     public LiveDeckViewer(ArtLibrary art, Control overlay, DeckViewerState state, DeckViewerSignals signals)
     {
-        _art = art;
+        ArgumentNullException.ThrowIfNull(art);
         ArgumentNullException.ThrowIfNull(overlay);
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(signals);
+        _art = art;
+        _overlay = overlay;
         _state = state;
         _signals = signals;
         VBoxContainer column = DeckViewerFrame.Build(overlay);
         _header = new DeckViewerHeader(column, signals.Close);
         _navigation = new DeckNavigation(column, SelectTab, SelectFilter);
         _armed = new ArmedModuleBar(column, Disarm);
-        _pageHost = DeckViewerFrame.AddPageHost(column);
+        (_bodyRow, _pageHost) = DeckViewerFrame.AddPageHost(column);
     }
 
     /// <summary>Shows what the state holds, on its open tab.</summary>
@@ -43,6 +49,7 @@ internal sealed class LiveDeckViewer
         _navigation.Show(viewer.Tabs, viewer.Filters);
         _armed.Show(viewer.ArmedReadout);
 
+        SyncWardrobePreview();
         NodeChildren.Clear(_pageHost);
         switch (_state.Tab)
         {
@@ -56,14 +63,68 @@ internal sealed class LiveDeckViewer
                 RelicsPage.Build(_art, _pageHost, RelicsPageMapper.Map(_state.Source.Run.Inventory.Relics));
                 break;
             case ManifestTab.Wardrobe:
-                WardrobePage.Build(_pageHost, WardrobePageMapper.Map(_state.Source), _signals.DressCommander);
+                WardrobePage.Build(_pageHost, WardrobePageMapper.Map(_state.Source, _state.IsCosmeticNew), _signals.DressCommander, OnWardrobeHover);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(_state.Tab), _state.Tab, "Unsupported manifest tab.");
         }
     }
 
-    // A tab or filter picked before the viewer has been shown anything is kept for when it is.
+    /// <summary>Updates the 3D Wardrobe preview active state when the overlay opens or closes.</summary>
+    public void SetPreviewActive(bool active)
+    {
+        if (!active)
+        {
+            _wardrobePreview?.ClearTryOn();
+        }
+
+        _wardrobePreview?.SetActive(active && _state.Tab == ManifestTab.Wardrobe);
+    }
+
+    private void SyncWardrobePreview()
+    {
+        bool onWardrobe = _state.Tab == ManifestTab.Wardrobe;
+        if (!onWardrobe)
+        {
+            if (_wardrobePreview is not null)
+            {
+                _wardrobePreview.Visible = false;
+                _wardrobePreview.ClearTryOn();
+                _wardrobePreview.SetActive(false);
+            }
+
+            return;
+        }
+
+        DeckViewerSource source = _state.Source;
+        CommanderDefinition commander = source.Run.Commander.Definition;
+        if (_wardrobePreview is null)
+        {
+            _wardrobePreview = new HeroWardrobePreview(_art, source.Catalog) { Name = "WardrobePreview" };
+            _bodyRow.AddChild(_wardrobePreview);
+            _bodyRow.MoveChild(_wardrobePreview, 0);
+        }
+
+        _wardrobePreview.Visible = true;
+        _wardrobePreview.ShowCommander(
+            commander,
+            CommanderCosmeticLook.From(source.Cosmetics, commander.Id, source.Catalog));
+        _wardrobePreview.SetActive(_overlay.Visible);
+    }
+
+    private void OnWardrobeHover(CosmeticDefId id, bool entered)
+    {
+        if (entered && _state.HasSource)
+        {
+            DeckViewerSource source = _state.Source;
+            _wardrobePreview?.TryOn(source.Catalog.GetCosmetic(id), source.Cosmetics.IsUnlocked(id));
+        }
+        else
+        {
+            _wardrobePreview?.ClearTryOn();
+        }
+    }
+
     private void SelectTab(ManifestTab tab)
     {
         if (_state.Tab == tab)

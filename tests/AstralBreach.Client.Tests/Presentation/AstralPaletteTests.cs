@@ -38,18 +38,9 @@ public sealed class AstralPaletteTests
     }
 
     [Fact]
-    public void EachCosmeticRarityHasItsOwnColor()
-    {
-        Assert.Equal(AstralPalette.PlayerAccent, AstralUiKit.ForCosmeticRarity(CosmeticRarity.Uncommon));
-        Assert.Equal(AstralPalette.EclipseViolet, AstralUiKit.ForCosmeticRarity(CosmeticRarity.Rare));
-        Assert.Equal(AstralPalette.TierApexGold, AstralUiKit.ForCosmeticRarity(CosmeticRarity.Mythic));
-    }
-
-    [Fact]
     public void ARarityOfNoKindIsRefused()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => AstralUiKit.ForItemRarity((ItemRarity)99));
         Assert.Throws<ArgumentOutOfRangeException>(() => AstralUiKit.ForCardRarity((CardRarity)99));
-        Assert.Throws<ArgumentOutOfRangeException>(() => AstralUiKit.ForCosmeticRarity((CosmeticRarity)99));
     }
 }

@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Title;
@@ -7,4 +8,10 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 /// <param name="FactionTag">The commander's faction, which colors the card and names the faction above the name.</param>
 /// <param name="Name">The commander's name.</param>
 /// <param name="Title">The title under the commander's name.</param>
-internal sealed record CommanderIdentityModel(UnitDefId Unit, string FactionTag, string Name, string Title);
+/// <param name="Cosmetics">The commander's equipped cosmetics for portrait framing.</param>
+internal sealed record CommanderIdentityModel(
+    UnitDefId Unit,
+    string FactionTag,
+    string Name,
+    string Title,
+    CommanderCosmeticLook Cosmetics);

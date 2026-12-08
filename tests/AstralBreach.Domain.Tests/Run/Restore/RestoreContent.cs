@@ -2,6 +2,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Domain.Tests.Run.Restore;
 
@@ -79,8 +80,9 @@ internal static class RestoreContent
 
     public static IReadOnlyList<HeroCosmeticDefinition> Cosmetics { get; } =
     [
-        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop"),
-        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop")
+        TestCosmetics.InStyle("cos_crown", CosmeticStyle.HaloTorus).Named("Crown").OfRarity(CosmeticRarity.Uncommon),
+        TestCosmetics.InStyle("cos_aura", CosmeticStyle.CoronaRings).Named("Aura").OfRarity(CosmeticRarity.Mythic)
+            .InSet(CosmeticSetId.EclipseSolstice).UnlockedBy(new BattleTrophyUnlock(TrophyTier.ActBoss))
     ];
 
     /// <summary>A skirmish pair, an elite and a boss for each act, as the generator draws them.</summary>

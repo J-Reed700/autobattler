@@ -852,7 +852,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_solar_corona"
+      run.pendingReward.cosmeticReward=null
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_executioners_edge"
       run.pendingReward.relicClaimed=false
@@ -1050,7 +1050,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_solar_corona"
+      run.pendingReward.cosmeticReward="cos_aura_stasis_facets"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_bulwark_exoskeleton"
       run.pendingReward.relicClaimed=false
@@ -1155,11 +1155,11 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
+      run.pendingActTransition.cosmeticReward="cos_frame_hazard_crimson"
       run.pendingActTransition.hpRestored=24
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
-      run.pendingActTransition.relicChoices=["singularity_prism","nanite_hive","astral_chronometer"]
+      run.pendingActTransition.relicChoices=["astral_chronometer","sovereign_uplink","singularity_prism"]
       run.pendingActTransition.salvageAwarded=120
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -1764,7 +1764,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_mantle_hardlight_pinions"
+      run.pendingReward.cosmeticReward="cos_frame_slag_gold"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_dual_phase_prism"
       run.pendingReward.relicClaimed=false
@@ -1893,7 +1893,7 @@
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
-      run.pendingActTransition.relicChoices=["astral_chronometer","apex_kill_reactor","sovereign_uplink"]
+      run.pendingActTransition.relicChoices=["astral_chronometer","nanite_hive","void_capacitor_core"]
       run.pendingActTransition.salvageAwarded=120
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -2374,7 +2374,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_crown_scrapyard_halo"
+      run.pendingReward.cosmeticReward=null
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_stasis_emitter"
       run.pendingReward.relicClaimed=false
@@ -2520,7 +2520,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_crown_void_glass_diadem"
+      run.pendingReward.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_stasis_emitter"
       run.pendingReward.relicClaimed=false
@@ -2587,11 +2587,11 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
+      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingActTransition.hpRestored=13
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
-      run.pendingActTransition.relicChoices=["crucible_heart","sovereign_uplink","void_capacitor_core"]
+      run.pendingActTransition.relicChoices=["void_capacitor_core","singularity_prism","astral_crown"]
       run.pendingActTransition.salvageAwarded=120
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -2999,7 +2999,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_crown_scrapyard_halo"
+      run.pendingReward.cosmeticReward=null
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_stasis_emitter"
       run.pendingReward.relicClaimed=false
@@ -3215,11 +3215,11 @@
       run.maxHp=86
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
+      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
-      run.pendingActTransition.relicChoices=["crucible_heart","sovereign_uplink","void_capacitor_core"]
+      run.pendingActTransition.relicChoices=["void_capacitor_core","singularity_prism","astral_crown"]
       run.pendingActTransition.salvageAwarded=120
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -3750,7 +3750,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_solar_corona"
+      run.pendingReward.cosmeticReward="cos_frame_chrono_jade"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_chrono_greaves"
       run.pendingReward.relicClaimed=false
@@ -3823,11 +3823,11 @@
       run.maxHp=80
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
+      run.pendingActTransition.cosmeticReward="cos_crown_scrapyard_halo"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
-      run.pendingActTransition.relicChoices=["singularity_prism","nanite_hive","sovereign_uplink"]
+      run.pendingActTransition.relicChoices=["void_capacitor_core","astral_reactor","astral_crown"]
       run.pendingActTransition.salvageAwarded=120
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -4008,7 +4008,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[1,1,1]
-      run.pendingReward.cosmeticReward="cos_frame_slag_gold"
+      run.pendingReward.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_apex_warhead"
       run.pendingReward.relicClaimed=false
@@ -4255,11 +4255,11 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
-      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
+      run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=3
-      run.pendingActTransition.relicChoices=["crucible_heart","apex_kill_reactor","void_capacitor_core"]
+      run.pendingActTransition.relicChoices=["sovereign_uplink","singularity_prism","astral_chronometer"]
       run.pendingActTransition.salvageAwarded=165
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -4268,10 +4268,10 @@
       ~battle=none
       -run.pendingActTransition
 0179 claim act relic aegis_aether_cell (not offered) -> RelicNotOffered
-0180 claim act relic void_capacitor_core -> None
-      run.pendingActTransition.claimedRelicId="void_capacitor_core"
-      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","void_capacitor_core"]
-0181 claim act relic void_capacitor_core again -> RelicAlreadyClaimed
+0180 claim act relic astral_chronometer -> None
+      run.pendingActTransition.claimedRelicId="astral_chronometer"
+      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","astral_chronometer"]
+0181 claim act relic astral_chronometer again -> RelicAlreadyClaimed
 0182 extract victory (not allowed) -> ExtractionNotAllowed
 0183 next act -> None
       map=#D7E6544BBDA5A0A6
@@ -4317,7 +4317,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0201 battle Victory tick=370 pulses=4 cmdHp=167 alive=P4/E0 hash=A4F86578F0B8D014 pulseHashes=1830B0F4EB9B19BC -> None
+0201 battle Victory tick=370 pulses=4 cmdHp=167 alive=P4/E0 hash=2E5BF7263B796038 pulseHashes=7F13B20A73E03704 -> None
       run.battlesWon=11
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_forge_starforged_crest","card_arm_blood_reactor","card_forge_starlight_beacon"]
@@ -4358,7 +4358,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0206 battle Victory tick=268 pulses=3 cmdHp=115 alive=P7/E0 hash=F920C0BB208AB044 pulseHashes=B1AB8B60DAF7D358 -> None
+0206 battle Victory tick=268 pulses=3 cmdHp=115 alive=P7/E0 hash=3D9F8F5DA78BF9A8 pulseHashes=3FCDCB5E4BA45B0E -> None
       run.battlesWon=12
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_forge_crucible_engineer","card_aug_tactical_uplink","card_scavengers_mark"]
@@ -4438,12 +4438,12 @@
 0219 remove card 9999 for 60 -> RunCardNotFound
 0220 buy relic #0 for 142 -> None
       run.activeShop.relics[0]={"offerIndex":0,"relicDefId":"execution_dynamo","price":142,"isPurchased":true}
-      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","void_capacitor_core","execution_dynamo"]
+      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","astral_chronometer","execution_dynamo"]
       run.salvage=804
 0221 buy relic #0 again -> OfferAlreadyPurchased
 0222 buy relic #1 for 172 -> None
       run.activeShop.relics[1]={"offerIndex":1,"relicDefId":"astral_forge_cell","price":172,"isPurchased":true}
-      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","void_capacitor_core","execution_dynamo","astral_forge_cell"]
+      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","astral_chronometer","execution_dynamo","astral_forge_cell"]
       run.salvage=632
 0223 reroll for 25 -> None
       run.activeShop.cards[0]={"offerIndex":0,"cardDefId":"card_neutral_siege_ballista","price":104,"isPurchased":false,"isExotic":false,"upgradeLevel":1,"startingTier":1}
@@ -4519,7 +4519,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,10,14]
       ~battle=active
-0230 battle Victory tick=487 pulses=5 cmdHp=115 alive=P5/E0 hash=45D0A8872F29FD1E pulseHashes=C08A535D2E42918A -> None
+0230 battle Victory tick=487 pulses=5 cmdHp=115 alive=P5/E0 hash=D2A6078C1796022A pulseHashes=6F9E40583651C7B6 -> None
       run.battlesWon=13
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_arm_siphon_blade","card_forge_molten_quench","card_neutral_aug_drill_banner"]
@@ -4573,7 +4573,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,10,14,18]
       ~battle=active
-0240 battle Victory tick=206 pulses=3 cmdHp=115 alive=P5/E0 hash=CB10A5E6E31FEE57 pulseHashes=FFAC71B1FA212CD3 -> None
+0240 battle Victory tick=206 pulses=3 cmdHp=115 alive=P5/E0 hash=B7A2619E9FEBB00B pulseHashes=748AD124E3BD3C3A -> None
       run.battlesWon=14
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_neutral_aug_apex_signet","card_neutral_field_chevron","card_celestial_hoard"]
@@ -4657,7 +4657,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0254 battle Victory tick=461 pulses=5 cmdHp=115 alive=P5/E0 hash=1A5595C93E1FAC46 pulseHashes=A68F71266FEC2035 -> None
+0254 battle Victory tick=461 pulses=5 cmdHp=115 alive=P5/E0 hash=C617FD3240A19396 pulseHashes=27F73F29677FEAC6 -> None
       run.battlesWon=15
       run.elitesDefeated=4
       run.pendingReward.allowBothMajorSpoils=true
@@ -4665,7 +4665,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,2,1]
       run.pendingReward.cardUpgradeLevels=[0,1,0]
-      run.pendingReward.cosmeticReward="cos_mantle_starforged_pauldrons"
+      run.pendingReward.cosmeticReward="cos_crown_void_glass_diadem"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_omni_stabilizer"
       run.pendingReward.relicClaimed=false
@@ -4687,7 +4687,7 @@
 0257 claim card card_neutral_void_ronin again -> CardAlreadyClaimed
 0258 claim relic reinforced_command_seal -> None
       run.pendingReward.relicClaimed=true
-      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","void_capacitor_core","execution_dynamo","astral_forge_cell","reinforced_command_seal"]
+      run.relics=["starlight_anvil","molten_tongs","chrono_prism","tactical_uplink","astral_chronometer","execution_dynamo","astral_forge_cell","reinforced_command_seal"]
 0259 claim relic again -> RelicAlreadyClaimed
 0260 claim item item_omni_stabilizer -> None
       run.itemStash=["item_omni_stabilizer"]
@@ -4745,7 +4745,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0270 battle Victory tick=425 pulses=5 cmdHp=115 alive=P5/E0 hash=538D2AAF2C70BE93 pulseHashes=A004D3EFA9D20A1C -> None
+0270 battle Victory tick=425 pulses=5 cmdHp=115 alive=P5/E0 hash=B0A2072BCC3FBE17 pulseHashes=5962936B2A8161EA -> None
       run.battlesWon=16
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_arm_solar_aura_core","card_forge_arm_forge_beacon_core","card_neutral_scrap_brawler"]
@@ -4816,17 +4816,17 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,10,14,18,21,25,29,32,36,38,41]
       ~battle=active
-0287 battle Victory tick=416 pulses=5 cmdHp=115 alive=P6/E6 hash=165DAAEDD6D3DF82 pulseHashes=28B12C34808576BD -> None
+0287 battle Victory tick=416 pulses=5 cmdHp=115 alive=P6/E6 hash=3A7B991C2139C5C6 pulseHashes=478EF1EECB0E04A0 -> None
       run.battlesWon=17
       run.currentHp=100
       run.maxHp=100
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
-      run.pendingActTransition.cosmeticReward="cos_aura_solar_corona"
+      run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=4
-      run.pendingActTransition.relicChoices=["apex_kill_reactor","astral_chronometer","singularity_prism"]
+      run.pendingActTransition.relicChoices=["sovereign_uplink","astral_crown","crucible_heart"]
       run.pendingActTransition.salvageAwarded=210
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -4842,11 +4842,11 @@
       ~end.hp=100/100
       ~end.lastEvent=none
       ~end.phase=Victory
-      ~end.relics=starlight_anvil molten_tongs chrono_prism tactical_uplink void_capacitor_core execution_dynamo astral_forge_cell reinforced_command_seal
+      ~end.relics=starlight_anvil molten_tongs chrono_prism tactical_uplink astral_chronometer execution_dynamo astral_forge_cell reinforced_command_seal
       ~end.salvage=1368
       ~end.stash=
       ~end.won=17 elites 4
-      ~victoryCosmetic=cos_aura_solar_corona
+      ~victoryCosmetic=cos_mantle_hardlight_pinions
 0290 travel 41 -> WrongPhase
 0291 complete battle -> NoActiveBattle
 0292 claim card card_abyssal_bloom -> NoPendingReward
@@ -8121,7 +8121,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_mantle_abyssal_spines"
+      run.pendingReward.cosmeticReward=null
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_dual_phase_prism"
       run.pendingReward.relicClaimed=false
@@ -8373,11 +8373,11 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_frame_hazard_crimson"
+      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
-      run.pendingActTransition.relicChoices=["astral_chronometer","void_capacitor_core","astral_reactor"]
+      run.pendingActTransition.relicChoices=["nanite_hive","singularity_prism","astral_reactor"]
       run.pendingActTransition.salvageAwarded=120
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -9108,7 +9108,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_frame_prismatic_prism"
+      run.pendingReward.cosmeticReward="cos_crown_void_glass_diadem"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_blight_reactor"
       run.pendingReward.relicClaimed=false
@@ -9289,11 +9289,11 @@
       run.maxHp=88
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_aura_spore_orbit"
+      run.pendingActTransition.cosmeticReward="cos_crown_lunar_horns"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
-      run.pendingActTransition.relicChoices=["apex_kill_reactor","void_capacitor_core","astral_crown"]
+      run.pendingActTransition.relicChoices=["crucible_heart","astral_chronometer","nanite_hive"]
       run.pendingActTransition.salvageAwarded=120
       run.phase="actTransition"
       run.rarePityOffset=-5
@@ -9595,7 +9595,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_frame_chrono_jade"
+      run.pendingReward.cosmeticReward="cos_aura_hex_shards"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_apex_warhead"
       run.pendingReward.relicClaimed=false
@@ -9684,7 +9684,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_frame_eclipse_silver"
+      run.pendingReward.cosmeticReward=null
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_omni_stabilizer"
       run.pendingReward.relicClaimed=false
@@ -9877,7 +9877,7 @@
       run.maxHp=82
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_crown_singularity_ring"
+      run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -10185,7 +10185,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_plasma_cinders"
+      run.pendingReward.cosmeticReward=null
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_omni_stabilizer"
       run.pendingReward.relicClaimed=false
@@ -10525,7 +10525,7 @@
       run.maxHp=92
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
-      run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
+      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=3

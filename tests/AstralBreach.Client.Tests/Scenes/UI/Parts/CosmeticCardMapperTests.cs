@@ -13,22 +13,25 @@ public sealed class CosmeticCardMapperTests
     private readonly HeroCosmeticDefinition _halo = ShippedContent.Catalog.GetCosmetic(Halo);
 
     [Fact]
-    public void ACardIsTitledWithItsNameAndRarityOnTheSeparatorEveryBadgeLineUses()
+    public void ACardIsTitledWithItsNameAndRarityAndNamedWithItsSet()
     {
-        Assert.Equal($"{_halo.Name} · UNCOMMON", CosmeticCardMapper.For(_halo, WardrobeWear.Owned).Title);
+        CosmeticCardModel card = CosmeticCardMapper.For(_halo, WardrobeWear.Owned, isNew: false);
+
+        Assert.Equal($"{_halo.Name} · UNCOMMON", card.Copy.Title);
+        Assert.Equal("MACH VANGUARD", card.Copy.SetLabel);
     }
 
     [Fact]
     public void AnUnlockedCardDescribesTheCosmeticAndALockedOneSaysWhereItDrops()
     {
-        Assert.Equal(_halo.Description, CosmeticCardMapper.For(_halo, WardrobeWear.Worn).Description);
-        Assert.Equal($"LOCKED — {_halo.SourceHint}", CosmeticCardMapper.For(_halo, WardrobeWear.Locked).Description);
+        Assert.Equal(_halo.Description, CosmeticCardMapper.For(_halo, WardrobeWear.Worn, isNew: false).Copy.Description);
+        Assert.Equal("LOCKED — Elite & Boss Trophy", CosmeticCardMapper.For(_halo, WardrobeWear.Locked, isNew: false).Copy.Description);
     }
 
     [Fact]
     public void AWornCardsButtonEmptiesTheSlotAndAnOwnedOnesDressesIt()
     {
-        Assert.Null(CosmeticCardMapper.For(_halo, WardrobeWear.Worn).Request);
-        Assert.Equal(Halo, CosmeticCardMapper.For(_halo, WardrobeWear.Owned).Request);
+        Assert.Null(CosmeticCardMapper.For(_halo, WardrobeWear.Worn, isNew: false).Request);
+        Assert.Equal(Halo, CosmeticCardMapper.For(_halo, WardrobeWear.Owned, isNew: false).Request);
     }
 }

@@ -1,3 +1,6 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Presentation;
@@ -78,6 +81,42 @@ public static class CardBannerBuilder
         mat.SetShaderParameter("accent_color", accentColor);
         mat.SetShaderParameter("fade_color", fadeColor);
         mat.SetShaderParameter("desaturate", brightness == BannerBrightness.Dimmed ? 0.72f : 0.0f);
+        mat.SetShaderParameter("foil_strength", 0.0f);
         rect.Material = mat;
+    }
+
+    /// <summary>
+    /// Tints the foil of the banner <paramref name="rect"/> by the worn <paramref name="frame"/>, or by the resonant
+    /// <paramref name="activeSet"/> when no frame is worn, and clears it when neither is. The rect's banner shader must
+    /// already be applied.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The rect has no banner shader.</exception>
+    public static void ApplyHeroicFoil(
+        TextureRect rect,
+        HeroCosmeticDefinition? frame,
+        ActiveCosmeticSetSnapshot? activeSet)
+    {
+        ArgumentNullException.ThrowIfNull(rect);
+        if (rect.Material is not ShaderMaterial mat)
+        {
+            throw new InvalidOperationException("The banner has no shader to carry a foil; apply the banner shader first.");
+        }
+
+        if (frame is null && activeSet is null)
+        {
+            mat.SetShaderParameter("foil_strength", 0.0f);
+            return;
+        }
+
+        if (frame is not null)
+        {
+            CosmeticStyles.RequireSlot(frame.Look.Style, CosmeticSlot.Frame);
+        }
+
+        Color primary = frame is not null ? CosmeticColor.Primary(frame) : CosmeticColor.ForSet(activeSet!.SetId);
+        Color secondary = frame is not null ? CosmeticColor.Secondary(frame) : primary.Lightened(0.28f);
+        mat.SetShaderParameter("foil_primary", primary);
+        mat.SetShaderParameter("foil_secondary", secondary);
+        mat.SetShaderParameter("foil_strength", CosmeticSheen.FoilStrength(CosmeticSheen.GradeOf(activeSet, frame)));
     }
 }

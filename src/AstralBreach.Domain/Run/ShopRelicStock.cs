@@ -1,19 +1,17 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
-/// The unowned relics the Void Market sells, leaning rare from act 2 on. A reroll replaces only the relics not yet
+/// The unowned relics the Void Market sells, leaning rarer once <see cref="RarerDrops"/> says so. A reroll replaces only the relics not yet
 /// bought, each in its own slot, with relics not offered just before when enough are left.
 /// </summary>
 internal static class ShopRelicStock
 {
     private const int OfferCount = 2;
-
-    /// <summary>From this act on, the shop leans to rare relics.</summary>
-    private const int RarerRelicsFromAct = 2;
 
     public static ImmutableArray<ShopRelicOffer> Stock(RunState state, RunContent content, DeterministicRng rng, ShopPricing pricing)
     {
@@ -68,7 +66,7 @@ internal static class ShopRelicStock
         return fresh;
     }
 
-    private static bool PreferRare(RunState state) => state.ActNumber >= RarerRelicsFromAct;
+    private static bool PreferRare(RunState state) => RarerDrops.LeanIn(state.ActNumber);
 
     private static ShopRelicOffer Offer(int offerIndex, RelicDefinition relic, DeterministicRng rng, ShopPricing pricing) =>
         new(offerIndex, relic.Id, pricing.Price(ShopPriceRanges.ForRelic(relic.Rarity).Roll(rng)), IsPurchased: false);

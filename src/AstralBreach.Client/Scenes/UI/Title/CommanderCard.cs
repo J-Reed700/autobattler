@@ -12,6 +12,7 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 internal sealed class CommanderCard
 {
     private readonly Color _factionColor;
+    private readonly CosmeticPortraitFrame _portrait;
     private readonly Button _selectButton;
 
     /// <summary>Builds the card, not yet lit either way, for <paramref name="card"/>; its button calls <paramref name="select"/>.</summary>
@@ -29,7 +30,7 @@ internal sealed class CommanderCard
         };
 
         VBoxContainer col = AddFrame(Panel, _factionColor);
-        AddTopRow(art, col, card, _factionColor);
+        _portrait = AddTopRow(art, col, card, _factionColor);
         AddDescription(col, card.Description);
         AddRelicTray(col, card.Relic);
         _selectButton = AddSelectButton(col, card.Id, select);
@@ -50,6 +51,9 @@ internal sealed class CommanderCard
         _selectButton.Text = CommanderCardMapper.SelectText(selected);
         AstralUiKit.ApplySegmentedState(_selectButton, selected, AstralPalette.AccentBrass);
     }
+
+    /// <summary>Updates the commander's framed portrait cosmetics.</summary>
+    public void ShowCosmetics(CommanderCosmeticLook cosmetics) => _portrait.ApplyCosmetics(cosmetics);
 
     private static VBoxContainer AddFrame(PanelContainer panel, Color factionColor)
     {
@@ -77,13 +81,13 @@ internal sealed class CommanderCard
         return col;
     }
 
-    private static void AddTopRow(ArtLibrary art, VBoxContainer col, CommanderCardModel card, Color factionColor)
+    private static CosmeticPortraitFrame AddTopRow(ArtLibrary art, VBoxContainer col, CommanderCardModel card, Color factionColor)
     {
         // Top row: Matte Dark Portrait + Studio Typography Meta
         var topRow = new HBoxContainer();
         topRow.AddThemeConstantOverride("separation", 10);
         col.AddChild(topRow);
-        AddPortrait(art, topRow, card.Identity);
+        CosmeticPortraitFrame portrait = AddPortrait(art, topRow, card.Identity);
 
         var headerInfo = new VBoxContainer
         {
@@ -95,30 +99,21 @@ internal sealed class CommanderCard
         AddFactionAndName(headerInfo, card.Identity, factionColor);
         AddCommanderTitle(headerInfo, card.Identity.Title);
         AddStatLine(headerInfo, card.Stats);
+        return portrait;
     }
 
-    private static void AddPortrait(ArtLibrary art, HBoxContainer topRow, CommanderIdentityModel identity)
+    private static CosmeticPortraitFrame AddPortrait(ArtLibrary art, HBoxContainer topRow, CommanderIdentityModel identity)
     {
-        var portraitFrame = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(76.0f, 76.0f),
-            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        portraitFrame.AddThemeStyleboxOverride(
-            "panel",
-            AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
-        topRow.AddChild(portraitFrame);
-        portraitFrame.AddChild(PortraitFace(art, identity));
+        var portrait = new CosmeticPortraitFrame(
+            76.0f,
+            AstralPalette.Hairline,
+            margin: 1.0f,
+            stretchMode: TextureRect.StretchModeEnum.KeepAspectCovered);
+        portrait.SetPortrait(art.GetUnitPortrait(identity.Unit));
+        portrait.ApplyCosmetics(identity.Cosmetics);
+        topRow.AddChild(portrait);
+        return portrait;
     }
-
-    private static TextureRect PortraitFace(ArtLibrary art, CommanderIdentityModel identity) => new()
-    {
-        Texture = art.GetUnitPortrait(identity.Unit),
-        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-        StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-        MouseFilter = Control.MouseFilterEnum.Ignore
-    };
 
     private static void AddFactionAndName(VBoxContainer headerInfo, CommanderIdentityModel identity, Color factionColor)
     {

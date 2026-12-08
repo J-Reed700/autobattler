@@ -34,6 +34,7 @@ internal sealed class ContentValidationRun
     private readonly RunPlayabilityChecks _playability;
     private readonly BossPhaseChecks _bossPhases;
     private readonly SpawnFootprintChecks _spawnFootprints;
+    private readonly CosmeticChecks _cosmetics;
 
     public ContentValidationRun(
         IContentCatalog catalog,
@@ -54,6 +55,7 @@ internal sealed class ContentValidationRun
         _playability = new RunPlayabilityChecks(_log, catalog);
         _bossPhases = new BossPhaseChecks(_log, _values, _effects);
         _spawnFootprints = new SpawnFootprintChecks(_log, catalog);
+        _cosmetics = new CosmeticChecks(_log, catalog);
     }
 
     /// <summary>The load's problems, then the checks on its catalog.</summary>
@@ -71,6 +73,7 @@ internal sealed class ContentValidationRun
         CheckAnomalyEvents();
         CheckDoctrines();
         CheckRelics();
+        CheckCosmetics();
         return _log.ToReport();
     }
 
@@ -297,6 +300,8 @@ internal sealed class ContentValidationRun
             }
         }
     }
+
+    private void CheckCosmetics() => _cosmetics.CheckAll();
 
     // Problems are reported in ID order so the report reads the same regardless of catalog insertion order.
     private static IEnumerable<T> Ordered<T>(IEnumerable<T> definitions, Func<T, string> idOf) =>

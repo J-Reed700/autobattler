@@ -58,13 +58,17 @@ internal sealed class HexSlabs
     private static Godot.Collections.Array MeshArrays() =>
         BeveledHexPrism.Arrays(BoardGeometry.SlabOuterRadius, BoardGeometry.SlabTopRadius, BoardGeometry.SlabHeight);
 
-    /// <summary>Lights each slab for <paramref name="highlighter"/>'s selection, the hovered hex (or full colossal footprint), and the breaches due.</summary>
-    public void Show(HexHighlighter highlighter, HexCoord? hovered, BattleSnapshot? snapshot)
+    /// <summary>
+    /// Lights each slab for <paramref name="highlighter"/>'s selection, the hovered hex (or the whole colossal footprint),
+    /// the breaches due, and the commander's consecration.
+    /// </summary>
+    public void Show(HexHighlighter highlighter, HexCoord? hovered, BattleSnapshot? snapshot, Color? commanderConsecrationColor)
     {
         UnitSnapshot? hoveredColossal = hovered.HasValue && snapshot is not null
             ? snapshot.Battlefield.UnitAt(hovered.Value) is { } u && UnitFootprints.IsMultiHex(u.Footprint) ? u : null
             : null;
         HashSet<HexCoord>? colossalHexes = CollectColossalHexes(snapshot);
+        HexCoord? commanderHex = snapshot?.CommanderUnit?.Position;
 
         foreach (HexTile tile in _tiles)
         {
@@ -72,7 +76,17 @@ internal sealed class HexSlabs
             bool isHovered = (hovered.HasValue && hovered.Value == tile.Coord)
                 || (hoveredColossal is not null && hoveredColossal.OccupiedHexes.Contains(tile.Coord));
             bool colossalOccupied = colossalHexes is not null && colossalHexes.Contains(tile.Coord);
-            tile.Show(HexTileLook.For(_space.Board, tile.Coord, highlighter.Classify(tile.Coord), isHovered, breachIncoming, colossalOccupied));
+            HexConsecration consecration = commanderConsecrationColor is { } color && commanderHex == tile.Coord
+                ? new HexConsecration(color, 1.0f)
+                : HexConsecration.None;
+            tile.Show(HexTileLook.For(
+                _space.Board,
+                tile.Coord,
+                highlighter.Classify(tile.Coord),
+                isHovered,
+                breachIncoming,
+                colossalOccupied,
+                consecration));
         }
     }
 
