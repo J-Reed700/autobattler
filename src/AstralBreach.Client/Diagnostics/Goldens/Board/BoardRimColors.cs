@@ -35,7 +35,7 @@ internal sealed class BoardRimColors
 
     public IEnumerable<GoldenCue> Play()
     {
-        var gallery = new BoardGallery(_stage.Snapshot);
+        var gallery = new BoardGallery(_stage.Session);
         _stage.Bind(gallery.With(FirstId, ByProfile()));
         yield return GoldenCue.Checkpoint("rim colors picked by class, faction, hero flag and traits");
         _stage.Bind(gallery.With(FirstNamedId, Named()));

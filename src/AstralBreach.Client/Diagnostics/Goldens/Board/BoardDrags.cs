@@ -80,7 +80,7 @@ internal sealed class BoardDrags
     private IEnumerable<GoldenCue> DriftedClick()
     {
         UnitSnapshot unit = _dragged();
-        HexCoord next = BoardHexes.First("hex beside the bulwark", hex => hex.DistanceTo(unit.Position) == 1);
+        HexCoord next = BoardHexes.FirstOn(_stage.Session.Board, "hex beside the bulwark", hex => hex.DistanceTo(unit.Position) == 1);
         (Vector2 press, Vector2 release) = AcrossTheEdge(unit.Position, next);
         Pointer.MoveTo(press);
         if (_stage.HoveredHex != unit.Position)
@@ -157,7 +157,7 @@ internal sealed class BoardDrags
     private IEnumerable<GoldenCue> Refused()
     {
         UnitSnapshot unit = _dragged();
-        HexCoord enemyHex = BoardHexes.EmptyIn(_stage.Snapshot, Faction.Enemy);
+        HexCoord enemyHex = BoardHexes.EmptyIn(_stage.Session, Faction.Enemy);
         Pointer.Press(Pointer.Over(unit.Position), MouseButton.Left);
         yield return GoldenCue.Wait(1);
         Pointer.Hover(enemyHex);
