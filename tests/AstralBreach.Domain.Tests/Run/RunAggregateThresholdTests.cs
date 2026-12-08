@@ -130,13 +130,17 @@ public sealed class RunAggregateThresholdTests
     }
 
     [Theory]
-    [InlineData(26UL, true)]
-    [InlineData(17UL, false)]
-    public void AnEliteDropsATrophyOnFourRollsInFive(ulong seed, bool drops)
+    [InlineData(2UL, SectorModifier.None, true)]
+    [InlineData(1UL, SectorModifier.None, false)]
+    [InlineData(4UL, SectorModifier.Overclocked, true)]
+    [InlineData(3UL, SectorModifier.Overclocked, false)]
+    public void AnEliteDropsATrophyAtItsTierOdds(ulong seed, SectorModifier modifier, bool drops)
     {
-        // Seed 26's trophy roll lands just under 0.80 and seed 17's just over.
+        // The trophy roll is the last draw of the reward, so each seed's roll is found by playing the reward out: seeds 2
+        // and 4 roll under their tier's odds and seeds 1 and 3 over. A shift in the reward's draws moves the rolls, and
+        // this fails; EliteTrophyRollTests pins the odds themselves.
         HeroCosmeticDefinition trophy = TestCosmetics.InStyle("cos_trophy", CosmeticStyle.HaloTorus);
-        ActMap map = MapOf(1, MapNodeType.Elite);
+        ActMap map = EdgeCaseRun.MapOf(1, MapNodeType.Elite, modifier);
         TestContent content = ContentFor(map, RarityPool) with { Cosmetics = new Dictionary<CosmeticDefId, HeroCosmeticDefinition> { [trophy.Id] = trophy } };
         RunAggregate run = Start(map, content, seed);
         Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));

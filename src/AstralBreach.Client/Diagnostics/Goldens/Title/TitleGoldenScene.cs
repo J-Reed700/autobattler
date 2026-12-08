@@ -17,9 +17,14 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Title;
 public sealed partial class TitleGoldenScene : Node
 {
     private GoldenSceneHost _host = null!;
+    private IContentCatalog _catalog = null!;
+    private TitleProfile _seasoned = null!;
 
+    // The seasoned profile plays several fights, which allocate more than one frame may, so it is made before the first frame.
     public override void _Ready()
     {
+        _catalog = GameContent.Load();
+        _seasoned = CollectionFence.RunBeforeFirstFrame(() => TitleProfile.Seasoned(_catalog));
         _host = new GoldenSceneHost(this, SetUp);
     }
 
@@ -27,18 +32,16 @@ public sealed partial class TitleGoldenScene : Node
 
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
-        IContentCatalog catalog = GameContent.Load();
-
         // Ahead of GameApp's stand-in in the tree: _UnhandledInput runs in reverse tree order, so the title sees each
         // event first and only what it leaves unhandled, such as Escape with nothing open, reaches the sentinel.
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);
         AddChild(sentinel);
         var title = new TitleScreen(new ArtLibrary()) { Name = "TitleScreen" };
-        var stage = new TitleStage(this, title, catalog);
+        var stage = new TitleStage(this, title, _catalog);
         Listen(title, stage, new GoldenEvents(recording));
         var scenario = new TitleScenario(
-            title, stage, new PointerSteps(new RoomPointer(GetViewport())), new KeyboardSteps(GetViewport()), catalog);
+            title, stage, new PointerSteps(new RoomPointer(GetViewport())), new KeyboardSteps(GetViewport()), _catalog, _seasoned);
         var dump = new NodeTreeDump();
         return new GoldenSceneRunner(recording, scenario.Play(), () => dump.Capture(this));
     }

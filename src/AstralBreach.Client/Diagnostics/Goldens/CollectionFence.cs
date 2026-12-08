@@ -24,6 +24,19 @@ internal sealed class CollectionFence
     private int _frame;
 
     /// <summary>
+    /// Runs <paramref name="work"/> before a scene's first frame, outside every fenced frame, so it may allocate as much
+    /// as it needs, then collects and lets every finalizer run, as <see cref="Stop"/> does, so the first frame starts
+    /// with none queued. The work must make no engine objects: only the frames' own collections are fenced from them.
+    /// </summary>
+    public static T RunBeforeFirstFrame<T>(Func<T> work)
+    {
+        T result = work();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        return result;
+    }
+
+    /// <summary>
     /// Ends the last frame's fence, collects once, and holds collections off until the next frame starts. Call it
     /// first thing in each frame.
     /// </summary>

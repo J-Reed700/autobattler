@@ -55887,23 +55887,23 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~ Scroll
   vertical_scroll_mode = 0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (418.0000, 22.0000)
-  minimum_size = (418.0000, 22.0000)
+  size = (430.0000, 22.0000)
+  minimum_size = (430.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
   theme_override_constants/separation = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~ PanelContainer visible
   position = (327.0000, 0.0000)
-  size = (91.0000, 22.0000)
-  minimum_size = (91.0000, 22.0000)
+  size = (103.0000, 22.0000)
+  minimum_size = (103.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[72] #d5c757e66d59b668
+  tooltip_text = text[113] #81ee2c75d51b32b3
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (89.0000, 20.0000)
-  minimum_size = (89.0000, 20.0000)
+  size = (101.0000, 20.0000)
+  minimum_size = (101.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 0
@@ -55919,8 +55919,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~/[0]~/[1]~ MarginContainer visible
   position = (2.0000, 0.0000)
-  size = (87.0000, 20.0000)
-  minimum_size = (87.0000, 20.0000)
+  size = (99.0000, 20.0000)
+  minimum_size = (99.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -55929,13 +55929,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_constants/margin_bottom = 3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~/[0]~/[1]~/[0]~ Label visible
   position = (7.0000, 3.0000)
-  size = (72.0000, 14.0000)
-  minimum_size = (72.0000, 14.0000)
+  size = (84.0000, 14.0000)
+  minimum_size = (84.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "Astral Crown"
+  text = "Crucible Heart"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 838.0000)
@@ -61667,13 +61667,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~ Scroll
   vertical_scroll_mode = 0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (751.0000, 22.0000)
-  minimum_size = (751.0000, 22.0000)
+  size = (763.0000, 22.0000)
+  minimum_size = (763.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
   theme_override_constants/separation = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[4]~ PanelContainer visible
-  position = (424.0000, 0.0000)
+  position = (436.0000, 0.0000)
   size = (91.0000, 22.0000)
   minimum_size = (91.0000, 22.0000)
   layout_mode = 2
@@ -61717,7 +61717,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "Forge Hammer"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[5]~ PanelContainer visible
-  position = (521.0000, 0.0000)
+  position = (533.0000, 0.0000)
   size = (103.0000, 22.0000)
   minimum_size = (103.0000, 22.0000)
   layout_mode = 2
@@ -61761,7 +61761,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "Prismatic Lens"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[6]~ PanelContainer visible
-  position = (630.0000, 0.0000)
+  position = (642.0000, 0.0000)
   size = (121.0000, 22.0000)
   minimum_size = (121.0000, 22.0000)
   layout_mode = 2
@@ -64908,23 +64908,23 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~ Scroll
   vertical_scroll_mode = 0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (878.0000, 22.0000)
-  minimum_size = (878.0000, 22.0000)
+  size = (872.0000, 22.0000)
+  minimum_size = (872.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
   theme_override_constants/separation = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~ PanelContainer visible
-  position = (757.0000, 0.0000)
-  size = (121.0000, 22.0000)
-  minimum_size = (121.0000, 22.0000)
+  position = (769.0000, 0.0000)
+  size = (103.0000, 22.0000)
+  minimum_size = (103.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[175] #f084bc985d35c3b6
+  tooltip_text = text[73] #b8c253ded53d3a75
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (119.0000, 20.0000)
-  minimum_size = (119.0000, 20.0000)
+  size = (101.0000, 20.0000)
+  minimum_size = (101.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 0
@@ -64940,8 +64940,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (2.0000, 0.0000)
-  size = (117.0000, 20.0000)
-  minimum_size = (117.0000, 20.0000)
+  size = (99.0000, 20.0000)
+  minimum_size = (99.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -64950,13 +64950,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_constants/margin_bottom = 3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~/[0]~/[1]~/[0]~ Label visible
   position = (7.0000, 3.0000)
-  size = (102.0000, 14.0000)
-  minimum_size = (102.0000, 14.0000)
+  size = (84.0000, 14.0000)
+  minimum_size = (84.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "Singularity Prism"
+  text = "Astral Reactor"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 838.0000)
@@ -74643,7 +74643,7 @@ draws of StarChartLanesCanvas, call 1305: arc (146.8243, 596.7614) radius=35.002
 draws of StarChartLanesCanvas, call 1306: arc (964.7489, 86.0000) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartLanesCanvas, call 1307: arc (943.5324, 323.8639) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 47 draws, the latest with 0 calls
--- checkpoint 111 at frame 112: #d68881691dc21ea9 over 1754 blocks
+-- checkpoint 111 at frame 112: #701e2b9c9692279d over 1754 blocks
 event SaveAndReturnToTitleRequested()
 == checkpoint 112 at frame 113: the menu: the run saved, and the title hides the map
 node /ActMapGolden/[1]Main/[0]ActMapScreen Control (ActMapScreen) hidden
@@ -75399,8 +75399,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (878.0000, 22.0000)
-  minimum_size = (878.0000, 22.0000)
+  size = (872.0000, 22.0000)
+  minimum_size = (872.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
   theme_override_constants/separation = 6
@@ -75528,23 +75528,23 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   text = "Aegis Aether-Cell"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~ PanelContainer visible
   position = (327.0000, 0.0000)
-  size = (91.0000, 22.0000)
-  minimum_size = (91.0000, 22.0000)
+  size = (103.0000, 22.0000)
+  minimum_size = (103.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[72] #d5c757e66d59b668
+  tooltip_text = text[113] #81ee2c75d51b32b3
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (89.0000, 20.0000)
-  minimum_size = (89.0000, 20.0000)
+  size = (101.0000, 20.0000)
+  minimum_size = (101.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~/[0]~/[1]~ MarginContainer visible
   position = (2.0000, 0.0000)
-  size = (87.0000, 20.0000)
-  minimum_size = (87.0000, 20.0000)
+  size = (99.0000, 20.0000)
+  minimum_size = (99.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -75553,15 +75553,15 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_constants/margin_bottom = 3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[3]~/[0]~/[1]~/[0]~ Label visible
   position = (7.0000, 3.0000)
-  size = (72.0000, 14.0000)
-  minimum_size = (72.0000, 14.0000)
+  size = (84.0000, 14.0000)
+  minimum_size = (84.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "Astral Crown"
+  text = "Crucible Heart"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[4]~ PanelContainer visible
-  position = (424.0000, 0.0000)
+  position = (436.0000, 0.0000)
   size = (91.0000, 22.0000)
   minimum_size = (91.0000, 22.0000)
   layout_mode = 2
@@ -75605,7 +75605,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "Forge Hammer"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[5]~ PanelContainer visible
-  position = (521.0000, 0.0000)
+  position = (533.0000, 0.0000)
   size = (103.0000, 22.0000)
   minimum_size = (103.0000, 22.0000)
   layout_mode = 2
@@ -75649,7 +75649,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "Prismatic Lens"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[6]~ PanelContainer visible
-  position = (630.0000, 0.0000)
+  position = (642.0000, 0.0000)
   size = (121.0000, 22.0000)
   minimum_size = (121.0000, 22.0000)
   layout_mode = 2
@@ -75693,17 +75693,17 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "Salvager's Ledger"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~ PanelContainer visible
-  position = (757.0000, 0.0000)
-  size = (121.0000, 22.0000)
-  minimum_size = (121.0000, 22.0000)
+  position = (769.0000, 0.0000)
+  size = (103.0000, 22.0000)
+  minimum_size = (103.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[175] #f084bc985d35c3b6
+  tooltip_text = text[73] #b8c253ded53d3a75
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (119.0000, 20.0000)
-  minimum_size = (119.0000, 20.0000)
+  size = (101.0000, 20.0000)
+  minimum_size = (101.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 0
@@ -75719,8 +75719,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (2.0000, 0.0000)
-  size = (117.0000, 20.0000)
-  minimum_size = (117.0000, 20.0000)
+  size = (99.0000, 20.0000)
+  minimum_size = (99.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -75729,13 +75729,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   theme_override_constants/margin_bottom = 3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[7]~/[0]~/[1]~/[0]~ Label visible
   position = (7.0000, 3.0000)
-  size = (102.0000, 14.0000)
-  minimum_size = (102.0000, 14.0000)
+  size = (84.0000, 14.0000)
+  minimum_size = (84.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "Singularity Prism"
+  text = "Astral Reactor"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChartCommanderPin) visible
   position = (73.8243, 344.3735)
   size = (42.0000, 56.0000)

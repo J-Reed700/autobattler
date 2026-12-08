@@ -48,19 +48,22 @@ internal sealed class TitleScenario
     private readonly PointerSteps _steps;
     private readonly KeyboardSteps _keyboard;
     private readonly IContentCatalog _catalog;
+    private readonly TitleProfile _seasoned;
 
-    public TitleScenario(TitleScreen title, TitleStage stage, PointerSteps steps, KeyboardSteps keyboard, IContentCatalog catalog)
+    public TitleScenario(TitleScreen title, TitleStage stage, PointerSteps steps, KeyboardSteps keyboard, IContentCatalog catalog, TitleProfile seasoned)
     {
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(stage);
         ArgumentNullException.ThrowIfNull(steps);
         ArgumentNullException.ThrowIfNull(keyboard);
         ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(seasoned);
         _title = title;
         _stage = stage;
         _steps = steps;
         _keyboard = keyboard;
         _catalog = catalog;
+        _seasoned = seasoned;
     }
 
     public IEnumerable<GoldenCue> Play() =>
@@ -119,7 +122,7 @@ internal sealed class TitleScenario
 
     private IEnumerable<GoldenCue> SeasonedProfile() => RoomSteps.InOrder(
         () => RoomSteps.Call(
-            () => _stage.Launch(TitleProfile.Seasoned(_catalog)),
+            () => _stage.Launch(_seasoned),
             "launched with a seasoned profile: three trophies, two lost expeditions, no saved run"),
         () => OnPage(() => Starting(Leaderboard), "LEADERBOARD requested with two lost expeditions"));
 
