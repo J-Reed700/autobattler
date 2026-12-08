@@ -31,8 +31,8 @@ public sealed class RunEndStateTests
         HeroCosmeticsSnapshot dressed = HeroCosmeticsSnapshot.Empty with { };
         var state = new RunEndState();
 
-        state.Summarise(RunEndMapper.Map(lost, fatalSummary: null, fatalLog: [], _runs.Standing(lost)), catalog, HeroCosmeticsSnapshot.Empty);
-        state.Summarise(summary, catalog, given);
+        state.Summarise(RunEndMapper.Map(lost, fatalSummary: null, fatalLog: [], _runs.Standing(lost)), catalog, HeroCosmeticsSnapshot.Empty, []);
+        state.Summarise(summary, catalog, given, []);
         Assert.True(state.Summarised);
         Assert.Same(summary, state.Shown);
         Assert.Same(catalog, state.Catalog);

@@ -1,5 +1,6 @@
 using System.Globalization;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -18,7 +19,7 @@ internal static class DeckViewerMapper
         return new DeckViewerModel(
             Summary(inventory),
             source.Run.Phase == RunPhase.InBattle,
-            Tabs(state.Tab, source),
+            Tabs(state.Tab, source, state.HasUnviewedCosmetics),
             Filters(state, inventory.Deck),
             ArmedReadout(state.Selection.Armed, source));
     }
@@ -36,16 +37,15 @@ internal static class DeckViewerMapper
     private static SummaryCellModel Holding(string eyebrow, int count) =>
         new(eyebrow, Count(count), count > 0 ? SummaryTone.Stocked : SummaryTone.Empty);
 
-    private static ManifestTabsModel Tabs(ManifestTab open, DeckViewerSource source)
+    private static ManifestTabsModel Tabs(ManifestTab open, DeckViewerSource source, bool hasUnviewedCosmetics)
     {
         RunInventorySnapshot inventory = source.Run.Inventory;
-        int unlocked = source.Cosmetics.UnlockedIds.Count;
         return new ManifestTabsModel(
             open,
             string.Create(CultureInfo.InvariantCulture, $"DECK ({inventory.Deck.Count})"),
             string.Create(CultureInfo.InvariantCulture, $"CYBERNETIC ARMORY ({inventory.ItemStash.Count})"),
             string.Create(CultureInfo.InvariantCulture, $"RELICS ({inventory.Relics.Count})"),
-            string.Create(CultureInfo.InvariantCulture, $"WARDROBE ({unlocked}/{source.Catalog.Cosmetics.Count})"));
+            CosmeticText.WardrobeTabText(source.Catalog, source.Cosmetics, hasUnviewedCosmetics));
     }
 
     // The deck tab's chips, each with the count its filter would show; none on the other tabs.

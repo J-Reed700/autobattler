@@ -3,6 +3,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Inspector;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -17,6 +18,8 @@ public partial class UnitInspectorPanel : PanelContainer
 
     private DossierFrame? _frame;
     private IContentCatalog? _catalog;
+    private CommanderCosmeticLook _commanderCosmetics = CommanderCosmeticLook.Empty;
+    private (UnitSnapshot Unit, UnitDefinition Def)? _shownUnit;
 
     private readonly ArtLibrary _art;
 
@@ -45,6 +48,19 @@ public partial class UnitInspectorPanel : PanelContainer
         _catalog = catalog;
     }
 
+    /// <summary>Sets the equipped cosmetics shown when inspecting the player's Commander.</summary>
+    public void SetCommanderCosmetics(CommanderCosmeticLook cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _commanderCosmetics = cosmetics;
+        if (_shownUnit is { Unit: { Faction: Faction.Player, Profile.UnitClass: UnitClass.Commander } unit, Def: var def }
+            && _frame is not null
+            && _catalog is not null)
+        {
+            ShowUnit(unit, def);
+        }
+    }
+
     /// <summary>Shows the dossier of <paramref name="unit"/>, whose definition is <paramref name="def"/>.</summary>
     /// <exception cref="InvalidOperationException">The inspector has not joined the tree, or has no catalog bound.</exception>
     public void ShowUnit(UnitSnapshot unit, UnitDefinition def)
@@ -53,7 +69,8 @@ public partial class UnitInspectorPanel : PanelContainer
         ArgumentNullException.ThrowIfNull(def);
 
         DossierFrame frame = Frame();
-        UnitDossierModel dossier = UnitDossierMapper.Map(unit, def, BoundCatalog());
+        _shownUnit = (unit, def);
+        UnitDossierModel dossier = UnitDossierMapper.Map(unit, def, BoundCatalog(), _commanderCosmetics);
         frame.Reset(dossier.Header.Accent);
         UnitDossierView.Show(_art, frame.Content, dossier);
     }
@@ -65,6 +82,7 @@ public partial class UnitInspectorPanel : PanelContainer
         ArgumentNullException.ThrowIfNull(card);
 
         DossierFrame frame = Frame();
+        _shownUnit = null;
         CardDossierModel dossier = CardDossierMapper.Map(card, BoundCatalog());
         frame.Reset(dossier.Header.Accent);
         CardDossierView.Show(_art, frame.Content, dossier);
@@ -75,6 +93,7 @@ public partial class UnitInspectorPanel : PanelContainer
     public void Clear()
     {
         DossierFrame frame = Frame();
+        _shownUnit = null;
         frame.Reset(AstralPalette.HairlineStrong);
         DossierPlaceholder.Show(frame.Content);
     }

@@ -17,9 +17,14 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Deck;
 public sealed partial class DeckViewerGoldenScene : Node
 {
     private GoldenSceneHost _host = null!;
+    private IContentCatalog _catalog = null!;
+    private TrophyWalk _walk = null!;
 
+    // The walk plays several fights, which allocate more than one frame may, so it is taken before the first frame.
     public override void _Ready()
     {
+        _catalog = GameContent.Load();
+        _walk = CollectionFence.RunBeforeFirstFrame(() => TrophyWalk.Take(_catalog));
         _host = new GoldenSceneHost(this, SetUp);
     }
 
@@ -27,9 +32,7 @@ public sealed partial class DeckViewerGoldenScene : Node
 
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
-        IContentCatalog catalog = GameContent.Load();
-        TrophyWalk walk = TrophyWalk.Take(catalog);
-        ForgeStop.UpgradeFirstCard(walk.Run, walk.Meta);
+        ForgeStop.UpgradeFirstCard(_walk.Run, _walk.Meta);
 
         // Godot offers unhandled input to the tree's last node first, and the drawer marks the Escape it closes on as
         // handled: the sentinel goes before GameApp's stand-in, so it hears only what the drawer leaves unhandled.
@@ -37,9 +40,9 @@ public sealed partial class DeckViewerGoldenScene : Node
         sentinel.RecordInto(recording);
         AddChild(sentinel);
         var drawer = new DeckViewerOverlay(new ArtLibrary()) { Name = "DeckViewerOverlay", ZIndex = 200 };
-        var stage = new DeckStage(this, drawer, walk.Run, walk.Meta, catalog);
+        var stage = new DeckStage(this, drawer, _walk.Run, _walk.Meta, _catalog);
         Listen(drawer, stage, new GoldenEvents(recording));
-        var scenario = new DeckScenario(drawer, stage, new PointerSteps(new RoomPointer(GetViewport())), catalog);
+        var scenario = new DeckScenario(drawer, stage, new PointerSteps(new RoomPointer(GetViewport())), _catalog);
         var dump = new NodeTreeDump();
         return new GoldenSceneRunner(recording, scenario.Play(), () => dump.Capture(this));
     }

@@ -13,4 +13,9 @@
     <Using Remove="System.Net.Http.Json" />
   </ItemGroup>
 
+  <!-- Tests pin the drop economy's rules where their internal owners hold them. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="AstralBreach.Domain.Tests" />
+  </ItemGroup>
+
 </Project>

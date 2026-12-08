@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Damage;
@@ -107,72 +106,7 @@ internal sealed class BattleSnapshotBuilder
             ExhaustedPileCount: _battle.Deck.ExhaustedPile.Count);
 
     private UnitSnapshot BuildUnit(Unit u) =>
-        new(
-            Id: u.Id,
-            Faction: u.Faction,
-            Position: PositionOf(u),
-            Profile: new UnitProfileSnapshot(
-                DefId: u.Definition.Id,
-                Name: u.Definition.Name,
-                UnitClass: u.Definition.Profile.UnitClass,
-                Behavior: new UnitBehaviorSnapshot(u.MovementArchetype, u.TargetingPriority, u.ActiveAbility),
-                Traits: u.Definition.Profile.Traits,
-                IsLegendaryHero: u.IsLegendaryHero,
-                Footprint: _battle.Grid.FootprintOf(u.Id)),
-            Condition: new UnitConditionSnapshot(
-                CurrentHp: u.CurrentHp,
-                Shield: u.Shield,
-                Mana: u.Mana,
-                IsFrozen: u.Statuses.IsFrozen,
-                Statuses: u.Statuses.AllStacks.ToFrozenDictionary(),
-                CanReposition: _battle.CanRepositionUnit(u.Id),
-                BossPhase: BuildBossPhase(u)),
-            Stats: BuildStats(u),
-            Loadout: BuildLoadout(u));
-
-    private static UnitStatsSnapshot BuildStats(Unit u) =>
-        new(
-            MaxHp: u.Stats.MaxHp,
-            MaxMana: u.Stats.Mana.Max,
-            Attack: u.Stats.Offense.Attack,
-            Flux: u.Stats.Offense.Flux,
-            Armor: u.Stats.Armor,
-            ThornsDamage: u.ThornsDamage,
-            Strike: new UnitStrikeSnapshot(Range: u.Stats.Range, Haste: u.Stats.Offense.Haste));
-
-    private static UnitLoadoutSnapshot BuildLoadout(Unit u)
-    {
-        UnitStats baseline = u.TierBaseline;
-        return new UnitLoadoutSnapshot(
-            Tier: u.Tier,
-            UnlockedTierBonuses: u.UnlockedTierBonuses,
-            TierBaseline: new UnitTierBaselineSnapshot(
-                Attack: baseline.Offense.Attack,
-                Flux: baseline.Offense.Flux,
-                Armor: baseline.Armor,
-                Range: baseline.Range,
-                Haste: baseline.Offense.Haste),
-            AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
-            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
-    }
-
-    private static BossPhaseSnapshot? BuildBossPhase(Unit u)
-    {
-        IReadOnlyList<BossPhaseDefinition> phases = u.Definition.Kit.Phases;
-        if (phases.Count == 0)
-        {
-            return null;
-        }
-
-        BossPhaseDefinition? next = u.NextPhase;
-        return new BossPhaseSnapshot(
-            PhaseNumber: u.ActivePhaseIndex + 1,
-            TotalPhases: phases.Count + 1,
-            ActivePhaseName: u.ActivePhase?.Name,
-            NextThresholdPercent: next?.HpThresholdPercent,
-            NextPhaseName: next?.Name,
-            Thresholds: phases.Select(p => p.HpThresholdPercent).ToList());
-    }
+        UnitSnapshotMapper.Map(u, PositionOf(u), _battle.Grid.FootprintOf(u.Id), _battle.CanRepositionUnit(u.Id));
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it
     // from the grid the moment it dies.

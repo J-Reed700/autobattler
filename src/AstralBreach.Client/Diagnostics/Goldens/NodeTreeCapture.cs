@@ -14,11 +14,11 @@ internal sealed class NodeTreeCapture
     private readonly PropertyDefaults _defaults;
     private readonly ResourceText _resources;
 
-    public NodeTreeCapture(Node root, PropertyDefaults defaults)
+    public NodeTreeCapture(Node root, PropertyDefaults defaults, ShaderUniformDefaults shaderDefaults)
     {
         _root = root;
         _defaults = defaults;
-        _resources = new ResourceText(defaults, PathOf);
+        _resources = new ResourceText(defaults, shaderDefaults, PathOf);
     }
 
     /// <summary>The blocks of the root and every node under it in tree order, then the resources they refer to.</summary>

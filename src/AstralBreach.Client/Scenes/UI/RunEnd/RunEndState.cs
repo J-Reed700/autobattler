@@ -1,11 +1,13 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.RunEnd;
 
 /// <summary>
 /// What the run end keeps whether or not its scene is built, so that a summary given before then shows once it is: the
-/// summary, the catalog its trophy is drawn from, and the Hero cosmetics the player owns and wears.
+/// summary, the catalog its trophy is drawn from, the Hero cosmetics the player owns and wears, and newly unlocked
+/// prestige mastery cosmetics.
 /// </summary>
 internal sealed class RunEndState
 {
@@ -26,15 +28,24 @@ internal sealed class RunEndState
     /// <summary>The Hero cosmetics the player owns and wears, as last given; none before then.</summary>
     public HeroCosmeticsSnapshot Cosmetics { get; private set; } = HeroCosmeticsSnapshot.Empty;
 
-    /// <summary>Takes what a summary shows, the catalog it was given and the Hero cosmetics it was given.</summary>
-    public void Summarise(RunEndModel summary, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
+    /// <summary>Prestige mastery cosmetics newly unlocked by this finished run.</summary>
+    public IReadOnlyList<CosmeticDefId> MasteryUnlocks { get; private set; } = [];
+
+    /// <summary>Takes what a summary shows, the catalog it was given, the Hero cosmetics it was given and the prestige mastery cosmetics the run unlocked.</summary>
+    public void Summarise(
+        RunEndModel summary,
+        IContentCatalog catalog,
+        HeroCosmeticsSnapshot cosmetics,
+        IReadOnlyList<CosmeticDefId> masteryUnlocks)
     {
         ArgumentNullException.ThrowIfNull(summary);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(cosmetics);
+        ArgumentNullException.ThrowIfNull(masteryUnlocks);
         _summary = summary;
         _catalog = catalog;
         Cosmetics = cosmetics;
+        MasteryUnlocks = masteryUnlocks;
     }
 
     /// <summary>Takes the Hero cosmetics the commander now wears.</summary>

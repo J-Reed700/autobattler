@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens;
@@ -14,18 +13,21 @@ namespace AstralBreach.Client.Diagnostics.Goldens;
 /// value that its property list dropped from one never set, so the board golden checks separately that a capture
 /// leaves every parameter as it was; a set object that reads back as a null object is reported as an error.
 /// </summary>
-internal static partial class ShaderMaterialText
+internal static class ShaderMaterialText
 {
     private const string UniformNameKey = "name";
     private const string UniformTypeKey = "type";
-    private const string NoDefault = "none";
 
     /// <summary>The compared properties of <paramref name="material"/>, in a fixed order.</summary>
     /// <exception cref="InvalidOperationException">The shader declares a uniform its code does not show.</exception>
-    public static IReadOnlyList<PropertyText> Of(ShaderMaterial material, Func<GodotObject, string> describeObject)
+    public static IReadOnlyList<PropertyText> Of(
+        ShaderMaterial material,
+        Func<GodotObject, string> describeObject,
+        ShaderUniformDefaults shaderDefaults)
     {
         ArgumentNullException.ThrowIfNull(material);
         ArgumentNullException.ThrowIfNull(describeObject);
+        ArgumentNullException.ThrowIfNull(shaderDefaults);
         var properties = new List<PropertyText>
         {
             Plain("shader", material.Shader, describeObject),
@@ -34,7 +36,7 @@ internal static partial class ShaderMaterialText
         };
         if (material.Shader is { } shader)
         {
-            properties.AddRange(shader.GetShaderUniformList().Select(uniform => Parameter(material, shader, uniform.AsGodotDictionary(), describeObject)));
+            properties.AddRange(shader.GetShaderUniformList().Select(uniform => Parameter(material, shader, uniform.AsGodotDictionary(), describeObject, shaderDefaults)));
         }
 
         return properties;
@@ -47,13 +49,14 @@ internal static partial class ShaderMaterialText
         ShaderMaterial material,
         Shader shader,
         Godot.Collections.Dictionary uniform,
-        Func<GodotObject, string> describeObject)
+        Func<GodotObject, string> describeObject,
+        ShaderUniformDefaults shaderDefaults)
     {
         string name = uniform[UniformNameKey].AsString();
         var declared = (Variant.Type)uniform[UniformTypeKey].AsInt64();
         Variant value = material.GetShaderParameter(name);
         string text = value.VariantType == Variant.Type.Nil
-            ? $"never set, shader default {DeclaredDefault(shader, name)}"
+            ? $"never set, shader default {shaderDefaults.DefaultOf(shader, name)}"
             : $"{value.VariantType} {VariantText.Format(value, describeObject)}";
         if (value.VariantType == Variant.Type.Object && value.AsGodotObject() is null)
         {
@@ -62,17 +65,4 @@ internal static partial class ShaderMaterialText
 
         return new PropertyText($"shader_parameter/{name}: {declared}", value, text);
     }
-
-    private static string DeclaredDefault(Shader shader, string name)
-    {
-        Match declaration = UniformDeclaration().Matches(shader.Code).FirstOrDefault(m => m.Groups["name"].Value == name)
-            ?? throw new InvalidOperationException($"{shader.ResourcePath} declares uniform {name}, but its code does not show it.");
-        Group literal = declaration.Groups["default"];
-        return literal.Success ? string.Join(' ', literal.Value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)) : NoDefault;
-    }
-
-    // One uniform declaration: optional qualifiers, the type, the name, optional hints after a colon, and an optional
-    // default after an equals sign.
-    [GeneratedRegex(@"\buniform\s+(?:\w+\s+)*?\w+\s+(?<name>\w+)\s*(?::[^=;]*)?(?:=\s*(?<default>[^;]+?))?\s*;")]
-    private static partial Regex UniformDeclaration();
 }

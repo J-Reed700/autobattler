@@ -178,5 +178,21 @@ public enum ContentProblemKind
     BossPhaseThresholdsNotDescending = 37,
 
     /// <summary>An encounter places a multi-hex unit's footprint overlapping another spawn's occupied hexes.</summary>
-    OverlappingSpawnFootprint = 38
+    OverlappingSpawnFootprint = 38,
+
+    /// <summary>A cosmetic color string is not a valid <c>#RRGGBB</c> hex color.</summary>
+    InvalidHexColor = 39,
+
+    /// <summary>A cosmetic set does not contain exactly one piece for every slot.</summary>
+    InvalidCosmeticSet = 40,
+
+    /// <summary>A battle trophy tier has no cosmetic in the catalog, so nothing could ever drop from it.</summary>
+    EmptyCosmeticDropPool = 41,
+
+    /// <summary>
+    /// A cosmetic's unlock states a requirement its kind does not use: <c>requiredBreachDepth</c> outside a Breach Depth
+    /// victory or <c>requiredGrade</c> outside a Run Grade unlock; it lies at the requirement, and the value is the
+    /// unlock's kind.
+    /// </summary>
+    MisplacedUnlockRequirement = 42
 }

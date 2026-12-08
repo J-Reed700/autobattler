@@ -82,7 +82,7 @@ public sealed class MetaProgressionTests
             new RunPerformance(60, 75, 110, cmd.StartingKit.DeckCardIds.Count, 2, 1, 1),
             new RunBuildSummary([cmd.StartingKit.RelicId], cmd.StartingKit.DeckCardIds),
             FinishedAt);
-        repository.Save(MetaProfile.Empty.RecordRun(entry).UnlockCosmetic(Crown).EquipCosmetic(Vaelis, Catalog.GetCosmetic(Crown)));
+        repository.Save(MetaProfile.Empty.RecordRun(entry, Catalog).UnlockCosmetic(Crown).EquipCosmetic(Vaelis, Catalog.GetCosmetic(Crown)));
 
         MetaSnapshot meta = MetaProgression.Load(repository, Catalog).Progression.GetSnapshot();
 
@@ -184,11 +184,11 @@ public sealed class MetaProgressionTests
     }
 
     /// <summary>
-    /// Recording a run leaves the cosmetics alone: a victory's trophy is collected when its battle completes, and this run
-    /// completed its battles without the profile.
+    /// Recording a won run unlocks only its earned prestige-mastery cosmetics (and never battle trophy drops when
+    /// battles were completed without the profile), and recording the same run again is idempotent.
     /// </summary>
     [Fact]
-    public void RecordingAWonRunAddsItToTheHistoryOnceAndUnlocksNothing()
+    public void RecordingAWonRunAddsItToTheHistoryOnceAndUnlocksOnlyMasteryCosmetics()
     {
         var repository = new InMemoryMetaRepository();
         MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
@@ -198,6 +198,7 @@ public sealed class MetaProgressionTests
 
         progression.RecordFinishedRun(session, FinishedAt);
         progression.RecordFinishedRun(session, FinishedAt.AddMinutes(5));
+        IReadOnlyList<CosmeticDefId> expectedMastery = progression.MasteryUnlocksOf(won.Settings.RunId);
 
         MetaSnapshot meta = progression.GetSnapshot();
         Assert.Equal((1, 1, (int?)0), (meta.Records.TotalRuns, meta.Records.TotalVictories, meta.Records.HighestBreachDepthCleared));
@@ -209,16 +210,28 @@ public sealed class MetaProgressionTests
             new RunOutcomeSnapshot(true, won.Progress.ActNumber, won.Progress.BattlesWon, won.Progress.ElitesDefeated, won.Progress.FloorsCleared, won.Progress.IsMythicVictory),
             run.Outcome);
         Assert.Equal(1, progression.StandingOf(won.Settings.RunId).LeaderboardRank);
-        Assert.Empty(meta.Cosmetics.UnlockedIds);
+        Assert.Equal(
+            [new CosmeticDefId("cos_aura_slipstream_rings"), new CosmeticDefId("cos_crown_breach_laurel")],
+            expectedMastery);
+        Assert.Equal(expectedMastery.OrderBy(static c => c.Value, StringComparer.Ordinal), meta.Cosmetics.UnlockedIds.OrderBy(static c => c.Value, StringComparer.Ordinal));
+        Assert.DoesNotContain(won.PhaseState.VictoryCosmeticReward.Value, meta.Cosmetics.UnlockedIds);
         Assert.Equal(1, repository.SaveCount);
+    }
+
+    [Fact]
+    public void MasteryUnlocksOfARunThatWasNeverRecordedThrows()
+    {
+        MetaProgression progression = MetaProgression.Load(new InMemoryMetaRepository(), Catalog).Progression;
+
+        Assert.Throws<KeyNotFoundException>(() => progression.MasteryUnlocksOf(new RunId("never-recorded")));
     }
 
     /// <summary>
     /// The game completes each battle through <see cref="BattleCompleter"/>, so completing the last one collects the
-    /// victory's trophy.
+    /// victory's trophy, and recording the finished run then adds any newly earned prestige-mastery cosmetics.
     /// </summary>
     [Fact]
-    public void AWonRunsTrophyIsCollectedWhenItsLastBattleCompletesSoRecordingTheRunOnlyAddsTheRun()
+    public void AWonRunsTrophyIsCollectedWhenItsLastBattleCompletesAndRecordingAddsMasteryUnlocks()
     {
         var repository = new InMemoryMetaRepository();
         MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
@@ -229,10 +242,13 @@ public sealed class MetaProgressionTests
         int savesBefore = repository.SaveCount;
 
         progression.RecordFinishedRun(session, FinishedAt);
+        IReadOnlyList<CosmeticDefId> mastery = progression.MasteryUnlocksOf(session.GetSnapshot().Settings.RunId);
 
         Assert.Equal(savesBefore + 1, repository.SaveCount);
         Assert.Single(progression.GetSnapshot().RecentRuns);
-        Assert.Equal(unlockedBefore, progression.GetSnapshot().Cosmetics.UnlockedIds);
+        Assert.Equal(
+            unlockedBefore.Concat(mastery).OrderBy(static c => c.Value, StringComparer.Ordinal),
+            progression.GetSnapshot().Cosmetics.UnlockedIds.OrderBy(static c => c.Value, StringComparer.Ordinal));
     }
 
     [Fact]

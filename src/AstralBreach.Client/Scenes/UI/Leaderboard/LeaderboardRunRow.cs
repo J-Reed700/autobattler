@@ -75,7 +75,7 @@ internal static class LeaderboardRunRow
             LeaderboardPalette.GradeColor(model.Grade),
             fontSize: 10));
 
-        LeaderboardChrome.AddPortrait(art, row, model.CommanderUnitId, 28.0f);
+        LeaderboardChrome.AddPortrait(art, row, model.CommanderUnitId, 28.0f, CommanderCosmeticLook.Empty);
 
         var nameCol = new VBoxContainer
         {

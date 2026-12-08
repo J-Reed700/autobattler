@@ -1,17 +1,17 @@
-using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Inspector;
 using AstralBreach.Client.Tests.Scenes.Board;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Inspector;
 
 public sealed class UnitDossierMapperTests
 {
-    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void AnAllysDossierWearsThePlayersAccent()
@@ -99,7 +99,7 @@ public sealed class UnitDossierMapperTests
     {
         UnitDefinition reforming = DossierDefinitions.Plain with { Reforming = true };
 
-        UnitDossierModel dossier = UnitDossierMapper.Map(DossierUnits.Ally.WithThorns(6).Frozen(), reforming, _catalog);
+        UnitDossierModel dossier = UnitDossierMapper.Map(DossierUnits.Ally.WithThorns(6).Frozen(), reforming, _catalog, CommanderCosmeticLook.Empty);
 
         Assert.Equal(["VANGUARD", "REFORMING", "THORNS 6", "FROZEN"], dossier.Tags.Trailing.Select(badge => badge.Text));
         Assert.Equal(["vanguard", "reforming", "thorns", "freeze"], dossier.Tags.Trailing.Select(badge => badge.GlossaryId));
@@ -146,5 +146,18 @@ public sealed class UnitDossierMapperTests
         new VitalBarModel("MANA", "37 / 100", 37.9, 100, AstralPalette.ManaBlue),
         Map(DossierUnits.Ally.WithMana(37.9, 100)).Vitals.Mana);
 
-    private UnitDossierModel Map(UnitSnapshot unit) => UnitDossierMapper.Map(unit, DossierDefinitions.Plain, _catalog);
+    [Fact]
+    public void CommanderCosmeticsShowOnlyOnPlayerCommanderDossier()
+    {
+        HeroCosmeticDefinition crown = _catalog.GetCosmetic(new CosmeticDefId("cos_crown_scrapyard_halo"));
+        var look = new CommanderCosmeticLook(crown, null, null, null, null);
+
+        UnitDossierModel playerCmd = UnitDossierMapper.Map(DossierUnits.Ally.AsClass(UnitClass.Commander), DossierDefinitions.Plain, _catalog, look);
+        UnitDossierModel nonCmd = UnitDossierMapper.Map(DossierUnits.Ally, DossierDefinitions.Plain, _catalog, look);
+
+        Assert.Equal(look, playerCmd.Header.Cosmetics);
+        Assert.Equal(CommanderCosmeticLook.Empty, nonCmd.Header.Cosmetics);
+    }
+
+    private UnitDossierModel Map(UnitSnapshot unit) => UnitDossierMapper.Map(unit, DossierDefinitions.Plain, _catalog, CommanderCosmeticLook.Empty);
 }

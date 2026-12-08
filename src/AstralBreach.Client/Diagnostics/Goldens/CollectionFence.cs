@@ -14,13 +14,27 @@ namespace AstralBreach.Client.Diagnostics.Goldens;
 /// </summary>
 internal sealed class CollectionFence
 {
-    // The most small objects a frame may allocate before a collection ends the fence: about three times the 40–45 MB
-    // the board golden's heaviest frame allocates.
-    private const long FrameBudgetBytes = 128L * 1024 * 1024;
+    // The most small objects a frame may allocate before a collection ends the fence. The campaign golden's late boss
+    // battle frames (645+ node/resource blocks with 3D cosmetics and combat log entries) sit near 128 MB per frame,
+    // so 256 MB keeps every frame well inside the fence without mid-frame collections.
+    private const long FrameBudgetBytes = 256L * 1024 * 1024;
     private const long BytesPerMegabyte = 1024L * 1024;
 
     private bool _holding;
     private int _frame;
+
+    /// <summary>
+    /// Runs <paramref name="work"/> before a scene's first frame, outside every fenced frame, so it may allocate as much
+    /// as it needs, then collects and lets every finalizer run, as <see cref="Stop"/> does, so the first frame starts
+    /// with none queued. The work must make no engine objects: only the frames' own collections are fenced from them.
+    /// </summary>
+    public static T RunBeforeFirstFrame<T>(Func<T> work)
+    {
+        T result = work();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        return result;
+    }
 
     /// <summary>
     /// Ends the last frame's fence, collects once, and holds collections off until the next frame starts. Call it

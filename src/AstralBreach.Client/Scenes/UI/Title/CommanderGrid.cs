@@ -1,3 +1,5 @@
+using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
@@ -65,6 +67,17 @@ internal sealed class CommanderGrid
         foreach (CommanderCard card in _cards)
         {
             card.ShowSelected(card.Id == selected);
+        }
+    }
+
+    /// <summary>Refreshes every commander card's portrait cosmetics.</summary>
+    public void RefreshCosmetics(IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        foreach (CommanderCard card in _cards)
+        {
+            card.ShowCosmetics(CommanderCosmeticLook.From(cosmetics, card.Id, catalog));
         }
     }
 }

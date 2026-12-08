@@ -1,17 +1,20 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.RunEnd;
 
 /// <summary>
-/// The commander identity tray: the commander's portrait, their name and title, and a line of run telemetry.
+/// The commander identity tray: the commander's cosmetic-framed portrait, their name and title,
+/// run telemetry, and a compact strip of worn cosmetics and active set resonance.
 /// </summary>
 internal sealed class RunEndCommanderTray
 {
     private readonly ArtLibrary _art;
-    private readonly TextureRect _portrait;
+    private readonly CosmeticPortraitFrame _portrait;
     private readonly Label _name;
     private readonly Label _meta;
+    private readonly VBoxContainer _trophiesHost;
 
     /// <summary>Builds the tray into <paramref name="rootCol"/>, with placeholder text until shown.</summary>
     public RunEndCommanderTray(ArtLibrary art, VBoxContainer rootCol)
@@ -19,14 +22,9 @@ internal sealed class RunEndCommanderTray
         _art = art;
         ArgumentNullException.ThrowIfNull(rootCol);
         HBoxContainer cmdRow = AddRow(rootCol);
-        MarginContainer portraitPad = AddPortraitFrame(cmdRow);
 
-        _portrait = new TextureRect
-        {
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
-        };
-        portraitPad.AddChild(_portrait);
+        _portrait = new CosmeticPortraitFrame(60.0f, AstralPalette.HairlineStrong, margin: 3.0f);
+        cmdRow.AddChild(_portrait);
 
         VBoxContainer cmdInfoCol = AddInfoColumn(cmdRow);
         _name = new Label { Text = "Commander", AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -36,20 +34,34 @@ internal sealed class RunEndCommanderTray
         _meta = new Label { Text = string.Empty, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleMonoLabel(_meta, 11, AstralPalette.TextMuted, letterSpacing: 1);
         cmdInfoCol.AddChild(_meta);
+
+        _trophiesHost = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, Visible = false };
+        cmdInfoCol.AddChild(_trophiesHost);
     }
 
-    /// <summary>Shows <paramref name="commander"/>.</summary>
-    public void Show(RunEndCommanderModel commander)
+    /// <summary>Shows <paramref name="commander"/> wearing <paramref name="cosmetics"/>.</summary>
+    public void Show(RunEndCommanderModel commander, CommanderCosmeticLook cosmetics)
     {
         ArgumentNullException.ThrowIfNull(commander);
-        _portrait.Texture = _art.GetUnitPortrait(commander.PortraitUnit);
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _portrait.SetPortrait(_art.GetUnitPortrait(commander.PortraitUnit));
         _name.Text = commander.Name;
         _meta.Text = commander.Meta;
+        RefreshCosmetics(cosmetics);
+    }
+
+    /// <summary>Refreshes the portrait framing and worn trophies chip strip.</summary>
+    public void RefreshCosmetics(CommanderCosmeticLook cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _portrait.ApplyCosmetics(cosmetics);
+        NodeChildren.Clear(_trophiesHost);
+        CosmeticTrophyChips.AddStrip(_trophiesHost, cosmetics);
+        _trophiesHost.Visible = _trophiesHost.GetChildCount() > 0;
     }
 
     private static HBoxContainer AddRow(VBoxContainer rootCol)
     {
-        // Commander Identity Tray
         var commanderTray = new PanelContainer();
         commanderTray.AddThemeStyleboxOverride(
             "panel",
@@ -67,27 +79,6 @@ internal sealed class RunEndCommanderTray
         cmdRow.AddThemeConstantOverride("separation", 16);
         cmdMargin.AddChild(cmdRow);
         return cmdRow;
-    }
-
-    private static MarginContainer AddPortraitFrame(HBoxContainer cmdRow)
-    {
-        var portraitFrame = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(60f, 60f),
-            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
-        };
-        portraitFrame.AddThemeStyleboxOverride(
-            "panel",
-            AstralUiKit.MakeInsetTrayStyle(AstralPalette.HairlineStrong, cornerRadius: 2));
-        cmdRow.AddChild(portraitFrame);
-
-        var portraitPad = new MarginContainer();
-        portraitPad.AddThemeConstantOverride("margin_left", 4);
-        portraitPad.AddThemeConstantOverride("margin_right", 4);
-        portraitPad.AddThemeConstantOverride("margin_top", 4);
-        portraitPad.AddThemeConstantOverride("margin_bottom", 4);
-        portraitFrame.AddChild(portraitPad);
-        return portraitPad;
     }
 
     private static VBoxContainer AddInfoColumn(HBoxContainer cmdRow)

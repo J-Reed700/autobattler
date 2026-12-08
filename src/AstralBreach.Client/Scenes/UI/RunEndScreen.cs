@@ -54,15 +54,17 @@ public sealed partial class RunEndScreen : Control
         HeroCosmeticsSnapshot cosmetics,
         string? fatalSummary,
         IReadOnlyList<string> fatalLog,
-        RunStandingSnapshot standing)
+        RunStandingSnapshot standing,
+        IReadOnlyList<CosmeticDefId> masteryUnlocks)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(cosmetics);
         ArgumentNullException.ThrowIfNull(fatalLog);
         ArgumentNullException.ThrowIfNull(standing);
+        ArgumentNullException.ThrowIfNull(masteryUnlocks);
 
-        _state.Summarise(RunEndMapper.Map(snapshot, fatalSummary, fatalLog, standing), catalog, cosmetics);
+        _state.Summarise(RunEndMapper.Map(snapshot, fatalSummary, fatalLog, standing), catalog, cosmetics, masteryUnlocks);
         EnsureSceneBuilt();
         Live.ShowBackdrop();
         Live.Show();

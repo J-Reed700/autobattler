@@ -8,7 +8,8 @@ namespace AstralBreach.Domain.Meta;
 /// <summary>
 /// What a restored <see cref="MetaProfile"/> is checked against: every rule is one that recording runs
 /// (<see cref="MetaProfile.RecordRun"/>) and dressing commanders keep, so a damaged or hand-edited profile is refused
-/// instead of showing records no player could have, without re-evaluating stored run scores against new tuning.
+/// instead of showing records no player could have, without re-evaluating stored run scores against new tuning. The
+/// rules that read a cosmetic's definition are <see cref="MetaProfileContentRules"/>'s.
 /// </summary>
 internal static class MetaProfileRules
 {
@@ -17,12 +18,11 @@ internal static class MetaProfileRules
         CareerProgress career,
         ImmutableArray<RunHistoryEntry> recordedRuns,
         ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
-        ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander,
-        IContentDefinitions content)
+        ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander)
     {
         CheckRecordedRuns(recordedRuns);
         MetaProfileCareerRules.CheckCareer(career, recordedRuns);
-        CheckCosmetics(unlockedCosmeticIds, equippedCosmeticsByCommander, content);
+        CheckCosmetics(unlockedCosmeticIds, equippedCosmeticsByCommander);
     }
 
     private static void CheckRecordedRuns(ImmutableArray<RunHistoryEntry> recordedRuns)
@@ -175,8 +175,7 @@ internal static class MetaProfileRules
 
     private static void CheckCosmetics(
         ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
-        IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander,
-        IContentDefinitions content)
+        IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander)
     {
         UnreachableStateException.ThrowUnless(
             unlockedCosmeticIds.Distinct().Count() == unlockedCosmeticIds.Length,
@@ -184,14 +183,11 @@ internal static class MetaProfileRules
         foreach ((CommanderDefId commanderId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> slots) in equippedCosmeticsByCommander)
         {
             UnreachableStateException.ThrowUnless(slots.Count > 0, $"Saved profile has {commanderId} wearing nothing, yet listed.");
-            foreach ((CosmeticSlot slot, CosmeticDefId cosmeticId) in slots)
+            foreach (CosmeticDefId cosmeticId in slots.Values)
             {
                 UnreachableStateException.ThrowUnless(
                     unlockedCosmeticIds.Contains(cosmeticId),
                     $"Saved profile has {commanderId} wearing {cosmeticId}, which it hasn't unlocked.");
-                UnreachableStateException.ThrowUnless(
-                    !content.Cosmetics.TryGetValue(cosmeticId, out HeroCosmeticDefinition? cosmetic) || cosmetic.Slot == slot,
-                    $"Saved profile has {commanderId} wearing {cosmeticId} in its {slot} slot, but it is made for the {cosmetic?.Slot} slot.");
             }
         }
     }

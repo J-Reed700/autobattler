@@ -149,9 +149,7 @@ public sealed class MetaProfileRulesTests
         ("salvage milestone below a retained run's", "salvage milestone is below retained run",
             static () => WithRecords(r => r with { HighestSalvage = r.HighestSalvage! with { Value = r.HighestSalvage!.Value - 1 } })),
         ("cosmetic unlocked twice", "unlocks a cosmetic twice",
-            static () => MetaProfileParts.Recorded with { UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Crown] }),
-        ("cosmetic worn in wrong slot", "wearing cos_crown in its Aura slot",
-            static () => MetaProfileParts.Recorded with { EquippedCosmeticsByCommander = MetaProfileParts.Wearing(MetaProfileParts.Commander, CosmeticSlot.Aura, MetaProfileParts.Crown) })
+            static () => MetaProfileParts.Recorded with { UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Crown] })
     ];
 
     private static readonly ImmutableArray<(string Name, string Message, Func<MetaProfileParts> Parts)> UnknownContentCases =

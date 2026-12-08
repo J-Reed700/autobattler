@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// Bastion, where four enemies fall in a pulse; the Scrap Garrison, an elite whose doctrine bearer falls; the Iron
 /// Phalanx, where the X-cost card is clicked with no energy left, then cast; and the Scrapyard Sovereign, the boss,
 /// where the hero deploys and whose victory ends the act. Three more battles are played off screen and only their
-/// spoils opened. Every spoil kind is claimed, forfeited, skipped or worn on the way: see <see cref="CampaignSpoils"/>.
+/// spoils opened. Every spoil kind is claimed, forfeited or skipped on the way: see <see cref="CampaignSpoils"/>.
 /// </summary>
 internal sealed class CampaignScenario
 {

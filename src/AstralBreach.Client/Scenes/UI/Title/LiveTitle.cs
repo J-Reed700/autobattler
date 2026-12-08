@@ -51,7 +51,7 @@ internal sealed class LiveTitle
         _depth = new BreachDepthColumn(config.Strip, AdjustBreachDepth);
         _actions = new TitleActionRow(config.Column, Embark, signals.ContinueRun, signals.OpenLeaderboard, OpenWardrobe);
 
-        _wardrobe = new HeroWardrobeModal(title, Dress);
+        _wardrobe = new HeroWardrobeModal(art, title, Dress);
     }
 
     /// <summary>Whether the hero wardrobe is open over the title.</summary>
@@ -63,7 +63,7 @@ internal sealed class LiveTitle
     public void ShowConfigured()
     {
         _wardrobe.Close();
-        _commanders.Show(CommanderCardMapper.Roster(_state.Catalog, _state.Meta.Records), _state.Commander);
+        _commanders.Show(CommanderCardMapper.Roster(_state.Catalog, _state.Meta.Records, _state.Meta.Cosmetics), _state.Commander);
         _protocol.Show(RunSetupMapper.Protocol(_state.Mode));
         _depth.Show(RunSetupMapper.Depth(_state.BreachDepth));
         _actions.ShowContinue(_state.HasSavedRun);
@@ -85,7 +85,8 @@ internal sealed class LiveTitle
         MetaSnapshot meta = _state.Meta;
         _actions.ShowLeaderboard(LeaderboardButtonText.ForTitle(meta.Records));
         _actions.ShowWardrobe(HeroWardrobeMapper.ButtonText(_state.Catalog, meta.Cosmetics));
-        _wardrobe.Show(HeroWardrobeMapper.Map(_state.Catalog, meta.Cosmetics, _state.Commander));
+        _commanders.RefreshCosmetics(_state.Catalog, meta.Cosmetics);
+        _wardrobe.Show(HeroWardrobeMapper.Map(_state.Catalog, meta.Cosmetics, _state.Commander), _state.Catalog, meta.Cosmetics);
     }
 
     /// <summary>Closes the modal on top: the wardrobe.</summary>
@@ -124,7 +125,8 @@ internal sealed class LiveTitle
 
     private void OpenWardrobe()
     {
-        _wardrobe.Show(HeroWardrobeMapper.Map(_state.Catalog, _state.Meta.Cosmetics, _state.Commander));
+        HeroCosmeticsSnapshot cosmetics = _state.Meta.Cosmetics;
+        _wardrobe.Show(HeroWardrobeMapper.Map(_state.Catalog, cosmetics, _state.Commander), _state.Catalog, cosmetics);
         _wardrobe.Open();
     }
 

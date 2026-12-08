@@ -3,6 +3,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Services;
 
@@ -23,7 +24,7 @@ internal static class MetaSnapshotBuilder
         BuildStandings(profile, catalog),
         MetaAnalyticsSnapshotBuilder.Build(profile, catalog),
         new MetaLimitsSnapshot(MetaProfile.MaxRecentRuns, MetaProfile.MaxLeaderboardRuns),
-        Cosmetics(profile));
+        Cosmetics(profile, catalog));
 
     private static LeaderboardEntrySnapshot[] BuildLeaderboard(MetaProfile profile, IContentCatalog catalog)
     {
@@ -95,7 +96,20 @@ internal static class MetaSnapshotBuilder
         RunScoreSnapshotMapper.ToSnapshot(entry.Score),
         entry.CompletedAtUtc);
 
-    private static HeroCosmeticsSnapshot Cosmetics(MetaProfile profile) => new(
-        profile.UnlockedCosmeticIds.ToFrozenSet(),
-        profile.EquippedCosmeticsByCommander.ToFrozenDictionary());
+    private static HeroCosmeticsSnapshot Cosmetics(MetaProfile profile, IContentCatalog catalog)
+    {
+        Dictionary<CommanderDefId, ActiveCosmeticSetSnapshot> activeSets = [];
+        foreach ((CommanderDefId commanderId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped) in profile.EquippedCosmeticsByCommander)
+        {
+            if (CosmeticSetSnapshots.Evaluate(equipped, catalog) is { } active)
+            {
+                activeSets[commanderId] = active;
+            }
+        }
+
+        return new HeroCosmeticsSnapshot(
+            profile.UnlockedCosmeticIds.ToFrozenSet(),
+            profile.EquippedCosmeticsByCommander.ToFrozenDictionary(),
+            activeSets.ToFrozenDictionary());
+    }
 }

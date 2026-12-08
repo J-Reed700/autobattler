@@ -25,6 +25,7 @@ internal sealed class LiveRunEnd
     private readonly RunEndStatGrid _stats;
     private readonly RunEndDebrief _debrief;
     private readonly CosmeticTrophyShowcase _victoryTrophy;
+    private readonly CosmeticTrophyShowcase _masteryTrophies;
     private readonly RunEndRelicShelf _relics;
 
     /// <summary>Builds the run end's scene into <paramref name="screen"/>.</summary>
@@ -50,9 +51,13 @@ internal sealed class LiveRunEnd
         _stats = new RunEndStatGrid(rootCol);
         _debrief = new RunEndDebrief(rootCol);
 
-        _victoryTrophy = new CosmeticTrophyShowcase("FINAL BOSS COSMETIC TROPHY (0 STATS · ADDED ON TOP)");
+        _victoryTrophy = new CosmeticTrophyShowcase(art, CosmeticText.FinalBossDropHeader);
         _victoryTrophy.EquipCosmeticRequested += (commander, slot, cosmetic) => signals.Equip(commander, slot, cosmetic);
         rootCol.AddChild(_victoryTrophy);
+
+        _masteryTrophies = new CosmeticTrophyShowcase(art, CosmeticText.MasteryDropHeader);
+        _masteryTrophies.EquipCosmeticRequested += (commander, slot, cosmetic) => signals.Equip(commander, slot, cosmetic);
+        rootCol.AddChild(_masteryTrophies);
 
         _relics = new RunEndRelicShelf(art, rootCol);
         rootCol.AddChild(AstralUiKit.CreateFiligreeDivider(AstralPalette.HairlineStrong, 0.65f));
@@ -68,18 +73,29 @@ internal sealed class LiveRunEnd
     {
         RunEndModel summary = _state.Shown;
         Color accent = RunEndPalette.Of(summary.Outcome.Accent);
+        CommanderCosmeticLook look = CommanderCosmeticLook.From(_state.Cosmetics, summary.Commander.Id, _state.Catalog);
         _topAccentBar.Color = accent;
         _header.Show(summary.Outcome, accent);
-        _commander.Show(summary.Commander);
+        _commander.Show(summary.Commander, look);
         _score.Show(summary.Telemetry.Score);
         _stats.Show(summary.Telemetry.Stats);
         _debrief.Show(summary.Debrief, accent);
         _victoryTrophy.ShowTrophy(summary.Trophy, summary.Commander.Id, _state.Catalog, _state.Cosmetics);
+        _masteryTrophies.ShowTrophies(_state.MasteryUnlocks, summary.Commander.Id, _state.Catalog, _state.Cosmetics);
         _relics.Show(summary.Relics);
     }
 
-    /// <summary>Redraws the victory trophy as the commander now wears <paramref name="cosmetics"/>.</summary>
-    public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics) => _victoryTrophy.RefreshHeroCosmetics(cosmetics);
+    /// <summary>Redraws the commander tray and victory/mastery trophies as the commander now wears <paramref name="cosmetics"/>.</summary>
+    public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _victoryTrophy.RefreshHeroCosmetics(cosmetics);
+        _masteryTrophies.RefreshHeroCosmetics(cosmetics);
+        if (_state.Summarised)
+        {
+            _commander.RefreshCosmetics(CommanderCosmeticLook.From(cosmetics, _state.Shown.Commander.Id, _state.Catalog));
+        }
+    }
 
     // The scroll the summary sits in, padded, and the container that centers it.
     private static CenterContainer AddCenteredScroll(Control screen)

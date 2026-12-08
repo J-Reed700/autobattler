@@ -51,7 +51,8 @@ public sealed partial class RunEndGoldenScene : Node
                 wardrobe.Cosmetics,
                 log.KillingBlowSummary,
                 log.CommanderBlows,
-                standing);
+                standing,
+                masteryUnlocks: []);
         });
         Listen(screen, stage, wardrobe, new GoldenEvents(recording));
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };

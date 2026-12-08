@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Tests.Run;
 
 namespace AstralBreach.Domain.Tests.Meta;
 
@@ -10,6 +11,7 @@ namespace AstralBreach.Domain.Tests.Meta;
 /// </summary>
 public sealed class MetaProfileRecordRunTests
 {
+    private static readonly TestContent Catalog = MetaProfileParts.Content;
     private static readonly DateTimeOffset T0 = new(2026, 11, 29, 6, 0, 0, TimeSpan.Zero);
     private static readonly CommanderDefId Vaelis = new("vaelis");
     private static readonly CommanderDefId Kaelen = new("kaelen");
@@ -41,7 +43,7 @@ public sealed class MetaProfileRecordRunTests
     [Fact]
     public void ADefeatCountsTheRunResetsCurrentStreakAndAdvancesNeitherVictoriesNorDepth()
     {
-        MetaProfile profile = MetaProfile.Empty.RecordRun(VaelisWin).RecordRun(VaelisDefeat);
+        MetaProfile profile = MetaProfile.Empty.RecordRun(VaelisWin, Catalog).RecordRun(VaelisDefeat, Catalog);
 
         Assert.Equal(2, profile.TotalRuns);
         Assert.Equal(1, profile.TotalVictories);
@@ -56,10 +58,10 @@ public sealed class MetaProfileRecordRunTests
     public void ConsecutiveVictoriesBuildWinStreak()
     {
         MetaProfile profile = MetaProfile.Empty
-            .RecordRun(VaelisWin)
-            .RecordRun(KaelenDeepWin)
-            .RecordRun(VaelisDefeat)
-            .RecordRun(KaelenShallowWin);
+            .RecordRun(VaelisWin, Catalog)
+            .RecordRun(KaelenDeepWin, Catalog)
+            .RecordRun(VaelisDefeat, Catalog)
+            .RecordRun(KaelenShallowWin, Catalog);
 
         Assert.Equal(new WinStreaks(Current: 1, Best: 2), profile.Streaks);
     }
@@ -84,7 +86,7 @@ public sealed class MetaProfileRecordRunTests
     {
         MetaProfile profile = AfterTheDefeatAndTheWin();
 
-        MetaProfile duplicate = profile.RecordRun(VaelisWin);
+        MetaProfile duplicate = profile.RecordRun(VaelisWin, Catalog);
 
         Assert.Same(profile, duplicate);
     }
@@ -92,7 +94,7 @@ public sealed class MetaProfileRecordRunTests
     [Fact]
     public void ASecondCommandersDeeperVictoryRaisesTheGlobalDepthAndKeepsTheFirstCommandersDepth()
     {
-        MetaProfile profile = AfterTheDefeatAndTheWin().RecordRun(KaelenDeepWin);
+        MetaProfile profile = AfterTheDefeatAndTheWin().RecordRun(KaelenDeepWin, Catalog);
 
         Assert.Equal(4, profile.HighestBreachDepthCleared);
         Assert.Equal(4, profile.HighestDepthByCommander[Kaelen]);
@@ -103,7 +105,7 @@ public sealed class MetaProfileRecordRunTests
     [Fact]
     public void ALowerDepthVictoryDoesNotDowngradeACommandersHighestDepthAndKeepsAllClearedDepths()
     {
-        MetaProfile profile = AfterTheDefeatAndTheWin().RecordRun(KaelenDeepWin).RecordRun(KaelenShallowWin);
+        MetaProfile profile = AfterTheDefeatAndTheWin().RecordRun(KaelenDeepWin, Catalog).RecordRun(KaelenShallowWin, Catalog);
 
         Assert.Equal(4, profile.HighestDepthByCommander[Kaelen]);
         Assert.Equal<int>([1, 4], profile.CommanderRecords[Kaelen].ClearedDepths);
@@ -145,8 +147,8 @@ public sealed class MetaProfileRecordRunTests
         Assert.Equal(blitzWin.Performance.DeckSize, clashWin.Performance.DeckSize);
         Assert.True(blitzWin.Score.TotalScore > clashWin.Score.TotalScore);
 
-        MetaProfile higherFirst = MetaProfile.Empty.RecordRun(blitzWin).RecordRun(clashWin);
-        MetaProfile higherLast = MetaProfile.Empty.RecordRun(clashWin).RecordRun(blitzWin);
+        MetaProfile higherFirst = MetaProfile.Empty.RecordRun(blitzWin, Catalog).RecordRun(clashWin, Catalog);
+        MetaProfile higherLast = MetaProfile.Empty.RecordRun(clashWin, Catalog).RecordRun(blitzWin, Catalog);
 
         // DeepestVictory ties through PickHigher, LeanestVictory through PickLower.
         Assert.Equal(blitzWin.Identity.RunId, higherFirst.CareerRecords.DeepestVictory!.RunId);
@@ -179,7 +181,7 @@ public sealed class MetaProfileRecordRunTests
 
     private static MetaProfile BuildAgedOutProfile(RunHistoryEntry recordSetter)
     {
-        MetaProfile profile = MetaProfile.Empty.RecordRun(recordSetter);
+        MetaProfile profile = MetaProfile.Empty.RecordRun(recordSetter, Catalog);
         for (int i = 1; i <= MetaProfile.MaxLeaderboardRuns; i++)
         {
             RunHistoryEntry topWin = RunHistoryEntry.Create(
@@ -188,7 +190,7 @@ public sealed class MetaProfileRecordRunTests
                 new RunPerformance(70, 80, FinalSalvage: 200, DeckSize: 12, UpgradedCards: 4, EnchantedCards: 2, EquippedGearCount: 4),
                 new RunBuildSummary([Relic], [.. Enumerable.Repeat(Strike, 12)]),
                 T0.AddMinutes(i));
-            profile = profile.RecordRun(topWin);
+            profile = profile.RecordRun(topWin, Catalog);
         }
 
         for (int i = 1; i <= MetaProfile.MaxRecentRuns + 1; i++)
@@ -199,13 +201,13 @@ public sealed class MetaProfileRecordRunTests
                 new RunOutcome(false, 1, BattlesWon: 1, ElitesDefeated: 0, FloorsCleared: 1),
                 template.Performance,
                 template.Build,
-                template.CompletedAtUtc));
+                template.CompletedAtUtc), Catalog);
         }
 
         return profile;
     }
 
-    private static MetaProfile AfterTheDefeatAndTheWin() => MetaProfile.Empty.RecordRun(VaelisDefeat).RecordRun(VaelisWin);
+    private static MetaProfile AfterTheDefeatAndTheWin() => MetaProfile.Empty.RecordRun(VaelisDefeat, Catalog).RecordRun(VaelisWin, Catalog);
 
     private static RunHistoryEntry WinEntry(string id, ulong seed, CommanderDefId commander, BattleModeKind mode, int depth, int minutes) =>
         RunHistoryEntry.Create(

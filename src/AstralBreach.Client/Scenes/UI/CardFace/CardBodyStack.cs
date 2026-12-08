@@ -57,15 +57,15 @@ internal sealed class CardBodyStack
     }
 
     /// <summary>
-    /// Shows <paramref name="body"/>, with the art of <paramref name="card"/> drawn over <paramref name="frame"/>'s
+    /// Shows <paramref name="body"/> in the Heroic styling of <paramref name="heroicCosmetic"/>, with the art of <paramref name="card"/> drawn over <paramref name="frame"/>'s
     /// body. A card with no gear or enchantment hides the loadout line and leaves it as it was.
     /// </summary>
-    public void Show(CardSnapshot card, CardFrameLook frame, CardBodyLook body)
+    public void Show(CardSnapshot card, CardFrameLook frame, CardBodyLook body, HeroicCardCosmetic heroicCosmetic)
     {
         _nameLabel.Text = body.Name;
         AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
 
-        CardFrameStyler.ApplyCardArt(_art, _portraitFrame, _portraitRect, card, frame.TypeColor, frame.IsAffordable, frame.Body);
+        CardFrameStyler.ApplyCardArt(_art, _portraitFrame, _portraitRect, card, frame, heroicCosmetic);
 
         _enchantBadge.Visible = body.Loadout.HasValue;
         if (body.Loadout is CardLine loadout)

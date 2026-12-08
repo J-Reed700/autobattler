@@ -28,6 +28,7 @@ internal sealed class RunHistoryEntryDto
     public required IReadOnlyList<CardDefId> DeckCardIds { get; init; }
     public required RunScoreBreakdownDto Score { get; init; }
     public required DateTimeOffset CompletedAtUtc { get; init; }
+    public required IReadOnlyList<CosmeticDefId> MasteryUnlockedCosmeticIds { get; init; }
 
     public static RunHistoryEntryDto FromDomain(RunHistoryEntry entry)
     {
@@ -54,7 +55,8 @@ internal sealed class RunHistoryEntryDto
             RelicIds = entry.Build.RelicIds,
             DeckCardIds = entry.Build.DeckCardIds,
             Score = RunScoreBreakdownDto.FromDomain(entry.Score),
-            CompletedAtUtc = entry.CompletedAtUtc
+            CompletedAtUtc = entry.CompletedAtUtc,
+            MasteryUnlockedCosmeticIds = entry.MasteryUnlocks.CosmeticIds
         };
     }
 
@@ -64,5 +66,6 @@ internal sealed class RunHistoryEntryDto
         new RunPerformance(RemainingHp, MaxHp, FinalSalvage, DeckSize, UpgradedCards, EnchantedCards, EquippedGearCount),
         new RunBuildSummary(RelicIds, DeckCardIds),
         Score.ToDomain(),
-        CompletedAtUtc);
+        CompletedAtUtc,
+        new RunMasteryUnlocks([.. MasteryUnlockedCosmeticIds]));
 }

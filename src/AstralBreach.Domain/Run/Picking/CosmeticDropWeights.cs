@@ -3,35 +3,33 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Run.Picking;
 
 /// <summary>
-/// Each cosmetic rarity's weight in a trophy drop: a draw that favors mythic trophies leans hardest towards them after
-/// a boss, a plain boss drop leans towards rare ones, and an ordinary drop leans towards common ones.
+/// Each cosmetic rarity's weight in a trophy drop: a draw that leans mythic favors mythic trophies, hardest after a
+/// boss, a plain boss drop leans towards rare ones, and an ordinary elite drop leans towards uncommon ones.
 /// </summary>
 internal static class CosmeticDropWeights
 {
-    public static int For(CosmeticRarity rarity, bool preferMythic, bool isBoss) => (preferMythic, isBoss) switch
+    public static int For(CosmeticRarity rarity, CosmeticDropSource source, CosmeticDropLean lean) => source switch
     {
-        (true, _) => FavoringMythic(rarity, isBoss),
-        (false, true) => rarity switch
+        CosmeticDropSource.ActBoss => lean switch
         {
-            CosmeticRarity.Mythic => 4,
-            CosmeticRarity.Rare => 5,
-            CosmeticRarity.Uncommon => 2,
-            _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown cosmetic rarity.")
+            CosmeticDropLean.Mythic => Weigh(rarity, mythic: 8, rare: 4, uncommon: 1),
+            CosmeticDropLean.Ordinary => Weigh(rarity, mythic: 4, rare: 5, uncommon: 2),
+            _ => throw new ArgumentOutOfRangeException(nameof(lean), lean, "Unknown cosmetic drop lean.")
         },
-        (false, false) => rarity switch
+        CosmeticDropSource.Elite or CosmeticDropSource.ApexElite => lean switch
         {
-            CosmeticRarity.Mythic => 2,
-            CosmeticRarity.Rare => 4,
-            CosmeticRarity.Uncommon => 5,
-            _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown cosmetic rarity.")
-        }
+            CosmeticDropLean.Mythic => Weigh(rarity, mythic: 5, rare: 4, uncommon: 1),
+            CosmeticDropLean.Ordinary => Weigh(rarity, mythic: 2, rare: 4, uncommon: 5),
+            _ => throw new ArgumentOutOfRangeException(nameof(lean), lean, "Unknown cosmetic drop lean.")
+        },
+        _ => throw new ArgumentOutOfRangeException(nameof(source), source, "Unknown cosmetic drop source.")
     };
 
-    private static int FavoringMythic(CosmeticRarity rarity, bool isBoss) => rarity switch
+    private static int Weigh(CosmeticRarity rarity, int mythic, int rare, int uncommon) => rarity switch
     {
-        CosmeticRarity.Mythic => isBoss ? 8 : 5,
-        CosmeticRarity.Rare => 4,
-        CosmeticRarity.Uncommon => 1,
+        CosmeticRarity.Mythic => mythic,
+        CosmeticRarity.Rare => rare,
+        CosmeticRarity.Uncommon => uncommon,
         _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown cosmetic rarity.")
     };
 }

@@ -13,15 +13,17 @@ internal sealed class ResourceText
     private const string FontDataProperty = "data";
 
     private readonly PropertyDefaults _defaults;
+    private readonly ShaderUniformDefaults _shaderDefaults;
     private readonly Func<Node, string> _describeNode;
 
     // Each resource's text is worked out once per capture: a resource is met again for every node that refers to it.
     private readonly Dictionary<ulong, ResourceEntry> _entries = [];
     private readonly HashSet<ulong> _inProgress = [];
 
-    public ResourceText(PropertyDefaults defaults, Func<Node, string> describeNode)
+    public ResourceText(PropertyDefaults defaults, ShaderUniformDefaults shaderDefaults, Func<Node, string> describeNode)
     {
         _defaults = defaults;
+        _shaderDefaults = shaderDefaults;
         _describeNode = describeNode;
     }
 
@@ -118,7 +120,7 @@ internal sealed class ResourceText
         // A font's stored properties include the glyph caches that fill as any text is drawn with it, so they
         // depend on everything else on screen. The font file's bytes are what the font is.
         FontFile font => [Text(FontDataProperty, font.Get(FontDataProperty))],
-        ShaderMaterial material => ShaderMaterialText.Of(material, DescribeObject),
+        ShaderMaterial material => ShaderMaterialText.Of(material, DescribeObject, _shaderDefaults),
         ArrayMesh mesh => [.. _defaults.Changed(mesh, DescribeObject), .. MeshSurfaces(mesh)],
         _ => _defaults.Changed(resource, DescribeObject),
     };

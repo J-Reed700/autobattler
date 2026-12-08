@@ -90,4 +90,7 @@ internal sealed class TopBar
         _barStyle.BorderColor = BattleScreenPalette.TopBarBorder(faction);
         Portrait.ApplyTheme(faction);
     }
+
+    /// <summary>Applies the commander's equipped cosmetics to the top bar portrait.</summary>
+    public void ApplyCosmetics(CommanderCosmeticLook cosmetics) => Portrait.ApplyCosmetics(cosmetics);
 }
