@@ -1,4 +1,3 @@
-using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Board;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
@@ -73,10 +72,12 @@ internal sealed class CommandTour
 
     private UnitSnapshot Ally() => BoardHexes.Ally(_stage.Snapshot, "an ally");
 
-    private HexCoord BeyondDeployZone() => BoardHexes.First(
+    private HexCoord BeyondDeployZone() => BoardHexes.FirstOn(
+        _stage.Battle.Board,
         "an empty hex beyond the deploy zone",
-        hex => BoardHexes.IsEmpty(_stage.Snapshot, hex) && !BattleFactory.Board.IsInStartingZone(Faction.Player, hex));
+        hex => BoardHexes.IsEmpty(_stage.Snapshot, hex) && !_stage.Battle.Board.IsInStartingZone(Faction.Player, hex));
 
-    private HexCoord OpenDeployHex() => BoardHexes.First(
+    private HexCoord OpenDeployHex() => BoardHexes.FirstOn(
+        _stage.Battle.Board,
         "an empty deploy hex", hex => BoardHexes.IsEmpty(_stage.Snapshot, hex) && _stage.Battle.IsValidPlayerDeployHex(hex));
 }

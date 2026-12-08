@@ -22,7 +22,7 @@ internal sealed class BoardCloseCalls
 
     public IEnumerable<GoldenCue> Play()
     {
-        var gallery = new BoardGallery(_stage.Snapshot);
+        var gallery = new BoardGallery(_stage.Session);
         BoardGalleryUnit trooper = BoardGalleryUnit.Named("breach_trooper");
         _stage.BindAfresh(gallery.With(FirstId, [trooper with { IsHero = true }]));
         yield return GoldenCue.Checkpoint("the battle rebound with a reset beside a gallery standee shown a hero");

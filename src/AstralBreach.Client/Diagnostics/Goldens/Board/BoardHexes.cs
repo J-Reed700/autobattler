@@ -7,10 +7,6 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 /// <summary>Finds the hexes and units a scenario step needs in a seeded battle, in its board's own hex order.</summary>
 internal static class BoardHexes
 {
-    /// <summary>The first hex of the standard board that satisfies <paramref name="match"/>.</summary>
-    /// <exception cref="InvalidOperationException">No hex does, so the scenario lost its way.</exception>
-    public static HexCoord First(string what, Func<HexCoord, bool> match) => FirstOn(BattleFactory.Board, what, match);
-
     /// <summary>The first hex of <paramref name="board"/> that satisfies <paramref name="match"/>.</summary>
     /// <exception cref="InvalidOperationException">No hex does, so the scenario lost its way.</exception>
     public static HexCoord FirstOn(BattleBoardSnapshot board, string what, Func<HexCoord, bool> match) =>
@@ -39,9 +35,13 @@ internal static class BoardHexes
         snapshot.Deck.Hand.FirstOrDefault(c => c.DefId.Value == cardId)
             ?? throw new InvalidOperationException($"The hand holds no {cardId}.");
 
-    /// <summary>The first empty hex of <paramref name="faction"/>'s starting zone.</summary>
-    public static HexCoord EmptyIn(BattleSnapshot snapshot, Faction faction) =>
-        First($"empty hex in the {faction} zone", hex => IsEmpty(snapshot, hex) && BattleFactory.Board.IsInStartingZone(faction, hex));
+    /// <summary>The first empty hex of <paramref name="faction"/>'s starting zone on the battle's board.</summary>
+    public static HexCoord EmptyIn(BattleSession session, Faction faction)
+    {
+        BattleSnapshot snapshot = session.GetSnapshot();
+        BattleBoardSnapshot board = session.Board;
+        return FirstOn(board, $"empty hex in the {faction} zone", hex => IsEmpty(snapshot, hex) && board.IsInStartingZone(faction, hex));
+    }
 
     /// <summary>The first empty hex of the battle's board that the battle lets <paramref name="unit"/> move to.</summary>
     public static HexCoord FreeMove(BattleSession session, UnitId unit)

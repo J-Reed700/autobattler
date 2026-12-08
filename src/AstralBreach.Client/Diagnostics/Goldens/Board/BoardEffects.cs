@@ -22,7 +22,7 @@ internal sealed class BoardEffects
 
     public IEnumerable<GoldenCue> Play()
     {
-        var showcase = new BoardShowcase(_stage.Catalog, _stage.Snapshot);
+        var showcase = new BoardShowcase(_stage.Catalog, _stage.Session);
         _stage.Bind(showcase.Snapshot);
         yield return GoldenCue.Checkpoint("showcase units beside the battle's");
 

@@ -21,10 +21,10 @@ internal sealed class BoardGallery
     private readonly BattleSnapshot _battle;
     private readonly List<HexCoord> _open;
 
-    public BoardGallery(BattleSnapshot battle)
+    public BoardGallery(BattleSession session)
     {
-        _battle = battle;
-        _open = [.. BattleFactory.Board.Hexes.Where(hex => BoardHexes.IsEmpty(battle, hex))];
+        _battle = session.GetSnapshot();
+        _open = [.. session.Board.Hexes.Where(hex => BoardHexes.IsEmpty(_battle, hex))];
     }
 
     /// <summary>The battle with <paramref name="units"/> on its first open hexes, their ids counted up from <paramref name="firstId"/>, and the battle's own commander still its commander.</summary>

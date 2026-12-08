@@ -19,7 +19,7 @@ internal sealed class BoardPointing
     public IEnumerable<GoldenCue> Play()
     {
         BattleSnapshot snapshot = _stage.Snapshot;
-        HexCoord empty = BoardHexes.First("empty hex", hex => BoardHexes.IsEmpty(snapshot, hex));
+        HexCoord empty = BoardHexes.FirstOn(_stage.Session.Board, "empty hex", hex => BoardHexes.IsEmpty(snapshot, hex));
         UnitSnapshot commander = BoardHexes.Commander(snapshot);
 
         Pointer.Hover(empty);

@@ -74,7 +74,7 @@ internal sealed class WidgetBattle
     private HexCoord OpenDeployHex()
     {
         BattleSnapshot snapshot = Snapshot;
-        return BattleFactory.Board.Hexes
+        return Session.Board.Hexes
             .Where(hex => snapshot.Battlefield.UnitAt(hex) is null && Session.IsValidPlayerDeployHex(hex))
             .Cast<HexCoord?>()
             .FirstOrDefault()
