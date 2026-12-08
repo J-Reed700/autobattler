@@ -64,11 +64,11 @@ internal sealed class TrophyWalk
         MapNodeId next = RoomRoute.Next(map, MapNodeType.Elite);
         RoomRequire.Succeeded(run.SelectMapNode(next), $"selecting map node {next}");
         RunSnapshot room = run.GetSnapshot();
-        if (room.PhaseState.ActiveArmory is { } armory)
+        if (room.PhaseState.Stops.ActiveArmory is { } armory)
         {
             RoomRequire.Succeeded(run.ClaimArmoryGear(armory.GearChoices[0]), "claiming the armory's first gear module");
         }
-        else if (room.PhaseState.ActiveVault is not null)
+        else if (room.PhaseState.Stops.ActiveVault is not null)
         {
             RoomRequire.Succeeded(run.ClaimVaultItem(), "claiming the vault's item");
         }

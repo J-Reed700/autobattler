@@ -12,7 +12,7 @@ internal static class RunSnapshotAssertions
         AssertRoute(expected, actual);
         AssertInventory(expected, actual);
         AssertBoth(expected.PhaseState.PendingReward, actual.PhaseState.PendingReward, AssertRewardEquivalent);
-        AssertBoth(expected.PhaseState.ActiveShop, actual.PhaseState.ActiveShop, AssertShopEquivalent);
+        AssertBoth(expected.PhaseState.Stops.ActiveShop, actual.PhaseState.Stops.ActiveShop, AssertShopEquivalent);
         Assert.Equal(expected.PhaseState.ActiveEvent, actual.PhaseState.ActiveEvent);
         AssertBoth(expected.PhaseState.PendingActTransition, actual.PhaseState.PendingActTransition, AssertTransitionEquivalent);
         AssertMap(expected, actual);

@@ -24,11 +24,11 @@ public static class ForgeCampText
             $"Projected Hull: {commander.CurrentHp} → {rest.HpAfter} / {commander.MaxHp} (+{gain} HP)");
     }
 
-    /// <summary>The forge as the map's preview offers it: the rest, an upgrade while a deck card can take one, and an enchant.</summary>
+    /// <summary>The forge as the map's preview offers it: rest, upgrade (while eligible), enchant, or ascend a unit.</summary>
     public static string MapPreview(ForgeRestSnapshot rest, IEnumerable<RunCardSnapshot> deck) =>
         CardUpgradeText.AnyCardCanTakeOne(deck)
-            ? $"Repair Hull ({Repair(rest)}), Upgrade a Card, or Enchant a Unit/Banner."
-            : $"Repair Hull ({Repair(rest)}) or Enchant a Unit/Banner.";
+            ? $"Repair Hull ({Repair(rest)}), Upgrade a Card, Enchant a Unit/Banner, or Ascend a Unit."
+            : $"Repair Hull ({Repair(rest)}), Enchant a Unit/Banner, or Ascend a Unit.";
 
     /// <summary>The share of max HP the rest repairs, e.g. "+N% Max HP".</summary>
     private static string Repair(ForgeRestSnapshot rest)

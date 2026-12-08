@@ -29,9 +29,7 @@ public sealed class EnchantedDeploymentTests
             Faction.Player,
             deployHex,
             new CardInstanceId(1),
-            cardUpgradeLevel: 1,
-            enchantment: enchantment,
-            equippedItems: []);
+            new DeployedCardLoadout(UpgradeLevel: 1, PromotionTiers.Base, enchantment, []));
 
         Assert.NotNull(unit);
         Assert.Equal(140, unit.Stats.MaxHp); // 100 * 1.15 + 25
@@ -90,8 +88,8 @@ public sealed class EnchantedDeploymentTests
             new EncounterDefId("enc_reactor"),
             "Reactor Test",
             [
-                new EnemySpawnSpec(EnemyGruntDefId, 3, 2), // Adjacent to (2, 2)
-                new EnemySpawnSpec(EnemyTankDefId, 6, 5)   // Distant from (2, 2)
+                new EnemySpawnSpec(EnemyGruntDefId, 3, 2, StartingTier: PromotionTiers.Base), // Adjacent to (2, 2)
+                new EnemySpawnSpec(EnemyTankDefId, 6, 5, StartingTier: PromotionTiers.Base)   // Distant from (2, 2)
             ],
             BattlefieldLayout.Standard7x6);
 
@@ -107,9 +105,7 @@ public sealed class EnchantedDeploymentTests
             Faction.Player,
             ReactorHex,
             new CardInstanceId(1),
-            cardUpgradeLevel: 0,
-            enchantment: enchantment,
-            equippedItems: []);
+            new DeployedCardLoadout(UpgradeLevel: 0, PromotionTiers.Base, enchantment, []));
 
         Assert.NotNull(reactorUnit);
         return (battle, reactorUnit);

@@ -47,7 +47,7 @@ public sealed class ForgeCampTextTests
     public void TheMapPreviewOffersAnUpgradeWhileADeckCardCanTakeOne()
     {
         Assert.Equal(
-            "Repair Hull (+25% Max HP), Upgrade a Card, or Enchant a Unit/Banner.",
+            "Repair Hull (+25% Max HP), Upgrade a Card, Enchant a Unit/Banner, or Ascend a Unit.",
             ForgeCampText.MapPreview(QuarterRest, [Upgraded, Costly]));
     }
 
@@ -55,7 +55,7 @@ public sealed class ForgeCampTextTests
     public void TheMapPreviewOffersNoUpgradeOnceNoDeckCardCanTakeOne()
     {
         Assert.Equal(
-            "Repair Hull (+25% Max HP) or Enchant a Unit/Banner.",
+            "Repair Hull (+25% Max HP), Enchant a Unit/Banner, or Ascend a Unit.",
             ForgeCampText.MapPreview(QuarterRest, [Upgraded, Upgraded with { RunCardId = new RunCardId(5) }]));
     }
 

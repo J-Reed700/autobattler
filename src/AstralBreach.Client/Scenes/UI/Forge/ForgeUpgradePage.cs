@@ -72,7 +72,7 @@ internal sealed class ForgeUpgradePage
     public void ShowPicks(ForgeSelection selection, ForgeConfirmModel confirm)
     {
         ArgumentNullException.ThrowIfNull(selection);
-        _picks.Show(selection.UpgradeCard);
+        _picks.Show(key => key == selection.UpgradeCard);
         _confirm.Show(confirm);
     }
 
@@ -89,11 +89,11 @@ internal sealed class ForgeUpgradePage
 
         var grid = new GridContainer
         {
-            Columns = 4,
+            Columns = 5,
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
         };
-        grid.AddThemeConstantOverride("h_separation", 12);
-        grid.AddThemeConstantOverride("v_separation", 12);
+        grid.AddThemeConstantOverride("h_separation", 10);
+        grid.AddThemeConstantOverride("v_separation", 10);
         scroll.AddChild(grid);
         return grid;
     }

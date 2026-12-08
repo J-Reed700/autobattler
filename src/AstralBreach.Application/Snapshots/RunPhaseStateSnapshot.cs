@@ -4,15 +4,12 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
-/// The state of the rooms and screens the run passes through: the battle's spoils, the shop, the anomaly event,
-/// the vault, the armory, the act transition, and the cosmetic a victory awards. A part is null while the run has
-/// none.
+/// The state of the rooms and screens the run passes through: the battle's spoils, the anomaly event, the act
+/// transition, the cosmetic a victory awards, and the open non-combat stop room (shop, vault, armory, or forge camp).
 /// </summary>
 public sealed record RunPhaseStateSnapshot(
     BattleRewardSnapshot? PendingReward,
-    ShopSnapshot? ActiveShop,
     AnomalyEventDefinition? ActiveEvent,
-    VaultCacheSnapshot? ActiveVault,
-    ArmoryRelaySnapshot? ActiveArmory,
     ActTransitionSnapshot? PendingActTransition,
-    CosmeticDefId? VictoryCosmeticReward);
+    CosmeticDefId? VictoryCosmeticReward,
+    RunStopRoomsSnapshot Stops);

@@ -17,6 +17,17 @@ public sealed class PromotionStageTests
     [InlineData(-1)]
     public void ATierBelowTheFirstIsRefused(int tier) => Assert.Throws<ArgumentOutOfRangeException>(() => PromotionTiers.StageOf(tier));
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    [InlineData(7)]
+    public void ATierIsPromotedExactlyWhenItsStageIs(int tier) => Assert.Equal(PromotionTiers.StageOf(tier).IsPromoted(), PromotionTiers.IsPromoted(tier));
+
+    [Fact]
+    public void ATierBelowTheFirstHasNoPromotionToAnswer() => Assert.Throws<ArgumentOutOfRangeException>(() => PromotionTiers.IsPromoted(0));
+
     [Fact]
     public void TheStagesAreOrderedByPromotion() => Assert.True(PromotionStage.Base < PromotionStage.Veteran && PromotionStage.Veteran < PromotionStage.Apex && PromotionStage.Apex < PromotionStage.PastApex);
 

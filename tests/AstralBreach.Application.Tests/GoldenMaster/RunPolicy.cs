@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.GoldenMaster;
 
@@ -60,7 +61,7 @@ internal sealed class RunPolicy
             RunPhase.ForgeCamp => UseForge(session, snapshot),
             RunPhase.VoidMarket => _shop.Act(session, snapshot),
             RunPhase.AnomalyShrine => ResolveAnomaly(session, snapshot),
-            RunPhase.TreasureVault => OpenVault(session, RunPhaseState.Require(snapshot.PhaseState.ActiveVault, snapshot.Phase)),
+            RunPhase.TreasureVault => OpenVault(session, RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveVault, snapshot.Phase)),
             RunPhase.ArmoryRelay => VisitArmory(session, snapshot),
             RunPhase.ActTransition => AdvanceAct(session, snapshot),
             _ => throw new InvalidOperationException($"The run policy has no action for phase {snapshot.Phase}.")
@@ -142,11 +143,16 @@ internal sealed class RunPolicy
 
     private string UseForge(RunSession session, RunSnapshot snapshot)
     {
-        const int forgeOptions = 3;
+        const int forgeOptions = 4;
         int option = _forgeVisits++ % forgeOptions;
         RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.Forge.Upgrade is not null);
         RunCardSnapshot? enchantable = snapshot.Inventory.Deck.FirstOrDefault(c =>
             c.Forge.CanTakeEnchantment && c.Loadout.Enchantment is null);
+
+        if (option == 3 && TryAscendAtForge(session, snapshot) is { } ascended)
+        {
+            return ascended;
+        }
 
         if (option == 1 && unupgraded is not null)
         {
@@ -165,6 +171,30 @@ internal sealed class RunPolicy
         }
 
         return Do(session.UseForgeRest(), "forge rest");
+    }
+
+    private static string? TryAscendAtForge(RunSession session, RunSnapshot snapshot)
+    {
+        if (snapshot.PhaseState.Stops.ActiveForge is not { } forge)
+        {
+            return null;
+        }
+
+        foreach (ForgeAscensionOfferSnapshot offer in forge.AscensionOffers)
+        {
+            if (offer.AscensionOptions.FirstOrDefault(static o => o.CanAscendNow) is not { } target)
+            {
+                continue;
+            }
+
+            ForgeAscensionPayment payment = ForgeAscensionPayments.ForFirstSacrifice(offer, target);
+
+            return Do(
+                session.UseForgeAscend(target.TargetCardId, payment),
+                Describe($"forge ascend card {target.TargetCardId} via {offer.Tribute}"));
+        }
+
+        return null;
     }
 
     private string ResolveAnomaly(RunSession session, RunSnapshot snapshot)
@@ -204,7 +234,7 @@ internal sealed class RunPolicy
     private string VisitArmory(RunSession session, RunSnapshot snapshot)
     {
         const int armoryOptions = 4;
-        ArmoryRelaySnapshot armory = RunPhaseState.Require(snapshot.PhaseState.ActiveArmory, snapshot.Phase);
+        ArmoryRelaySnapshot armory = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveArmory, snapshot.Phase);
         int option = _armoryVisits++ % armoryOptions;
         if (option == 0 && armory.GearChoices.Count > 0)
         {

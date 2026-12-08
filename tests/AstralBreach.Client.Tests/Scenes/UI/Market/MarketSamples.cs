@@ -54,7 +54,12 @@ internal sealed class MarketSamples
 
     /// <summary>The card offered at its printed cost and level, unsold and from the commander's faction.</summary>
     public static ShopCardOfferSnapshot CardOffer(int offerIndex, CardDefinition card, ShopPriceSnapshot price) =>
-        new(offerIndex, card.Id, price, IsPurchased: false, IsExotic: false, UpgradeLevel: 0, RunSnapshots.PrintedCost(card));
+        new(
+            offerIndex,
+            new OfferedCardSnapshot(card.Id, UpgradeLevel: 0, PromotionTiers.Base, RunSnapshots.PrintedCost(card), IsHero: false),
+            price,
+            IsPurchased: false,
+            IsExotic: false);
 
     /// <summary>The commander the market header shows the hull of: 62 of 88.</summary>
     public RunCommanderSnapshot Commander => RunSnapshots.Commander(

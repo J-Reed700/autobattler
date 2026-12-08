@@ -38,6 +38,7 @@ internal static class GameAppWiring
         screens.ForgeCamp.RestRequested += () => app.ExecuteRunAction(s => s.UseForgeRest(), sfx => sfx.PlayShield());
         screens.ForgeCamp.UpgradeCardRequested += id => app.ExecuteRunAction(s => s.UseForgeUpgrade(id), sfx => sfx.PlayPromote());
         screens.ForgeCamp.EnchantCardRequested += (id, ench) => app.ExecuteRunAction(s => s.UseForgeEnchant(id, ench), sfx => sfx.PlayPromote());
+        screens.ForgeCamp.AscendCardRequested += (id, payment) => app.ExecuteRunAction(s => s.UseForgeAscend(id, payment), sfx => sfx.PlayPromote());
     }
 
     private static void WireMarketAndShrine(GameAppScreens screens, GameApp app)

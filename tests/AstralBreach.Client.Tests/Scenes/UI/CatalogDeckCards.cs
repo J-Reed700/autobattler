@@ -34,10 +34,10 @@ internal static class CatalogDeckCards
     // What the forge can do to the card: give it the upgrade, if any, and bind an enchantment where the run's rule for
     // its kind allows one.
     private static RunCardForgeSnapshot Forge(CardDefinition card, CardUpgradeSnapshot? upgrade) =>
-        new(upgrade, RunCardKinds.CanTakeEnchantment(card));
+        new(upgrade, RunCardKinds.CanTakeEnchantment(card), card.CanAscend);
 
     // How the run has built the card up: to the given upgrade level, with no enchantment and no gear, though it can carry
     // gear where the run's rule for its kind allows.
     private static RunCardLoadoutSnapshot Loadout(CardDefinition card, int upgradeLevel) =>
-        new(upgradeLevel, Enchantment: null, new RunCardGearSnapshot(RunCardKinds.CanCarryItems(card), EquippedItemIds: []));
+        new(upgradeLevel, PromotionTiers.Base, Enchantment: null, new RunCardGearSnapshot(RunCardKinds.CanCarryItems(card), EquippedItemIds: []));
 }

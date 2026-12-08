@@ -48,7 +48,7 @@ public sealed class DarkPactTests
         CardDefinition darkPactDef = CreateDarkPactCard();
         var allyId = new UnitDefId("unit_dark_pact_ally");
         UnitDefinition allyDef = new UnitDefinitionBuilder().Named(allyId, "Pact Ally").Build();
-        var card = new CardInstance(new CardInstanceId(1), darkPactDef);
+        var card = CardInstance.Unmodified(new CardInstanceId(1), darkPactDef);
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(allyDef)
             .WithCards(card)
@@ -56,7 +56,7 @@ public sealed class DarkPactTests
             .WithStatusHandlers([new OverloadHandler()])
             .Build();
         HexCoord adjacentHex = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value.GetNeighbors().First(battle.Grid.IsInBounds);
-        Unit ally = battle.TryDeployUnitFromCard(allyId, Faction.Player, adjacentHex, new CardInstanceId(99), 0, null, [])!;
+        Unit ally = battle.TryDeployUnitFromCard(allyId, Faction.Player, adjacentHex, new CardInstanceId(99), DeployedCardLoadouts.Plain)!;
         int allyHpBefore = ally.CurrentHp;
         battle.ApplyStatus(null, battle.PlayerCommanderId, StatusType.Overload, 2);
 
@@ -94,7 +94,7 @@ public sealed class DarkPactTests
         CardDefinition darkPactDef = CreateDarkPactCard();
 
         List<CardInstance> cards = Enumerable.Range(1, 8)
-            .Select(i => new CardInstance(new CardInstanceId(i), darkPactDef))
+            .Select(i => CardInstance.Unmodified(new CardInstanceId(i), darkPactDef))
             .ToList();
 
         BattleAggregate battle = SystemsBattle.Create(new() { Cards = cards, CommanderStartingHp = commanderHp });

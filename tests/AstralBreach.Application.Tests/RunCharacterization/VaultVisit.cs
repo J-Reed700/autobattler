@@ -13,7 +13,7 @@ internal sealed class VaultVisit(ExplorationContext context)
     public void Play(RunSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
-        VaultCacheSnapshot vault = RunPhaseState.Require(snapshot.PhaseState.ActiveVault, snapshot.Phase);
+        VaultCacheSnapshot vault = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveVault, snapshot.Phase);
         RunRecorder recorder = context.Recorder;
         if (!vault.OfferedItemId.HasValue)
         {

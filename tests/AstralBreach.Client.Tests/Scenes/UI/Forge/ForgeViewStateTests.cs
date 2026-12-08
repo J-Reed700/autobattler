@@ -4,10 +4,10 @@ using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 
-public sealed class ForgeCampStateTests
+public sealed class ForgeViewStateTests
 {
     private readonly ForgeDecks _decks = new(ShippedContent.Catalog);
-    private readonly ForgeCampState _state = new();
+    private readonly ForgeViewState _state = new();
 
     [Fact]
     public void NothingIsShownBeforeTheFirstRefresh()
@@ -41,5 +41,15 @@ public sealed class ForgeCampStateTests
         Assert.Null(_state.Selection.UpgradeCard);
         Assert.Null(_state.Selection.EnchantCard);
         Assert.Null(_state.Selection.Enchantment);
+    }
+
+    [Fact]
+    public void ARefreshPicksTheFirstOfferedTributeAndNothingElse()
+    {
+        _state.Refresh(_decks.Forge(deck: []));
+
+        Assert.Equal(ForgeAscensionTributeKind.AstralBullion, _state.Selection.AscendTribute);
+        Assert.Null(_state.Selection.AscendTarget);
+        Assert.Null(_state.Selection.AscendSacrifice);
     }
 }

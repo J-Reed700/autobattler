@@ -38,6 +38,7 @@ internal sealed class RunDto
     public required int RarePityOffset { get; init; }
     public required VaultCacheDto? ActiveVault { get; init; }
     public required ArmoryRelayDto? ActiveArmory { get; init; }
+    public required ForgeCampDto? ActiveForge { get; init; }
     public required IReadOnlyList<CardDefId> RecentlyOfferedCardIds { get; init; }
 
     public static RunDto FromDomain(RunMemento memento)
@@ -63,7 +64,7 @@ internal sealed class RunDto
             Deck = [.. memento.Deck.Cards.Select(RunCardDto.FromDomain)],
             Relics = memento.Loadout.Relics,
             PendingReward = memento.Position.Room.PendingReward is null ? null : BattleRewardDto.FromDomain(memento.Position.Room.PendingReward),
-            ActiveShop = memento.Position.Room.ActiveShop is null ? null : ShopDto.FromDomain(memento.Position.Room.ActiveShop),
+            ActiveShop = memento.Position.Room.Stops.Shop is null ? null : ShopDto.FromDomain(memento.Position.Room.Stops.Shop),
             ActiveEventId = memento.Position.Room.ActiveEventId,
             LastOutcome = memento.Position.Room.LastOutcome is null ? null : RoomOutcomeDto.FromDomain(memento.Position.Room.LastOutcome),
             ItemStash = memento.Loadout.ItemStash,
@@ -71,8 +72,9 @@ internal sealed class RunDto
             PendingActTransition = memento.Position.Room.PendingActTransition is null ? null : ActTransitionDto.FromDomain(memento.Position.Room.PendingActTransition),
             BreachDepth = memento.Identity.BreachDepth,
             RarePityOffset = memento.Offers.RarePityOffset,
-            ActiveVault = memento.Position.Room.ActiveVault is null ? null : VaultCacheDto.FromDomain(memento.Position.Room.ActiveVault),
-            ActiveArmory = memento.Position.Room.ActiveArmory is null ? null : ArmoryRelayDto.FromDomain(memento.Position.Room.ActiveArmory),
+            ActiveVault = memento.Position.Room.Stops.Vault is null ? null : VaultCacheDto.FromDomain(memento.Position.Room.Stops.Vault),
+            ActiveArmory = memento.Position.Room.Stops.Armory is null ? null : ArmoryRelayDto.FromDomain(memento.Position.Room.Stops.Armory),
+            ActiveForge = memento.Position.Room.Stops.Forge is null ? null : ForgeCampDto.FromDomain(memento.Position.Room.Stops.Forge),
             RecentlyOfferedCardIds = memento.Offers.RecentlyOffered
         };
     }
@@ -92,10 +94,12 @@ internal sealed class RunDto
             Phase,
             new RunRoomMemento(
                 PendingReward?.ToDomain(),
-                ActiveShop?.ToDomain(),
                 ActiveEventId,
                 LastOutcome?.ToDomain(),
                 PendingActTransition?.ToDomain(),
-                ActiveVault?.ToDomain(),
-                ActiveArmory?.ToDomain())));
+                new RunRoomStops(
+                    ActiveShop?.ToDomain(),
+                    ActiveVault?.ToDomain(),
+                    ActiveArmory?.ToDomain(),
+                    ActiveForge?.ToDomain()))));
 }

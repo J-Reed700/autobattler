@@ -23,7 +23,7 @@ public sealed class CatalogFaultTests
         int unitsBefore = battle.GetAliveUnits().Count;
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(
-            () => battle.TryDeployUnitFromCard(MissingUnitId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []));
+            () => battle.TryDeployUnitFromCard(MissingUnitId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), DeployedCardLoadouts.Plain));
 
         Assert.Contains($"'{MissingUnitId}'", fault.Message, StringComparison.Ordinal);
         Assert.Equal(unitsBefore, battle.GetAliveUnits().Count);
@@ -80,7 +80,7 @@ public sealed class CatalogFaultTests
         UnitDefId allyId = new("unit_net_ally");
         UnitDefinition ally = new UnitDefinitionBuilder().Named(allyId, "Net Ally").UnlockingAtTier2(MissingAugmentId).Build();
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).Build();
-        Unit? unit = battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
+        Unit? unit = battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), DeployedCardLoadouts.Plain);
         Assert.NotNull(unit);
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => battle.TryPromoteUnit(unit.Id));
@@ -93,7 +93,7 @@ public sealed class CatalogFaultTests
     {
         UnitDefId allyId = new("unit_net_ally");
         BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Ally").Build()).Build();
-        Unit? unit = battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
+        Unit? unit = battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), DeployedCardLoadouts.Plain);
         Assert.NotNull(unit);
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => battle.TryPromoteUnit(unit.Id));

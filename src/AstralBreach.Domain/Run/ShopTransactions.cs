@@ -21,7 +21,7 @@ internal static class ShopTransactions
         RunOperationError refusal = PurchaseRefusal(state, offer.IsPurchased, offer.Price);
         return refusal != RunOperationError.None
             ? RunChange.Refused(refusal)
-            : RunChange.To(DraftedCards.Joining(state.Paying(offer.Price), content, offer.CardDefId, offer.UpgradeLevel)
+            : RunChange.To(DraftedCards.JoiningAtTier(state.Paying(offer.Price), content, offer.CardDefId, offer.UpgradeLevel, offer.StartingTier)
                 .In(new ShopRoom(shop with { Cards = Replaced(shop.Cards, listIndex, offer with { IsPurchased = true }) })));
     });
 

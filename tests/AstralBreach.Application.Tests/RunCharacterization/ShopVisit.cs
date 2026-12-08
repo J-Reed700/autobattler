@@ -116,7 +116,7 @@ internal sealed class ShopVisit(ExplorationContext context)
     private void RemoveCard(bool preferEquipped)
     {
         RunSnapshot snapshot = context.Snapshot();
-        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase);
+        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveShop, snapshot.Phase);
         IReadOnlyList<RunCardSnapshot> deck = snapshot.Inventory.Deck;
         if (snapshot.Inventory.Salvage < shop.CardRemoval.Price.Amount || deck.Count <= snapshot.Inventory.MinimumDeckSize)
         {
@@ -134,6 +134,6 @@ internal sealed class ShopVisit(ExplorationContext context)
     {
         RunSnapshot snapshot = context.Snapshot();
         salvage = snapshot.Inventory.Salvage;
-        return RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase);
+        return RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveShop, snapshot.Phase);
     }
 }

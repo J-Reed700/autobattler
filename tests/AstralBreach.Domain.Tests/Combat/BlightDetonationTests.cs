@@ -79,9 +79,9 @@ public sealed class BlightDetonationTests
             new EncounterDefId("enc_blight_target"),
             "Blight Target",
             [
-                new EnemySpawnSpec(EnemyGruntDefId, 4, 2), // Primary target
-                new EnemySpawnSpec(EnemyTankDefId, 5, 2),  // Adjacent to primary (distance 1)
-                new EnemySpawnSpec(EnemyTankDefId, 6, 5)   // Distant (distance > 1)
+                new EnemySpawnSpec(EnemyGruntDefId, 4, 2, StartingTier: PromotionTiers.Base), // Primary target
+                new EnemySpawnSpec(EnemyTankDefId, 5, 2, StartingTier: PromotionTiers.Base),  // Adjacent to primary (distance 1)
+                new EnemySpawnSpec(EnemyTankDefId, 6, 5, StartingTier: PromotionTiers.Base)   // Distant (distance > 1)
             ],
             BattlefieldLayout.Standard7x6);
 
@@ -96,7 +96,7 @@ public sealed class BlightDetonationTests
                 CardTargetRule.AnyEnemy,
                 OrderEffects: [TestSteps.DetonateTargetBlight(6, splashRadius: 1)]));
 
-        var detonateCard = new CardInstance(new CardInstanceId(1), detonateCardDef);
+        var detonateCard = CardInstance.Unmodified(new CardInstanceId(1), detonateCardDef);
         BattleAggregate battle = _fixture.CreateBattle([detonateCard], encounter);
         battle.BeginCommandPhase();
 
@@ -111,9 +111,9 @@ public sealed class BlightDetonationTests
             new EncounterDefId("enc_blight_all"),
             "Blight All",
             [
-                new EnemySpawnSpec(EnemyTankDefId, 4, 1), // 4 stacks -> dmg 20, consume (4+1)/2 = 2 -> 2 left
-                new EnemySpawnSpec(EnemyTankDefId, 5, 2), // 5 stacks -> dmg 25, consume (5+1)/2 = 3 -> 2 left
-                new EnemySpawnSpec(EnemyGruntDefId, 6, 4) // 0 stacks -> untouched
+                new EnemySpawnSpec(EnemyTankDefId, 4, 1, StartingTier: PromotionTiers.Base), // 4 stacks -> dmg 20, consume (4+1)/2 = 2 -> 2 left
+                new EnemySpawnSpec(EnemyTankDefId, 5, 2, StartingTier: PromotionTiers.Base), // 5 stacks -> dmg 25, consume (5+1)/2 = 3 -> 2 left
+                new EnemySpawnSpec(EnemyGruntDefId, 6, 4, StartingTier: PromotionTiers.Base) // 0 stacks -> untouched
             ],
             BattlefieldLayout.Standard7x6);
 
@@ -125,7 +125,7 @@ public sealed class BlightDetonationTests
             new CardCost(1),
             new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [TestSteps.BurstAllEnemiesBlight(5)]));
 
-        var plagueCard = new CardInstance(new CardInstanceId(1), plagueCardDef);
+        var plagueCard = CardInstance.Unmodified(new CardInstanceId(1), plagueCardDef);
         BattleAggregate battle = _fixture.CreateBattle([plagueCard], encounter);
         battle.BeginCommandPhase();
 

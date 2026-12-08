@@ -17,9 +17,10 @@ public sealed class DraftRunTests
 
         deck.Add(BattleDeckCard.Unmodified(new CardDefId("b")));
         relics.Clear();
-        run.AddCard(new CardDefId("c"), upgradeLevel: 0);
+        run.AddCard(new CardDefId("c"), upgradeLevel: 0, PromotionTiers.Veteran);
 
         Assert.Equal(["a", "c"], run.Deck.Select(c => c.CardId.Value));
+        Assert.Equal(PromotionTiers.Veteran, run.Deck[^1].StartingTier);
         Assert.Equal(["r"], run.Relics.Select(r => r.Value));
     }
 

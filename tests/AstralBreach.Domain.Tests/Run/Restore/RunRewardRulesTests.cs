@@ -18,7 +18,7 @@ public sealed class RunRewardRulesTests
         RestoreCase.OnMap("both spoils refused on an apex", $"Saved reward refuses both major spoils after a battle on apex node {RestoreFixture.ApexElite.Id}.",
             static () => WithMajorSpoils(RestoreFixture.AtApexReward(), static spoils => spoils with { AllowBoth = false, ItemClaimed = false })),
         RestoreCase.OnMap("card claimed but none dropped", "Saved reward has its card claimed but dropped none.",
-            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = new CardDraft([], [], Claimed: true) })),
+            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = new CardDraft([], [], [], Claimed: true) })),
         RestoreCase.OnMap("relic claimed but none dropped", "Saved reward has its relic claimed but dropped none.",
             static () => RestoreFixture.AtReward(static reward => reward with { MajorSpoils = reward.MajorSpoils with { Relic = null, RelicClaimed = true } })),
         RestoreCase.OnMap("item claimed but none dropped", "Saved reward has its item claimed but dropped none.",

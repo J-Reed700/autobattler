@@ -23,18 +23,24 @@ internal static class ArmorySnapshots
         {
             PhaseState = armory.PhaseState with
             {
-                ActiveArmory = relay with { RequisitionCards = [cards[0] with { UpgradeLevel = 1 }, .. cards.Skip(1)] }
+                Stops = armory.PhaseState.Stops with
+                {
+                    ActiveArmory = relay with { RequisitionCards = [cards[0] with { UpgradeLevel = 1 }, .. cards.Skip(1)] }
+                }
             },
             Inventory = armory.Inventory with { Deck = [RoomCards.Enchanted(deck[0], enchantment), .. deck.Skip(1)] }
         };
     }
 
     /// <summary>The armory screen's snapshot with no armory in it.</summary>
-    public static RunSnapshot NoArmory(RunSnapshot armory) => armory with { PhaseState = armory.PhaseState with { ActiveArmory = null } };
+    public static RunSnapshot NoArmory(RunSnapshot armory) => armory with
+    {
+        PhaseState = armory.PhaseState with { Stops = armory.PhaseState.Stops with { ActiveArmory = null } }
+    };
 
     /// <summary>The armory with nothing in the deck.</summary>
     public static RunSnapshot EmptyDeck(RunSnapshot armory) => armory with { Inventory = armory.Inventory with { Deck = [] } };
 
     private static ArmoryRelaySnapshot Relay(RunSnapshot armory) =>
-        armory.PhaseState.ActiveArmory ?? throw new InvalidOperationException("The snapshot has no armory to change.");
+        armory.PhaseState.Stops.ActiveArmory ?? throw new InvalidOperationException("The snapshot has no armory to change.");
 }

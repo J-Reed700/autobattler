@@ -153,8 +153,8 @@ public sealed class StarsAndForgingTests
             new CardCost(Energy: 1, Stars: 2),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.DamageTarget(25)]));
 
-        var hoardCard = new CardInstance(new CardInstanceId(1), starGrantCardDef);
-        var spendCard = new CardInstance(new CardInstanceId(2), starSpendCardDef);
+        var hoardCard = CardInstance.Unmodified(new CardInstanceId(1), starGrantCardDef);
+        var spendCard = CardInstance.Unmodified(new CardInstanceId(2), starSpendCardDef);
 
         BattleAggregate battle = _fixture.CreateBattle([hoardCard, spendCard]);
         battle.BeginCommandPhase();
@@ -176,7 +176,7 @@ public sealed class StarsAndForgingTests
                 OrderEffects: [new ForgeConstructStep(new UnitDefId("forge_colossus_construct"), 5, 10, 18)],
                 StarsGranted: 1));
 
-        CardInstance[] forges = Enumerable.Range(1, 3).Select(id => new CardInstance(new CardInstanceId(id), forgeCardDef)).ToArray();
+        CardInstance[] forges = Enumerable.Range(1, 3).Select(id => CardInstance.Unmodified(new CardInstanceId(id), forgeCardDef)).ToArray();
         BattleAggregate battle = _fixture.CreateBattle(forges);
         battle.BeginCommandPhase();
         return (battle, forges);

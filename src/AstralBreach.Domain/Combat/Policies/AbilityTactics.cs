@@ -28,14 +28,9 @@ public static class AbilityTactics
                 context.Enemies.Any(e => context.Caster.DistanceTo(e) <= wr.Radius));
         }
 
-        if (targeted.All(step => IsPureAllyAction<HealAction>(step)))
+        if (targeted.All(IsPureAllyRecovery))
         {
-            return EligibleAllies(targeted, context).Any(a => a.Unit.CurrentHp < a.Unit.Stats.MaxHp);
-        }
-
-        if (targeted.All(step => IsPureAllyAction<CleanseAction>(step)))
-        {
-            return EligibleAllies(targeted, context).Any(a => a.Unit.Statuses.HasNegativeStatus);
+            return targeted.Any(step => StepHasUsefulRecovery(step, context));
         }
 
         return true;
@@ -98,12 +93,20 @@ public static class AbilityTactics
         wr.Center.FirstOf.Count > 0 &&
         wr.Center.FirstOf[0] == HexAnchor.SourceHex;
 
-    private static bool IsPureAllyAction<TAction>(TargetedStep step) where TAction : UnitAction =>
+    private static bool IsPureAllyRecovery(TargetedStep step) =>
         step.Targets is not WithinRadiusSelector { Side: TargetSide.Enemies } &&
         step.Targets is not PrimaryTargetSelector &&
         step.Actions.Count > 0 &&
-        step.Actions.All(a => a is TAction) &&
+        step.Actions.All(a => a is HealAction or CleanseAction) &&
         IsAllySelector(step.Targets);
+
+    private static bool StepHasUsefulRecovery(TargetedStep step, AbilityCastContext context)
+    {
+        List<PositionedUnit> allies = EligibleAllies([step], context).ToList();
+        bool canHeal = step.Actions.Any(a => a is HealAction) && allies.Any(a => a.Unit.CurrentHp < a.Unit.Stats.MaxHp);
+        bool canCleanse = step.Actions.Any(a => a is CleanseAction) && allies.Any(a => a.Unit.Statuses.HasNegativeStatus);
+        return canHeal || canCleanse;
+    }
 
     private static bool IsAllySelector(TargetSelector selector) => selector switch
     {

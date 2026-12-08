@@ -20,7 +20,7 @@ internal static class ReliquaryVaultMapper
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(catalog);
-        VaultCacheSnapshot vault = run.PhaseState.ActiveVault ?? throw new InvalidOperationException(
+        VaultCacheSnapshot vault = run.PhaseState.Stops.ActiveVault ?? throw new InvalidOperationException(
             $"The reliquary vault needs an open vault, but the run is in {run.Phase}.");
 
         return new ReliquaryVaultModel(

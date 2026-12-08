@@ -113,5 +113,5 @@ public sealed class MajorSpoilsSnapshotTests
     }
 
     private MajorSpoilsSnapshot Snapshot(MajorSpoils spoils) =>
-        RunPhaseStateMapper.ToSnapshot(new BattleRewardState(25, new CardDraft([], [], Claimed: false), spoils, CosmeticReward: null), _catalog).MajorSpoils;
+        RunPhaseStateMapper.ToSnapshot(new BattleRewardState(25, new CardDraft([], [], [], Claimed: false), spoils, CosmeticReward: null), _catalog).MajorSpoils;
 }

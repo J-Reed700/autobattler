@@ -41,10 +41,10 @@ internal static class RunStepFormatter
         RunPhase.MapNavigation => "reach " + Join(snapshot.Map.Route.ReachableNodeIds.Select(id => DescribeMapNode(snapshot.Map.GetNode(id)))),
         RunPhase.InBattle => DescribeEncounter(snapshot),
         RunPhase.BattleReward => DescribeReward(RunPhaseState.Require(snapshot.PhaseState.PendingReward, snapshot.Phase)),
-        RunPhase.VoidMarket => DescribeShop(RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase)),
+        RunPhase.VoidMarket => DescribeShop(RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveShop, snapshot.Phase)),
         RunPhase.AnomalyShrine => DescribeEvent(RunPhaseState.Require(snapshot.PhaseState.ActiveEvent, snapshot.Phase)),
-        RunPhase.TreasureVault => DescribeVault(RunPhaseState.Require(snapshot.PhaseState.ActiveVault, snapshot.Phase)),
-        RunPhase.ArmoryRelay => DescribeArmory(RunPhaseState.Require(snapshot.PhaseState.ActiveArmory, snapshot.Phase)),
+        RunPhase.TreasureVault => DescribeVault(RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveVault, snapshot.Phase)),
+        RunPhase.ArmoryRelay => DescribeArmory(RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveArmory, snapshot.Phase)),
         RunPhase.ActTransition => DescribeActTransition(RunPhaseState.Require(snapshot.PhaseState.PendingActTransition, snapshot.Phase)),
         _ => Nothing
     };
@@ -82,7 +82,7 @@ internal static class RunStepFormatter
 
     private static string DescribeShop(ShopSnapshot shop) => string.Create(
         CultureInfo.InvariantCulture,
-        $"cards {Join(shop.Cards.Select(o => Offer(o.CardDefId.Value, o.Price.Amount, o.IsPurchased)))} " +
+        $"cards {Join(shop.Cards.Select(o => Offer(o.Card.CardDefId.Value, o.Price.Amount, o.IsPurchased)))} " +
         $"relics {Join(shop.Relics.Select(o => Offer(o.RelicDefId.Value, o.Price.Amount, o.IsPurchased)))} " +
         $"items {Join(shop.Items.Select(o => Offer(o.ItemDefId.Value, o.Price.Amount, o.IsPurchased)))} " +
         $"removal {shop.CardRemoval.Price.Amount}{(shop.CardRemoval.Used ? "*" : string.Empty)} reroll {shop.RerollPrice.Amount}x{shop.RerollCount}");

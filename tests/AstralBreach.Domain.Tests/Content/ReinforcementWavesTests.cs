@@ -7,7 +7,7 @@ public sealed class ReinforcementWavesTests
 {
     private static readonly UnitDefId Enemy = new("enemy");
 
-    private static EnemySpawnSpec Spawn(int pulse) => new(Enemy, 0, 0, SpawnPulse: pulse);
+    private static EnemySpawnSpec Spawn(int pulse) => new(Enemy, 0, 0, StartingTier: PromotionTiers.Base, SpawnPulse: pulse);
 
     private static BreachEnemyModifiers EnemiesAt(int depth) => BreachDepthModifiers.ForDepth(depth).Enemies;
 

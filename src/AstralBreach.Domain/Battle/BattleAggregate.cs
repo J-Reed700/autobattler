@@ -229,18 +229,22 @@ public sealed class BattleAggregate : IBattleCombatContext
     public bool HoldsAugment(AugmentDefId augmentDefId) => _a.Augments.Contains(augmentDefId);
 
     /// <summary>
-    /// Deploys the unit a card names with the card's upgrades, enchantment and items; null when its hex is refused. A
-    /// unit missing from the catalog is a fault.
+    /// Deploys the unit a card names with the card's upgrades, starting tier, enchantment and items; null when its hex
+    /// is refused. A unit missing from the catalog is a fault.
     /// </summary>
     public Unit? TryDeployUnitFromCard(
-        UnitDefId unitDefId, Faction faction, HexCoord position, CardInstanceId sourceCardId,
-        int cardUpgradeLevel, CardEnchantmentDefinition? enchantment, IReadOnlyList<ItemDefinition> equippedItems)
+        UnitDefId unitDefId,
+        Faction faction,
+        HexCoord position,
+        CardInstanceId sourceCardId,
+        DeployedCardLoadout loadout)
     {
-        Unit? unit = _a.Spawner.TrySpawn(UnitArrival.FromCard(_a.Units.Get(unitDefId), faction, position, sourceCardId));
+        ArgumentNullException.ThrowIfNull(loadout);
+        Unit? unit = _a.Spawner.TrySpawn(UnitArrival.FromCard(_a.Units.Get(unitDefId), faction, position, sourceCardId, loadout.StartingTier));
         if (unit is not null)
         {
-            _a.Loadouts.ApplyCard(unit, cardUpgradeLevel, enchantment);
-            _a.Loadouts.ApplyItems(unit, equippedItems);
+            _a.Loadouts.ApplyCard(unit, loadout.UpgradeLevel, loadout.Enchantment);
+            _a.Loadouts.ApplyItems(unit, loadout.EquippedItems);
         }
 
         EventBus.Flush();

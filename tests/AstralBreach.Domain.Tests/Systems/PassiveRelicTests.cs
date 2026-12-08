@@ -114,7 +114,7 @@ public sealed class PassiveRelicTests
             new CardPlay(CardType.Augment, CardTargetRule.AnyAlly, AugmentDefId: augId));
 
         List<CardInstance> cards = Enumerable.Range(1, 10)
-            .Select(i => new CardInstance(new CardInstanceId(i), augCardDef))
+            .Select(i => CardInstance.Unmodified(new CardInstanceId(i), augCardDef))
             .ToList();
 
         BattleAggregate battle = SystemsBattle.Create(new()

@@ -1,4 +1,5 @@
 using AstralBreach.Audio.Cues;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Scenes.UI.CommanderBarkOverlay;
 
@@ -62,8 +63,8 @@ internal static class JuicePlanner
     // promotion, then a big hit by the player's side.
     private static MomentCue? PromotionCue(PromotionStage stage) => stage switch
     {
-        PromotionStage.Apex or PromotionStage.PastApex => new MomentCue("★★★ APEX OVERDRIVE", BattleTone.TierApexGold),
-        PromotionStage.Veteran => new MomentCue("★★ VETERAN ASCENSION", BattleTone.ForgeMoltenGold),
+        PromotionStage.Apex or PromotionStage.PastApex => new MomentCue(PromotionCueText.ApexOverdrive, BattleTone.TierApexGold),
+        PromotionStage.Veteran => new MomentCue(UnitDossierText.VeteranAscension, BattleTone.ForgeMoltenGold),
         PromotionStage.Base => null,
         _ => throw new ArgumentOutOfRangeException(nameof(stage), stage, "Undefined promotion stage.")
     };

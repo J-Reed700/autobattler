@@ -134,14 +134,14 @@ internal sealed class MarketScenario
     private RunSnapshot UpgradedOfferAndEnchantedCard()
     {
         RunSnapshot market = Snapshot();
-        CardDefinition firstOffer = _catalog.GetCard(Shop().Cards[0].CardDefId);
+        CardDefinition firstOffer = _catalog.GetCard(Shop().Cards[0].Card.CardDefId);
         return MarketSnapshots.UpgradedOfferAndEnchantedCard(market, firstOffer, _catalog.GetEnchantment(ShownEnchantment));
     }
 
     private RunSnapshot Snapshot() => _stage.Run.GetSnapshot();
 
     private ShopSnapshot Shop() =>
-        Snapshot().PhaseState.ActiveShop ?? throw new InvalidOperationException("The run has no market open.");
+        Snapshot().PhaseState.Stops.ActiveShop ?? throw new InvalidOperationException("The run has no market open.");
 
     private ScrollContainer Body() => RoomControls.Scroll(_view, 0);
 

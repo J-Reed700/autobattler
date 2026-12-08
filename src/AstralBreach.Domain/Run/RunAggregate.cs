@@ -46,6 +46,7 @@ public sealed class RunAggregate
     public AnomalyEventDefId? ActiveEventId => _state.Position.ActiveEventId;
     public VaultCacheState? ActiveVault => _state.Position.ActiveVault;
     public ArmoryRelayState? ActiveArmory => _state.Position.ActiveArmory;
+    public ForgeCampState? ActiveForge => _state.Position.ActiveForge;
     public RoomOutcome? LastOutcome => _state.Position.LastOutcome;
     public ActTransitionState? PendingActTransition => _state.Position.PendingActTransition;
     public CosmeticDefId? VictoryCosmeticReward => _state.Position.VictoryCosmeticReward;
@@ -60,6 +61,13 @@ public sealed class RunAggregate
     /// is left for the map, so the node the commander fell on doesn't count.
     /// </summary>
     public int FloorsCleared => _state.Position.FloorsCleared;
+
+    /// <summary>The open forge camp's tributes, priced for the run as it stands.</summary>
+    /// <exception cref="InvalidOperationException">The run isn't at a forge camp.</exception>
+    public IReadOnlyList<ForgeAscensionOffer> OpenForgeAscensionOffers() => ForgeAscensionOffers.Of(
+        _state,
+        _content,
+        _state.Position.ActiveForge ?? throw new InvalidOperationException("The run isn't at a forge camp."));
 
     /// <summary>Whether the deck is above its minimum size, so a card can still leave it.</summary>
     public bool DeckCanLoseCard => _state.Deck.CanLoseCard;
@@ -181,6 +189,9 @@ public sealed class RunAggregate
 
     public RunOperationError UseForgeEnchant(RunCardId runCardId, EnchantmentDefId enchantmentId) =>
         Apply(ForgeActions.Enchant(_state, _content, runCardId, enchantmentId));
+
+    public RunOperationError UseForgeAscend(RunCardId runCardId, ForgeAscensionPayment payment) =>
+        Apply(ForgeActions.Ascend(_state, _content, runCardId, payment));
 
     public RunOperationError BuyShopCard(int offerIndex) => Apply(ShopTransactions.BuyCard(_state, _content, offerIndex));
 

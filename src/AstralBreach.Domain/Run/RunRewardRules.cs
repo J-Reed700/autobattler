@@ -31,6 +31,9 @@ internal static class RunRewardRules
             cards.UpgradeLevels.Count == cards.Choices.Count,
             $"Saved reward has {cards.UpgradeLevels.Count} upgrade levels for {cards.Choices.Count} card choices.");
         UnreachableStateException.ThrowUnless(
+            cards.StartingTiers.Count == cards.Choices.Count,
+            $"Saved reward has {cards.StartingTiers.Count} starting tiers for {cards.Choices.Count} card choices.");
+        UnreachableStateException.ThrowUnless(
             reward.SalvageReward >= 0,
             $"Saved reward pays {reward.SalvageReward} Salvage; a reward never takes Salvage away.");
         UnreachableStateException.ThrowUnless(

@@ -31,7 +31,7 @@ public sealed class MarketOfferMapperTests
         Assert.Equal(new MarketCardBadgesModel(new EnergyCostSnapshot(3, false, 0), false, null, null, "UNIT"), offer.Badges);
         Assert.Equal(
             new MarketCardFaceModel(
-                new CardArtSubject(CardType.Unit, _samples.Unit.Play.DeployUnitDefId, "Astral Railgunner", _samples.Unit.Description),
+                new CardArtSubject(CardType.Unit, _samples.Unit.Play.DeployUnitDefId, "Astral Railgunner", _samples.Unit.Description, PromotionStage.Base),
                 "Astral Railgunner",
                 false,
                 _samples.Unit.Description),
@@ -39,9 +39,23 @@ public sealed class MarketOfferMapperTests
     }
 
     [Fact]
+    public void APromotedSchematicsTypeBadgeCarriesItsStarsAndABaseOneDoesNot()
+    {
+        ShopCardOfferSnapshot baseOffer = CardOffer(0, _samples.Unit, InReach(60));
+        ShopCardOfferSnapshot veteran = baseOffer with { Card = baseOffer.Card with { StartingTier = PromotionTiers.Veteran } };
+
+        Assert.Equal(CardStartingTierText.WithBadge("UNIT", PromotionTiers.Veteran), Offers().Card(veteran).Badges.Type);
+        Assert.Equal("UNIT", Offers().Card(baseOffer).Badges.Type);
+    }
+
+    [Fact]
     public void AnUpgradedSchematicBelowItsPrintedCostSaysSo()
     {
-        ShopCardOfferSnapshot upgraded = CardOffer(0, _samples.Banner, InReach(60)) with { UpgradeLevel = 1, Cost = new EnergyCostSnapshot(0, false, 0) };
+        ShopCardOfferSnapshot baseOffer = CardOffer(0, _samples.Banner, InReach(60));
+        ShopCardOfferSnapshot upgraded = baseOffer with
+        {
+            Card = baseOffer.Card with { UpgradeLevel = 1, Cost = new EnergyCostSnapshot(0, false, 0) }
+        };
 
         MarketCardOfferModel offer = Offers().Card(upgraded);
 
@@ -61,7 +75,12 @@ public sealed class MarketOfferMapperTests
     [Fact]
     public void ASchematicTheCatalogLacksStopsTheMarket()
     {
-        var missing = new ShopCardOfferSnapshot(0, new CardDefId("card_not_in_the_catalog"), InReach(60), false, IsExotic: true, 0, new EnergyCostSnapshot(0, false, 0));
+        var missing = new ShopCardOfferSnapshot(
+            0,
+            new OfferedCardSnapshot(new CardDefId("card_not_in_the_catalog"), 0, PromotionTiers.Base, new EnergyCostSnapshot(0, false, 0), IsHero: false),
+            InReach(60),
+            false,
+            IsExotic: true);
 
         Assert.Throws<KeyNotFoundException>(() => Offers().Card(missing));
     }
