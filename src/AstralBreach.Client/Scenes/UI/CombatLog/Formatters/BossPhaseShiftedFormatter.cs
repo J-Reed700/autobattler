@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using System.Globalization;
 using AstralBreach.Domain.Events;
 
@@ -15,9 +16,10 @@ internal sealed class BossPhaseShiftedFormatter : CombatLogFormatter<BossPhaseSh
         string order = ev.OrderedTargetId is { } targetId
             ? $" [color={CombatLogInk.Dim}]· Focus {CombatLogMarkup.Escape(names.NameOf(targetId))}[/color]"
             : string.Empty;
-        string phaseTag = string.Create(CultureInfo.InvariantCulture, $"PHASE {ev.PhaseNumber}");
+        string phaseTag = CombatLogText.PhaseTag(ev.PhaseNumber);
         return LoggedEvent.Line(
-            $"{CombatLogMarkup.TimeTag(ev.Tick)} [color={CombatLogInk.Damage}]{phaseTag}[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(boss)}[/color] [color={CombatLogInk.Dim}]·[/color] [color={CombatLogInk.Secondary}]{CombatLogMarkup.Escape(ev.PhaseName)}[/color]{surge}{order}",
-            isCommanderFocus: false);
+            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]{phaseTag}[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(boss)}[/color] [color={CombatLogInk.Dim}]·[/color] [color={CombatLogInk.Secondary}]{CombatLogMarkup.Escape(ev.PhaseName)}[/color]{surge}{order}",
+            isCommanderFocus: false,
+            CombatLogCategory.Cast);
     }
 }

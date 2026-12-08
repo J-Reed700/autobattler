@@ -14,7 +14,7 @@ public sealed class UnitDeployedFormatterTests
     [Fact]
     public void DeploysThePlayersUnitUnderTheNameItsDefinitionGivesAndSightsItByThatName() =>
         Assert.Equal(
-            LoggedEvent.Line($"{CombatLogMarkup.TimeTag(0)} [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Astral Railgunner[/color]", isCommanderFocus: false) with
+            LoggedEvent.Line($"{CombatLogMarkup.TimeTag(0)} [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Astral Railgunner[/color]", isCommanderFocus: false, CombatLogCategory.System) with
             {
                 Sighting = new UnitSighting(Arrival, "Astral Railgunner", Faction.Player),
             },
@@ -26,7 +26,7 @@ public sealed class UnitDeployedFormatterTests
         LoggedEvent logged = _formatter.Format(Deployed(tick: 0, Faction.Enemy), LogUnits.Roster());
 
         Assert.Equal(
-            new CombatLogEntry($"{CombatLogMarkup.TimeTag(0)} [color=#C85360]BREACH[/color] [color=#ECEFF4]Astral Railgunner[/color]", IsCommanderFocus: false),
+            new CombatLogEntry($"{CombatLogMarkup.TimeTag(0)} [color=#C85360]BREACH[/color] [color=#ECEFF4]Astral Railgunner[/color]", IsCommanderFocus: false, CombatLogCategory.System),
             logged.Entry);
         Assert.Equal(new UnitSighting(Arrival, "Astral Railgunner", Faction.Enemy), logged.Sighting);
     }
@@ -34,7 +34,7 @@ public sealed class UnitDeployedFormatterTests
     [Fact]
     public void AnEnemyArrivingMidBattleIsABreachTheCommanderFilterKeeps() =>
         Assert.Equal(
-            new CombatLogEntry($"{CombatLogMarkup.TimeTag(60)} [color=#C85360]BREACH[/color] [color=#ECEFF4]Astral Railgunner[/color]", IsCommanderFocus: true),
+            new CombatLogEntry($"{CombatLogMarkup.TimeTag(60)} [color=#C85360]BREACH[/color] [color=#ECEFF4]Astral Railgunner[/color]", IsCommanderFocus: true, CombatLogCategory.System),
             _formatter.Format(Deployed(tick: 60, Faction.Enemy), LogUnits.Roster()).Entry);
 
     [Fact]

@@ -4,240 +4,168 @@ using PixelForge.Palette;
 using PixelForge.Sdf;
 using PixelForge.Shading;
 using static Kit;
+using static MutedStyles;
 
 /// <summary>
-/// Risen Ghoul (<c>mythic_risen_ghoul</c>): a hunched, feral Arch-Lich Court undead swarmer on <c>Ual</c>.
-/// Features a pale gray-green gaunt corpse frame, exposed jagged ivory ribs over a dark chest cavity, tattered
-/// dark-violet grave-wrappings, oversized wicked bone-iron claws on both lunging hands, and a horrific gaunt ghoul
-/// skull with huge hollow sockets, manic staring toxic-green pinprick eyes, and a wide unhinged needle-fanged jaw
-/// dripping necrotic bile. Elite sprouts crooked cranial bone-shards, jagged dorsal spines, rusted iron wrist shackles,
-/// grave-cloth shoulder rags, and longer venom-tipped claws; Champion erupts a towering arched necromantic rib-cage
-/// spine rack glowing with emerald soul-fire, a jagged broken iron brow-shackle crown, and massive blazing talon-scythes.
+/// Risen Ghoul (<c>mythic_risen_ghoul</c>): a lean, feral hunched Ossuary undead predator aligned with
+/// <c>boss_malakor</c>'s Arch-Lich Court aesthetic. Built with a gaunt sinewy corpse-ash frame, tattered burial
+/// arm-wraps and narrow ragged loin-strips under a rusted grave-iron belt, an exposed ivory ribcage over a dark
+/// hollow cavity, a sleek predatory skull with blazing emerald eyes inside deep sunken sockets, and wicked curved
+/// bone talons held in a dynamic asymmetric slashing crouch. Elite grafts scavenged grave-armor pauldrons, rusted
+/// iron wrist shackles, crooked cranial horns, jagged dorsal bone spines, and longer soulfire-tipped claws; Champion
+/// ascends into an armored Crypt Horror with a towering arched dorsal rib-cathedra, a billowing torn grave-shroud,
+/// a horned iron-shackled skull crown, and glowing soulfire rib-tips and reaper claws.
 /// </summary>
 public static partial class Designs
 {
     private static UnitBuild MythicRisenGhoul(Tier tier)
     {
         bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
-        var greenRamp = new RampStyle(4, 0.28f, 0.05f, 8f, 1.25f);
-        var u = new UnitBuild(Ual, UnitFaction.Ossuary)
+        float girth = elite ? 1.07f : 1f;
+        var u = GhoulPalette(new UnitBuild(Ual, UnitFaction.Ossuary))
             .Standing("Idle_Loop", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Skin), ("M_Joints", MaterialSlot.Hide))
             .Paint(MaterialSlot.Hide, "foot.L", "foot.R", "toe.L", "toe.R")
-            .Bones(0.84f, 0.96f, "spine.001", "spine.002", "spine.003")
-            .Bones(0.86f, 1.12f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.20f, 1.20f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(0.86f, 0.92f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Tilt("spine.001", 12f).Tilt("spine.002", 18f).Tilt("spine.003", 14f)
-            .Style(MaterialSlot.Skin, TwoTone.Of("#8c9e84", 0.11f, 0.05f))
-            .Style(MaterialSlot.Bone, TwoTone.Of("#e2d8be", 0.10f, 0.04f))
-            .Style(MaterialSlot.Cloth, TwoTone.Of("#322642", 0.10f, 0.04f))
-            .Style(MaterialSlot.Hide, TwoTone.Of("#50445a", 0.09f, 0.04f))
-            .Style(MaterialSlot.Gunmetal, TwoTone.Of("#545260", 0.09f, 0.04f))
-            .Style(MaterialSlot.Armor, TwoTone.Of("#463858", 0.10f, 0.05f))
-            .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0c0a12")))
-            .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#5eff72"), greenRamp), 0f, 1f, true))
-            .Glow(Rgb.FromHex("#5eff72"))
-            .Backdropped(Rgb.FromHex("#141a24"))
-            .Scaled(0.88f * tier.Size());
+            .Paint(MaterialSlot.Bone, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(0.86f * girth, 0.98f, "spine.001", "spine.002", "spine.003")
+            .Bones(0.84f * girth, 1.08f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.12f, 1.12f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(0.88f * girth, 0.96f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Tilt("spine.001", 8f).Tilt("spine.002", 12f).Tilt("spine.003", 10f)
+            .Scaled(0.96f * tier.Size());
 
-        TokenStance.Square(u, knees: 42f, headOn: true);
-        PoseGhoulClaws(u);
-        AttachGhoulTorsoAndWraps(u, elite, champion);
-        AttachGhoulHead(u, elite, champion);
-        AttachGhoulClaws(u, elite, champion);
+        ChestSquare.Level(u);
+        TokenStance.Square(u, knees: 38f, headOn: true);
+        PoseGhoulPredator(u);
+        AttachGhoulTorsoAndRags(u, elite, champion);
+        AttachGhoulSkull(u, elite, champion);
+        AttachGhoulClawsAndShackles(u, elite, champion);
+        AttachGhoulCryptHorrorUpgrades(u, elite, champion);
         return u;
     }
 
-    private static void PoseGhoulClaws(UnitBuild u)
+    private static UnitBuild GhoulPalette(UnitBuild u)
+    {
+        var emeraldRamp = new RampStyle(4, 0.28f, 0.06f, 6f, 1.25f);
+        var violetRamp = new RampStyle(4, 0.26f, 0.06f, 6f, 1.25f);
+        return u
+            .Style(MaterialSlot.Skin, TwoTone.Of("#5d685c", 0.11f, 0.05f))
+            .Style(MaterialSlot.Hide, TwoTone.Of("#362b42", 0.10f, 0.04f))
+            .Style(MaterialSlot.Cloth, TwoTone.Of("#241736", 0.10f, 0.04f))
+            .Style(MaterialSlot.Bone, TwoTone.Of("#e6dcc2", 0.11f, 0.05f))
+            .Style(MaterialSlot.Gunmetal, Dulled("#464654", 0.12f))
+            .Style(MaterialSlot.Armor, Dulled("#4e3b66", 0.12f))
+            .Style(MaterialSlot.Trim, Dulled("#b89444", 0.12f))
+            .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#09070f")))
+            .Style(MaterialSlot.Energy, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#2ef09c"), emeraldRamp), 0f, 1f, true))
+            .Style(MaterialSlot.Crystal, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#a452ff"), violetRamp), 0f, 1f, true))
+            .Glow(Rgb.FromHex("#2ef09c"))
+            .Backdropped(Rgb.FromHex("#120c1e"));
+    }
+
+    private static void PoseGhoulPredator(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) * 0.5f;
-        foreach (float side in new[] { 1f, -1f })
-        {
-            string arm = side > 0f ? ".L" : ".R";
-            Vector3 sh = Limbs.Head(u, "upper_arm" + arm);
-            float lift = ScreenPlane.Lift(u, sh - chest);
-            Vector3 fist = sh + ScreenPlane.Mirrored(u, side, 0.34f, -0.34f + lift)
-                + (ScreenPlane.Toward(u) * 0.28f);
-            Limbs.Reach(u, arm, fist, ScreenPlane.Mirrored(u, side, 0.56f, -0.45f));
-            Hands.Curl(u, "hand" + arm, 48f);
-        }
+        Vector3 toward = ScreenPlane.Toward(u);
+        Vector3 shR = Limbs.Head(u, "upper_arm.R"), shL = Limbs.Head(u, "upper_arm.L");
+        // Dynamic asymmetric feral slashing crouch: right claw cocked high-outward to rake, left claw braced low-forward.
+        Limbs.Reach(u, ".R", shR + ScreenPlane.Mirrored(u, -1f, 0.34f, 0.04f) + (toward * 0.28f),
+            ScreenPlane.Mirrored(u, -1f, 0.62f, -0.54f));
+        Limbs.Reach(u, ".L", shL + ScreenPlane.Mirrored(u, 1f, 0.32f, -0.24f) + (toward * 0.32f),
+            ScreenPlane.Mirrored(u, 1f, 0.56f, -0.44f));
+        Hands.Curl(u, "hand.R", 42f);
+        Hands.Curl(u, "hand.L", 46f);
     }
 
-    private static void AttachGhoulTorsoAndWraps(UnitBuild u, bool elite, bool champion)
+    private static void AttachGhoulTorsoAndRags(UnitBuild u, bool elite, bool champion)
     {
-        // Exposed jagged ivory ribcage seated cleanly below the jutting jaw so the mandible outline stays crisp!
-        Matrix4x4 chest = Symmetry.ChestFrame(u, 1.17f, 0.06f);
-        u.Rigid("spine.003", Box(MaterialSlot.Abyss, 0.22f, 0.25f, 0.10f, 0.014f), chest);
-        foreach (float ry in new[] { 0.075f, 0f, -0.075f })
+        // Exposed pale ivory ribcage & sternum wrapping a hollow Abyss cavity (glowing soul-rift on Elite/Champion).
+        Matrix4x4 chest = Symmetry.ChestFrame(u, 1.21f, 0.11f);
+        u.Rigid("spine.003", Box(MaterialSlot.Abyss, 0.20f, 0.24f, 0.07f, 0.014f), chest);
+        if (elite)
         {
-            Shape rib = Tube(MaterialSlot.Bone,
-                [new(0.02f, ry, 0.055f), new(0.11f, ry + 0.01f, 0.045f), new(0.16f, ry - 0.02f, -0.02f)],
-                [0.018f, 0.020f, 0.018f], 6);
-            Symmetry.Pair(u, "spine.003", rib, Id, chest);
+            u.Rigid("spine.003", Box(MaterialSlot.Energy, champion ? 0.056f : 0.036f, 0.15f, 0.045f, 0.010f),
+                At(0f, 0f, 0.026f) * chest);
+        }
+        u.Rigid("spine.003", Box(MaterialSlot.Bone, 0.030f, 0.24f, 0.032f, 0.006f), At(0f, 0f, 0.040f) * chest);
+        foreach (float ry in new[] { 0.076f, 0f, -0.076f })
+        {
+            Vector3[] rib = [new(0.016f, ry, 0.044f), new(0.105f, ry + 0.012f, 0.032f), new(0.165f, ry - 0.016f, -0.026f)];
+            Symmetry.Pair(u, "spine.003", Tube(MaterialSlot.Bone, rib, [0.016f, 0.018f, 0.014f], 6), Id, chest);
         }
 
-        // Tattered dark-violet grave-wrappings hanging from waist.
-        u.With(new ScallopedSkirt
-        {
-            Cloth = MaterialSlot.Cloth, Belt = MaterialSlot.Hide,
-            Hem = 0.42f, Apron = 0.65f, Flare = elite ? 1.26f : 1.12f,
-        });
-
-        if (elite) AttachGhoulBackUpgrades(u, champion);
+        AttachGhoulRagsAndLimbs(u, elite);
     }
 
-    private static void AttachGhoulBackUpgrades(UnitBuild u, bool champion)
+    private static void AttachGhoulRagsAndLimbs(UnitBuild u, bool elite)
     {
-        u.With(new Capelet { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Bone });
-        Matrix4x4 back = Symmetry.ChestFrame(u, 1.44f, -0.10f);
-        Symmetry.Pair(u, "spine.003", [
-            Spike(MaterialSlot.Bone, 0.036f, 0.26f, 5).Moved(Rot(-24f, 0f, -26f) * At(0.18f, 0.06f, 0f)),
-            Spike(MaterialSlot.Bone, 0.030f, 0.20f, 5).Moved(Rot(-28f, 0f, -44f) * At(0.25f, 0.0f, 0f)),
-        ], Id, back);
-        if (!champion) return;
-        Matrix4x4 rack = Symmetry.ChestFrame(u, 1.48f, -0.14f);
-        Vector3[] ribArch = new Curve(
-            new(0.16f, -0.02f, 0f), new(0.42f, 0.16f, -0.04f),
-            new(0.40f, 0.44f, -0.02f), new(0.18f, 0.56f, 0.02f)).Path(6);
-        Symmetry.Pair(u, "spine.003", [
-            Tube(MaterialSlot.Bone, ribArch, [0.044f, 0.038f, 0.032f, 0.026f, 0.018f, 0.012f], 7),
-            Ball(MaterialSlot.Energy, 0.048f, 8).Moved(At(ribArch[^1])),
-        ], Id, rack);
-        u.Rigid("spine.003", Flame(MaterialSlot.Energy, new Vector3(0f, 0.10f, 0f),
-            new Vector3(0f, 1f, -0.10f), Vector3.UnitZ, 0.44f, 0.095f), rack);
-        u.With(new Cape
-        {
-            Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Bone, Collar = false,
-            Hem = 0.24f, Torn = true, Flare = 1.62f,
-        });
+        // Narrow ragged burial-shroud loin-strips & rusted grave-iron waist belt (replaces flat purple diaper!).
+        Matrix4x4 waist = Symmetry.ChestFrame(u, 0.95f, 0.10f, "hips");
+        u.Rigid("hips", Box(MaterialSlot.Gunmetal, 0.27f, 0.048f, 0.15f, 0.012f), waist);
+        u.Rigid("hips", Ball(elite ? MaterialSlot.Energy : MaterialSlot.Bone, 0.030f, 8), At(0f, 0f, 0.078f) * waist);
+        Vector2[] frontStrip = [V(-0.076f, 0.01f), V(0.076f, 0.01f), V(0.092f, -0.24f), V(0.038f, -0.30f),
+            V(-0.005f, -0.44f), V(-0.052f, -0.28f), V(-0.090f, -0.34f)];
+        u.Rigid("hips", Slab(MaterialSlot.Cloth, 0.038f, 0.006f, frontStrip), Rot(-10f) * At(0f, -0.02f, 0.068f) * waist);
+        Vector2[] flankStrip = [V(0.095f, 0.01f), V(0.165f, -0.01f), V(0.20f, -0.28f), V(0.125f, -0.22f)];
+        Symmetry.Pair(u, "hips", Slab(MaterialSlot.Cloth, 0.036f, 0.006f, flankStrip).Moved(At(0f, -0.02f, 0.01f)),
+            Id, waist);
+
+        // Tattered dark burial-cloth forearm wraps & rusted iron shin-splints on exposed sinewy undead limbs.
+        u.With(
+            new LimbPlate
+            {
+                Bone = "forearm.L", Span = new(0.18f, 0.72f), Radii = new(0.056f, 0.048f),
+                Plate = MaterialSlot.Cloth, Rim = MaterialSlot.Hide,
+            },
+            new LimbPlate
+            {
+                Bone = "shin.L", Span = new(0.24f, 0.86f), Radii = new(0.064f, 0.052f),
+                Plate = MaterialSlot.Gunmetal, Rim = MaterialSlot.Bone,
+            });
     }
 
-    private static void AttachGhoulHead(UnitBuild u, bool elite, bool champion)
+    private static void AttachGhoulSkull(UnitBuild u, bool elite, bool champion)
     {
-        float g = champion ? 1.24f : elite ? 1.18f : 1.14f;
-        // Pulled cleanly forward & up from the hunched ribcage so PixelForge's silhouette outline wraps the entire jaw!
-        Matrix4x4 head = ViewerFrame.On(u, "head", new Vector3(0f, 1.76f, 0.14f));
+        // Properly proportioned, gaunt predatory undead skull with crisp horizontal fanged grin (no giant circle head!).
+        Matrix4x4 head = ViewerFrame.On(u, "head", new Vector3(0f, 1.66f, 0.08f));
+        u.Rigid("head", Ball(MaterialSlot.Bone, 0.118f, 0.122f, 0.132f, 12, 8), At(0f, 0.034f, -0.004f) * head);
+        Vector2[] brow = [V(-0.124f, 0.018f), V(-0.090f, 0.082f), V(0f, 0.064f), V(0.090f, 0.082f), V(0.124f, 0.018f),
+            V(0.048f, 0.030f), V(0f, 0.008f), V(-0.048f, 0.030f)];
+        u.Rigid("head", Slab(MaterialSlot.Bone, 0.098f, 0.010f, brow), At(0f, 0.052f, 0.056f) * head);
+        u.Rigid("head", Box(MaterialSlot.Abyss, 0.168f, 0.062f, 0.084f, 0.008f), At(0f, 0.018f, 0.104f) * head);
+        Symmetry.Pair(u, "head", Ball(MaterialSlot.Bone, 0.050f, 0.034f, 0.064f, 8, 5)
+            .Moved(At(0.078f, -0.024f, 0.084f)), Id, head);
 
-        // Gaunt, skeletal undead cranium with low furrowed brow & jutting cheekbones (no smooth tall forehead).
-        Vector2[] gauntSkull =
-        [
-            V(-0.145f * g, 0.045f * g), V(-0.105f * g, 0.112f * g), V(0f, 0.126f * g),
-            V(0.105f * g, 0.112f * g), V(0.145f * g, 0.045f * g), V(0.160f * g, -0.015f * g),
-            V(0.112f * g, -0.055f * g), V(-0.112f * g, -0.055f * g), V(-0.160f * g, -0.015f * g),
-        ];
-        u.Rigid("head", Slab(MaterialSlot.Skin, 0.18f * g, 0.020f, gauntSkull), head);
-        // Upper skull face plate in Skin sized for the wide hollow-socket stamp.
-        u.Rigid("head", Box(MaterialSlot.Skin, 0.230f * g, 0.135f * g, 0.11f * g, 0.016f),
-            At(0f, 0.032f * g, 0.072f * g) * head);
-        // Exposed pale bone skull-brow crack & sharp gaunt cheekbones.
-        u.Rigid("head", Box(MaterialSlot.Bone, 0.145f * g, 0.022f * g, 0.065f * g, 0.006f),
-            Rot(0f, 0f, 6f) * At(-0.015f * g, 0.105f * g, 0.075f * g) * head);
-        Symmetry.Pair(u, "head", [
-            Box(MaterialSlot.Bone, 0.048f * g, 0.032f * g, 0.085f * g, 0.008f)
-                .Moved(Rot(0f, 0f, -18f) * At(0.128f * g, -0.014f * g, 0.088f * g)),
-            Spike(MaterialSlot.Hide, 0.022f * g, 0.095f * g, 4)
-                .Moved(Rot(-18f, 0f, -78f) * At(0.140f * g, 0.030f * g, -0.01f)),
-        ], Id, head);
+        Vector3 eyeAt = Vector3.Transform(new Vector3(0f, 0.020f, 0.150f), head);
+        Vector3 eyeDir = Vector3.Normalize(Vector3.TransformNormal(Vector3.UnitZ, head));
+        u.Face("head", eyeAt, eyeDir, Faces.ExpVisorEyes(Vector3.Zero, "#2ef09c", "#d8fff0").Marks[0].Draw);
 
-        // High-set huge hollow eye sockets + skeletal nose cleft directly above the gaping unhinged jaw!
-        Matrix4x4 faceAt = At(0f, 0.054f * g, 0.130f * g) * head;
-        u.With(Faces.RisenGhoul(faceAt.Translation) with { Seat = Seat.On("head") });
-
-        // ONE MASSIVE GAPING UNHINGED SCREAMING JAW with a crisp dark Abyss outer border & jutting mandible!
-        float mawW = champion ? 0.195f * g : elite ? 0.178f * g : 0.165f * g;
-        float jawDrop = champion ? -0.186f * g : elite ? -0.170f * g : -0.156f * g;
-        Matrix4x4 jawPose = Rot(-10f, 0f, -4f) * At(0f, 0f, 0.108f * g) * head;
-
-        // Deep dark Abyss inner throat cavity completely unobstructed behind the needle fangs!
-        u.Rigid("head", Box(MaterialSlot.Abyss, mawW * 0.94f, 0.148f * g, 0.135f * g, 0.012f),
-            At(0f, -0.092f * g, 0.090f * g) * head);
-
-        // Tapered gaunt skeletal lower mandible built from crisp convex limbs + chin bar so the mouth stays 100% hollow
-        // and a bold dark Abyss outer rim wraps cleanly around the entire jawline & chin!
-        Vector3 jawTop = new(0.114f * g, -0.026f * g, 0.008f * g);
-        Vector3 jawMid = new(0.096f * g, jawDrop * 0.56f, 0.022f * g);
-        Vector3 jawBot = new(0.062f * g, jawDrop - (0.004f * g), 0.030f * g);
-        Symmetry.Pair(u, "head", [
-            Tube(MaterialSlot.Abyss,
-                [jawTop + new Vector3(0.014f * g, 0f, -0.014f * g), jawMid + new Vector3(0.015f * g, 0f, -0.014f * g), jawBot + new Vector3(0.014f * g, -0.008f * g, -0.014f * g)],
-                [0.036f * g, 0.034f * g, 0.034f * g], 7),
-            Tube(MaterialSlot.Skin, [jawTop, jawMid, jawBot], [0.024f * g, 0.022f * g, 0.022f * g], 7),
-        ], Id, jawPose);
-
-        // Dark outer chin rim behind the protruding pale bone chin so the bottom jaw contour pops starkly off the ribs!
-        Vector2[] chinRim =
-        [
-            V(-0.096f * g, jawDrop + (0.016f * g)), V(0.096f * g, jawDrop + (0.016f * g)),
-            V(0.072f * g, jawDrop - (0.034f * g)), V(0f, jawDrop - (0.052f * g)), V(-0.072f * g, jawDrop - (0.034f * g)),
-        ];
-        u.Rigid("head", Slab(MaterialSlot.Abyss, 0.088f * g, 0.010f, chinRim), At(0f, 0f, 0.014f * g) * jawPose);
-        Vector2[] chinBone =
-        [
-            V(-0.074f * g, jawDrop + (0.012f * g)), V(0.074f * g, jawDrop + (0.012f * g)),
-            V(0.054f * g, jawDrop - (0.022f * g)), V(0f, jawDrop - (0.036f * g)), V(-0.054f * g, jawDrop - (0.022f * g)),
-        ];
-        u.Rigid("head", Slab(MaterialSlot.Bone, 0.076f * g, 0.010f, chinBone), At(0f, 0f, 0.032f * g) * jawPose);
-
-        // Jagged asymmetrical needle-like ivory teeth erupting across BOTH upper and lower jaws!
-        (float x, float len, float rz)[] upperFangs =
-            [(-0.068f, 0.082f, 8f), (-0.032f, 0.064f, -5f), (0.004f, 0.074f, 6f), (0.038f, 0.060f, -8f), (0.070f, 0.086f, -10f)];
-        foreach (var (x, len, rz) in upperFangs)
-        {
-            u.Rigid("head", Spike(MaterialSlot.Bone, 0.015f * g, len * g, 4),
-                Rot(176f, 0f, rz) * At(x * g, -0.022f * g, 0.162f * g) * head);
-        }
-        (float x, float len, float rz)[] lowerFangs =
-            [(-0.056f, 0.072f, -8f), (-0.018f, 0.078f, 6f), (0.022f, 0.066f, -6f), (0.058f, 0.076f, 10f)];
-        foreach (var (x, len, rz) in lowerFangs)
-        {
-            u.Rigid("head", Spike(MaterialSlot.Bone, 0.014f * g, len * g, 4),
-                Rot(4f, 0f, rz) * At(x * g, jawDrop + (0.018f * g), 0.052f * g) * jawPose);
-        }
-
-        // Sickly toxic-green necrotic drool oozing from the corner of the screaming maw (kept clear of the chin rim).
-        u.Rigid("head", Tube(MaterialSlot.Energy,
-            [new(-0.048f * g, -0.086f * g, 0.156f * g), new(-0.056f * g, jawDrop + (0.004f * g), 0.162f * g)],
-            [0.014f, 0.008f], 5), head);
+        // Clean sculpted upper maxilla, recessed dark fang-grin slit, and solid tapered bone jawbone below.
+        u.Rigid("head", Box(MaterialSlot.Bone, 0.104f, 0.026f, 0.076f, 0.006f), At(0f, -0.028f, 0.100f) * head);
+        u.Rigid("head", Box(MaterialSlot.Abyss, 0.092f, 0.034f, 0.068f, 0.006f), At(0f, -0.056f, 0.096f) * head);
+        Vector2[] chin = [V(-0.058f, -0.066f), V(0.058f, -0.066f), V(0.040f, -0.104f), V(0f, -0.116f), V(-0.040f, -0.104f)];
+        u.Rigid("head", Slab(MaterialSlot.Bone, 0.064f, 0.008f, chin), At(0f, 0f, 0.098f) * head);
+        Symmetry.Pair(u, "head", Spike(MaterialSlot.Bone, 0.014f, 0.044f, 4)
+            .Moved(Rot(162f, 0f, -8f) * At(0.032f, -0.034f, 0.130f)), Id, head);
 
         if (elite)
         {
-            // Crooked bone-shards erupting asymmetrically from the cranium & torn jaw + second bile strand.
-            u.Rigid("head", Spike(MaterialSlot.Bone, 0.022f * g, 0.150f * g, 5),
-                Rot(-14f, 0f, 28f) * At(-0.092f * g, 0.098f * g, 0.02f) * head);
-            u.Rigid("head", Spike(MaterialSlot.Bone, 0.018f * g, 0.125f * g, 5),
-                Rot(-8f, 0f, -52f) * At(0.110f * g, 0.068f * g, 0.03f) * head);
-            u.Rigid("head", Spike(MaterialSlot.Bone, 0.016f * g, 0.112f * g, 4),
-                Rot(18f, 0f, -72f) * At(0.105f * g, -0.085f * g, 0.088f * g) * head);
-            u.Rigid("head", Tube(MaterialSlot.Energy,
-                [new(0.046f * g, -0.090f * g, 0.156f * g), new(0.054f * g, jawDrop + (0.002f * g), 0.162f * g)],
-                [0.014f, 0.008f], 5), head);
+            Vector3[] horn = [new(0.076f, 0.090f, 0.01f), new(0.155f, 0.165f, -0.03f), new(0.180f, 0.28f, -0.05f)];
+            Symmetry.Pair(u, "head", Tube(MaterialSlot.Bone, horn, [0.024f, 0.019f, 0.007f], 6), Id, head);
         }
         if (champion)
         {
-            // Nightmare cracked skull-crown, jagged bone thorns, iron brow-shackle clear of the sockets, and oozing jaws.
-            u.Rigid("head", Shell(MaterialSlot.Gunmetal, [V(0.142f * g, 0.098f * g), V(0.132f * g, 0.134f * g)],
-                0.020f, 240f, new(1f, 1.05f), 90f, 14), head);
-            Symmetry.Pair(u, "head", [
-                Spike(MaterialSlot.Bone, 0.024f * g, 0.185f * g, 5)
-                    .Moved(Rot(0f, 0f, -20f) * At(0.080f * g, 0.105f * g, 0.02f)),
-                Spike(MaterialSlot.Bone, 0.018f * g, 0.135f * g, 4)
-                    .Moved(Rot(14f, 0f, -64f) * At(0.118f * g, -0.068f * g, 0.088f * g)),
-            ], Id, head);
-            u.Rigid("head", Tube(MaterialSlot.Energy,
-                [new(0f, -0.085f * g, 0.154f * g), new(-0.008f * g, jawDrop + (0.004f * g), 0.162f * g)],
-                [0.015f, 0.009f], 5), head);
+            u.Rigid("head", Box(MaterialSlot.Gunmetal, 0.21f, 0.028f, 0.09f, 0.006f), At(0f, 0.108f, 0.042f) * head);
+            u.Rigid("head", Spike(MaterialSlot.Bone, 0.026f, 0.22f, 5).Moved(Rot(-12f)), At(0f, 0.118f, 0.032f) * head);
         }
     }
 
-    private static void AttachGhoulClaws(UnitBuild u, bool elite, bool champion)
+    private static void AttachGhoulClawsAndShackles(UnitBuild u, bool elite, bool champion)
     {
-        float len = champion ? 0.34f : elite ? 0.26f : 0.20f;
-        float thick = champion ? 0.028f : elite ? 0.024f : 0.020f;
-        MaterialSlot clawSlot = champion ? MaterialSlot.Energy : MaterialSlot.Bone;
-
+        float len = champion ? 0.34f : elite ? 0.27f : 0.21f;
+        float thick = champion ? 0.022f : elite ? 0.019f : 0.016f;
         foreach (float side in new[] { 1f, -1f })
         {
             string hand = side > 0f ? "hand.L" : "hand.R";
@@ -245,27 +173,62 @@ public static partial class Designs
             int handIdx = u.Rig[hand], foreIdx = u.Rig[fore];
             Vector3 handOrigin = Vector3.Lerp(u.Rig.Head[handIdx], u.Rig.Tail[handIdx], 0.65f);
             Matrix4x4 fist = LimbFrame.Square(u, hand, handOrigin, ScreenPlane.Toward(u), Vector3.UnitY);
-            if (elite)
+
+            // Rusted iron grave-shackle cuff around each wrist.
+            Vector3 cuffAt = Vector3.Lerp(u.Rig.Head[foreIdx], u.Rig.Tail[foreIdx], 0.78f);
+            Matrix4x4 cuffF = LimbFrame.Square(u, fore, cuffAt, ScreenPlane.Toward(u), Vector3.UnitY);
+            u.Rigid(fore, Cyl(MaterialSlot.Gunmetal, elite ? 0.066f : 0.056f, elite ? 0.090f : 0.064f, 8, 0.008f), cuffF);
+
+            // Three wicked, scythe-curved elongated pale-bone talons fanning diagonally outward & hooking inward!
+            foreach (var (splay, drop, dz) in new[] { (0.35f, 0.86f, 0.012f), (0.68f, 1.00f, 0.026f), (0.98f, 0.72f, 0.014f) })
             {
-                Vector3 cuffAt = Vector3.Lerp(u.Rig.Head[foreIdx], u.Rig.Tail[foreIdx], 0.78f);
-                u.Rigid(fore, Cyl(MaterialSlot.Gunmetal, 0.068f, 0.095f, 8, 0.01f),
-                    LimbFrame.Square(u, fore, cuffAt, ScreenPlane.Toward(u), Vector3.UnitY));
+                Vector3 p0 = new(side * 0.02f, 0.01f, dz);
+                Vector3 p1 = new(side * len * splay * 0.78f, -len * drop * 0.42f, dz + (len * 0.32f));
+                Vector3 p2 = new(side * len * splay * 0.52f, -len * drop, dz + (len * 0.16f));
+                u.Rigid(hand, Tube(MaterialSlot.Bone, [p0, p1, p2], [thick, thick * 0.74f, 0.005f], 6), fist);
+                if (champion)
+                {
+                    u.Rigid(hand, Tube(MaterialSlot.Energy, [Vector3.Lerp(p1, p2, 0.48f), p2],
+                        [thick * 0.54f, 0.007f], 5), fist);
+                }
             }
-            // Three oversized curved wicked claws fanning downward-outward directly from each hand.
-            foreach (var (dx, dz, flare) in new[] { (-0.040f, 0.02f, -0.02f), (0f, 0.035f, 0.03f), (0.040f, 0.02f, 0.07f) })
+        }
+    }
+
+    private static void AttachGhoulCryptHorrorUpgrades(UnitBuild u, bool elite, bool champion)
+    {
+        if (!elite) return;
+        // Screen-aligned grave-armor pauldrons + jagged dorsal bone spine-blades on Elite/Champion.
+        u.With(new DomePauldrons
+        {
+            Screen = true, Plate = MaterialSlot.Armor, Size = champion ? 1.12f : 0.96f,
+        });
+        Matrix4x4 sh = Symmetry.ChestFrame(u, 1.44f, 0f);
+        Symmetry.Pair(u, "spine.003", [
+            Spike(MaterialSlot.Bone, 0.032f, champion ? 0.28f : 0.21f, 5)
+                .Moved(Rot(-20f, 0f, -32f) * At(0.22f, 0.09f, -0.05f)),
+            Spike(MaterialSlot.Bone, 0.026f, champion ? 0.22f : 0.16f, 5)
+                .Moved(Rot(-22f, 0f, -50f) * At(0.29f, 0.02f, -0.05f)),
+        ], Id, sh);
+
+        if (!champion) return;
+        // Champion Crypt Horror: towering arched bone rib-cathedra with glowing soulfire tips + torn grave-shroud!
+        u.With(new Cape
+        {
+            Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Bone, Collar = false,
+            Hem = 0.20f, Torn = true, Flare = 1.84f,
+        });
+        Matrix4x4 back = Symmetry.ChestFrame(u, 1.48f, -0.14f);
+        foreach (var (y0, spread, height, orb) in new[] { (0.04f, 0.48f, 0.48f, true), (-0.08f, 0.54f, 0.26f, false) })
+        {
+            Vector3[] arch = new Curve(
+                new(0.14f, y0, 0f), new(spread * 0.80f, y0 + (height * 0.45f), -0.05f),
+                new(spread, y0 + (height * 0.88f), -0.03f), new(spread * 0.68f, y0 + height, 0.02f)).Path(6);
+            Symmetry.Pair(u, "spine.003", Tube(MaterialSlot.Bone, arch,
+                [0.036f, 0.032f, 0.026f, 0.022f, 0.015f, 0.008f], 6), Id, back);
+            if (orb)
             {
-                Vector3[] talon =
-                [
-                    new(dx * side, 0.02f, dz),
-                    new((dx + (flare * 0.5f)) * side, -len * 0.50f, dz + (len * 0.30f)),
-                    new((dx + flare) * side, -len, dz + (len * 0.14f)),
-                ];
-                u.Rigid(hand, Tube(clawSlot, talon, [thick, thick * 0.82f, 0.008f], 6), fist);
-            }
-            if (elite)
-            {
-                u.Rigid(hand, Ball(MaterialSlot.Energy, champion ? 0.048f : 0.036f, 8),
-                    At(0f, -0.04f, 0.045f) * fist);
+                Symmetry.Pair(u, "spine.003", Ball(MaterialSlot.Energy, 0.036f, 8).Moved(At(arch[^1])), Id, back);
             }
         }
     }

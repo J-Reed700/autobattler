@@ -17,10 +17,10 @@ internal static class DeckViewerFrame
 
         var outerMargin = new MarginContainer();
         outerMargin.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        outerMargin.AddThemeConstantOverride("margin_left", 44);
-        outerMargin.AddThemeConstantOverride("margin_right", 44);
-        outerMargin.AddThemeConstantOverride("margin_top", 0);
-        outerMargin.AddThemeConstantOverride("margin_bottom", 0);
+        outerMargin.AddThemeConstantOverride("margin_left", 24);
+        outerMargin.AddThemeConstantOverride("margin_right", 24);
+        outerMargin.AddThemeConstantOverride("margin_top", 12);
+        outerMargin.AddThemeConstantOverride("margin_bottom", 12);
         overlay.AddChild(outerMargin);
 
         return AddColumn(AddDrawer(outerMargin));
