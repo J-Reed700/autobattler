@@ -109,8 +109,8 @@ public sealed class BossPhaseTests
         EnemySpawnSpec[] spawns =
         [
             BossSpawn(5, 2),
-            new(Wave2Id, 4, 1, SpawnPulse: 2),
-            new(Wave3Id, 4, 3, SpawnPulse: 3)
+            new(Wave2Id, 4, 1, StartingTier: PromotionTiers.Base, SpawnPulse: 2),
+            new(Wave3Id, 4, 3, StartingTier: PromotionTiers.Base, SpawnPulse: 3)
         ];
         BattleAggregate battle = BuildBattle(phases, spawns, out _);
         Unit boss = FindBoss(battle);
@@ -137,7 +137,7 @@ public sealed class BossPhaseTests
         [
             Phase("Late Break", 0.65, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(true, false, BossSquadOrder.None))
         ];
-        BattleAggregate battle = BuildBattle(phases, [BossSpawn(5, 2), new(Wave2Id, 4, 1, SpawnPulse: 2)], out SynchronousDomainEventBus bus);
+        BattleAggregate battle = BuildBattle(phases, [BossSpawn(5, 2), new(Wave2Id, 4, 1, StartingTier: PromotionTiers.Base, SpawnPulse: 2)], out SynchronousDomainEventBus bus);
         Unit boss = FindBoss(battle);
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
@@ -162,7 +162,7 @@ public sealed class BossPhaseTests
             Phase("Mid", 0.65, MovementArchetype.Vanguard, TargetingPriority.LowestHp, new(true, false, BossSquadOrder.None)),
             Phase("Critical", 0.30, MovementArchetype.Vanguard, TargetingPriority.CommanderHunter, new(true, false, BossSquadOrder.None))
         ];
-        EnemySpawnSpec[] spawns = [BossSpawn(5, 2), new(Wave2Id, 4, 1, 2), new(Wave3Id, 4, 3, 3)];
+        EnemySpawnSpec[] spawns = [BossSpawn(5, 2), new(Wave2Id, 4, 1, StartingTier: PromotionTiers.Base, SpawnPulse: 2), new(Wave3Id, 4, 3, StartingTier: PromotionTiers.Base, SpawnPulse: 3)];
         BattleAggregate battle = BuildBattle(phases, spawns, out SynchronousDomainEventBus bus);
         Unit boss = FindBoss(battle);
 
@@ -193,7 +193,7 @@ public sealed class BossPhaseTests
         [
             Phase("Retaliate", 0.60, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(true, true, BossSquadOrder.FocusAggressor))
         ];
-        BattleAggregate battle = BuildBattle(phases, [BossSpawn(5, 2), new(EscortId, 5, 3, 1), new(Wave2Id, 4, 1, 2)], out _);
+        BattleAggregate battle = BuildBattle(phases, [BossSpawn(5, 2), new(EscortId, 5, 3, StartingTier: PromotionTiers.Base, SpawnPulse: 1), new(Wave2Id, 4, 1, StartingTier: PromotionTiers.Base, SpawnPulse: 2)], out _);
         Unit boss = FindBoss(battle);
         Unit escort = battle.GetAliveUnits(Faction.Enemy).First(u => u.Definition.Id == EscortId);
         Unit dps = DeployAlly(battle, AllyAId, new HexCoord(1, 2));
@@ -221,7 +221,7 @@ public sealed class BossPhaseTests
     public void FocusOrdersPickCorrectTargetAndPropagateToScheduledLaterWaves(BossSquadOrder order, int expectedPick)
     {
         List<BossPhaseDefinition> phases = [Phase("Order", 0.60, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(false, false, order))];
-        BattleAggregate battle = BuildBattle(phases, [BossSpawn(5, 2), new(Wave2Id, 4, 1, 2)], out SynchronousDomainEventBus bus);
+        BattleAggregate battle = BuildBattle(phases, [BossSpawn(5, 2), new(Wave2Id, 4, 1, StartingTier: PromotionTiers.Base, SpawnPulse: 2)], out SynchronousDomainEventBus bus);
         Unit boss = FindBoss(battle);
         Unit wounded = DeployAlly(battle, AllyAId, new HexCoord(2, 2));
         Unit caster = DeployAlly(battle, AllyBId, new HexCoord(1, 2), mana: 90);
@@ -307,11 +307,11 @@ public sealed class BossPhaseTests
 
     private static Unit FindBoss(BattleAggregate battle) => battle.GetAliveUnits(Faction.Enemy).First(u => u.IsBoss);
 
-    private static EnemySpawnSpec BossSpawn(int col = 5, int row = 2) => new(BossId, col, row, SpawnPulse: 1);
+    private static EnemySpawnSpec BossSpawn(int col = 5, int row = 2) => new(BossId, col, row, StartingTier: PromotionTiers.Base, SpawnPulse: 1);
 
     private static Unit DeployAlly(BattleAggregate battle, UnitDefId defId, HexCoord hex, double mana = 0)
     {
-        Unit unit = battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(hex.Q + 100), 0, null, [])!;
+        Unit unit = battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(hex.Q + 100), DeployedCardLoadouts.Plain)!;
         if (mana > 0)
         {
             battle.GrantMana(unit.Id, unit.Id, mana);

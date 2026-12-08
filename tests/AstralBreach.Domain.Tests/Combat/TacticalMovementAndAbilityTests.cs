@@ -259,6 +259,44 @@ public sealed class TacticalMovementAndAbilityTests
     }
 
     [Fact]
+    public void AbilityTacticsHoldsCombinedHealAndCleanseUntilAnAllyIsHurtOrDebuffed()
+    {
+        Unit medic = NewUnit(10, Faction.Player).Build();
+        Unit ally = NewUnit(11, Faction.Player).Build();
+        var triagePulse = new AbilityDefinition(
+            new AbilityDefId("ab_triage"),
+            "Triage Pulse",
+            "d",
+            [
+                new TargetedStep(
+                    new WithinRadiusSelector(TargetSide.Allies, new HexPoint([HexAnchor.SourceHex], null), 2),
+                    [new HealAction(new FlatAmount(14))],
+                    []),
+                new TargetedStep(
+                    new LowestHealthRatioSelector(TargetSide.Allies),
+                    [new CleanseAction(), new HealAction(new FlatAmount(10))],
+                    [])
+            ]);
+
+        AbilityCastContext context = new(
+            new PositionedUnit(medic, HexCoord.FromOffset(0, 2)),
+            [],
+            [new PositionedUnit(ally, HexCoord.FromOffset(1, 2))],
+            BattlePolarity.Solar);
+
+        Assert.False(AbilityTactics.ShouldCast(triagePulse, context));
+
+        ally.AddStatusStacks(StatusType.Blight, 1);
+        Assert.True(AbilityTactics.ShouldCast(triagePulse, context));
+
+        ally.CleanseNegativeStatuses();
+        Assert.False(AbilityTactics.ShouldCast(triagePulse, context));
+
+        ally.ApplyDamage(15, DamageType.True);
+        Assert.True(AbilityTactics.ShouldCast(triagePulse, context));
+    }
+
+    [Fact]
     public void BlockedMeleeUnitFallsBackToAdjacentLivingEnemyAndIdenticalRunsMatchHash()
     {
         ulong RunBlockedBattle()
@@ -268,7 +306,7 @@ public sealed class TacticalMovementAndAbilityTests
             UnitDefinition wallDef = new UnitDefinitionBuilder().Named(new UnitDefId("w"), "W").OfClass(UnitClass.Champion).WithMaxHp(200).WithRange(1).WithAttack(0).WithMaxMana(0).Build();
             BattleAggregate battle = BuildMinimalBattle(cmdDef, bruiserDef, wallDef);
 
-            battle.TryDeployUnitFromCard(bruiserDef.Id, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(1), 0, null, []);
+            battle.TryDeployUnitFromCard(bruiserDef.Id, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(1), DeployedCardLoadouts.Plain);
             battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
             var tickService = new CombatTickService(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), new EffectExecutor());
             for (int i = 0; i < 40; i++)
@@ -294,7 +332,7 @@ public sealed class TacticalMovementAndAbilityTests
         var battle = new BattleAggregate(
             new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
-                new EncounterDefinition(new EncounterDefId("e2"), "E2", [new EnemySpawnSpec(enemyCmd.Id, 4, 2), new EnemySpawnSpec(enemyAlly.Id, 3, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
+                new EncounterDefinition(new EncounterDefId("e2"), "E2", [new EnemySpawnSpec(enemyCmd.Id, 4, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(enemyAlly.Id, 3, 2, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
                 new BattleSector(1, 0, 0, SectorModifier.None),
                 new BattleCommander(playerCmd, 80, 80, []),
                 [],
@@ -320,7 +358,7 @@ public sealed class TacticalMovementAndAbilityTests
         return new BattleAggregate(
             new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
-                new EncounterDefinition(new EncounterDefId("enc"), "Enc", [new EnemySpawnSpec(enemyDef.Id, 2, 1), new EnemySpawnSpec(enemyDef.Id, 2, 2), new EnemySpawnSpec(enemyDef.Id, 6, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
+                new EncounterDefinition(new EncounterDefId("enc"), "Enc", [new EnemySpawnSpec(enemyDef.Id, 2, 1, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(enemyDef.Id, 2, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(enemyDef.Id, 6, 2, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
                 new BattleSector(1, 0, 0, SectorModifier.None),
                 new BattleCommander(cmdDef, 80, 80, []),
                 [],

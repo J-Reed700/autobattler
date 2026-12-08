@@ -48,7 +48,7 @@ public sealed class OfferedCardHeroSnapshotTests
                 {
                     PendingReward = new BattleRewardState(
                         10,
-                        new CardDraft(cards, UpgradeLevels: [.. cards.Select(_ => 0)], Claimed: false),
+                        new CardDraft(cards, UpgradeLevels: [.. cards.Select(_ => 0)], StartingTiers: [.. cards.Select(_ => PromotionTiers.Base)], Claimed: false),
                         new MajorSpoils(Relic: null, RelicClaimed: false, Item: null, ItemClaimed: false, AllowBoth: room.IsApex),
                         CosmeticReward: null),
                 },

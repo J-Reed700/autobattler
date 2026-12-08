@@ -8,22 +8,31 @@ public sealed class CardInstance
     public CardInstance(
         CardInstanceId id,
         CardDefinition definition,
-        int upgradeLevel = 0,
-        CardEnchantmentDefinition? enchantment = null,
-        IReadOnlyList<ItemDefinition>? equippedItems = null)
+        int upgradeLevel,
+        CardEnchantmentDefinition? enchantment,
+        IReadOnlyList<ItemDefinition> equippedItems,
+        int startingTier)
     {
         ArgumentNullException.ThrowIfNull(definition);
+        ArgumentNullException.ThrowIfNull(equippedItems);
         Id = id;
         Definition = definition;
         RequireUpgradeLevel(upgradeLevel);
+        RequireStartingTier(definition, startingTier);
         UpgradeLevel = upgradeLevel;
+        StartingTier = startingTier;
         Enchantment = enchantment;
-        EquippedItems = equippedItems is { Count: > 0 } ? [.. equippedItems] : [];
+        EquippedItems = [.. equippedItems];
     }
+
+    /// <summary>A base-tier card with no upgrade, enchantment or gear.</summary>
+    public static CardInstance Unmodified(CardInstanceId id, CardDefinition definition) =>
+        new(id, definition, upgradeLevel: 0, enchantment: null, equippedItems: [], PromotionTiers.Base);
 
     public CardInstanceId Id { get; }
     public CardDefinition Definition { get; }
     public int UpgradeLevel { get; }
+    public int StartingTier { get; }
     public CardEnchantmentDefinition? Enchantment { get; private set; }
     public IReadOnlyList<ItemDefinition> EquippedItems { get; }
     public UnitId? DeployedUnitId { get; private set; }
@@ -91,6 +100,25 @@ public sealed class CardInstance
         {
             throw new ArgumentOutOfRangeException(
                 nameof(upgradeLevel), upgradeLevel, $"A card is unupgraded (0) or upgraded ({CardUpgradeLevel.Upgraded}).");
+        }
+    }
+
+    private static void RequireStartingTier(CardDefinition definition, int startingTier)
+    {
+        if (!PromotionTiers.IsStartingTier(startingTier))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(startingTier),
+                startingTier,
+                $"A card's starting tier is {PromotionTiers.Base} to {PromotionTiers.Apex}.");
+        }
+
+        if (PromotionTiers.IsPromoted(startingTier) && !definition.CanAscend)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(startingTier),
+                startingTier,
+                $"Only Unit cards can start above tier {PromotionTiers.Base}; {definition.Id} is {definition.Play.CardType}.");
         }
     }
 }

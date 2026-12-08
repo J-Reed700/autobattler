@@ -2641,7 +2641,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "0 / 60"
+  text = "0 / 65"
   horizontal_alignment = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~ ProgressBar visible
   position = (0.0000, 18.0000)
@@ -2652,7 +2652,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   theme_override_styles/background = StyleBoxFlat#8541ba45be15f140
   theme_override_styles/fill = StyleBoxFlat#918afd9692f8e0fe
-  max_value = 60.0000
+  max_value = 65.0000
   show_percentage = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ GridContainer visible
   position = (0.0000, 194.0000)
@@ -2783,7 +2783,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[233] #2e6f6001a628995e
+  text = text[233] #939fa1b8969582d2
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2860,7 +2860,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 31 at frame 32: #c2aa83002c230d8e over 85 blocks
+-- checkpoint 31 at frame 32: #3b1d51b1ee7c06ff over 85 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 == checkpoint 32 at frame 33: a flux battery carrying an overclocked injector: SKIRMISHER scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -2879,12 +2879,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 33 at frame 34: #6cdcf3a4371bd341 over 85 blocks
+-- checkpoint 33 at frame 34: #de060a29255fe8e7 over 85 blocks
 event GlossaryRequested("skirmisher")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 34 at frame 35: a flux battery carrying an overclocked injector: SKIRMISHER clicked, the pointer gone
 == checkpoint 35 at frame 36: a flux battery carrying an overclocked injector: CHRONO scrolled into view
--- checkpoint 36 at frame 37: #10e0160e6998d24b over 85 blocks
+-- checkpoint 36 at frame 37: #32da96c17b98d99a over 85 blocks
 event GlossaryRequested("trait_chrono")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 37 at frame 38: a flux battery carrying an overclocked injector: CHRONO clicked, the pointer gone
@@ -3336,12 +3336,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[301] #760ec0040c9ddea2
+  text = text[301] #054e61985aa0ea39
   fit_content = true
   scroll_active = false
   meta_underlined = false
 == checkpoint 39 at frame 40: the commander, Vaelis: AEGIS scrolled into view
--- checkpoint 40 at frame 41: #c516d3e682ddac13 over 89 blocks
+-- checkpoint 40 at frame 41: #61b14df64e703d98 over 89 blocks
 event GlossaryRequested("trait_aegis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 41 at frame 42: the commander, Vaelis: AEGIS clicked, the pointer gone
@@ -10615,14 +10615,14 @@ event GlossaryRequested("blight")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 98 at frame 99: the act 1 boss 25 ticks in: shielded and blighted: BLG 2 clicked, the pointer gone
 == checkpoint 99 at frame 100: a scrap turret: a Swarm unit that anchors, shielded and blighted
-resource Image#cb1cbcc28c6ace0f
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #9c9cb2d02870735b}
+resource Image#ee009265aa30892f
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #828b9909034cb80c}
 resource Image#421cda57745a2094
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #4d3e32530aab93ec}
 resource ImageTexture#34b97bd83124aaf6
   image = Image#421cda57745a2094
-resource ImageTexture#2bdc11f6972d6223
-  image = Image#cb1cbcc28c6ace0f
+resource ImageTexture#72af069a69d01130
+  image = Image#ee009265aa30892f
   metadata/pixelforge_strip = ImageTexture#34b97bd83124aaf6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
@@ -10650,12 +10650,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
-  scroll_vertical = 24
+  scroll_vertical = 73
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, -24.0000)
-  size = (276.0000, 341.0000)
-  minimum_size = (190.0000, 341.0000)
+  position = (0.0000, -73.0000)
+  size = (276.0000, 390.0000)
+  minimum_size = (190.0000, 390.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -10672,7 +10672,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2bdc11f6972d6223
+  texture = ImageTexture#72af069a69d01130
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -10692,7 +10692,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.7273, 0.4440, 0.5010, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "HOSTILE · T1 · ANCHOR"
+  text = "HOSTILE · T2 · ANCHOR"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (220.0000, 20.0000)
@@ -10704,8 +10704,34 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 15
   text = "Automated Scrap Turret"
   autowrap_mode = 3
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 53.0000)
+  size = (276.0000, 19.0000)
+  minimum_size = (77.0000, 19.0000)
+  layout_mode = 2
+  theme_override_constants/h_separation = 4
+  theme_override_constants/v_separation = 4
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Button visible
+  position = (0.0000, 1.0000)
+  size = (77.0000, 17.0000)
+  minimum_size = (77.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Ascension — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9388, 0.8177, 0.5516, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#74bb41b29f4dfba6
+  theme_override_styles/pressed = StyleBoxFlat#6c5e15d01c90fcd5
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#74bb41b29f4dfba6
+  text = "★★ VETERAN"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ PanelContainer visible
-  position = (68.0000, 0.0000)
+  position = (81.0000, 0.0000)
   size = (49.0000, 19.0000)
   minimum_size = (49.0000, 19.0000)
   layout_mode = 2
@@ -10734,7 +10760,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~ Button visible
-  position = (121.0000, 1.0000)
+  position = (134.0000, 1.0000)
   size = (50.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -10752,38 +10778,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "ANCHOR"
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ VBoxContainer visible
-  position = (0.0000, 132.0000)
-  size = (276.0000, 24.0000)
-  minimum_size = (63.0000, 24.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 2
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (276.0000, 16.0000)
-  minimum_size = (63.0000, 16.0000)
-  layout_mode = 2
-  mouse_filter = 2
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[0]~/[0]~ Label visible
-  position = (0.0000, 1.0000)
-  size = (225.0000, 13.0000)
-  minimum_size = (12.0000, 13.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "HP"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[0]~/[1]~ Label visible
-  position = (229.0000, 0.0000)
-  size = (47.0000, 16.0000)
-  minimum_size = (47.0000, 16.0000)
+  position = (216.0000, 0.0000)
+  size = (60.0000, 16.0000)
+  minimum_size = (60.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "72 / 72"
+  text = "129 / 129"
   horizontal_alignment = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[1]~ ProgressBar visible
   position = (0.0000, 18.0000)
@@ -10794,8 +10797,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   theme_override_styles/background = StyleBoxFlat#8541ba45be15f140
   theme_override_styles/fill = StyleBoxFlat#ef656d380471c3b5
-  max_value = 72.0000
-  value = 72.0000
+  max_value = 129.0000
+  value = 129.0000
   show_percentage = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~ ProgressBar visible
   position = (0.0000, 18.0000)
@@ -10806,7 +10809,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   theme_override_styles/background = StyleBoxFlat#8541ba45be15f140
   theme_override_styles/fill = StyleBoxFlat#cb371d5df35e47a7
-  max_value = 72.0000
+  max_value = 129.0000
   value = 5.0000
   show_percentage = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
@@ -10821,57 +10824,22 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ GridContainer visible
   position = (0.0000, 215.0000)
   size = (276.0000, 82.0000)
-  minimum_size = (131.0000, 82.0000)
+  minimum_size = (141.0000, 82.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
   columns = 4
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (66.0000, 39.0000)
-  minimum_size = (25.0000, 39.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (64.0000, 37.0000)
-  minimum_size = (23.0000, 37.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 4
-  theme_override_constants/margin_top = 3
-  theme_override_constants/margin_right = 4
-  theme_override_constants/margin_bottom = 3
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (4.0000, 3.0000)
-  size = (56.0000, 31.0000)
-  minimum_size = (15.0000, 31.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (56.0000, 17.0000)
-  minimum_size = (15.0000, 17.0000)
+  minimum_size = (22.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "72"
-  horizontal_alignment = 1
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~/[0]~/[0]~/[1]~ Label visible
-  position = (0.0000, 14.0000)
-  size = (56.0000, 17.0000)
-  minimum_size = (15.0000, 17.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 12
-  text = "10"
+  text = "129"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -10881,17 +10849,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "6"
-  horizontal_alignment = 1
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~/[0]~/[0]~/[1]~ Label visible
-  position = (0.0000, 14.0000)
-  size = (56.0000, 17.0000)
-  minimum_size = (8.0000, 17.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 12
-  text = "2"
+  text = "8"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[5]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -10903,43 +10861,71 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 12
   text = "3"
   horizontal_alignment = 1
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~ PanelContainer visible
-  position = (140.0000, 43.0000)
-  size = (66.0000, 39.0000)
-  minimum_size = (32.0000, 39.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (64.0000, 37.0000)
-  minimum_size = (30.0000, 37.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 4
-  theme_override_constants/margin_top = 3
-  theme_override_constants/margin_right = 4
-  theme_override_constants/margin_bottom = 3
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~ VBoxContainer visible
-  position = (4.0000, 3.0000)
-  size = (56.0000, 31.0000)
-  minimum_size = (22.0000, 31.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (56.0000, 17.0000)
-  minimum_size = (22.0000, 17.0000)
+  minimum_size = (29.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "0.9"
+  text = "0.99"
   horizontal_alignment = 1
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ Label visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 304.0000)
+  size = (276.0000, 42.0000)
+  minimum_size = (20.0000, 42.0000)
+  layout_mode = 2
+  mouse_filter = 1
+  theme_override_styles/panel = StyleBoxFlat#c6112e78051d8704
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 40.0000)
+  minimum_size = (17.0000, 40.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9400, 0.8068, 0.5148, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 10
+  text = "★★ VETERAN ASCENSION"
+  autowrap_mode = 3
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 16.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  theme_override_font_sizes/bold_italics_font_size = 11
+  theme_override_font_sizes/italics_font_size = 11
+  bbcode_enabled = true
+  text = "★★ Veteran: +25 Max HP"
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~ Label visible
+  position = (0.0000, 353.0000)
   size = (276.0000, 13.0000)
   minimum_size = (51.0000, 13.0000)
   layout_mode = 2
@@ -10947,14 +10933,14 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "STATUSES"
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~ HFlowContainer visible
-  position = (0.0000, 324.0000)
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~ HFlowContainer visible
+  position = (0.0000, 373.0000)
   size = (276.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~ Button visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~ Button visible
   position = (0.0000, 0.0000)
   size = (44.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
@@ -10978,27 +10964,46 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[12]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~
-== checkpoint 100 at frame 101: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR scrolled into view
--- checkpoint 101 at frame 102: #8371141ef3d98aea over 77 blocks
+event unhandled input: motion to (1286.0000, 229.5000)
+-- checkpoint 100 at frame 101: #509e5382e00bc465 over 82 blocks
+event unhandled input: WheelUp release at (1286.0000, 229.5000)
+== checkpoint 101 at frame 102: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR scrolled into view
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
+  position = (12.0000, 10.0000)
+  size = (282.0000, 317.0000)
+  minimum_size = (196.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 33
+  horizontal_scroll_mode = 0
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -33.0000)
+  size = (276.0000, 390.0000)
+  minimum_size = (190.0000, 390.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 7
+-- checkpoint 102 at frame 103: #30f7ed2db371cb0b over 82 blocks
 event GlossaryRequested("anchor")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 102 at frame 103: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR clicked, the pointer gone
-== checkpoint 103 at frame 104: the scrap turret the boss dropped
+== checkpoint 103 at frame 104: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR clicked, the pointer gone
+== checkpoint 104 at frame 105: the scrap turret the boss dropped
+resource Image#cb1cbcc28c6ace0f
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #9c9cb2d02870735b}
+resource ImageTexture#2bdc11f6972d6223
+  image = Image#cb1cbcc28c6ace0f
+  metadata/pixelforge_strip = ImageTexture#34b97bd83124aaf6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -11040,6 +11045,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 10
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#2bdc11f6972d6223
+  expand_mode = 1
+  stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (56.0000, 5.0000)
   size = (226.0000, 35.0000)
@@ -11076,6 +11090,52 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   layout_mode = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Button visible
+  position = (0.0000, 1.0000)
+  size = (64.0000, 17.0000)
+  minimum_size = (64.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Ascension — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.7573, 0.7874, 0.8349, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#77f28c48436fdc64
+  theme_override_styles/pressed = StyleBoxFlat#f8b12ea6297ec7a1
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#77f28c48436fdc64
+  text = "★ TIER 1"
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ PanelContainer visible
+  position = (68.0000, 0.0000)
+  size = (49.0000, 19.0000)
+  minimum_size = (49.0000, 19.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#e8f6cd45c8bda9d6
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~ Button visible
+  position = (121.0000, 1.0000)
+  size = (50.0000, 17.0000)
+  minimum_size = (50.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Anchor — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.6555, 0.7929, 0.8773, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#c358611298d782d6
+  theme_override_styles/pressed = StyleBoxFlat#116d5caf09213825
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
+  text = "ANCHOR"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
   position = (0.0000, 79.0000)
   size = (282.0000, 17.0000)
@@ -11520,9 +11580,14 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~
-== checkpoint 104 at frame 105: a breach trooper frozen by a stasis bolt
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~
+== checkpoint 105 at frame 106: a breach trooper frozen by a stasis bolt
 resource StyleBoxFlat#408f16f650803830
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -12221,12 +12286,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-== checkpoint 105 at frame 106: a breach trooper frozen by a stasis bolt: FROZEN scrolled into view
--- checkpoint 106 at frame 107: #41262c001ed49809 over 79 blocks
+== checkpoint 106 at frame 107: a breach trooper frozen by a stasis bolt: FROZEN scrolled into view
+-- checkpoint 107 at frame 108: #41262c001ed49809 over 79 blocks
 event GlossaryRequested("freeze")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 107 at frame 108: a breach trooper frozen by a stasis bolt: FROZEN clicked, the pointer gone
-== checkpoint 108 at frame 109: a breach trooper under four statuses
+== checkpoint 108 at frame 109: a breach trooper frozen by a stasis bolt: FROZEN clicked, the pointer gone
+== checkpoint 109 at frame 110: a breach trooper under four statuses
 resource StyleBoxFlat#ff2b0db728ddb349
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -12507,12 +12572,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "BLG 3"
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 109 at frame 110: #d6b5b6760032c509 over 84 blocks
+-- checkpoint 110 at frame 111: #d6b5b6760032c509 over 84 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 110 at frame 111: #ce51225464a397f8 over 84 blocks
+-- checkpoint 111 at frame 112: #ce51225464a397f8 over 84 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
-== checkpoint 111 at frame 112: a breach trooper under four statuses: BRN 3 scrolled into view
+== checkpoint 112 at frame 113: a breach trooper under four statuses: BRN 3 scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
   position = (12.0000, 10.0000)
   size = (282.0000, 317.0000)
@@ -12529,21 +12594,21 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 112 at frame 113: #52f686991fc7da8c over 84 blocks
+-- checkpoint 113 at frame 114: #52f686991fc7da8c over 84 blocks
 event GlossaryRequested("plasma_burn")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 113 at frame 114: a breach trooper under four statuses: BRN 3 clicked, the pointer gone
-== checkpoint 114 at frame 115: a breach trooper under four statuses: BLD 4 scrolled into view
--- checkpoint 115 at frame 116: #ec3194df0f457e7c over 84 blocks
+== checkpoint 114 at frame 115: a breach trooper under four statuses: BRN 3 clicked, the pointer gone
+== checkpoint 115 at frame 116: a breach trooper under four statuses: BLD 4 scrolled into view
+-- checkpoint 116 at frame 117: #ec3194df0f457e7c over 84 blocks
 event GlossaryRequested("rift_bleed")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 116 at frame 117: a breach trooper under four statuses: BLD 4 clicked, the pointer gone
-== checkpoint 117 at frame 118: a breach trooper under four statuses: STA 5 scrolled into view
--- checkpoint 118 at frame 119: #95ede37b1cd74572 over 84 blocks
+== checkpoint 117 at frame 118: a breach trooper under four statuses: BLD 4 clicked, the pointer gone
+== checkpoint 118 at frame 119: a breach trooper under four statuses: STA 5 scrolled into view
+-- checkpoint 119 at frame 120: #95ede37b1cd74572 over 84 blocks
 event GlossaryRequested("stasis")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 119 at frame 120: a breach trooper under four statuses: STA 5 clicked, the pointer gone
-== checkpoint 120 at frame 121: a hardlight pylon: a banner
+== checkpoint 120 at frame 121: a breach trooper under four statuses: STA 5 clicked, the pointer gone
+== checkpoint 121 at frame 122: a hardlight pylon: a banner
 resource Image#174c1d4ff4506e72
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #c7c3807f26b27231}
 resource Image#c6efca67c03fa65e
@@ -12888,15 +12953,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[3]~
-== checkpoint 121 at frame 122: a void assassin: a phase stalker that hunts commanders
-resource Image#136957b31322bcc4
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #5236b116347fe705}
+== checkpoint 122 at frame 123: a void assassin: a phase stalker that hunts commanders
+resource Image#3c7495979f28241c
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #68e82b9345783b6f}
 resource Image#71a1670cb2b39ced
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #92429b4be6152a82}
 resource ImageTexture#2ece387afdcf7f09
   image = Image#71a1670cb2b39ced
-resource ImageTexture#6678ae2cd3a9d343
-  image = Image#136957b31322bcc4
+resource ImageTexture#cde9f3463b3b674f
+  image = Image#3c7495979f28241c
   metadata/pixelforge_strip = ImageTexture#2ece387afdcf7f09
 resource StyleBoxFlat#c1dac2b10a85de43
   content_margin_left = 6.0000
@@ -12972,8 +13037,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -12.0000)
-  size = (276.0000, 339.0000)
-  minimum_size = (235.0000, 339.0000)
+  size = (276.0000, 388.0000)
+  minimum_size = (235.0000, 388.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -12990,7 +13055,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6678ae2cd3a9d343
+  texture = ImageTexture#cde9f3463b3b674f
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -13010,7 +13075,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.7273, 0.4440, 0.5010, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "HOSTILE · T1 · PHASE STALKER"
+  text = "HOSTILE · T2 · PHASE STALKER"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (220.0000, 20.0000)
@@ -13029,8 +13094,27 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   layout_mode = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Button visible
+  position = (0.0000, 1.0000)
+  size = (77.0000, 17.0000)
+  minimum_size = (77.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Ascension — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9388, 0.8177, 0.5516, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#74bb41b29f4dfba6
+  theme_override_styles/pressed = StyleBoxFlat#6c5e15d01c90fcd5
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#74bb41b29f4dfba6
+  text = "★★ VETERAN"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ PanelContainer visible
-  position = (68.0000, 0.0000)
+  position = (81.0000, 0.0000)
   size = (68.0000, 19.0000)
   minimum_size = (68.0000, 19.0000)
   layout_mode = 2
@@ -13059,7 +13143,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~ Button visible
-  position = (140.0000, 1.0000)
+  position = (153.0000, 1.0000)
   size = (95.0000, 17.0000)
   minimum_size = (95.0000, 17.0000)
   layout_mode = 2
@@ -13120,7 +13204,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "60 / 60"
+  text = "87 / 87"
   horizontal_alignment = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[1]~ ProgressBar visible
   position = (0.0000, 18.0000)
@@ -13131,8 +13215,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   theme_override_styles/background = StyleBoxFlat#8541ba45be15f140
   theme_override_styles/fill = StyleBoxFlat#ef656d380471c3b5
-  max_value = 60.0000
-  value = 60.0000
+  max_value = 87.0000
+  value = 87.0000
   show_percentage = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 163.0000)
@@ -13196,7 +13280,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "60"
+  text = "87"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -13206,17 +13290,17 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "11"
+  text = "15"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[3]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (56.0000, 17.0000)
-  minimum_size = (8.0000, 17.0000)
+  minimum_size = (15.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "8"
+  text = "11"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[4]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -13226,7 +13310,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "0"
+  text = "2"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[5]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -13246,16 +13330,84 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "1.0"
+  text = "1.1"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 283.0000)
+  size = (276.0000, 42.0000)
+  minimum_size = (20.0000, 42.0000)
+  layout_mode = 2
+  mouse_filter = 1
+  theme_override_styles/panel = StyleBoxFlat#c6112e78051d8704
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 40.0000)
+  minimum_size = (17.0000, 40.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9400, 0.8068, 0.5148, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 10
+  text = "★★ VETERAN ASCENSION"
+  autowrap_mode = 3
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 16.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  theme_override_font_sizes/bold_italics_font_size = 11
+  theme_override_font_sizes/italics_font_size = 11
+  bbcode_enabled = true
+  text = "★★ Veteran: +15% [url=execute][u][color=#dac08c]Execute[/color][/u][/url] Threshold"
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ PanelContainer visible
+  position = (0.0000, 332.0000)
   size = (276.0000, 56.0000)
   minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#9981839bbf4f2642
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~ Label visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (257.0000, 14.0000)
   minimum_size = (1.0000, 14.0000)
@@ -13265,7 +13417,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 10
   text = "ACTIVE · EXECUTIONER'S CUT"
   autowrap_mode = 3
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
   size = (257.0000, 28.0000)
   minimum_size = (1.0000, 28.0000)
@@ -13286,17 +13438,17 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-== checkpoint 122 at frame 123: a void assassin: a phase stalker that hunts commanders: PHASE STALKER scrolled into view
--- checkpoint 123 at frame 124: #77f195b34cb6ec2d over 78 blocks
+== checkpoint 123 at frame 124: a void assassin: a phase stalker that hunts commanders: PHASE STALKER scrolled into view
+-- checkpoint 124 at frame 125: #5caaaa3d8a9af908 over 83 blocks
 event GlossaryRequested("phase_stalker")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 124 at frame 125: a void assassin: a phase stalker that hunts commanders: PHASE STALKER clicked, the pointer gone
-== checkpoint 125 at frame 126: a void assassin: a phase stalker that hunts commanders: REAPER scrolled into view
--- checkpoint 126 at frame 127: #3f17d41edfd9b6ef over 78 blocks
+== checkpoint 125 at frame 126: a void assassin: a phase stalker that hunts commanders: PHASE STALKER clicked, the pointer gone
+== checkpoint 126 at frame 127: a void assassin: a phase stalker that hunts commanders: REAPER scrolled into view
+-- checkpoint 127 at frame 128: #729db5d1fe0d1871 over 83 blocks
 event GlossaryRequested("trait_reaper")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 127 at frame 128: a void assassin: a phase stalker that hunts commanders: REAPER clicked, the pointer gone
-== checkpoint 128 at frame 129: a railgunner with two items and a starforged glaive
+== checkpoint 128 at frame 129: a void assassin: a phase stalker that hunts commanders: REAPER clicked, the pointer gone
+== checkpoint 129 at frame 130: a railgunner with two items and a starforged glaive
 resource Image#30c918608c194ac3
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #74c95db20c1c73b3}
 resource Image#1b6c6d4247884891
@@ -13450,6 +13602,33 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   layout_mode = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Button visible
+  position = (0.0000, 1.0000)
+  size = (64.0000, 17.0000)
+  minimum_size = (64.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Ascension — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.7573, 0.7874, 0.8349, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#77f28c48436fdc64
+  theme_override_styles/pressed = StyleBoxFlat#f8b12ea6297ec7a1
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#77f28c48436fdc64
+  text = "★ TIER 1"
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ PanelContainer visible
+  position = (68.0000, 0.0000)
+  size = (68.0000, 19.0000)
+  minimum_size = (68.0000, 19.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#e8f6cd45c8bda9d6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~ Button visible
   position = (140.0000, 1.0000)
   size = (63.0000, 17.0000)
@@ -13673,6 +13852,28 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 12
   text = "0.78"
   horizontal_alignment = 1
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ PanelContainer visible
+  position = (0.0000, 283.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
+  layout_mode = 2
+  mouse_filter = 1
+  theme_override_styles/panel = StyleBoxFlat#9981839bbf4f2642
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (257.0000, 14.0000)
@@ -13917,18 +14118,22 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-== checkpoint 129 at frame 130: a railgunner with two items and a starforged glaive: THORNS 6 scrolled into view
--- checkpoint 130 at frame 131: #87b3f6099743cb6e over 100 blocks
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
+== checkpoint 130 at frame 131: a railgunner with two items and a starforged glaive: THORNS 6 scrolled into view
+-- checkpoint 131 at frame 132: #87b3f6099743cb6e over 100 blocks
 event GlossaryRequested("thorns")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 131 at frame 132: a railgunner with two items and a starforged glaive: THORNS 6 clicked, the pointer gone
+== checkpoint 132 at frame 133: a railgunner with two items and a starforged glaive: THORNS 6 clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 132 at frame 133: #3b958705e3e6f17e over 100 blocks
+-- checkpoint 133 at frame 134: #3b958705e3e6f17e over 100 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 133 at frame 134: #4b356603f7af2893 over 100 blocks
+-- checkpoint 134 at frame 135: #4b356603f7af2893 over 100 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
-== checkpoint 134 at frame 135: a railgunner with two items and a starforged glaive: [WEAPON] scrolled into view
+== checkpoint 135 at frame 136: a railgunner with two items and a starforged glaive: [WEAPON] scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
   position = (12.0000, 10.0000)
   size = (282.0000, 317.0000)
@@ -13945,14 +14150,14 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 135 at frame 136: #f40cddd90a272502 over 100 blocks
+-- checkpoint 136 at frame 137: #f40cddd90a272502 over 100 blocks
 event GlossaryRequested("weapon")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 136 at frame 137: a railgunner with two items and a starforged glaive: [WEAPON] clicked, the pointer gone
+== checkpoint 137 at frame 138: a railgunner with two items and a starforged glaive: [WEAPON] clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 137 at frame 138: #3b958705e3e6f17e over 100 blocks
+-- checkpoint 138 at frame 139: #3b958705e3e6f17e over 100 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
-== checkpoint 138 at frame 139: a railgunner with two items and a starforged glaive: FLUX scrolled into view
+== checkpoint 139 at frame 140: a railgunner with two items and a starforged glaive: FLUX scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
   position = (12.0000, 10.0000)
   size = (282.0000, 317.0000)
@@ -13969,11 +14174,11 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 139 at frame 140: #c27aaf66e7c1ce03 over 100 blocks
+-- checkpoint 140 at frame 141: #c27aaf66e7c1ce03 over 100 blocks
 event GlossaryRequested("trait_flux")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 140 at frame 141: a railgunner with two items and a starforged glaive: FLUX clicked, the pointer gone
-== checkpoint 141 at frame 142: Seraphina, a legendary hero
+== checkpoint 141 at frame 142: a railgunner with two items and a starforged glaive: FLUX clicked, the pointer gone
+== checkpoint 142 at frame 143: Seraphina, a legendary hero
 resource Image#7c412467940e1935
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #c1e167e43b5862eb}
 resource Image#90491aeef9097ad6
@@ -14518,20 +14723,20 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[1]~
-== checkpoint 142 at frame 143: Seraphina, a legendary hero: HERO scrolled into view
--- checkpoint 143 at frame 144: #a41b6da5402b2d9b over 85 blocks
+== checkpoint 143 at frame 144: Seraphina, a legendary hero: HERO scrolled into view
+-- checkpoint 144 at frame 145: #a41b6da5402b2d9b over 85 blocks
 event GlossaryRequested("legendary_hero")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 144 at frame 145: Seraphina, a legendary hero: HERO clicked, the pointer gone
-== checkpoint 145 at frame 146: the act 2 boss, scaled to its sector
-resource Image#b78eed2985ccf638
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ef5ad7cc29773456}
+== checkpoint 145 at frame 146: Seraphina, a legendary hero: HERO clicked, the pointer gone
+== checkpoint 146 at frame 147: the act 2 boss, scaled to its sector
+resource Image#ecc5ec1eff65de27
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #eb903dd747431e60}
 resource Image#8c10bfa4dfc3de11
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bdf07fc775446c97}
 resource ImageTexture#131715ee26c252fc
   image = Image#8c10bfa4dfc3de11
-resource ImageTexture#346f78002e44c585
-  image = Image#b78eed2985ccf638
+resource ImageTexture#ab7ee735f42f271e
+  image = Image#ecc5ec1eff65de27
   metadata/pixelforge_strip = ImageTexture#131715ee26c252fc
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
@@ -14543,13 +14748,20 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[0]~ ColorRect 
   size_flags_vertical = 0
   mouse_filter = 2
   color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -51.0000)
+  size = (276.0000, 465.0000)
+  minimum_size = (177.0000, 465.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 7
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (44.0000, 44.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#346f78002e44c585
+  texture = ImageTexture#ab7ee735f42f271e
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -14560,7 +14772,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.7273, 0.4440, 0.5010, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "BOSS · T1 · BULWARK"
+  text = "BOSS · T2 · BULWARK"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (220.0000, 20.0000)
@@ -14575,31 +14787,31 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 53.0000)
   size = (276.0000, 19.0000)
-  minimum_size = (64.0000, 19.0000)
+  minimum_size = (77.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Button visible
   position = (0.0000, 1.0000)
-  size = (64.0000, 17.0000)
-  minimum_size = (64.0000, 17.0000)
+  size = (77.0000, 17.0000)
+  minimum_size = (77.0000, 17.0000)
   layout_mode = 2
   size_flags_vertical = 4
   tooltip_text = "Ascension — Click to open Codex"
   focus_mode = 0
   mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.7573, 0.7874, 0.8349, 1.0000)
+  theme_override_colors/font_color = rgba(0.9388, 0.8177, 0.5516, 1.0000)
   theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  theme_override_styles/normal = StyleBoxFlat#77f28c48436fdc64
-  theme_override_styles/pressed = StyleBoxFlat#f8b12ea6297ec7a1
+  theme_override_styles/normal = StyleBoxFlat#74bb41b29f4dfba6
+  theme_override_styles/pressed = StyleBoxFlat#6c5e15d01c90fcd5
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
-  theme_override_styles/focus = StyleBoxFlat#77f28c48436fdc64
-  text = "★ TIER 1"
+  theme_override_styles/focus = StyleBoxFlat#74bb41b29f4dfba6
+  text = "★★ VETERAN"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ PanelContainer visible
-  position = (68.0000, 0.0000)
+  position = (81.0000, 0.0000)
   size = (42.0000, 19.0000)
   minimum_size = (42.0000, 19.0000)
   layout_mode = 2
@@ -14628,7 +14840,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~ Button visible
-  position = (114.0000, 1.0000)
+  position = (127.0000, 1.0000)
   size = (56.0000, 17.0000)
   minimum_size = (56.0000, 17.0000)
   layout_mode = 2
@@ -14646,6 +14858,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "BULWARK"
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~ Button visible
+  position = (187.0000, 1.0000)
+  size = (63.0000, 17.0000)
+  minimum_size = (63.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Thorns — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.7380, 0.6939, 0.8349, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#fae740778ff9716f
+  theme_override_styles/pressed = StyleBoxFlat#80d83f802eb0f02f
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#fae740778ff9716f
+  text = "THORNS 6"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
   position = (0.0000, 79.0000)
   size = (276.0000, 17.0000)
@@ -14680,7 +14911,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "336 / 336"
+  text = "487 / 487"
   horizontal_alignment = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[1]~ ProgressBar visible
   position = (0.0000, 18.0000)
@@ -14691,8 +14922,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   theme_override_styles/background = StyleBoxFlat#8541ba45be15f140
   theme_override_styles/fill = StyleBoxFlat#ef656d380471c3b5
-  max_value = 336.0000
-  value = 336.0000
+  max_value = 487.0000
+  value = 487.0000
   show_percentage = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 163.0000)
@@ -14745,7 +14976,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "336"
+  text = "487"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -14755,7 +14986,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "18"
+  text = "24"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[3]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -14765,7 +14996,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "20"
+  text = "27"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[4]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -14775,7 +15006,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.4200, 0.7400, 0.8600, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "5"
+  text = "7"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[5]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -14795,9 +15026,84 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "0.75"
+  text = "0.83"
   horizontal_alignment = 1
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ PanelContainer visible
+  position = (0.0000, 283.0000)
+  size = (276.0000, 42.0000)
+  minimum_size = (20.0000, 42.0000)
+  layout_mode = 2
+  mouse_filter = 1
+  theme_override_styles/panel = StyleBoxFlat#c6112e78051d8704
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 40.0000)
+  minimum_size = (17.0000, 40.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9400, 0.8068, 0.5148, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 10
+  text = "★★ VETERAN ASCENSION"
+  autowrap_mode = 3
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 16.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  theme_override_font_sizes/bold_italics_font_size = 11
+  theme_override_font_sizes/italics_font_size = 11
+  bbcode_enabled = true
+  text = "★★ Veteran: +6 [url=thorns][u][color=#dac08c]Thorns[/color][/u][/url]"
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ PanelContainer visible
+  position = (0.0000, 332.0000)
+  size = (276.0000, 70.0000)
+  minimum_size = (20.0000, 70.0000)
+  layout_mode = 2
+  mouse_filter = 1
+  theme_override_styles/panel = StyleBoxFlat#9981839bbf4f2642
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 68.0000)
+  minimum_size = (17.0000, 68.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 58.0000)
+  minimum_size = (1.0000, 58.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (257.0000, 14.0000)
   minimum_size = (1.0000, 14.0000)
@@ -14807,7 +15113,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 10
   text = "ACTIVE · MOLTEN OVERDRIVE"
   autowrap_mode = 3
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
   size = (257.0000, 42.0000)
   minimum_size = (1.0000, 42.0000)
@@ -14828,14 +15134,29 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ PanelContainer visible
-  position = (0.0000, 360.0000)
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~ PanelContainer visible
+  position = (0.0000, 409.0000)
   size = (276.0000, 56.0000)
   minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#2b48dda059850a20
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~ Label visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (257.0000, 14.0000)
   minimum_size = (1.0000, 14.0000)
@@ -14845,7 +15166,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 10
   text = "PHASE 2 · 55% HP — CRUCIBLE MELTDOWN"
   autowrap_mode = 3
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
   size = (257.0000, 28.0000)
   minimum_size = (1.0000, 28.0000)
@@ -14868,17 +15189,16 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   meta_underlined = false
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~/[0]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~
-== checkpoint 146 at frame 147: a slag juggernaut: an act 2 enemy
-resource Image#04974faa98493fe9
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #358378a671eb495b}
+== checkpoint 147 at frame 148: a slag juggernaut: an act 2 enemy
+resource Image#7e80aa2c683b238a
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6b55e4a46025da8e}
 resource Image#89083e77a8649f28
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #e760098dee0c536e}
 resource ImageTexture#5c10d3e23fab2cb3
   image = Image#89083e77a8649f28
-resource ImageTexture#da4ddb96968f4707
-  image = Image#04974faa98493fe9
+resource ImageTexture#01cd81e4e38d319d
+  image = Image#7e80aa2c683b238a
   metadata/pixelforge_strip = ImageTexture#5c10d3e23fab2cb3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
@@ -14906,12 +15226,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
-  scroll_vertical = 22
+  scroll_vertical = 51
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, -22.0000)
-  size = (276.0000, 339.0000)
-  minimum_size = (196.0000, 339.0000)
+  position = (0.0000, -51.0000)
+  size = (276.0000, 388.0000)
+  minimum_size = (196.0000, 388.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -14928,7 +15248,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#da4ddb96968f4707
+  texture = ImageTexture#01cd81e4e38d319d
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -14948,7 +15268,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.7273, 0.4440, 0.5010, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "HOSTILE · T1 · BULWARK"
+  text = "HOSTILE · T2 · BULWARK"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (220.0000, 20.0000)
@@ -14960,15 +15280,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 15
   text = "Slag Juggernaut"
   autowrap_mode = 3
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ HFlowContainer visible
-  position = (0.0000, 53.0000)
-  size = (276.0000, 19.0000)
-  minimum_size = (68.0000, 19.0000)
-  layout_mode = 2
-  theme_override_constants/h_separation = 4
-  theme_override_constants/v_separation = 4
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ PanelContainer visible
-  position = (68.0000, 0.0000)
+  position = (81.0000, 0.0000)
   size = (68.0000, 19.0000)
   minimum_size = (68.0000, 19.0000)
   layout_mode = 2
@@ -14997,7 +15310,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~ Button visible
-  position = (140.0000, 1.0000)
+  position = (153.0000, 1.0000)
   size = (56.0000, 17.0000)
   minimum_size = (56.0000, 17.0000)
   layout_mode = 2
@@ -15015,6 +15328,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "BULWARK"
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~ Button visible
+  position = (213.0000, 1.0000)
+  size = (63.0000, 17.0000)
+  minimum_size = (63.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Thorns — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.7380, 0.6939, 0.8349, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#fae740778ff9716f
+  theme_override_styles/pressed = StyleBoxFlat#80d83f802eb0f02f
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#fae740778ff9716f
+  text = "THORNS 6"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[0]~/[1]~ Label visible
   position = (216.0000, 0.0000)
   size = (60.0000, 16.0000)
@@ -15023,7 +15355,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "195 / 195"
+  text = "283 / 283"
   horizontal_alignment = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~/[1]~ ProgressBar visible
   position = (0.0000, 18.0000)
@@ -15034,8 +15366,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   theme_override_styles/background = StyleBoxFlat#8541ba45be15f140
   theme_override_styles/fill = StyleBoxFlat#ef656d380471c3b5
-  max_value = 195.0000
-  value = 195.0000
+  max_value = 283.0000
+  value = 283.0000
   show_percentage = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 163.0000)
@@ -15089,7 +15421,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "195"
+  text = "283"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[3]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -15099,7 +15431,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "16"
+  text = "22"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[4]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -15109,7 +15441,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.4200, 0.7400, 0.8600, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 12
-  text = "6"
+  text = "8"
   horizontal_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[5]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
@@ -15121,14 +15453,14 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 12
   text = "1"
   horizontal_alignment = 1
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (0.0000, 283.0000)
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ PanelContainer visible
+  position = (0.0000, 332.0000)
   size = (276.0000, 56.0000)
   minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#9981839bbf4f2642
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~ MarginContainer visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
   size = (273.0000, 54.0000)
   minimum_size = (17.0000, 54.0000)
@@ -15137,13 +15469,13 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_constants/margin_top = 5
   theme_override_constants/margin_right = 8
   theme_override_constants/margin_bottom = 5
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~ VBoxContainer visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
   size = (257.0000, 44.0000)
   minimum_size = (1.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~ Label visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (257.0000, 14.0000)
   minimum_size = (1.0000, 14.0000)
@@ -15153,7 +15485,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 10
   text = "ACTIVE · CRUCIBLE SLAM"
   autowrap_mode = 3
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
   size = (257.0000, 28.0000)
   minimum_size = (1.0000, 28.0000)
@@ -15174,12 +15506,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
-== checkpoint 147 at frame 148: an arc conductor: it targets the highest mana
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
+== checkpoint 148 at frame 149: an arc conductor: it targets the highest mana
 resource Image#2195ecf8dc2fcc05
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #7fc6227981e48f67}
 resource Image#c5f1bdd11d1a609b
@@ -15276,6 +15608,33 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   layout_mode = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Button visible
+  position = (0.0000, 1.0000)
+  size = (64.0000, 17.0000)
+  minimum_size = (64.0000, 17.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  tooltip_text = "Ascension — Click to open Codex"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.7573, 0.7874, 0.8349, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  theme_override_styles/normal = StyleBoxFlat#77f28c48436fdc64
+  theme_override_styles/pressed = StyleBoxFlat#f8b12ea6297ec7a1
+  theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
+  theme_override_styles/focus = StyleBoxFlat#77f28c48436fdc64
+  text = "★ TIER 1"
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~ PanelContainer visible
+  position = (68.0000, 0.0000)
+  size = (68.0000, 19.0000)
+  minimum_size = (68.0000, 19.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#e8f6cd45c8bda9d6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[2]~ Button visible
   position = (140.0000, 1.0000)
   size = (76.0000, 17.0000)
@@ -15433,6 +15792,28 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 12
   text = "0.88"
   horizontal_alignment = 1
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ PanelContainer visible
+  position = (0.0000, 283.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
+  layout_mode = 2
+  mouse_filter = 1
+  theme_override_styles/panel = StyleBoxFlat#9981839bbf4f2642
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~ VBoxContainer visible
+  position = (8.0000, 5.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (257.0000, 14.0000)
@@ -15464,7 +15845,13 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-== checkpoint 148 at frame 149: the commander, Solarius
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
+== checkpoint 149 at frame 150: the commander, Solarius
 resource Image#d224ad6f650f6101
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6facb3dec04d4510}
 resource Image#1fc9f500feb6a133
@@ -15964,7 +16351,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-== checkpoint 149 at frame 150: the interceptor promoted to tier 4, past Apex
+== checkpoint 150 at frame 151: the interceptor promoted to tier 4, past Apex
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -22.0000)
   size = (276.0000, 587.0000)
@@ -16910,7 +17297,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[6]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~/[6]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
-== checkpoint 150 at frame 151: the interceptor promoted to tier 5
+== checkpoint 151 at frame 152: the interceptor promoted to tier 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (220.0000, 13.0000)
@@ -17039,7 +17426,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 12
   text = "1.7"
   horizontal_alignment = 1
-== checkpoint 151 at frame 152: synthesized: a tier 1 unit described only at tier 2
+== checkpoint 152 at frame 153: synthesized: a tier 1 unit described only at tier 2
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -22.0000)
   size = (276.0000, 388.0000)
@@ -17669,7 +18056,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[1]~
-== checkpoint 152 at frame 153: synthesized: a tier 1 unit described only at tier 3
+== checkpoint 153 at frame 154: synthesized: a tier 1 unit described only at tier 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -22.0000)
   size = (276.0000, 402.0000)
@@ -17727,7 +18114,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#9981839bbf4f2642
-== checkpoint 153 at frame 154: synthesized: the trooper with Overload added and its Blight spent
+== checkpoint 154 at frame 155: synthesized: the trooper with Overload added and its Blight spent
 resource StyleBoxFlat#fa31523e63139a4e
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -18179,9 +18566,9 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 154 at frame 155: #1542dddbceff03e4 over 84 blocks
+-- checkpoint 155 at frame 156: #1542dddbceff03e4 over 84 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
-== checkpoint 155 at frame 156: synthesized: the trooper with Overload added and its Blight spent: OVL 2 scrolled into view
+== checkpoint 156 at frame 157: synthesized: the trooper with Overload added and its Blight spent: OVL 2 scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
   position = (12.0000, 10.0000)
   size = (282.0000, 317.0000)
@@ -18198,11 +18585,11 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 156 at frame 157: #7317b654b6614488 over 84 blocks
+-- checkpoint 157 at frame 158: #7317b654b6614488 over 84 blocks
 event GlossaryRequested("overload")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 157 at frame 158: synthesized: the trooper with Overload added and its Blight spent: OVL 2 clicked, the pointer gone
-== checkpoint 158 at frame 159: synthesized: the trooper with no traits
+== checkpoint 158 at frame 159: synthesized: the trooper with Overload added and its Blight spent: OVL 2 clicked, the pointer gone
+== checkpoint 159 at frame 160: synthesized: the trooper with no traits
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
   position = (12.0000, 10.0000)
   size = (282.0000, 317.0000)
@@ -18839,22 +19226,22 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[3]~
-== checkpoint 159 at frame 160: synthesized: the trooper with an empty list of traits
-== checkpoint 160 at frame 161: the last unit shown again
+== checkpoint 160 at frame 161: synthesized: the trooper with an empty list of traits
+== checkpoint 161 at frame 162: the last unit shown again
 event unhandled input: motion to (1282.0000, 64.0000)
 event unhandled input: Left press at (1282.0000, 64.0000)
--- checkpoint 161 at frame 162: #80eb23ae32859944 over 82 blocks
+-- checkpoint 162 at frame 163: #80eb23ae32859944 over 82 blocks
 event unhandled input: Left release at (1282.0000, 64.0000)
-== checkpoint 162 at frame 163: a unit shown: the dossier's top clicked
+== checkpoint 163 at frame 164: a unit shown: the dossier's top clicked
 event unhandled input: motion to (1286.0000, 229.5000)
 event unhandled input: WheelDown press at (1286.0000, 229.5000)
--- checkpoint 163 at frame 164: #80eb23ae32859944 over 82 blocks
+-- checkpoint 164 at frame 165: #80eb23ae32859944 over 82 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 164 at frame 165: #efe4e43aebdd932f over 82 blocks
+-- checkpoint 165 at frame 166: #efe4e43aebdd932f over 82 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 165 at frame 166: a unit shown: the wheel turned down and up, the pointer gone
+== checkpoint 166 at frame 167: a unit shown: the wheel turned down and up, the pointer gone
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
   position = (12.0000, 10.0000)
   size = (282.0000, 317.0000)
@@ -18870,7 +19257,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
-== checkpoint 166 at frame 167: card: card_arm_starforged_glaive, opening
+== checkpoint 167 at frame 168: card: card_arm_starforged_glaive, opening
 resource StyleBoxFlat#0cd5c76b1dfc9e43
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 1
@@ -19225,12 +19612,12 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[3]~
-== checkpoint 167 at frame 168: card_arm_starforged_glaive, opening: WEAPON scrolled into view
--- checkpoint 168 at frame 169: #5b01a2d70fe8c060 over 30 blocks
+== checkpoint 168 at frame 169: card_arm_starforged_glaive, opening: WEAPON scrolled into view
+-- checkpoint 169 at frame 170: #5b01a2d70fe8c060 over 30 blocks
 event GlossaryRequested("weapon")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 169 at frame 170: card_arm_starforged_glaive, opening: WEAPON clicked, the pointer gone
-== checkpoint 170 at frame 171: card: card_stoke_the_forge, opening
+== checkpoint 170 at frame 171: card_arm_starforged_glaive, opening: WEAPON clicked, the pointer gone
+== checkpoint 171 at frame 172: card: card_stoke_the_forge, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -19463,17 +19850,17 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#db76072abce12598
   text = "PROMOTE"
-== checkpoint 171 at frame 172: card_stoke_the_forge, opening: +★1 STARS scrolled into view
--- checkpoint 172 at frame 173: #4396c8d569587db4 over 31 blocks
+== checkpoint 172 at frame 173: card_stoke_the_forge, opening: +★1 STARS scrolled into view
+-- checkpoint 173 at frame 174: #4396c8d569587db4 over 31 blocks
 event GlossaryRequested("stars")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 173 at frame 174: card_stoke_the_forge, opening: +★1 STARS clicked, the pointer gone
-== checkpoint 174 at frame 175: card_stoke_the_forge, opening: PROMOTE scrolled into view
--- checkpoint 175 at frame 176: #bcd2b08eee51c1e3 over 31 blocks
+== checkpoint 174 at frame 175: card_stoke_the_forge, opening: +★1 STARS clicked, the pointer gone
+== checkpoint 175 at frame 176: card_stoke_the_forge, opening: PROMOTE scrolled into view
+-- checkpoint 176 at frame 177: #bcd2b08eee51c1e3 over 31 blocks
 event GlossaryRequested("promote")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 176 at frame 177: card_stoke_the_forge, opening: PROMOTE clicked, the pointer gone
-== checkpoint 177 at frame 178: card: card_hardlight_pylon, opening
+== checkpoint 177 at frame 178: card_stoke_the_forge, opening: PROMOTE clicked, the pointer gone
+== checkpoint 178 at frame 179: card: card_hardlight_pylon, opening
 resource StyleBoxFlat#6003ca904260594a
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -19785,7 +20172,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 178 at frame 179: card: card_hammer_of_dawn, opening
+== checkpoint 179 at frame 180: card: card_hammer_of_dawn, opening
 resource StyleBoxFlat#179d8cd7440be9c8
   content_margin_left = 4.0000
   content_margin_top = 0.0000
@@ -20079,7 +20466,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
-== checkpoint 179 at frame 180: card: card_astral_nova, opening
+== checkpoint 180 at frame 181: card: card_astral_nova, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -20303,7 +20690,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 180 at frame 181: card: card_aegis_bulwark, opening
+== checkpoint 181 at frame 182: card: card_aegis_bulwark, opening
 resource Image#d765a74a89c9984a
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a47254ee26bbf78d}
 resource ImageTexture#19656d30153d040d
@@ -20760,7 +21147,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
-== checkpoint 181 at frame 182: card: card_bone_drone, opening
+== checkpoint 182 at frame 183: card: card_bone_drone, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -21018,7 +21405,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[3]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[4]~
-== checkpoint 182 at frame 183: card: card_phase_step, opening
+== checkpoint 183 at frame 184: card: card_phase_step, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -21227,7 +21614,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
-== checkpoint 183 at frame 184: card: card_seraphina_solar_vanguard, opening
+== checkpoint 184 at frame 185: card: card_seraphina_solar_vanguard, opening
 resource StyleBoxFlat#db3a1e77c7e5aa10
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -21660,17 +22047,17 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
-== checkpoint 184 at frame 185: card_seraphina_solar_vanguard, opening: HERO · ONCE scrolled into view
--- checkpoint 185 at frame 186: #aadf50f00209a427 over 39 blocks
+== checkpoint 185 at frame 186: card_seraphina_solar_vanguard, opening: HERO · ONCE scrolled into view
+-- checkpoint 186 at frame 187: #aadf50f00209a427 over 39 blocks
 event GlossaryRequested("legendary_hero")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 186 at frame 187: card_seraphina_solar_vanguard, opening: HERO · ONCE clicked, the pointer gone
-== checkpoint 187 at frame 188: card_seraphina_solar_vanguard, opening: AEGIS scrolled into view
--- checkpoint 188 at frame 189: #ba9d6b2280b3c0f9 over 39 blocks
+== checkpoint 187 at frame 188: card_seraphina_solar_vanguard, opening: HERO · ONCE clicked, the pointer gone
+== checkpoint 188 at frame 189: card_seraphina_solar_vanguard, opening: AEGIS scrolled into view
+-- checkpoint 189 at frame 190: #ba9d6b2280b3c0f9 over 39 blocks
 event GlossaryRequested("trait_aegis")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 189 at frame 190: card_seraphina_solar_vanguard, opening: AEGIS clicked, the pointer gone
-== checkpoint 190 at frame 191: card: card_solar_flare, opening
+== checkpoint 190 at frame 191: card_seraphina_solar_vanguard, opening: AEGIS clicked, the pointer gone
+== checkpoint 191 at frame 192: card: card_solar_flare, opening
 resource StyleBoxFlat#ad3bf174b124636d
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -22101,7 +22488,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[5]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~
-== checkpoint 191 at frame 192: card: card_orbital_barrage, opening
+== checkpoint 192 at frame 193: card: card_orbital_barrage, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -22306,7 +22693,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "MANA"
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[5]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[6]~
-== checkpoint 192 at frame 193: card: card_aegis_dome, opening
+== checkpoint 193 at frame 194: card: card_aegis_dome, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -22521,7 +22908,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#9d73b4267c788e8b
   text = "ARMOR"
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[4]~
-== checkpoint 193 at frame 194: card: card_flux_battery, opening
+== checkpoint 194 at frame 195: card: card_flux_battery, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -22919,7 +23306,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 194 at frame 195: card: card_railgunner, opening
+== checkpoint 195 at frame 196: card: card_railgunner, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (276.0000, 432.0000)
@@ -23212,7 +23599,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[3]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[4]~
-== checkpoint 195 at frame 196: card: card_celestial_hoard, opening
+== checkpoint 196 at frame 197: card: card_celestial_hoard, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -23452,7 +23839,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[2]~
-== checkpoint 196 at frame 197: card: card_hardlight_link, opening
+== checkpoint 197 at frame 198: card: card_hardlight_link, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -23663,12 +24050,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#408f16f650803830
   text = "SHIELD"
-== checkpoint 197 at frame 198: card_hardlight_link, opening: AUGMENT scrolled into view
--- checkpoint 198 at frame 199: #e88af868a2eb2533 over 28 blocks
+== checkpoint 198 at frame 199: card_hardlight_link, opening: AUGMENT scrolled into view
+-- checkpoint 199 at frame 200: #e88af868a2eb2533 over 28 blocks
 event GlossaryRequested("augment")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 199 at frame 200: card_hardlight_link, opening: AUGMENT clicked, the pointer gone
-== checkpoint 200 at frame 201: card: card_forge_hyperion_dreadnought, opening
+== checkpoint 200 at frame 201: card_hardlight_link, opening: AUGMENT clicked, the pointer gone
+== checkpoint 201 at frame 202: card: card_forge_hyperion_dreadnought, opening
 resource Image#ea86ca1aa046860b
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b9fa25a5fd23c33c}
 resource ImageTexture#84b6ba705882013f
@@ -24017,7 +24404,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
-== checkpoint 201 at frame 202: card: card_bastion_protocol, opening
+== checkpoint 202 at frame 203: card: card_bastion_protocol, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -24288,7 +24675,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
-== checkpoint 202 at frame 203: card: card_arm_gilded_plate, opening
+== checkpoint 203 at frame 204: card: card_arm_gilded_plate, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -24516,7 +24903,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 203 at frame 204: card: card_arm_solar_aura_core, opening
+== checkpoint 204 at frame 205: card: card_arm_solar_aura_core, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -24758,7 +25145,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#408f16f650803830
   text = "SHIELD"
-== checkpoint 204 at frame 205: card: card_forge_sunblade_duelist, opening
+== checkpoint 205 at frame 206: card: card_forge_sunblade_duelist, opening
 resource Image#c59655200ea9cd71
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #27659be83ed17086}
 resource ImageTexture#e1576d34b8ec03bf
@@ -25079,7 +25466,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[4]~
-== checkpoint 205 at frame 206: card: card_forge_masterwork_temper, opening
+== checkpoint 206 at frame 207: card: card_forge_masterwork_temper, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -25319,7 +25706,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
-== checkpoint 206 at frame 207: card: card_ritual_sacrifice, opening
+== checkpoint 207 at frame 208: card: card_ritual_sacrifice, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -25487,7 +25874,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~
-== checkpoint 207 at frame 208: card: card_siphon_surge, opening
+== checkpoint 208 at frame 209: card: card_siphon_surge, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (244.0000, 20.0000)
@@ -25583,7 +25970,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#b643b89183292b2b
   text = "MANA"
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
-== checkpoint 208 at frame 209: card: card_hammer_of_dawn, with a Star
+== checkpoint 209 at frame 210: card: card_hammer_of_dawn, with a Star
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -25779,7 +26166,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#408f16f650803830
   text = "SHIELD"
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~
-== checkpoint 209 at frame 210: card: card_arm_starforged_glaive, no Energy left
+== checkpoint 210 at frame 211: card: card_arm_starforged_glaive, no Energy left
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -26023,7 +26410,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 210 at frame 211: card: card_hardlight_pylon, no Energy left
+== checkpoint 211 at frame 212: card: card_hardlight_pylon, no Energy left
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -26300,7 +26687,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
-== checkpoint 211 at frame 212: card: card_hammer_of_dawn, no Energy left
+== checkpoint 212 at frame 213: card: card_hammer_of_dawn, no Energy left
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -26576,7 +26963,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
-== checkpoint 212 at frame 213: card: synthesized: the banner fractured
+== checkpoint 213 at frame 214: card: synthesized: the banner fractured
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -26894,12 +27281,12 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 213 at frame 214: synthesized: the banner fractured: FRACTURED scrolled into view
--- checkpoint 214 at frame 215: #56b8aa0819be83a0 over 35 blocks
+== checkpoint 214 at frame 215: synthesized: the banner fractured: FRACTURED scrolled into view
+-- checkpoint 215 at frame 216: #56b8aa0819be83a0 over 35 blocks
 event GlossaryRequested("fracture")
 event unhandled input: motion to (1072.0000, 98.0000)
-== checkpoint 215 at frame 216: synthesized: the banner fractured: FRACTURED clicked, the pointer gone
-== checkpoint 216 at frame 217: card: synthesized: the hammer as an order for an empty deploy hex
+== checkpoint 216 at frame 217: synthesized: the banner fractured: FRACTURED clicked, the pointer gone
+== checkpoint 217 at frame 218: card: synthesized: the hammer as an order for an empty deploy hex
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (306.0000, 2.0000)
@@ -27150,7 +27537,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
-== checkpoint 217 at frame 218: card: synthesized: the glaive as an augment that deploys or promotes
+== checkpoint 218 at frame 219: card: synthesized: the glaive as an augment that deploys or promotes
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -27387,8 +27774,8 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 218 at frame 219: the last card shown again
-== checkpoint 219 at frame 220: cleared after a card
+== checkpoint 219 at frame 220: the last card shown again
+== checkpoint 220 at frame 221: cleared after a card
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -27469,4 +27856,4 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
-== checkpoint 220 at frame 221: cleared again, unchanged
+== checkpoint 221 at frame 222: cleared again, unchanged

@@ -30,8 +30,8 @@ public sealed class CardExhaustTests
             new CardCost(Energy: 1),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.DamageTarget(5)]));
 
-        var exhaustingCard = new CardInstance(new CardInstanceId(1), exhaustingOrderDef);
-        var normalCard = new CardInstance(new CardInstanceId(2), normalOrderDef);
+        var exhaustingCard = CardInstance.Unmodified(new CardInstanceId(1), exhaustingOrderDef);
+        var normalCard = CardInstance.Unmodified(new CardInstanceId(2), normalOrderDef);
 
         BattleAggregate battle = SystemsBattle.Create(new() { Cards = [exhaustingCard, normalCard] });
         battle.BeginCommandPhase();

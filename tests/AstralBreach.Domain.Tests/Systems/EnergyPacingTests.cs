@@ -112,7 +112,7 @@ public sealed class EnergyPacingTests
             new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, DeployUnitDefId: AetherExtractorId));
 
         List<CardInstance> cards = Enumerable.Range(1, 8)
-            .Select(i => new CardInstance(new CardInstanceId(i), extractorCardDef))
+            .Select(i => CardInstance.Unmodified(new CardInstanceId(i), extractorCardDef))
             .ToList();
 
         BattleAggregate battle = SystemsBattle.Create(new() { Cards = cards });

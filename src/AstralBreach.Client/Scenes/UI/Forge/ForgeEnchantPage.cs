@@ -98,8 +98,8 @@ internal sealed class ForgeEnchantPage
     public void ShowPicks(ForgeSelection selection, ForgeConfirmModel confirm)
     {
         ArgumentNullException.ThrowIfNull(selection);
-        _cardPicks.Show(selection.EnchantCard);
-        _enchantmentPicks.Show(selection.Enchantment);
+        _cardPicks.Show(key => key == selection.EnchantCard);
+        _enchantmentPicks.Show(key => key == selection.Enchantment);
         _confirm.Show(confirm);
     }
 

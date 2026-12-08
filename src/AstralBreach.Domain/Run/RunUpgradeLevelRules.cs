@@ -39,7 +39,7 @@ internal static class RunUpgradeLevelRules
             }
         }
 
-        if (memento.Position.Room.ActiveShop is { } shop)
+        if (memento.Position.Room.Stops.Shop is { } shop)
         {
             foreach (ShopCardOffer offer in shop.Cards)
             {
@@ -47,7 +47,7 @@ internal static class RunUpgradeLevelRules
             }
         }
 
-        if (memento.Position.Room.ActiveArmory is { } armory)
+        if (memento.Position.Room.Stops.Armory is { } armory)
         {
             yield return ("armory requisition", armory.RequisitionUpgradeLevel);
         }

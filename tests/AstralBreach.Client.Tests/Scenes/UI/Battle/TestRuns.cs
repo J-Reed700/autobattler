@@ -39,7 +39,7 @@ internal static class TestRuns
         MapNode room = saved.Map.Nodes.First(node => node.NodeType == MapNodeType.Skirmish);
         var reward = new BattleRewardState(
             SalvageReward: 10,
-            new CardDraft(cards, UpgradeLevels: [.. cards.Select(_ => 0)], Claimed: false),
+            new CardDraft(cards, UpgradeLevels: [.. cards.Select(_ => 0)], StartingTiers: [.. cards.Select(_ => PromotionTiers.Base)], Claimed: false),
             spoils,
             CosmeticReward: null);
         RunPositionMemento position = saved.Memento.Position with

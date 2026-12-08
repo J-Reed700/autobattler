@@ -35,7 +35,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
 
             market.Enter();
             Assert.Equal(RunPhase.VoidMarket, session.GetSnapshot().Phase);
-            ShopSnapshot shop = session.GetSnapshot().PhaseState.ActiveShop!;
+            ShopSnapshot shop = session.GetSnapshot().PhaseState.Stops.ActiveShop!;
             Assert.NotEmpty(shop.Items);
 
             _firstOffer = shop.Items[0];
@@ -100,7 +100,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
     [Fact]
     public void TheResumedShopStillShowsEveryItemPurchased()
     {
-        Assert.NotNull(_resumed.PhaseState.ActiveShop);
-        Assert.All(_resumed.PhaseState.ActiveShop.Items, o => Assert.True(o.IsPurchased));
+        Assert.NotNull(_resumed.PhaseState.Stops.ActiveShop);
+        Assert.All(_resumed.PhaseState.Stops.ActiveShop.Items, o => Assert.True(o.IsPurchased));
     }
 }

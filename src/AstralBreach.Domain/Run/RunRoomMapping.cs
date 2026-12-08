@@ -22,9 +22,10 @@ internal static class RunRoomMapping
         RunRoom?[] stateRooms =
         [
             HeldExactlyIn(phase, RunPhase.BattleReward, room.PendingReward, "pending reward", static reward => new RewardRoom(reward)),
-            HeldExactlyIn(phase, RunPhase.VoidMarket, room.ActiveShop, "open Void Market", static shop => new ShopRoom(shop)),
-            HeldExactlyIn(phase, RunPhase.TreasureVault, room.ActiveVault, "open vault", static vault => new VaultRoom(vault)),
-            HeldExactlyIn(phase, RunPhase.ArmoryRelay, room.ActiveArmory, "open armory", static armory => new ArmoryRoom(armory)),
+            HeldExactlyIn(phase, RunPhase.VoidMarket, room.Stops.Shop, "open Void Market", static shop => new ShopRoom(shop)),
+            HeldExactlyIn(phase, RunPhase.TreasureVault, room.Stops.Vault, "open vault", static vault => new VaultRoom(vault)),
+            HeldExactlyIn(phase, RunPhase.ArmoryRelay, room.Stops.Armory, "open armory", static armory => new ArmoryRoom(armory)),
+            HeldExactlyIn(phase, RunPhase.ForgeCamp, room.Stops.Forge, "open forge camp", static forge => new ForgeRoom(forge)),
             HeldExactlyIn(
                 phase, RunPhase.ActTransition, room.PendingActTransition, "pending transition",
                 static transition => new ActTransitionRoom(transition))
@@ -50,7 +51,6 @@ internal static class RunRoomMapping
     {
         RunPhase.MapNavigation => new MapRoom(room.LastOutcome),
         RunPhase.InBattle => BattleRoom.Entered,
-        RunPhase.ForgeCamp => ForgeRoom.Entered,
         RunPhase.AnomalyShrine => new ShrineRoom(
             room.ActiveEventId ?? throw new UnreachableStateException("Saved run is at a shrine but holds no active event.")),
         _ => throw new UnreachableStateException($"Saved run is in the {phase} phase, which has no room a save restores.")

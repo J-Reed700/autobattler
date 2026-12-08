@@ -17,8 +17,8 @@ internal static class MechanicTerms
     private static readonly string EliteBossBoost =
         $"+{PercentOver(Breach.EliteBossHpMultiplier)}% HP and {PercentUnder(Breach.EliteBossCooldownMultiplier)}% shorter attack cooldowns";
 
-    private static readonly string VeteranStars = new('★', PromotionTiers.Veteran);
-    private static readonly string ApexStars = new('★', PromotionTiers.Apex);
+    private static readonly string VeteranStars = PromotionStageText.Stars(PromotionTiers.Veteran);
+    private static readonly string ApexStars = PromotionStageText.Stars(PromotionTiers.Apex);
 
     public static ImmutableArray<GlossaryTerm> All { get; } =
     [

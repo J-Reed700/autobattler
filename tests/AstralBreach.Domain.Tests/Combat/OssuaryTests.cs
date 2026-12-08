@@ -92,7 +92,7 @@ public sealed class OssuaryTests
             new CardCost(2),
             new CardPlay(CardType.Order, CardTargetRule.AnyHex, OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)]));
 
-        var boneTideCard = new CardInstance(new CardInstanceId(1), boneTideDef);
+        var boneTideCard = CardInstance.Unmodified(new CardInstanceId(1), boneTideDef);
         BattleAggregate battle = _fixture.CreateBattle([boneTideCard]);
         battle.BeginCommandPhase();
 
@@ -133,13 +133,13 @@ public sealed class OssuaryTests
             new EncounterDefId("enc_sacrifice"),
             "Sacrifice Test",
             [
-                new EnemySpawnSpec(EnemyGruntDefId, 5, 2), // Lower HP: 80
-                new EnemySpawnSpec(EnemyTankDefId, 6, 4)   // Higher HP: 160
+                new EnemySpawnSpec(EnemyGruntDefId, 5, 2, StartingTier: PromotionTiers.Base), // Lower HP: 80
+                new EnemySpawnSpec(EnemyTankDefId, 6, 4, StartingTier: PromotionTiers.Base)   // Higher HP: 160
             ],
             BattlefieldLayout.Standard7x6);
 
-        var swarmCard = new CardInstance(new CardInstanceId(1), SwarmCardDef());
-        var sacrificeCard = new CardInstance(new CardInstanceId(2), SacrificeCardDef());
+        var swarmCard = CardInstance.Unmodified(new CardInstanceId(1), SwarmCardDef());
+        var sacrificeCard = CardInstance.Unmodified(new CardInstanceId(2), SacrificeCardDef());
 
         BattleAggregate battle = _fixture.CreateBattle([swarmCard, sacrificeCard], encounter);
         battle.BeginCommandPhase();

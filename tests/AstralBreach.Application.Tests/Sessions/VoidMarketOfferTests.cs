@@ -22,7 +22,7 @@ public sealed class VoidMarketOfferTests : IClassFixture<RealContentFixture>, ID
             var market = new RunBesideVoidMarket(content, _save, seed: 20261129UL, salvage: 400);
             market.Enter();
             _session = market.Session;
-            _shop = _session.GetSnapshot().PhaseState.ActiveShop!;
+            _shop = _session.GetSnapshot().PhaseState.Stops.ActiveShop!;
         }
         catch
         {
@@ -55,7 +55,7 @@ public sealed class VoidMarketOfferTests : IClassFixture<RealContentFixture>, ID
     [Fact]
     public void TheExoticCardIsNeitherNeutralNorOfTheCommandersFaction()
     {
-        CardDefinition exotic = _content.Catalog.GetCard(_shop.Cards[5].CardDefId);
+        CardDefinition exotic = _content.Catalog.GetCard(_shop.Cards[5].Card.CardDefId);
 
         Assert.NotEqual("vaelis_unused", exotic.FactionTag);
         Assert.False(string.Equals(exotic.FactionTag, _session.GetSnapshot().Commander.Definition.FactionTag, StringComparison.OrdinalIgnoreCase));

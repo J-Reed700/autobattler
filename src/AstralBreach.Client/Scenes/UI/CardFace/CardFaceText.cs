@@ -29,11 +29,12 @@ internal static class CardFaceText
     /// <summary>The type tag <paramref name="typeTag"/> of a hero's card.</summary>
     public static string HeroTag(string typeTag) => $"{typeTag} · HERO";
 
-    /// <summary>The type tag <paramref name="baseTag"/> of <paramref name="card"/>, which says so when the card is a hero.</summary>
+    /// <summary>The type tag <paramref name="baseTag"/> of <paramref name="card"/>, including hero and promoted star badges.</summary>
     public static string TypeTag(CardSnapshot card, string baseTag)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return card.Profile.IsHero ? HeroTag(baseTag) : baseTag;
+        string tag = card.Profile.IsHero ? HeroTag(baseTag) : baseTag;
+        return Presentation.CardStartingTierText.WithBadge(tag, card.Loadout.StartingTier);
     }
 
     /// <summary>A Star cost of <paramref name="stars"/>.</summary>

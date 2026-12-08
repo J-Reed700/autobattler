@@ -16,7 +16,7 @@ internal static class DraftCard
     /// </summary>
     public static void AddTo(ArtLibrary art, HBoxContainer row, DraftCardModel card, bool drafted, Action onPick)
     {
-        Color typeColor = AstralPalette.ForCardType(card.Definition.Play.CardType);
+        Color typeColor = AstralPalette.ForCardType(card.Art.Type);
         var panel = new PanelContainer
         {
             CustomMinimumSize = new Vector2(236, 224),
@@ -36,11 +36,12 @@ internal static class DraftCard
 
         // Full-bleed banner artwork for every reward card (Units, Orders & Augments)
         Texture2D banner = art.ResolveCardArtwork(
-            card.Definition.Play.CardType,
-            card.Definition.Play.DeployUnitDefId,
+            card.Art.Type,
+            card.Art.DeployUnit,
             null,
-            card.Definition.Name,
-            card.Definition.Description);
+            card.Art.Name,
+            card.Art.Description,
+            card.Art.StartingStage);
         column.AddChild(CardBannerBuilder.CreateArtBanner(banner, typeColor, 60f, drafted ? BannerBrightness.Dimmed : BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         AddText(column, card);
@@ -166,7 +167,7 @@ internal static class DraftCard
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
-        description.SetGlossaryText(card.Definition.Description, 11, AstralPalette.TextSecondary);
+        description.SetGlossaryText(card.Description, 11, AstralPalette.TextSecondary);
         column.AddChild(description);
     }
 

@@ -45,7 +45,7 @@ public sealed class TriggerScopeTests
             .Build();
         BattleAggregate battle = new BattleBuilder().WithUnit(watcher).Build();
         battle.BeginCommandPhase();
-        Unit? deployed = battle.TryDeployUnitFromCard(WatcherId, Faction.Player, HexCoord.FromOffset(1, 1), new CardInstanceId(9), 0, null, []);
+        Unit? deployed = battle.TryDeployUnitFromCard(WatcherId, Faction.Player, HexCoord.FromOffset(1, 1), new CardInstanceId(9), DeployedCardLoadouts.Plain);
         Assert.NotNull(deployed);
         return (battle, deployed);
     }

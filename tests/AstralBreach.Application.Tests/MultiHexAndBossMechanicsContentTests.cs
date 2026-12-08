@@ -26,7 +26,7 @@ public sealed class MultiHexAndBossMechanicsContentTests
 
         var encounterId = new EncounterDefId("zz_colossal_enc");
         catalog.Put(new EncounterDefinition(
-            encounterId, "Colossal Sanctum", [new EnemySpawnSpec(colossalId, Col: 6, Row: 3, SpawnPulse: 1)],
+            encounterId, "Colossal Sanctum", [new EnemySpawnSpec(colossalId, Col: 6, Row: 3, SpawnPulse: 1, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7, EncounterTier.Boss));
 
         CommanderDefinition cmd = catalog.Commanders.Values.First();
@@ -103,13 +103,13 @@ public sealed class MultiHexAndBossMechanicsContentTests
         catalog.Put(template with { Id = colossalId, Profile = template.Profile with { Footprint = UnitFootprint.ColossalDiamond } });
 
         catalog.Put(new EncounterDefinition(
-            new EncounterDefId("zz_oob_colossal"), "OOB Boss", [new EnemySpawnSpec(colossalId, Col: 8, Row: 3)],
+            new EncounterDefId("zz_oob_colossal"), "OOB Boss", [new EnemySpawnSpec(colossalId, Col: 8, Row: 3, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7, EncounterTier.Boss));
 
         (int overlapCol, int overlapRow) = HexCoord.FromOffset(6, 3).Add(new(1, -1)).ToOffset();
         catalog.Put(new EncounterDefinition(
             new EncounterDefId("zz_overlap_colossal"), "Overlap Boss",
-            [new EnemySpawnSpec(colossalId, Col: 6, Row: 3), new EnemySpawnSpec(trooperId, overlapCol, overlapRow)],
+            [new EnemySpawnSpec(colossalId, Col: 6, Row: 3, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(trooperId, overlapCol, overlapRow, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7, EncounterTier.Boss));
 
         catalog.Put(new TriggerDefinition(

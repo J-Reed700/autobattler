@@ -208,7 +208,7 @@ public sealed class PromotionCardsTests(RealContentFixture content) : IClassFixt
         for (ulong seed = 1001UL; seed <= 1040UL; seed++)
         {
             ShopSnapshot shop = OpenVoidMarket(commanderId, seed);
-            if (shop.Cards.Any(offer => !offer.IsExotic && neutralPromotionIds.Contains(offer.CardDefId)))
+            if (shop.Cards.Any(offer => !offer.IsExotic && neutralPromotionIds.Contains(offer.Card.CardDefId)))
             {
                 return true;
             }
@@ -224,7 +224,7 @@ public sealed class PromotionCardsTests(RealContentFixture content) : IClassFixt
         MapNodeId marketNode = TestHelpers.SaveRunNextToRoom(repository, MapNodeType.VoidMarket);
         RunSession session = _content.Resume(repository);
         Assert.Equal(RunOperationError.None, session.SelectMapNode(marketNode).Error);
-        return session.GetSnapshot().PhaseState.ActiveShop!;
+        return session.GetSnapshot().PhaseState.Stops.ActiveShop!;
     }
 
     private static BattleSession CreatePromotionBattle(string promotionCardId)

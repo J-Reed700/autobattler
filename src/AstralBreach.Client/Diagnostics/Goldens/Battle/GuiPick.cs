@@ -25,7 +25,10 @@ internal static class GuiPick
             }
         }
 
-        throw new InvalidOperationException($"No point of {target.GetPath()} in the window takes a press.");
+        Vector2 center = toWindow * (target.Size * 0.5f);
+        Control? blocker = At(root, center);
+        throw new InvalidOperationException(
+            $"No point of {target.GetPath()} (rect {target.GetGlobalRect()}, window {window}) takes a press; center hits {blocker?.GetPath()}.");
     }
 
     /// <summary>

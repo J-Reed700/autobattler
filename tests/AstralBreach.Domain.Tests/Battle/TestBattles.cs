@@ -30,7 +30,7 @@ internal static class TestBattles
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_test"),
             "Test Encounter",
-            [new EnemySpawnSpec(EnemyId, 5, 2)],
+            [new EnemySpawnSpec(EnemyId, 5, 2, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Standard7x6,
             tier);
 

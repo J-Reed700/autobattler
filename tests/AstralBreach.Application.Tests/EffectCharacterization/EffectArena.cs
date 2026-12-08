@@ -66,7 +66,7 @@ internal sealed class EffectArena
         var rng = new DeterministicRng(Seed);
         IEnumerable<CardDefId> cardIds = handCard.HasValue ? [.. _starterDeck, handCard.Value] : _starterDeck;
         List<CardInstance> cards = cardIds
-            .Select((cardId, index) => new CardInstance(new CardInstanceId(index + 1), _catalog.GetCard(cardId)))
+            .Select((cardId, index) => CardInstance.Unmodified(new CardInstanceId(index + 1), _catalog.GetCard(cardId)))
             .ToList();
         deck = new DeckAggregate(cards, rng);
         BattleAggregate battle = EffectSeam.NewBattle(

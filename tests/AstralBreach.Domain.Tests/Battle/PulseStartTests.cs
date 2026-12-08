@@ -28,7 +28,7 @@ public sealed class PulseStartTests
     public void AWaveArrivingAsTheSpireEscalatesIsEscalatedToo()
     {
         BattleAggregate battle = new BattleBuilder()
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1, SpawnPulse: 4))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1, SpawnPulse: 4, StartingTier: PromotionTiers.Base))
             .Build();
 
         for (int pulse = 1; pulse <= 4; pulse++)
@@ -58,7 +58,7 @@ public sealed class PulseStartTests
             .WithUnit(commander)
             .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
             .Build();
-        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), 0, null, []));
+        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), DeployedCardLoadouts.Plain));
         int stars = battle.Stars;
         int pulseStars = battle.SynergiesOf(Faction.Player).ForgePulseStars;
         Assert.True(pulseStars > 0);

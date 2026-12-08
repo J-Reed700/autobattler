@@ -25,7 +25,7 @@ public sealed class RealTimeTests
     public void EnteringRealTimeDealsARelicsExtraCards()
     {
         var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
-        CardInstance[] deck = [.. Enumerable.Range(1, 12).Select(i => new CardInstance(new CardInstanceId(i), order))];
+        CardInstance[] deck = [.. Enumerable.Range(1, 12).Select(i => CardInstance.Unmodified(new CardInstanceId(i), order))];
         BattleAggregate battle = new BattleBuilder().WithCards(deck).WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusDrawPerPhase: 2))).Build();
 
         battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
@@ -38,7 +38,7 @@ public sealed class RealTimeTests
     public void ARealTimeHandBelowARelicsLargerSizeIsDealtOneCard()
     {
         var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
-        CardInstance[] deck = [.. Enumerable.Range(1, 30).Select(i => new CardInstance(new CardInstanceId(i), order))];
+        CardInstance[] deck = [.. Enumerable.Range(1, 30).Select(i => CardInstance.Unmodified(new CardInstanceId(i), order))];
         BattleAggregate battle = new BattleBuilder().WithCards(deck).WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusDrawPerPhase: 2))).Build();
         battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
         var cardPlay = new CardPlayService(new EffectExecutor());
@@ -59,7 +59,7 @@ public sealed class RealTimeTests
     public void EachWaveOfRealTimeRewardsItsFirstKillAfresh()
     {
         BattleAggregate battle = new BattleBuilder()
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1, StartingTier: PromotionTiers.Base))
             .WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(FirstKillEnergyBankPerPulse: 2)))
             .Build();
         battle.EnterRealtimeMode(0);

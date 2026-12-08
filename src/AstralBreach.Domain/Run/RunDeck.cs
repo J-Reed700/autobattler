@@ -31,9 +31,12 @@ public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, RunCardId NextR
 
     public RunDeck Joining(CardDefId cardId, int upgradeLevel) => Adding(RunCardEntry.Joining(NextRunCardId, cardId, upgradeLevel));
 
-    /// <summary>A copy of <paramref name="source"/> joins: the same card, upgrade and enchantment, but none of its items.</summary>
+    public RunDeck JoiningAtTier(CardDefId cardId, int upgradeLevel, int startingTier) =>
+        Adding(RunCardEntry.JoiningAtTier(NextRunCardId, cardId, upgradeLevel, startingTier));
+
+    /// <summary>A copy of <paramref name="source"/> joins: the same card, upgrade, starting tier and enchantment, but none of its items.</summary>
     public RunDeck Replicating(RunCardEntry source) =>
-        Adding(new RunCardEntry(NextRunCardId, source.CardDefId, source.UpgradeLevel, source.EnchantmentId, EquippedItemIds: []));
+        Adding(new RunCardEntry(NextRunCardId, source.CardDefId, source.UpgradeLevel, source.StartingTier, source.EnchantmentId, EquippedItemIds: []));
 
     /// <summary>The card with <paramref name="changed"/>'s run-card ID becomes <paramref name="changed"/>.</summary>
     public RunDeck Replacing(RunCardEntry changed) =>

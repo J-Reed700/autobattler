@@ -22,13 +22,13 @@ public static class UnitDossierText
     public const string Hero = "HERO";
 
     /// <summary>The tier badge of an Apex unit, at tier 3 or above.</summary>
-    public const string ApexTier = "★★★ APEX";
+    public static string ApexTier { get; } = PromotionStageText.Named(PromotionStage.Apex).ToUpperInvariant();
 
     /// <summary>The tier badge of a Veteran unit, at tier 2.</summary>
-    public const string VeteranTier = "★★ VETERAN";
+    public static string VeteranTier { get; } = PromotionStageText.Named(PromotionStage.Veteran).ToUpperInvariant();
 
     /// <summary>The tier badge of a unit below tier 2.</summary>
-    public const string FirstTier = "★ TIER 1";
+    public static string FirstTier { get; } = $"{PromotionStageText.Stars(PromotionStage.Base)} TIER {PromotionTiers.Base}";
 
     /// <summary>The tag of a frozen unit.</summary>
     public const string Frozen = "FROZEN";
@@ -67,13 +67,13 @@ public static class UnitDossierText
     public const string ArmamentsHeader = "ARMAMENTS & AUGMENTS";
 
     /// <summary>The title of an Apex unit's ascension card.</summary>
-    public const string ApexAscension = "★★★ APEX ASCENSION";
+    public static string ApexAscension { get; } = $"{ApexTier} ASCENSION";
 
     /// <summary>The title of a Veteran unit's ascension card.</summary>
-    public const string VeteranAscension = "★★ VETERAN ASCENSION";
+    public static string VeteranAscension { get; } = $"{VeteranTier} ASCENSION";
 
     /// <summary>The title of a Veteran unit's card naming what Apex adds, when nothing names what its own tier added.</summary>
-    public const string NextAscension = "NEXT ASCENSION · ★★★ APEX";
+    public static string NextAscension { get; } = $"NEXT ASCENSION · {ApexTier}";
 
     /// <summary>The title of the card previewing a tier-1 unit's tiers.</summary>
     public const string AscensionPreview = "ASCENSION PREVIEW";
@@ -108,13 +108,13 @@ public static class UnitDossierText
     public static string Innate(string name) => $"INNATE · {name}";
 
     /// <summary>A Veteran's ascension: what its tier <paramref name="unlocked"/>, and what <paramref name="apex"/> adds next.</summary>
-    public static string UnlockedAndNext(string unlocked, string apex) => $"{unlocked}\nNext (★★★ Apex): {apex}";
+    public static string UnlockedAndNext(string unlocked, string apex) => $"{unlocked}\nNext ({PromotionStageText.Named(PromotionStage.Apex)}): {apex}";
 
     /// <summary>The preview line of what reaching Veteran adds, <paramref name="summary"/>.</summary>
-    public static string VeteranPreview(string summary) => $"★★ Veteran: {summary}";
+    public static string VeteranPreview(string summary) => $"{PromotionStageText.Named(PromotionStage.Veteran)}: {summary}";
 
     /// <summary>The preview line of what reaching Apex adds, <paramref name="summary"/>.</summary>
-    public static string ApexPreview(string summary) => $"★★★ Apex: {summary}";
+    public static string ApexPreview(string summary) => $"{PromotionStageText.Named(PromotionStage.Apex)}: {summary}";
 
     internal static string ArchetypeName(MovementArchetype archetype) => archetype switch
     {

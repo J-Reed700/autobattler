@@ -23,10 +23,10 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
             var market = new RunBesideVoidMarket(content, _save, seed: 20261129UL, salvage: 400);
             market.Enter();
             RunSession session = market.Session;
-            _firstOfferIds = [.. session.GetSnapshot().PhaseState.ActiveShop!.Cards.Select(static c => c.CardDefId)];
+            _firstOfferIds = [.. session.GetSnapshot().PhaseState.Stops.ActiveShop!.Cards.Select(static c => c.Card.CardDefId)];
 
             Assert.Equal(RunOperationError.None, session.RerollShop().Error);
-            _rerolledShop = session.GetSnapshot().PhaseState.ActiveShop!;
+            _rerolledShop = session.GetSnapshot().PhaseState.Stops.ActiveShop!;
             _recentOffersAfterReroll = TestHelpers.LoadSavedRun(_save.Repository).Memento.Offers.RecentlyOffered;
         }
         catch
@@ -54,13 +54,13 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
     [Fact]
     public void RerollingChangesTheCardsOnOffer()
     {
-        Assert.NotEqual(_firstOfferIds, _rerolledShop.Cards.Select(static c => c.CardDefId).ToList());
+        Assert.NotEqual(_firstOfferIds, _rerolledShop.Cards.Select(static c => c.Card.CardDefId).ToList());
     }
 
     [Fact]
     public void TheResumedShopKeepsTheRerollCountAndPrice()
     {
-        ShopSnapshot resumedShop = Resume().GetSnapshot().PhaseState.ActiveShop!;
+        ShopSnapshot resumedShop = Resume().GetSnapshot().PhaseState.Stops.ActiveShop!;
 
         Assert.Equal(_rerolledShop.RerollCount, resumedShop.RerollCount);
         Assert.Equal(_rerolledShop.RerollPrice.Amount, resumedShop.RerollPrice.Amount);
@@ -69,7 +69,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
     [Fact]
     public void TheResumedShopKeepsTheRerolledCards()
     {
-        ShopSnapshot resumedShop = Resume().GetSnapshot().PhaseState.ActiveShop!;
+        ShopSnapshot resumedShop = Resume().GetSnapshot().PhaseState.Stops.ActiveShop!;
 
         Assert.Equal(_rerolledShop.Cards, resumedShop.Cards);
     }

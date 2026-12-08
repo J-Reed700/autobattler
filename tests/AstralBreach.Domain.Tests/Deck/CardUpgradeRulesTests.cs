@@ -55,7 +55,7 @@ public sealed class CardUpgradeRulesTests
     [InlineData(2)]
     public void ACardCannotBeMadeAtAnUpgradeLevelTheRulesDoNotHave(int upgradeLevel)
     {
-        var error = Assert.Throws<ArgumentOutOfRangeException>(() => new CardInstance(new CardInstanceId(1), Costly, upgradeLevel));
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => new CardInstance(new CardInstanceId(1), Costly, upgradeLevel, enchantment: null, equippedItems: [], PromotionTiers.Base));
         Assert.Equal(upgradeLevel, error.ActualValue);
     }
 

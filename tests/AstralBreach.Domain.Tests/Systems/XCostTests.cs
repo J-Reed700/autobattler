@@ -89,9 +89,9 @@ public sealed class XCostTests
 
         return
         [
-            new(BaseNovaA, astralNovaDef, upgradeLevel: 0),
-            new(BaseNovaB, astralNovaDef, upgradeLevel: 0),
-            new(UpgradedNova, astralNovaDef, upgradeLevel: 1)
+            new(BaseNovaA, astralNovaDef, upgradeLevel: 0, enchantment: null, equippedItems: [], PromotionTiers.Base),
+            new(BaseNovaB, astralNovaDef, upgradeLevel: 0, enchantment: null, equippedItems: [], PromotionTiers.Base),
+            new(UpgradedNova, astralNovaDef, upgradeLevel: 1, enchantment: null, equippedItems: [], PromotionTiers.Base)
         ];
     }
 }

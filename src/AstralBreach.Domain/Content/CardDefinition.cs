@@ -22,6 +22,9 @@ public sealed record CardDefinition(
     /// <summary>Whether the card is a starter card, which a commander begins with and no reward, shelf or armory offers.</summary>
     public bool IsStarter => Rarity == CardRarity.Starter;
 
+    /// <summary>Whether the card can start above the base tier and be ascended there: only Unit cards.</summary>
+    public bool CanAscend => Play.CardType == CardType.Unit;
+
     /// <summary>Whether the card is a hero: a Heroic card, or one that deploys a legendary hero whatever its rarity.</summary>
     /// <param name="units">Every unit definition, by ID.</param>
     /// <exception cref="KeyNotFoundException">The card deploys a unit <paramref name="units"/> doesn't define.</exception>

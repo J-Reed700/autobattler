@@ -55,11 +55,43 @@ public sealed class RunRoomRulesTests
             static () => RestoreFixture.AtTransition(static transition => transition with { Awards = transition.Awards with { MaxHpBonus = -1 } })),
         RestoreCase.OnMap("transition relic claimed but not offered", $"Saved transition has relic {RestoreContent.StartingRelic} claimed, which it didn't offer.",
             static () => RestoreFixture.AtTransition(static transition => transition with { ClaimedRelicId = RestoreContent.StartingRelic })),
+        RestoreCase.OnMap("forge camp offering no tributes",
+            $"Saved forge camp offers 0 ascension tributes; it offers at least {ForgeCampState.MinimumTributeOfferCount}.",
+            static () => AtForgeOffering([])),
+        RestoreCase.OnMap("forge camp offering fewer tributes than it always can",
+            $"Saved forge camp offers {ForgeCampState.MinimumTributeOfferCount - 1} ascension tributes; it offers at least {ForgeCampState.MinimumTributeOfferCount}.",
+            static () => AtForgeOffering([.. Enum.GetValues<ForgeAscensionTributeKind>().Take(ForgeCampState.MinimumTributeOfferCount - 1)])),
+        RestoreCase.OnMap("forge camp offering too many tributes",
+            $"Saved forge camp offers {ForgeCampState.TributeOfferCount + 1} ascension tributes; it offers at most {ForgeCampState.TributeOfferCount}.",
+            static () => AtForgeOffering([.. Enum.GetValues<ForgeAscensionTributeKind>().Take(ForgeCampState.TributeOfferCount + 1)])),
+        RestoreCase.OnMap("forge camp offering an unknown tribute", "Saved forge camp holds unknown ascension tribute '99'.",
+            static () => AtForgeOffering([.. Enum.GetValues<ForgeAscensionTributeKind>().Take(ForgeCampState.MinimumTributeOfferCount - 1), (ForgeAscensionTributeKind)99])),
+        RestoreCase.OnMap("forge camp offering a tribute twice", "Saved forge camp offers duplicate ascension tribute 'BloodTithe'.",
+            static () => AtForgeOffering([ForgeAscensionTributeKind.BloodTithe, ForgeAscensionTributeKind.BloodTithe])),
         RestoreCase.OnMap("vault taking Salvage away", "Saved vault offers -1 Salvage; a cache never takes Salvage away.",
-            static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = -1 } }))
+            static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { SalvageOffer = -1 } } }))
     ];
 
+    private static RunMemento AtForgeOffering(IReadOnlyList<ForgeAscensionTributeKind> tributes) =>
+        RestoreFixture.AtForge().WithRoom(room => room with { Stops = room.Stops with { Forge = new ForgeCampState(tributes) } });
+
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));
+
+    [Fact]
+    public void AForgeCampOfferingTheFewestTributesRestores()
+    {
+        RunMemento memento = AtForgeOffering([.. Enum.GetValues<ForgeAscensionTributeKind>().Take(ForgeCampState.MinimumTributeOfferCount)]);
+
+        Assert.Equal(ForgeCampState.MinimumTributeOfferCount, RestoreFixture.Restore(memento, RestoreFixture.Map).ActiveForge!.AscensionTributes.Count);
+    }
+
+    [Fact]
+    public void AForgeCampOfferingTheMostTributesRestores()
+    {
+        RunMemento memento = AtForgeOffering([.. Enum.GetValues<ForgeAscensionTributeKind>().Take(ForgeCampState.TributeOfferCount)]);
+
+        Assert.Equal(ForgeCampState.TributeOfferCount, RestoreFixture.Restore(memento, RestoreFixture.Map).ActiveForge!.AscensionTributes.Count);
+    }
 
     [Theory]
     [MemberData(nameof(CaseNames))]
