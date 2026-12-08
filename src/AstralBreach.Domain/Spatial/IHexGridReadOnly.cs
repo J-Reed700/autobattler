@@ -22,5 +22,5 @@ public interface IHexGridReadOnly
     bool IsInStartingZone(Faction faction, HexCoord coord);
     bool IsOnFrontline(HexCoord coord);
     HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null);
-    HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint, HexCoord? preferCloserTo = null);
+    HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint);
 }

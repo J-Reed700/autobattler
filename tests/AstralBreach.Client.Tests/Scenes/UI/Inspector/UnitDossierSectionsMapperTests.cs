@@ -13,34 +13,22 @@ public sealed class UnitDossierSectionsMapperTests
     private readonly IContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
-    public void AUnitWithoutAnAbilityHasNoActiveCard() => Assert.Null(Map(DossierUnits.Ally, DossierDefinitions.Plain).Active);
-
-    [Fact]
     public void TheActiveCardNamesTheAbilityInMana() => Assert.Equal(
         new DossierSubCardModel("ACTIVE · OVERDRIVE", "Shields allies.", AstralPalette.ManaBlue),
-        Map(DossierUnits.Ally, DossierDefinitions.Plain.Casting("Overdrive", "Shields allies.")).Active);
+        Map(DossierUnits.Ally.Casting("Overdrive", "Shields allies."), DossierDefinitions.Plain).Active);
+
+    /// <summary>
+    /// The card shows the ability the unit casts now, which the snapshot carries, never its definition's kit: a boss's
+    /// phase can replace the kit's ability.
+    /// </summary>
+    [Fact]
+    public void TheActiveCardShowsTheAbilityTheSnapshotCarriesNotTheKits() => Assert.Equal(
+        new DossierSubCardModel("ACTIVE · SUPERNOVA", "Scorches the whole board.", AstralPalette.ManaBlue),
+        Map(DossierUnits.Hostile.Casting("Supernova", "Scorches the whole board."), DossierDefinitions.Plain.Casting("Solar Flare", "Phase 1 attack.")).Active);
 
     [Fact]
-    public void ABossInAnEscalatedPhaseDisplaysTheSnapshotsActiveAbility()
-    {
-        var phaseTwoAbility = new AbilityDefinition(
-            new AbilityDefId("ab_phase2_supernova"),
-            "Supernova",
-            "Scorches the whole board.",
-            []);
-        UnitSnapshot boss = DossierUnits.Hostile with
-        {
-            Condition = DossierUnits.Hostile.Condition with
-            {
-                BossPhase = new BossPhaseSnapshot(2, 2, "Meltdown", null, null, [0.50], phaseTwoAbility)
-            }
-        };
-        UnitDefinition definition = DossierDefinitions.Plain.Casting("Solar Flare", "Phase 1 attack.");
-
-        Assert.Equal(
-            new DossierSubCardModel("ACTIVE · SUPERNOVA", "Scorches the whole board.", AstralPalette.ManaBlue),
-            Map(boss, definition).Active);
-    }
+    public void AUnitCastingNothingHasNoActiveCardWhateverItsKit() =>
+        Assert.Null(Map(DossierUnits.Ally, DossierDefinitions.Plain.Casting("Solar Flare", "Phase 1 attack.")).Active);
 
     [Fact]
     public void EachInnateTriggerHasItsOwnBrassCardInOrder() => Assert.Equal(

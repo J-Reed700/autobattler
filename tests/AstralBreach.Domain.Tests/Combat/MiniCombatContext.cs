@@ -18,7 +18,7 @@ namespace AstralBreach.Domain.Tests.Combat;
 internal sealed class MiniCombatContext : IBattleCombatContext
 {
     private readonly Dictionary<UnitId, Unit> _units = [];
-    private readonly BattlefieldGrid _grid = new();
+    private readonly BattlefieldGrid _grid = new(BattlefieldLayout.Standard7x6);
     private readonly SynchronousDomainEventBus _bus = new();
     private readonly DeterministicRng _rng = new(1);
 
@@ -176,20 +176,9 @@ internal sealed class MiniCombatContext : IBattleCombatContext
 
     public bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => throw MovesNoUnits();
 
-    public bool DespawnUnit(UnitId targetId)
-    {
-        Unit target = GetUnit(targetId);
-        if (!target.IsAlive)
-        {
-            return false;
-        }
+    public void DespawnUnit(UnitId targetId) => throw new NotSupportedException("MiniCombatContext despawns no units.");
 
-        target.MarkDespawned();
-        _grid.Remove(targetId);
-        return true;
-    }
-
-    public bool TryRelocateUnit(UnitId targetId, RelocateStrategy strategy) => false;
+    public bool TryRelocateUnit(UnitId targetId, RelocateStrategy strategy) => throw MovesNoUnits();
 
     public void ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus) =>
         throw new NotSupportedException("MiniCombatContext forges no constructs.");

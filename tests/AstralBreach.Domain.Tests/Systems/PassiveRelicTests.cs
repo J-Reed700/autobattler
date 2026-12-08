@@ -104,7 +104,7 @@ public sealed class PassiveRelicTests
             Modifiers: new RelicPassiveModifiers(new RelicCommandModifiers(RefundFirstAugmentPerBattle: true)), FactionTag: FactionTags.Neutral);
 
         var augId = new AugmentDefId("aug_test_shell");
-        var augTrigger = new TriggerDefinition(augId, "Test Shell", "Test", new TriggerReaction(DomainEventKinds.For<PulseStartedEvent>(),TriggerPriority.Augment,TriggerScope.Any,[]), new TriggerAttachment());
+        var augTrigger = new TriggerDefinition(augId, "Test Shell", "Test", new TriggerReaction(DomainEventKinds.For<PulseStartedEvent>(), TriggerPriority.Augment, TriggerScope.Any, [], AfterActivations: 1, FireOnce: false), new TriggerAttachment());
         var augCardDef = new CardDefinition(
             new CardDefId("card_aug_test"),
             "Test Shell",

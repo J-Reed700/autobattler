@@ -127,7 +127,7 @@ On any mismatch, a `<Scene>.actual.txt` file (git-ignored) is left beside the go
 Deterministic bot runner that plays battles and full draft campaigns using the exact Domain and Application rules.
 
 ```text
-Usage: AstralBreach.BalanceRunner [--suite encounters|units|cards|drafts|all] [--trials N] [--mode tactical|blitz|both] [--act 1|2|3|all] [--depth N]
+Usage: AstralBreach.BalanceRunner [--suite encounters|units|cards|drafts|all] [--trials N] [--mode tactical|blitz|both] [--act 1|2|3|4|all] [--depth N]
 ```
 
 ### Common Runs

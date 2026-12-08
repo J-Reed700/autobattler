@@ -48,16 +48,15 @@ public sealed class ActDensityBudgetRule : IActMapRule
         }
     }
 
-    /// <summary>The boss floor's node is no budgeted room, and neither are the pre-boss floor's forges, which every path passes.</summary>
+    /// <summary>
+    /// The act's boss floor holds no budgeted room, and neither do the pre-boss floor's forges, which every path passes,
+    /// in an act that has that floor.
+    /// </summary>
     private static IEnumerable<MapNode> BudgetedNodes(ActMap map)
     {
-        if (RunActs.IsMythicBreach(map.ActNumber))
-        {
-            return map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.MythicBossFloor);
-        }
-
-        return map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.BossFloor
-            && !(node.NodeType == MapNodeType.ForgeCamp && node.Placement.Floor == ActMapLayout.PreBossForgeFloor));
+        ActMapSpec spec = ActMapLayout.ForAct(map.ActNumber);
+        return map.Nodes.Where(node => node.Placement.Floor != spec.BossFloor
+            && !(node.NodeType == MapNodeType.ForgeCamp && node.Placement.Floor == spec.PreBossForgeFloor));
     }
 
     private static int Count(ActMap map, MapNodeType type) => BudgetedNodes(map).Count(node => node.NodeType == type);

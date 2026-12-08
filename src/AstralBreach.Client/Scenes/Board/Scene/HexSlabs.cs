@@ -62,7 +62,7 @@ internal sealed class HexSlabs
     public void Show(HexHighlighter highlighter, HexCoord? hovered, BattleSnapshot? snapshot)
     {
         UnitSnapshot? hoveredColossal = hovered.HasValue && snapshot is not null
-            ? snapshot.Battlefield.UnitAt(hovered.Value) is { OccupiedHexes.Length: > 1 } u ? u : null
+            ? snapshot.Battlefield.UnitAt(hovered.Value) is { } u && UnitFootprints.IsMultiHex(u.Footprint) ? u : null
             : null;
         HashSet<HexCoord>? colossalHexes = CollectColossalHexes(snapshot);
 
@@ -86,7 +86,7 @@ internal sealed class HexSlabs
         HashSet<HexCoord>? hexes = null;
         foreach (UnitSnapshot unit in snapshot.Battlefield.Units)
         {
-            if (unit.OccupiedHexes.Length <= 1)
+            if (!UnitFootprints.IsMultiHex(unit.Footprint))
             {
                 continue;
             }

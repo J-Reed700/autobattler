@@ -16,6 +16,10 @@ internal sealed class BoardState
     /// <summary>Starts the polarity lighting as <paramref name="theme"/> lights the board.</summary>
     public BoardState(ActTheme theme) => Lighting = new PolarityLighting(theme);
 
+    /// <summary>
+    /// The coordinate space of the bound battle's board. A board is built before any battle is bound to it, and until a
+    /// battle on another layout is, it lays out the standard board every encounter is fought on by default.
+    /// </summary>
     public BoardSpace Space { get; private set; } = BoardGeometry.Standard;
 
     public BoardInteraction Interaction { get; } = new();

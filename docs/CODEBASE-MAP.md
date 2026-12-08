@@ -59,7 +59,7 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
   - `Stats/` — Stat blocks, modifiers, and scaling math
   - `Traits/` — Faction & class trait definitions and thresholds
 - **`Events/`** — Strongly typed battle and run domain events emitted during simulation.
-- **`Spatial/`** — Axial/offset hex coordinates, grid bounds (`col` 0–6, `row` 0–5), pathing, line/radius queries.
+- **`Spatial/`** — Axial/offset hex coordinates, grid bounds for each board layout (standard 7×6, colossal 9×7), multi-hex footprints, pathing, line/radius queries.
 - **`Deck/`** — Draw pile, hand, discard, exhaust, card play eligibility queries.
 - **`Combat/`** — Unit runtime state & rules:
   - `Abilities/` — Active ability & order execution

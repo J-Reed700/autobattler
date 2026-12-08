@@ -88,5 +88,6 @@ internal static class SystemsContent
         new(
             new EncounterDefId(id),
             id,
-            hexes.Select(hex => new EnemySpawnSpec(EnemyDummyId, hex.Col, hex.Row)).ToList());
+            hexes.Select(hex => new EnemySpawnSpec(EnemyDummyId, hex.Col, hex.Row)).ToList(),
+            BattlefieldLayout.Standard7x6);
 }

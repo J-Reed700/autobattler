@@ -120,5 +120,5 @@ internal static class VanguardWorld
         };
 
     private static TriggerDefinition RelicTrigger() =>
-        new(new AugmentDefId("aug_relic"), "Relic Trigger", "Trigger", new TriggerReaction(DomainEventKinds.For<PulseStartedEvent>(),TriggerPriority.Relic,TriggerScope.Any,[]), new TriggerAttachment());
+        new(new AugmentDefId("aug_relic"), "Relic Trigger", "Trigger", new TriggerReaction(DomainEventKinds.For<PulseStartedEvent>(), TriggerPriority.Relic, TriggerScope.Any, [], AfterActivations: 1, FireOnce: false), new TriggerAttachment());
 }

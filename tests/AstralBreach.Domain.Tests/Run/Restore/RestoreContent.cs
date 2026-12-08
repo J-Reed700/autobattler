@@ -88,10 +88,10 @@ internal static class RestoreContent
     [
         .. Enumerable.Range(1, RunActs.Total).SelectMany(static act => new EncounterDefinition[]
         {
-            new(new EncounterDefId($"enc_a{act}_skirmish_1"), "Skirmish", [], EncounterTier.Skirmish, act),
-            new(new EncounterDefId($"enc_a{act}_skirmish_2"), "Skirmish", [], EncounterTier.Skirmish, act),
-            new(new EncounterDefId($"enc_a{act}_elite"), "Elite", [], EncounterTier.Elite, act),
-            new(new EncounterDefId($"enc_a{act}_boss"), "Boss", [], EncounterTier.Boss, act)
+            new(new EncounterDefId($"enc_a{act}_skirmish_1"), "Skirmish", [], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish, act),
+            new(new EncounterDefId($"enc_a{act}_skirmish_2"), "Skirmish", [], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish, act),
+            new(new EncounterDefId($"enc_a{act}_elite"), "Elite", [], BattlefieldLayout.Standard7x6, EncounterTier.Elite, act),
+            new(new EncounterDefId($"enc_a{act}_boss"), "Boss", [], BattlefieldLayout.Standard7x6, EncounterTier.Boss, act)
         })
     ];
 

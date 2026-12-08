@@ -189,9 +189,10 @@ public sealed class CombatTickWiringTests
             new EncounterDefId("enc_wiring"),
             "Wiring Encounter",
             enemies.Select(e => new EnemySpawnSpec(EnemyDef, e.Col, e.Row)).ToList(),
+            BattlefieldLayout.Standard7x6,
             EncounterTier.Skirmish);
         var battle = new BattleAggregate(
-            new BattleServices(new BattlefieldGrid(), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
                 encounter,
                 new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),

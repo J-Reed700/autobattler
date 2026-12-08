@@ -122,6 +122,76 @@ public sealed class BossMechanicsPrimitivesTests
     }
 
     [Fact]
+    public void CountdownWithoutFireOnceFiresAtThresholdAndEveryActivationThereafter()
+    {
+        var repeatingTrigger = new TriggerDefinition(
+            new AugmentDefId("living_repeating"),
+            "Repeating Countdown Pulse",
+            "Starting on 2nd pulse, drains 10 mana from enemies on every pulse.",
+            new TriggerReaction(
+                DomainEventKinds.For<PulseStartedEvent>(),
+                TriggerPriority.Innate,
+                TriggerScope.Any,
+                [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DrainManaAction(10)], [])],
+                AfterActivations: 2,
+                FireOnce: false),
+            new TriggerAttachment(ArmamentSlot.Augment, default));
+
+        BattleAggregate battle = BuildBattle(
+            [new EnemySpawnSpec(EggId, 6, 3)],
+            BattlefieldLayout.Colossal9x7,
+            out _,
+            eggTrigger: repeatingTrigger);
+
+        Unit commander = battle.GetUnit(battle.PlayerCommanderId);
+        commander.AddMana(50);
+
+        // Pulse 1: countdown not met yet.
+        battle.BeginClashPulse(10);
+        Assert.Equal(50.0, commander.Mana);
+
+        // Pulse 2: reaches threshold and fires.
+        battle.EndClashPulse();
+        battle.BeginClashPulse(10);
+        Assert.Equal(40.0, commander.Mana);
+
+        // Pulse 3: FireOnce is false, so subsequent matching activations keep firing.
+        battle.EndClashPulse();
+        battle.BeginClashPulse(10);
+        Assert.Equal(30.0, commander.Mana);
+    }
+
+    [Fact]
+    public void DespawnDeactivatesOwnersDeathTrigger()
+    {
+        var deathTrigger = new TriggerDefinition(
+            new AugmentDefId("owner_death"),
+            "Last Gasp",
+            "On owner death, drains 10 mana from enemies.",
+            new TriggerReaction(
+                DomainEventKinds.For<UnitDiedEvent>(),
+                TriggerPriority.Innate,
+                TriggerScope.Owner,
+                [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DrainManaAction(10)], [])],
+                AfterActivations: 1,
+                FireOnce: false),
+            new TriggerAttachment(ArmamentSlot.Augment, default));
+
+        BattleAggregate battle = BuildBattle(
+            [new EnemySpawnSpec(EggId, 6, 3)],
+            BattlefieldLayout.Colossal9x7,
+            out _);
+
+        Unit egg = battle.GetAliveUnits(Faction.Enemy).Single(u => u.Definition.Id == EggId);
+        var listener = new DomainTriggerListener(battle, new EffectExecutor(), deathTrigger.Reaction!, egg.Id, Faction.Enemy);
+        Assert.True(listener.IsActive);
+
+        battle.DespawnUnit(egg.Id);
+
+        Assert.False(listener.IsActive);
+    }
+
+    [Fact]
     public void DespawnRecountsSynergiesForDespawnedUnitsFaction()
     {
         UnitDefinition cmd = PlainUnit(CmdId, UnitClass.Commander, maxHp: 300);
@@ -129,8 +199,7 @@ public sealed class BossMechanicsPrimitivesTests
         UnitDefinition chronoB = PlainUnit(BroodlingId, UnitClass.Champion, maxHp: 120, traits: [UnitTrait.Chrono]);
         UnitDefinition enemy = PlainUnit(EggId, UnitClass.Champion, maxHp: 120);
         var encounter = new EncounterDefinition(
-            new EncounterDefId("enc_syn"), "Synergy Despawn", [new EnemySpawnSpec(EggId, 5, 2)],
-            EncounterTier.Skirmish, ActNumber: 1, DoctrineId: null, BoardLayout: BattlefieldLayout.Standard7x6);
+            new EncounterDefId("enc_syn"), "Synergy Despawn", [new EnemySpawnSpec(EggId, 5, 2)], BattlefieldLayout.Standard7x6);
 
         var bus = new SynchronousDomainEventBus();
         var rng = new DeterministicRng(7);
@@ -148,8 +217,9 @@ public sealed class BossMechanicsPrimitivesTests
         DeployPlayer(battle, BroodlingId, HexCoord.FromOffset(1, 2));
         Assert.Equal(2, battle.SynergiesOf(Faction.Player).Active.Single(s => s.Trait == UnitTrait.Chrono).UniqueUnitCount);
 
-        Assert.True(battle.DespawnUnit(first.Id));
+        battle.DespawnUnit(first.Id);
         Assert.Equal(1, battle.SynergiesOf(Faction.Player).Active.Single(s => s.Trait == UnitTrait.Chrono).UniqueUnitCount);
+        Assert.Throws<InvalidOperationException>(() => battle.DespawnUnit(first.Id));
     }
 
     private static TriggerDefinition HatchTrigger() => new(
@@ -186,7 +256,8 @@ public sealed class BossMechanicsPrimitivesTests
             TriggerPriority.Innate,
             TriggerScope.Any,
             [new GrantEnergyStep(1)],
-            AfterActivations: 0);
+            AfterActivations: 0,
+            FireOnce: false);
 
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             new DomainTriggerListener(battle, new EffectExecutor(), invalid, null, Faction.Player));
@@ -274,10 +345,8 @@ public sealed class BossMechanicsPrimitivesTests
             new EncounterDefId("enc_prim"),
             "Primitives Test",
             spawns,
-            spawns.Any(s => s.UnitDefId == BossId) ? EncounterTier.Boss : EncounterTier.Skirmish,
-            ActNumber: 1,
-            DoctrineId: null,
-            BoardLayout: layout);
+            layout,
+            spawns.Any(s => s.UnitDefId == BossId) ? EncounterTier.Boss : EncounterTier.Skirmish);
 
         var bus = new SynchronousDomainEventBus();
         events = RecordingEventListener.AttachTo(bus);

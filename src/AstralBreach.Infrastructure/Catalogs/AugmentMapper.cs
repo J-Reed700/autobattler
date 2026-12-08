@@ -49,7 +49,7 @@ internal static class AugmentMapper
             fields.Stated(nameof(augment.Scope), augment.Scope),
             effects.ReadSteps(augment.Effects, fields.At(nameof(augment.Effects)), minCount: 1),
             AfterActivations: augment.AfterActivations ?? 1,
-            FireOnce: augment.FireOnce);
+            FireOnce: augment.FireOnce ?? false);
     }
 
     private static void ReportReactionWithoutEvent(AugmentDto augment, EntryFields fields, EffectJsonReader effects)
@@ -58,7 +58,7 @@ internal static class AugmentMapper
             augment.Priority is null &&
             augment.Scope is null &&
             augment.AfterActivations is null &&
-            !augment.FireOnce)
+            augment.FireOnce is null)
         {
             return;
         }
@@ -117,7 +117,7 @@ internal static class AugmentMapper
         public TriggerPriority? Priority { get; init; }
         public TriggerScope? Scope { get; init; }
         public int? AfterActivations { get; init; }
-        public bool FireOnce { get; init; }
+        public bool? FireOnce { get; init; }
 
         [JsonConverter(typeof(EffectJsonConverter))]
         public JsonElement Effects { get; init; }

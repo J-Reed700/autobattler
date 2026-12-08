@@ -54,7 +54,7 @@ public sealed class TacticalMovementAndAbilityTests
     [Fact]
     public void PhaseStalkerCommanderHunterEvadesFrontlineBulwarkTauntAndBodyguardCounters()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var policy = new PhaseStalkerMovementPolicy(new ApproachTargetMovementPolicy(new AStarHexPathfinder()));
         Unit hunter = NewUnit(1, Faction.Enemy).Moving(MovementArchetype.PhaseStalker).Targeting(TargetingPriority.CommanderHunter).Build();
         Unit cmd = NewUnit(2, Faction.Player).OfClass(UnitClass.Commander).Build();
@@ -92,7 +92,7 @@ public sealed class TacticalMovementAndAbilityTests
     [Fact]
     public void PhaseStalkerNonHunterSkipsCommanderAndMinBulwarkDistanceBreaksTie()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var policy = new PhaseStalkerMovementPolicy(new ApproachTargetMovementPolicy(new AStarHexPathfinder()));
         Unit stalker = NewUnit(1, Faction.Enemy).Moving(MovementArchetype.PhaseStalker).Targeting(TargetingPriority.LowestHp).Build();
         Unit cmd = NewUnit(2, Faction.Player).OfClass(UnitClass.Commander).WithHp(100, 5).Build();
@@ -121,7 +121,7 @@ public sealed class TacticalMovementAndAbilityTests
     [Fact]
     public void SkirmisherRetreatsToSafeOutOfRangeHexWhenInRangeHexesAreAdjacentToThreat()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var policy = new SkirmisherMovementPolicy(new ApproachTargetMovementPolicy(new AStarHexPathfinder()));
         Unit skirmisher = NewUnit(1, Faction.Player).Moving(MovementArchetype.Skirmisher).WithRange(2).Build();
         Unit threatA = NewUnit(2, Faction.Enemy).Build();
@@ -147,7 +147,7 @@ public sealed class TacticalMovementAndAbilityTests
     [Fact]
     public void BulwarkMovementInterceptsThreatenedCommanderWhenNotAlreadyTaunting()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var pathfinder = new AStarHexPathfinder();
         var policy = new BulwarkMovementPolicy(pathfinder, new ApproachTargetMovementPolicy(pathfinder));
 
@@ -177,7 +177,7 @@ public sealed class TacticalMovementAndAbilityTests
     [Fact]
     public void BulwarkMovementHoldsFrontlineWhenAlreadyTauntingThreat()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var pathfinder = new AStarHexPathfinder();
         var policy = new BulwarkMovementPolicy(pathfinder, new ApproachTargetMovementPolicy(pathfinder));
 
@@ -292,9 +292,9 @@ public sealed class TacticalMovementAndAbilityTests
         var units = new Dictionary<UnitDefId, UnitDefinition> { [playerCmd.Id] = playerCmd, [enemyCmd.Id] = enemyCmd, [enemyAlly.Id] = enemyAlly };
         var rng = new DeterministicRng(7UL);
         var battle = new BattleAggregate(
-            new BattleServices(new BattlefieldGrid(), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
-                new EncounterDefinition(new EncounterDefId("e2"), "E2", [new EnemySpawnSpec(enemyCmd.Id, 4, 2), new EnemySpawnSpec(enemyAlly.Id, 3, 2)], EncounterTier.Skirmish),
+                new EncounterDefinition(new EncounterDefId("e2"), "E2", [new EnemySpawnSpec(enemyCmd.Id, 4, 2), new EnemySpawnSpec(enemyAlly.Id, 3, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
                 new BattleSector(1, 0, 0, SectorModifier.None),
                 new BattleCommander(playerCmd, 80, 80, []),
                 [],
@@ -318,9 +318,9 @@ public sealed class TacticalMovementAndAbilityTests
         var rng = new DeterministicRng(12345UL);
         var units = new Dictionary<UnitDefId, UnitDefinition> { [cmdDef.Id] = cmdDef, [playerDef.Id] = playerDef, [enemyDef.Id] = enemyDef };
         return new BattleAggregate(
-            new BattleServices(new BattlefieldGrid(), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
-                new EncounterDefinition(new EncounterDefId("enc"), "Enc", [new EnemySpawnSpec(enemyDef.Id, 2, 1), new EnemySpawnSpec(enemyDef.Id, 2, 2), new EnemySpawnSpec(enemyDef.Id, 6, 2)], EncounterTier.Skirmish),
+                new EncounterDefinition(new EncounterDefId("enc"), "Enc", [new EnemySpawnSpec(enemyDef.Id, 2, 1), new EnemySpawnSpec(enemyDef.Id, 2, 2), new EnemySpawnSpec(enemyDef.Id, 6, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
                 new BattleSector(1, 0, 0, SectorModifier.None),
                 new BattleCommander(cmdDef, 80, 80, []),
                 [],

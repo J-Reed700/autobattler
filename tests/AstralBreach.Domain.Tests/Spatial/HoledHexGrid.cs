@@ -66,6 +66,6 @@ internal sealed class HoledHexGrid : IHexGridReadOnly
     public HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null) =>
         throw new NotSupportedException("A pathfinder grid does not place units.");
 
-    public HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint, HexCoord? preferCloserTo = null) =>
+    public HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint) =>
         throw new NotSupportedException("A pathfinder grid does not place units.");
 }

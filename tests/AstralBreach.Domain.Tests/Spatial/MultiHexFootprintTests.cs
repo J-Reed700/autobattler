@@ -196,4 +196,39 @@ public sealed class MultiHexFootprintTests
         Assert.NotNull(firstStep);
         Assert.NotEqual(directApproach, firstStep.Value);
     }
+
+    [Fact]
+    public void RelocateUnitAndTryMoveAllowOverlappingOwnMultiHexFootprintWhileRejectingOtherUnits()
+    {
+        var grid = new BattlefieldGrid(BattlefieldLayout.Colossal9x7);
+        HexCoord origin = HexCoord.FromOffset(6, 3);
+        HexCoord overlappingDest = origin.Add(new(1, 0));
+        grid.PlaceUnit(BossId, origin, UnitFootprint.ColossalDiamond);
+
+        ImmutableArray<HexCoord> oldHexes = grid.OccupiedHexesOf(BossId);
+        ImmutableArray<HexCoord> expectedNewHexes = UnitFootprints.OccupiedHexes(UnitFootprint.ColossalDiamond, overlappingDest);
+        Assert.NotEmpty(oldHexes.Intersect(expectedNewHexes));
+
+        grid.RelocateUnit(BossId, overlappingDest);
+        Assert.Equal(overlappingDest, grid.GetUnitPosition(BossId));
+        Assert.Equal<HexCoord>(expectedNewHexes, grid.OccupiedHexesOf(BossId));
+        foreach (HexCoord freed in oldHexes.Except(expectedNewHexes))
+        {
+            Assert.False(grid.IsOccupied(freed));
+        }
+
+        foreach (HexCoord held in expectedNewHexes)
+        {
+            Assert.Equal(BossId, grid.GetOccupant(held));
+        }
+
+        Assert.True(grid.TryMove(BossId, origin));
+        Assert.Equal(origin, grid.GetUnitPosition(BossId));
+
+        HexCoord blockerHex = overlappingDest.Add(new(1, 0));
+        grid.PlaceUnit(AllyId, blockerHex, UnitFootprint.Single);
+        Assert.False(grid.TryMove(BossId, overlappingDest));
+        Assert.Throws<InvalidOperationException>(() => grid.RelocateUnit(BossId, overlappingDest));
+        Assert.Equal(origin, grid.GetUnitPosition(BossId));
+    }
 }

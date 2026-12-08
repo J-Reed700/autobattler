@@ -15,5 +15,5 @@ public sealed record TriggerReaction(
     TriggerPriority Priority,
     TriggerScope Scope,
     IReadOnlyList<EffectStep> Effects,
-    int AfterActivations = 1,
-    bool FireOnce = false);
+    int AfterActivations,
+    bool FireOnce);

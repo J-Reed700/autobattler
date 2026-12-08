@@ -213,7 +213,9 @@ public sealed class BattleDecisionTests
                 eventKind,
                 TriggerPriority.Innate,
                 scope,
-                [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DamageAction(DamageType.True, new FlatAmount(damage))], [])]),
+                [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DamageAction(DamageType.True, new FlatAmount(damage))], [])],
+                AfterActivations: 1,
+                FireOnce: false),
             new TriggerAttachment());
 
     /// <summary>An order that costs nothing, needs no target and does nothing, so only the battle's end refuses it.</summary>

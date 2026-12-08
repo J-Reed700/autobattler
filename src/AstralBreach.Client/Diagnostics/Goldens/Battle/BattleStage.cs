@@ -115,7 +115,7 @@ internal sealed class BattleStage
     }
 
     /// <summary>The draft button of the <paramref name="index"/>th offered card.</summary>
-    public Button DraftButtonAt(int index) =>
+    private Button DraftButtonAt(int index) =>
         BattleInput.Shown(Screen).OfType<Button>().Where(button => button.Text == "ADD TO DECK").ElementAt(index);
 
     private BattleRewardSnapshot PendingReward() =>

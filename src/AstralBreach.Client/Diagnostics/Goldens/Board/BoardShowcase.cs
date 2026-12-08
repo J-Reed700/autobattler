@@ -104,7 +104,7 @@ internal sealed class BoardShowcase
             new UnitId(_nextId++),
             faction,
             position,
-            new UnitProfileSnapshot(definition.Id, definition.Name, profile.UnitClass, new UnitBehaviorSnapshot(profile.MovementArchetype, profile.TargetingPriority), profile.Traits, profile.IsLegendaryHero, profile.Footprint),
+            new UnitProfileSnapshot(definition.Id, definition.Name, profile.UnitClass, new UnitBehaviorSnapshot(profile.MovementArchetype, profile.TargetingPriority, definition.Kit.ActiveAbility), profile.Traits, profile.IsLegendaryHero, profile.Footprint),
             condition,
             new UnitStatsSnapshot(
                 stats.MaxHp,
