@@ -25,7 +25,7 @@ internal static class TestBattle
 
         UnitDefinition commander = spec.UnitCatalog[spec.CommanderDefId];
         return new BattleAggregate(
-            new BattleServices(new BattlefieldGrid(), new DeckAggregate(spec.Cards, rng), bus, rng, new EffectExecutor(), StatusHandlers()),
+            new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate(spec.Cards, rng), bus, rng, new EffectExecutor(), StatusHandlers()),
             new BattleSetup(
                 spec.Encounter,
                 new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),

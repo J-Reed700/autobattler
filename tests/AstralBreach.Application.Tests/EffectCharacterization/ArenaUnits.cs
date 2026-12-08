@@ -46,7 +46,7 @@ internal static class ArenaUnits
             Add(catalog, adherent, UnitClass.Champion, MovementArchetype.Vanguard, new UnitStats(50, new UnitOffense(7, 6, 1.0, 0.0, 1.5), 1, new UnitMana(0, 0.0), 0.0, 1, 10), Enum.GetValues<UnitTrait>());
         }
 
-        catalog.Put(new EncounterDefinition(EncounterId, "Effect arena", []));
+        catalog.Put(new EncounterDefinition(EncounterId, "Effect arena", [], BattlefieldLayout.Standard7x6));
     }
 
     private static void Add(SyntheticContentCatalog catalog, UnitDefId id, UnitClass unitClass, MovementArchetype movement, UnitStats stats, params UnitTrait[] traits)

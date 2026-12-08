@@ -162,7 +162,7 @@ public sealed class CardPlayRefusalTests
                 AugmentInTheCatalog,
                 "Test Augment",
                 string.Empty,
-                new TriggerReaction(DomainEventKinds.For<UnitDiedEvent>(),TriggerPriority.Augment,TriggerScope.Owner,[]),
+                new TriggerReaction(DomainEventKinds.For<UnitDiedEvent>(), TriggerPriority.Augment, TriggerScope.Owner, [], AfterActivations: 1, FireOnce: false),
                 new TriggerAttachment()))
             .WithCards(new CardInstance(CardId, card))
             .WithCommanderHp(commanderHp, runMaxHp: null)

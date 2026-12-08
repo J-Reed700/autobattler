@@ -67,6 +67,8 @@ public sealed class TriggerScopeTests
                 DomainEventKinds.For<AttackExecutedEvent>(),
                 TriggerPriority.Innate,
                 TriggerScope.Allied,
-                [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FlatAmount(Shield))], [])]),
+                [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FlatAmount(Shield))], [])],
+                AfterActivations: 1,
+                FireOnce: false),
             new TriggerAttachment());
 }

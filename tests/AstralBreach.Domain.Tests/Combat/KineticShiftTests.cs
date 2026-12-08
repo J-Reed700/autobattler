@@ -67,7 +67,8 @@ public sealed class KineticShiftTests
                 new EnemySpawnSpec(EnemyDummyDefId, 6, 3), // On right board edge (col 6 of 0..6)
                 new EnemySpawnSpec(EnemyDummyDefId, 4, 3), // Will be pushed East into (5, 3)
                 new EnemySpawnSpec(EnemyDummyDefId, 5, 3)  // Blocker enemy at (5, 3)
-            ]);
+            ],
+            BattlefieldLayout.Standard7x6);
 
         var knockbackDef = new CardDefinition(
             new CardDefId("card_test_shockwave"),

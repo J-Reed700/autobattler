@@ -44,7 +44,7 @@ internal sealed class BoardDrags
         yield return GoldenCue.Checkpoint("pressed on the bulwark, moved less than a drag");
 
         HexCoord free = BoardHexes.FreeMove(_stage.Session, unit.Id);
-        foreach (GoldenCue cue in DragTo(unit, free, "dragging the bulwark over a free hex"))
+        foreach (GoldenCue cue in DragTo(_stage, unit, free, "dragging the bulwark over a free hex"))
         {
             yield return cue;
         }
@@ -52,20 +52,23 @@ internal sealed class BoardDrags
         unit = _dragged();
         Pointer.Press(Pointer.Over(unit.Position), MouseButton.Left);
         yield return GoldenCue.Wait(1);
-        foreach (GoldenCue cue in DragTo(unit, _other().Position, "dragging the bulwark over the battery"))
+        foreach (GoldenCue cue in DragTo(_stage, unit, _other().Position, "dragging the bulwark over the battery"))
         {
             yield return cue;
         }
     }
 
-    // Drags the pressed unit to the hex and drops it there: the board asks for the move, and BattleScreen makes it.
-    private IEnumerable<GoldenCue> DragTo(UnitSnapshot unit, HexCoord destination, string label)
+    /// <summary>
+    /// Drags the unit pressed on <paramref name="stage"/>'s board to <paramref name="destination"/> and drops it there:
+    /// the board asks for the move, and BattleScreen makes it.
+    /// </summary>
+    public static IEnumerable<GoldenCue> DragTo(BoardStage stage, UnitSnapshot unit, HexCoord destination, string label)
     {
-        Pointer.Hover(destination);
-        _stage.NotePickup(unit.Id);
+        stage.Pointer.Hover(destination);
+        stage.NotePickup(unit.Id);
         yield return GoldenCue.Checkpoint(label);
-        Pointer.ReleaseOver(destination);
-        _stage.Execute(session => session.Execute(new RepositionUnitCommand(unit.Id, destination)));
+        stage.Pointer.ReleaseOver(destination);
+        stage.Execute(session => session.Execute(new RepositionUnitCommand(unit.Id, destination)));
         foreach (GoldenCue cue in BoardWatch.Frames($"{label}, dropped", 30))
         {
             yield return cue;

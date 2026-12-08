@@ -94,7 +94,7 @@ public sealed class BattlePartsTests
     {
         var rng = new DeterministicRng(7UL);
         return new BattleServices(
-            missing == "Grid" ? null! : new BattlefieldGrid(),
+            missing == "Grid" ? null! : new BattlefieldGrid(BattlefieldLayout.Standard7x6),
             missing == "Deck" ? null! : new DeckAggregate([], rng),
             missing == "EventBus" ? null! : new SynchronousDomainEventBus(),
             missing == "Rng" ? null! : rng,
@@ -103,7 +103,7 @@ public sealed class BattlePartsTests
     }
 
     private static BattleSetup SetupWithout(string missing) => new(
-        missing == "Encounter" ? null! : new EncounterDefinition(new EncounterDefId("enc_net"), "Net", []),
+        missing == "Encounter" ? null! : new EncounterDefinition(new EncounterDefId("enc_net"), "Net", [], BattlefieldLayout.Standard7x6),
         missing == "Sector" ? null! : new BattleSector(1, 0, 0, SectorModifier.None),
         missing == "Commander" ? null! : new BattleCommander(Commander(), 100, null, []),
         missing == "Relics" ? null! : [],

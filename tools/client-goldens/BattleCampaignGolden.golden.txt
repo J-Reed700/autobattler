@@ -71168,7 +71168,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 -- checkpoint 357 at frame 2404: #e0cffd64b3146a8c over 522 blocks
 event sfx Purchase
 event ReturnToMapRequested()
-== checkpoint 358 at frame 2405: the Scrap Garrison's spoils: a card drafted, spoils done
+== checkpoint 358 at frame 2405: the Scrap Garrison's spoils: Overclock Protocol drafted, spoils done
 resource StandardMaterial3D#2481483058113b05
   transparency = 1
   blend_mode = 1
@@ -111590,7 +111590,7 @@ node /BattleCampaignGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0
 -- checkpoint 568 at frame 3788: #8eff5897ed08b4dd over 378 blocks
 event sfx Purchase
 event ReturnToMapRequested()
-== checkpoint 569 at frame 3789: the Void Inquisition's spoils: a card drafted, spoils done
+== checkpoint 569 at frame 3789: the Void Inquisition's spoils: the hero drafted, spoils done
 node /BattleCampaignGolden/[0]Main/[1]BattleScreen Control (BattleScreen) hidden
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)

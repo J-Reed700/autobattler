@@ -61,7 +61,7 @@ internal sealed class BoardGallery
             id,
             unit.Faction,
             hex,
-            new UnitProfileSnapshot(new UnitDefId(unit.DefId), unit.DefId, unit.Class, new UnitBehaviorSnapshot(MovementArchetype.Vanguard, TargetingPriority.Nearest), unit.Traits, unit.IsHero, UnitFootprint.Single),
+            new UnitProfileSnapshot(new UnitDefId(unit.DefId), unit.DefId, unit.Class, new UnitBehaviorSnapshot(MovementArchetype.Vanguard, TargetingPriority.Nearest, ActiveAbility: null), unit.Traits, unit.IsHero, UnitFootprint.Single),
             new UnitConditionSnapshot(CurrentHp, unit.Shield, Mana, IsFrozen: false, unit.Statuses, CanReposition: false),
             new UnitStatsSnapshot(unit.MaxHp, MaxMana, Attack, Flux: Attack, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range, Haste)),
             new UnitLoadoutSnapshot(

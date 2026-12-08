@@ -36,7 +36,9 @@ public sealed class DoctrineBearerTests
                     DomainEventKinds.For<PulseStartedEvent>(),
                     TriggerPriority.Doctrine,
                     TriggerScope.Any,
-                    [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FluxScaledAmount(0, 1.0))], [])]),
+                    [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FluxScaledAmount(0, 1.0))], [])],
+                    AfterActivations: 1,
+                    FireOnce: false),
                 new TriggerAttachment())
         ]);
 
@@ -117,6 +119,7 @@ public sealed class DoctrineBearerTests
     {
         EncounterDefinition encounter = new(
             new EncounterDefId("enc_net"), "Net Encounter", [new EnemySpawnSpec(GuardId, 6, 0, IsDoctrineBearer: true)],
+            BattlefieldLayout.Standard7x6,
             DoctrineId: new DoctrineDefId("doctrine_net_other"));
         UnitDefinition commander = new UnitDefinitionBuilder().Named(BattleBuilder.CommanderId, "Net Commander").OfClass(UnitClass.Commander).Build();
 

@@ -8,7 +8,7 @@ namespace AstralBreach.Domain.Tests.Combat;
 /// <summary>One battlefield on which units are placed and a movement decision is asked for one of them.</summary>
 internal sealed class MovementScenario
 {
-    private readonly BattlefieldGrid _grid = new();
+    private readonly BattlefieldGrid _grid = new(BattlefieldLayout.Standard7x6);
     private readonly MovementPolicyResolver _resolver = new(new AStarHexPathfinder());
 
     /// <summary>

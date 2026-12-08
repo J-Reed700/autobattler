@@ -92,7 +92,8 @@ public sealed class EnchantedDeploymentTests
             [
                 new EnemySpawnSpec(EnemyGruntDefId, 3, 2), // Adjacent to (2, 2)
                 new EnemySpawnSpec(EnemyTankDefId, 6, 5)   // Distant from (2, 2)
-            ]);
+            ],
+            BattlefieldLayout.Standard7x6);
 
         BattleAggregate battle = _fixture.CreateBattle([], encounter);
         var enchantment = new CardEnchantmentDefinition(

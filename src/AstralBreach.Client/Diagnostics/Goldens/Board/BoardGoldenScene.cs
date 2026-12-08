@@ -10,7 +10,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
 /// <summary>
 /// The root of Diagnostics/Goldens/BoardGolden.tscn: a real <see cref="HexBoard3DView"/> driven through a seeded boss
-/// battle, synthesized events and synthesized mouse input, recorded at fixed frames. See tools/client-goldens.sh.
+/// battle, synthesized events and synthesized mouse input, then rebound to a battle on the Colossal 9x7 board,
+/// recorded at fixed frames. See tools/client-goldens.sh.
 /// </summary>
 public sealed partial class BoardGoldenScene : Node
 {

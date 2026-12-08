@@ -1,5 +1,4 @@
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Battle.Movement;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Abilities;
@@ -115,7 +114,6 @@ public sealed class MultiHexCombatTests
         Assert.False(battle.TryMoveUnit(boss.Id, HexCoord.FromOffset(5, 3)));
         Assert.False(battle.TryBlinkUnit(boss.Id, HexCoord.FromOffset(5, 3)));
         Assert.False(battle.TryDashUnitToward(boss.Id, HexCoord.FromOffset(2, 3), maxSteps: 2));
-        Assert.Equal(bossAnchor, DashPath.Landing(bossAnchor, UnitFootprint.ColossalDiamond, HexCoord.FromOffset(2, 3), 2, battle.Grid.IsInBounds, battle.Grid.IsOccupied));
         Assert.Equal(bossAnchor, battle.Grid.GetUnitPosition(boss.Id));
 
         var mover = new MovementPolicyResolver(new AStarHexPathfinder());
@@ -173,10 +171,8 @@ public sealed class MultiHexCombatTests
             new EncounterDefId("enc_colossal_test"),
             "Colossal Arena",
             [new EnemySpawnSpec(BossDefId, col, row)],
-            EncounterTier.Boss,
-            ActNumber: 1,
-            DoctrineId: null,
-            BoardLayout: BattlefieldLayout.Colossal9x7);
+            BattlefieldLayout.Colossal9x7,
+            EncounterTier.Boss);
         var rng = new DeterministicRng(7);
         return new BattleAggregate(
             new BattleServices(new BattlefieldGrid(encounter.BoardLayout), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),

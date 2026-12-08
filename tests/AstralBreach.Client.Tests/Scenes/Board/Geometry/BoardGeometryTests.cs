@@ -106,6 +106,7 @@ public sealed class BoardGeometryTests
     [Fact]
     public void CameraMotionFramesColossalBoardFurtherBackWhileStandardBoardKeepsBasePosition()
     {
+        CameraPose unframed = new CameraMotion().PoseAt(0.0f);
         var camera = new CameraMotion();
         camera.FrameFor(BattleFactory.Board);
         CameraPose standardPose = camera.PoseAt(0.0f);
@@ -113,6 +114,9 @@ public sealed class BoardGeometryTests
         camera.FrameFor(BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7));
         CameraPose colossalPose = camera.PoseAt(0.0f);
 
+        Assert.Equal(unframed.Position.X, standardPose.Position.X, Tolerance);
+        Assert.Equal(unframed.Position.Y, standardPose.Position.Y, Tolerance);
+        Assert.Equal(unframed.Position.Z, standardPose.Position.Z, Tolerance);
         Assert.True(colossalPose.Position.Y > standardPose.Position.Y);
         Assert.True(colossalPose.Position.Z > standardPose.Position.Z);
     }

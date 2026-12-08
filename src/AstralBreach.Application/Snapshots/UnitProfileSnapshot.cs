@@ -2,7 +2,10 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
 
-/// <summary>What a unit is, from its definition: name, class, how it moves and picks targets, its traits, hero status, and footprint.</summary>
+/// <summary>
+/// What a unit is: its name and class, how it acts as it stands now, its traits, hero status and footprint. Everything but
+/// its behavior comes from its definition alone.
+/// </summary>
 public sealed record UnitProfileSnapshot(
     UnitDefId DefId,
     string Name,

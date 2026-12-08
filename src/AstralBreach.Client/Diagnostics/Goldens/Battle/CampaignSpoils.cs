@@ -33,17 +33,17 @@ internal sealed class CampaignSpoils
         () => In.Hover(In.Button("EQUIP ON HERO"), "the Scrap Garrison's spoils: hovering the cosmetic's toggle"),
         () => In.Click(In.Button("EQUIP ON HERO"), "the Scrap Garrison's spoils: the cosmetic worn"),
         () => In.Click(In.Button("EQUIPPED ✓"), "the Scrap Garrison's spoils: the cosmetic taken off"),
-        () => In.Click(_stage.DraftButtonAt(0), "the Scrap Garrison's spoils: a card drafted, spoils done"));
+        () => In.Click(_stage.DraftButton("card_overclock_protocol"), "the Scrap Garrison's spoils: Overclock Protocol drafted, spoils done"));
 
     public IEnumerable<GoldenCue> Phalanx() => RoomSteps.InOrder(
         () => In.Click(In.Button("CHOOSE GEAR"), "the Iron Phalanx's spoils: the gear chosen, the relic forfeited"),
-        () => In.Click(_stage.DraftButtonAt(0), "the Iron Phalanx's spoils: a card drafted, spoils done"));
+        () => In.Click(_stage.DraftButton("card_neutral_drill_sergeant"), "the Iron Phalanx's spoils: a card drafted, spoils done"));
 
     public IEnumerable<GoldenCue> Inquisition() => RoomSteps.InOrder(
         () => Opened("the Void Inquisition's spoils opened"),
         () => In.Click(In.Button("CLAIM RELIC"), "the Void Inquisition's spoils: the relic claimed"),
         () => In.Click(In.Button("CLAIM GEAR"), "the Void Inquisition's spoils: the gear claimed too"),
-        () => In.Click(_stage.DraftButtonAt(0), "the Void Inquisition's spoils: a card drafted, spoils done"));
+        () => In.Click(_stage.DraftButton("card_vex9_rift_phantom"), "the Void Inquisition's spoils: the hero drafted, spoils done"));
 
     public IEnumerable<GoldenCue> Choir() => RoomSteps.InOrder(
         () => Opened("the Void Choir's spoils opened"),
@@ -52,7 +52,7 @@ internal sealed class CampaignSpoils
 
     public IEnumerable<GoldenCue> Hunt() => RoomSteps.InOrder(
         () => Opened("the Rift Stalker Hunt's spoils opened"),
-        () => In.Click(_stage.DraftButtonAt(0), "the Rift Stalker Hunt's spoils: a card drafted first"),
+        () => In.Click(_stage.DraftButton("card_aegis_shield_slam_order"), "the Rift Stalker Hunt's spoils: a card drafted first"),
         () => In.HoverItself(_stage.OfferColumn(0), "the Rift Stalker Hunt's spoils: hovering a drafted offer, which stays unlit"),
         () => In.Click(In.Button("CHOOSE GEAR"), "the Rift Stalker Hunt's spoils: the gear chosen, the relic forfeited"),
         () => In.Hover(In.Button("CONTINUE TO STAR-CHART"), "the Rift Stalker Hunt's spoils: hovering the way on"),

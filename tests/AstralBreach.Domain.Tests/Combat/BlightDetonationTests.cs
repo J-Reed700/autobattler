@@ -82,7 +82,8 @@ public sealed class BlightDetonationTests
                 new EnemySpawnSpec(EnemyGruntDefId, 4, 2), // Primary target
                 new EnemySpawnSpec(EnemyTankDefId, 5, 2),  // Adjacent to primary (distance 1)
                 new EnemySpawnSpec(EnemyTankDefId, 6, 5)   // Distant (distance > 1)
-            ]);
+            ],
+            BattlefieldLayout.Standard7x6);
 
         var detonateCardDef = new CardDefinition(
             new CardDefId("card_blight_burst"),
@@ -113,7 +114,8 @@ public sealed class BlightDetonationTests
                 new EnemySpawnSpec(EnemyTankDefId, 4, 1), // 4 stacks -> dmg 20, consume (4+1)/2 = 2 -> 2 left
                 new EnemySpawnSpec(EnemyTankDefId, 5, 2), // 5 stacks -> dmg 25, consume (5+1)/2 = 3 -> 2 left
                 new EnemySpawnSpec(EnemyGruntDefId, 6, 4) // 0 stacks -> untouched
-            ]);
+            ],
+            BattlefieldLayout.Standard7x6);
 
         var plagueCardDef = new CardDefinition(
             new CardDefId("card_pandemic_burst"),

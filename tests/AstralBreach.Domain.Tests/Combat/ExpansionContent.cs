@@ -75,7 +75,9 @@ internal static class ExpansionContent
                 DomainEventKinds.For<PulseStartedEvent>(),
                 TriggerPriority.Innate,
                 TriggerScope.Any,
-                Effects: [TestSteps.ShieldSelf(15)]),
+                Effects: [TestSteps.ShieldSelf(15)],
+                AfterActivations: 1,
+                FireOnce: false),
             new TriggerAttachment(Unlock: new ArchetypeUnlock(MovementArchetype.Bulwark))),
         [Tier3ApexSurgeId] = new TriggerDefinition(
             Tier3ApexSurgeId,
@@ -85,7 +87,9 @@ internal static class ExpansionContent
                 DomainEventKinds.For<PulseStartedEvent>(),
                 TriggerPriority.Innate,
                 TriggerScope.Any,
-                Effects: [TestSteps.ShieldSelf(10)]),
+                Effects: [TestSteps.ShieldSelf(10)],
+                AfterActivations: 1,
+                FireOnce: false),
             new TriggerAttachment(Unlock: new ApexUnlock())),
         [ArmamentGildedPlateId] = new TriggerDefinition(
             ArmamentGildedPlateId,

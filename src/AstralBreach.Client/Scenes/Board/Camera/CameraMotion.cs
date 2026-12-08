@@ -25,7 +25,7 @@ internal sealed class CameraMotion
         ArgumentNullException.ThrowIfNull(board);
         float colScale = (float)board.Columns / BattleFactory.Board.Columns;
         float rowScale = (float)board.Rows / BattleFactory.Board.Rows;
-        float scale = MathF.Max(1.0f, MathF.Max(colScale, rowScale));
+        float scale = MathF.Max(colScale, rowScale);
         _basePosition = LookTarget + ((BasePosition - LookTarget) * scale);
     }
 

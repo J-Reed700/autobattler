@@ -5,19 +5,17 @@ using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.Domain.Tests.Run.MapGeneration;
 
-/// <summary>Verifies Act 4 (The Mythic Breach) 3-floor mini-chart generation, determinism, and map-rule enforcement.</summary>
+/// <summary>
+/// Act 4's three-floor map: what it generates, that the same seed generates it again, and each fault of a generated
+/// map broken one way at a time, reported by the rule that pins what is broken.
+/// </summary>
 public sealed class MythicBreachMapTests
 {
+    private const string FloorRole = "FloorRoleConstraint";
+    private const string DensityBudget = "ActDensityBudget";
+
     private readonly ActMapRuleValidator _validator = ActMapRuleValidator.ForPlayableMaps();
     private readonly ActMapGenerator _generator;
-
-    private static readonly IReadOnlyList<EncounterDefinition> ActFourEncounters =
-    [
-        new(new EncounterDefId("enc_a4_elite_a"), "Vanguard A", [], EncounterTier.Elite, ActNumber: 4),
-        new(new EncounterDefId("enc_a4_elite_b"), "Vanguard B", [], EncounterTier.Elite, ActNumber: 4),
-        new(new EncounterDefId("enc_a4_boss_a"), "Mythic Boss A", [], EncounterTier.Boss, ActNumber: 4),
-        new(new EncounterDefId("enc_a4_boss_b"), "Mythic Boss B", [], EncounterTier.Boss, ActNumber: 4)
-    ];
 
     public MythicBreachMapTests()
     {
@@ -27,7 +25,7 @@ public sealed class MythicBreachMapTests
     [Fact]
     public void ActFourGeneratesThreeFloorPrepForkVanguardBossLayoutWithoutSkirmishesOrEvents()
     {
-        ActMap map = _generator.Generate(RunActs.Total, 12345UL, ActFourEncounters, []);
+        ActMap map = _generator.Generate(RunActs.Total, 12345UL, GeneratorTestContent.ActFourEncounters, []);
 
         Assert.Equal(RunActs.Total, map.ActNumber);
         Assert.Equal(ActMapLayout.MythicTotalFloors, map.TotalFloors);
@@ -58,8 +56,8 @@ public sealed class MythicBreachMapTests
     [Fact]
     public void ActFourGenerationIsDeterministicForSameSeed()
     {
-        ActMap first = _generator.Generate(RunActs.Total, 0xABCD1234UL, ActFourEncounters, []);
-        ActMap second = _generator.Generate(RunActs.Total, 0xABCD1234UL, ActFourEncounters, []);
+        ActMap first = _generator.Generate(RunActs.Total, 0xABCD1234UL, GeneratorTestContent.ActFourEncounters, []);
+        ActMap second = _generator.Generate(RunActs.Total, 0xABCD1234UL, GeneratorTestContent.ActFourEncounters, []);
 
         Assert.Equal(first.Nodes.Count, second.Nodes.Count);
         for (int i = 0; i < first.Nodes.Count; i++)
@@ -78,7 +76,7 @@ public sealed class MythicBreachMapTests
     [InlineData(EncounterTier.Boss)]
     public void ActFourGenerationFailsLoudlyWhenARequiredEncounterTierIsMissing(EncounterTier missing)
     {
-        EncounterDefinition[] incomplete = [.. ActFourEncounters.Where(e => e.Tier != missing)];
+        EncounterDefinition[] incomplete = [.. GeneratorTestContent.ActFourEncounters.Where(e => e.Tier != missing)];
 
         InvalidOperationException failure = Assert.Throws<InvalidOperationException>(
             () => _generator.Generate(RunActs.Total, 1UL, incomplete, []));
@@ -87,28 +85,107 @@ public sealed class MythicBreachMapTests
     }
 
     [Fact]
-    public void TamperedActFourMapsAreRejectedByPlayableMapRules()
+    public void AVanguardNotOverclockedLeavesTheActWithoutItsApexElite()
     {
-        ActMap valid = _generator.Generate(RunActs.Total, 77UL, ActFourEncounters, []);
-        MapNode vanguard = Assert.Single(valid.GetFloorNodes(ActMapLayout.MythicVanguardFloor));
+        ActMap map = Generated();
 
-        // Removing Overclocked from the Vanguard Elite violates ActDensityBudgetRule.
-        ActMap unoverclocked = ReplaceNode(valid, vanguard.Id, node => new MapNode(
-            node.Id, node.Placement, node.NodeType, node.EncounterId, node.EventId, node.NextNodeIds, SectorModifier.None));
-        Assert.False(_validator.Validate(unoverclocked).IsValid);
-
-        // Replacing the Prep Fork ForgeCamp with a Skirmish violates FloorRoleConstraintRule.
-        MapNode forge = valid.GetFloorNodes(ActMapLayout.MythicPrepFloor).Single(static n => n.NodeType == MapNodeType.ForgeCamp);
-        ActMap wrongPrep = ReplaceNode(valid, forge.Id, node => new MapNode(
-            node.Id, node.Placement, MapNodeType.Skirmish, new EncounterDefId("enc_a4_elite_a"), null, node.NextNodeIds));
-        Assert.False(_validator.Validate(wrongPrep).IsValid);
-
-        // Changing Vanguard from Elite to ForgeCamp violates both FloorRoleConstraintRule and PathPacingConstraintRule.
-        ActMap noVanguardCombat = ReplaceNode(valid, vanguard.Id, node => new MapNode(
-            node.Id, node.Placement, MapNodeType.ForgeCamp, null, null, node.NextNodeIds));
-        Assert.False(_validator.Validate(noVanguardCombat).IsValid);
+        Assert.Equal(
+            [$"[{DensityBudget}] Act must contain at least 1 Overclocked Apex Elite."],
+            RuleViolations.Of(new ActDensityBudgetRule(), Replaced(map, Vanguard(map) with { Modifier = SectorModifier.None })));
     }
 
-    private static ActMap ReplaceNode(ActMap map, MapNodeId target, Func<MapNode, MapNode> replace) =>
-        new(map.ActNumber, map.TotalFloors, map.LanesPerFloor, [.. map.Nodes.Select(n => n.Id == target ? replace(n) : n)], map.BossNodeId);
+    /// <summary>The boss floor's node is no budgeted room, so an overclocked Elite there stands in for no apex Elite.</summary>
+    [Fact]
+    public void AnOverclockedEliteInTheBossesPlaceIsNoApexEliteOfTheAct()
+    {
+        ActMap map = Generated();
+        ActMap broken = Replaced(
+            Replaced(map, Vanguard(map) with { Modifier = SectorModifier.None }),
+            map.GetNode(map.BossNodeId) with { NodeType = MapNodeType.Elite, Modifier = SectorModifier.Overclocked });
+
+        Assert.Equal(
+            [$"[{DensityBudget}] Act must contain at least 1 Overclocked Apex Elite."],
+            RuleViolations.Of(new ActDensityBudgetRule(), broken));
+    }
+
+    [Fact]
+    public void APrepFloorWithABattleInTheForgesPlaceIsReported()
+    {
+        ActMap map = Generated();
+        MapNode forge = map.GetFloorNodes(ActMapLayout.MythicPrepFloor).Single(static n => n.NodeType == MapNodeType.ForgeCamp);
+
+        Assert.Equal(
+            [$"[{FloorRole}] Floor 0 of the Mythic Breach must hold one ForgeCamp and one VoidMarket."],
+            RuleViolations.Of(new FloorRoleConstraintRule(), Replaced(map, forge with { NodeType = MapNodeType.Skirmish })));
+    }
+
+    [Fact]
+    public void APrepFloorWithAThirdRoomIsReported()
+    {
+        ActMap map = Generated();
+
+        Assert.Equal(
+            [$"[{FloorRole}] Floor 0 of the Mythic Breach must hold one ForgeCamp and one VoidMarket."],
+            RuleViolations.Of(new FloorRoleConstraintRule(), WithExtra(map, ActMapLayout.MythicPrepFloor, MapNodeType.ArmoryRelay, Vanguard(map).Id)));
+    }
+
+    [Fact]
+    public void AVanguardFloorWithARestInTheElitesPlaceIsReported()
+    {
+        ActMap map = Generated();
+
+        Assert.Equal(
+            [$"[{FloorRole}] Floor 1 of the Mythic Breach must hold a single Elite node."],
+            RuleViolations.Of(new FloorRoleConstraintRule(), Replaced(map, Vanguard(map) with { NodeType = MapNodeType.ForgeCamp })));
+    }
+
+    [Fact]
+    public void AVanguardFloorWithASecondEliteIsReported()
+    {
+        ActMap map = Generated();
+
+        Assert.Equal(
+            [$"[{FloorRole}] Floor 1 of the Mythic Breach must hold a single Elite node."],
+            RuleViolations.Of(new FloorRoleConstraintRule(), WithExtra(map, ActMapLayout.MythicVanguardFloor, MapNodeType.Elite, map.BossNodeId)));
+    }
+
+    [Fact]
+    public void ABossOnThePrepFloorIsReportedBeforeThePrepFloorItSpoils()
+    {
+        ActMap map = Generated();
+        MapNode market = map.GetFloorNodes(ActMapLayout.MythicPrepFloor).Single(static n => n.NodeType == MapNodeType.VoidMarket);
+
+        Assert.Equal(
+            [
+                $"[{FloorRole}] Boss node {market.Id} cannot appear on floor 0.",
+                $"[{FloorRole}] Floor 0 of the Mythic Breach must hold one ForgeCamp and one VoidMarket."
+            ],
+            RuleViolations.Of(new FloorRoleConstraintRule(), Replaced(map, market with { NodeType = MapNodeType.Boss })));
+    }
+
+    [Fact]
+    public void ABossFloorHoldingAnEliteInTheBossesPlaceIsReported()
+    {
+        ActMap map = Generated();
+        MapNode boss = map.GetNode(map.BossNodeId);
+
+        Assert.Equal(
+            [$"[{FloorRole}] Floor 2 node {boss.Id} must be the Boss node ({boss.Id}), found Elite."],
+            RuleViolations.Of(new FloorRoleConstraintRule(), Replaced(map, boss with { NodeType = MapNodeType.Elite })));
+    }
+
+    private ActMap Generated() => _generator.Generate(RunActs.Total, 77UL, GeneratorTestContent.ActFourEncounters, []);
+
+    private static MapNode Vanguard(ActMap map) => Assert.Single(map.GetFloorNodes(ActMapLayout.MythicVanguardFloor));
+
+    private static ActMap Replaced(ActMap map, MapNode replacement) =>
+        new(map.ActNumber, map.TotalFloors, map.LanesPerFloor, [.. map.Nodes.Select(n => n.Id == replacement.Id ? replacement : n)], map.BossNodeId);
+
+    // The map with one more node of the type on the floor, in a lane the floor leaves free, leading on to the node named.
+    private static ActMap WithExtra(ActMap map, int floor, MapNodeType type, MapNodeId next)
+    {
+        int lane = Enumerable.Range(0, map.LanesPerFloor).First(free => map.GetFloorNodes(floor).All(n => n.Placement.Lane != free));
+        var extra = new MapNode(new MapNodeId(map.Nodes.Max(static n => n.Id.Value) + 1), new MapNodePlacement(floor, lane), type, null, null, [next]);
+        return new(map.ActNumber, map.TotalFloors, map.LanesPerFloor, [.. map.Nodes, extra], map.BossNodeId);
+    }
 }

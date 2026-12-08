@@ -59,7 +59,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
 
             if (_isOwnerDeathTrigger)
             {
-                return !_hasFiredOwnerDeath;
+                return !_hasFiredOwnerDeath && !_battle.GetUnit(_ownerUnitId.Value).IsDespawned;
             }
 
             return _battle.GetUnit(_ownerUnitId.Value).IsAlive;
