@@ -39,8 +39,10 @@ public sealed class CosmeticDropEconomyTests
             }
         }
 
-        // Seed 2 rolls a drop on Elite; with EliteCosmetic owned, higher-tier sources must not drop.
-        RunAggregate exhausted = CompleteFirstBattle(map, content, 2UL, new HashSet<CosmeticDefId> { EliteCosmetic });
+        // Seed 4's trophy roll drops, so with the elite trophy owned the pools above elite are all that is left to draw from.
+        const ulong dropping = 4UL;
+        Assert.Equal(EliteCosmetic, CompleteFirstBattle(map, content, dropping, FrozenSet<CosmeticDefId>.Empty).PendingReward!.CosmeticReward);
+        RunAggregate exhausted = CompleteFirstBattle(map, content, dropping, new HashSet<CosmeticDefId> { EliteCosmetic });
         Assert.Null(exhausted.PendingReward!.CosmeticReward);
     }
 
@@ -74,7 +76,7 @@ public sealed class CosmeticDropEconomyTests
     }
 
     [Fact]
-    public void CosmeticOwnershipDoesNotShiftTheRewardCardsRelicOrItem()
+    public void CosmeticOwnershipDoesNotShiftCardRelicItemOrBossRelicRng()
     {
         ActMap eliteMap = EdgeCaseRun.MapOf(1, MapNodeType.Elite, SectorModifier.Overclocked);
         TestContent eliteWithCosmetics = ContentWithCosmetics(eliteMap);
@@ -85,6 +87,12 @@ public sealed class CosmeticDropEconomyTests
         Assert.Equal(withoutDrops.CardDraft.Choices, withDrops.CardDraft.Choices);
         Assert.Equal<int>(withoutDrops.CardDraft.UpgradeLevels, withDrops.CardDraft.UpgradeLevels);
         Assert.Equal(withoutDrops.MajorSpoils, withDrops.MajorSpoils);
+
+        ActMap bossMap = TestMaps.Linear(1, (MapNodeType.Boss, new EncounterDefId("enc_boss"), null));
+        TestContent bossContent = ContentWithCosmetics(bossMap);
+        ActTransitionState bossUnowned = CompleteFirstBattle(bossMap, bossContent, 77UL, FrozenSet<CosmeticDefId>.Empty).PendingActTransition!;
+        ActTransitionState bossAllOwned = CompleteFirstBattle(bossMap, bossContent, 77UL, new HashSet<CosmeticDefId> { EliteCosmetic, ApexCosmetic, BossCosmetic }).PendingActTransition!;
+        Assert.Equal(bossUnowned.RelicChoices, bossAllOwned.RelicChoices);
     }
 
     [Fact]

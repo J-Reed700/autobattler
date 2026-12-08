@@ -6,7 +6,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// The campaign golden's spoils, claimed through the reward modal's own buttons. An elite offers a relic or a gear
 /// module: choosing one forfeits the other, and a card drafted after the choice ends the spoils, while one drafted
 /// before it leaves them open to continue. An apex elite offers both. A skirmish offers cards only, which may be
-/// skipped. A skirmish's gear is claimed outright.
+/// skipped. A skirmish's gear is claimed outright. No battle of this seeded run drops a hero trophy, so a trophy's
+/// toggle is shown by the act-transition and run-end goldens instead.
 /// </summary>
 internal sealed class CampaignSpoils
 {
@@ -29,9 +30,6 @@ internal sealed class CampaignSpoils
     public IEnumerable<GoldenCue> Garrison() => RoomSteps.InOrder(
         () => In.Hover(In.Button("CHOOSE RELIC"), "the Scrap Garrison's spoils: hovering the relic's choice"),
         () => In.Click(In.Button("CHOOSE RELIC"), "the Scrap Garrison's spoils: the relic chosen, the gear forfeited"),
-        () => In.Hover(In.Button("EQUIP ON HERO"), "the Scrap Garrison's spoils: hovering the cosmetic's toggle"),
-        () => In.Click(In.Button("EQUIP ON HERO"), "the Scrap Garrison's spoils: the cosmetic worn"),
-        () => In.Click(In.Button("EQUIPPED ✓"), "the Scrap Garrison's spoils: the cosmetic taken off"),
         () => In.Click(_stage.DraftButton("card_overclock_protocol"), "the Scrap Garrison's spoils: Overclock Protocol drafted, spoils done"));
 
     public IEnumerable<GoldenCue> Phalanx() => RoomSteps.InOrder(

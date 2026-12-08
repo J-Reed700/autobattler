@@ -5,27 +5,30 @@ namespace AstralBreach.Domain.Tests.Run;
 
 public sealed class EliteTrophyRollTests
 {
-    // The seeds' first draws, which is the roll an ordinary elite makes: 0.79999999 and 0.80000017. They pin the odds
-    // to within a millionth, so no retune of the chance can pass unnoticed.
-    private const ulong RollsJustUnderTheOdds = 760961UL;
-    private const ulong RollsJustOverTheOdds = 1437557UL;
+    // Each seed's first draw is the roll: they land within a millionth of an elite's odds (0.24999975 and 0.25000047)
+    // and of an apex elite's (0.59999999 and 0.60000026), so no retune of either chance can pass unnoticed.
+    private const ulong JustUnderAnEliteRoll = 76793UL;
+    private const ulong JustOverAnEliteRoll = 909755UL;
+    private const ulong JustUnderAnApexRoll = 1521923UL;
+    private const ulong JustOverAnApexRoll = 27005UL;
 
     [Theory]
-    [InlineData(RollsJustUnderTheOdds, true)]
-    [InlineData(RollsJustOverTheOdds, false)]
-    public void AnOrdinaryEliteDropsATrophyOnFourRollsInFive(ulong seed, bool drops) =>
+    [InlineData(JustUnderAnEliteRoll, true)]
+    [InlineData(JustOverAnEliteRoll, false)]
+    public void AnOrdinaryEliteDropsATrophyOnOneRollInFour(ulong seed, bool drops) =>
         Assert.Equal(drops, EliteTrophyRoll.Drops(CosmeticDropSource.Elite, new DeterministicRng(seed)));
 
     [Theory]
-    [InlineData(RollsJustUnderTheOdds)]
-    [InlineData(RollsJustOverTheOdds)]
-    public void AnApexEliteAlwaysDropsATrophyAndDrawsNothing(ulong seed)
+    [InlineData(JustUnderAnApexRoll, true)]
+    [InlineData(JustOverAnApexRoll, false)]
+    public void AnApexEliteDropsATrophyOnThreeRollsInFive(ulong seed, bool drops) =>
+        Assert.Equal(drops, EliteTrophyRoll.Drops(CosmeticDropSource.ApexElite, new DeterministicRng(seed)));
+
+    [Fact]
+    public void TheTwoOddsAreToldApartByTheirOwnRolls()
     {
-        var rng = new DeterministicRng(seed);
-
-        Assert.True(EliteTrophyRoll.Drops(CosmeticDropSource.ApexElite, rng));
-
-        Assert.Equal(new DeterministicRng(seed).State, rng.State);
+        Assert.True(EliteTrophyRoll.Drops(CosmeticDropSource.ApexElite, new DeterministicRng(JustOverAnEliteRoll)));
+        Assert.False(EliteTrophyRoll.Drops(CosmeticDropSource.Elite, new DeterministicRng(JustUnderAnApexRoll)));
     }
 
     [Fact]
