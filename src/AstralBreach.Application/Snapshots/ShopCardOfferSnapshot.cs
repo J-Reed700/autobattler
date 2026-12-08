@@ -1,4 +1,3 @@
-
 namespace AstralBreach.Application.Snapshots;
 
 /// <summary>

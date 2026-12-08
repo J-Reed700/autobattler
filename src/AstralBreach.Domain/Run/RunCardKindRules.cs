@@ -33,9 +33,6 @@ internal static class RunCardKindRules
                 card.EnchantmentId is null || RunCardKinds.CanTakeEnchantment(definition),
                 $"Saved deck card {card.RunCardId} is enchanted, but {definition.Play.CardType} cards can't be.");
             UnreachableStateException.ThrowUnless(
-                PromotionTiers.IsStartingTier(card.StartingTier),
-                $"Saved deck card {card.RunCardId} is at starting tier {card.StartingTier}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.");
-            UnreachableStateException.ThrowUnless(
                 !PromotionTiers.IsPromoted(card.StartingTier) || definition.CanAscend,
                 $"Saved deck card {card.RunCardId} is at starting tier {card.StartingTier}, but {definition.Play.CardType} cards can't ascend.");
         }
@@ -82,9 +79,6 @@ internal static class RunCardKindRules
 
     private static void CheckStartingTier(string holder, CardDefId cardId, int startingTier, IContentDefinitions content)
     {
-        UnreachableStateException.ThrowUnless(
-            PromotionTiers.IsStartingTier(startingTier),
-            $"Saved {holder} is at starting tier {startingTier}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.");
         CardDefinition definition = content.Cards[cardId];
         UnreachableStateException.ThrowUnless(
             !PromotionTiers.IsPromoted(startingTier) || definition.CanAscend,

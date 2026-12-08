@@ -156,9 +156,18 @@ internal sealed class ActMapStage
                 RoomRequire.Succeeded(Run.LeaveShop(), "leaving the market");
                 RoomPassage.EquipStashGear(Run);
                 break;
-            default:
+            case RunPhase.AnomalyShrine:
+            case RunPhase.TreasureVault:
                 RoomPassage.Through(Run, _meta);
                 break;
+            case RunPhase.MapNavigation:
+            case RunPhase.BattleReward:
+            case RunPhase.Victory:
+            case RunPhase.Defeat:
+            case RunPhase.ActTransition:
+                throw new InvalidOperationException($"The golden run can't pass a room while in {snap.Phase}.");
+            default:
+                throw new ArgumentOutOfRangeException(nameof(snap), snap.Phase, "Unknown run phase.");
         }
 
         Sync();
