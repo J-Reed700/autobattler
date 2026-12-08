@@ -26,7 +26,7 @@ public sealed class BossMechanicsPrimitivesTests
     [Fact]
     public void DrainManaActionReducesTargetManaClampedAtZeroAndPublishesEvent()
     {
-        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(TrooperId, 6, 3)], BattlefieldLayout.Colossal9x7, out RecordingEventListener events);
+        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(TrooperId, 6, 3, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Colossal9x7, out RecordingEventListener events);
         Unit target = battle.GetAliveUnits(Faction.Enemy).Single();
         battle.GrantMana(null, target.Id, 30);
         battle.EventBus.Flush();
@@ -48,7 +48,7 @@ public sealed class BossMechanicsPrimitivesTests
     public void TriggerCountdownFiresOnNthActivationAndDespawnRemovesUnitWithoutKillEventsOrRewards()
     {
         BattleAggregate battle = BuildBattle(
-            [new EnemySpawnSpec(EggId, 6, 3), new EnemySpawnSpec(BossId, 6, 5)],
+            [new EnemySpawnSpec(EggId, 6, 3, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(BossId, 6, 5, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7,
             out RecordingEventListener events,
             eggTrigger: HatchTrigger(),
@@ -97,7 +97,7 @@ public sealed class BossMechanicsPrimitivesTests
             new TriggerAttachment(ArmamentSlot.Augment, default));
 
         BattleAggregate battle = BuildBattle(
-            [new EnemySpawnSpec(EggId, 6, 3)],
+            [new EnemySpawnSpec(EggId, 6, 3, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7,
             out _,
             eggTrigger: oneShotTrigger);
@@ -138,7 +138,7 @@ public sealed class BossMechanicsPrimitivesTests
             new TriggerAttachment(ArmamentSlot.Augment, default));
 
         BattleAggregate battle = BuildBattle(
-            [new EnemySpawnSpec(EggId, 6, 3)],
+            [new EnemySpawnSpec(EggId, 6, 3, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7,
             out _,
             eggTrigger: repeatingTrigger);
@@ -178,7 +178,7 @@ public sealed class BossMechanicsPrimitivesTests
             new TriggerAttachment(ArmamentSlot.Augment, default));
 
         BattleAggregate battle = BuildBattle(
-            [new EnemySpawnSpec(EggId, 6, 3)],
+            [new EnemySpawnSpec(EggId, 6, 3, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7,
             out _);
 
@@ -199,7 +199,7 @@ public sealed class BossMechanicsPrimitivesTests
         UnitDefinition chronoB = PlainUnit(BroodlingId, UnitClass.Champion, maxHp: 120, traits: [UnitTrait.Chrono]);
         UnitDefinition enemy = PlainUnit(EggId, UnitClass.Champion, maxHp: 120);
         var encounter = new EncounterDefinition(
-            new EncounterDefId("enc_syn"), "Synergy Despawn", [new EnemySpawnSpec(EggId, 5, 2)], BattlefieldLayout.Standard7x6);
+            new EncounterDefId("enc_syn"), "Synergy Despawn", [new EnemySpawnSpec(EggId, 5, 2, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6);
 
         var bus = new SynchronousDomainEventBus();
         var rng = new DeterministicRng(7);
@@ -250,7 +250,7 @@ public sealed class BossMechanicsPrimitivesTests
     [Fact]
     public void DomainTriggerListenerRejectsNonPositiveAfterActivations()
     {
-        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(TrooperId, 6, 3)], BattlefieldLayout.Standard7x6, out _);
+        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(TrooperId, 6, 3, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6, out _);
         var invalid = new TriggerReaction(
             DomainEventKinds.For<PulseStartedEvent>(),
             TriggerPriority.Innate,
@@ -267,7 +267,7 @@ public sealed class BossMechanicsPrimitivesTests
     public void RelocateDensestEnemyRowMovesColossalBossAndDisplacesSingleHexOccupantsDeterministically()
     {
         HexCoord bossStart = HexCoord.FromOffset(6, 6);
-        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(BossId, 6, 6)], BattlefieldLayout.Colossal9x7, out RecordingEventListener events);
+        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(BossId, 6, 6, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Colossal9x7, out RecordingEventListener events);
         Unit boss = battle.GetAliveUnits(Faction.Enemy).Single();
 
         // Cluster 3 player units on row 1 so the boss relocates to cover row 1 on the enemy half.
@@ -309,7 +309,7 @@ public sealed class BossMechanicsPrimitivesTests
     [Fact]
     public void RelocateDensestEnemyRowAvoidsImmovableUnitAndNeverOverlapsItsFootprint()
     {
-        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(BossId, 6, 6)], BattlefieldLayout.Colossal9x7, out _);
+        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(BossId, 6, 6, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Colossal9x7, out _);
         Unit boss = battle.GetAliveUnits(Faction.Enemy).Single();
         DeployPlayer(battle, TrooperId, HexCoord.FromOffset(1, 1));
         DeployPlayer(battle, TrooperId, HexCoord.FromOffset(2, 1));
@@ -325,7 +325,7 @@ public sealed class BossMechanicsPrimitivesTests
     }
 
     private static Unit DeployPlayer(BattleAggregate battle, UnitDefId defId, HexCoord hex) =>
-        battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(50), 0, null, [])
+        battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(50), DeployedCardLoadouts.Plain)
         ?? throw new InvalidOperationException($"Could not deploy at {hex}.");
 
     private static BattleAggregate BuildBattle(

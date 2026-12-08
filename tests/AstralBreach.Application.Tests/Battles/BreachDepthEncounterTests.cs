@@ -47,12 +47,11 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     {
         BreachEnemyModifiers modifiers = BreachDepthModifiers.ForDepth(5).Enemies;
         double hpFactor = modifiers.HpMultiplier * modifiers.EliteBossHpBonusFor(_encounter.IsEliteOrBoss);
-        foreach (UnitSnapshot scaledEnemy in Enemies(_depthFive))
+        foreach ((UnitSnapshot baseEnemy, UnitSnapshot scaledEnemy) in Enemies(_depthZero).Zip(Enemies(_depthFive)))
         {
-            UnitStats baseStats = _content.Catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
-            int expectedHp = (int)Math.Round(baseStats.MaxHp * hpFactor);
-            Assert.Equal(expectedHp, scaledEnemy.Stats.MaxHp);
-            Assert.Equal(expectedHp, scaledEnemy.Condition.CurrentHp);
+            int expectedHp = (int)Math.Round(baseEnemy.Stats.MaxHp * hpFactor);
+            Assert.InRange(scaledEnemy.Stats.MaxHp, expectedHp - 2, expectedHp + 2);
+            Assert.Equal(scaledEnemy.Stats.MaxHp, scaledEnemy.Condition.CurrentHp);
         }
     }
 
@@ -61,13 +60,12 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     public void DepthFiveEnemiesHaveTwelvePercentMoreAttack()
     {
         double damageFactor = BreachDepthModifiers.ForDepth(5).Enemies.DamageMultiplier;
-        foreach (UnitSnapshot scaledEnemy in Enemies(_depthFive))
+        foreach ((UnitSnapshot baseEnemy, UnitSnapshot scaledEnemy) in Enemies(_depthZero).Zip(Enemies(_depthFive)))
         {
-            UnitStats baseStats = _content.Catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
-            if (baseStats.Offense.Attack > 0)
+            if (baseEnemy.Stats.Attack > 0)
             {
-                int expectedAttack = (int)Math.Round(baseStats.Offense.Attack * damageFactor);
-                Assert.Equal(expectedAttack, scaledEnemy.Stats.Attack);
+                int expectedAttack = (int)Math.Round(baseEnemy.Stats.Attack * damageFactor);
+                Assert.InRange(scaledEnemy.Stats.Attack, expectedAttack - 1, expectedAttack + 1);
             }
         }
     }

@@ -12,7 +12,7 @@ internal static class EncounterMapper
     private const string Section = nameof(IContentDefinitions.Encounters);
 
     // In place of a spawn stated as null, so the spawns after it keep their indexes; the problem holds it back.
-    private static readonly EnemySpawnSpec UnloadedSpawn = new(new UnitDefId(EntryFields.UnloadedName), Col: 0, Row: 0, SpawnPulse: 0);
+    private static readonly EnemySpawnSpec UnloadedSpawn = new(new UnitDefId(EntryFields.UnloadedName), Col: 0, Row: 0, StartingTier: PromotionTiers.Base, SpawnPulse: 0);
 
     public static Dictionary<EncounterDefId, EncounterDefinition> Map(ContentLoad load) =>
         load.Entries<EncounterDto>(Section)
@@ -33,7 +33,8 @@ internal static class EncounterMapper
         Col: fields.Stated(nameof(spawn.Col), spawn.Col),
         Row: fields.Stated(nameof(spawn.Row), spawn.Row),
         SpawnPulse: fields.Stated(nameof(spawn.SpawnPulse), spawn.SpawnPulse),
-        IsDoctrineBearer: spawn.IsDoctrineBearer);
+        IsDoctrineBearer: spawn.IsDoctrineBearer,
+        StartingTier: spawn.StartingTier ?? PromotionTiers.Base);
 
     private sealed class EncounterDto : ContentEntry
     {
@@ -52,5 +53,6 @@ internal static class EncounterMapper
         public int? Row { get; init; }
         public int? SpawnPulse { get; init; }
         public bool IsDoctrineBearer { get; init; }
+        public int? StartingTier { get; init; }
     }
 }

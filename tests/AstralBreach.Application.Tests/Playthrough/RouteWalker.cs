@@ -138,8 +138,8 @@ internal sealed class RouteWalker
     /// <summary>Buys the first card the run can pay for, if any, and leaves.</summary>
     private static void ShopForACard(RunSession session, RunSnapshot room)
     {
-        Assert.NotNull(room.PhaseState.ActiveShop);
-        ShopCardOfferSnapshot? affordable = room.PhaseState.ActiveShop.Cards
+        Assert.NotNull(room.PhaseState.Stops.ActiveShop);
+        ShopCardOfferSnapshot? affordable = room.PhaseState.Stops.ActiveShop.Cards
             .FirstOrDefault(o => !o.IsPurchased && o.Price.Amount <= room.Inventory.Salvage);
         if (affordable is not null)
         {
@@ -159,7 +159,7 @@ internal sealed class RouteWalker
 
     private static void OpenVault(RunSession session, RunSnapshot room)
     {
-        Assert.NotNull(room.PhaseState.ActiveVault);
+        Assert.NotNull(room.PhaseState.Stops.ActiveVault);
         Assert.Equal(RunOperationError.None, session.ClaimVaultSalvageCache().Error);
         Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
     }
@@ -167,7 +167,7 @@ internal sealed class RouteWalker
     /// <summary>Claims the first piece of gear on offer, or leaves when there is none.</summary>
     private static void VisitArmory(RunSession session, RunSnapshot room)
     {
-        ArmoryRelaySnapshot? armory = room.PhaseState.ActiveArmory;
+        ArmoryRelaySnapshot? armory = room.PhaseState.Stops.ActiveArmory;
         Assert.NotNull(armory);
         RunOperationResult visited = armory.GearChoices.Count > 0
             ? session.ClaimArmoryGear(armory.GearChoices[0])

@@ -11,8 +11,6 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal static class ShopCardStock
 {
-    private const double UpgradedPriceMarkup = 1.20;
-
     /// <summary>From this act on, the shop rolls its cards' rarity at elite odds.</summary>
     private const int EliteOddsFromAct = 2;
 
@@ -27,7 +25,7 @@ internal static class ShopCardStock
         ImmutableArray<ShopCardOffer>.Builder offers = ImmutableArray.CreateBuilder<ShopCardOffer>(slots.Length);
         foreach (ShopCardSlot slot in slots)
         {
-            offers.Add(Offer(offers.Count, slot, upgradeChance, rng, pricing));
+            offers.Add(Offer(offers.Count, slot, upgradeChance, state.ActNumber, rng, pricing));
         }
 
         return (offers.ToImmutable(), picker.History.Recording(offers.Select(static offer => offer.CardDefId)));
@@ -53,17 +51,25 @@ internal static class ShopCardStock
         return slots;
     }
 
-    private static ShopCardOffer Offer(int offerIndex, ShopCardSlot slot, double upgradeChance, DeterministicRng rng, ShopPricing pricing)
+    private static ShopCardOffer Offer(
+        int offerIndex,
+        ShopCardSlot slot,
+        double upgradeChance,
+        int actNumber,
+        DeterministicRng rng,
+        ShopPricing pricing)
     {
         int basePrice = ShopPriceRanges.ForCard(slot.Card.Rarity).Roll(rng);
         bool upgraded = upgradeChance > 0.0 && rng.NextDouble() < upgradeChance;
-        int price = upgraded ? (int)Math.Round(basePrice * UpgradedPriceMarkup) : basePrice;
+        int startingTier = CardStartingTierOdds.RollForShop(slot.Card, actNumber, rng);
+        int price = (int)Math.Round(basePrice * ShopCardMarkup.For(upgraded, startingTier));
         return new ShopCardOffer(
             offerIndex,
             slot.Card.Id,
             pricing.Price(price),
             IsPurchased: false,
             slot.IsExotic,
-            upgraded ? CardUpgradeLevel.Upgraded : 0);
+            upgraded ? CardUpgradeLevel.Upgraded : 0,
+            startingTier);
     }
 }

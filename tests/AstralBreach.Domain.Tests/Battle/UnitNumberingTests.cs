@@ -20,8 +20,8 @@ public sealed class UnitNumberingTests
         BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build()).Build();
         HexCoord taken = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
 
-        Assert.Null(battle.TryDeployUnitFromCard(AllyId, Faction.Player, taken, new CardInstanceId(1), 0, null, []));
-        Unit? deployed = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(2), 0, null, []);
+        Assert.Null(battle.TryDeployUnitFromCard(AllyId, Faction.Player, taken, new CardInstanceId(1), DeployedCardLoadouts.Plain));
+        Unit? deployed = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(2), DeployedCardLoadouts.Plain);
 
         Assert.Equal(new UnitId(1), battle.PlayerCommanderId);
         Assert.Equal(new UnitId(3), deployed?.Id);

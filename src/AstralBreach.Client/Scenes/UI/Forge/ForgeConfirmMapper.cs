@@ -42,4 +42,51 @@ internal static class ForgeConfirmMapper
             ?? throw new InvalidOperationException($"The enchantment picked on the enchant tab ({enchantment.Value}) isn't one the enchant tab shows.");
         return new ForgeConfirmModel(true, ForgeSelectionText.EnchantReady(enchantmentName, cardName));
     }
+
+    /// <summary>The ascend tab's bar: ready once a tribute offer, an affordable target unit, and any required sacrifice are picked.</summary>
+    /// <exception cref="InvalidOperationException">The picked tribute, unit or sacrifice isn't one the ascend tab shows.</exception>
+    public static ForgeConfirmModel Ascend(ForgeCampModel forge, ForgeSelection selection)
+    {
+        ArgumentNullException.ThrowIfNull(forge);
+        ArgumentNullException.ThrowIfNull(selection);
+        ForgeAscensionModel ascension = forge.Ascension;
+        if (selection.AscendTribute is not ForgeAscensionTributeKind tribute)
+        {
+            return new ForgeConfirmModel(false, ascension.ChooseTributePrompt);
+        }
+
+        ForgeAscendOfferModel offer = ascension.OfferFor(tribute);
+        if (selection.AscendTarget is not RunCardId targetId)
+        {
+            return new ForgeConfirmModel(false, ForgeAscensionText.PickUnitToAscend);
+        }
+
+        ForgeAscendTargetModel target = offer.TargetFor(targetId);
+        return AscendForTarget(offer, target, selection.AscendSacrifice);
+    }
+
+    private static ForgeConfirmModel AscendForTarget(
+        ForgeAscendOfferModel offer,
+        ForgeAscendTargetModel target,
+        ForgeSacrifice? pickedSacrifice)
+    {
+        if (!target.CanAscendNow)
+        {
+            return new ForgeConfirmModel(false, ForgeAscensionText.CannotAfford(offer.Tribute));
+        }
+
+        if (!offer.RequiresSacrificePick)
+        {
+            return new ForgeConfirmModel(true, ForgeAscensionText.ReadySummary(target.Name, target.NextTier, target.CostSummary));
+        }
+
+        if (pickedSacrifice is not { } sacrificeKey)
+        {
+            return new ForgeConfirmModel(false, ForgeAscensionText.WaitingForSacrifice(offer.Tribute));
+        }
+
+        ForgeAscendSacrificeRowModel sacrifice = offer.SacrificesFor(target).FirstOrDefault(item => item.Key == sacrificeKey)
+            ?? throw new InvalidOperationException($"The sacrifice picked on the ascend tab ({sacrificeKey}) isn't one the ascend tab shows.");
+        return new ForgeConfirmModel(true, ForgeAscensionText.ReadySummaryWithSacrifice(target.Name, target.NextTier, target.CostSummary, sacrifice.Title));
+    }
 }

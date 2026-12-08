@@ -51,7 +51,7 @@ internal static class BotBattleMatrix
             ProgressionProfile built = profiles.Build(commander, InjectionAct);
             ProgressionProfile profile = built with
             {
-                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card.Id), new BattleDeckCard(card.Id, CardUpgradeLevel.Upgraded, null, [])],
+                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card.Id), new BattleDeckCard(card.Id, CardUpgradeLevel.Upgraded, PromotionTiers.Base, null, [])],
             };
             cases.AddRange(Fights(commander, InjectionAct, profile, injectionEncounter, $" | +{card.Id.Value}", [Seeds[0]]));
         }

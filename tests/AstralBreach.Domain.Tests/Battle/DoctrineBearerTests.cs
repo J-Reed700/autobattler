@@ -104,7 +104,7 @@ public sealed class DoctrineBearerTests
     [InlineData(1, false)]
     public void ABattleRefusesADoctrineWithoutExactlyOneBearer(int bearers, bool hasDoctrine)
     {
-        EnemySpawnSpec[] spawns = [.. Enumerable.Range(0, 2).Select(row => new EnemySpawnSpec(GuardId, 6, row, IsDoctrineBearer: row < bearers))];
+        EnemySpawnSpec[] spawns = [.. Enumerable.Range(0, 2).Select(row => new EnemySpawnSpec(GuardId, 6, row, IsDoctrineBearer: row < bearers, StartingTier: PromotionTiers.Base))];
         BattleBuilder builder = new BattleBuilder().WithUnit(Guard()).WithSpawns(spawns);
         if (hasDoctrine)
         {
@@ -118,7 +118,7 @@ public sealed class DoctrineBearerTests
     public void ASetupRefusesADoctrineItsEncounterDoesNotName()
     {
         EncounterDefinition encounter = new(
-            new EncounterDefId("enc_net"), "Net Encounter", [new EnemySpawnSpec(GuardId, 6, 0, IsDoctrineBearer: true)],
+            new EncounterDefId("enc_net"), "Net Encounter", [new EnemySpawnSpec(GuardId, 6, 0, IsDoctrineBearer: true, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Standard7x6,
             DoctrineId: new DoctrineDefId("doctrine_net_other"));
         UnitDefinition commander = new UnitDefinitionBuilder().Named(BattleBuilder.CommanderId, "Net Commander").OfClass(UnitClass.Commander).Build();
@@ -140,7 +140,7 @@ public sealed class DoctrineBearerTests
         new BattleBuilder()
             .WithUnit(Guard())
             .WithUnit(new UnitDefinitionBuilder().Named(BearerId, "Net Bearer").WithFlux(BearerFlux).Build())
-            .WithSpawns(new EnemySpawnSpec(GuardId, 6, 0), new EnemySpawnSpec(BearerId, 6, 2, bearerSpawnPulse, IsDoctrineBearer: true))
+            .WithSpawns(new EnemySpawnSpec(GuardId, 6, 0, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(BearerId, 6, 2, SpawnPulse: bearerSpawnPulse, IsDoctrineBearer: true, StartingTier: PromotionTiers.Base))
             .WithDoctrine(ShieldWall);
 
     private static UnitDefinition Guard() => new UnitDefinitionBuilder().Named(GuardId, "Net Guard").WithFlux(7).Build();

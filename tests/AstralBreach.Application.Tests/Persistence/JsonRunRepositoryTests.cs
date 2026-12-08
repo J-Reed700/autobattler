@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json.Nodes;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
@@ -64,16 +65,30 @@ public sealed class JsonRunRepositoryTests : IDisposable
         Assert.False(string.IsNullOrWhiteSpace(result.Diagnostic));
     }
 
+    [Fact]
+    public void AnOlderSchemaVersionIsIncompatible()
+    {
+        string path = _directory.PathFor(SaveFileName);
+        string older = (JsonRunRepository.CurrentSchemaVersion - 1).ToString(CultureInfo.InvariantCulture);
+        File.WriteAllText(path, $$"""{ "schemaVersion": {{older}}, "run": {}, "map": {} }""");
+
+        SaveLoadResult<SavedRun> result = new JsonRunRepository(path).Load();
+
+        Assert.Equal(SaveLoadStatus.Incompatible, result.Status);
+        Assert.Null(result.Value);
+        Assert.False(string.IsNullOrWhiteSpace(result.Diagnostic));
+    }
+
     [Theory]
     [InlineData("{ this is not json !!!")]
     [InlineData("")]
     [InlineData("[1, 2, 3]")]
-    [InlineData("""{ "schemaVersion": 2, "run": null, "map": null }""")]
-    [InlineData("""{ "schemaVersion": 2 }""")]
+    [InlineData("""{ "schemaVersion": CURRENT, "run": null, "map": null }""")]
+    [InlineData("""{ "schemaVersion": CURRENT }""")]
     public void GarbageIsCorrupt(string json)
     {
         string path = _directory.PathFor(SaveFileName);
-        File.WriteAllText(path, json);
+        File.WriteAllText(path, json.Replace("CURRENT", JsonRunRepository.CurrentSchemaVersion.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal));
 
         SaveLoadResult<SavedRun> result = new JsonRunRepository(path).Load();
 
@@ -120,6 +135,26 @@ public sealed class JsonRunRepositoryTests : IDisposable
 
         Assert.Equal(SaveLoadStatus.Incompatible, result.Status);
         Assert.False(string.IsNullOrWhiteSpace(result.Diagnostic));
+    }
+
+    /// <summary>
+    /// The save an earlier build of this schema's predecessor wrote lacks the fields this build requires, so it is reported as
+    /// incompatible, naming both versions, rather than read as damaged.
+    /// </summary>
+    [Fact]
+    public void ASaveOfThePreviousSchemaVersionIsIncompatibleAndNamesBothVersions()
+    {
+        int previous = JsonRunRepository.CurrentSchemaVersion - 1;
+        JsonObject root = SaveAtAReward().Root();
+        root["schemaVersion"] = previous;
+        string path = _directory.PathFor(SaveFileName);
+        File.WriteAllText(path, root.ToJsonString());
+
+        SaveLoadResult<SavedRun> result = new JsonRunRepository(path).Load();
+
+        Assert.Equal(SaveLoadStatus.Incompatible, result.Status);
+        Assert.Contains(previous.ToString(CultureInfo.InvariantCulture), result.Diagnostic, StringComparison.Ordinal);
+        Assert.Contains(JsonRunRepository.CurrentSchemaVersion.ToString(CultureInfo.InvariantCulture), result.Diagnostic, StringComparison.Ordinal);
     }
 
     private static GeneratedSave SaveAtAReward() =>

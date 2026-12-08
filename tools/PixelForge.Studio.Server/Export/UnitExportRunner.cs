@@ -71,7 +71,7 @@ public sealed class UnitExportRunner
     /// <summary>
     /// Writes or merges <paramref name="exportedUnits"/> into <paramref name="manifestPath"/>.
     /// When <paramref name="isPartial"/> is true and an existing manifest exists, existing entries
-    /// are preserved and updated by case-insensitive <c>unitId</c> in deterministic order.
+    /// are preserved and updated by exact <c>unitId</c> in deterministic order.
     /// </summary>
     public SpriteManifest WriteOrMergeManifest(
         string manifestPath,
@@ -103,34 +103,49 @@ public sealed class UnitExportRunner
             : normalizedPath;
     }
 
+    /// <summary>
+    /// The units <paramref name="manifestPath"/> lists, by unit id; none when the manifest hasn't been written yet.
+    /// Unit ids compare exactly, as the baked PNG names do.
+    /// </summary>
+    /// <exception cref="InvalidDataException">The manifest exists but holds no manifest, or a unit with no id or a unit id twice.</exception>
+    public static Dictionary<string, SpriteManifestUnit> ReadManifest(string manifestPath)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(manifestPath);
+        Dictionary<string, SpriteManifestUnit> byId = new(StringComparer.Ordinal);
+        if (!File.Exists(manifestPath))
+        {
+            return byId;
+        }
+
+        SpriteManifest existing = JsonSerializer.Deserialize<SpriteManifest>(File.ReadAllText(manifestPath), StudioJson.CamelCaseIndented)
+            ?? throw new InvalidDataException($"The manifest {manifestPath} holds no manifest.");
+        foreach (SpriteManifestUnit item in existing.Units)
+        {
+            if (string.IsNullOrWhiteSpace(item.UnitId))
+            {
+                throw new InvalidDataException($"The manifest {manifestPath} lists a unit with no id.");
+            }
+
+            if (!byId.TryAdd(item.UnitId, item))
+            {
+                throw new InvalidDataException($"The manifest {manifestPath} lists unit '{item.UnitId}' twice.");
+            }
+        }
+
+        return byId;
+    }
+
     private static List<SpriteManifestUnit> BuildMergedUnitList(
         string manifestPath,
         IReadOnlyList<SpriteManifestUnit> exportedUnits,
         bool isPartial)
     {
-        Dictionary<string, SpriteManifestUnit> byId = new(StringComparer.OrdinalIgnoreCase);
-        if (isPartial && File.Exists(manifestPath))
-        {
-            SpriteManifest? existing = JsonSerializer.Deserialize<SpriteManifest>(
-                File.ReadAllText(manifestPath),
-                StudioJson.CamelCaseIndented);
-            if (existing is not null)
-            {
-                foreach (SpriteManifestUnit item in existing.Units)
-                {
-                    if (!string.IsNullOrWhiteSpace(item.UnitId))
-                    {
-                        byId[item.UnitId] = item;
-                    }
-                }
-            }
-        }
-
+        Dictionary<string, SpriteManifestUnit> byId = isPartial ? ReadManifest(manifestPath) : new(StringComparer.Ordinal);
         foreach (SpriteManifestUnit exported in exportedUnits)
         {
             byId[exported.UnitId] = exported;
         }
 
-        return [.. byId.Values.OrderBy(u => u.UnitId, StringComparer.OrdinalIgnoreCase)];
+        return [.. byId.Values.OrderBy(u => u.UnitId, StringComparer.Ordinal)];
     }
 }

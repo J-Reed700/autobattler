@@ -27,8 +27,11 @@ internal static class MarketSnapshots
         ShopCardOfferSnapshot offer = shop.Cards[0];
         ShopCardOfferSnapshot upgraded = offer with
         {
-            UpgradeLevel = 1,
-            Cost = offer.Cost with { EffectiveCost = firstOffer.Cost.Energy - 1 }
+            Card = offer.Card with
+            {
+                UpgradeLevel = 1,
+                Cost = offer.Card.Cost with { EffectiveCost = firstOffer.Cost.Energy - 1 }
+            }
         };
         RunSnapshot withOffer = WithShop(market, shop with { Cards = [upgraded, .. shop.Cards.Skip(1)] });
         IReadOnlyList<RunCardSnapshot> deck = market.Inventory.Deck;
@@ -75,11 +78,14 @@ internal static class MarketSnapshots
     public static RunSnapshot NoGear(RunSnapshot market) => WithShop(market, Shop(market) with { Items = [] });
 
     /// <summary>The market screen's snapshot with no market in it.</summary>
-    public static RunSnapshot NoShop(RunSnapshot market) => market with { PhaseState = market.PhaseState with { ActiveShop = null } };
+    public static RunSnapshot NoShop(RunSnapshot market) => market with
+    {
+        PhaseState = market.PhaseState with { Stops = market.PhaseState.Stops with { ActiveShop = null } }
+    };
 
     private static ShopSnapshot Shop(RunSnapshot market) =>
-        market.PhaseState.ActiveShop ?? throw new InvalidOperationException("The snapshot has no market to change.");
+        market.PhaseState.Stops.ActiveShop ?? throw new InvalidOperationException("The snapshot has no market to change.");
 
     private static RunSnapshot WithShop(RunSnapshot market, ShopSnapshot shop) =>
-        market with { PhaseState = market.PhaseState with { ActiveShop = shop } };
+        market with { PhaseState = market.PhaseState with { Stops = market.PhaseState.Stops with { ActiveShop = shop } } };
 }

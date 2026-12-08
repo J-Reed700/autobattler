@@ -23,7 +23,7 @@ internal sealed class EnchantmentFixture
             Encounter = encounter ?? new EncounterDefinition(
             new EncounterDefId("enc_test"),
             "Test Encounter",
-            [new EnemySpawnSpec(EnemyGruntDefId, 6, 3)],
+            [new EnemySpawnSpec(EnemyGruntDefId, 6, 3, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Standard7x6),
             Cards = cards,
             AugmentCatalog = CreateAugmentCatalog(),

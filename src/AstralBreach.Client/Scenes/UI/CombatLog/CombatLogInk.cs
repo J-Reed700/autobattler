@@ -16,6 +16,7 @@ internal static class CombatLogInk
     public static readonly string BrassBright = Hex(AstralPalette.AccentBrassBright);
     public static readonly string Damage = Hex(AstralPalette.EnemyAccent);
     public static readonly string Shield = Hex(AstralPalette.ShieldCyan);
+    public static readonly string Heal = Hex(AstralPalette.HpGreen);
     public static readonly string Ally = Hex(AstralPalette.PlayerAccent);
     public static readonly string KillEnemy = Hex(AstralPalette.HpGreen);
 

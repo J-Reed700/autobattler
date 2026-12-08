@@ -16,7 +16,7 @@ public sealed class CommanderLookupTests
         UnitDefId enemyCommanderId = new("unit_net_enemy_commander");
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(new UnitDefinitionBuilder().Named(enemyCommanderId, "Net Enemy Commander").OfClass(UnitClass.Commander).Build())
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(enemyCommanderId, 6, 1))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(enemyCommanderId, 6, 1, StartingTier: PromotionTiers.Base))
             .Build();
         Unit enemyCommander = Assert.Single(battle.GetAliveUnits(Faction.Enemy), unit => unit.IsCommander);
 

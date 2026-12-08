@@ -21,7 +21,8 @@ internal static class DeckCardArt
                 banner.DeployUnit,
                 null,
                 banner.Name,
-                banner.Description);
+                banner.Description,
+                banner.StartingStage);
             col.AddChild(CardBannerBuilder.CreateArtBanner(texture, typeColor, 54f, BannerBrightness.Lit, AstralPalette.SurfaceElevated));
         }
 
@@ -51,7 +52,7 @@ internal static class DeckCardArt
 
         unitRow.AddChild(new TextureRect
         {
-            Texture = library.GetUnitPortrait(unit.Unit),
+            Texture = library.GetUnitPortrait(unit.Unit, unit.Stage),
             CustomMinimumSize = new Vector2(44f, 44f),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,

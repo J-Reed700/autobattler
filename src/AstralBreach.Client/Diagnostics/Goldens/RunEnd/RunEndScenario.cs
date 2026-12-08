@@ -25,9 +25,6 @@ internal sealed class RunEndScenario
     private const int ThirdAct = 3;
     private const int DeeperBreach = 3;
 
-    // The first act's boss trophy, which the lost run's player collected, stands in for the final boss's.
-    private static readonly CosmeticDefId Trophy = new("cos_frame_chrono_jade");
-
     // In the margin left of the archive, which the screen centres: only the screen itself lies there.
     private static readonly Vector2 Backdrop = new(16, 450);
 
@@ -96,7 +93,7 @@ internal sealed class RunEndScenario
         () => _steps.Show(RunEndSnapshots.Blitz(Snapshot()), "made: a Real-Time Blitz run"));
 
     private IEnumerable<GoldenCue> Wins() => RoomSteps.InOrder(
-        () => _steps.Show(RunEndSnapshots.Won(Snapshot(), Trophy), "made: the run won, the final boss's trophy shown"),
+        () => _steps.Show(RunEndSnapshots.Won(Snapshot(), Trophy()), "made: the run won, the final boss's trophy shown"),
         () => _pointer.Click(Button(EquipOnHero), "EQUIP ON HERO: the trophy worn"),
         () => _pointer.Click(Button(Equipped), "EQUIPPED: the trophy taken off"),
         () => RoomSteps.Call(PutOnTrophy, "the trophy put on from another screen: GameApp redraws it worn"),
@@ -113,8 +110,16 @@ internal sealed class RunEndScenario
     }
 
     // The deck viewer's equip, say: GameApp dresses the commander, then redraws every screen's cosmetics.
-    private void PutOnTrophy() =>
-        _wardrobe.Dress(Snapshot().Commander.Definition.Id, _catalog.GetCosmetic(Trophy).Slot, Trophy);
+    private void PutOnTrophy()
+    {
+        CosmeticDefId trophy = Trophy();
+        _wardrobe.Dress(Snapshot().Commander.Definition.Id, _catalog.GetCosmetic(trophy).Slot, trophy);
+    }
+
+    // The ordinal-first of the trophies the lost run's player collected from its fights (the walk's elite and first act's
+    // boss each dropped one), which stands in for the final boss's: a fixed pick, whichever order the profile lists them in.
+    private CosmeticDefId Trophy() =>
+        _wardrobe.Cosmetics.UnlockedIds.OrderBy(static id => id.Value, StringComparer.Ordinal).First();
 
     private RunSnapshot Snapshot() => _stage.Run.GetSnapshot();
 

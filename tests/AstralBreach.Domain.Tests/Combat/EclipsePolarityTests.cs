@@ -49,8 +49,8 @@ public sealed class EclipsePolarityTests
             new CardCost(Energy: 0),
             new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [new ShiftPolarityStep(3)]));
 
-        var shift1 = new CardInstance(new CardInstanceId(1), shiftCardDef);
-        var shift2 = new CardInstance(new CardInstanceId(2), shiftCardDef);
+        var shift1 = CardInstance.Unmodified(new CardInstanceId(1), shiftCardDef);
+        var shift2 = CardInstance.Unmodified(new CardInstanceId(2), shiftCardDef);
 
         BattleAggregate battle = _fixture.CreateBattle([shift1, shift2]);
         battle.BeginCommandPhase();
@@ -123,9 +123,9 @@ public sealed class EclipsePolarityTests
             new EncounterDefId("enc_plasma_detonate"),
             "Plasma Detonate",
             [
-                new EnemySpawnSpec(EnemyDummyDefId, 4, 2), // Primary target
-                new EnemySpawnSpec(EnemyDummyDefId, 5, 2), // Adjacent (distance 1)
-                new EnemySpawnSpec(EnemyDummyDefId, 6, 5)  // Distant
+                new EnemySpawnSpec(EnemyDummyDefId, 4, 2, StartingTier: PromotionTiers.Base), // Primary target
+                new EnemySpawnSpec(EnemyDummyDefId, 5, 2, StartingTier: PromotionTiers.Base), // Adjacent (distance 1)
+                new EnemySpawnSpec(EnemyDummyDefId, 6, 5, StartingTier: PromotionTiers.Base)  // Distant
             ],
             BattlefieldLayout.Standard7x6);
 
@@ -140,7 +140,7 @@ public sealed class EclipsePolarityTests
                 CardTargetRule.AnyEnemy,
                 OrderEffects: [TestSteps.DetonateMostBurnedEnemy(6, conduitPerBonusDamage: 2, splashRadius: 1)]));
 
-        var detonateCard = new CardInstance(new CardInstanceId(1), detonateDef);
+        var detonateCard = CardInstance.Unmodified(new CardInstanceId(1), detonateDef);
         BattleAggregate battle = _fixture.CreateBattle([detonateCard], encounter);
         battle.BeginCommandPhase();
         battle.AddConduit(4); // perStack = 6 + (4 / 2) = 8
@@ -177,7 +177,7 @@ public sealed class EclipsePolarityTests
                     TestSteps.EclipseStrike(16, plasmaBurn: 3, mana: 18)
                 ]));
 
-        var strike = new CardInstance(new CardInstanceId(1), strikeCardDef);
+        var strike = CardInstance.Unmodified(new CardInstanceId(1), strikeCardDef);
         BattleAggregate battle = _fixture.CreateBattle([strike]);
         battle.BeginCommandPhase();
         battle.AddConduit(5);

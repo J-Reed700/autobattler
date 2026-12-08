@@ -36,7 +36,7 @@ public sealed class UpgradedCardsInBattleTests : IClassFixture<RealContentFixtur
             var setup = new BattleSetupConfig(
                 Encounter: TestHelpers.FirstFloorOfActOne(TestHelpers.SkirmishEncounterId),
                 Commander: new BattleCommanderSetup(commander.UnitDefId, _resumedRun.Commander.CurrentHp, _resumedRun.Commander.MaxHp, EquippedItemIds: []),
-                Deck: [.. _resumedRun.Inventory.Deck.Select(c => new BattleDeckCard(c.Definition.Id, c.Loadout.UpgradeLevel, c.Loadout.Enchantment?.Id, c.Loadout.Gear.EquippedItemIds))],
+                Deck: [.. _resumedRun.Inventory.Deck.Select(c => new BattleDeckCard(c.Definition.Id, c.Loadout.UpgradeLevel, c.Loadout.StartingTier, c.Loadout.Enchantment?.Id, c.Loadout.Gear.EquippedItemIds))],
                 RelicIds: [.. _resumedRun.Inventory.Relics.Select(r => r.Id)],
                 Mode: BattleModeKind.TacticalClash,
                 PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,

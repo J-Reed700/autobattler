@@ -69,7 +69,7 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
         }
 
         bool isApex = unit.Loadout.Stage.HasReachedApex();
-        string stars = new('★', unit.Loadout.Stage.Stars());
+        string stars = PromotionStageText.Stars(unit.Loadout.Stage);
         Color starColor = isApex ? AstralPalette.TierApexGold : AstralPalette.ForgeMoltenGold;
         float pillW = isApex ? 48.0f : 34.0f;
         var starRect = new Rect2(headPx + new Vector2(-pillW * 0.5f, -26.0f), new Vector2(pillW, 16.0f));

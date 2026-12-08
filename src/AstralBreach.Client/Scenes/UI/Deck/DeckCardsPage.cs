@@ -19,11 +19,11 @@ internal static class DeckCardsPage
 
         var grid = new GridContainer
         {
-            Columns = 4,
+            Columns = 5,
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
         };
-        grid.AddThemeConstantOverride("h_separation", 12);
-        grid.AddThemeConstantOverride("v_separation", 12);
+        grid.AddThemeConstantOverride("h_separation", 10);
+        grid.AddThemeConstantOverride("v_separation", 10);
         host.AddChild(grid);
 
         foreach (DeckCardTileModel tile in tiles)

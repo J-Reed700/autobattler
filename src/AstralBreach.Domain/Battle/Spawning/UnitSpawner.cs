@@ -1,4 +1,4 @@
-using AstralBreach.Domain.Battle.Deployment;
+using AstralBreach.Domain.Battle.Augments;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Triggers;
@@ -12,14 +12,14 @@ namespace AstralBreach.Domain.Battle.Spawning;
 
 /// <summary>
 /// Brings a unit into the battle: places it with the stats it enters with, puts its innate triggers and any doctrine
-/// triggers it bears into play, settles it on its side, and reports its arrival.
+/// triggers it bears into play, promotes it to the tier it arrives at, settles it on its side, and reports its arrival.
 /// </summary>
 internal sealed class UnitSpawner(
     BattleRoster roster,
     SectorSpawnScaling scaling,
     IBattleTriggers triggers,
-    Repositioning repositioning,
-    BattleSynergies synergies,
+    UnitSettling settling,
+    UnitPromotions promotions,
     BattleTimeline timeline,
     IDomainEventBus bus)
 {
@@ -32,12 +32,16 @@ internal sealed class UnitSpawner(
             return null;
         }
 
+        // The innate and doctrine triggers go in first, as they do for a unit promoted in battle, so that the unlocks a
+        // starting tier brings fire after them on the same event.
         foreach (TriggerDefinition carried in arrival.Definition.Kit.InnateTriggers.Concat(arrival.DoctrineTriggers))
         {
             triggers.Register(carried, unit.Id, arrival.Faction);
         }
 
-        Settle(unit);
+        PromoteToStartingTier(unit, arrival);
+
+        settling.Settle(unit);
         bus.Publish(new UnitDeployedEvent(timeline.CurrentTick, unit.Id, arrival.Definition.Id, arrival.Faction, arrival.Position));
         return unit;
     }
@@ -51,23 +55,26 @@ internal sealed class UnitSpawner(
         ?? throw new InvalidOperationException("Failed to place Player Commander.");
 
     /// <summary>
-    /// A player unit may be repositioned; an enemy takes the sector's starting shield; either joins its side's synergy
-    /// count.
+    /// Takes the unit up to the tier it arrives at, one promotion at a time, for an enemy and a deployed card alike,
+    /// without announcing a promotion. Each tier passed brings its unlock when the arrival carries them.
     /// </summary>
-    private void Settle(Unit unit)
+    private void PromoteToStartingTier(Unit unit, UnitArrival arrival)
     {
-        switch (unit.Faction)
+        if (!PromotionTiers.IsStartingTier(arrival.StartingTier))
         {
-            case Faction.Player:
-                repositioning.Track(unit);
-                break;
-            case Faction.Enemy:
-                unit.AddShield(scaling.EnemyStartingShield(unit));
-                break;
-            default:
-                throw new InvalidOperationException($"Unit {unit.Id.Value} fights for {unit.Faction}, neither the player nor the enemy.");
+            throw new ArgumentOutOfRangeException(
+                nameof(arrival),
+                arrival.StartingTier,
+                $"A unit's starting tier is {PromotionTiers.Base} to {PromotionTiers.Apex}.");
         }
 
-        synergies.Recount(unit.Faction);
+        for (int tier = PromotionTiers.Base; tier < arrival.StartingTier; tier++)
+        {
+            unit.Promote();
+            if (arrival.CarriesTierUnlocks)
+            {
+                promotions.FitUnlockOfCurrentTier(unit);
+            }
+        }
     }
 }

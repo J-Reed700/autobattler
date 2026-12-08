@@ -26,7 +26,7 @@ public sealed class DeployZoneTests
         UnitDefId bannerId = new("unit_net_enemy_banner");
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(new UnitDefinitionBuilder().Named(bannerId, "Net Enemy Banner").OfClass(UnitClass.Banner).Build())
-            .WithSpawns(new EnemySpawnSpec(bannerId, 4, 0))
+            .WithSpawns(new EnemySpawnSpec(bannerId, 4, 0, StartingTier: PromotionTiers.Base))
             .Build();
         Assert.NotNull(battle.Grid.GetOccupant(HexCoord.FromOffset(4, 0)));
 

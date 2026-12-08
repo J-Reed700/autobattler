@@ -2,7 +2,7 @@
   {
     "id": "vaelis_pulse_aegis",
     "name": "Aegis Resonance",
-    "description": "At the start of each Clash Pulse, grant Shield equal to 25% of Vaelis's Flux and 15 Mana to adjacent allies.",
+    "description": "At the start of each Clash Pulse, grant Shield equal to 20% of Vaelis's Flux and 10 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -26,7 +26,7 @@
             "amount": {
               "kind": "fluxScaled",
               "base": 0,
-              "fluxRatio": 0.25
+              "fluxRatio": 0.2
             }
           }
         ]
@@ -46,7 +46,7 @@
         "actions": [
           {
             "kind": "grantMana",
-            "mana": 15
+            "mana": 10
           }
         ]
       }

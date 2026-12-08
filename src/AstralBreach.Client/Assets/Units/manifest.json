@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-06T08:46:07.8438720Z",
+  "exportedAt": "2026-12-07T01:30:46.8597910Z",
   "unitCount": 197,
   "units": [
     {
       "unitId": "aegis_arc_dragoon",
       "spec": "u:aegis_arc_dragoon:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "234bace43ea27540525dbdcb1cb456873d11eaca8929046a3bfbea4705c33222",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_arc_dragoon_elite.png",
@@ -21,6 +22,7 @@
       "unitId": "aegis_bastion_cleric",
       "spec": "u:aegis_bastion_cleric:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "e57ac156af2ba3f6eed32d0f3ddf72b17bf14cdc3faf577c56a81587cbbf78cc",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_bastion_cleric_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_bastion_cleric_elite.png",
@@ -35,6 +37,7 @@
       "unitId": "aegis_bastion_relay",
       "spec": "u:aegis_bastion_relay:Idle:0",
       "hasOverride": false,
+      "contentHash": "e90e9b595ea41dd5e30e8fd732893dc8ef1d19ad6cb05f6c35e0b109295d0a93",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_bastion_relay_elite.png",
@@ -49,6 +52,7 @@
       "unitId": "aegis_bulwark",
       "spec": "u:aegis_bulwark:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "318afafe54732f78728acf031ac639523fb1df4ebc10afc1acfc51dace7a1b6d",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_elite.png",
@@ -63,6 +67,7 @@
       "unitId": "aegis_bulwark_bearer",
       "spec": "u:aegis_bulwark_bearer:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "fe680ee14096609d60162106d09d17187f55bf9799214deae3b65d1b9cdc6889",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_bulwark_bearer_elite.png",
@@ -77,6 +82,7 @@
       "unitId": "aegis_corruptor",
       "spec": "u:aegis_corruptor:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "51352258160c3359486bcc03b29051fe86f9074f286f5a2a176c97a8ee05fe9b",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_corruptor_elite.png",
@@ -91,6 +97,7 @@
       "unitId": "aegis_overdrive_spire",
       "spec": "u:aegis_overdrive_spire:Idle:0",
       "hasOverride": false,
+      "contentHash": "bbb88233524e46299e51ad5881d09b3ca6727d6459fd48ac3e788f2770d75a45",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_overdrive_spire_elite.png",
@@ -105,6 +112,7 @@
       "unitId": "aegis_paladin_mech",
       "spec": "u:aegis_paladin_mech:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c587d2be191c3b961d9e804d5cd11d6946eb3a385cbcc2e6850538e71cd71f1d",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_paladin_mech_elite.png",
@@ -119,6 +127,7 @@
       "unitId": "aegis_siege_mortar",
       "spec": "u:aegis_siege_mortar:Sword_Idle:0.3",
       "hasOverride": true,
+      "contentHash": "a16c3e19178bf62a563df3a517d3942558c6393d5a701d92a260bf10dc4c6beb",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_elite.png",
@@ -133,6 +142,7 @@
       "unitId": "aegis_solaris_colossus",
       "spec": "u:aegis_solaris_colossus:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "cde5ca174054c63e379323e37dc22d89f2ce95a9589562133789fe2a6a07994b",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_solaris_colossus_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_solaris_colossus_elite.png",
@@ -147,6 +157,7 @@
       "unitId": "aether_extractor",
       "spec": "u:aether_extractor:Idle:0",
       "hasOverride": false,
+      "contentHash": "c9a9167acba05cee9177d5dde270d70a7b1d4060a085203e9d6566a4340415d0",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aether_extractor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aether_extractor_elite.png",
@@ -161,6 +172,7 @@
       "unitId": "arc_conductor",
       "spec": "u:arc_conductor:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "3f9d1f37966860416f26ab6330fa20f80ba667ab49eba340cf9f919bec9e9f64",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/arc_conductor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/arc_conductor_elite.png",
@@ -175,6 +187,7 @@
       "unitId": "arc_sentinel",
       "spec": "u:arc_sentinel:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "3a6bd9f56780cc948819ea3501bab3905eb72672f1457ee304c5ed43613d0758",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/arc_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/arc_sentinel_elite.png",
@@ -189,6 +202,7 @@
       "unitId": "blight_spitter",
       "spec": "u:blight_spitter:Idle:0",
       "hasOverride": false,
+      "contentHash": "15d38ed9afde191cbebc8a62ea8e4ce86fe487867295318a155c352ee7d871da",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/blight_spitter_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/blight_spitter_elite.png",
@@ -203,6 +217,7 @@
       "unitId": "bone_drone",
       "spec": "u:bone_drone:Idle:0:-28",
       "hasOverride": false,
+      "contentHash": "c8904378c924e91835eb50fdedd2331ef0dd87c8549327b0ac2fda5bac0c0de7",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/bone_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/bone_drone_elite.png",
@@ -217,6 +232,7 @@
       "unitId": "boss_apex_leviathan",
       "spec": "u:boss_apex_leviathan:Idle:0",
       "hasOverride": false,
+      "contentHash": "62bab39b8070881da2a77aeb891424a6da51df76dedf9d23b21c715cf64a9b81",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_apex_leviathan_elite.png",
@@ -231,6 +247,7 @@
       "unitId": "boss_charybdis",
       "spec": "u:boss_charybdis:Idle:0",
       "hasOverride": false,
+      "contentHash": "fa2850ef5e8331d69a875a6d0293bafb8b3352851e2d1dcbafd9d85b4be89e2a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_charybdis_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_charybdis_elite.png",
@@ -245,6 +262,7 @@
       "unitId": "boss_chitin_brood_queen",
       "spec": "u:boss_chitin_brood_queen:Idle:0",
       "hasOverride": false,
+      "contentHash": "6e23f435c778b1c82f99475af2fb5008e63ceae9b570eb960ae13d9f1dba9882",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_chitin_brood_queen_elite.png",
@@ -259,6 +277,7 @@
       "unitId": "boss_eclipse_archon",
       "spec": "u:boss_eclipse_archon:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "b15b0c008a3a7ad63182c84a601f8cb561cea4626ea24d58471fd58d2ceb90d0",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_eclipse_archon_elite.png",
@@ -273,6 +292,7 @@
       "unitId": "boss_kinetic_dreadnought",
       "spec": "u:boss_kinetic_dreadnought:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "d055980be15bc673794d40721be07b8f777f144b7d8ae379d4164648a814c12f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_kinetic_dreadnought_elite.png",
@@ -287,6 +307,7 @@
       "unitId": "boss_malakor",
       "spec": "u:boss_malakor:Idle:0",
       "hasOverride": false,
+      "contentHash": "3d3487560e0986168376a97353b75b9eb188674812405fefed945f136bd04386",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_malakor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_malakor_elite.png",
@@ -301,6 +322,7 @@
       "unitId": "boss_scrapyard_sovereign",
       "spec": "u:boss_scrapyard_sovereign:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "0e790f2949fdc407c8cfeca88528b3ae1e3f8bff848019e2a8f3933a5a6707cf",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_scrapyard_sovereign_elite.png",
@@ -315,6 +337,7 @@
       "unitId": "boss_sol_maw",
       "spec": "u:boss_sol_maw:Idle:0",
       "hasOverride": false,
+      "contentHash": "fb7042a8b6a451764c82c828bfc52e7017b23e80dbdd5bfa3f55f228c61805c9",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_sol_maw_elite.png",
@@ -329,6 +352,7 @@
       "unitId": "boss_void_harvester",
       "spec": "u:boss_void_harvester:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "90008b5307033438595d6d019435e64432f373454593cde2dc10c2276a84e638",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/boss_void_harvester_elite.png",
@@ -343,6 +367,7 @@
       "unitId": "breach_trooper",
       "spec": "u:breach_trooper:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "5eb43cc6410c342126c067c5538e0639872e9c751b46b648fc7ee8e102e22136",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/breach_trooper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/breach_trooper_elite.png",
@@ -357,6 +382,7 @@
       "unitId": "chitin_reaver",
       "spec": "u:chitin_reaver:Idle:0:-22",
       "hasOverride": false,
+      "contentHash": "3059e55aff349e8a94938858afbce7d9c20ccaef7ea3a1dbd0928fe7696c1158",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chitin_reaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chitin_reaver_elite.png",
@@ -368,23 +394,10 @@
       }
     },
     {
-      "unitId": "chronos4_temporal_archon",
-      "spec": "u:chronos4_temporal_archon:Idle_Loop:0.3",
-      "hasOverride": false,
-      "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_champion.png",
-        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_standard.png",
-        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_elite.png",
-        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_strip.png"
-      }
-    },
-    {
       "unitId": "chrono_aeon_sentinel",
       "spec": "u:chrono_aeon_sentinel:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "6a5e5bded98f132585a21cf7e696fd8fbada1cac898b54f408bb0824c43b1662",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_aeon_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_aeon_sentinel_elite.png",
@@ -399,6 +412,7 @@
       "unitId": "chrono_chronarch_weaver",
       "spec": "u:chrono_chronarch_weaver:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "4302ed3187a29d43644cd06fe135e2427221184fb0d02882aa9325c1d51aa827",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_chronarch_weaver_elite.png",
@@ -413,6 +427,7 @@
       "unitId": "chrono_dilation_spire",
       "spec": "u:chrono_dilation_spire:Idle:0",
       "hasOverride": false,
+      "contentHash": "1416cc28d7cb9762ffccb8081878cd33e8c7d66f210a6536d3f11eab57ec3903",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_dilation_spire_elite.png",
@@ -427,6 +442,7 @@
       "unitId": "chrono_lancer",
       "spec": "u:chrono_lancer:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "49641842369aee549d6fcd88afc35a8883ea94e951357d31964e187e89592d09",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_lancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_lancer_elite.png",
@@ -441,6 +457,7 @@
       "unitId": "chrono_paradox_blade",
       "spec": "u:chrono_paradox_blade:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "23497d3988966bc8cfd2b7ad014d67b4db2ed125ed870fb09bfd68c512d03984",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_paradox_blade_elite.png",
@@ -455,6 +472,7 @@
       "unitId": "chrono_rift_warden",
       "spec": "u:chrono_rift_warden:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "6c25848f66c5011d914e8cebcb86a1a1e8921ba770e1bc1ee71efb343cb01dfa",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_rift_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_rift_warden_elite.png",
@@ -469,6 +487,7 @@
       "unitId": "chrono_rift_weaver",
       "spec": "u:chrono_rift_weaver:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "324ca470b45694b361596b5c62753208a801ece427954ab8fc89e52b21b665f5",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_rift_weaver_elite.png",
@@ -483,6 +502,7 @@
       "unitId": "chrono_sniper",
       "spec": "u:chrono_sniper:Sword_Idle:0.3",
       "hasOverride": true,
+      "contentHash": "e6df0056750775a87bc2ee775bb7c879d2f5368e4f36c41f3056e6e54e1d6c17",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_sniper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_sniper_elite.png",
@@ -497,6 +517,7 @@
       "unitId": "chrono_sovereign_valkyrie",
       "spec": "u:chrono_sovereign_valkyrie:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c9a677ceca0320202c342f4a2a9573a468b76866c6e1b6fdf5abd72a36e222a9",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_sovereign_valkyrie_elite.png",
@@ -511,6 +532,7 @@
       "unitId": "chrono_vanguard",
       "spec": "u:chrono_vanguard:Sword_Attack:0.08",
       "hasOverride": false,
+      "contentHash": "35f7264dec350cf7efe4c09299996f0411528d6085e766c815546ad65299dfab",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_vanguard_elite.png",
@@ -525,6 +547,7 @@
       "unitId": "chrono_warden",
       "spec": "u:chrono_warden:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "421455638327cd4b19415c61d56dee3e35bef9aba37cca39ef828276f0f876eb",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_warden_elite.png",
@@ -536,9 +559,25 @@
       }
     },
     {
+      "unitId": "chronos4_temporal_archon",
+      "spec": "u:chronos4_temporal_archon:Idle_Loop:0.3",
+      "hasOverride": false,
+      "contentHash": "f7a167db38b482b266039d7f436d1b38890caeda7322941d28fccc4c53353703",
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/chronos4_temporal_archon_strip.png"
+      }
+    },
+    {
       "unitId": "commander_ossuary",
       "spec": "u:commander_ossuary:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "a738fe93aa40e24edc06150526b4ca6c250446b4f97e2a09d9a961800d64d056",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_ossuary_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_ossuary_elite.png",
@@ -553,6 +592,7 @@
       "unitId": "commander_selene",
       "spec": "u:commander_selene:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "f08bef73b5ab54e065ab6f78818b0ff847a694c8a07d157bca8b8122a6a1a002",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_selene_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_selene_elite.png",
@@ -567,6 +607,7 @@
       "unitId": "commander_solarius",
       "spec": "u:commander_solarius:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "3162f7e646d0421e18e501352e45e80c7009182eb6afb92ca88a5a169fe7bf3c",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_solarius_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_solarius_elite.png",
@@ -581,6 +622,7 @@
       "unitId": "commander_vaelis",
       "spec": "u:commander_vaelis:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "3f081b49d15b7d7118b72b313d6759cfb876a1bfdd208a51166857d5028d1597",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_vaelis_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_vaelis_elite.png",
@@ -595,6 +637,7 @@
       "unitId": "commander_varek",
       "spec": "u:commander_varek:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "a47f9c8f15b98a0e8629a4130eab1e05ae284832e45a8f9aca651bc309c94934",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_varek_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_varek_elite.png",
@@ -609,6 +652,7 @@
       "unitId": "commander_vexia",
       "spec": "u:commander_vexia:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "7c06cd6f02d317134a3aae82cebb7b32514ef9f5e892943edce7602662790477",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_vexia_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_vexia_elite.png",
@@ -623,6 +667,7 @@
       "unitId": "eclipse_aphelion_archon",
       "spec": "u:eclipse_aphelion_archon:Idle_Loop:0.3",
       "hasOverride": true,
+      "contentHash": "6ce83935c83cbba9feef68231d70136dd29cfc36d63efe7b3a9f85626d28388f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_elite.png",
@@ -637,6 +682,7 @@
       "unitId": "eclipse_astral_oracle",
       "spec": "u:eclipse_astral_oracle:Idle_Loop:0.3",
       "hasOverride": true,
+      "contentHash": "b3ce4514912e9b9692eb273fafc776205f1f8ad18d7017fc3a389950cd441c03",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_elite.png",
@@ -651,6 +697,7 @@
       "unitId": "eclipse_celestial_seraph",
       "spec": "u:eclipse_celestial_seraph:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "172c800138acde78713de605394adb30636a66dedf5c47d3f2ee66ea84ad24d4",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_celestial_seraph_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_celestial_seraph_elite.png",
@@ -665,6 +712,7 @@
       "unitId": "eclipse_dawn_templar",
       "spec": "u:eclipse_dawn_templar:Sword_Idle:0.3",
       "hasOverride": true,
+      "contentHash": "4799c391b2188d26e8cead620fd6ad25f37202b247b36410221862ce6d222cdf",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_elite.png",
@@ -679,6 +727,7 @@
       "unitId": "eclipse_ember_chantress",
       "spec": "u:eclipse_ember_chantress:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "4945bced687a63888bfd868d0d4006e007cd179bcf73488a700f788710fa66dc",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_ember_chantress_elite.png",
@@ -693,6 +742,7 @@
       "unitId": "eclipse_helios_prism",
       "spec": "u:eclipse_helios_prism:Idle:0",
       "hasOverride": false,
+      "contentHash": "dc36d6c7d734f9575aa83968191822b43612521f0ca5ca5f55ac232f6840ab8a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_helios_prism_elite.png",
@@ -707,6 +757,7 @@
       "unitId": "eclipse_lunar_obelisk",
       "spec": "u:eclipse_lunar_obelisk:Idle:0",
       "hasOverride": false,
+      "contentHash": "36881ff7ccf9a6bfe55fdd2fa395e6fcc7b38b26f2d03c0c4cbd56b4c43f7685",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_lunar_obelisk_elite.png",
@@ -721,6 +772,7 @@
       "unitId": "eclipse_moon_sentinel",
       "spec": "u:eclipse_moon_sentinel:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "47058fd326489686be057b117ffe1d550727ef28d22d42f9cc42297a8e336be4",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_moon_sentinel_elite.png",
@@ -735,6 +787,7 @@
       "unitId": "eclipse_penumbra_lancer",
       "spec": "u:eclipse_penumbra_lancer:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "e2504820c2a50ad2b2cefbfcb4ccf1bd904009db73a4dc86cd9c71cc6787d789",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_lancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_lancer_elite.png",
@@ -749,6 +802,7 @@
       "unitId": "eclipse_penumbra_stalker",
       "spec": "u:eclipse_penumbra_stalker:Idle:0.2:-28",
       "hasOverride": false,
+      "contentHash": "311f7248ebee96d21bde79164e99fdb3ab56ba66caa5a13aa01f4700e2abf9ae",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_penumbra_stalker_elite.png",
@@ -763,6 +817,7 @@
       "unitId": "eclipse_pyromancer",
       "spec": "u:eclipse_pyromancer:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "d7d8f70dfe65d667f3d50931d2097d58318663cf5bb78514e4087f5d77115f8e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_elite.png",
@@ -777,6 +832,7 @@
       "unitId": "eclipse_star_moth",
       "spec": "u:eclipse_star_moth:Idle:0",
       "hasOverride": false,
+      "contentHash": "16b2dd3aceb5750743ca3d7bf7efc128b25b7e4bacfc209a9502c248ed13da8e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_star_moth_elite.png",
@@ -791,6 +847,7 @@
       "unitId": "eclipse_sun_acolyte",
       "spec": "u:eclipse_sun_acolyte:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "5377e7b345c7055fbc5539e8a87961eadcedad86fffdab7733922e2aa94631f7",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_sun_acolyte_elite.png",
@@ -805,6 +862,7 @@
       "unitId": "eclipse_twin_moon_totem",
       "spec": "u:eclipse_twin_moon_totem:Idle:0",
       "hasOverride": false,
+      "contentHash": "97e2b8bc8bbf783b24995e7dfae92cf068cac5059723f56607b42df2deb148c6",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_twin_moon_totem_elite.png",
@@ -819,6 +877,7 @@
       "unitId": "enemy_aegis_bastion_knight",
       "spec": "u:enemy_aegis_bastion_knight:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "0bcc56cae5b7d65cad7dd7f2552a0a92071bb08a9a263bc46b0c3018887b86f8",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_aegis_bastion_knight_elite.png",
@@ -833,6 +892,7 @@
       "unitId": "enemy_blight_acolyte",
       "spec": "u:enemy_blight_acolyte:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "dd2e802ca11ab91130400a649e33140cc29d8f47bd6834f42691fa72113e79d7",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_acolyte_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_acolyte_elite.png",
@@ -847,6 +907,7 @@
       "unitId": "enemy_blight_archon",
       "spec": "u:enemy_blight_archon:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "bbcf0b08ebeab1f8bdccc0136df3ffd402087ee42e7d5a8910ec0097ce07cceb",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_archon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_archon_elite.png",
@@ -861,6 +922,7 @@
       "unitId": "enemy_blight_censor",
       "spec": "u:enemy_blight_censor:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c67fd64a4ebff81ea5b7186309db5982c201679bc04c5d44e4dfafb5245709c8",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_censor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_censor_elite.png",
@@ -875,6 +937,7 @@
       "unitId": "enemy_blight_harbinger",
       "spec": "u:enemy_blight_harbinger:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "265bb1054a82df540b8e36dd532a1f3de46ea2179942c75dd7faaeb0db03fbf5",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_harbinger_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_harbinger_elite.png",
@@ -889,6 +952,7 @@
       "unitId": "enemy_blight_hive_totem",
       "spec": "u:enemy_blight_hive_totem:Idle:0",
       "hasOverride": false,
+      "contentHash": "c42da311fd8acf9ef5c905072230ed35e8c44508a7ed6c09e3bc03fc56ce97e1",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_hive_totem_elite.png",
@@ -903,6 +967,7 @@
       "unitId": "enemy_blight_spitter",
       "spec": "u:enemy_blight_spitter:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "3f8c6c5779d81c928f7f1460d6418478374f4e78a8b2e86c07c28343be8e1c6e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_spitter_elite.png",
@@ -917,6 +982,7 @@
       "unitId": "enemy_blight_stalker",
       "spec": "u:enemy_blight_stalker:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c54779d956c001ec15f63e75e33a793a5b73aace7822f1480079367af1cf292a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_blight_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_blight_stalker_elite.png",
@@ -931,6 +997,7 @@
       "unitId": "enemy_brood_conduit",
       "spec": "u:enemy_brood_conduit:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "e306a30a4d997d589ff771161c7f2a0c28ea8169d85bdb67ed5521c3c92114a9",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_brood_conduit_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_brood_conduit_elite.png",
@@ -945,6 +1012,7 @@
       "unitId": "enemy_brood_mantis",
       "spec": "u:enemy_brood_mantis:Idle:0:-22",
       "hasOverride": false,
+      "contentHash": "00b73e4e26a39509a0d462d9b589a6941b73c1efd2e74d89befa44f7a1e377c7",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_brood_mantis_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_brood_mantis_elite.png",
@@ -959,6 +1027,7 @@
       "unitId": "enemy_brood_matron",
       "spec": "u:enemy_brood_matron:Idle:0",
       "hasOverride": false,
+      "contentHash": "7c0b7ce58ade0e95256958970615c150e4d0c253454e7c1d1749ca218675b546",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_brood_matron_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_brood_matron_elite.png",
@@ -973,6 +1042,7 @@
       "unitId": "enemy_brood_overmind",
       "spec": "u:enemy_brood_overmind:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "9065a0a486f4bdd6cc1ebaaae7a0c5a56fecca75bda89b5f520068efb1201543",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_brood_overmind_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_brood_overmind_elite.png",
@@ -987,6 +1057,7 @@
       "unitId": "enemy_brood_spark",
       "spec": "u:enemy_brood_spark:Idle:0",
       "hasOverride": false,
+      "contentHash": "31ca83ce7148fb611995ac74a5e2b0a5e02c2ea91a1e7549e3f7b91ed2d71f28",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_brood_spark_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_brood_spark_elite.png",
@@ -1001,6 +1072,7 @@
       "unitId": "enemy_chitin_scuttler",
       "spec": "u:enemy_chitin_scuttler:Idle:0",
       "hasOverride": false,
+      "contentHash": "d11e7d0a00baade6384825fd3ed6caf5787943fb45ed952894ba52550f8be80a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chitin_scuttler_elite.png",
@@ -1015,6 +1087,7 @@
       "unitId": "enemy_chrono_slip_stalker",
       "spec": "u:enemy_chrono_slip_stalker:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "50a64b3f608cd91b1bb41aa2705217225a869f53dfcc36b5b99b03ddae24754a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_slip_stalker_elite.png",
@@ -1029,6 +1102,7 @@
       "unitId": "enemy_chrono_stasis_weaver",
       "spec": "u:enemy_chrono_stasis_weaver:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "d7d3010817df25782ce6ef9b4c0efdcb0fb49e41eff0eedcd662d8ba345b758e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_stasis_weaver_elite.png",
@@ -1043,6 +1117,7 @@
       "unitId": "enemy_chrono_temporal_acolyte",
       "spec": "u:enemy_chrono_temporal_acolyte:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "e8348c118c76c801e62598f8d7d649e86d6af9d0fd7d5b7ca3779d61f0128600",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_chrono_temporal_acolyte_elite.png",
@@ -1057,6 +1132,7 @@
       "unitId": "enemy_eclipse_dawn_oracle",
       "spec": "u:enemy_eclipse_dawn_oracle:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "de6bda52fe969c734147f900b20656aa805c545216673d3bc2d03c779cef43c2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_dawn_oracle_elite.png",
@@ -1071,6 +1147,7 @@
       "unitId": "enemy_eclipse_penumbra_sentinel",
       "spec": "u:enemy_eclipse_penumbra_sentinel:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "440d2bdaff9aae162edbd945fc4fcb694d55bf08d59330db702f86bc88313557",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_eclipse_penumbra_sentinel_elite.png",
@@ -1085,6 +1162,7 @@
       "unitId": "enemy_forge_tesla_pylon",
       "spec": "u:enemy_forge_tesla_pylon:Idle:0",
       "hasOverride": false,
+      "contentHash": "b364a7a462403ed4463636643cf8734550d8613b0a76ece52578029bcd9051bf",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_forge_tesla_pylon_elite.png",
@@ -1099,6 +1177,7 @@
       "unitId": "enemy_hardlight_arc_sentinel",
       "spec": "u:enemy_hardlight_arc_sentinel:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "f4d1014c7cd52c81a75d28330764a9ebe1be8a924ab6167528a8875576ca268c",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_hardlight_arc_sentinel_elite.png",
@@ -1113,6 +1192,7 @@
       "unitId": "enemy_horizon_gravity_obelisk",
       "spec": "u:enemy_horizon_gravity_obelisk:Idle:0",
       "hasOverride": false,
+      "contentHash": "442318f1e48bd497e729716b15ac211a259b4bf8bb1a653bcc48496e2ff3d8c2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_gravity_obelisk_elite.png",
@@ -1127,6 +1207,7 @@
       "unitId": "enemy_horizon_rift_weaver",
       "spec": "u:enemy_horizon_rift_weaver:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "82b9e619a0241c13709afa2fd016b0c0c527eb0916081094e731aaa3487bfdf2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_rift_weaver_elite.png",
@@ -1141,6 +1222,7 @@
       "unitId": "enemy_horizon_void_wisp",
       "spec": "u:enemy_horizon_void_wisp:Idle:0",
       "hasOverride": false,
+      "contentHash": "107e6dde786904f03433db8d189e46660d3fc4fad034e40d7c20094621975e70",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_horizon_void_wisp_elite.png",
@@ -1155,6 +1237,7 @@
       "unitId": "enemy_ironclad_bulwark",
       "spec": "u:enemy_ironclad_bulwark:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "fa6f5c362222e5eee7cf9573258726086d472b2f8ca496ad15ae35f10ba13200",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_bulwark_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_bulwark_elite.png",
@@ -1169,6 +1252,7 @@
       "unitId": "enemy_ironclad_centurion",
       "spec": "u:enemy_ironclad_centurion:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "b5ad3de1aa24f4c239555a0f85cb2d252be30e4497aedad656edac556ed500d5",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_centurion_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_centurion_elite.png",
@@ -1183,6 +1267,7 @@
       "unitId": "enemy_ironclad_mortar",
       "spec": "u:enemy_ironclad_mortar:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "bfcf2ba32d025fc604bd34a3fe766285e5ba9edb20b47163406676c01f6ea414",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_mortar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_mortar_elite.png",
@@ -1197,6 +1282,7 @@
       "unitId": "enemy_ironclad_ram",
       "spec": "u:enemy_ironclad_ram:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "3ecc9bfab1175f2621ce3287853c2776494f0b140a1b923198def1b962035a65",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_ram_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_ram_elite.png",
@@ -1211,6 +1297,7 @@
       "unitId": "enemy_ironclad_welder",
       "spec": "u:enemy_ironclad_welder:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "63593f3f0a8d0462beea4be0e1525aa322cf4c72880b6b7f9ab5fc8bfbc407a2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_welder_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_ironclad_welder_elite.png",
@@ -1225,6 +1312,7 @@
       "unitId": "enemy_kinetic_breacher",
       "spec": "u:enemy_kinetic_breacher:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "e96e28510d21ed518bc8c8ba15c1820b56bbd529945b6ca0ac3d4de8cdc14d1a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_breacher_elite.png",
@@ -1239,6 +1327,7 @@
       "unitId": "enemy_kinetic_mortar",
       "spec": "u:enemy_kinetic_mortar:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "04ff0d95fcd08a89de8b2682badcc0cdb639a837b3ff71b6dc1ddfac8ec04ee9",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_mortar_elite.png",
@@ -1253,6 +1342,7 @@
       "unitId": "enemy_kinetic_railgun_sniper",
       "spec": "u:enemy_kinetic_railgun_sniper:Pistol_Aim_Neutral:0.3",
       "hasOverride": false,
+      "contentHash": "69af24676146ecef79f48fcdd54a6333e2aaa4d7e4dee12a80fc34903d30a050",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_kinetic_railgun_sniper_elite.png",
@@ -1267,6 +1357,7 @@
       "unitId": "enemy_null_inquisitor",
       "spec": "u:enemy_null_inquisitor:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "8f3246d707e0a68bee9ea61373e1b50c0d05f9e87c236069c44402da4a4ea7be",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_null_inquisitor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_null_inquisitor_elite.png",
@@ -1281,6 +1372,7 @@
       "unitId": "enemy_null_reaver",
       "spec": "u:enemy_null_reaver:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "1a4e4dafbf764b80e55f16a2e1d504f0f417a0631738e328ca7c46e66349ff73",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_null_reaver_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_null_reaver_elite.png",
@@ -1295,6 +1387,7 @@
       "unitId": "enemy_null_siphon",
       "spec": "u:enemy_null_siphon:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "1024cf36e24a349ca3f5c93c405debebca6ef1d32b0ae070cd492c685c452a6f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_null_siphon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_null_siphon_elite.png",
@@ -1309,6 +1402,7 @@
       "unitId": "enemy_null_warden",
       "spec": "u:enemy_null_warden:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "0628525d84984f0f9f57c6d388dc5f896ff80aeb0013bbe346a98d3e8c657282",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_null_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_null_warden_elite.png",
@@ -1323,6 +1417,7 @@
       "unitId": "enemy_null_zealot",
       "spec": "u:enemy_null_zealot:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "ef813b8d397c78b9b80ff8605874b9c152f8b300c2ed949cb9df2d76c117f114",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_null_zealot_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_null_zealot_elite.png",
@@ -1337,6 +1432,7 @@
       "unitId": "enemy_plague_reaper",
       "spec": "u:enemy_plague_reaper:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "6a5afa8af8eb7757cc6db82904e18ef4a62280b45518e46623969e4300cf4b82",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_plague_reaper_elite.png",
@@ -1351,6 +1447,7 @@
       "unitId": "enemy_rift_phantom",
       "spec": "u:enemy_rift_phantom:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "e915f6f1007c9ddf3673e7977ad4717bdde97980abd0529ffb11e0cbe6325cb7",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_rift_phantom_elite.png",
@@ -1365,6 +1462,7 @@
       "unitId": "enemy_rift_ravager",
       "spec": "u:enemy_rift_ravager:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "b05d46d4cd37ff8f87836612f4f56114c0da917f37841f5cdcad6de684904d60",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_rift_ravager_elite.png",
@@ -1379,6 +1477,7 @@
       "unitId": "enemy_scrap_golem",
       "spec": "u:enemy_scrap_golem:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c891de59c3f00580dbfff7c7d55e69e2ab997278ebc157f7043eae620e777281",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_golem_elite.png",
@@ -1393,6 +1492,7 @@
       "unitId": "enemy_scrap_mender_drone",
       "spec": "u:enemy_scrap_mender_drone:Idle:0",
       "hasOverride": false,
+      "contentHash": "8e993242eb4f33e1241d88d6b80c004c27a598736c2e9ce6a7c54a5de401c3db",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_mender_drone_elite.png",
@@ -1407,6 +1507,7 @@
       "unitId": "enemy_scrap_turret",
       "spec": "u:enemy_scrap_turret:Idle:0",
       "hasOverride": false,
+      "contentHash": "e4621a373e669ddf339a33bddbfb7c368076fae5b9f3a8f89b0b00bd0da60140",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_scrap_turret_elite.png",
@@ -1421,6 +1522,7 @@
       "unitId": "enemy_singularity_bulwark",
       "spec": "u:enemy_singularity_bulwark:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "7a8c933e63c1b2ab0fc214cee53d7162180dee86b8febd709b47a51c21a538d2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_singularity_bulwark_elite.png",
@@ -1435,6 +1537,7 @@
       "unitId": "enemy_slag_casting_furnace",
       "spec": "u:enemy_slag_casting_furnace:Idle:0",
       "hasOverride": false,
+      "contentHash": "52d9295b6f62065af6d679db754ce651a2b3b83557881f78c7cd85dbf7c6344e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_slag_casting_furnace_elite.png",
@@ -1449,6 +1552,7 @@
       "unitId": "enemy_slag_cinder_drone",
       "spec": "u:enemy_slag_cinder_drone:Idle:0",
       "hasOverride": false,
+      "contentHash": "71f80e6ea0d8f8fd063d9f065593b32648f115d774f26aa28f4a8b0f9685cafe",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_slag_cinder_drone_elite.png",
@@ -1463,6 +1567,7 @@
       "unitId": "enemy_starforged_praetorian",
       "spec": "u:enemy_starforged_praetorian:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "8a77619ec8c309d393ef3a7d109d3cadc47be31e8e3a86cd60bb6f827782cbc9",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_starforged_praetorian_elite.png",
@@ -1477,6 +1582,7 @@
       "unitId": "enemy_swarm_mite",
       "spec": "u:enemy_swarm_mite:Idle:0",
       "hasOverride": false,
+      "contentHash": "0b01e3824d7239d2aeb7c320ae38bfc156297971e693e073bc1f5fb5282e717b",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_swarm_mite_elite.png",
@@ -1491,6 +1597,7 @@
       "unitId": "enemy_vector_blinker",
       "spec": "u:enemy_vector_blinker:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "98cb87afc06608186209c5e7887159574e23222f3306e4097c0590c3e74767d6",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_vector_blinker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_vector_blinker_elite.png",
@@ -1505,6 +1612,7 @@
       "unitId": "enemy_vector_executioner",
       "spec": "u:enemy_vector_executioner:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "f8372d880e26f3dfe032eb4c39acc1cb3548fd2844637d968dde57dba610f94c",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_vector_executioner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_vector_executioner_elite.png",
@@ -1519,6 +1627,7 @@
       "unitId": "enemy_vector_lancer",
       "spec": "u:enemy_vector_lancer:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "1b8ca001a2d23449adfab4b410337fbb0ac192befae1deffe043c3d3844ce662",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_vector_lancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_vector_lancer_elite.png",
@@ -1533,6 +1642,7 @@
       "unitId": "enemy_vector_skirmisher",
       "spec": "u:enemy_vector_skirmisher:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "ad1c39586eced3c8203c1cf10d703bde4146ea9506e2d4dc8079c0be17349221",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_vector_skirmisher_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_vector_skirmisher_elite.png",
@@ -1547,6 +1657,7 @@
       "unitId": "enemy_vector_sniper",
       "spec": "u:enemy_vector_sniper:Pistol_Aim_Neutral:0.3",
       "hasOverride": false,
+      "contentHash": "1e4efae4283ffa4321b497438c7efc299c48d7615f5a6d940e59c653ba980eb1",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/enemy_vector_sniper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/enemy_vector_sniper_elite.png",
@@ -1561,6 +1672,7 @@
       "unitId": "flux_battery",
       "spec": "u:flux_battery:Idle:0",
       "hasOverride": false,
+      "contentHash": "843a8ca046bedc16256e166c4274c59a9bc890ed28339734d1bd22ae736f628a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/flux_battery_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/flux_battery_elite.png",
@@ -1575,6 +1687,7 @@
       "unitId": "flux_siphon",
       "spec": "u:flux_siphon:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "1265dd828062dbe73ed8037fe8c7763536778afe407d5d7c18f4ab6fe12c8f60",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/flux_siphon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/flux_siphon_elite.png",
@@ -1589,6 +1702,7 @@
       "unitId": "forge_anvil_foundry_banner",
       "spec": "u:forge_anvil_foundry_banner:Idle:0",
       "hasOverride": false,
+      "contentHash": "4db2addfc24f92778c5c05101c681362ca0682a964f7e3bca23172f0a8e56d14",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_anvil_foundry_banner_elite.png",
@@ -1603,6 +1717,7 @@
       "unitId": "forge_anvil_smith",
       "spec": "u:forge_anvil_smith:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "f841ee0d818c7dd89f5b9a20a60dcbf56c2a5130d5604b1b3783cf0bd817db74",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_anvil_smith_elite.png",
@@ -1617,6 +1732,7 @@
       "unitId": "forge_bastion_knight",
       "spec": "u:forge_bastion_knight:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "29629c7c1e8f7e26c3bcc27d893d4792538800ea36b692873fded4896b376ea8",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_bastion_knight_elite.png",
@@ -1631,6 +1747,7 @@
       "unitId": "forge_cinder_artificer",
       "spec": "u:forge_cinder_artificer:Pistol_Aim_Neutral:0.3",
       "hasOverride": false,
+      "contentHash": "78f81e178080e11b80e1542577695c945dd06a79b0fbd07fc192a9bd5af8b7bb",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_cinder_artificer_elite.png",
@@ -1645,6 +1762,7 @@
       "unitId": "forge_colossus",
       "spec": "u:forge_colossus:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c34992239992e1c8985e46354664206fb22705bd841efa5c125c16573d724a8e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_colossus_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_colossus_elite.png",
@@ -1659,6 +1777,7 @@
       "unitId": "forge_colossus_construct",
       "spec": "u:forge_colossus_construct:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "824db7a76c4a01172946ab8476367adbbb81b5444ca0b90ade2bf555ec87548a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_colossus_construct_elite.png",
@@ -1673,6 +1792,7 @@
       "unitId": "forge_crucible_engineer",
       "spec": "u:forge_crucible_engineer:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "4543646d96c263f3771bfea5ab05bdc5967621da58abe5dd20778bf23a381231",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_crucible_engineer_elite.png",
@@ -1687,6 +1807,7 @@
       "unitId": "forge_ember_drone",
       "spec": "u:forge_ember_drone:Idle:0",
       "hasOverride": false,
+      "contentHash": "793af2f89bf38fd675ffc31d9f6da3ce33266ba8c1135a87e635c7b9a344d832",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_ember_drone_elite.png",
@@ -1701,6 +1822,7 @@
       "unitId": "forge_hyperion_dreadnought",
       "spec": "u:forge_hyperion_dreadnought:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "d1fa4dfe0386d5e7c80788398dfe5fad4d7510318585907f0183845b8df2a492",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_hyperion_dreadnought_elite.png",
@@ -1715,6 +1837,7 @@
       "unitId": "forge_slag_artificer",
       "spec": "u:forge_slag_artificer:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "cbb4daa3e372190f8ee2e67b9e57548fbbbf5bb1577c94c3446b8a73e2e3d09f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_slag_artificer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_slag_artificer_elite.png",
@@ -1729,6 +1852,7 @@
       "unitId": "forge_solar_titan",
       "spec": "u:forge_solar_titan:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "35c224c905d8e888ddd6b32a58f71716f355c6589cc9beabe3d296bfb903c790",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_solar_titan_elite.png",
@@ -1740,9 +1864,25 @@
       }
     },
     {
+      "unitId": "forge_star_cannon",
+      "spec": "u:forge_star_cannon:Idle:0:-22",
+      "hasOverride": false,
+      "contentHash": "7bf00b3a982eae6945ba8fe4e64d530d6b01ca983f4d9f466239ebdcd27a29e8",
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_strip.png"
+      }
+    },
+    {
       "unitId": "forge_starfire_behemoth",
       "spec": "u:forge_starfire_behemoth:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "3d69ad7411d9e6d13be61aebd04e4b37568beb64d9e32b707100a295b9a3016b",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_starfire_behemoth_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_starfire_behemoth_elite.png",
@@ -1757,6 +1897,7 @@
       "unitId": "forge_starlight_beacon",
       "spec": "u:forge_starlight_beacon:Idle:0",
       "hasOverride": false,
+      "contentHash": "f934140879dca34d27e3ddb6e3f5ed3bc522f2e6fcc10cc097fc7169eb328ac7",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_starlight_beacon_elite.png",
@@ -1768,23 +1909,10 @@
       }
     },
     {
-      "unitId": "forge_star_cannon",
-      "spec": "u:forge_star_cannon:Idle:0:-22",
-      "hasOverride": false,
-      "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_champion.png",
-        "cutout_standard": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_standard.png",
-        "cutout_elite": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_elite.png",
-        "cutout_champion": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_cutout_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/forge_star_cannon_strip.png"
-      }
-    },
-    {
       "unitId": "forge_sunblade_duelist",
       "spec": "u:forge_sunblade_duelist:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "7606740143f1bcf7a619e59a347136a875339dd9cd6635c034fba3dcea24ab7d",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_sunblade_duelist_elite.png",
@@ -1799,6 +1927,7 @@
       "unitId": "forge_world_anvil",
       "spec": "u:forge_world_anvil:Idle:0",
       "hasOverride": false,
+      "contentHash": "f600f326da33c1aa2489e9fc4aad13a9338b5f829e6fb460f5f32584105631d6",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/forge_world_anvil_elite.png",
@@ -1813,6 +1942,7 @@
       "unitId": "hardlight_pylon",
       "spec": "u:hardlight_pylon:Idle:0",
       "hasOverride": false,
+      "contentHash": "0c91480c7654fc1feb21a7ea9eb4712034577557f4aab1cbc6dd9feac802abb0",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/hardlight_pylon_elite.png",
@@ -1827,6 +1957,7 @@
       "unitId": "horizon_wraith",
       "spec": "u:horizon_wraith:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "9ded50ddf2ee70ac811239f9b3deab8f446292d1936ae2349d80036e5c8392ee",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/horizon_wraith_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/horizon_wraith_elite.png",
@@ -1841,6 +1972,7 @@
       "unitId": "kinetic_apex_valkyrie",
       "spec": "u:kinetic_apex_valkyrie:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "ae1a81f5f7669307e0c43f843589833ae19fe1b84f7daf394bcc6cb789cb788e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_apex_valkyrie_elite.png",
@@ -1852,23 +1984,10 @@
       }
     },
     {
-      "unitId": "kinetic_gravity_anchor",
-      "spec": "u:kinetic_gravity_anchor:Sword_Idle:0.3",
-      "hasOverride": false,
-      "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_champion.png",
-        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_standard.png",
-        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_elite.png",
-        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_strip.png"
-      }
-    },
-    {
       "unitId": "kinetic_grav_lancer",
       "spec": "u:kinetic_grav_lancer:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c4ccf493ca0a4463a1112124d516b1d2116aca06e0735e7a4aba1dc57d87ae57",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_grav_lancer_elite.png",
@@ -1880,9 +1999,25 @@
       }
     },
     {
+      "unitId": "kinetic_gravity_anchor",
+      "spec": "u:kinetic_gravity_anchor:Sword_Idle:0.3",
+      "hasOverride": false,
+      "contentHash": "026068e982206fad3c01bd60ebc6d0e44b7d520c4f0d567156b798682f9df9ec",
+      "files": {
+        "standard": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_champion.png",
+        "cutout_standard": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_standard.png",
+        "cutout_elite": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_elite.png",
+        "cutout_champion": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_cutout_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/kinetic_gravity_anchor_strip.png"
+      }
+    },
+    {
       "unitId": "kinetic_impact_warden",
       "spec": "u:kinetic_impact_warden:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "8837080e2ab44e5fb32383a91bbd9a0b47f78096a295598b0a078aa0a9745dbf",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_impact_warden_elite.png",
@@ -1897,6 +2032,7 @@
       "unitId": "kinetic_mach9_juggernaut",
       "spec": "u:kinetic_mach9_juggernaut:Idle:0.2:-28",
       "hasOverride": false,
+      "contentHash": "ba12b9dddae4a4895fa332fbd7fee486959d8089e11ae0a0bcf7295bc4744f96",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_mach9_juggernaut_elite.png",
@@ -1911,6 +2047,7 @@
       "unitId": "kinetic_orbital_vanguard",
       "spec": "u:kinetic_orbital_vanguard:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "64eb76dc8d64d42485ff517a41a5c4e3926fb79ab57ef2b8affe8f695dde8ea4",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_orbital_vanguard_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_orbital_vanguard_elite.png",
@@ -1925,6 +2062,7 @@
       "unitId": "kinetic_ram_trooper",
       "spec": "u:kinetic_ram_trooper:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "21730cfc0aa3126ea7654f3277729314652de5648bc798c967424d259561c23a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_ram_trooper_elite.png",
@@ -1939,6 +2077,7 @@
       "unitId": "kinetic_recoil_gunner",
       "spec": "u:kinetic_recoil_gunner:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "93a9ba59109a3324b0d8952154932f3c594378121fca760a79db1440ee8356d9",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_recoil_gunner_elite.png",
@@ -1953,6 +2092,7 @@
       "unitId": "kinetic_repulsor_pylon",
       "spec": "u:kinetic_repulsor_pylon:Idle:0",
       "hasOverride": false,
+      "contentHash": "bf97b9d942d71351e2e4439ea7c8aabaaec6c6037f2095b089fcd6c17d643c94",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_repulsor_pylon_elite.png",
@@ -1967,6 +2107,7 @@
       "unitId": "kinetic_shock_lancer",
       "spec": "u:kinetic_shock_lancer:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "f80ab87bd45d781b7bdbb45d658b1e9dd5230f3101cde447584b13ca4a45b8a9",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_shock_lancer_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_shock_lancer_elite.png",
@@ -1981,6 +2122,7 @@
       "unitId": "kinetic_slipstream_beacon",
       "spec": "u:kinetic_slipstream_beacon:Idle:0",
       "hasOverride": false,
+      "contentHash": "a5cc62205dfe67e0cbfa8a1c81afee0fc8c06fb670784ae0691a8cbfc2981869",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_slipstream_beacon_elite.png",
@@ -1995,6 +2137,7 @@
       "unitId": "kinetic_thruster_drone",
       "spec": "u:kinetic_thruster_drone:Idle:0",
       "hasOverride": false,
+      "contentHash": "f61542e1f55c1b97f906dbb77c50c3a9878dc16519602b87df7b9ca75204391f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_thruster_drone_elite.png",
@@ -2009,6 +2152,7 @@
       "unitId": "kinetic_vector_interceptor",
       "spec": "u:kinetic_vector_interceptor:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "9ebe830e9e069edea96ae8e5248e4d4ff91a00c4637ffa5a643b6055cda9a6fe",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/kinetic_vector_interceptor_elite.png",
@@ -2023,6 +2167,7 @@
       "unitId": "mana_relay",
       "spec": "u:mana_relay:Idle:0",
       "hasOverride": false,
+      "contentHash": "9be764b577b4b00b159ec8cb3613dbc3a85eda5792a859953d98ccc500667903",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mana_relay_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mana_relay_elite.png",
@@ -2037,6 +2182,7 @@
       "unitId": "morthos_ossuary_sovereign",
       "spec": "u:morthos_ossuary_sovereign:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "7e50c47fac4bb480b7b9bc110e03b0bd40527b5f9ba7bb56999d8a0015264d7f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/morthos_ossuary_sovereign_elite.png",
@@ -2051,6 +2197,7 @@
       "unitId": "mythic_abyssal_tendril",
       "spec": "u:mythic_abyssal_tendril:Idle:0",
       "hasOverride": false,
+      "contentHash": "d5f576301aad2d1c91e610d616cb265f8afb2688aeac73a34c98ffb6954b516b",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_abyssal_tendril_elite.png",
@@ -2065,6 +2212,7 @@
       "unitId": "mythic_blight_cultist",
       "spec": "u:mythic_blight_cultist:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "834926e354dd6ec4803c7383565426681c30c761e1fd472492a63492cee5ac43",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_blight_cultist_elite.png",
@@ -2079,6 +2227,7 @@
       "unitId": "mythic_clutch_egg",
       "spec": "u:mythic_clutch_egg:Idle:0",
       "hasOverride": false,
+      "contentHash": "8a41e4a754358f090ebf4d7a5a2b1d3033e7f65259823d6ec1929bd2045ae0a7",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_clutch_egg_elite.png",
@@ -2093,6 +2242,7 @@
       "unitId": "mythic_deep_caller",
       "spec": "u:mythic_deep_caller:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "04ec8107f674c0051ae9d86fdf1af0fdba823f1db5cac82700e32eea73b55477",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_deep_caller_elite.png",
@@ -2107,6 +2257,7 @@
       "unitId": "mythic_dragonspawn",
       "spec": "u:mythic_dragonspawn:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "bcf07f472c1393a400c51ca96ce4a79ec3a253e1301c7e26ef2f92cb769d021e",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_dragonspawn_elite.png",
@@ -2121,6 +2272,7 @@
       "unitId": "mythic_ember_whelp",
       "spec": "u:mythic_ember_whelp:Idle:0",
       "hasOverride": false,
+      "contentHash": "1cc4908cbc7dcdc690027d2995a0798130568a1ebcab991990c9e872c47bc1a2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_ember_whelp_elite.png",
@@ -2135,6 +2287,7 @@
       "unitId": "mythic_flesh_abomination",
       "spec": "u:mythic_flesh_abomination:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "49edfa062736b09da2fc65ad9e4927b978090d11eda91a9e2a133942884e58bf",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_flesh_abomination_elite.png",
@@ -2149,6 +2302,7 @@
       "unitId": "mythic_risen_ghoul",
       "spec": "u:mythic_risen_ghoul:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "43ff3b376bc9747a2add8e818375b6af4ce67ddd970aa4d3103cadef2802c0d3",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_risen_ghoul_elite.png",
@@ -2163,6 +2317,7 @@
       "unitId": "mythic_ritual_acolyte",
       "spec": "u:mythic_ritual_acolyte:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "32eda3c40ee69e77d124ca30c3443fd2931e34b1a167472a196692aaff79452a",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_ritual_acolyte_elite.png",
@@ -2177,6 +2332,7 @@
       "unitId": "mythic_tide_spawn",
       "spec": "u:mythic_tide_spawn:Idle:0",
       "hasOverride": false,
+      "contentHash": "2c5ce265e2103777a9e6d3ea488d91375ee4d2c4d5e463c87e82294681110e60",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_tide_spawn_elite.png",
@@ -2191,6 +2347,7 @@
       "unitId": "mythic_wyrmkin",
       "spec": "u:mythic_wyrmkin:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "ff1e01f2dbe940902a0613e986999ddba63029819199d5a799d5321776097ae3",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/mythic_wyrmkin_elite.png",
@@ -2205,6 +2362,7 @@
       "unitId": "nanite_wisp",
       "spec": "u:nanite_wisp:Idle:0",
       "hasOverride": false,
+      "contentHash": "972ca8c198e4d0d809a022f4568edf52935784c4313909197823fd46cf611ef3",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/nanite_wisp_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/nanite_wisp_elite.png",
@@ -2219,6 +2377,7 @@
       "unitId": "neutral_aether_duelist",
       "spec": "u:neutral_aether_duelist:Jump_Land:0.3",
       "hasOverride": false,
+      "contentHash": "10b15bfe6f511f98bdb318bcd7c3725639fd211e14154c50300e9fa5a3119fda",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_aether_duelist_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_aether_duelist_elite.png",
@@ -2233,6 +2392,7 @@
       "unitId": "neutral_astral_paragon",
       "spec": "u:neutral_astral_paragon:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "a32fbb2d30a01ab315cd307dcad485275adaeb888fdbfa24df238635561f33f3",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_astral_paragon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_astral_paragon_elite.png",
@@ -2247,6 +2407,7 @@
       "unitId": "neutral_bastion_sentinel",
       "spec": "u:neutral_bastion_sentinel:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "055591489bdf9f652070662df5067c05d88e84be53cc0f40957b90cd80e97b9b",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_bastion_sentinel_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_bastion_sentinel_elite.png",
@@ -2261,6 +2422,7 @@
       "unitId": "neutral_command_turret",
       "spec": "u:neutral_command_turret:Idle:0",
       "hasOverride": false,
+      "contentHash": "4cd79c335074c3caf91c422a705843da138a3ee35c50e5c832ead57ca4e5498d",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_command_turret_elite.png",
@@ -2275,6 +2437,7 @@
       "unitId": "neutral_drill_sergeant",
       "spec": "u:neutral_drill_sergeant:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "8be7cb08dea4ffe6f9c3d1bddbcd7545cbd2c8c882aa8160e5db6cf8dfc7c329",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_drill_sergeant_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_drill_sergeant_elite.png",
@@ -2289,6 +2452,7 @@
       "unitId": "neutral_field_medic",
       "spec": "u:neutral_field_medic:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "e39dea538db89265e16709693f6930b1f592ec99ac260013ddf1e5d98d7273a2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_field_medic_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_field_medic_elite.png",
@@ -2303,6 +2467,7 @@
       "unitId": "neutral_flux_mechanic",
       "spec": "u:neutral_flux_mechanic:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "c639c9e96019d5bc4f2e04ca528ea6851efa7ab541ac718fb4152e3e39239a7c",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_flux_mechanic_elite.png",
@@ -2317,6 +2482,7 @@
       "unitId": "neutral_mana_siphon_adept",
       "spec": "u:neutral_mana_siphon_adept:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "0ac67c884969183afc1dba0195b74c5027a2a919e8f182fc6fc1f27e692e0822",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_mana_siphon_adept_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_mana_siphon_adept_elite.png",
@@ -2331,6 +2497,7 @@
       "unitId": "neutral_scrap_brawler",
       "spec": "u:neutral_scrap_brawler:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "d0dec0131920078de26f946fd6b4e2d1b8b58c2b03c152798761be54c177eb90",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_scrap_brawler_elite.png",
@@ -2345,6 +2512,7 @@
       "unitId": "neutral_scrap_golem",
       "spec": "u:neutral_scrap_golem:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "6501d02f0ab08d0d34d2586211a8cadf83244e6fee9b41d4c078f194bdb0b817",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_scrap_golem_elite.png",
@@ -2359,6 +2527,7 @@
       "unitId": "neutral_shred_sapper",
       "spec": "u:neutral_shred_sapper:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "c9561c15253445a57d24c1744c84eef94c39d5cefb711374d061f1e26877a873",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_shred_sapper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_shred_sapper_elite.png",
@@ -2373,6 +2542,7 @@
       "unitId": "neutral_siege_ballista",
       "spec": "u:neutral_siege_ballista:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "14bcec4ddacda2b3a8fc28cd144df2d9c131bc6cdd493c1cb7d0ce9527000ce5",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_siege_ballista_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_siege_ballista_elite.png",
@@ -2387,6 +2557,7 @@
       "unitId": "neutral_tactician_standard",
       "spec": "u:neutral_tactician_standard:Idle:0",
       "hasOverride": false,
+      "contentHash": "9bae90a9b1e72f5103d63ef8f2ed74263428e253539e70bcb0a441a820b08d06",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_tactician_standard_elite.png",
@@ -2401,6 +2572,7 @@
       "unitId": "neutral_void_ronin",
       "spec": "u:neutral_void_ronin:Sword_Idle:0.3",
       "hasOverride": true,
+      "contentHash": "84c08547a35192ea675a56655dcd827eb89b245f69c91bedf40e8f1359fd3146",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_elite.png",
@@ -2415,6 +2587,7 @@
       "unitId": "obsidian_warden",
       "spec": "u:obsidian_warden:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "1fc3c4d5c04db01fde1fa0dedfa1a5690f7e2c6d5f7a8969fc2587ec5200c384",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/obsidian_warden_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/obsidian_warden_elite.png",
@@ -2429,6 +2602,7 @@
       "unitId": "ossuary_acid_stalker",
       "spec": "u:ossuary_acid_stalker:Idle:0:-24",
       "hasOverride": false,
+      "contentHash": "0a29cd69a2d700d0fb12cdfb91d0ce7aa03c7cf4985e74712834e5abed2c7372",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_acid_stalker_elite.png",
@@ -2443,6 +2617,7 @@
       "unitId": "ossuary_behemoth",
       "spec": "u:ossuary_behemoth:Idle:0.2:-28",
       "hasOverride": false,
+      "contentHash": "9a69cf20eb09e668bc09163a79ef32bd9afa71af5f742504a81ea361b777fb8d",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_behemoth_elite.png",
@@ -2457,6 +2632,7 @@
       "unitId": "ossuary_blight_ravager",
       "spec": "u:ossuary_blight_ravager:Idle:0.2:-28",
       "hasOverride": false,
+      "contentHash": "ce53f2332ae8f5be522ad15a987d8f313b4dda44e8f8b3080ebdca0d2c1bc538",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_blight_ravager_elite.png",
@@ -2471,6 +2647,7 @@
       "unitId": "ossuary_brood_hive",
       "spec": "u:ossuary_brood_hive:Idle:0",
       "hasOverride": false,
+      "contentHash": "be1b6e39e6c4877e93c1ddf5332e4778343e4e22dc8e055584aba17bd5233ce0",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_brood_hive_elite.png",
@@ -2485,6 +2662,7 @@
       "unitId": "ossuary_brood_mother",
       "spec": "u:ossuary_brood_mother:Idle:0:-22",
       "hasOverride": false,
+      "contentHash": "f3347bc6de52e1d365078621b1b112999ea9f44ff5a50e13102534230532abd1",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_brood_mother_elite.png",
@@ -2499,6 +2677,7 @@
       "unitId": "ossuary_mire_totem",
       "spec": "u:ossuary_mire_totem:Idle:0",
       "hasOverride": false,
+      "contentHash": "5dca92c2aac0deaa8db49f04bd05a0e3e62e66fa6e8928731d2a6ce33099747c",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_elite.png",
@@ -2513,6 +2692,7 @@
       "unitId": "ossuary_plague_tyrant",
       "spec": "u:ossuary_plague_tyrant:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "485092b486eb6167d1803e3b0ec17814721994670ce399200a849d7c20cccd6f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_plague_tyrant_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_plague_tyrant_elite.png",
@@ -2527,6 +2707,7 @@
       "unitId": "ossuary_rot_alchemist",
       "spec": "u:ossuary_rot_alchemist:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "ac0e9497af3b7550f33ab8a3726a9634eb450d3740bff54f2c13f1ec1610ad8d",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_rot_alchemist_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_rot_alchemist_elite.png",
@@ -2541,6 +2722,7 @@
       "unitId": "ossuary_spore_carrier",
       "spec": "u:ossuary_spore_carrier:Idle:0",
       "hasOverride": false,
+      "contentHash": "c860343587f92ee213be039f3e22520c093e30469d2db139f94db9ee8da483dc",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_spore_carrier_elite.png",
@@ -2555,6 +2737,7 @@
       "unitId": "phase_stalker",
       "spec": "u:phase_stalker:Jump_Land:0.3",
       "hasOverride": false,
+      "contentHash": "2148ce7db8542c3065bc964a6d044d1819dc6eb4feb552b778dab1bb9de36a15",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/phase_stalker_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/phase_stalker_elite.png",
@@ -2569,6 +2752,7 @@
       "unitId": "plague_harvester",
       "spec": "u:plague_harvester:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "2fc5e40e1f798c90e1d83113587354e02ea85960fae3c21ed4efa05ce91cd45b",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/plague_harvester_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/plague_harvester_elite.png",
@@ -2583,6 +2767,7 @@
       "unitId": "plasma_marksman",
       "spec": "u:plasma_marksman:Pistol_Aim_Neutral:0.3",
       "hasOverride": false,
+      "contentHash": "4f27fd0141922e80fe31e31bf6a5834e31f96cd94d8846291378e6a4999a8fe4",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/plasma_marksman_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/plasma_marksman_elite.png",
@@ -2597,6 +2782,7 @@
       "unitId": "railgunner",
       "spec": "u:railgunner:Pistol_Aim_Neutral:0.3",
       "hasOverride": false,
+      "contentHash": "88a4e439f54d8144e71a7de4aeca30cdb9f3bbe57f1e9ea80f2f8abaa2e6d328",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/railgunner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/railgunner_elite.png",
@@ -2611,6 +2797,7 @@
       "unitId": "rift_hound",
       "spec": "u:rift_hound:Idle:0.2:-28",
       "hasOverride": false,
+      "contentHash": "9768905f118c8b480e99044caa5e4b82b1babc1447c9a9489ff46da4135815de",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/rift_hound_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/rift_hound_elite.png",
@@ -2625,6 +2812,7 @@
       "unitId": "rift_obelisk",
       "spec": "u:rift_obelisk:Idle:0",
       "hasOverride": false,
+      "contentHash": "5ac344b70b5e1319887b14a0eb9bfaccedceca88a395b02739c14f1eeb7db898",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/rift_obelisk_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/rift_obelisk_elite.png",
@@ -2639,6 +2827,7 @@
       "unitId": "seraphina_solar_vanguard",
       "spec": "u:seraphina_solar_vanguard:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "490e35346955c87ec63495fe28d54948ce61e7e0762d6bb9c5dcc9fa5e5511fa",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/seraphina_solar_vanguard_elite.png",
@@ -2653,6 +2842,7 @@
       "unitId": "singularity_core",
       "spec": "u:singularity_core:Idle:0",
       "hasOverride": false,
+      "contentHash": "096470d4a879a0a7f62f600977b60cc7de39e8b58ea7d79dbf553c3ece9e3f66",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/singularity_core_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/singularity_core_elite.png",
@@ -2667,6 +2857,7 @@
       "unitId": "slag_juggernaut",
       "spec": "u:slag_juggernaut:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "e92172d8e6e6b28cadb7f93a93e4700de355d8257da3d80e07bfdcceae701223",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/slag_juggernaut_elite.png",
@@ -2681,6 +2872,7 @@
       "unitId": "soul_furnace",
       "spec": "u:soul_furnace:Idle:0",
       "hasOverride": false,
+      "contentHash": "0aa389010a976017efc61f4bf3c8006b18f107cbd18d31f221ca97f4cf6d215c",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/soul_furnace_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/soul_furnace_elite.png",
@@ -2695,6 +2887,7 @@
       "unitId": "temporal_executioner",
       "spec": "u:temporal_executioner:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "d117aaa868971e729fa7c0b1a231a7ad8eb9ad71e1b324b2f7e64baa7cc0321c",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/temporal_executioner_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/temporal_executioner_elite.png",
@@ -2709,6 +2902,7 @@
       "unitId": "vex9_rift_phantom",
       "spec": "u:vex9_rift_phantom:Idle_Loop:0.3",
       "hasOverride": true,
+      "contentHash": "75f86fb99a2c60904937dcc4e9a7b22e9f3c4a3806cee9a782631387227252d2",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_elite.png",
@@ -2723,6 +2917,7 @@
       "unitId": "void_assassin",
       "spec": "u:void_assassin:Sword_Idle:0.3",
       "hasOverride": false,
+      "contentHash": "e19a567900e99c6d2f3c1774197f680d310586cbc8fb9f9d7b2ff2a2e57c5db8",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/void_assassin_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/void_assassin_elite.png",
@@ -2737,6 +2932,7 @@
       "unitId": "void_inquisitor",
       "spec": "u:void_inquisitor:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "78ed0018b295fcc0c82494e0e7bcc9c0c52db55b6a6dff3e79e6a432863d984f",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/void_inquisitor_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/void_inquisitor_elite.png",
@@ -2751,6 +2947,7 @@
       "unitId": "void_leech",
       "spec": "u:void_leech:Idle_Loop:0.3",
       "hasOverride": false,
+      "contentHash": "fee3326cebd4c8b4bcc22fb586f5ec4664ab57fbbb2af427afd84a8956d5f73d",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/void_leech_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/void_leech_elite.png",

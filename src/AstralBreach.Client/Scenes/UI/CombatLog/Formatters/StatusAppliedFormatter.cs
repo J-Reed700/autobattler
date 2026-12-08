@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Events;
 
 namespace AstralBreach.Client.Scenes.UI.CombatLog.Formatters;
@@ -14,7 +15,8 @@ internal sealed class StatusAppliedFormatter : CombatLogFormatter<StatusAppliedE
 
         string victim = names.NameOf(ev.TargetId);
         return LoggedEvent.Line(
-            $"{CombatLogMarkup.TimeTag(ev.Tick)} [color={CombatLogInk.Shield}]STASIS[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(victim)}[/color] [color={CombatLogInk.Shield}]frozen[/color]",
-            isCommanderFocus: false);
+            $"{CombatLogMarkup.TimeTag(ev.Tick)} [color={CombatLogInk.Shield}]{CombatLogText.StasisTag}[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(victim)}[/color] [color={CombatLogInk.Shield}]frozen[/color]",
+            isCommanderFocus: false,
+            CombatLogCategory.Damage);
     }
 }

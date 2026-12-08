@@ -50,6 +50,7 @@ internal sealed class RunAutopilot
     /// <summary>The node entered and its battle played off screen, its spoils left for the screen; then a checkpoint.</summary>
     public IEnumerable<GoldenCue> BattleAt(int node, string label)
     {
+        RoomPassage.EquipStashGear(Run);
         _stage.Select(node);
         return RoomSteps.InOrder(PlayBattle, () => [GoldenCue.Checkpoint(label)]);
     }

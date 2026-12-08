@@ -57,13 +57,13 @@ public sealed class RunContentReferencesTests
         RestoreCase.OnMap("act transition cosmetic", $"act transition cosmetic {Missing}",
             static () => RestoreFixture.AtTransition(static transition => transition with { CosmeticReward = new CosmeticDefId(Missing) })),
         RestoreCase.OnMap("vault item", $"vault item {Missing}",
-            static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { OfferedItemId = new ItemDefId(Missing) } })),
+            static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { OfferedItemId = new ItemDefId(Missing) } } })),
         RestoreCase.OnMap("vault relic", $"vault relic {Missing}",
-            static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { OfferedRelicId = new RelicDefId(Missing) } })),
+            static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { OfferedRelicId = new RelicDefId(Missing) } } })),
         RestoreCase.OnMap("armory item", $"armory item {Missing}",
-            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory with { GearChoices = [new ItemDefId(Missing)] } })),
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { Stops = room.Stops with { Armory = RestoreFixture.Armory with { GearChoices = [new ItemDefId(Missing)] } } })),
         RestoreCase.OnMap("armory card", $"armory card {Missing}",
-            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory with { RequisitionCards = [new CardDefId(Missing)] } }))
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { Stops = room.Stops with { Armory = RestoreFixture.Armory with { RequisitionCards = [new CardDefId(Missing)] } } }))
     ];
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));

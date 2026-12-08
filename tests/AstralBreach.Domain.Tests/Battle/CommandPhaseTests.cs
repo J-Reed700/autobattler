@@ -13,7 +13,7 @@ public sealed class CommandPhaseTests
     public void TheOpeningCommandPhaseDealsTheOpeningHand()
     {
         var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
-        CardInstance[] deck = [.. Enumerable.Range(1, 8).Select(i => new CardInstance(new CardInstanceId(i), order))];
+        CardInstance[] deck = [.. Enumerable.Range(1, 8).Select(i => CardInstance.Unmodified(new CardInstanceId(i), order))];
         BattleAggregate battle = new BattleBuilder().WithCards(deck).Build();
 
         battle.BeginCommandPhase();

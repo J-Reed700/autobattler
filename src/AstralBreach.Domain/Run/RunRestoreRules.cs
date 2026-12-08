@@ -11,7 +11,8 @@ internal static class RunRestoreRules
 {
     /// <summary>
     /// The room the memento is in, once it keeps every rule. The state rules run before the content check, so a save
-    /// that is both damaged and out of date is reported as damaged: no content update could make it playable.
+    /// that is both damaged and out of date is reported as damaged: no content update could make it playable. The
+    /// card-kind rules judge each card by its definition, so they run once the content check has found every card.
     /// </summary>
     /// <exception cref="UnreachableStateException">The memento holds a state no run can reach.</exception>
     /// <exception cref="UnknownContentException">The memento or map refers to content <paramref name="content"/> doesn't define.</exception>
@@ -24,8 +25,8 @@ internal static class RunRestoreRules
         RunRoom room = RunPhaseRules.CheckedRoom(memento, map);
         RunRewardRules.Check(memento, map);
         RunRoomRules.Check(memento);
-        RunCardKindRules.Check(memento, content);
         RunContentReferences.Check(memento, map, content);
+        RunCardKindRules.Check(memento, content);
         return room;
     }
 }

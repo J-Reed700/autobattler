@@ -61,5 +61,10 @@ public sealed partial class ForgeCampGoldenScene : Node
             stage.Run.UseForgeEnchant(runCardId, enchantmentId);
             stage.Sync();
         };
+        view.AscendCardRequested += (runCardId, payment) =>
+        {
+            stage.Run.UseForgeAscend(runCardId, payment);
+            stage.Sync();
+        };
     }
 }

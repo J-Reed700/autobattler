@@ -31,7 +31,7 @@ internal sealed class InspectorBattles
             Plain("card_bone_drone"),
             Plain("card_bone_drone"),
             Plain("card_bone_drone"),
-            new BattleDeckCard(new CardDefId("card_flux_battery"), UpgradeLevel: 0, EnchantmentId: null, [new ItemDefId("item_overclocked_injector")]),
+            new BattleDeckCard(new CardDefId("card_flux_battery"), UpgradeLevel: 0, PromotionTiers.Base, EnchantmentId: null, [new ItemDefId("item_overclocked_injector")]),
             Plain("card_aegis_dome"),
             Plain("card_phase_step"));
         fight.Play("card_bone_drone");
@@ -132,7 +132,7 @@ internal sealed class InspectorBattles
     private IEnumerable<InspectedUnit> Gear()
     {
         InspectorFight fight = Fight("vaelis", "enc_01_skirmish", 0x5B0A0005UL,
-            new BattleDeckCard(new CardDefId("card_railgunner"), UpgradeLevel: 0, EnchantmentId: null, [new ItemDefId("item_vampiric_fang"), new ItemDefId("item_thorns_carapace")]),
+            new BattleDeckCard(new CardDefId("card_railgunner"), UpgradeLevel: 0, PromotionTiers.Base, EnchantmentId: null, [new ItemDefId("item_vampiric_fang"), new ItemDefId("item_thorns_carapace")]),
             Plain("card_arm_starforged_glaive"),
             Plain("card_seraphina_solar_vanguard"),
             Plain("card_aegis_dome"),

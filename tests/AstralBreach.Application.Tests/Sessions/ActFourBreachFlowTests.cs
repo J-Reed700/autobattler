@@ -202,13 +202,13 @@ public sealed class ActFourBreachFlowTests : IDisposable
         foreach (EncounterDefinition existing in catalog.Encounters.Values.ToList())
         {
             UnitDefId spawnId = existing.IsBoss ? weakBoss.Id : weakEnemy.Id;
-            catalog.Put(existing with { Spawns = [new EnemySpawnSpec(spawnId, 5, 2)], DoctrineId = null });
+            catalog.Put(existing with { Spawns = [new EnemySpawnSpec(spawnId, 5, 2, StartingTier: PromotionTiers.Base)], DoctrineId = null });
         }
 
         catalog.Put(new EncounterDefinition(
-            new EncounterDefId("enc_test_act4_elite"), "Breach Vanguard", [new EnemySpawnSpec(weakEnemy.Id, 5, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: 4));
+            new EncounterDefId("enc_test_act4_elite"), "Breach Vanguard", [new EnemySpawnSpec(weakEnemy.Id, 5, 2, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: 4));
         catalog.Put(new EncounterDefinition(
-            new EncounterDefId("enc_test_act4_boss"), "Mythic Sovereign", [new EnemySpawnSpec(weakBoss.Id, 5, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: 4));
+            new EncounterDefId("enc_test_act4_boss"), "Mythic Sovereign", [new EnemySpawnSpec(weakBoss.Id, 5, 2, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: 4));
         return catalog;
     }
 }

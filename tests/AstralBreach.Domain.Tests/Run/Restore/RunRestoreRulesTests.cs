@@ -58,7 +58,7 @@ public sealed class RunRestoreRulesTests
             RerollPrice = ShopPricing.MinimumPrice
         })),
         ("reward of no Salvage", static () => RestoreFixture.AtReward(static reward => reward with { SalvageReward = 0 })),
-        ("vault of no Salvage", static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = 0 } })),
+        ("vault of no Salvage", static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { SalvageOffer = 0 } } })),
         ("transition awarding nothing", static () => RestoreFixture.AtTransition(static transition => transition with
         {
             Awards = transition.Awards with { SalvageAwarded = 0, HpRestored = 0, MaxHpBonus = 0 }
@@ -100,8 +100,8 @@ public sealed class RunRestoreRulesTests
         Assert.Equal(MapNodeType.Elite, RestoreFixture.Map.GetNode(RestoreFixture.InBattleOnElite().Position.CurrentNodeId!.Value).NodeType);
         Assert.True(RestoreFixture.AtApexReward().Position.Room.PendingReward?.MajorSpoils is { RelicClaimed: true, ItemClaimed: true, AllowBoth: true });
         Assert.True(RestoreFixture.AtEliteReward().Position.Room.PendingReward?.MajorSpoils is { Relic: not null, Item: not null, AllowBoth: false });
-        Assert.Equal(1, RestoreFixture.AtShopRerolled().Position.Room.ActiveShop!.RerollCount);
-        Assert.Contains(RestoreFixture.AtShop().Position.Room.ActiveShop!.Cards, static offer => offer.IsExotic);
+        Assert.Equal(1, RestoreFixture.AtShopRerolled().Position.Room.Stops.Shop!.RerollCount);
+        Assert.Contains(RestoreFixture.AtShop().Position.Room.Stops.Shop!.Cards, static offer => offer.IsExotic);
         RunMemento geared = RestoreFixture.OnTheBoss();
         Assert.Equal(RunLoadout.MaxItemsPerUnit, geared.Loadout.CommanderItems.Length);
         Assert.Contains(geared.Deck.Cards, static card => card.EquippedItemIds.Count == RunLoadout.MaxItemsPerUnit && card.EnchantmentId is not null);

@@ -48,10 +48,31 @@ internal sealed class RoomEntrance : IRoomEntrance
                 return new RoomEntrance(catalog, meta, slot.Latest);
             }
 
-            RoomPassage.Through(run, meta);
+            if (room == MapNodeType.Boss)
+            {
+                PassTowardBoss(run, meta);
+            }
+            else
+            {
+                RoomPassage.Through(run, meta);
+            }
         }
 
         throw new InvalidOperationException($"The golden run met no {room} in {MaxNodes} nodes.");
+    }
+
+    // A battle on the way to the boss is won and its spoils taken, so the run enters the boss armed; other rooms pass as
+    // usual. The walk passing its battles as Through does, claiming nothing, loses one before it reaches the boss.
+    private static void PassTowardBoss(RunSession run, MetaProgression meta)
+    {
+        if (run.GetSnapshot().Phase == RunPhase.InBattle)
+        {
+            RoomPassage.WinAndArm(run, meta);
+        }
+        else
+        {
+            RoomPassage.Through(run, meta);
+        }
     }
 
     /// <summary>

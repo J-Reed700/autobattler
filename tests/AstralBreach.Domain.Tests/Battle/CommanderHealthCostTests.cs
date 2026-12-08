@@ -68,7 +68,7 @@ public sealed class CommanderHealthCostTests
     [InlineData(MostPaid + 1, true)]
     public void TheCommanderPaysForACardOnlyWhileItsHealthStaysAboveTheCost(int commanderHp, bool canPay)
     {
-        var card = new CardInstance(CardId, Order(new PayCommanderHealthStep(MostPaid)));
+        var card = CardInstance.Unmodified(CardId, Order(new PayCommanderHealthStep(MostPaid)));
 
         Assert.Equal(canPay, HealthAffordability.CanPayFor(commanderHp, card));
     }
@@ -82,7 +82,7 @@ public sealed class CommanderHealthCostTests
     private static BattleAggregate BattleHolding(CardDefinition card, int commanderHp)
     {
         BattleAggregate battle = TestBattles.AgainstOneEnemy(
-            EncounterTier.Skirmish, [new CardInstance(CardId, card)], breachDepth: 0, commanderStartingHp: commanderHp);
+            EncounterTier.Skirmish, [CardInstance.Unmodified(CardId, card)], breachDepth: 0, commanderStartingHp: commanderHp);
         battle.EnterRealtimeMode(0);
         return battle;
     }

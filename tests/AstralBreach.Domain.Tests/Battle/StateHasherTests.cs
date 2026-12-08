@@ -52,7 +52,7 @@ public sealed class StateHasherTests
             new CardPlay(CardType.Order, CardTargetRule.None, ExhaustsOnPlay: true));
         var augment = new TriggerDefinition(AugmentId, "Hash Augment", "", null, new TriggerAttachment());
         BattleAggregate battle = new BattleBuilder()
-            .WithCards(new CardInstance(new CardInstanceId(1), cardDef))
+            .WithCards(CardInstance.Unmodified(new CardInstanceId(1), cardDef))
             .WithAugment(AugmentId, augment)
             .Build();
         battle.BeginCommandPhase();

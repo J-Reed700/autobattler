@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Events;
 
 namespace AstralBreach.Client.Scenes.UI.CombatLog.Formatters;
@@ -13,8 +14,9 @@ internal sealed class CommanderDamagedFormatter : CombatLogFormatter<CommanderDa
         string commanderName = names.NameOf(ev.CommanderId);
         string summary = $"{CombatLogMarkup.Stamp(ev.Tick)} {commanderName} took {ev.HpDamage} HP damage (Remaining HP: {ev.RemainingHp})";
         var entry = new CombatLogEntry(
-            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]CMD -{ev.HpDamage} HP[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(commanderName)}[/color] [color={CombatLogInk.Secondary}]({ev.RemainingHp} left)[/color]",
-            IsCommanderFocus: true);
+            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]{CombatLogText.CommanderTag} -{ev.HpDamage} HP[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(commanderName)}[/color] [color={CombatLogInk.Secondary}]({ev.RemainingHp} left)[/color]",
+            IsCommanderFocus: true,
+            CombatLogCategory.Damage);
         KillingBlow? killingBlow = ev.RemainingHp <= 0 ? new KillingBlow(summary, ReplacesEarlier: false) : null;
         return new LoggedEvent(entry, summary, killingBlow, Sighting: null);
     }

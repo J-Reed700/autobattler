@@ -3,6 +3,7 @@ using AstralBreach.Art.Units.Profile;
 using PixelForge.Palette;
 using PixelForge.Sdf;
 using PixelForge.Shading;
+using static Kit;
 using static MutedStyles;
 
 /// <summary>
@@ -10,8 +11,10 @@ using static MutedStyles;
 /// with a burning visor slit and a gilt half-gear crest hides the face. The right fist raises a long glowing rapier up
 /// and out; the left holds a broken steel stump low and out on the standard, and from the elite a whole glowing green
 /// rapier; on the champion both blades glow green. The fists are mirrored in the picture plane, so the arms read as
-/// twins. A deep-teal cape hangs from the shoulders, a gilt belt cinches the coat. The elite adds a plated cuirass and
-/// domed pauldrons; the champion a swept crest of three clock hands on the helm.
+/// twins. A deep-teal cape hangs from the shoulders, a gilt belt cinches the coat. The elite adds a plated cuirass,
+/// domed pauldrons and an armored brow-band; the champion upgrades the helmet into a sovereign teal-and-gold Chrono
+/// Paradox armet with a sculpted gilded V-brow, flared armored cheek-guards, sharp swept blade-fins and a glowing
+/// central temporal crest.
 /// </summary>
 public static partial class Designs
 {
@@ -33,7 +36,19 @@ public static partial class Designs
         DuelistGuard(u);
         u.Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")]);
         u.Paint(MaterialSlot.Gunmetal, ["shin.L", "shin.R", "foot.L", "foot.R", "toe.L", "toe.R"]);
-        u.With(new GearCrestHelm { Metal = MaterialSlot.Plate }, Faces.Visor(),
+        ParadoxKit(u, tier, elite, king);
+        return u;
+    }
+
+    private static void ParadoxKit(UnitBuild u, Tier tier, bool elite, bool king)
+    {
+        u.With(new GearCrestHelm
+            {
+                Metal = MaterialSlot.Plate,
+                CrestSize = king ? 0f : elite ? 1.15f : 0.75f,
+                Brow = !king,
+            },
+            Faces.Visor(),
             new Tabard { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim, Top = 1.1f,
                 Hem = 0.55f, Sweep = 60f, Plated = elite ? MaterialSlot.Armor : null },
             new Cape { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Hem = 0.7f,
@@ -41,8 +56,64 @@ public static partial class Designs
             Rapier(u, tier), BrokenRapier(u, tier));
         if (elite) u.With(new Cuirass { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim },
             new DomePauldrons { Size = 1.2f });
-        if (king) u.With(new HandCrest { Hub = new Vector3(0, 1.8f, -0.05f), Length = 0.22f });
-        return u;
+        if (elite && !king) ParadoxEliteHelmTrim(u);
+        if (king) ParadoxChampionHelm(u);
+    }
+
+    /// <summary>Armored teal crown-cap band and gilt brow peak on Elite so the helm steps up cleanly from Standard.</summary>
+    private static void ParadoxEliteHelmTrim(UnitBuild u)
+    {
+        Matrix4x4 frame = ViewerFrame.On(u, "head", new Vector3(0f, 1.71f, 0f));
+        Vector2[] brow = [V(-0.106f, 0.036f), V(0f, 0.024f), V(0.106f, 0.036f), V(0.100f, 0.068f), V(-0.100f, 0.068f)];
+        u.Rigid("head", Slab(MaterialSlot.Trim, 0.044f, 0.006f, brow), At(0f, 0f, 0.092f) * frame);
+        u.Rigid("head", Dome(MaterialSlot.Armor, 0.112f, 0.088f, seg: 18, ellipse: new(1f, 1.08f)),
+            At(0f, 0.062f, -0.008f) * frame);
+    }
+
+    /// <summary>
+    /// Champion's sovereign Chrono Paradox armet: armored deep-teal cranial shell over the champagne face-plate,
+    /// sculpted gilded V-brow framing the burning visor, sharp flared teal-and-gold cheekplates, sleek pointed
+    /// swept-back gilt temple blade-sweeps, and a tall glowing central temporal blade-crest.
+    /// </summary>
+    private static void ParadoxChampionHelm(UnitBuild u)
+    {
+        Matrix4x4 frame = ViewerFrame.On(u, "head", new Vector3(0f, 1.71f, 0f));
+        // Armored teal upper dome shell giving T3 an unmistakable sovereign two-tone armet silhouette.
+        u.Rigid("head", Dome(MaterialSlot.Armor, 0.122f, 0.108f, seg: 20, ellipse: new(1f, 1.08f)),
+            At(0f, 0.056f, -0.008f) * frame);
+        // Sculpted gilded chevron brow visor-peak framing the dark visor slit cleanly.
+        Vector2[] brow =
+        [
+            V(-0.126f, 0.042f), V(0f, 0.024f), V(0.126f, 0.042f),
+            V(0.118f, 0.078f), V(0f, 0.094f), V(-0.118f, 0.078f),
+        ];
+        u.Rigid("head", Slab(MaterialSlot.Trim, 0.056f, 0.006f, brow), At(0f, 0f, 0.094f) * frame);
+        // Tall heroic central temporal blade-crest inlaid with burning mint energy.
+        Vector2[] crest =
+        [
+            V(-0.046f, 0.125f), V(0.046f, 0.125f), V(0.036f, 0.240f),
+            V(0f, 0.340f), V(-0.036f, 0.240f),
+        ];
+        Vector2[] core =
+        [
+            V(-0.018f, 0.155f), V(0.018f, 0.155f), V(0.014f, 0.238f),
+            V(0f, 0.295f), V(-0.014f, 0.238f),
+        ];
+        u.Rigid("head", Slab(MaterialSlot.Trim, 0.185f, 0.006f, crest), At(0f, 0f, -0.012f) * frame);
+        u.Rigid("head", Slab(MaterialSlot.Energy, 0.194f, 0.004f, core), At(0f, 0f, -0.008f) * frame);
+        // Sharp swept-back gilded brow-blades and armored teal cheek-guards, mirrored symmetrically.
+        Vector2[] cheek = [V(0.092f, 0.026f), V(0.144f, 0.004f), V(0.132f, -0.105f), V(0.086f, -0.142f)];
+        Vector2[] cheekTrim = [V(0.126f, 0.012f), V(0.150f, 0.002f), V(0.138f, -0.102f), V(0.116f, -0.118f)];
+        Vector2[] bladeFin =
+        [
+            V(0.104f, 0.044f), V(0.195f, 0.072f), V(0.248f, 0.132f),
+            V(0.175f, 0.118f), V(0.100f, 0.088f),
+        ];
+        Symmetry.Pair(u, "head", [
+            Slab(MaterialSlot.Armor, 0.096f, 0.006f, cheek).Moved(At(0f, 0f, 0.012f)),
+            Slab(MaterialSlot.Trim, 0.102f, 0.004f, cheekTrim).Moved(At(0f, 0f, 0.014f)),
+            Slab(MaterialSlot.Trim, 0.024f, 0.004f, bladeFin).Moved(At(0f, 0f, -0.008f)),
+        ], Id, frame);
     }
 
     /// <summary>

@@ -59,8 +59,8 @@ public sealed class UnitItemTests
             new EncounterDefId("enc_exec_test"),
             "Execute Test",
             [
-                new EnemySpawnSpec(EnemyDummyId, 5, 1),
-                new EnemySpawnSpec(EnemyBossId, 5, 3)
+                new EnemySpawnSpec(EnemyDummyId, 5, 1, StartingTier: PromotionTiers.Base),
+                new EnemySpawnSpec(EnemyBossId, 5, 3, StartingTier: PromotionTiers.Base)
             ],
             BattlefieldLayout.Standard7x6,
             EncounterTier.Boss);
@@ -113,7 +113,7 @@ public sealed class UnitItemTests
 
         var cards = new List<CardInstance>
         {
-            new(new CardInstanceId(1), unitCardDef, equippedItems: [manaPrism])
+            new(new CardInstanceId(1), unitCardDef, upgradeLevel: 0, enchantment: null, equippedItems: [manaPrism], PromotionTiers.Base)
         };
 
         BattleAggregate battle = SystemsBattle.Create(new() { Cards = cards, UnitCatalog = units });
@@ -132,7 +132,7 @@ public sealed class UnitItemTests
     {
         var cards = new List<CardInstance>
         {
-            new(new CardInstanceId(1), DeployCard("card_aegis_bulwark", AegisBulwarkId), equippedItems: [ThornsCarapace])
+            new(new CardInstanceId(1), DeployCard("card_aegis_bulwark", AegisBulwarkId), upgradeLevel: 0, enchantment: null, equippedItems: [ThornsCarapace], PromotionTiers.Base)
         };
 
         BattleAggregate battle = SystemsBattle.Create(new() { Cards = cards });

@@ -15,7 +15,7 @@ everything else in an entry.
 | `MissingReference` | A reference the entry needs is left out, `null` or blank: a commander's `unitDefId` and `startingRelicId`, a spawn's `unitDefId`, a starter deck card, an innate trigger. A Unit or Banner card has no unit, or an Augment card no augment. Any other reference (`deployUnitDefId`, `augmentDefId`, a relic's `triggerId`, `tier2UnlockTriggerId`, `grantedAugmentId`) is blank: it is `null` for none. | (empty) |
 | `DanglingReference` | A reference names no definition of its kind. | the ID |
 | `TooFewEntries` | `commanders.json` with no commanders, a starter deck under the least run deck (4 cards), an event with no choices, an encounter with no spawns, or a doctrine with no triggers. | the count and the minimum |
-| `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–4), a spawn's `spawnPulse` below 1, an augment's `afterActivations` below 1, a unit's `critMultiplier` not above 0, or an unlock's `tier` other than 2 or 3 (it lies at `unlocks.tier`). | the number, as stated |
+| `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–4), a spawn's `spawnPulse` below 1, a spawn's `startingTier` outside 1–3, an augment's `afterActivations` below 1, a unit's `critMultiplier` not above 0, or an unlock's `tier` other than 2 or 3 (it lies at `unlocks.tier`). | the number, as stated |
 | `RelicWithoutEffect` | A relic with neither a `triggerId` nor `modifiers`, which does nothing. | (empty) |
 | `SpawnOffBoard` | A spawn outside its encounter's board (`col` 0–6, `row` 0–5 on `Standard7x6`; `col` 0–8, `row` 0–6 on `Colossal9x7`), or a multi-hex unit any of whose hexes is. | the column and row, e.g. `7, 2` |
 | `OverlappingSpawnFootprint` | An encounter places a multi-hex unit's footprint overlapping another spawn's occupied hexes; it lies at the later spawn. | the earlier spawn and shared hex, e.g. `Spawns[0] at 6, 3` |
@@ -85,7 +85,7 @@ Every other key may be left out: a unit's `traits`, `isLegendaryHero`, `swarmSum
 phase's `phaseAbility` (`null` to keep the base ability); a card's `isXCost`, `exhaustsOnPlay`, `starCost` and
 `starsGranted`; an augment's bonuses, `unlocks`, `afterActivations` (default `1`) and `fireOnce` (default `false`);
 a relic's `triggerId` and `modifiers`, and each modifier; an encounter's `boardLayout` (default `Standard7x6`),
-`doctrineId` and a spawn's `isDoctrineBearer`; an enchantment's and an item's bonuses and `grantedAugmentId`; a
+`doctrineId` and a spawn's `isDoctrineBearer` and `startingTier` (default `1`); an enchantment's and an item's bonuses and `grantedAugmentId`; a
 choice's changes and grants. Every optional number left out is `0`, every optional flag is `false`, and an omitted
 `swarmSummonFor` is `null`.
 

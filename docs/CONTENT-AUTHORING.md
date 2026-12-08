@@ -17,7 +17,7 @@ Use this guide as a practical cookbook alongside the two detailed references:
 | `data/augments.json` | Passive stat bonuses, triggered effects, armaments, tier unlocks, and doctrine triggers | Referenced by `cards.json`, `units.json`, `relics.json`, `items.json`, `doctrines.json`, `enchantments.json` |
 | `data/relics.json` | Run-wide passive relics (modifiers and/or `triggerId`) | Referenced by `commanders.json`; links to `augments.json` |
 | `data/commanders.json` | The 6 playable commanders, their `startingRelicId`, and `starterDeckCardIds` | Links to `units.json`, `relics.json`, `cards.json` |
-| `data/encounters.json` | Act 1–4 enemy battles (`spawns` with hex `col` and `row` on the encounter's board, `spawnPulse`, optional `doctrineId`, optional `boardLayout`: `Standard7x6`, the default, with `col` 0–6 and `row` 0–5, or `Colossal9x7`, with `col` 0–8 and `row` 0–6) | Links to `units.json`, `doctrines.json` |
+| `data/encounters.json` | Act 1–4 enemy battles (`spawns` with hex `col` and `row` on the encounter's board, `spawnPulse`, optional `startingTier` (the promotion tier the enemy enters at, `1` to `3`; default `1`), optional `doctrineId`, optional `boardLayout`: `Standard7x6`, the default, with `col` 0–6 and `row` 0–5, or `Colossal9x7`, with `col` 0–8 and `row` 0–6) | Links to `units.json`, `doctrines.json` |
 | `data/doctrines.json` | Enemy encounter doctrines carried by a marked doctrine bearer | Links to `augments.json` (`priority: "Doctrine"`) |
 | `data/items.json` | Consumables & run items (`grantedAugmentId`, etc.) | Links to `augments.json` |
 | `data/enchantments.json` | Card/unit enchantments | Links to `augments.json` |

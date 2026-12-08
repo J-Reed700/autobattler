@@ -75,7 +75,7 @@ public sealed class ArmoryRelayMapperTests
             new ArmoryCardFaceModel(CardType.Order, CardRarity.Rare, new EnergyCostSnapshot(1, false, 0), "ORDER", "RARE", "Orbital Lance", _samples.RareOrder.Description),
             offer.Face);
         Assert.Null(offer.UpgradedBadge);
-        Assert.Equal(new CardArtSubject(CardType.Order, null, "Orbital Lance", _samples.RareOrder.Description), offer.Art);
+        Assert.Equal(new CardArtSubject(CardType.Order, null, "Orbital Lance", _samples.RareOrder.Description, PromotionStage.Base), offer.Art);
     }
 
     [Fact]
@@ -86,13 +86,13 @@ public sealed class ArmoryRelayMapperTests
         ArmoryRequisitionModel offer = ArmoryRelayMapper.Requisition(upgraded, _samples.Catalog);
 
         Assert.Equal((new EnergyCostSnapshot(0, false, 0), "Mana Relay +1", "+1 UPGRADED"), (offer.Face.Cost, offer.Face.Name, offer.UpgradedBadge));
-        Assert.Equal(new CardArtSubject(CardType.Banner, _samples.Banner.Play.DeployUnitDefId, "Mana Relay +1", _samples.Banner.Description), offer.Art);
+        Assert.Equal(new CardArtSubject(CardType.Banner, _samples.Banner.Play.DeployUnitDefId, "Mana Relay +1", _samples.Banner.Description, PromotionStage.Base), offer.Art);
     }
 
     [Fact]
     public void ASchematicTheCatalogLacksStopsTheArmory()
     {
-        var missing = new OfferedCardSnapshot(new CardDefId("card_not_in_the_catalog"), 0, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0), IsHero: false);
+        var missing = new OfferedCardSnapshot(new CardDefId("card_not_in_the_catalog"), 0, PromotionTiers.Base, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0), IsHero: false);
 
         Assert.Throws<KeyNotFoundException>(() => ArmoryRelayMapper.Requisition(missing, _samples.Catalog));
     }

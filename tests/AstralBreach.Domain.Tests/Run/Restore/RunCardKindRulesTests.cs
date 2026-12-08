@@ -5,7 +5,8 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Domain.Tests.Run.Restore;
 
 /// <summary>
-/// One case per clause in RunCardKindRules: only cards that take gear carry it, and spoils never offer starter cards.
+/// One case per clause in RunCardKindRules: only cards that take gear carry it, only Unit cards start above the base
+/// tier and within the tiers a card can start at, and spoils never offer starter cards.
 /// The geared unit card on <see cref="RestoreFixture.OnTheBoss"/> is the accepted side of the gear clauses.
 /// </summary>
 public sealed class RunCardKindRulesTests
@@ -16,10 +17,24 @@ public sealed class RunCardKindRulesTests
             static () => WithFirstOrderCard(static card => card with { EquippedItemIds = [RestoreContent.Item] })),
         RestoreCase.OnMap("Order card enchanted", $"Saved deck card {FirstOrderCard} is enchanted, but Order cards can't be.",
             static () => WithFirstOrderCard(static card => card with { EnchantmentId = RestoreContent.Enchantment })),
+        RestoreCase.OnMap("deck card below the base starting tier", $"Saved deck card {FirstOrderCard} is at starting tier {PromotionTiers.Base - 1}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.",
+            static () => WithFirstOrderCard(static card => card with { StartingTier = PromotionTiers.Base - 1 })),
+        RestoreCase.OnMap("deck card past the apex starting tier", $"Saved deck card {FirstOrderCard} is at starting tier {PromotionTiers.Apex + 1}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.",
+            static () => WithFirstOrderCard(static card => card with { StartingTier = PromotionTiers.Apex + 1 })),
+        RestoreCase.OnMap("Order card ascended", $"Saved deck card {FirstOrderCard} is at starting tier {PromotionTiers.Veteran}, but Order cards can't ascend.",
+            static () => WithFirstOrderCard(static card => card with { StartingTier = PromotionTiers.Veteran })),
+        RestoreCase.OnMap("reward choice past the apex starting tier", $"Saved reward card choice 0 is at starting tier {PromotionTiers.Apex + 1}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.",
+            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { StartingTiers = [PromotionTiers.Apex + 1, .. reward.CardDraft.StartingTiers.Skip(1)] } })),
+        RestoreCase.OnMap("reward choice an Order that ascended", $"Saved reward card choice 0 is at starting tier {PromotionTiers.Veteran}, but Order cards can't ascend.",
+            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { Choices = [new CardDefId("card_volley"), .. reward.CardDraft.Choices.Skip(1)], StartingTiers = [PromotionTiers.Veteran, .. reward.CardDraft.StartingTiers.Skip(1)] } })),
+        RestoreCase.OnMap("Void Market card offer a Banner that ascended", $"Saved Void Market card offer 0 is at starting tier {PromotionTiers.Veteran}, but Banner cards can't ascend.",
+            static () => RestoreFixture.AtShop(static shop => shop with { Cards = [shop.Cards[0] with { CardDefId = new CardDefId("card_standard"), StartingTier = PromotionTiers.Veteran }, .. shop.Cards.Skip(1)] })),
+        RestoreCase.OnMap("Void Market card offer past the apex starting tier", $"Saved Void Market card offer 0 is at starting tier {PromotionTiers.Apex + 1}; valid tiers are {PromotionTiers.Base} to {PromotionTiers.Apex}.",
+            static () => RestoreFixture.AtShop(static shop => shop with { Cards = [shop.Cards[0] with { StartingTier = PromotionTiers.Apex + 1 }, .. shop.Cards.Skip(1)] })),
         RestoreCase.OnMap("starter card as a reward choice", $"Saved reward card choice {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
             static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { Choices = [RestoreContent.StarterUnit, .. reward.CardDraft.Choices.Skip(1)] } })),
         RestoreCase.OnMap("starter card as an armory requisition", $"Saved armory requisition card {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
-            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory with { RequisitionCards = [RestoreContent.StarterUnit, .. RestoreFixture.Armory.RequisitionCards.Skip(1)] } })),
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { Stops = room.Stops with { Armory = RestoreFixture.Armory with { RequisitionCards = [RestoreContent.StarterUnit, .. RestoreFixture.Armory.RequisitionCards.Skip(1)] } } })),
         RestoreCase.OnMap("starter card in Void Market shop", $"Saved Void Market card offer {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
             static () => RestoreFixture.AtShop(static shop => shop with { Cards = [shop.Cards[0] with { CardDefId = RestoreContent.StarterUnit }, .. shop.Cards.Skip(1)] }))
     ];

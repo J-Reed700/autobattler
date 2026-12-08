@@ -51,7 +51,7 @@ internal static class ArmoryRelayMapper
             offer.CardDefId,
             new ArmoryCardFaceModel(type, rarity, offer.Cost, BadgeText.For(type), BadgeText.ForCardRarity(rarity), name, description),
             offer.UpgradeLevel > 0 ? BadgeText.ForUpgrade(offer.UpgradeLevel) : null,
-            new CardArtSubject(type, card.Play.DeployUnitDefId, name, description));
+            new CardArtSubject(type, card.Play.DeployUnitDefId, name, description, offer.StartingStage));
     }
 
     /// <summary>The replicate tile of <paramref name="card"/>, which shows no rarity badge for a Starter card.</summary>

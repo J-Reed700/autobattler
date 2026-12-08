@@ -203,6 +203,9 @@ public sealed class RunSession
     public RunOperationResult UseForgeEnchant(RunCardId runCardId, EnchantmentDefId enchantmentId) =>
         ExecuteAndPersist(() => Run.UseForgeEnchant(runCardId, enchantmentId));
 
+    public RunOperationResult UseForgeAscend(RunCardId runCardId, ForgeAscensionPayment payment) =>
+        ExecuteAndPersist(() => Run.UseForgeAscend(runCardId, payment));
+
     public RunOperationResult BuyShopCard(int offerIndex) =>
         ExecuteAndPersist(() => Run.BuyShopCard(offerIndex));
 
@@ -303,7 +306,7 @@ public sealed class RunSession
                 Run.BreachDepth,
                 currentNode.Modifier),
             Commander: new BattleCommanderSetup(Run.Commander.UnitDefId, Run.CurrentHp, Run.MaxHp, Run.CommanderEquippedItemIds),
-            Deck: Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.EnchantmentId, c.EquippedItemIds)).ToList(),
+            Deck: Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.StartingTier, c.EnchantmentId, c.EquippedItemIds)).ToList(),
             RelicIds: Run.Relics,
             Mode: Run.Mode,
             PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,

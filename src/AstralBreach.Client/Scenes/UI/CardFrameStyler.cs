@@ -82,7 +82,8 @@ internal static class CardFrameStyler
             card.Payload.DeployUnitDefId,
             CardSlot.Of(card),
             card.Profile.Name,
-            card.Profile.Description);
+            card.Profile.Description,
+            card.Loadout.StartingStage);
 
         portraitRect.Texture = ArtLibrary.WideVariant(tex);
         portraitFrame.Visible = true;

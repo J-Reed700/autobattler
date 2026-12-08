@@ -1,10 +1,11 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
 
 namespace AstralBreach.Domain.Tests.Content;
 
-/// <summary>Which cards are heroes: every Heroic card, and every card that deploys a legendary hero.</summary>
+/// <summary>Which cards are heroes: every Heroic card, and every card that deploys a legendary hero. Which can ascend: only a Unit card.</summary>
 public sealed class CardDefinitionTests
 {
     private static readonly UnitDefinition Hero = LegendaryHero(new UnitDefId("solar_vanguard"));
@@ -41,6 +42,29 @@ public sealed class CardDefinitionTests
     [InlineData(CardRarity.Heroic)]
     public void ACardThatDeploysAUnitTheUnitsDontDefineCantBeJudged(CardRarity rarity) =>
         Assert.Throws<KeyNotFoundException>(() => Deploying(new UnitDefId("unit_missing"), rarity).IsHero(Units));
+
+    [Fact]
+    public void OnlyAUnitCardCanAscend()
+    {
+        Assert.True(Deploying(Trooper.Id, CardRarity.Common).CanAscend);
+        Assert.False(Order(CardRarity.Common).CanAscend);
+    }
+
+    [Fact]
+    public void AllButTheUnitCardTypesCannotAscend()
+    {
+        foreach (CardType type in Enum.GetValues<CardType>().Where(static type => type != CardType.Unit))
+        {
+            CardDefinition card = Order(CardRarity.Common) with { Play = new CardPlay(type, CardTargetRule.None) };
+
+            Assert.False(card.CanAscend, type.ToString());
+        }
+    }
+
+    [Fact]
+    public void ACardThatCannotAscendCannotBeBuiltPromoted() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => new CardInstance(
+            new CardInstanceId(1), Order(CardRarity.Common), upgradeLevel: 0, enchantment: null, equippedItems: [], PromotionTiers.Veteran));
 
     private static CardDefinition Order(CardRarity rarity) => new(
         new CardDefId("card_order"),

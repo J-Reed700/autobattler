@@ -5,12 +5,12 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 
 /// <summary>
-/// The top bar's encounter title with its subtle BOSS/ELITE micro-tag before it and its sector tag after it. A tag that
-/// is hidden keeps its last look until it shows again.
+/// The top bar's encounter header stacked in two compact rows so boss titles and phase/doctrine/sector badges never
+/// overflow the 1440px top bar: tier tag + encounter name above, doctrine/phase/sector badges below.
 /// </summary>
 internal sealed class EncounterReadout
 {
-    private readonly HBoxContainer _box;
+    private readonly HBoxContainer _badgesRow;
     private readonly PanelContainer _tierBadge;
     private readonly Label _tierLabel;
     private readonly Label _name;
@@ -24,17 +24,42 @@ internal sealed class EncounterReadout
     /// <summary>Builds the readout at the end of <paramref name="row"/>.</summary>
     public EncounterReadout(HBoxContainer row)
     {
-        _box = new HBoxContainer
+        var stack = new VBoxContainer
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
         };
-        _box.AddThemeConstantOverride("separation", 7);
-        row.AddChild(_box);
+        stack.AddThemeConstantOverride("separation", 2);
+        row.AddChild(stack);
 
-        _tierBadge = AddBadge(_box, Control.MouseFilterEnum.Ignore, AstralPalette.EnemyAccent, 0.18f, new Vector2I(6, 1), "BOSS", out _tierLabel);
+        var titleRow = new HBoxContainer
+        {
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+        };
+        titleRow.AddThemeConstantOverride("separation", 6);
+        stack.AddChild(titleRow);
 
-        _name = new Label
+        _tierBadge = AddBadge(titleRow, Control.MouseFilterEnum.Ignore, AstralPalette.EnemyAccent, 0.18f, new Vector2I(6, 1), "BOSS", out _tierLabel);
+        _name = BuildNameLabel();
+        titleRow.AddChild(_name);
+
+        _badgesRow = new HBoxContainer
+        {
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            Visible = false
+        };
+        _badgesRow.AddThemeConstantOverride("separation", 5);
+        stack.AddChild(_badgesRow);
+
+        _doctrineBadge = AddDoctrineBadge(_badgesRow, AstralPalette.EnemyAccent, out _doctrineLabel);
+        _sectorBadge = AddBadge(_badgesRow, Control.MouseFilterEnum.Stop, AstralPalette.AccentBrass, 0.14f, new Vector2I(6, 1), "", out _sectorLabel);
+    }
+
+    private static Label BuildNameLabel()
+    {
+        var name = new Label
         {
             Text = "Encounter",
             CustomMinimumSize = new Vector2(100f, 0f),
@@ -43,11 +68,8 @@ internal sealed class EncounterReadout
             VerticalAlignment = VerticalAlignment.Center,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
-        AstralUiKit.StyleDisplayLabel(_name, 14, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
-        _box.AddChild(_name);
-
-        _doctrineBadge = AddDoctrineBadge(_box, AstralPalette.EnemyAccent, out _doctrineLabel);
-        _sectorBadge = AddBadge(_box, Control.MouseFilterEnum.Stop, AstralPalette.AccentBrass, 0.14f, new Vector2I(6, 2), "", out _sectorLabel);
+        AstralUiKit.StyleDisplayLabel(name, 14, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
+        return name;
     }
 
     /// <summary>Shows <paramref name="battle"/>'s encounter: its tier tag, its name with any doctrine, its phase, and its sector tag.</summary>
@@ -58,14 +80,15 @@ internal sealed class EncounterReadout
         Apply(_doctrineBadge, _doctrineLabel, DoctrineBadges.Of(battle));
         ShowPhase(BossPhaseBadges.Of(battle));
         Apply(_sectorBadge, _sectorLabel, EncounterBadges.SectorOf(battle.Encounter));
+        _badgesRow.Visible = _doctrineBadge.Visible || (_phaseBadge is { Visible: true }) || _sectorBadge.Visible;
     }
 
     private void ShowPhase(EncounterBadge? phaseLook)
     {
         if (phaseLook is not null && _phaseBadge is null)
         {
-            _phaseBadge = AddBadge(_box, Control.MouseFilterEnum.Stop, AstralPalette.AccentBrass, 0.16f, new Vector2I(6, 2), "", out _phaseLabel);
-            _box.MoveChild(_phaseBadge, _doctrineBadge.GetIndex() + 1);
+            _phaseBadge = AddBadge(_badgesRow, Control.MouseFilterEnum.Stop, AstralPalette.AccentBrass, 0.16f, new Vector2I(6, 1), "", out _phaseLabel);
+            _badgesRow.MoveChild(_phaseBadge, _doctrineBadge.GetIndex() + 1);
         }
 
         if (_phaseBadge is not null)

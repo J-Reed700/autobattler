@@ -22,12 +22,12 @@ internal static class ForgeUpgradeTile
         // The selection's restyle, which runs as soon as the tile is shown, gives the panel its style.
         var panel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(210f, 248f),
+            CustomMinimumSize = new Vector2(180f, 206f),
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
         };
         VBoxContainer col = AddFrame(panel, typeColor);
         AddTopRow(col, tile, typeColor);
-        ForgeCardPortrait.AddBanner(art, col, card.Portrait, 58f);
+        ForgeCardPortrait.AddBanner(art, col, card.Portrait, 46f);
         AddNameRow(col, tile);
 
         var descRich = new GlossaryRichText

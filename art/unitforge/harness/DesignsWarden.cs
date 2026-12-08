@@ -48,8 +48,9 @@ public static partial class Designs
                 Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = null, Plated = elite ? MaterialSlot.Armor : null },
             new DomePauldrons { Size = elite ? 1.24f : 1.08f, Screen = true,
                 Offset = new(elite ? 0.010f : 0f, 0.008f, 0.095f) },
-            new CarriedHourglass { Size = elite ? 0.42f : 0.38f, Face = new Vector3(0.42f, 0.05f, 0.90f), Braced = elite, Finials = king },
-            Polearm(tier));
+            new CarriedHourglass { Size = elite ? 0.42f : 0.38f, Face = new Vector3(0.42f, 0.05f, 0.90f), Braced = elite, Finials = king });
+        if (tier == Tier.Elite) AttachWardenHalberd(u);
+        else u.With(Polearm(tier));
         u.Rigid("hips", Shell(MaterialSlot.Trim,
             [V(0.194f, 0.992f), V(0.202f, 1.004f), V(0.202f, 1.052f), V(0.194f, 1.064f)],
             0.024f, 360f, new(1.02f, 0.94f), 90f, 22), Id);
@@ -81,9 +82,7 @@ public static partial class Designs
     }
 
     /// <summary>
-    /// The tier's polearm, each its own head in pale steel over the gilt gear: a glaive, one long blade with its edge
-    /// swelling out and its point swept back; a halberd, a spear point over a crescent axe with a back fluke and a gilt
-    /// edge; and the champion's spear, a glowing head cut like a clock's spade hand.
+    /// Standard's steel glaive and Champion's glowing clock-spade spear over the gilt gear hub.
     /// </summary>
     private static GearPolearm Polearm(Tier tier) => tier switch
     {
@@ -93,11 +92,6 @@ public static partial class Designs
             Outline = [new(-0.5f, 0f), new(0.5f, 0f), new(0.95f, 0.35f), new(0.85f, 0.7f),
                 new(0.3f, 0.92f), new(-0.55f, 1f), new(-0.6f, 0.6f)],
         },
-        Tier.Elite => new GearPolearm
-        {
-            Above = 0.8f, Below = 0.8f, Head = new Vector2(0.24f, 0.11f), Axe = new Vector2(0.48f, 0.23f),
-            Fluke = 0.14f, Edge = MaterialSlot.Plate, HaftSink = 0.025f,
-        },
         _ => new GearPolearm
         {
             Above = 0.8f, Below = 0.78f, Head = new Vector2(0.52f, 0.24f), Point = MaterialSlot.Energy,
@@ -105,4 +99,41 @@ public static partial class Designs
                 new(-0.25f, 0.5f), new(-0.3f, 0f)],
         },
     };
+
+    /// <summary>
+    /// Elite's Chrono-Halberd: a slender gunmetal haft crowned by a gilt clockwork gear socket, a proud crescent axe
+    /// blade carried clear of the pole on a narrow neck with a bright honed edge, a hooked back fluke, and a tall
+    /// steel spear tip.
+    /// </summary>
+    private static void AttachWardenHalberd(UnitBuild u)
+    {
+        const float Above = 0.74f, Below = 0.80f;
+        Matrix4x4 fist = Hands.Grip(u, "hand.R", Vector3.UnitY);
+        Matrix4x4 plane = StanceSpace.TurnedToward(u, "hand.R", fist, ScreenPlane.Toward(u));
+        u.Rigid("hand.R", Tube(MaterialSlot.Gunmetal, [new(0f, -Below, 0f), new(0f, Above + 0.02f, 0f)], 0.017f, 8), fist);
+        u.Rigid("hand.R", Cyl(MaterialSlot.Trim, 0.026f, 0.038f, 8), At(0f, -Below + 0.03f, 0f) * fist);
+        u.Rigid("hand.R", Cyl(MaterialSlot.Trim, 0.028f, 0.036f, 8), At(0f, Above - 0.14f, 0f) * fist);
+        Matrix4x4 hub = At(0f, Above, 0f) * plane;
+        u.Rigid("hand.R", Cyl(MaterialSlot.Trim, 0.032f, 0.095f, 10), hub);
+        u.Rigid("hand.R", Clockwork.Gear(MaterialSlot.Trim, 0.056f, 8, 0.022f, 0.028f), hub);
+        Vector2[] spear = [V(-0.028f, 0.04f), V(0.028f, 0.04f), V(0.052f, 0.13f), V(0f, 0.34f), V(-0.052f, 0.13f)];
+        u.Rigid("hand.R", Slab(MaterialSlot.Bone, 0.022f, 0.006f, spear), hub);
+        u.Rigid("hand.R", Slab(MaterialSlot.Plate, 0.026f, 0.004f,
+            [V(-0.014f, 0.08f), V(0.014f, 0.08f), V(0f, 0.31f)]), hub);
+        u.Rigid("hand.R", Box(MaterialSlot.Trim, 0.085f, 0.056f, 0.026f, 0.005f), At(-0.062f, 0f, 0f) * hub);
+        Vector2[] blade =
+        [
+            V(-0.085f, 0.040f), V(-0.145f, 0.115f), V(-0.195f, 0.195f), V(-0.245f, 0.100f),
+            V(-0.265f, -0.010f), V(-0.245f, -0.125f), V(-0.180f, -0.215f), V(-0.130f, -0.115f), V(-0.085f, -0.040f),
+        ];
+        u.Rigid("hand.R", Slab(MaterialSlot.Bone, 0.022f, 0.006f, blade), hub);
+        Vector3[] edge =
+        [
+            new(-0.195f, 0.195f, 0f), new(-0.250f, 0.100f, 0f), new(-0.270f, -0.010f, 0f),
+            new(-0.250f, -0.125f, 0f), new(-0.180f, -0.215f, 0f),
+        ];
+        u.Rigid("hand.R", Tube(MaterialSlot.Plate, edge, 0.013f, 6, 0.6f, Vector3.UnitZ), hub);
+        Vector2[] fluke = [V(0.032f, 0.030f), V(0.125f, 0.010f), V(0.135f, -0.048f), V(0.095f, -0.016f), V(0.032f, -0.032f)];
+        u.Rigid("hand.R", Slab(MaterialSlot.Bone, 0.020f, 0.005f, fluke), hub);
+    }
 }

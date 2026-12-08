@@ -152,7 +152,7 @@ public sealed class BossPhaseAbilityTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_boss_phase_ability_test"),
             "Boss Phase Ability Test",
-            [new EnemySpawnSpec(BossId, arena.BossCol, arena.BossRow, SpawnPulse: 1)],
+            [new EnemySpawnSpec(BossId, arena.BossCol, arena.BossRow, SpawnPulse: 1, StartingTier: PromotionTiers.Base)],
             arena.Layout,
             EncounterTier.Boss);
         return new BattleAggregate(
