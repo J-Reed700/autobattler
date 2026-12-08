@@ -107,7 +107,7 @@ def infer_faction(uid: str) -> str:
         return "commander"
     if uid.startswith("enemy_"):
         return "enemy"
-    for prefix in ("forge_", "chrono_", "aegis_", "eclipse_", "kinetic_", "ossuary_", "void_", "neutral_"):
+    for prefix in ("forge_", "chrono_", "aegis_", "eclipse_", "kinetic_", "ossuary_", "void_", "neutral_", "nether_"):
         if uid.startswith(prefix):
             return prefix.rstrip("_")
     return "core"
@@ -264,8 +264,16 @@ def write_feedback_markdown(data: dict) -> None:
 
 
 class ReviewAppState:
-    def __init__(self) -> None:
-        self.units = parse_units()
+    def __init__(self, only_ids: list[str] | None = None) -> None:
+        all_units = parse_units()
+        if only_ids is not None:
+            by_id = {u["id"]: u for u in all_units}
+            unknown = [uid for uid in only_ids if uid not in by_id]
+            if unknown:
+                raise ValueError(f"Unknown unit id(s) passed to --only: {', '.join(unknown)}")
+            self.units = [by_id[uid] for uid in only_ids]
+        else:
+            self.units = all_units
         self.spec_by_id = {u["id"]: u["spec"] for u in self.units}
         self.diff_cache: dict[str, float | None] = {}
         self.render_version: dict[str, int] = {}
@@ -307,7 +315,7 @@ class ReviewAppState:
         return True
 
 
-STATE = ReviewAppState()
+STATE: ReviewAppState = ReviewAppState()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -417,12 +425,34 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
+    global STATE
     parser = argparse.ArgumentParser(description="UnitForge Roster Review Server")
     parser.add_argument("--port", type=int, default=5188)
-    parser.add_argument("--render", action="store_true", help="Force re-render all 141 units before serving")
+    parser.add_argument("--render", action="store_true", help="Force re-render selected units before serving")
     parser.add_argument("--no-render", action="store_true", help="Skip missing render check on startup")
     parser.add_argument("--render-only", action="store_true", help="Render all missing/forced units and exit")
+    parser.add_argument(
+        "--only",
+        action="append",
+        default=None,
+        help="Comma-separated unit IDs (repeatable) to restrict the reviewer to only those units",
+    )
     args = parser.parse_args()
+
+    only_ids: list[str] | None = None
+    if args.only:
+        seen: set[str] = set()
+        only_ids = []
+        for group in args.only:
+            for item in group.split(","):
+                uid = item.strip()
+                if uid and uid not in seen:
+                    seen.add(uid)
+                    only_ids.append(uid)
+        if not only_ids:
+            parser.error("--only requires at least one non-empty unit id")
+
+    STATE = ReviewAppState(only_ids=only_ids)
 
     if not args.no_render:
         STATE.ensure_renders(force=args.render)

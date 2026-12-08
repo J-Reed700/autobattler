@@ -4528,15 +4528,15 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   autowrap_mode = 3
 event bark shown in the boss slot: KHA'THUN, THE UNRAVELER says "Your angles are crude, Commander. Let me fold this grid inside out."
 == checkpoint 251 at frame 712: boss_khathun_architect's entrance taunt as its battle opens
-resource Image#f3f4a355f06155f0
-  data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #a20f6418d9f209bc}
-resource Image#cc41ce920412dd60
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #5b7c0ea828eb2fde}
-resource ImageTexture#78ffa7322466b0ed
-  image = Image#cc41ce920412dd60
-resource ImageTexture#2bb009cf41ec851e
-  image = Image#f3f4a355f06155f0
-  metadata/pixelforge_strip = ImageTexture#78ffa7322466b0ed
+resource Image#d89502bf0968bb28
+  data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #beae8f8b2bb244e8}
+resource Image#908da848143eff2a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #3539a6ca608365e5}
+resource ImageTexture#bb1470771f46b1e6
+  image = Image#908da848143eff2a
+resource ImageTexture#51ec72cde5c07080
+  image = Image#d89502bf0968bb28
+  metadata/pixelforge_strip = ImageTexture#bb1470771f46b1e6
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -4647,7 +4647,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2bb009cf41ec851e
+  texture = ImageTexture#51ec72cde5c07080
   expand_mode = 1
   stretch_mode = 5
 event bark shown in the boss slot: KHA'THUN, THE UNRAVELER says "Every law of this arena was drafted by my hand — and I am erasing it."

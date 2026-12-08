@@ -6,11 +6,13 @@ using PixelForge.Shading;
 using static Kit;
 
 /// <summary>
-/// Kha'thun, The Unraveler (<c>boss_khathun_architect</c>): Act 5 Colossal Void Dimension Non-Euclidean Architect Deity
-/// rendered natively at 512×512 on <see cref="StructureRig"/>. A towering levitating fractured obsidian octahedron
-/// prism cage split apart into sheared bone-inlaid monolith plates revealing a roaring magenta-and-cyan singularity
-/// event-horizon core with geometric rune bands, crowned by tilted concentric impossible-angle crystalline halos,
-/// floating shattered monolith shards, and six articulated angular shadow-crystal blade-arms framing the core.
+/// Kha'thun, The Unraveler (<c>boss_khathun_architect</c>): Act 5 Colossal Void Dimension Reality-Unraveler rendered
+/// natively at 512×512 on <see cref="StructureRig"/>. A monumental sculpted dark-obsidian sovereign cathedral-monolith
+/// split cleanly down the center by a burning vertical dimensional rift-chasm housing a suspended cyclopean void-eye,
+/// flanked by sweeping curved bone-and-obsidian cathedral rib-wings, heavy floating rune-carved monolith obelisk
+/// tablets, and thick sculpted void-tendrils coiling around an ancient hovering obsidian pedestal ring. Escalates
+/// from an awakened cathedral monolith (Standard) to tiered curved rib-wings and flanking rune tablets (Elite) to a
+/// full reality-shattering cathedral spire-crown, surging void tendrils, and blazing dimensional core (Champion).
 /// </summary>
 public static partial class Designs
 {
@@ -18,232 +20,315 @@ public static partial class Designs
     private static UnitBuild BossKhathun(Tier tier)
     {
         bool elite = tier >= Tier.Elite, king = tier == Tier.Champion;
-        float top = king ? 2.96f : elite ? 2.72f : 2.50f;
-        var u = StyleKhathun(new UnitBuild(new StructureRig(0.44f, 1.84f, top, 0.50f), UnitFaction.Eclipse))
+        float top = king ? 3.06f : elite ? 2.86f : 2.68f;
+        var u = StyleKhathun(new UnitBuild(new StructureRig(0.44f, 1.88f, top, 0.50f), UnitFaction.Eclipse))
             .Colossal().Standing(ProceduralRig.Idle, 0f).Scaled(2.04f * tier.Size());
 
         Matrix4x4 view = ViewerFrame.On(u, "base", Vector3.Zero);
-        Matrix4x4 angled = Rot(0f, -18f, 0f) * view;
-        AttachKhathunRiftPlinth(u, angled, elite, king);
-        AttachKhathunPrismCage(u, angled, elite, king);
-        AttachKhathunSingularityCore(u, angled, elite, king);
-        AttachKhathunCrystalHalos(u, view, elite, king);
-        AttachKhathunCrystalArms(u, angled, elite, king);
-        AttachKhathunMonolithShards(u, angled, elite, king);
+        Matrix4x4 face = Rot(0f, -12f, 0f) * view;
+        AttachKhathunPedestalAndTendrils(u, face, elite, king);
+        AttachKhathunCathedralWings(u, face, elite, king);
+        AttachKhathunSplitMonolith(u, face, elite, king);
+        AttachKhathunRiftEyeAndFissure(u, face, elite, king);
+        AttachKhathunRuneTablets(u, face, elite, king);
+        if (king) AttachKhathunSovereignCrown(u, face);
         return u;
     }
 
     private static UnitBuild StyleKhathun(UnitBuild u)
     {
-        var magentaRamp = new RampStyle(4, 0.28f, 0.06f, 6f, 1.25f);
-        var cyanRamp = new RampStyle(4, 0.26f, 0.07f, 5f, 1.25f);
-        var amethystRamp = new RampStyle(4, 0.28f, 0.05f, 6f, 1.20f);
+        var magentaRamp = new RampStyle(3, 0.16f, 0.06f, 5f, 1.22f);
+        var cyanRamp = new RampStyle(3, 0.16f, 0.06f, 4f, 1.20f);
+        var amethystRamp = new RampStyle(3, 0.16f, 0.05f, 5f, 1.18f);
         return u
-            .Glow(Rgb.FromHex("#2cf4ff"))
-            .Backdropped(Rgb.FromHex("#09061a"))
-            .Style(MaterialSlot.Abyss, TwoTone.Of("#05040c", 0.03f, 0.02f))
-            .Style(MaterialSlot.Stone, TwoTone.Of("#16112a", 0.08f, 0.04f))
-            .Style(MaterialSlot.Armor, TwoTone.Of("#2b1f54", 0.10f, 0.04f))
-            .Style(MaterialSlot.Plate, TwoTone.Of("#543c92", 0.10f, 0.04f))
-            .Style(MaterialSlot.Trim, TwoTone.Of("#8f78c4", 0.09f, 0.04f))
-            .Style(MaterialSlot.Bone, TwoTone.Of("#e4dcf2", 0.09f, 0.04f))
+            .Glow(Rgb.FromHex("#ff2e93"))
+            .Backdropped(Rgb.FromHex("#0c051a"))
+            .Style(MaterialSlot.Abyss, TwoTone.Of("#05030a", 0.03f, 0.02f))
+            .Style(MaterialSlot.Stone, TwoTone.Of("#150f28", 0.08f, 0.04f))
+            .Style(MaterialSlot.Hide, TwoTone.Of("#231442", 0.09f, 0.04f))
+            .Style(MaterialSlot.Armor, TwoTone.Of("#3b236c", 0.10f, 0.04f))
+            .Style(MaterialSlot.Plate, TwoTone.Of("#6e56a0", 0.10f, 0.04f))
+            .Style(MaterialSlot.Bone, TwoTone.Of("#e8dff4", 0.09f, 0.04f))
             .Style(MaterialSlot.Lava, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#ff2e93"), magentaRamp), 0f, 1f, true))
-            .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#2cf4ff"), cyanRamp), 0f, 1f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#a644ff"), amethystRamp), 0f, 1f, true));
+                PaletteRamp.Create(Rgb.FromHex("#9e42ff"), amethystRamp), 0f, 1f, true))
+            .Style(MaterialSlot.Energy, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#4cf4ff"), cyanRamp), 0f, 1f, true));
     }
 
-    private static void AttachKhathunRiftPlinth(UnitBuild u, Matrix4x4 angled, bool elite, bool king)
+    private static void AttachKhathunPedestalAndTendrils(UnitBuild u, Matrix4x4 face, bool elite, bool king)
     {
         float g = king ? 1.14f : elite ? 1.07f : 1f;
-        Vector2[] dais = [V(0f, 0.02f), V(0.96f * g, 0.02f), V(1.04f * g, 0.14f), V(0.84f * g, 0.24f), V(0f, 0.24f)];
-        u.Rigid("base", Shape.Lathe(MaterialSlot.Stone, dais, 8, faceted: true), angled);
-        u.Rigid("base", Torus.Of(MaterialSlot.Energy, 0.92f * g, 0.050f, 8, 6), At(0f, 0.18f, 0f) * angled);
-        u.Rigid("base", Torus.Of(MaterialSlot.Lava, 0.66f * g, 0.046f, 6, 6), Rot(0f, 30f, 0f) * At(0f, 0.24f, 0f) * angled);
+        // Ancient sculpted dark-obsidian hovering basin & ring framing a deep Abyss void-well underneath the monolith.
+        Vector2[] basin = [V(0f, 0.02f), V(1.06f * g, 0.04f), V(1.14f * g, 0.16f), V(0.86f * g, 0.25f), V(0f, 0.22f)];
+        u.Rigid("base", Shape.Lathe(MaterialSlot.Abyss, basin, 24, smoothProfile: true), face);
+        u.Rigid("base", Torus.Of(MaterialSlot.Stone, 1.04f * g, 0.102f, 26, 8), At(0f, 0.15f, 0f) * face);
+        u.Rigid("base", Torus.Of(MaterialSlot.Plate, 1.11f * g, 0.036f, 26, 7), At(0f, 0.18f, 0f) * face);
+        u.Rigid("base", Torus.Of(MaterialSlot.Crystal, 0.80f * g, 0.056f, 24, 7), At(0f, 0.22f, 0.02f) * face);
+        u.Rigid("base", Torus.Of(MaterialSlot.Lava, 0.52f * g, 0.050f, 20, 7), At(0f, 0.25f, 0.04f) * face);
         if (king)
         {
-            u.Rigid("base", Torus.Of(MaterialSlot.Crystal, 1.08f * g, 0.046f, 8, 6), Rot(0f, 22.5f, 0f) * At(0f, 0.11f, 0f) * angled);
+            u.Rigid("base", Torus.Of(MaterialSlot.Energy, 1.16f * g, 0.042f, 28, 7), At(0f, 0.09f, 0f) * face);
         }
 
+        // Thick sculpted void-tendrils coiling up from the pedestal ring to clasp the hovering monolith base.
+        Vector3[] frontCoil = new Curve(
+            new(0.88f * g, 0.18f, 0.36f * g), new(1.12f * g, 0.44f, 0.28f * g),
+            new(0.84f * g, 0.82f, 0.24f * g), new(0.46f * g, 1.08f, 0.16f * g)).Path(9);
+        Vector3[] backCoil = new Curve(
+            new(0.76f * g, 0.20f, -0.26f * g), new(1.16f * g, 0.58f, -0.24f * g),
+            new(1.00f * g, 1.06f, -0.10f * g), new(0.58f * g, 1.28f, -0.02f * g)).Path(9);
         Symmetry.Pair(u, "base", [
-            Tube(MaterialSlot.Armor, [new(0.64f * g, 0.22f, 0.20f * g), new(0.46f * g, 0.62f, 0.12f * g), new(0.32f * g, 0.94f, 0.06f * g)],
-                [0.084f, 0.064f, 0.048f], 4, faceted: true),
-            Tube(MaterialSlot.Energy, [new(0.64f * g, 0.22f, 0.20f * g), new(0.46f * g, 0.62f, 0.12f * g), new(0.32f * g, 0.94f, 0.06f * g)],
-                [0.034f, 0.028f, 0.024f], 4, faceted: true).Moved(At(0.04f, 0f, 0.04f)),
-            Spike(MaterialSlot.Bone, 0.072f * g, (king ? 0.44f : 0.30f) * g, 4)
-                .Moved(Rot(0f, 0f, -18f) * At(0.84f * g, 0.18f, 0.20f * g)),
-        ], Id, angled);
+            Tube(MaterialSlot.Hide, frontCoil, [0.114f, 0.104f, 0.094f, 0.082f, 0.070f, 0.060f, 0.050f, 0.040f, 0.028f], 8),
+            Tube(MaterialSlot.Crystal, frontCoil, [0.044f, 0.040f, 0.036f, 0.032f, 0.028f, 0.026f, 0.022f, 0.018f, 0.014f], 6)
+                .Moved(At(-0.03f, 0.02f, 0.050f)),
+            Spike(MaterialSlot.Stone, 0.14f * g, (king ? 0.58f : 0.44f) * g, 5)
+                .Moved(Rot(12f, 0f, -22f) * At(0.96f * g, 0.16f, 0.20f * g)),
+            Spike(MaterialSlot.Bone, 0.064f * g, (king ? 0.44f : 0.30f) * g, 5)
+                .Moved(Rot(14f, 0f, -30f) * At(0.86f * g, 0.22f, 0.28f * g)),
+        ], Id, face);
+
+        if (!elite) return;
+        Symmetry.Pair(u, "base", [
+            Tube(MaterialSlot.Stone, backCoil, [0.102f, 0.094f, 0.086f, 0.076f, 0.066f, 0.056f, 0.046f, 0.036f, 0.026f], 8),
+            Tube(MaterialSlot.Lava, backCoil, [0.038f, 0.034f, 0.030f, 0.028f, 0.024f, 0.022f, 0.018f, 0.016f, 0.012f], 6)
+                .Moved(At(0.02f, 0.01f, 0.044f)),
+        ], Id, face);
     }
 
-    private static void AttachKhathunPrismCage(UnitBuild u, Matrix4x4 angled, bool elite, bool king)
+    private static void AttachKhathunSplitMonolith(UnitBuild u, Matrix4x4 face, bool elite, bool king)
     {
-        float g = king ? 1.12f : elite ? 1.06f : 1f;
-        Vector2[] lowerPyr = [V(0.02f, 0.44f), V(0.54f * g, 1.16f), V(0.44f * g, 1.24f), V(0.02f, 1.16f)];
-        u.Rigid("shaft", Shape.Lathe(MaterialSlot.Stone, lowerPyr, 4, faceted: true), Rot(0f, 45f, 0f) * angled);
-        u.Rigid("shaft", Torus.Of(MaterialSlot.Energy, 0.50f * g, 0.036f, 4, 5), Rot(0f, 45f, 0f) * At(0f, 1.16f, 0f) * angled);
-        Symmetry.Pair(u, "shaft", Tube(MaterialSlot.Bone,
-            [new(0.02f, 0.42f, 0.02f), new(0.38f * g, 1.16f, 0.38f * g)], [0.032f, 0.042f], 4, faceted: true), Id, angled);
+        float w = king ? 1.14f : elite ? 1.07f : 1f;
+        float h = king ? 1.12f : elite ? 1.07f : 1.03f;
+        float gap = king ? 0.22f : elite ? 0.20f : 0.18f;
 
-        // UPPER FRACTURED NON-EUCLIDEAN MONOLITH CROWN-PRISM: cleanly separated fracture cracks (ZERO z-fighting!).
-        Matrix4x4 top = At(0f, 1.82f, 0f) * angled;
-        u.Rigid("crown", Slab(MaterialSlot.Stone, 0.26f * g, 0.016f,
-            V(0f, 0.84f * g), V(0.18f * g, 0.10f), V(0f, -0.02f), V(-0.18f * g, 0.10f)), top);
-        u.Rigid("crown", Slab(MaterialSlot.Bone, 0.30f * g, 0.008f,
-            V(0f, 0.88f * g), V(0.065f * g, 0.14f), V(0f, 0.04f), V(-0.065f * g, 0.14f)), At(0f, 0f, 0.03f) * top);
-        Symmetry.Pair(u, "crown", [
-            Slab(MaterialSlot.Armor, 0.24f * g, 0.014f,
-                V(0.24f * g, 0.04f), V(0.58f * g, 0.06f), V(0.36f * g, 0.66f * g), V(0.20f * g, 0.52f * g))
-                .Moved(Rot(0f, 14f, -8f) * At(0.04f * g, 0.04f, -0.02f)),
-            Slab(MaterialSlot.Lava, 0.14f * g, 0.008f,
-                V(0.15f * g, 0.06f), V(0.23f * g, 0.06f), V(0.19f * g, 0.54f * g), V(0.12f * g, 0.50f * g))
-                .Moved(At(0f, 0.02f, 0.09f)),
-            Tube(MaterialSlot.Bone, [new(0.58f * g, 0.08f, 0.10f), new(0.36f * g, 0.68f * g, 0.08f)],
-                [0.036f, 0.028f], 4, faceted: true),
-        ], Id, top);
+        // Twin massive sculpted dark-obsidian Gothic cathedral monolith halves split apart down the center!
+        Vector2[] halfBody =
+        [
+            V(gap * 0.72f, 0.48f), V(0.42f * w, 0.64f), V(0.68f * w, 1.18f),
+            V(0.76f * w, 1.80f), V(0.58f * w, 2.34f * h), V(0.30f * w, 2.66f * h),
+            V(gap * 0.90f, 2.24f * h), V(gap * 1.48f, 1.76f), V(gap * 1.56f, 1.24f), V(gap * 0.88f, 0.80f),
+        ];
+        Vector2[] buttress =
+        [
+            V(0.32f * w, 0.76f), V(0.58f * w, 1.20f), V(0.64f * w, 1.78f),
+            V(0.46f * w, 2.26f * h), V(0.32f * w, 2.10f * h), V(0.44f * w, 1.64f), V(0.40f * w, 1.14f),
+        ];
+        Vector3[] innerRib = new Curve(
+            new(gap * 0.82f, 0.66f, 0.20f), new(gap * 1.64f, 1.22f, 0.22f),
+            new(gap * 1.56f, 1.78f, 0.22f), new(0.28f * w, 2.58f * h, 0.16f)).Path(9);
+        Vector3[] outerRib = new Curve(
+            new(0.42f * w, 0.68f, 0.16f), new(0.70f * w, 1.22f, 0.16f),
+            new(0.76f * w, 1.80f, 0.14f), new(0.56f * w, 2.40f * h, 0.10f)).Path(8);
 
-        // Four angular obsidian containment pylons with proud architectural bone collar clamps (zero stray white crumbs!).
-        for (int k = 0; k < 4; k++)
-        {
-            float ang = (45f + (k * 90f)) * MathF.PI / 180f;
-            float r = 0.50f * g;
-            Vector3 p0 = new(MathF.Cos(ang) * r, 1.10f, MathF.Sin(ang) * r);
-            Vector3 pm = new(MathF.Cos(ang) * (r + 0.16f * g), 1.48f, MathF.Sin(ang) * (r + 0.16f * g));
-            Vector3 p1 = new(MathF.Cos(ang) * r, 1.88f, MathF.Sin(ang) * r);
-            u.Rigid("shaft", Tube(MaterialSlot.Armor, [p0, pm, p1], [0.068f, 0.084f, 0.068f], 4, faceted: true), angled);
-            u.Rigid("shaft", Box(MaterialSlot.Bone, 0.138f, 0.14f * g, 0.138f, 0.012f), Rot(0f, 45f, 0f) * At(pm) * angled);
-        }
+        Symmetry.Pair(u, "shaft", [
+            Slab(MaterialSlot.Stone, 0.42f * w, 0.026f, halfBody),
+            Slab(MaterialSlot.Armor, 0.46f * w, 0.016f, buttress),
+            Slab(MaterialSlot.Plate, 0.48f * w, 0.010f,
+                V(0.42f * w, 1.22f), V(0.56f * w, 1.30f), V(0.58f * w, 1.76f), V(0.46f * w, 2.04f * h), V(0.40f * w, 1.68f)),
+            Tube(MaterialSlot.Bone, innerRib, [0.044f, 0.056f, 0.064f, 0.068f, 0.068f, 0.064f, 0.058f, 0.048f, 0.032f], 7),
+            Tube(MaterialSlot.Bone, outerRib, [0.036f, 0.046f, 0.052f, 0.056f, 0.052f, 0.044f, 0.034f, 0.022f], 7),
+            // Tall soaring Gothic cathedral spire pinnacles crowning each monolith half!
+            Spike(MaterialSlot.Stone, 0.13f * w, (king ? 0.68f : elite ? 0.58f : 0.48f), 6)
+                .Moved(Rot(0f, 0f, -5f) * At(0.32f * w, 2.46f * h, 0.02f)),
+            Spike(MaterialSlot.Bone, 0.056f * w, (king ? 0.62f : elite ? 0.52f : 0.42f), 5)
+                .Moved(Rot(0f, 0f, -5f) * At(0.32f * w, 2.50f * h, 0.12f)),
+        ], Id, face);
+
+        // Carved lower keystone spire hovering just above the void basin, binding the split monolith halves.
+        Vector2[] keel = [V(0f, 0.30f), V(0.26f * w, 0.62f), V(0.18f * w, 0.84f), V(0f, 0.72f), V(-0.18f * w, 0.84f), V(-0.26f * w, 0.62f)];
+        u.Rigid("shaft", Slab(MaterialSlot.Stone, 0.32f * w, 0.020f, keel), face);
+        u.Rigid("shaft", Slab(MaterialSlot.Bone, 0.36f * w, 0.010f,
+            V(0f, 0.34f), V(0.08f * w, 0.62f), V(0f, 0.72f), V(-0.08f * w, 0.62f)), At(0f, 0f, 0.02f) * face);
     }
 
-    private static void AttachKhathunSingularityCore(UnitBuild u, Matrix4x4 angled, bool elite, bool king)
+    private static void AttachKhathunRiftEyeAndFissure(UnitBuild u, Matrix4x4 face, bool elite, bool king)
     {
-        float g = king ? 1.16f : elite ? 1.08f : 1f;
-        Matrix4x4 core = At(0f, 1.48f, 0.04f) * angled;
+        float g = king ? 1.14f : elite ? 1.07f : 1f;
+        Matrix4x4 rift = At(0f, 1.50f, 0.06f) * face;
 
-        Vector2[] starCyan = Star(0.40f * g, 0.18f * g, 4);
-        Vector2[] starMag = Star(0.36f * g, 0.16f * g, 4);
-        u.Rigid("shaft", Slab(MaterialSlot.Energy, 0.08f, 0.010f, starCyan), Rot(0f, 0f, 45f) * core);
-        u.Rigid("shaft", Slab(MaterialSlot.Lava, 0.10f, 0.010f, starMag), At(0f, 0f, 0.06f * g) * core);
+        // Deep burning vertical dimensional rift-chasm splitting the cathedral monolith from keel to spire!
+        Vector2[] voidChasm =
+        [
+            V(0f, 1.08f * g), V(0.16f * g, 0.62f * g), V(0.30f * g, 0.02f),
+            V(0.19f * g, -0.56f * g), V(0f, -0.94f * g),
+            V(-0.19f * g, -0.56f * g), V(-0.30f * g, 0.02f), V(-0.16f * g, 0.62f * g),
+        ];
+        Vector2[] magRift =
+        [
+            V(0f, 0.98f * g), V(0.11f * g, 0.52f * g), V(0.24f * g, 0.02f),
+            V(0.13f * g, -0.50f * g), V(0f, -0.84f * g),
+            V(-0.13f * g, -0.50f * g), V(-0.24f * g, 0.02f), V(-0.11f * g, 0.52f * g),
+        ];
+        Vector2[] cyanCore =
+        [
+            V(0f, 0.80f * g), V(0.065f * g, 0.38f * g), V(0.14f * g, 0.02f),
+            V(0.075f * g, -0.36f * g), V(0f, -0.68f * g),
+            V(-0.075f * g, -0.36f * g), V(-0.14f * g, 0.02f), V(-0.065f * g, 0.38f * g),
+        ];
+        u.Rigid("shaft", Slab(MaterialSlot.Abyss, 0.34f * g, 0.016f, voidChasm), rift);
+        u.Rigid("shaft", Slab(MaterialSlot.Crystal, 0.18f * g, 0.012f, voidChasm.Select(p => p * 0.88f).ToArray()),
+            At(0f, 0f, 0.09f * g) * rift);
+        u.Rigid("shaft", Slab(MaterialSlot.Lava, 0.14f * g, 0.010f, magRift), At(0f, 0f, 0.15f * g) * rift);
+        u.Rigid("shaft", Slab(MaterialSlot.Energy, 0.10f * g, 0.008f, cyanCore), At(0f, 0f, 0.20f * g) * rift);
 
-        Vector2[] voidDia = [V(0f, 0.22f * g), V(0.18f * g, 0f), V(0f, -0.22f * g), V(-0.18f * g, 0f)];
-        u.Rigid("shaft", Slab(MaterialSlot.Abyss, 0.18f * g, 0.014f, voidDia), At(0f, 0f, 0.12f * g) * core);
-        u.Rigid("shaft", Torus.Of(MaterialSlot.Energy, 0.19f * g, 0.028f, 4, 4).Moved(Rot(90f)), At(0f, 0f, 0.21f * g) * core);
-        u.Rigid("shaft", Box(MaterialSlot.Bone, 0.064f * g, 0.064f * g, 0.064f * g, 0.006f), Rot(45f, 45f, 0f) * At(0f, 0f, 0.24f * g) * core);
+        // Ominous cyclopean eldritch void-eye framed in a heavy sculpted dark-obsidian & bone brow socket!
+        Matrix4x4 eye = At(0f, 0.04f, 0.24f * g) * rift;
+        u.Rigid("shaft", Slab(MaterialSlot.Stone, 0.16f * g, 0.012f, KhathunAlmond(0.35f * g, 0.24f * g)),
+            At(0f, 0f, -0.02f) * eye);
+        u.Rigid("shaft", Slab(MaterialSlot.Abyss, 0.14f * g, 0.010f, KhathunAlmond(0.30f * g, 0.20f * g)), eye);
+        u.Rigid("shaft", Slab(MaterialSlot.Bone, 0.08f * g, 0.008f, KhathunAlmond(0.24f * g, 0.15f * g)),
+            At(0f, 0f, 0.062f * g) * eye);
+        u.Rigid("shaft", Slab(MaterialSlot.Lava, 0.06f * g, 0.006f, KhathunDisc(0.142f * g, 14)),
+            At(0f, 0f, 0.102f * g) * eye);
+        u.Rigid("shaft", Slab(MaterialSlot.Energy, 0.05f * g, 0.005f, KhathunDisc(0.088f * g, 12)),
+            At(0f, 0f, 0.130f * g) * eye);
+        Vector2[] slit = [V(0f, 0.165f * g), V(0.044f * g, 0f), V(0f, -0.165f * g), V(-0.044f * g, 0f)];
+        u.Rigid("shaft", Slab(MaterialSlot.Abyss, 0.06f * g, 0.004f, slit), At(0f, 0f, 0.156f * g) * eye);
 
-        u.Rigid("shaft", Torus.Of(MaterialSlot.Energy, 0.44f * g, 0.038f, 6, 5), Rot(64f, 22f, -32f) * core);
-        u.Rigid("shaft", Torus.Of(MaterialSlot.Lava, 0.46f * g, 0.036f, 8, 5), Rot(68f, -28f, 36f) * core);
+        Vector3[] upperLid = new Curve(
+            new(-0.33f * g, 0f, 0.06f), new(-0.14f * g, 0.22f * g, 0.12f),
+            new(0.14f * g, 0.22f * g, 0.12f), new(0.33f * g, 0f, 0.06f)).Path(7);
+        Vector3[] lowerLid = new Curve(
+            new(-0.32f * g, 0f, 0.06f), new(-0.14f * g, -0.20f * g, 0.11f),
+            new(0.14f * g, -0.20f * g, 0.11f), new(0.32f * g, 0f, 0.06f)).Path(7);
+        u.Rigid("shaft", Tube(MaterialSlot.Bone, upperLid, [0.022f, 0.036f, 0.042f, 0.046f, 0.042f, 0.036f, 0.022f], 6), eye);
+        u.Rigid("shaft", Tube(MaterialSlot.Plate, lowerLid, [0.018f, 0.030f, 0.034f, 0.036f, 0.034f, 0.030f, 0.018f], 6), eye);
+        u.Rigid("shaft", Spike(MaterialSlot.Bone, 0.036f * g, 0.18f * g, 5), At(0f, 0.20f * g, 0.11f) * eye);
+        u.Rigid("shaft", Spike(MaterialSlot.Bone, 0.032f * g, 0.16f * g, 5).Moved(Rot(180f)),
+            At(0f, -0.19f * g, 0.11f) * eye);
+    }
+
+    private static void AttachKhathunCathedralWings(UnitBuild u, Matrix4x4 face, bool elite, bool king)
+    {
+        float s = king ? 1.18f : elite ? 1.10f : 1.02f;
+        // True curved Gothic cathedral flying-buttress rib-wings sweeping organically upward & outward!
+        AttachKhathunCurvedRibWing(u, face, y0: 1.72f, reach: 1.54f * s, lift: 0.96f * s, zBack: -0.24f, MaterialSlot.Lava, elite);
         if (elite)
         {
-            u.Rigid("shaft", Torus.Of(MaterialSlot.Bone, 0.54f * g, 0.028f, 4, 4), Rot(86f, 12f, 20f) * core);
+            AttachKhathunCurvedRibWing(u, face, y0: 1.24f, reach: 1.40f * s, lift: -0.32f * s, zBack: -0.20f, MaterialSlot.Crystal, true);
         }
-    }
-
-    private static void AttachKhathunCrystalHalos(UnitBuild u, Matrix4x4 view, bool elite, bool king)
-    {
-        float g = king ? 1.14f : elite ? 1.07f : 1f;
-        Matrix4x4 halo = At(0f, 2.12f, -0.28f) * view;
-
-        u.Rigid("crown", Torus.Of(MaterialSlot.Crystal, 0.86f * g, 0.056f, 6, 5).Moved(Rot(90f)), Rot(8f, -14f, 14f) * halo);
-        u.Rigid("crown", Torus.Of(MaterialSlot.Energy, 0.64f * g, 0.042f, 4, 5).Moved(Rot(90f)), Rot(-10f, 12f, -18f) * halo);
-
-        if (!elite) return;
-        Matrix4x4 h2 = Rot(-14f, 20f, -24f) * halo;
-        u.Rigid("crown", Torus.Of(MaterialSlot.Bone, 1.04f * g, 0.046f, 8, 5).Moved(Rot(90f)), h2);
-        for (int k = 0; k < 4; k++)
+        if (king)
         {
-            float a = (MathF.Tau * k / 4f) + (MathF.PI / 4f);
-            Vector3 p = new(MathF.Cos(a) * 1.04f * g, MathF.Sin(a) * 1.04f * g, 0f);
-            u.Rigid("crown", Spike(k % 2 == 0 ? MaterialSlot.Energy : MaterialSlot.Lava, 0.056f, 0.26f * g, 4),
-                Rot(0f, 0f, (a * 180f / MathF.PI) - 90f) * At(p) * h2);
+            AttachKhathunCurvedRibWing(u, face, y0: 2.04f, reach: 1.36f * s, lift: 1.16f * s, zBack: -0.30f, MaterialSlot.Energy, true);
         }
+    }
 
-        if (!king) return;
-        Matrix4x4 h3 = Rot(6f, -8f, 6f) * At(0f, 0.06f, -0.08f) * halo;
-        u.Rigid("crown", Torus.Of(MaterialSlot.Lava, 1.24f * g, 0.054f, 6, 5).Moved(Rot(90f)), h3);
-        for (int k = 0; k < 6; k++)
+    private static void AttachKhathunCurvedRibWing(
+        UnitBuild u, Matrix4x4 face, float y0, float reach, float lift, float zBack, MaterialSlot vein, bool boneTrim)
+    {
+        // Sculpted curving Gothic wing silhouette with arched upper profile and scalloped trailing spires!
+        Vector2[] wingMass =
+        [
+            V(0.42f, 0.16f),
+            V(0.60f * reach, (0.58f * lift) + 0.34f),
+            V(0.84f * reach, (0.94f * lift) + 0.26f),
+            V(reach, lift + 0.08f),
+            V(0.86f * reach, (0.62f * lift) - 0.10f),
+            V(0.94f * reach, (0.34f * lift) - 0.24f),
+            V(0.72f * reach, (0.16f * lift) - 0.22f),
+            V(0.78f * reach, (0.00f * lift) - 0.38f),
+            V(0.54f * reach, -0.28f),
+            V(0.40f, -0.24f),
+        ];
+        Vector2[] innerPanel =
+        [
+            V(0.48f, 0.06f),
+            V(0.64f * reach, (0.50f * lift) + 0.22f),
+            V(0.86f * reach, (0.76f * lift) + 0.08f),
+            V(0.68f * reach, (0.18f * lift) - 0.16f),
+        ];
+        Vector3[] upperArch = new Curve(
+            new(0.44f, 0.14f, 0.06f), new(0.60f * reach, (0.58f * lift) + 0.34f, 0.05f),
+            new(0.84f * reach, (0.94f * lift) + 0.26f, 0.03f), new(reach * 1.03f, lift + 0.08f, 0f)).Path(9);
+        Vector3[] midArch = new Curve(
+            new(0.44f, -0.02f, 0.06f), new(0.62f * reach, (0.28f * lift) + 0.06f, 0.04f),
+            new(0.80f * reach, (0.38f * lift) - 0.08f, 0.02f), new(0.94f * reach, (0.34f * lift) - 0.24f, 0f)).Path(7);
+
+        Matrix4x4 mount = At(0f, y0, zBack);
+        Symmetry.Pair(u, "shaft", [
+            Slab(MaterialSlot.Stone, 0.11f, 0.014f, wingMass).Moved(mount),
+            Slab(MaterialSlot.Armor, 0.125f, 0.010f, innerPanel).Moved(mount),
+            Tube(boneTrim ? MaterialSlot.Bone : MaterialSlot.Plate, upperArch,
+                [0.074f, 0.070f, 0.064f, 0.058f, 0.052f, 0.046f, 0.040f, 0.032f, 0.020f], 7).Moved(mount),
+            Tube(MaterialSlot.Plate, midArch, [0.046f, 0.044f, 0.040f, 0.036f, 0.032f, 0.026f, 0.018f], 6).Moved(mount),
+            Tube(vein, upperArch, [0.028f, 0.026f, 0.024f, 0.022f, 0.020f, 0.018f, 0.016f, 0.014f, 0.010f], 5)
+                .Moved(At(0f, -0.048f, 0.04f) * mount),
+        ], Id, face);
+    }
+
+    private static void AttachKhathunRuneTablets(UnitBuild u, Matrix4x4 face, bool elite, bool king)
+    {
+        float g = king ? 1.12f : elite ? 1.06f : 1f;
+        // Tall sculpted floating obsidian rune-obelisk tablets tethered by curving void-tendrils (zero stubby pegs!).
+        AttachRuneTabletPair(u, face, new(1.16f * g, 0.92f, 0.24f), new(0.62f * g, 0.72f, 0.10f),
+            0.38f * g, -8f, MaterialSlot.Energy);
+        if (elite)
         {
-            float a = MathF.Tau * k / 6f;
-            Vector3 p = new(MathF.Cos(a) * 1.24f * g, MathF.Sin(a) * 1.24f * g, 0f);
-            u.Rigid("crown", Spike(k % 2 == 0 ? MaterialSlot.Bone : MaterialSlot.Crystal, 0.060f, 0.34f * g, 4),
-                Rot(0f, 0f, (a * 180f / MathF.PI) - 90f) * At(p) * h3);
+            AttachRuneTabletPair(u, face, new(1.26f * g, 1.72f, 0.16f), new(0.70f * g, 1.46f, 0.04f),
+                0.42f * g, 8f, MaterialSlot.Lava);
+        }
+        if (king)
+        {
+            AttachRuneTabletPair(u, face, new(0.96f * g, 2.56f, 0.10f), new(0.54f * g, 2.22f, 0f),
+                0.34f * g, -14f, MaterialSlot.Crystal);
         }
     }
 
-    private static void AttachKhathunCrystalArms(UnitBuild u, Matrix4x4 angled, bool elite, bool king)
+    private static void AttachRuneTabletPair(
+        UnitBuild u, Matrix4x4 face, Vector3 pos, Vector3 anchor, float h, float roll, MaterialSlot rune)
     {
-        float g = king ? 1.16f : elite ? 1.08f : 1f;
-        AttachCrystalArmPair(u, angled,
-            new(0.46f * g, 1.90f, -0.02f), new(1.12f * g, 2.22f, 0.06f), new(0.88f * g, 2.58f * g, 0.30f),
-            MaterialSlot.Energy, (elite, king));
-        AttachCrystalArmPair(u, angled,
-            new(0.56f * g, 1.50f, 0.04f), new(1.34f * g, 1.54f, 0.16f), new(1.06f * g, 1.18f, 0.46f),
-            MaterialSlot.Lava, (elite, king));
-        AttachCrystalArmPair(u, angled,
-            new(0.44f * g, 1.08f, 0.06f), new(1.08f * g, 0.84f, 0.22f), new(0.80f * g, 0.56f, 0.48f),
-            MaterialSlot.Crystal, (elite, king));
-    }
-
-    private static void AttachCrystalArmPair(
-        UnitBuild u, Matrix4x4 angled, Vector3 sh, Vector3 el, Vector3 wr,
-        MaterialSlot jointGlow, (bool Elite, bool King) flags)
-    {
-        Vector3 dir = Vector3.Normalize(wr - el);
-        Vector3 tip = wr + (dir * (flags.King ? 0.44f : flags.Elite ? 0.34f : 0.26f));
-        Vector3 clawA = wr + (dir * 0.28f) + new Vector3(0f, 0.11f, 0.06f);
-        Vector3 clawB = wr + (dir * 0.28f) + new Vector3(0f, -0.11f, 0.06f);
-        Vector3 elFin = el + new Vector3(0.24f, 0.14f, -0.02f);
-
+        float w = h * 0.38f;
+        Vector2[] slab = [V(0f, h), V(w, h * 0.60f), V(w * 0.84f, -h * 0.54f), V(0f, -h * 0.96f), V(-w * 0.84f, -h * 0.54f), V(-w, h * 0.60f)];
+        Vector2[] glyph = [V(0f, h * 0.58f), V(w * 0.34f, 0.04f), V(0f, -h * 0.52f), V(-w * 0.34f, 0.04f)];
+        Matrix4x4 m = Rot(6f, 18f, roll) * At(pos);
+        Vector3[] tether = new Curve(
+            anchor, anchor + new Vector3(0.22f, -0.14f, 0.08f),
+            pos + new Vector3(-0.18f, -0.22f, 0.04f), pos + new Vector3(0f, -h * 0.42f, -0.02f)).Path(7);
         Symmetry.Pair(u, "shaft", [
-            Box(MaterialSlot.Stone, 0.22f, 0.22f, 0.22f, 0.016f).Moved(Rot(0f, 0f, 45f) * At(sh)),
-            Tube(MaterialSlot.Armor, [sh, el], [0.115f, 0.092f], 4, faceted: true),
-            Box(jointGlow, 0.16f, 0.16f, 0.16f, 0.012f).Moved(Rot(0f, 45f, 45f) * At(el)),
-            Tube(MaterialSlot.Plate, [el, wr], [0.105f, 0.074f], 4, faceted: true),
-            Tube(MaterialSlot.Bone, [wr, tip], [0.060f, 0.018f], 4, faceted: true),
-            Tube(jointGlow, [wr, clawA], [0.040f, 0.016f], 4, faceted: true),
-            Tube(jointGlow, [wr, clawB], [0.040f, 0.016f], 4, faceted: true),
-            Tube(MaterialSlot.Stone, [el, elFin], [0.066f, 0.020f], 4, faceted: true),
-        ], Id, angled);
-
-        if (!flags.Elite) return;
-        Vector3 eliteFin = el + new Vector3(0.32f, 0.20f, -0.02f);
-        Symmetry.Pair(u, "shaft", [
-            Tube(MaterialSlot.Bone, [el, eliteFin], [0.052f, 0.018f], 4, faceted: true),
-            Box(flags.King ? MaterialSlot.Lava : jointGlow, 0.105f, 0.105f, 0.105f, 0.008f).Moved(Rot(45f, 45f, 0f) * At(wr)),
-        ], Id, angled);
+            Tube(MaterialSlot.Hide, tether, [0.056f, 0.050f, 0.046f, 0.042f, 0.038f, 0.034f, 0.028f], 7),
+            Slab(MaterialSlot.Stone, 0.16f, 0.016f, slab).Moved(m),
+            Slab(MaterialSlot.Bone, 0.18f, 0.008f, slab.Select(p => p * 0.82f).ToArray()).Moved(At(0f, 0f, 0.01f) * m),
+            Slab(MaterialSlot.Abyss, 0.19f, 0.006f, slab.Select(p => p * 0.66f).ToArray()).Moved(At(0f, 0f, 0.02f) * m),
+            Slab(rune, 0.21f, 0.005f, glyph).Moved(At(0f, 0f, 0.036f) * m),
+        ], Id, face);
     }
 
-    private static void AttachKhathunMonolithShards(UnitBuild u, Matrix4x4 angled, bool elite, bool king)
+    private static void AttachKhathunSovereignCrown(UnitBuild u, Matrix4x4 face)
     {
-        float g = king ? 1.14f : elite ? 1.07f : 1f;
-        AttachShardPair(u, angled, new(0.90f * g, 2.40f, -0.08f), new(0.46f * g, 2.10f, -0.04f), 0.30f * g, MaterialSlot.Energy);
-        AttachShardPair(u, angled, new(0.94f * g, 0.50f, -0.10f), new(0.50f * g, 0.88f, -0.02f), 0.26f * g, MaterialSlot.Lava);
-        if (!elite) return;
-        AttachShardPair(u, angled, new(1.28f * g, 1.94f, -0.14f), new(0.94f * g, 2.00f, -0.02f), 0.28f * g, MaterialSlot.Crystal);
-        if (!king) return;
-        AttachShardPair(u, angled, new(1.30f * g, 1.00f, -0.14f), new(0.96f * g, 0.92f, 0.08f), 0.30f * g, MaterialSlot.Energy);
-    }
-
-    private static void AttachShardPair(
-        UnitBuild u, Matrix4x4 angled, Vector3 pos, Vector3 anchor, float len, MaterialSlot rune)
-    {
-        Vector2[] wedge = [V(0f, len), V(len * 0.38f, len * 0.12f), V(len * 0.18f, -len * 0.68f), V(-len * 0.28f, -len * 0.28f)];
+        // Champion: monumental Gothic obsidian-and-bone cathedral arch crown framing a blazing vertical reality-tear!
+        Matrix4x4 crown = At(0f, 2.54f, -0.08f) * face;
+        Vector3[] arch = new Curve(
+            new(0.76f, -0.22f, 0f), new(0.86f, 0.24f, 0f),
+            new(0.46f, 0.66f, 0.02f), new(0.08f, 0.80f, 0.04f)).Path(8);
         Symmetry.Pair(u, "crown", [
-            Tube(rune, [anchor, pos], [0.030f, 0.026f], 4, faceted: true),
-            Slab(MaterialSlot.Stone, 0.13f, 0.012f, wedge).Moved(Rot(12f, 18f, -18f) * At(pos)),
-            Slab(rune, 0.145f, 0.006f, V(0f, len * 0.56f), V(len * 0.14f, 0f), V(0f, -len * 0.38f), V(-len * 0.14f, 0f))
-                .Moved(Rot(12f, 18f, -18f) * At(pos)),
-        ], Id, angled);
+            Tube(MaterialSlot.Stone, arch, [0.108f, 0.100f, 0.094f, 0.086f, 0.076f, 0.066f, 0.054f, 0.038f], 8),
+            Tube(MaterialSlot.Bone, arch, [0.054f, 0.050f, 0.046f, 0.042f, 0.038f, 0.032f, 0.026f, 0.018f], 7)
+                .Moved(At(0f, 0.02f, 0.06f)),
+            Spike(MaterialSlot.Bone, 0.056f, 0.36f, 5).Moved(Rot(0f, 0f, -34f) * At(0.68f, 0.36f, 0.02f)),
+        ], Id, crown);
+
+        // Blazing dimensional spire tearing straight upward from the split monolith's apex!
+        Vector2[] flareOut = [V(0f, 0.96f), V(0.24f, 0.34f), V(0.38f, -0.06f), V(0.18f, -0.34f), V(0f, -0.44f), V(-0.18f, -0.34f), V(-0.38f, -0.06f), V(-0.24f, 0.34f)];
+        Vector2[] flareIn = flareOut.Select(p => p * 0.58f).ToArray();
+        u.Rigid("crown", Slab(MaterialSlot.Lava, 0.08f, 0.010f, flareOut), At(0f, 0.14f, 0.02f) * crown);
+        u.Rigid("crown", Slab(MaterialSlot.Energy, 0.10f, 0.008f, flareIn), At(0f, 0.14f, 0.05f) * crown);
     }
 
-    private static Vector2[] Star(float rOuter, float rInner, int points)
+    private static Vector2[] KhathunAlmond(float rx, float ry) =>
+    [
+        V(-rx, 0f), V(-rx * 0.58f, ry * 0.78f), V(0f, ry), V(rx * 0.58f, ry * 0.78f),
+        V(rx, 0f), V(rx * 0.58f, -ry * 0.78f), V(0f, -ry), V(-rx * 0.58f, -ry * 0.78f),
+    ];
+
+    private static Vector2[] KhathunDisc(float radius, int sides)
     {
-        var pts = new Vector2[points * 2];
-        for (int k = 0; k < points * 2; k++)
+        var pts = new Vector2[sides];
+        for (int k = 0; k < sides; k++)
         {
-            float a = MathF.Tau * k / (points * 2);
-            float r = (k % 2 == 0) ? rOuter : rInner;
-            pts[k] = new Vector2(MathF.Cos(a) * r, MathF.Sin(a) * r);
+            float a = MathF.Tau * k / sides;
+            pts[k] = new Vector2(MathF.Cos(a) * radius, MathF.Sin(a) * radius);
         }
         return pts;
     }
