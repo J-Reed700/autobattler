@@ -19,7 +19,7 @@ internal static class DeckCardTile
 
         var panel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(216f, 240f),
+            CustomMinimumSize = new Vector2(184f, 204f),
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
         };
         panel.AddThemeStyleboxOverride(

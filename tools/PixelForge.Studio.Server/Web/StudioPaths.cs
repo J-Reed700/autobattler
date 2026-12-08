@@ -13,6 +13,7 @@ public sealed class StudioPaths
         HarnessDllPath = string.IsNullOrWhiteSpace(harnessDllPathOverride)
             ? Path.Combine(HarnessDir, "bin", "Debug", "net11.0", "Harness.dll")
             : Path.GetFullPath(harnessDllPathOverride);
+        RigPath = Path.Combine(UnitForgeDir, "assets", "AnimationLibrary_Godot_Standard.glb");
         BuildScriptPath = Path.Combine(UnitForgeDir, "scripts", "build.sh");
         UnitsTxtPath = Path.Combine(UnitForgeDir, "units.txt");
         DataUnitsJsonPath = Path.Combine(RepoRoot, "data", "units.json");
@@ -36,6 +37,9 @@ public sealed class StudioPaths
 
     /// <summary>Absolute path to <c>art/unitforge/harness/bin/Debug/net11.0/Harness.dll</c>.</summary>
     public string HarnessDllPath { get; }
+
+    /// <summary>Absolute path to the skeleton and animation library every unit's mesh is rigged on, <c>art/unitforge/assets</c>.</summary>
+    public string RigPath { get; }
 
     /// <summary>Absolute path to <c>art/unitforge/scripts/build.sh</c>.</summary>
     public string BuildScriptPath { get; }

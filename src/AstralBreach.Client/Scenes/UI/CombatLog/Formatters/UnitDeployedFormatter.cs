@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -16,15 +17,15 @@ internal sealed class UnitDeployedFormatter : CombatLogFormatter<UnitDeployedEve
         string actor = $"[color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(unitName)}[/color]";
         if (ev.Faction == Faction.Enemy && ev.Tick > 0)
         {
-            return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} [color={CombatLogInk.Damage}]BREACH[/color] {actor}", isCommanderFocus: true) with
+            return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} [color={CombatLogInk.Damage}]{CombatLogText.BreachTag}[/color] {actor}", isCommanderFocus: true, CombatLogCategory.System) with
             {
                 Sighting = sighting,
             };
         }
 
         string tagColor = ev.Faction == Faction.Player ? CombatLogInk.Ally : CombatLogInk.Damage;
-        string verb = ev.Faction == Faction.Player ? "DEPLOY" : "BREACH";
-        return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} [color={tagColor}]{verb}[/color] {actor}", isCommanderFocus: false) with
+        string verb = ev.Faction == Faction.Player ? CombatLogText.DeployTag : CombatLogText.BreachTag;
+        return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} [color={tagColor}]{verb}[/color] {actor}", isCommanderFocus: false, CombatLogCategory.System) with
         {
             Sighting = sighting,
         };

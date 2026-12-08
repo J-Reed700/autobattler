@@ -668,10 +668,10 @@ resource ShaderMaterial#f8e48a3a595ad015
   shader_parameter/accent_color: Color = Color rgba(0.3950, 0.6550, 0.5450, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
-resource Image#2e3e40fdb1dd6197
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b18d78d1c45abdd6}
-resource ImageTexture#ba77cb7552c2b001
-  image = Image#2e3e40fdb1dd6197
+resource Image#c6efca67c03fa65e
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #17de4ed3e0cb3100}
+resource ImageTexture#69a60175894f51b2
+  image = Image#c6efca67c03fa65e
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -754,7 +754,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#ba77cb7552c2b001
+  texture = ImageTexture#69a60175894f51b2
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
@@ -1158,10 +1158,10 @@ resource ShaderMaterial#ab146536212ec382
   shader_parameter/accent_color: Color = Color rgba(0.4350, 0.6450, 0.7750, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
-resource Image#667ccea97a7fe187
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d5f661cae56527dc}
-resource ImageTexture#232c70584ada3a13
-  image = Image#667ccea97a7fe187
+resource Image#d765a74a89c9984a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a47254ee26bbf78d}
+resource ImageTexture#19656d30153d040d
+  image = Image#d765a74a89c9984a
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -1255,7 +1255,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#232c70584ada3a13
+  texture = ImageTexture#19656d30153d040d
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label visible
@@ -1312,10 +1312,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 12 at frame 13: card_bone_drone, opening
-resource Image#bfaa3e6ca4405c65
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bbba58a818de3eab}
-resource ImageTexture#a05106a9f683987a
-  image = Image#bfaa3e6ca4405c65
+resource Image#565277fa030c629e
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bb3e2c0e53ee7a4c}
+resource ImageTexture#dc0db79b3c25858e
+  image = Image#565277fa030c629e
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -1374,7 +1374,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#a05106a9f683987a
+  texture = ImageTexture#dc0db79b3c25858e
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label hidden
@@ -1585,10 +1585,10 @@ resource StyleBoxFlat#dc5d8be8e12f5c5c
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 7
   shadow_offset = (0.0000, 3.0000)
-resource Image#afa98fe6eaa951e8
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #d523c0b867cc763b}
-resource ImageTexture#69a10f7e634cfb26
-  image = Image#afa98fe6eaa951e8
+resource Image#90491aeef9097ad6
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #7a545201cb1c2010}
+resource ImageTexture#37138030a6d35397
+  image = Image#90491aeef9097ad6
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (160.0000, 226.0000)
@@ -1702,7 +1702,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#69a10f7e634cfb26
+  texture = ImageTexture#37138030a6d35397
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
@@ -4256,7 +4256,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#ba77cb7552c2b001
+  texture = ImageTexture#69a60175894f51b2
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
@@ -4520,7 +4520,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#ba77cb7552c2b001
+  texture = ImageTexture#69a60175894f51b2
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible

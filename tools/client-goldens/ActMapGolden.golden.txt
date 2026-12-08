@@ -10184,15 +10184,15 @@ resource ImageTexture#688a79070aabe47c
 resource ImageTexture#d35b10ccb0981607
   image = Image#d4558e0f196ccc52
   metadata/pixelforge_strip = ImageTexture#688a79070aabe47c
-resource Image#e10284d3de708113
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #b495092c360889ad}
-resource Image#b5b7022bb5c8e1b5
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #3092b7bce6d9336c}
-resource ImageTexture#16085acefb68324a
-  image = Image#b5b7022bb5c8e1b5
-resource ImageTexture#8f6efbeff055ed07
-  image = Image#e10284d3de708113
-  metadata/pixelforge_strip = ImageTexture#16085acefb68324a
+resource Image#512c83dcba7f1428
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #67fef6f8da5a00a1}
+resource Image#d71541a8386b5099
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #e8d7dd3f422a771f}
+resource ImageTexture#a2c3bc27145234ff
+  image = Image#d71541a8386b5099
+resource ImageTexture#52b04fc5b58bfad6
+  image = Image#512c83dcba7f1428
+  metadata/pixelforge_strip = ImageTexture#a2c3bc27145234ff
 resource Image#a2338b8a4f438af7
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0456d624abf3c437}
 resource Image#289af92c59fc4b11
@@ -10962,7 +10962,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8f6efbeff055ed07
+  texture = ImageTexture#52b04fc5b58bfad6
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~ TextureRect visible
@@ -11917,15 +11917,15 @@ resource ShaderMaterial#008ec65ee542d474
   shader_parameter/brightness_scale: Float = Float 1.1200
   shader_parameter/legend_dim: Float = Float 1.0000
   shader_parameter/visited_sepia: Float = Float 0.0000
-resource Image#2025888fad571fbd
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #c1c423bdec8c1256}
-resource Image#55ae2ed3bec09947
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #daee3407b9a853e9}
-resource ImageTexture#2b25fc73f14a3e76
-  image = Image#55ae2ed3bec09947
-resource ImageTexture#57c5c9ad67f6b321
-  image = Image#2025888fad571fbd
-  metadata/pixelforge_strip = ImageTexture#2b25fc73f14a3e76
+resource Image#db02b2f4e24771b9
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ce7a66c9fb001063}
+resource Image#076b52bc83cd6334
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #118ddbc1717006d4}
+resource ImageTexture#f251226d521446e5
+  image = Image#076b52bc83cd6334
+resource ImageTexture#e29de1605d6d3b72
+  image = Image#db02b2f4e24771b9
+  metadata/pixelforge_strip = ImageTexture#f251226d521446e5
 resource Image#1d0295871e00a5f1
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6448a1e10bd32b74}
 resource Image#e4864133e5ffedce
@@ -11935,24 +11935,24 @@ resource ImageTexture#b4b004a407f0c2d1
 resource ImageTexture#6aaf3ae63e75506a
   image = Image#1d0295871e00a5f1
   metadata/pixelforge_strip = ImageTexture#b4b004a407f0c2d1
-resource Image#d336072cdb3f7a90
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #b3aa9f7f47712f11}
-resource Image#8acfdb53b5f0f00a
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #5c9895ecd30ef74e}
-resource ImageTexture#a87d69f41e04cb23
-  image = Image#8acfdb53b5f0f00a
-resource ImageTexture#ace6a4a5904a58da
-  image = Image#d336072cdb3f7a90
-  metadata/pixelforge_strip = ImageTexture#a87d69f41e04cb23
-resource Image#ffbd8efc7adb470f
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6028125de8f653e6}
-resource Image#34ae87f62bb466bc
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #e5f0f4b214113bc7}
-resource ImageTexture#ceb75edb80398cd8
-  image = Image#34ae87f62bb466bc
-resource ImageTexture#e93446260df3ae94
-  image = Image#ffbd8efc7adb470f
-  metadata/pixelforge_strip = ImageTexture#ceb75edb80398cd8
+resource Image#61f608d272a08c33
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ca0fad5473884522}
+resource Image#6a3ad3849f12fe75
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #6ba03478b1769a11}
+resource ImageTexture#4fc7d778881ded83
+  image = Image#6a3ad3849f12fe75
+resource ImageTexture#556aafca57d5185e
+  image = Image#61f608d272a08c33
+  metadata/pixelforge_strip = ImageTexture#4fc7d778881ded83
+resource Image#bcc5c3668cd68642
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #a88eb1732cc3d583}
+resource Image#c38ec6f6e05a3945
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #44584cea5053c2e9}
+resource ImageTexture#bfc4bc34fc8d2069
+  image = Image#c38ec6f6e05a3945
+resource ImageTexture#3bd5a777dba860ed
+  image = Image#bcc5c3668cd68642
+  metadata/pixelforge_strip = ImageTexture#bfc4bc34fc8d2069
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9987, 0.0000)
   size = (1520.0000, 900.0000)
@@ -12721,7 +12721,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#57c5c9ad67f6b321
+  texture = ImageTexture#e29de1605d6d3b72
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ TextureRect visible
@@ -12739,7 +12739,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#ace6a4a5904a58da
+  texture = ImageTexture#556aafca57d5185e
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~ TextureRect visible
@@ -12765,7 +12765,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#e93446260df3ae94
+  texture = ImageTexture#3bd5a777dba860ed
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
@@ -13847,15 +13847,15 @@ resource ImageTexture#6cee6ba2c46599f4
 resource ImageTexture#822eb0d0acbef4dc
   image = Image#2193decebb2aa46b
   metadata/pixelforge_strip = ImageTexture#6cee6ba2c46599f4
-resource Image#5ffd817a0e1b0583
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #f8cb6d6ff5573df1}
-resource Image#b59ba02a9c856b99
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #6837fcb144e65305}
-resource ImageTexture#7b4a20bb5c17c97e
-  image = Image#b59ba02a9c856b99
-resource ImageTexture#d679d03e1835eaf3
-  image = Image#5ffd817a0e1b0583
-  metadata/pixelforge_strip = ImageTexture#7b4a20bb5c17c97e
+resource Image#422d1a52e827154a
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #b1ff126d0e621b07}
+resource Image#fcbc99f8fb5e2293
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #e133e44801a5add9}
+resource ImageTexture#4ba3d164a32f349a
+  image = Image#fcbc99f8fb5e2293
+resource ImageTexture#165140f2a5fbcd12
+  image = Image#422d1a52e827154a
+  metadata/pixelforge_strip = ImageTexture#4ba3d164a32f349a
 resource Image#edbe7a3ccf41e8a3
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0dc2803f9dd25222}
 resource Image#ea73a3d34f91f178
@@ -14320,7 +14320,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#d679d03e1835eaf3
+  texture = ImageTexture#165140f2a5fbcd12
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~ TextureRect visible
@@ -14788,24 +14788,24 @@ resource StyleBoxFlat#d45f8ab59d8fb4b4
   corner_detail = 4
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_offset = (0.0000, 3.0000)
-resource Image#29e989f5073abe18
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #f5aa68709c0d4c66}
-resource Image#7a2fed794b4b1233
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a65fad004c1fba0d}
-resource ImageTexture#1e5bf2bea6a88904
-  image = Image#7a2fed794b4b1233
-resource ImageTexture#08abf660ba4ecc59
-  image = Image#29e989f5073abe18
-  metadata/pixelforge_strip = ImageTexture#1e5bf2bea6a88904
-resource Image#f1899309b996b358
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ffedce6d4170782a}
-resource Image#1f92621c3e18a127
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #6eaa4efaff1ba7bb}
-resource ImageTexture#4b2d2299ceebb2ab
-  image = Image#1f92621c3e18a127
-resource ImageTexture#e8b0236b1ac19da7
-  image = Image#f1899309b996b358
-  metadata/pixelforge_strip = ImageTexture#4b2d2299ceebb2ab
+resource Image#136957b31322bcc4
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #5236b116347fe705}
+resource Image#71a1670cb2b39ced
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #92429b4be6152a82}
+resource ImageTexture#2ece387afdcf7f09
+  image = Image#71a1670cb2b39ced
+resource ImageTexture#6678ae2cd3a9d343
+  image = Image#136957b31322bcc4
+  metadata/pixelforge_strip = ImageTexture#2ece387afdcf7f09
+resource Image#380104bbe264e624
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8e864bc406b98b28}
+resource Image#8374331076342ba3
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #87f45b1c25356a03}
+resource ImageTexture#c87f3111aabe451c
+  image = Image#8374331076342ba3
+resource ImageTexture#3c97b271352abe3d
+  image = Image#380104bbe264e624
+  metadata/pixelforge_strip = ImageTexture#c87f3111aabe451c
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9978, 0.0000)
   size = (1520.0000, 900.0000)
@@ -15252,7 +15252,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#08abf660ba4ecc59
+  texture = ImageTexture#6678ae2cd3a9d343
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~ TextureRect visible
@@ -15261,7 +15261,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#e8b0236b1ac19da7
+  texture = ImageTexture#3c97b271352abe3d
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
@@ -29257,7 +29257,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#d679d03e1835eaf3
+  texture = ImageTexture#165140f2a5fbcd12
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~ PanelContainer visible
@@ -32699,7 +32699,7 @@ draws of StarChartLanesCanvas, call 1354: arc (1051.8564, 315.6827) radius=36.50
 draws of StarChartLanesCanvas, call 1355: arc (1051.8564, 315.6827) radius=40.0000 from=0.0000 to=6.2832 points=40 rgba(0.7400, 0.2200, 0.1400, 0.5235) width=1.6000 antialiased=True
 draws of StarChartLanesCanvas, call 1356: arc (1036.1610, 559.6223) radius=36.5000 from=0.0000 to=6.2832 points=40 rgba(0.9200, 0.6800, 0.1800, 0.6980) width=2.4000 antialiased=True
 draws of StarChartLanesCanvas, call 1357: arc (1036.1610, 559.6223) radius=40.0000 from=0.0000 to=6.2832 points=40 rgba(0.7400, 0.2200, 0.1400, 0.5235) width=1.6000 antialiased=True
--- checkpoint 21 at frame 22: #16a9fad4e7bcb7bd over 1769 blocks
+-- checkpoint 21 at frame 22: #7466005548f45d95 over 1769 blocks
 == checkpoint 22 at frame 23: the hazard pill clicked: the hazards pinned instead
 resource ShaderMaterial#63c7beb53ee293d2
   shader = Shader#56964ebf58a895dd
@@ -33235,7 +33235,7 @@ gone draws of StarChartLanesCanvas, call 1354
 gone draws of StarChartLanesCanvas, call 1355
 gone draws of StarChartLanesCanvas, call 1356
 gone draws of StarChartLanesCanvas, call 1357
--- checkpoint 23 at frame 24: #935b90cddc4c6421 over 1769 blocks
+-- checkpoint 23 at frame 24: #82895d835ac24f70 over 1769 blocks
 == checkpoint 24 at frame 25: clicked again: unpinned, the hazards still lit under the pointer
 resource ShaderMaterial#db5e256a96a0bf32
   shader = Shader#56964ebf58a895dd
@@ -34981,13 +34981,13 @@ gone draws of StarChartLanesCanvas, call 1346
 gone draws of StarChartLanesCanvas, call 1347
 gone draws of StarChartLanesCanvas, call 1348
 gone draws of StarChartLanesCanvas, call 1349
--- checkpoint 26 at frame 27: #240d7b4f9b5c74f2 over 1755 blocks
--- checkpoint 27 at frame 28: #ea96242e05e465ee over 1757 blocks
--- checkpoint 28 at frame 29: #fd95641e628f144b over 1757 blocks
--- checkpoint 29 at frame 30: #12c1f23bfbf86a9a over 1757 blocks
--- checkpoint 30 at frame 31: #ebbbea1f6c3b39b7 over 1757 blocks
--- checkpoint 31 at frame 32: #ead6d65e6875034f over 1757 blocks
--- checkpoint 32 at frame 33: #c15ea57509917b10 over 1757 blocks
+-- checkpoint 26 at frame 27: #f9ee067e3bfd5b88 over 1755 blocks
+-- checkpoint 27 at frame 28: #5ea47217afddf831 over 1757 blocks
+-- checkpoint 28 at frame 29: #6d66f45cb0eef5d7 over 1757 blocks
+-- checkpoint 29 at frame 30: #682378e5bf056439 over 1757 blocks
+-- checkpoint 30 at frame 31: #b9c49907eefa1125 over 1757 blocks
+-- checkpoint 31 at frame 32: #0a20148ebe44c8dd over 1757 blocks
+-- checkpoint 32 at frame 33: #70fcec95c5fd1c2e over 1757 blocks
 == checkpoint 33 at frame 34: a right-drag inks a stroke, the pen off: undo and clear wake
 resource ShaderMaterial#620b60f6c6e1757d
   shader = Shader#56964ebf58a895dd
@@ -35509,7 +35509,7 @@ draws of StarChartSketchCanvas, call 1: polyline [(238.1760, 36.0000), (272.5920
 draws of StarChartSketchCanvas, call 2: polyline [(238.1760, 36.0000), (272.5920, 36.0000), (307.0080, 36.0000), (341.4240, 36.0000), (375.8400, 36.0000), (410.2560, 36.0000), (444.6720, 36.0000)] rgba(0.7200, 0.1600, 0.1600, 0.8800) width=3.0000 antialiased=True
 draws of StarChartSketchCanvas, call 3: circle (238.1760, 36.0000) radius=1.6000 rgba(0.7200, 0.1600, 0.1600, 0.8800) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 4: circle (444.6720, 36.0000) radius=1.6000 rgba(0.7200, 0.1600, 0.1600, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 34 at frame 35: #29af5fd626d26afe over 1757 blocks
+-- checkpoint 34 at frame 35: #b34f6d0658321bcf over 1757 blocks
 == checkpoint 35 at frame 36: the sketch pen on: the chart takes left-drags
 resource ShaderMaterial#9714ff05f993f3b5
   shader = Shader#56964ebf58a895dd
@@ -35901,7 +35901,7 @@ draws of StarChartLanesCanvas, call 1330: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.5000 from=5.3340 to=5.8424 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=38.9991 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.3401) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=40.9732 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.8275) width=2.1000 antialiased=True
--- checkpoint 36 at frame 37: #7d9be1c29e43a990 over 1757 blocks
+-- checkpoint 36 at frame 37: #724492ebcb9bf1d9 over 1757 blocks
 == checkpoint 37 at frame 38: the third ink chosen
 resource ShaderMaterial#86a4512a9bdba786
   shader = Shader#56964ebf58a895dd
@@ -36275,13 +36275,13 @@ draws of StarChartLanesCanvas, call 1330: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.5000 from=5.3490 to=5.8574 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=38.9961 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.3404) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=40.9348 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.8239) width=2.1000 antialiased=True
--- checkpoint 38 at frame 39: #3aa3a749ec73eb49 over 1759 blocks
--- checkpoint 39 at frame 40: #d285076ecd07d76c over 1761 blocks
--- checkpoint 40 at frame 41: #6a473fa5ca6fd3a1 over 1761 blocks
--- checkpoint 41 at frame 42: #67470ab7e01f149b over 1761 blocks
--- checkpoint 42 at frame 43: #21eb9c6e7eff1ec5 over 1761 blocks
--- checkpoint 43 at frame 44: #8e1039daaba6de51 over 1761 blocks
--- checkpoint 44 at frame 45: #2fbafffa537c226c over 1761 blocks
+-- checkpoint 38 at frame 39: #f03802048c24e494 over 1759 blocks
+-- checkpoint 39 at frame 40: #c2312f259bce3fa2 over 1761 blocks
+-- checkpoint 40 at frame 41: #b97941fc350026c7 over 1761 blocks
+-- checkpoint 41 at frame 42: #cf7a18ae8518801d over 1761 blocks
+-- checkpoint 42 at frame 43: #e25458a9ab3e90b3 over 1761 blocks
+-- checkpoint 43 at frame 44: #d7f92c1402a6984c over 1761 blocks
+-- checkpoint 44 at frame 45: #4f0e713c4056e571 over 1761 blocks
 == checkpoint 45 at frame 46: a left-drag inks a stroke in the third ink
 resource ShaderMaterial#d3ad0e916a8ca4b7
   shader = Shader#56964ebf58a895dd
@@ -36505,13 +36505,13 @@ draws of StarChartSketchCanvas, call 5: polyline [(885.1968, 36.0000), (921.9072
 draws of StarChartSketchCanvas, call 6: polyline [(885.1968, 36.0000), (921.9072, 36.0000), (958.6176, 36.0000), (995.3280, 36.0000), (1032.0383, 36.0000), (1068.7489, 36.0000), (1105.4592, 36.0000)] rgba(0.1400, 0.2800, 0.4800, 0.8800) width=3.0000 antialiased=True
 draws of StarChartSketchCanvas, call 7: circle (885.1968, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 8: circle (1105.4592, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 46 at frame 47: #4ea958cf0277b684 over 1765 blocks
--- checkpoint 47 at frame 48: #8148a5b08b45557c over 1767 blocks
--- checkpoint 48 at frame 49: #812674b6d0e337e4 over 1767 blocks
--- checkpoint 49 at frame 50: #faaaabf5ad439bfe over 1767 blocks
--- checkpoint 50 at frame 51: #2b33d68c7a7e9d79 over 1767 blocks
--- checkpoint 51 at frame 52: #2355076152df423c over 1767 blocks
--- checkpoint 52 at frame 53: #b8bf37d67246ab7e over 1767 blocks
+-- checkpoint 46 at frame 47: #7f99852339b6a64c over 1765 blocks
+-- checkpoint 47 at frame 48: #807d2123afcd51e6 over 1767 blocks
+-- checkpoint 48 at frame 49: #e370d5e0d45d2a4d over 1767 blocks
+-- checkpoint 49 at frame 50: #da0314fb7b85ab28 over 1767 blocks
+-- checkpoint 50 at frame 51: #253742577bd61499 over 1767 blocks
+-- checkpoint 51 at frame 52: #40bd9eda53f20e23 over 1767 blocks
+-- checkpoint 52 at frame 53: #022277e91fb6f68b over 1767 blocks
 == checkpoint 53 at frame 54: a right-drag with the pen on: a dot, and the stroke after it
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9021, 0.0000)
@@ -36630,7 +36630,7 @@ draws of StarChartSketchCanvas, call 11: polyline [(1132.9921, 36.0000), (1160.5
 draws of StarChartSketchCanvas, call 12: polyline [(1132.9921, 36.0000), (1160.5249, 36.0000), (1188.0577, 36.0000), (1215.5905, 36.0000), (1243.1233, 36.0000), (1270.6561, 36.0000), (1298.1888, 36.0000)] rgba(0.1400, 0.2800, 0.4800, 0.8800) width=3.0000 antialiased=True
 draws of StarChartSketchCanvas, call 13: circle (1132.9921, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 14: circle (1298.1888, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 54 at frame 55: #28bbecf44625c023 over 1767 blocks
+-- checkpoint 54 at frame 55: #2dedcc11892b4288 over 1767 blocks
 == checkpoint 55 at frame 56: undo takes back the last stroke
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8946, 0.0000)
@@ -36735,7 +36735,7 @@ gone draws of StarChartSketchCanvas, call 11
 gone draws of StarChartSketchCanvas, call 12
 gone draws of StarChartSketchCanvas, call 13
 gone draws of StarChartSketchCanvas, call 14
--- checkpoint 56 at frame 57: #c54bfc73ba3817f7 over 1763 blocks
+-- checkpoint 56 at frame 57: #644fe09377f88d32 over 1763 blocks
 == checkpoint 57 at frame 58: clear wipes the rest: undo and clear sleep
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8868, 0.0000)
@@ -36888,7 +36888,7 @@ gone draws of StarChartSketchCanvas, call 7
 gone draws of StarChartSketchCanvas, call 8
 gone draws of StarChartSketchCanvas, call 9
 gone draws of StarChartSketchCanvas, call 10
--- checkpoint 58 at frame 59: #ed552ebc76e48461 over 1753 blocks
+-- checkpoint 58 at frame 59: #ad953f6f9d918192 over 1753 blocks
 == checkpoint 59 at frame 60: the sketch pen off
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8788, 0.0000)
@@ -37016,7 +37016,7 @@ draws of StarChartLanesCanvas, call 1330: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.5000 from=5.5140 to=6.0224 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=37.9264 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.4366) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.6521 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.7042) width=2.1000 antialiased=True
--- checkpoint 60 at frame 61: #7dc93d96a35d1c4f over 1755 blocks
+-- checkpoint 60 at frame 61: #f720b0b5b64d304c over 1755 blocks
 == checkpoint 61 at frame 62: a right-click without a drag inks a dot
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8704, 0.0000)
@@ -37159,7 +37159,7 @@ draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.492
 draws of StarChartSketchCanvas: 25 draws, the latest with 2 calls
 draws of StarChartSketchCanvas, call 1: circle (375.8400, 36.0000) radius=3.4000 rgba(0.1400, 0.2800, 0.4800, 0.2000) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 2: circle (375.8400, 36.0000) radius=1.8000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 62 at frame 63: #0c1eb885b4148c24 over 1755 blocks
+-- checkpoint 62 at frame 63: #ff403c101c584885 over 1755 blocks
 event ToggleModeRequested()
 == checkpoint 63 at frame 64: the mode pill: the run switches to blitz, and the map is synced
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -37882,7 +37882,7 @@ draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=37.5813 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.4677) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.3327 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.6744) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 26 draws, the latest with 2 calls
--- checkpoint 64 at frame 65: #62c0aa096327e7ae over 1755 blocks
+-- checkpoint 64 at frame 65: #05fe68ce79021578 over 1755 blocks
 event ToggleModeRequested()
 == checkpoint 65 at frame 66: and back to clash
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -38005,7 +38005,7 @@ draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=37.4005 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.4840) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.1750 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.6597) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 27 draws, the latest with 2 calls
--- checkpoint 66 at frame 67: #f9a31555122a728f over 1755 blocks
+-- checkpoint 66 at frame 67: #5bf346bafb629966 over 1755 blocks
 event ViewDeckRequested()
 == checkpoint 67 at frame 68: the deck button: GameApp opens the deck viewer over the map, which stays as it was
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -54507,7 +54507,7 @@ gone draws of StarChartLanesCanvas, call 349
 gone draws of StarChartLanesCanvas, call 350
 gone draws of StarChartLanesCanvas, call 351
 event NodeSelected(Node#50)
--- checkpoint 96 at frame 97: #caabf6bc4318f81e over 664 blocks
+-- checkpoint 96 at frame 97: #8713fb2b4670df7b over 664 blocks
 event unhandled input: Left release at (1250.0065, 472.0000)
 == checkpoint 97 at frame 98: the boss picked: the map hidden for its battle
 resource ShaderMaterial#dd09e21db20ed8fc
@@ -55414,7 +55414,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#08abf660ba4ecc59
+  texture = ImageTexture#6678ae2cd3a9d343
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~ PanelContainer visible
@@ -55431,7 +55431,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#e8b0236b1ac19da7
+  texture = ImageTexture#3c97b271352abe3d
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
@@ -59938,7 +59938,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#08abf660ba4ecc59
+  texture = ImageTexture#6678ae2cd3a9d343
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~ PanelContainer visible
@@ -67463,33 +67463,33 @@ gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[45]~/[1]~/[0]~/[0]~/[
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[45]~/[1]~/[0]~/[0]~/[0]~/[1]~
 gone draws of StarChartFolioSurface, call 136
 == checkpoint 103 at frame 104: act 3's boss
-resource Image#8a4c8312c9f9fdef
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #df822dbf77fa39cd}
-resource Image#efc845b91479ca64
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #dd1ca110eb0287bc}
-resource ImageTexture#38d6e52a4dea4427
-  image = Image#efc845b91479ca64
-resource ImageTexture#b7568823327983d3
-  image = Image#8a4c8312c9f9fdef
-  metadata/pixelforge_strip = ImageTexture#38d6e52a4dea4427
-resource Image#65810d7bcae300d4
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #e4e1ec09d814bad1}
-resource Image#6c70a3e468131f69
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #8aabd932b9df5e92}
-resource ImageTexture#19d090b34bfdc22b
-  image = Image#6c70a3e468131f69
-resource ImageTexture#a77ff3248823bc03
-  image = Image#65810d7bcae300d4
-  metadata/pixelforge_strip = ImageTexture#19d090b34bfdc22b
-resource Image#fcb6a0f3d1948630
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #9bf02c81a335f380}
-resource Image#f1982bbd94fb18ae
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #94d8129ed35a5ffa}
-resource ImageTexture#cd2cf0153867d38b
-  image = Image#f1982bbd94fb18ae
-resource ImageTexture#a91a77d674e54cc8
-  image = Image#fcb6a0f3d1948630
-  metadata/pixelforge_strip = ImageTexture#cd2cf0153867d38b
+resource Image#eca40015923128be
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #7de2d129249959b0}
+resource Image#efd76823b30ea958
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #02689b9c7a985487}
+resource ImageTexture#720cfaf7c2b2f51b
+  image = Image#efd76823b30ea958
+resource ImageTexture#4d134302649a296d
+  image = Image#eca40015923128be
+  metadata/pixelforge_strip = ImageTexture#720cfaf7c2b2f51b
+resource Image#0cb2e9a3524b0e53
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #c43aecc12988075a}
+resource Image#03e11adfbe94ce19
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #2aa849dc292ecc20}
+resource ImageTexture#69aa261246a69d44
+  image = Image#03e11adfbe94ce19
+resource ImageTexture#0de666b9264e17e3
+  image = Image#0cb2e9a3524b0e53
+  metadata/pixelforge_strip = ImageTexture#69aa261246a69d44
+resource Image#7be19bcf1c8cde4d
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #27097fa70bbc7184}
+resource Image#7364f5bda445bf12
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #0a37dbb086434957}
+resource ImageTexture#38e75f077eed242d
+  image = Image#7364f5bda445bf12
+resource ImageTexture#5effee2e6822f257
+  image = Image#7be19bcf1c8cde4d
+  metadata/pixelforge_strip = ImageTexture#38e75f077eed242d
 resource Image#f3e7041ad0de982d
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6d5a31a7d5e0c985}
 resource Image#1202eff3d65748f1
@@ -68544,7 +68544,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b7568823327983d3
+  texture = ImageTexture#4d134302649a296d
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~ TextureRect visible
@@ -68553,7 +68553,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#a77ff3248823bc03
+  texture = ImageTexture#0de666b9264e17e3
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~ TextureRect visible
@@ -68562,7 +68562,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#a91a77d674e54cc8
+  texture = ImageTexture#5effee2e6822f257
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~ TextureRect visible
@@ -70695,7 +70695,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#a91a77d674e54cc8
+  texture = ImageTexture#5effee2e6822f257
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ TextureRect visible
@@ -74369,7 +74369,7 @@ draws of StarChartLanesCanvas, call 1305: arc (146.8243, 596.7614) radius=35.002
 draws of StarChartLanesCanvas, call 1306: arc (964.7489, 86.0000) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartLanesCanvas, call 1307: arc (943.5324, 323.8639) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 47 draws, the latest with 0 calls
--- checkpoint 111 at frame 112: #2d6c2afb1e9a45be over 1729 blocks
+-- checkpoint 111 at frame 112: #4769d50a8d75e970 over 1729 blocks
 event SaveAndReturnToTitleRequested()
 == checkpoint 112 at frame 113: the menu: the run saved, and the title hides the map
 node /ActMapGolden/[1]Main/[0]ActMapScreen Control (ActMapScreen) hidden
@@ -76210,7 +76210,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#a77ff3248823bc03
+  texture = ImageTexture#0de666b9264e17e3
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~ TextureRect visible
@@ -82289,7 +82289,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#8f6efbeff055ed07
+  texture = ImageTexture#52b04fc5b58bfad6
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ TextureRect visible
@@ -82298,7 +82298,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#08abf660ba4ecc59
+  texture = ImageTexture#6678ae2cd3a9d343
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~ TextureRect visible
@@ -82316,7 +82316,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#57c5c9ad67f6b321
+  texture = ImageTexture#e29de1605d6d3b72
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~ TextureRect visible

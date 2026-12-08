@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
 /// Sleek matte telemetry combat log displaying IBM Plex Mono entries with muted timestamps,
-/// crisp off-white actor names, and restrained semantic accents for damage, crits, shields, and kills.
+/// crisp off-white actor names, category filters, live unit/ability search, and semantic accents.
 /// </summary>
 public sealed partial class CombatLogPanel : PanelContainer
 {
@@ -17,7 +17,8 @@ public sealed partial class CombatLogPanel : PanelContainer
 
     private CombatLogHeader? _header;
     private RichTextLabel? _logText;
-    private bool _commanderFilterOnly;
+    private CombatLogFilter _activeFilter = CombatLogFilter.All;
+    private string _searchQuery = string.Empty;
     private bool _uiBuilt;
 
     public string? KillingBlowSummary => _book.KillingBlowSummary;
@@ -38,6 +39,8 @@ public sealed partial class CombatLogPanel : PanelContainer
         ArgumentNullException.ThrowIfNull(initialSnapshot);
 
         BuildUiIfNeeded();
+        _searchQuery = string.Empty;
+        Header.ClearSearch();
         _book.Reset(catalog, initialSnapshot);
         RefreshDisplay();
     }
@@ -58,10 +61,10 @@ public sealed partial class CombatLogPanel : PanelContainer
 
     private void RefreshDisplay()
     {
-        CombatLogDisplay display = _book.Display(_commanderFilterOnly);
+        CombatLogDisplay display = _book.Display(_activeFilter, _searchQuery);
         LogText.Text = display.Text;
         Header.ShowCount(display.Count);
-        Header.ShowFilter(_commanderFilterOnly);
+        Header.ShowFilter(_activeFilter);
     }
 
     private void BuildUiIfNeeded()
@@ -72,7 +75,7 @@ public sealed partial class CombatLogPanel : PanelContainer
         }
 
         _uiBuilt = true;
-        CustomMinimumSize = new Vector2(296, 175);
+        CustomMinimumSize = new Vector2(296, 200);
         AddThemeStyleboxOverride("panel", CreateBackdropStyle());
 
         var outerMargin = new MarginContainer { MouseFilter = MouseFilterEnum.Pass };
@@ -87,7 +90,8 @@ public sealed partial class CombatLogPanel : PanelContainer
         outerMargin.AddChild(vbox);
 
         _header = new CombatLogHeader(vbox);
-        _header.FilterChosen += SetCommanderFilter;
+        _header.FilterChosen += SetFilter;
+        _header.SearchChanged += SetSearchQuery;
 
         vbox.AddChild(new ColorRect
         {
@@ -99,7 +103,7 @@ public sealed partial class CombatLogPanel : PanelContainer
         _logText = CreateLogText();
         vbox.AddChild(_logText);
 
-        Header.ShowFilter(_commanderFilterOnly);
+        Header.ShowFilter(_activeFilter);
     }
 
     private static StyleBoxFlat CreateBackdropStyle() => AstralUiKit.MakeTacticalPanel(
@@ -125,18 +129,30 @@ public sealed partial class CombatLogPanel : PanelContainer
         logText.AddThemeFontOverride("bold_italics_font", ClientFonts.MonoBoldFont);
         logText.AddThemeFontSizeOverride("normal_font_size", 11);
         logText.AddThemeFontSizeOverride("bold_font_size", 11);
+        logText.AddThemeConstantOverride("line_separation", 3);
         logText.AddThemeColorOverride("default_color", AstralPalette.TextSecondary);
         return logText;
     }
 
-    private void SetCommanderFilter(bool commanderOnly)
+    private void SetFilter(CombatLogFilter filter)
     {
-        if (_commanderFilterOnly == commanderOnly)
+        if (_activeFilter == filter)
         {
             return;
         }
 
-        _commanderFilterOnly = commanderOnly;
+        _activeFilter = filter;
+        RefreshDisplay();
+    }
+
+    private void SetSearchQuery(string query)
+    {
+        if (string.Equals(_searchQuery, query, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        _searchQuery = query;
         RefreshDisplay();
     }
 }

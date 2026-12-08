@@ -41,7 +41,7 @@ public static class Program
             return await RunExportGodotAsync(args).ConfigureAwait(false);
         }
 
-        Console.Error.WriteLine("Usage: serve [--port 4173] | submit --manifest <path> [--port 4173] | export-sprites [--unit <id>] [--only-overridden] [--out <dir>] | export-godot [--unit <id>] [--only-overridden] [--out <dir>]");
+        Console.Error.WriteLine("Usage: serve [--port 4173] | submit --manifest <path> [--port 4173] | export-sprites [--unit <id>] [--only-overridden] [--out <dir>] | export-godot [--unit <id>] [--only-overridden] [--force] [--out <dir>]");
         return 2;
     }
 
@@ -168,9 +168,11 @@ public static class Program
             UnitId = ParseFlagValue(args, "--unit"),
             OnlyOverridden = args.Any(a => string.Equals(a, "--only-overridden", StringComparison.OrdinalIgnoreCase)),
             OutDir = ParseFlagValue(args, "--out"),
+            Force = args.Any(a => string.Equals(a, "--force", StringComparison.OrdinalIgnoreCase)),
         };
         GodotExportResponse res = await exporter.ExportAsync(req).ConfigureAwait(false);
-        Console.WriteLine($"Exported {res.ExportedUnits} Godot unit(s) ({res.Files.Count} PNGs) -> {res.ManifestPath}");
+        Console.WriteLine(
+            $"Exported {res.ExportedUnits} Godot unit(s) ({res.BakedUnits} baked, {res.CachedUnits} cached, {res.Files.Count} PNGs) in {res.ElapsedMs} ms -> {res.ManifestPath}");
         return 0;
     }
 

@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Events;
 
 namespace AstralBreach.Client.Scenes.UI.CombatLog.Formatters;
@@ -18,7 +19,8 @@ internal sealed class AttackExecutedFormatter : CombatLogFormatter<AttackExecute
         string attacker = names.NameOf(ev.AttackerId);
         string target = names.NameOf(ev.TargetId);
         return LoggedEvent.Line(
-            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.BrassBright}]CRIT[/color][/b] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(attacker)}[/color] [color={CombatLogInk.Dim}]→[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(target)}[/color] [color={CombatLogInk.BrassBright}]({ev.Damage})[/color]",
-            isCommanderFocus: names.IsCommander(ev.TargetId));
+            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.BrassBright}]{CombatLogText.CritTag}[/color][/b] {CombatLogMarkup.Between(attacker, target)} [color={CombatLogInk.BrassBright}]({ev.Damage})[/color]",
+            isCommanderFocus: names.IsCommander(ev.TargetId),
+            CombatLogCategory.Damage);
     }
 }

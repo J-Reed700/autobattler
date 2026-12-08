@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using PixelForge.Studio.Server.Assets;
 using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.PixelOverrides;
@@ -8,9 +10,9 @@ using PixelForge.Studio.Server.Web;
 namespace PixelForge.Studio.Server.Export;
 
 /// <summary>
-/// Bakes the opaque tier portraits, transparent tier cutouts, and wide card strip per UnitForge unit, with its
-/// procedural tweaks and saved pixel overrides applied, into <c>src/AstralBreach.Client/Assets/Units</c>. Each file
-/// takes its size from the canvas the harness rendered.
+/// Bakes the opaque tier portraits, transparent tier cutouts, and wide card strip per UnitForge unit, with procedural
+/// tweaks and saved pixel overrides applied, into <c>src/AstralBreach.Client/Assets/Units</c>. Unchanged units are
+/// reused via SHA-256 content hashes unless forced, and dirty units render in parallel across CPU cores.
 /// </summary>
 public sealed class GodotAssetExportService
 {
@@ -40,67 +42,147 @@ public sealed class GodotAssetExportService
         _encoder = encoder;
     }
 
-    /// <summary>Exports baked PNG portraits and wide card strips matching <paramref name="request"/>.</summary>
+    /// <summary>Exports baked PNG portraits, cutouts, and wide card strips matching <paramref name="request"/>.</summary>
     public async Task<GodotExportResponse> ExportAsync(GodotExportRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
+        Stopwatch stopwatch = Stopwatch.StartNew();
         string outDir = _runner.ResolveOutputDirectory(request.OutDir, _paths.DefaultGodotUnitsDir);
         Directory.CreateDirectory(outDir);
 
         List<AssetSummary> targets = await _runner
             .SelectTargetUnitsAsync(request.UnitId, request.OnlyOverridden, cancellationToken)
             .ConfigureAwait(false);
-        List<string> allFiles = [];
-        List<SpriteManifestUnit> manifestUnits = [];
+        string manifestPath = Path.Combine(outDir, "manifest.json");
+        (SpriteManifestUnit[] results, List<PendingBake> toBake) = PartitionTargets(targets, outDir, manifestPath, request.Force);
 
-        foreach (AssetSummary unit in targets)
+        if (toBake.Count > 0)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            SpriteManifestUnit entry = await ExportOneUnitAsync(unit, outDir, allFiles, cancellationToken).ConfigureAwait(false);
-            manifestUnits.Add(entry);
+            await _harness.RunAsync(ctx =>
+            {
+                BakePendingUnitsInParallel(ctx, toBake, outDir, results, cancellationToken);
+                return true;
+            }, cancellationToken).ConfigureAwait(false);
         }
 
-        string manifestPath = Path.Combine(outDir, "manifest.json");
+        List<string> allFiles = CollectOrderedFiles(results);
         bool isPartial = !string.IsNullOrWhiteSpace(request.UnitId) || request.OnlyOverridden;
-        _runner.WriteOrMergeManifest(manifestPath, manifestUnits, isPartial);
+        _runner.WriteOrMergeManifest(manifestPath, results, isPartial);
+        stopwatch.Stop();
 
         return new GodotExportResponse
         {
             ExportDir = _runner.FormatPath(outDir),
             ManifestPath = _runner.FormatPath(manifestPath),
-            ExportedUnits = manifestUnits.Count,
+            ExportedUnits = results.Length,
+            BakedUnits = toBake.Count,
+            CachedUnits = results.Length - toBake.Count,
+            ElapsedMs = stopwatch.ElapsedMilliseconds,
             Files = allFiles,
         };
     }
 
-    private async Task<SpriteManifestUnit> ExportOneUnitAsync(
-        AssetSummary unit,
+    private (SpriteManifestUnit[] Results, List<PendingBake> ToBake) PartitionTargets(
+        List<AssetSummary> targets,
         string outDir,
-        List<string> allFiles,
+        string manifestPath,
+        bool force)
+    {
+        Dictionary<string, SpriteManifestUnit> existingManifest = force ? [] : UnitExportRunner.ReadManifest(manifestPath);
+        HashSet<string> existingPngs = force ? [] : ListExactPngNames(outDir);
+        string harnessFingerprint = UnitBakeHasher.ComputeInputsFingerprint(_paths);
+
+        var results = new SpriteManifestUnit[targets.Count];
+        var toBake = new List<PendingBake>();
+
+        for (int i = 0; i < targets.Count; i++)
+        {
+            AssetSummary unit = targets[i];
+            string? overrideRepoPath = _overrideStore.FindOverrideRepoPath(unit.UnitId);
+            string? overrideFullPath = overrideRepoPath is null ? null : Path.Combine(_paths.RepoRoot, overrideRepoPath);
+            string contentHash = UnitBakeHasher.ComputeUnitHash(harnessFingerprint, unit.UnitId, unit.Spec, overrideFullPath);
+
+            SpriteManifestUnit? cached = existingManifest.GetValueOrDefault(unit.UnitId);
+            if (!force && UnitBakeHasher.CanReuseCachedUnit(cached, unit, contentHash, overrideFullPath is not null, existingPngs))
+            {
+                results[i] = cached!;
+            }
+            else
+            {
+                toBake.Add(new PendingBake(i, unit, contentHash));
+            }
+        }
+
+        return (results, toBake);
+    }
+
+    private void BakePendingUnitsInParallel(
+        HarnessPipelineContext ctx,
+        List<PendingBake> toBake,
+        string outDir,
+        SpriteManifestUnit[] results,
         CancellationToken cancellationToken)
     {
-        OverrideDocument? saved = _overrideStore.Load(unit.UnitId);
-        Dictionary<string, string> files = new(StringComparer.OrdinalIgnoreCase);
-
-        await _harness.RunAsync(ctx =>
+        MethodInfo renderPack = ctx.UnitForgeApiType!.GetMethod("RenderGodotPack")
+            ?? throw new MissingMethodException("UnitForgeApi.RenderGodotPack not found.");
+        if (toBake.Count == 1)
         {
-            object pack = InvokeRenderPack(ctx, unit, saved);
-            WritePackOutputs(ctx, pack, unit.UnitId, outDir, files, allFiles);
-            return true;
-        }, cancellationToken).ConfigureAwait(false);
+            PendingBake single = toBake[0];
+            results[single.Index] = BakeOneUnit(ctx, renderPack, single.Unit, single.ContentHash, outDir);
+            return;
+        }
+
+        ParallelOptions options = new()
+        {
+            MaxDegreeOfParallelism = Environment.ProcessorCount,
+            CancellationToken = cancellationToken,
+        };
+
+        try
+        {
+            Parallel.ForEach(toBake, options, job =>
+            {
+                results[job.Index] = BakeOneUnit(ctx, renderPack, job.Unit, job.ContentHash, outDir);
+            });
+        }
+        catch (AggregateException ex)
+        {
+            if (ex.Flatten().InnerExceptions.FirstOrDefault(e => e is ArgumentException) is ArgumentException badInput)
+            {
+                ExceptionDispatchInfo.Capture(badInput).Throw();
+            }
+
+            throw;
+        }
+    }
+
+    private SpriteManifestUnit BakeOneUnit(
+        HarnessPipelineContext ctx,
+        MethodInfo renderPack,
+        AssetSummary unit,
+        string contentHash,
+        string outDir)
+    {
+        OverrideDocument? saved = _overrideStore.Load(unit.UnitId);
+        object pack = InvokeRenderPack(ctx, renderPack, unit, saved);
+        Dictionary<string, string> files = WritePackOutputs(ctx, pack, unit.UnitId, outDir);
 
         return new SpriteManifestUnit
         {
             UnitId = unit.UnitId,
             Spec = unit.Spec,
             HasOverride = saved is not null,
+            ContentHash = contentHash,
             Files = files,
         };
     }
 
-    private object InvokeRenderPack(HarnessPipelineContext ctx, AssetSummary unit, OverrideDocument? saved)
+    private object InvokeRenderPack(
+        HarnessPipelineContext ctx,
+        MethodInfo renderPack,
+        AssetSummary unit,
+        OverrideDocument? saved)
     {
-        MethodInfo renderPack = ctx.UnitForgeApiType!.GetMethod("RenderGodotPack")!;
         object? stdOvr = BuildTierOverride(ctx, saved, "standard");
         object? eltOvr = BuildTierOverride(ctx, saved, "elite");
         object? chmOvr = BuildTierOverride(ctx, saved, "champion");
@@ -110,34 +192,22 @@ public sealed class GodotAssetExportService
             [unit.UnitId, unit.Spec, stdOvr, eltOvr, chmOvr, tweaks, _paths.UnitsTxtPath]);
     }
 
-    private void WritePackOutputs(
+    private Dictionary<string, string> WritePackOutputs(
         HarnessPipelineContext ctx,
         object pack,
         string unitId,
-        string outDir,
-        Dictionary<string, string> files,
-        List<string> allFiles)
+        string outDir)
     {
-        (string Prop, string Key, string FileName)[] outputs =
-        [
-            ("StandardToken", "standard", $"{unitId}_standard.png"),
-            ("EliteToken", "elite", $"{unitId}_elite.png"),
-            ("ChampionToken", "champion", $"{unitId}_champion.png"),
-            ("StandardCutout", "cutout_standard", $"{unitId}_cutout_standard.png"),
-            ("EliteCutout", "cutout_elite", $"{unitId}_cutout_elite.png"),
-            ("ChampionCutout", "cutout_champion", $"{unitId}_cutout_champion.png"),
-            ("WideStrip", "strip", $"{unitId}_strip.png"),
-        ];
-
-        foreach ((string prop, string key, string fileName) in outputs)
+        Dictionary<string, string> files = new(StringComparer.Ordinal);
+        foreach (GodotPackOutput output in GodotPackLayout.Outputs)
         {
-            object canvas = pack.GetType().GetProperty(prop)!.GetValue(pack)!;
-            string fullPath = Path.Combine(outDir, fileName);
+            object canvas = GodotPackLayout.ResolveCanvas(pack, output);
+            string fullPath = Path.Combine(outDir, GodotPackLayout.FileNameFor(unitId, output));
             WriteCanvas(ctx, canvas, fullPath);
-            string formatted = _runner.FormatPath(fullPath);
-            files[key] = formatted;
-            allFiles.Add(formatted);
+            files[output.ManifestKey] = _runner.FormatPath(fullPath);
         }
+
+        return files;
     }
 
     private void WriteCanvas(HarnessPipelineContext ctx, object canvas, string fullPath)
@@ -149,6 +219,28 @@ public sealed class GodotAssetExportService
         File.WriteAllBytes(fullPath, png);
     }
 
+    /// <summary>Every file of <paramref name="results"/>, unit by unit, in the order the pack lays its outputs out.</summary>
+    /// <exception cref="InvalidDataException">A unit lists no file for one of the pack's outputs.</exception>
+    internal static List<string> CollectOrderedFiles(SpriteManifestUnit[] results)
+    {
+        ArgumentNullException.ThrowIfNull(results);
+        var allFiles = new List<string>(results.Length * GodotPackLayout.Outputs.Count);
+        foreach (SpriteManifestUnit entry in results)
+        {
+            foreach (GodotPackOutput output in GodotPackLayout.Outputs)
+            {
+                allFiles.Add(entry.Files.TryGetValue(output.ManifestKey, out string? path)
+                    ? path
+                    : throw new InvalidDataException($"Unit '{entry.UnitId}' lists no '{output.ManifestKey}' file."));
+            }
+        }
+
+        return allFiles;
+    }
+
+    private static HashSet<string> ListExactPngNames(string outDir) =>
+        [.. Directory.GetFiles(outDir, "*.png").Select(Path.GetFileName).OfType<string>()];
+
     private static object? BuildTierOverride(HarnessPipelineContext ctx, OverrideDocument? doc, string tier)
     {
         if (doc is null || !doc.Tiers.TryGetValue(tier, out PfoTierData? tierData))
@@ -158,4 +250,6 @@ public sealed class GodotAssetExportService
 
         return UnitForgeApiExecutor.BuildOverrideSet(ctx, tierData);
     }
+
+    private readonly record struct PendingBake(int Index, AssetSummary Unit, string ContentHash);
 }

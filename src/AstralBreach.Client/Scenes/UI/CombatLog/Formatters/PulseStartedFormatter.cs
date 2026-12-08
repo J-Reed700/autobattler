@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Events;
 
 namespace AstralBreach.Client.Scenes.UI.CombatLog.Formatters;
@@ -6,6 +7,7 @@ namespace AstralBreach.Client.Scenes.UI.CombatLog.Formatters;
 internal sealed class PulseStartedFormatter : CombatLogFormatter<PulseStartedEvent>
 {
     public override LoggedEvent Format(PulseStartedEvent ev, ICombatLogNames names) => LoggedEvent.Line(
-        $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Brass}]── PULSE {ev.PulseNumber} ──[/color][/b]",
-        isCommanderFocus: true);
+        $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Brass}]{CombatLogText.PulseDivider(ev.PulseNumber)}[/color][/b]",
+        isCommanderFocus: true,
+        CombatLogCategory.System);
 }

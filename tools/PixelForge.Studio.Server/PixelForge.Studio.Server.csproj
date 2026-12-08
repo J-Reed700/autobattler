@@ -9,4 +9,8 @@
     <NoWarn>$(NoWarn);CA1812</NoWarn>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="PixelForge.Studio.Server.Tests" />
+  </ItemGroup>
+
 </Project>
