@@ -27,6 +27,7 @@ internal static class MetaProfileContentReferences
             .. Missing(content.Relics, recordedRuns.SelectMany(static entry => entry.Build.RelicIds), "relic in run build"),
             .. Missing(content.Cards, recordedRuns.SelectMany(static entry => entry.Build.DeckCardIds), "card in run deck"),
             .. Missing(content.Cosmetics, unlockedCosmeticIds, "unlocked cosmetic"),
+            .. Missing(content.Cosmetics, recordedRuns.SelectMany(static entry => entry.MasteryUnlocks.CosmeticIds), "cosmetic unlocked by a run"),
             .. Missing(content.Cosmetics, equippedCosmeticsByCommander.Values.SelectMany(static slots => slots.Values), "worn cosmetic")
         ];
         string[] problems = [.. missing.Distinct(StringComparer.Ordinal)];

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
 using static AstralBreach.Client.Tests.Scenes.UI.MapNavigation.ActMapSamples;
 
@@ -11,7 +12,8 @@ public sealed class ChartMapperTests
     private ChartModel Chart(ActMapSnapshot map, ulong seed = 7) =>
         ChartMapper.Map(new ActMapSource(
             _samples.On(map) with { Settings = _samples.Run.Settings with { Seed = seed } },
-            _samples.Catalog));
+            _samples.Catalog),
+            CommanderCosmeticLook.Empty);
 
     [Fact]
     public void EveryNodeOfTheMapIsOnTheChartInTheMapsOrder()
@@ -101,7 +103,7 @@ public sealed class ChartMapperTests
         ActMapSnapshot map = Diamond(null, [], [1]);
         RunSnapshot run = _samples.On(map) with { Progress = _samples.Run.Progress with { ActNumber = 3 } };
 
-        ChartModel chart = ChartMapper.Map(new ActMapSource(run, _samples.Catalog));
+        ChartModel chart = ChartMapper.Map(new ActMapSource(run, _samples.Catalog), CommanderCosmeticLook.Empty);
 
         Assert.Equal(3, chart.ActNumber);
         Assert.Same(map, chart.Map);
@@ -113,7 +115,7 @@ public sealed class ChartMapperTests
         RunSnapshot run = _samples.Run;
         MapNodeSnapshot fight = run.Map.Nodes.First(node => node.EncounterId is not null);
 
-        ChartNodeModel node = ChartMapper.Map(_samples.Source).Nodes.First(candidate => candidate.Node.Id == fight.Id);
+        ChartNodeModel node = ChartMapper.Map(_samples.Source, CommanderCosmeticLook.Empty).Nodes.First(candidate => candidate.Node.Id == fight.Id);
 
         Assert.Equal(SectorPreviewMapper.Map(fight, _samples.Source), node.Preview);
         Assert.NotEmpty(node.Squad.Units);

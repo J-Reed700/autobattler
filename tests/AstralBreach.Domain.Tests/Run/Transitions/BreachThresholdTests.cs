@@ -2,6 +2,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.TestSupport;
 using AstralBreach.Domain.Run.MapGeneration;
 using AstralBreach.Domain.Tests.Run.MapGeneration;
 using static AstralBreach.Domain.Tests.Run.TestRuns;
@@ -108,11 +109,12 @@ public sealed class BreachThresholdTests
     {
         var mythic = new CosmeticDefId("cos_mythic_crown");
         var rare = new CosmeticDefId("cos_rare_crown");
-        var look = new CosmeticLook("m", "#ffffff", "#000000");
+        HeroCosmeticDefinition BossCrown(CosmeticDefId id, CosmeticRarity rarity) =>
+            TestCosmetics.InStyle(id.Value, CosmeticStyle.HaloTorus).OfRarity(rarity).UnlockedBy(new BattleTrophyUnlock(TrophyTier.ActBoss));
         Dictionary<CosmeticDefId, HeroCosmeticDefinition> cosmetics = new()
         {
-            [mythic] = new(mythic, "Mythic Crown", "Boss", CosmeticSlot.Crown, CosmeticRarity.Mythic, look, "Boss"),
-            [rare] = new(rare, "Rare Crown", "Boss", CosmeticSlot.Crown, CosmeticRarity.Rare, look, "Boss")
+            [mythic] = BossCrown(mythic, CosmeticRarity.Mythic),
+            [rare] = BossCrown(rare, CosmeticRarity.Rare)
         };
 
         int CountMythicDrops(int actNumber)

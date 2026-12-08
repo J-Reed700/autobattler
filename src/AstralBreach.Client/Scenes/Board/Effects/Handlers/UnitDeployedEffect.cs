@@ -7,7 +7,7 @@ using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
 namespace AstralBreach.Client.Scenes.Board.Effects.Handlers;
 
-/// <summary>A deployed unit's standee drops in; a boss lands with a shockwave and a hero in gold.</summary>
+/// <summary>A deployed unit's standee drops in; a boss lands with a shockwave, a hero in gold, and an equipped commander in its cosmetic accent.</summary>
 internal sealed class UnitDeployedEffect : BoardEventEffect<UnitDeployedEvent>
 {
     public override void Show(UnitDeployedEvent ev, EffectBatch batch, ICollection<IBoardCue> cues)
@@ -23,6 +23,10 @@ internal sealed class UnitDeployedEffect : BoardEventEffect<UnitDeployedEvent>
         {
             ShowBossLanding(ev.UnitId, floor, cues);
         }
+        else if (batch.CommanderAccentFor(ev.UnitId) is { } accent)
+        {
+            ShowCommanderLanding(floor, accent, cues);
+        }
         else if (unit.IsHero)
         {
             ShowHeroLanding(floor, cues);
@@ -32,6 +36,13 @@ internal sealed class UnitDeployedEffect : BoardEventEffect<UnitDeployedEvent>
             Color color = ev.Faction == Faction.Player ? AstralPalette.PlayerAccent : AstralPalette.EnemyAccent;
             cues.Add(new RingCue(Above(floor, 0.07f), color, 0.30f, 1.15f, 0.34f));
         }
+    }
+
+    private static void ShowCommanderLanding(Vector3 floor, CommanderVfxAccent accent, ICollection<IBoardCue> cues)
+    {
+        cues.Add(new RingCue(Above(floor, 0.08f), accent.Primary, 0.45f, 1.85f, 0.52f));
+        cues.Add(new SparkBurstCue(Above(floor, 0.75f), accent.Secondary, 12, 1.25f));
+        cues.Add(new FlashCue(Above(floor, 0.90f), accent.Primary, 4.0f, 0.30f));
     }
 
     private static void ShowBossLanding(UnitId boss, Vector3 floor, ICollection<IBoardCue> cues)

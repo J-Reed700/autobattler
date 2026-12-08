@@ -41,6 +41,10 @@ public sealed class ContentEntryDamageTests
     private const string MonolithAt = "events.json: AnomalyEvents[evt_fractured_monolith]";
     private const string Halo = "cosmetics.json cos_crown_scrapyard_halo";
     private const string HaloAt = "cosmetics.json: Cosmetics[cos_crown_scrapyard_halo]";
+    private const string Laurel = "cosmetics.json cos_crown_breach_laurel";
+    private const string LaurelAt = "cosmetics.json: Cosmetics[cos_crown_breach_laurel]";
+    private const string Slipstream = "cosmetics.json cos_aura_slipstream_rings";
+    private const string SlipstreamAt = "cosmetics.json: Cosmetics[cos_aura_slipstream_rings]";
 
     [Theory]
     // K01-K07 a key misspelled or in the wrong case, which stopped the load where the key was required: the key it
@@ -97,10 +101,21 @@ public sealed class ContentEntryDamageTests
     [InlineData(Monolith + " remove /choices/0/label", "MissingField at " + MonolithAt + ".Choices[0].Label")]
     [InlineData(Halo + " set /glow true", "UnknownField at " + HaloAt + ".Glow: 'glow'")]
     [InlineData(Halo + " remove /rarity", "MissingField at " + HaloAt + ".Rarity")]
-    [InlineData(Halo + " remove /visualStyleKey", "MissingField at " + HaloAt + ".VisualStyleKey")]
+    [InlineData(Halo + " remove /style", "MissingField at " + HaloAt + ".Style")]
     [InlineData(Halo + " remove /primaryColorHex", "MissingField at " + HaloAt + ".PrimaryColorHex")]
     [InlineData(Halo + " remove /secondaryColorHex", "MissingField at " + HaloAt + ".SecondaryColorHex")]
-    [InlineData(Halo + " remove /sourceHint", "MissingField at " + HaloAt + ".SourceHint")]
+    [InlineData(Halo + " remove /setId", "MissingField at " + HaloAt + ".SetId")]
+    [InlineData(Halo + " remove /unlock", "MissingField at " + HaloAt + ".Unlock")]
+    [InlineData(Halo + " remove /unlock/kind", "MissingField at " + HaloAt + ".Unlock.Kind")]
+    [InlineData(Halo + " set /primaryColorHex \"badhex\"", "InvalidHexColor at " + HaloAt + ".PrimaryColorHex: 'badhex'")]
+    [InlineData(Halo + " set /slot \"Crown\"", "UnknownField at " + HaloAt + ".Slot: 'slot'")]
+    [InlineData(Halo + " set /unlock/requiredBreachDepth 1", "MisplacedUnlockRequirement at " + HaloAt + ".Unlock.RequiredBreachDepth: 'EliteAndBossDrop'")]
+    [InlineData(Halo + " set /unlock/requiredGrade \"S\"", "MisplacedUnlockRequirement at " + HaloAt + ".Unlock.RequiredGrade: 'EliteAndBossDrop'")]
+    [InlineData(Laurel + " set /unlock/requiredGrade \"S\"", "MisplacedUnlockRequirement at " + LaurelAt + ".Unlock.RequiredGrade: 'BreachDepthVictory'")]
+    [InlineData(Slipstream + " set /unlock/requiredBreachDepth 1", "MisplacedUnlockRequirement at " + SlipstreamAt + ".Unlock.RequiredBreachDepth: 'RunGradeAchieved'")]
+    [InlineData(Laurel + " remove /unlock/requiredBreachDepth", "MissingField at " + LaurelAt + ".Unlock.RequiredBreachDepth")]
+    [InlineData(Laurel + " set /unlock/requiredBreachDepth 9", "ValueOutOfRange at " + LaurelAt + ".Unlock.RequiredBreachDepth: '9'")]
+    [InlineData(Slipstream + " remove /unlock/requiredGrade", "MissingField at " + SlipstreamAt + ".Unlock.RequiredGrade")]
     // and a key a card, a unit or an augment must state, which loaded as a default.
     [InlineData(Hook + " remove /rarity", "MissingField at " + HookAt + ".Rarity")]
     [InlineData(Hook + " remove /name", "MissingField at " + HookAt + ".Name")]
@@ -169,7 +184,7 @@ public sealed class ContentEntryDamageTests
     [InlineData(Lancer + " set /baseStats/range -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Range: '-1'")]
     // A text stated blank where it shows something, which loaded as its default or as none; left out, it keeps it.
     [InlineData(Plate + " remove /slotCategory", "MissingField at " + PlateAt + ".SlotCategory")]
-    [InlineData(Halo + " set /sourceHint \" \"", "MissingField at " + HaloAt + ".SourceHint")]
+    [InlineData(Halo + " set /primaryColorHex \" \"", "MissingField at " + HaloAt + ".PrimaryColorHex")]
     [InlineData(Duelist + " set /tier2BonusSummary \"\"", "MissingField at " + DuelistAt + ".Tier2BonusSummary")]
     [InlineData(Duelist + " set /tier3BonusSummary \" \"", "MissingField at " + DuelistAt + ".Tier3BonusSummary")]
     [InlineData(Duelist + " remove /tier2BonusSummary | " + Duelist + " remove /tier3BonusSummary")]

@@ -15,13 +15,9 @@ internal static class BattleSpoils
 {
     private const ulong RewardSalt = 0x243F6A8885A308D3UL;
     private const int CardChoiceCount = 3;
-    private const double EliteCosmeticChance = 0.80;
 
     /// <summary>Before <see cref="ItemEveryWinFromAct"/>, an ordinary battle drops an item on the first win and then on each one this many wins after the last.</summary>
     private const int AlternateWins = 2;
-
-    /// <summary>From this act on, relic and trophy drops lean rarer.</summary>
-    private const int RarerDropsFromAct = 2;
 
     /// <summary>From this act on, every won battle drops an item, not just every other one.</summary>
     private const int ItemEveryWinFromAct = 3;
@@ -76,7 +72,7 @@ internal static class BattleSpoils
 
     private static RelicDefId? EliteRelic(RunState state, RunContent content, DeterministicRng rng, bool apex)
     {
-        bool preferRare = state.ActNumber >= RarerDropsFromAct || apex;
+        bool preferRare = RarerDrops.LeanIn(state.ActNumber) || apex;
         List<RelicDefinition> relics = RunPickers.UnownedRelics(state, content).Pick(count: 1, rng, preferRare);
         return relics.Count > 0 ? relics[0].Id : null;
     }
@@ -107,12 +103,13 @@ internal static class BattleSpoils
     private static CosmeticDefId? EliteTrophy(
         RunState state, RunContent content, DeterministicRng rng, bool apex, IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
     {
-        if (content.CosmeticPool.IsEmpty || !(apex || rng.NextDouble() < EliteCosmeticChance))
+        CosmeticDropSource source = apex ? CosmeticDropSource.ApexElite : CosmeticDropSource.Elite;
+        if (content.CosmeticPool.IsEmpty || !EliteTrophyRoll.Drops(source, rng))
         {
             return null;
         }
 
-        bool preferMythic = state.ActNumber >= RarerDropsFromAct || apex;
-        return CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic, isBoss: false);
+        return CosmeticDropPicker.Pick(
+            content.CosmeticPool, ownedCosmeticIds, rng, source, CosmeticDropLeans.For(source, state.ActNumber));
     }
 }

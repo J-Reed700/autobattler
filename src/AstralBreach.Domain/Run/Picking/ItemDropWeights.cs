@@ -3,9 +3,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Run.Picking;
 
 /// <summary>
-/// Each item rarity's weight in a draw. A high-rarity draw is weighted by its act. Any other draw is an act 1 draw,
-/// since every draw after act 1 favors high rarity (see <see cref="ItemDraw.PreferHighRarity"/>), so the standard
-/// weights are act 1's alone.
+/// Each item rarity's weight in a draw. A draw that favors high rarity (see <see cref="ItemDraw.PreferHighRarity"/>) is
+/// weighted by its act; any other draw uses one set of ordinary weights.
 /// </summary>
 internal static class ItemDropWeights
 {
@@ -13,7 +12,7 @@ internal static class ItemDropWeights
 
     public static int For(ItemRarity rarity, ItemDraw draw) => draw.PreferHighRarity
         ? HighRarityWeight(rarity, draw.ActNumber) + (draw.BoostsMythic && rarity == ItemRarity.Mythic ? MythicBoost : 0)
-        : Act1Weight(rarity);
+        : OrdinaryWeight(rarity);
 
     /// <summary>A high-rarity draw's weights by act: a mythic's grows each act and a rare's eases in later acts, so deeper draws lean mythic.</summary>
     private static int HighRarityWeight(ItemRarity rarity, int actNumber) => rarity switch
@@ -39,8 +38,8 @@ internal static class ItemDropWeights
         _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown item rarity.")
     };
 
-    /// <summary>An act 1 draw's weights: a common twice as likely as a rare, and a mythic least likely, so the first act's gear stays plain.</summary>
-    private static int Act1Weight(ItemRarity rarity) => rarity switch
+    /// <summary>The weights of a draw that doesn't favor high rarity: a common twice as likely as a rare, and a mythic least likely, so the earliest gear stays plain.</summary>
+    private static int OrdinaryWeight(ItemRarity rarity) => rarity switch
     {
         ItemRarity.Common => 6,
         ItemRarity.Rare => 3,

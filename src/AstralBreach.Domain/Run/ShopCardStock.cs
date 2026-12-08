@@ -11,7 +11,10 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal static class ShopCardStock
 {
-    /// <summary>From this act on, the shop rolls its cards' rarity at elite odds.</summary>
+    /// <summary>
+    /// From this act on, the shop rolls its cards' rarity at elite odds. That is a rule of the shop's cards alone, tuned
+    /// apart from the lean of relic, item and trophy drops that <see cref="RarerDrops"/> owns.
+    /// </summary>
     private const int EliteOddsFromAct = 2;
 
     public static (ImmutableArray<ShopCardOffer> Offers, CardOfferHistory History) Stock(

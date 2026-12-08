@@ -12,13 +12,15 @@ namespace AstralBreach.Domain.Meta;
 /// <param name="Build">Relics and final deck cards carried when the run ended.</param>
 /// <param name="Score">The expedition score breakdown evaluated when the run finished.</param>
 /// <param name="CompletedAtUtc">When the run ended.</param>
+/// <param name="MasteryUnlocks">The prestige-mastery cosmetics recording the run unlocked; none until a profile records it.</param>
 public sealed record RunHistoryEntry(
     RunIdentity Identity,
     RunOutcome Outcome,
     RunPerformance Performance,
     RunBuildSummary Build,
     RunScoreBreakdown Score,
-    DateTimeOffset CompletedAtUtc)
+    DateTimeOffset CompletedAtUtc,
+    RunMasteryUnlocks MasteryUnlocks)
 {
     /// <summary>Creates a completed run history entry and evaluates its expedition score once.</summary>
     public static RunHistoryEntry Create(
@@ -29,7 +31,7 @@ public sealed record RunHistoryEntry(
         DateTimeOffset completedAtUtc)
     {
         RunScoreBreakdown score = RunScoreCalculator.Evaluate(identity, outcome, performance, build);
-        return new RunHistoryEntry(identity, outcome, performance, build, score, completedAtUtc);
+        return new RunHistoryEntry(identity, outcome, performance, build, score, completedAtUtc, RunMasteryUnlocks.None);
     }
 
     /// <summary>Captures a finished <see cref="RunAggregate"/> as a scored <see cref="RunHistoryEntry"/>.</summary>

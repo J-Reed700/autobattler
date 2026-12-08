@@ -6,8 +6,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// The campaign golden's spoils, claimed through the reward modal's own buttons. An elite offers a relic or a gear
 /// module: choosing one forfeits the other, and a card drafted after the choice ends the spoils, while one drafted
 /// before it leaves them open to continue. An apex elite offers both. A skirmish offers cards only, which may be
-/// skipped. A skirmish's gear is claimed outright. Elites drop a cosmetic, which the Scrap Garrison's spoils wear and
-/// take off again.
+/// skipped. A skirmish's gear is claimed outright.
 /// </summary>
 internal sealed class CampaignSpoils
 {

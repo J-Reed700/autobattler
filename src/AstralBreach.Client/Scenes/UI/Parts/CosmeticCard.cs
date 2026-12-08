@@ -5,8 +5,8 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI.Parts;
 
 /// <summary>
-/// A cosmetic's card on its slot's shelf: its swatch, name and description, dimmed while it is locked, with EQUIP or
-/// UNEQUIP once it is unlocked.
+/// A cosmetic's card on its slot's shelf: its dual-tone shader medallion badge, set tag, name and description,
+/// dimmed while locked, with hover try-on callbacks and EQUIP or UNEQUIP once unlocked.
 /// </summary>
 internal static class CosmeticCard
 {
@@ -15,34 +15,60 @@ internal static class CosmeticCard
 
     /// <summary>
     /// Adds <paramref name="cosmetic"/>'s card to <paramref name="grid"/>; its button calls <paramref name="dress"/> with
-    /// what the slot should wear.
+    /// what the slot should wear, and pointer hover calls <paramref name="onHover"/>.
     /// </summary>
-    public static void Add(GridContainer grid, CosmeticCardModel cosmetic, Action<CosmeticDefId?> dress)
+    public static void Add(
+        GridContainer grid,
+        CosmeticCardModel cosmetic,
+        Action<CosmeticDefId?> dress,
+        Action<CosmeticDefId, bool> onHover)
     {
         ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(cosmetic);
         ArgumentNullException.ThrowIfNull(dress);
+        ArgumentNullException.ThrowIfNull(onHover);
         bool unlocked = cosmetic.Wear != WardrobeWear.Locked;
         bool isWorn = cosmetic.Wear == WardrobeWear.Worn;
-        Color primary = AstralUiKit.ParseHexSafe(cosmetic.ColorHex, AstralUiKit.ForCosmeticRarity(cosmetic.Rarity));
 
-        var card = new PanelContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var card = new PanelContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            MouseFilter = Control.MouseFilterEnum.Stop
+        };
         card.Modulate = unlocked ? Colors.White : LockedTint;
         card.AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(
                 AstralPalette.SurfaceElevated,
-                isWorn ? AstralPalette.AccentBrass : unlocked ? primary : AstralPalette.Hairline,
+                isWorn ? AstralPalette.AccentBrass : unlocked ? cosmetic.Look.PrimaryColor : AstralPalette.Hairline,
                 cornerRadius: 2,
                 borderWidth: 1,
                 shadowSize: isWorn ? 10 : 4));
         grid.AddChild(card);
 
         HBoxContainer row = AddRow(card);
-        AddFace(row, cosmetic, primary, unlocked);
+        AddFace(row, cosmetic, unlocked, isWorn);
+        WireHover(card, cosmetic.Id, onHover);
         if (unlocked)
         {
-            row.AddChild(CreateButton(isWorn, cosmetic.Request, dress));
+            Button btn = CreateButton(isWorn, cosmetic.Request, dress);
+            btn.MouseEntered += () => onHover(cosmetic.Id, true);
+            btn.MouseExited += () => LeaveIfOutside(card, cosmetic.Id, onHover);
+            row.AddChild(btn);
+        }
+    }
+
+    private static void WireHover(PanelContainer card, CosmeticDefId id, Action<CosmeticDefId, bool> onHover)
+    {
+        card.MouseEntered += () => onHover(id, true);
+        card.MouseExited += () => LeaveIfOutside(card, id, onHover);
+    }
+
+    private static void LeaveIfOutside(PanelContainer card, CosmeticDefId id, Action<CosmeticDefId, bool> onHover)
+    {
+        if (!card.GetGlobalRect().HasPoint(card.GetGlobalMousePosition()))
+        {
+            onHover(id, false);
         }
     }
 
@@ -59,44 +85,68 @@ internal static class CosmeticCard
 
     private static HBoxContainer AddRow(PanelContainer card)
     {
-        var margin = new MarginContainer();
-        margin.AddThemeConstantOverride("margin_left", 12);
-        margin.AddThemeConstantOverride("margin_right", 12);
-        margin.AddThemeConstantOverride("margin_top", 10);
-        margin.AddThemeConstantOverride("margin_bottom", 10);
+        var margin = new MarginContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        margin.AddThemeConstantOverride("margin_left", 10);
+        margin.AddThemeConstantOverride("margin_right", 10);
+        margin.AddThemeConstantOverride("margin_top", 9);
+        margin.AddThemeConstantOverride("margin_bottom", 9);
         card.AddChild(margin);
 
-        var row = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        var row = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 10);
         margin.AddChild(row);
         return row;
     }
 
-    // The swatch of the cosmetic's color, beside its name and description.
-    private static void AddFace(HBoxContainer row, CosmeticCardModel cosmetic, Color primary, bool unlocked)
+    private static void AddFace(HBoxContainer row, CosmeticCardModel cosmetic, bool unlocked, bool isWorn)
     {
-        var swatch = new ColorRect
-        {
-            Color = primary,
-            CustomMinimumSize = new Vector2(8f, 44f),
-            SizeFlagsVertical = Control.SizeFlags.ExpandFill
-        };
-        row.AddChild(swatch);
+        CosmeticCardLook look = cosmetic.Look;
+        row.AddChild(CosmeticVisualBadge.Build(
+            new CosmeticBadgeSpec(
+                look.Slot,
+                look.Style,
+                look.PrimaryColor,
+                look.SecondaryColor,
+                look.Rarity,
+                unlocked,
+                isWorn),
+            size: 38.0f));
 
-        var textCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        textCol.AddThemeConstantOverride("separation", 3);
+        var textCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
+        textCol.AddThemeConstantOverride("separation", 2);
         row.AddChild(textCol);
 
-        var nameLbl = new Label { Text = cosmetic.Title };
+        AddTagRow(textCol, cosmetic.Copy.SetLabel, CosmeticColor.ForSet(look.SetId), cosmetic.IsNew);
+
+        var nameLbl = new Label { Text = cosmetic.Copy.Title, MouseFilter = Control.MouseFilterEnum.Ignore };
         AstralUiKit.StyleDisplayLabel(nameLbl, 13, unlocked ? AstralPalette.TextPrimary : AstralPalette.TextMuted, bold: true);
         textCol.AddChild(nameLbl);
 
         var descLbl = new Label
         {
-            Text = cosmetic.Description,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
+            Text = cosmetic.Copy.Description,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart,
+            MouseFilter = Control.MouseFilterEnum.Ignore
         };
         AstralUiKit.StyleBodyLabel(descLbl, 11, unlocked ? AstralPalette.TextSecondary : AstralPalette.TextDim);
         textCol.AddChild(descLbl);
+    }
+
+    private static void AddTagRow(VBoxContainer textCol, string setLabel, Color setColor, bool isNew)
+    {
+        var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        row.AddThemeConstantOverride("separation", 6);
+        textCol.AddChild(row);
+
+        var setLbl = new Label { Text = setLabel, MouseFilter = Control.MouseFilterEnum.Ignore };
+        AstralUiKit.StyleMonoLabel(setLbl, 9, setColor, bold: true, letterSpacing: 1);
+        row.AddChild(setLbl);
+
+        if (isNew)
+        {
+            var newLbl = new Label { Text = CosmeticText.NewMarker, MouseFilter = Control.MouseFilterEnum.Ignore };
+            AstralUiKit.StyleMonoLabel(newLbl, 9, AstralPalette.TierApexGold, bold: true, letterSpacing: 1);
+            row.AddChild(newLbl);
+        }
     }
 }

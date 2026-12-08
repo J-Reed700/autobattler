@@ -1,6 +1,3 @@
-using AstralBreach.Application.Ports;
-using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -171,28 +168,4 @@ public static class AstralUiKit
         CardRarity.Heroic => AstralPalette.AccentBrass,
         _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not a card rarity.")
     };
-
-    public static Color ForCosmeticRarity(CosmeticRarity rarity) => rarity switch
-    {
-        CosmeticRarity.Uncommon => AstralPalette.PlayerAccent,
-        CosmeticRarity.Rare => AstralPalette.EclipseViolet,
-        CosmeticRarity.Mythic => AstralPalette.TierApexGold,
-        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not a cosmetic rarity.")
-    };
-
-    public static Color ParseHexSafe(string? hex, Color fallback) =>
-        !string.IsNullOrWhiteSpace(hex) && Color.HtmlIsValid(hex) ? Color.FromHtml(hex) : fallback;
-
-    public static IReadOnlyList<HeroCosmeticDefinition> ResolveEquippedCosmeticList(
-        HeroCosmeticsSnapshot cosmetics,
-        CommanderDefId commanderId,
-        IContentCatalog catalog) =>
-        [.. cosmetics.EquippedFor(commanderId).Values.Select(catalog.GetCosmetic)];
-
-    public static PanelContainer BuildCosmeticDropShowcase(
-        HeroCosmeticDefinition cosmetic,
-        bool isEquipped,
-        string headerLabel,
-        Action onToggleEquip) =>
-        UiCosmeticShowcase.Build(cosmetic, isEquipped, headerLabel, onToggleEquip);
 }

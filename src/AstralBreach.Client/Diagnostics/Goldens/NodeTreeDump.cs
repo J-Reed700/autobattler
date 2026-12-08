@@ -11,13 +11,14 @@ namespace AstralBreach.Client.Diagnostics.Goldens;
 /// </summary>
 internal sealed class NodeTreeDump
 {
-    // Defaults outlive a capture: each engine class's fresh instance is made once per golden run.
+    // Defaults outlive a capture: each engine class's fresh instance and each shader's uniform defaults are parsed once per golden run.
     private readonly PropertyDefaults _defaults = new(new StoredProperties());
+    private readonly ShaderUniformDefaults _shaderDefaults = new();
 
     /// <summary>The state of <paramref name="root"/> and every node under it, in tree order.</summary>
     public GoldenState Capture(Node root)
     {
         ArgumentNullException.ThrowIfNull(root);
-        return new NodeTreeCapture(root, _defaults).Run();
+        return new NodeTreeCapture(root, _defaults, _shaderDefaults).Run();
     }
 }

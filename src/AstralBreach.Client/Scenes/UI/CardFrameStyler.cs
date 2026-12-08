@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.CardFace;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -15,23 +16,18 @@ internal static class CardFrameStyler
         bool isSelected,
         bool isHovered,
         bool isAffordable,
-        bool isHeroic)
+        bool isHeroic,
+        HeroicCardCosmetic cosmetic)
     {
+        ArgumentNullException.ThrowIfNull(cosmetic);
         Color bg = isSelected
             ? AstralPalette.SurfaceElevated
             : isAffordable
                 ? (isHovered ? AstralPalette.SurfaceElevated : new Color(0.068f, 0.080f, 0.104f, 0.98f))
                 : AstralPalette.SurfaceInset;
 
-        Color border = isSelected
-            ? AstralPalette.AccentBrassBright
-            : isHovered
-                ? typeColor.Lerp(AstralPalette.TextPrimary, 0.35f)
-                : isHeroic
-                    ? AstralPalette.AccentBrass.Darkened(0.15f)
-                    : AstralPalette.HairlineStrong;
-
-        int shadow = isSelected ? 16 : isHovered ? 12 : 7;
+        Color border = ResolveShellBorder(typeColor, isSelected, isHovered, isHeroic, cosmetic);
+        int shadow = isSelected ? 16 : isHovered ? 12 : (isHeroic && cosmetic.HasStyle ? 10 : 7);
         StyleBoxFlat style = AstralUiKit.MakeTacticalPanel(bg, border, cornerRadius: 4, borderWidth: 1, shadowSize: shadow);
         style.ContentMarginLeft = 1f;
         style.ContentMarginRight = 1f;
@@ -40,12 +36,24 @@ internal static class CardFrameStyler
         return style;
     }
 
+    public static Color ResolveHeroicStripColor(Color baseStrip, bool isAffordable, bool isHeroic, HeroicCardCosmetic cosmetic)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetic);
+        if (!isHeroic || !cosmetic.HasStyle)
+        {
+            return baseStrip;
+        }
+
+        Color accent = HeroicBorderAccent(cosmetic);
+        return isAffordable ? accent : accent.Darkened(0.45f);
+    }
+
     public static StyleBoxFlat CreateEnergyGemStyle(bool hasEnoughEnergy)
     {
         Color bg = hasEnoughEnergy ? AstralPalette.AccentBrass : new Color(0.227f, 0.094f, 0.118f, 1.0f);
         Color rim = hasEnoughEnergy ? AstralPalette.AccentBrassBright : AstralPalette.EnemyAccent;
 
-        var style = new StyleBoxFlat
+        return new StyleBoxFlat
         {
             BgColor = bg,
             BorderColor = rim,
@@ -65,7 +73,6 @@ internal static class CardFrameStyler
             ContentMarginTop = 0f,
             ContentMarginBottom = 0f
         };
-        return style;
     }
 
     public static void ApplyCardArt(
@@ -73,10 +80,11 @@ internal static class CardFrameStyler
         PanelContainer portraitFrame,
         TextureRect portraitRect,
         CardSnapshot card,
-        Color typeColor,
-        bool isAffordable,
-        Color bodyBg)
+        CardFrameLook frame,
+        HeroicCardCosmetic cosmetic)
     {
+        ArgumentNullException.ThrowIfNull(frame);
+        ArgumentNullException.ThrowIfNull(cosmetic);
         Texture2D tex = art.ResolveCardArtwork(
             card.Profile.CardType,
             card.Payload.DeployUnitDefId,
@@ -87,6 +95,49 @@ internal static class CardFrameStyler
 
         portraitRect.Texture = ArtLibrary.WideVariant(tex);
         portraitFrame.Visible = true;
-        CardBannerBuilder.ApplyBannerShader(portraitRect, typeColor, isAffordable ? BannerBrightness.Lit : BannerBrightness.Dimmed, bodyBg);
+        CardBannerBuilder.ApplyBannerShader(
+            portraitRect,
+            frame.TypeColor,
+            frame.IsAffordable ? BannerBrightness.Lit : BannerBrightness.Dimmed,
+            frame.Body);
+        if (card.Profile.IsHero)
+        {
+            CardBannerBuilder.ApplyHeroicFoil(portraitRect, cosmetic.Frame, cosmetic.ActiveSet);
+        }
+    }
+
+    private static Color ResolveShellBorder(
+        Color typeColor,
+        bool isSelected,
+        bool isHovered,
+        bool isHeroic,
+        HeroicCardCosmetic cosmetic)
+    {
+        if (isSelected)
+        {
+            return AstralPalette.AccentBrassBright;
+        }
+
+        if (isHeroic && cosmetic.HasStyle)
+        {
+            Color heroic = HeroicBorderAccent(cosmetic);
+            return isHovered ? heroic.Lerp(AstralPalette.TextPrimary, 0.30f) : heroic;
+        }
+
+        return isHovered
+            ? typeColor.Lerp(AstralPalette.TextPrimary, 0.35f)
+            : isHeroic
+                ? AstralPalette.AccentBrass.Darkened(0.15f)
+                : AstralPalette.HairlineStrong;
+    }
+
+    private static Color HeroicBorderAccent(HeroicCardCosmetic cosmetic)
+    {
+        if (cosmetic.Frame is { } frame)
+        {
+            return CosmeticColor.Primary(frame).Lerp(CosmeticColor.Secondary(frame), 0.35f);
+        }
+
+        return CosmeticColor.ForSet(cosmetic.ActiveSet!.SetId);
     }
 }

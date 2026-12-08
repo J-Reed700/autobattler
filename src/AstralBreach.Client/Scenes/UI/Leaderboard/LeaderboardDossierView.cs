@@ -88,7 +88,7 @@ internal sealed class LeaderboardDossierView
     private void AddHeader(LeaderboardDossierHeaderModel header, LeaderboardDossierMetaModel meta)
     {
         HBoxContainer row = LeaderboardChrome.AddHorizontalTray(_content, AstralPalette.ForFaction(header.FactionTag), padX: 10, padY: 8, separation: 10);
-        LeaderboardChrome.AddPortrait(_art, row, header.CommanderUnitId, 52.0f);
+        LeaderboardChrome.AddPortrait(_art, row, header.CommanderUnitId, 52.0f, CommanderCosmeticLook.Empty);
 
         var info = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         info.AddThemeConstantOverride("separation", 2);

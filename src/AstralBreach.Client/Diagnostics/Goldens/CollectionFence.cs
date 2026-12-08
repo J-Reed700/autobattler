@@ -14,9 +14,10 @@ namespace AstralBreach.Client.Diagnostics.Goldens;
 /// </summary>
 internal sealed class CollectionFence
 {
-    // The most small objects a frame may allocate before a collection ends the fence: about three times the 40–45 MB
-    // the board golden's heaviest frame allocates.
-    private const long FrameBudgetBytes = 128L * 1024 * 1024;
+    // The most small objects a frame may allocate before a collection ends the fence. The campaign golden's late boss
+    // battle frames (645+ node/resource blocks with 3D cosmetics and combat log entries) sit near 128 MB per frame,
+    // so 256 MB keeps every frame well inside the fence without mid-frame collections.
+    private const long FrameBudgetBytes = 256L * 1024 * 1024;
     private const long BytesPerMegabyte = 1024L * 1024;
 
     private bool _holding;

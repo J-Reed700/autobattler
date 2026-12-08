@@ -548,13 +548,13 @@ resource StyleBoxFlat#8ce7311bb4452fa7
   corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource StyleBoxFlat#2c808935c1ff3614
+resource StyleBoxFlat#b66a269025f808b5
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
   border_width_left = 1
   border_width_top = 1
   border_width_right = 1
   border_width_bottom = 1
-  border_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  border_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   corner_radius_top_left = 3
   corner_radius_top_right = 3
   corner_radius_bottom_right = 3
@@ -563,22 +563,82 @@ resource StyleBoxFlat#2c808935c1ff3614
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 12
   shadow_offset = (0.0000, 3.0000)
-resource StyleBoxFlat#f9374aae995d9fca
-  bg_color = rgba(0.3500, 0.2869, 0.1235, 1.0000)
-  border_width_left = 2
-  border_width_top = 2
-  border_width_right = 2
-  border_width_bottom = 2
-  border_color = rgba(1.0000, 0.8196, 0.3529, 1.0000)
+resource Shader#aea99bc101079f1a
+  code = text[5081] #dce7ddb13fc5608e
+resource ShaderMaterial#797e82ea7dc2a70a
+  shader = Shader#aea99bc101079f1a
+  render_priority = 0
+  next_pass = null
+  shader_parameter/primary_color: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
+  shader_parameter/secondary_color: Color = Color rgba(0.6118, 0.7843, 0.8745, 1.0000)
+  shader_parameter/slot_kind: Int = Int 1
+  shader_parameter/style_variant: Int = Int 0
+  shader_parameter/rarity_boost: Float = Float 0.0000
+  shader_parameter/is_locked: Float = Float 0.0000
+  shader_parameter/is_worn: Float = Float 0.0000
+resource StyleBoxFlat#3e3a19975ea7dc24
+  content_margin_left = 1.0000
+  content_margin_top = 1.0000
+  content_margin_right = 1.0000
+  content_margin_bottom = 1.0000
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.2450, 0.2880, 0.3650, 1.0000)
   corner_radius_top_left = 2
   corner_radius_top_right = 2
   corner_radius_bottom_right = 2
   corner_radius_bottom_left = 2
   corner_detail = 4
-  shadow_color = rgba(1.0000, 0.8196, 0.3529, 0.3500)
-  shadow_size = 8
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+resource Image#c848fa3717691845
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #791c0f340b690245}
+resource Image#5572ed9f2bf735f7
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #1d445d910f87de8e}
+resource ImageTexture#a330852cfd0ec762
+  image = Image#5572ed9f2bf735f7
+resource ImageTexture#02d04aeef62ef8a4
+  image = Image#c848fa3717691845
+  metadata/pixelforge_strip = ImageTexture#a330852cfd0ec762
+resource Shader#fef044482a3397bb
+  code = text[3710] #04054545d4a2e3f3
+resource ShaderMaterial#068259ad4700d2cc
+  shader = Shader#fef044482a3397bb
+  render_priority = 0
+  next_pass = null
+  shader_parameter/frame_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/frame_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/aura_primary: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
+  shader_parameter/aura_secondary: Color = Color rgba(0.6118, 0.7843, 0.8745, 1.0000)
+  shader_parameter/crown_primary: Color = never set, shader default vec4(0.950, 0.720, 0.220, 1.0)
+  shader_parameter/crown_secondary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/has_frame: Float = Float 0.0000
+  shader_parameter/has_aura: Float = Float 1.0000
+  shader_parameter/has_crown: Float = Float 0.0000
+  shader_parameter/frame_style: Int = never set, shader default 0
+  shader_parameter/shimmer_strength: Float = Float 0.0000
 resource FontVariation#d0d6dfcdf3ca5137
   base_font = FontFile#bf31b866a38f2505
+  spacing_glyph = 1
+resource StyleBoxFlat#d2a1dbef7bf1f6b8
+  bg_color = rgba(0.0744, 0.1000, 0.1257, 0.8820)
+  border_width_left = 2
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.2530, 0.3546, 0.4350, 0.8500)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+resource FontFile#acd9ab5f92756a64
+  data = bytes[136704] #a9b4c49bb299e05b
+resource FontVariation#d6c3e8a28fa69522
+  base_font = FontFile#acd9ab5f92756a64
   spacing_glyph = 1
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) visible
   position = (0.0000, 0.0000)
@@ -637,7 +697,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~ ScrollContainer vi
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1068.0000, 700.0000)
+  minimum_size = (1068.0000, 722.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -648,14 +708,14 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~ MarginContain
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (64.0000, 36.0000)
   size = (1312.0000, 828.0000)
-  minimum_size = (940.0000, 628.0000)
+  minimum_size = (940.0000, 650.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (186.0000, 100.0000)
-  size = (940.0000, 628.0000)
-  minimum_size = (940.0000, 628.0000)
+  position = (186.0000, 89.0000)
+  size = (940.0000, 650.0000)
+  minimum_size = (940.0000, 650.0000)
   custom_minimum_size = (940.0000, 0.0000)
   layout_mode = 2
   theme_override_constants/separation = 22
@@ -1143,40 +1203,40 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   text = "CLAIM RELIC"
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer (CosmeticTrophyShowcase) visible
   position = (0.0000, 401.0000)
-  size = (940.0000, 77.0000)
-  minimum_size = (731.0000, 77.0000)
+  size = (940.0000, 99.0000)
+  minimum_size = (804.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (940.0000, 77.0000)
-  minimum_size = (731.0000, 77.0000)
+  size = (940.0000, 99.0000)
+  minimum_size = (804.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
-  theme_override_styles/panel = StyleBoxFlat#2c808935c1ff3614
+  theme_override_styles/panel = StyleBoxFlat#b66a269025f808b5
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (938.0000, 75.0000)
-  minimum_size = (729.0000, 75.0000)
+  size = (938.0000, 97.0000)
+  minimum_size = (802.0000, 97.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (3.0000, 75.0000)
+  size = (3.0000, 97.0000)
   minimum_size = (3.0000, 0.0000)
   custom_minimum_size = (3.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 0
   size_flags_vertical = 3
   mouse_filter = 2
-  color = rgba(1.0000, 0.8196, 0.3529, 1.0000)
+  color = rgba(0.2941, 0.8863, 1.0000, 1.0000)
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (3.0000, 0.0000)
-  size = (935.0000, 75.0000)
-  minimum_size = (726.0000, 75.0000)
+  size = (935.0000, 97.0000)
+  minimum_size = (799.0000, 97.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 14
@@ -1185,74 +1245,138 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_constants/margin_bottom = 10
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (14.0000, 10.0000)
-  size = (907.0000, 55.0000)
-  minimum_size = (698.0000, 55.0000)
+  size = (907.0000, 77.0000)
+  minimum_size = (771.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_constants/separation = 14
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
-  position = (0.0000, 5.0000)
+  theme_override_constants/separation = 12
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 16.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (44.0000, 44.0000)
+  material = ShaderMaterial#797e82ea7dc2a70a
+  custom_minimum_size = (44.0000, 44.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~ Control (CosmeticPortraitFrame) visible
+  position = (56.0000, 16.0000)
   size = (44.0000, 44.0000)
   minimum_size = (44.0000, 44.0000)
   custom_minimum_size = (44.0000, 44.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#f9374aae995d9fca
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
-  position = (2.0000, 10.0000)
-  size = (40.0000, 24.0000)
-  minimum_size = (15.0000, 24.0000)
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#3e3a19975ea7dc24
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (42.0000, 42.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(1.0000, 0.8196, 0.3529, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 18
-  text = "★"
-  horizontal_alignment = 1
-  vertical_alignment = 1
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
-  position = (58.0000, 0.0000)
-  size = (691.0000, 55.0000)
-  minimum_size = (482.0000, 55.0000)
+  mouse_filter = 2
+  texture = ImageTexture#02d04aeef62ef8a4
+  expand_mode = 1
+  stretch_mode = 5
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (0.0000, 0.0000)
+  material = ShaderMaterial#068259ad4700d2cc
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~ VBoxContainer visible
+  position = (112.0000, 0.0000)
+  size = (639.0000, 77.0000)
+  minimum_size = (503.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 3
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ HBoxContainer visible
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (691.0000, 14.0000)
-  minimum_size = (482.0000, 14.0000)
+  size = (639.0000, 14.0000)
+  minimum_size = (503.0000, 14.0000)
   layout_mode = 2
-  theme_override_constants/separation = 8
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (482.0000, 14.0000)
-  minimum_size = (482.0000, 14.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)  ·  CROWN SLOT  ·  RARE"
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Label visible
+  text = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)  ·  AURA SLOT  ·  UNCOMMON"
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[1]~ Label visible
   position = (0.0000, 17.0000)
-  size = (691.0000, 20.0000)
-  minimum_size = (164.0000, 20.0000)
+  size = (639.0000, 20.0000)
+  minimum_size = (158.0000, 20.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 15
-  text = "Starlight Anvil Crest"
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[2]~ Label visible
+  text = "Drifting Hex Shards"
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~ Label visible
   position = (0.0000, 40.0000)
-  size = (691.0000, 15.0000)
+  size = (639.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "A suspended forge crown trailing hot white brass embers above your Commander's brow."
+  text = "Six cold-forged hex fragments orbiting your boots like tiny loyal satellites."
   autowrap_mode = 3
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
-  position = (763.0000, 9.0000)
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~ HBoxContainer visible
+  position = (0.0000, 58.0000)
+  size = (639.0000, 19.0000)
+  minimum_size = (344.0000, 19.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 8
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (215.0000, 19.0000)
+  minimum_size = (215.0000, 19.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#d2a1dbef7bf1f6b8
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (212.0000, 17.0000)
+  minimum_size = (212.0000, 17.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 7
+  theme_override_constants/margin_top = 2
+  theme_override_constants/margin_right = 7
+  theme_override_constants/margin_bottom = 2
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~/[0]~ Label visible
+  position = (7.0000, 2.0000)
+  size = (198.0000, 13.0000)
+  minimum_size = (198.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6555, 0.7929, 0.8773, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "CITADEL COMMAND SET · 2/4 OWNED"
+  horizontal_alignment = 1
+  vertical_alignment = 1
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[1]~ Label visible
+  position = (223.0000, 3.0000)
+  size = (121.0000, 13.0000)
+  minimum_size = (121.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
+  theme_override_font_sizes/font_size = 9
+  text = "ELITE & BOSS TROPHY"
+  vertical_alignment = 1
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
+  position = (763.0000, 20.0000)
   size = (144.0000, 36.0000)
   minimum_size = (144.0000, 36.0000)
   custom_minimum_size = (144.0000, 36.0000)
@@ -1272,7 +1396,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP ON HERO"
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 500.0000)
+  position = (0.0000, 522.0000)
   size = (940.0000, 58.0000)
   minimum_size = (680.0000, 58.0000)
   layout_mode = 2
@@ -1430,7 +1554,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
   theme_override_font_sizes/font_size = 13
   text = "D0 STANDARD BREACH"
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]~ HBoxContainer visible
-  position = (0.0000, 580.0000)
+  position = (0.0000, 602.0000)
   size = (940.0000, 48.0000)
   minimum_size = (340.0000, 48.0000)
   layout_mode = 2
@@ -1455,7 +1579,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "ADVANCE TO NEXT ACT"
--- checkpoint 4 at frame 5: #96833960bbdda5fa over 94 blocks
+-- checkpoint 4 at frame 5: #da2dc20f1b596a28 over 101 blocks
 == checkpoint 5 at frame 6: a click on the backdrop beside the dossiers
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -1497,7 +1621,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 6 at frame 7: #d99a0f1fd6de483e over 94 blocks
+-- checkpoint 6 at frame 7: #eda3917d374e48c0 over 101 blocks
 event unhandled input: "Escape"
 == checkpoint 7 at frame 8: Escape, which the transition leaves alone
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1750,8 +1874,8 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 12 at frame 13: #7d5f18b4d90fa883 over 94 blocks
-event EquipCosmeticRequested(vaelis, Crown, cos_crown_anvil_sparks)
+-- checkpoint 12 at frame 13: #3fafca90966caf43 over 101 blocks
+event EquipCosmeticRequested(vaelis, Aura, cos_aura_hex_shards)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 13 at frame 14: EQUIP ON HERO: the trophy worn
 resource StyleBoxFlat#118b3acce30fc906
@@ -1769,6 +1893,17 @@ resource StyleBoxFlat#118b3acce30fc906
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 12
   shadow_offset = (0.0000, 3.0000)
+resource ShaderMaterial#97d87b0d1b018922
+  shader = Shader#aea99bc101079f1a
+  render_priority = 0
+  next_pass = null
+  shader_parameter/primary_color: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
+  shader_parameter/secondary_color: Color = Color rgba(0.6118, 0.7843, 0.8745, 1.0000)
+  shader_parameter/slot_kind: Int = Int 1
+  shader_parameter/style_variant: Int = Int 0
+  shader_parameter/rarity_boost: Float = Float 0.0000
+  shader_parameter/is_locked: Float = Float 0.0000
+  shader_parameter/is_worn: Float = Float 1.0000
 resource FontVariation#c9193cea38ef198b
   base_font = FontFile#6de7ce31a81cb51f
   spacing_glyph = 1
@@ -1866,14 +2001,23 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (940.0000, 77.0000)
-  minimum_size = (731.0000, 77.0000)
+  size = (940.0000, 99.0000)
+  minimum_size = (804.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#118b3acce30fc906
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
-  position = (763.0000, 9.0000)
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 16.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (44.0000, 44.0000)
+  material = ShaderMaterial#97d87b0d1b018922
+  custom_minimum_size = (44.0000, 44.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
+  position = (763.0000, 20.0000)
   size = (144.0000, 36.0000)
   minimum_size = (144.0000, 36.0000)
   custom_minimum_size = (144.0000, 36.0000)
@@ -1892,8 +2036,8 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 14 at frame 15: #f1e31a59d5009f28 over 94 blocks
-event EquipCosmeticRequested(vaelis, Crown, null)
+-- checkpoint 14 at frame 15: #3427c7b8a3281019 over 101 blocks
+event EquipCosmeticRequested(vaelis, Aura, null)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 15 at frame 16: EQUIPPED: the trophy taken off
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1937,14 +2081,23 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (940.0000, 77.0000)
-  minimum_size = (731.0000, 77.0000)
+  size = (940.0000, 99.0000)
+  minimum_size = (804.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
-  theme_override_styles/panel = StyleBoxFlat#2c808935c1ff3614
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
-  position = (763.0000, 9.0000)
+  theme_override_styles/panel = StyleBoxFlat#b66a269025f808b5
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 16.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (44.0000, 44.0000)
+  material = ShaderMaterial#797e82ea7dc2a70a
+  custom_minimum_size = (44.0000, 44.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
+  position = (763.0000, 20.0000)
   size = (144.0000, 36.0000)
   minimum_size = (144.0000, 36.0000)
   custom_minimum_size = (144.0000, 36.0000)
@@ -1963,9 +2116,9 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP ON HERO"
--- checkpoint 16 at frame 17: #ba964f0ec9b57a8b over 94 blocks
+-- checkpoint 16 at frame 17: #e7daff43397de2d2 over 101 blocks
 event RelicSelected(crucible_heart)
-event unhandled input: Left release at (719.5000, 481.0000)
+event unhandled input: Left release at (719.5000, 470.0000)
 == checkpoint 17 at frame 18: CLAIM RELIC on the second dossier: claimed, the others closed
 resource StyleBoxFlat#2b036a95220c18bd
   bg_color = rgba(0.0590, 0.0680, 0.0880, 0.8600)
@@ -1982,11 +2135,6 @@ resource StyleBoxFlat#2b036a95220c18bd
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 4
   shadow_offset = (0.0000, 3.0000)
-resource FontFile#acd9ab5f92756a64
-  data = bytes[136704] #a9b4c49bb299e05b
-resource FontVariation#d6c3e8a28fa69522
-  base_font = FontFile#acd9ab5f92756a64
-  spacing_glyph = 1
 resource StyleBoxFlat#a9a1b9fefbb49d09
   content_margin_left = 14.0000
   content_margin_top = 6.0000
@@ -2322,7 +2470,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #fbd63afd7aa11c30 over 95 blocks
+-- checkpoint 19 at frame 20: #66021e786c0818c0 over 102 blocks
 == checkpoint 20 at frame 21: a closed dossier's disabled UNAVAILABLE button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2363,7 +2511,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 21 at frame 22: #980163d9f70acc9c over 95 blocks
+-- checkpoint 21 at frame 22: #379c5e985ee2ddff over 102 blocks
 == checkpoint 22 at frame 23: the claimed dossier's disabled RELIC CLAIMED button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -2404,7 +2552,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 23 at frame 24: #31446443b975ad99 over 95 blocks
+-- checkpoint 23 at frame 24: #676adadb9651ac1a over 102 blocks
 event ProceedToNextActRequested()
 == checkpoint 24 at frame 25: ADVANCE TO NEXT ACT: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -2660,7 +2808,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM RELIC"
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
--- checkpoint 26 at frame 27: #f4df4eec75265dd2 over 94 blocks
+-- checkpoint 26 at frame 27: #25222e3d8108bd4d over 101 blocks
 event ProceedToNextActRequested()
 == checkpoint 27 at frame 28: ADVANCE TO NEXT ACT with no relic claimed: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -3267,14 +3415,23 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (940.0000, 77.0000)
-  minimum_size = (731.0000, 77.0000)
+  size = (940.0000, 99.0000)
+  minimum_size = (804.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#118b3acce30fc906
-node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
-  position = (763.0000, 9.0000)
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 16.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (44.0000, 44.0000)
+  material = ShaderMaterial#97d87b0d1b018922
+  custom_minimum_size = (44.0000, 44.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
+  position = (763.0000, 20.0000)
   size = (144.0000, 36.0000)
   minimum_size = (144.0000, 36.0000)
   custom_minimum_size = (144.0000, 36.0000)
@@ -3385,7 +3542,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[0]
   horizontal_alignment = 1
   autowrap_mode = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 500.0000)
+  position = (0.0000, 522.0000)
   size = (940.0000, 58.0000)
   minimum_size = (695.0000, 58.0000)
   layout_mode = 2
@@ -3568,7 +3725,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[0]
   horizontal_alignment = 1
   autowrap_mode = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 500.0000)
+  position = (0.0000, 522.0000)
   size = (940.0000, 58.0000)
   minimum_size = (577.0000, 58.0000)
   layout_mode = 2
@@ -3748,7 +3905,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 500.0000)
+  position = (0.0000, 522.0000)
   size = (940.0000, 58.0000)
   minimum_size = (687.0000, 58.0000)
   layout_mode = 2
@@ -3912,7 +4069,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1068.0000, 531.0000)
+  minimum_size = (1068.0000, 553.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3923,14 +4080,14 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~ MarginContain
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (64.0000, 36.0000)
   size = (1312.0000, 828.0000)
-  minimum_size = (940.0000, 459.0000)
+  minimum_size = (940.0000, 481.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (186.0000, 184.0000)
-  size = (940.0000, 459.0000)
-  minimum_size = (940.0000, 459.0000)
+  position = (186.0000, 173.0000)
+  size = (940.0000, 481.0000)
+  minimum_size = (940.0000, 481.0000)
   custom_minimum_size = (940.0000, 0.0000)
   layout_mode = 2
   theme_override_constants/separation = 22
@@ -3987,13 +4144,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   horizontal_alignment = 1
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer (CosmeticTrophyShowcase) visible
   position = (0.0000, 232.0000)
-  size = (940.0000, 77.0000)
-  minimum_size = (731.0000, 77.0000)
+  size = (940.0000, 99.0000)
+  minimum_size = (804.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 331.0000)
+  position = (0.0000, 353.0000)
   size = (940.0000, 58.0000)
   minimum_size = (680.0000, 58.0000)
   layout_mode = 2
@@ -4097,7 +4254,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
   mouse_filter = 2
   theme_override_constants/separation = 1
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]~ HBoxContainer visible
-  position = (0.0000, 411.0000)
+  position = (0.0000, 433.0000)
   size = (940.0000, 48.0000)
   minimum_size = (340.0000, 48.0000)
   layout_mode = 2
@@ -4605,7 +4762,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   text = "CLAIM RELIC"
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer (CosmeticTrophyShowcase) hidden
   position = (0.0000, 232.0000)
-  size = (940.0000, 77.0000)
+  size = (940.0000, 99.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4631,10 +4788,17 @@ gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~
-gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~
-gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[1]~/[2]~
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[1]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[0]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~/[0]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[1]~
+gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~

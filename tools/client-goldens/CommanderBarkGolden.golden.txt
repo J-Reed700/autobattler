@@ -79,6 +79,23 @@ resource Theme#ee30a99b394e5fa1
   VScrollBar/styles/grabber_pressed = StyleBoxFlat#280309e680fd7072
   VScrollBar/styles/scroll = StyleBoxFlat#f799aca40f233e99
   VSeparator/styles/separator = StyleBoxLine#eb2465c2e2c50d1e
+resource StyleBoxFlat#c51b87f4db6e84fd
+  content_margin_left = 1.0000
+  content_margin_top = 1.0000
+  content_margin_right = 1.0000
+  content_margin_bottom = 1.0000
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
 resource FontFile#bf31b866a38f2505
   data = bytes[140216] #d3c38e55c78f5b0f
 resource FontVariation#d2a7e763bcf2241e
@@ -165,7 +182,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ 
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 10
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Control (CosmeticPortraitFrame) visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
   minimum_size = (50.0000, 50.0000)
@@ -173,15 +190,32 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  size = (50.0000, 50.0000)
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   expand_mode = 1
   stretch_mode = 5
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect hidden
+  position = (0.0000, 0.0000)
+  size = (50.0000, 50.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (180.0000, 31.0000)
@@ -285,7 +319,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 12
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ Control (CosmeticPortraitFrame) visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
   minimum_size = (50.0000, 50.0000)
@@ -293,15 +327,32 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  size = (50.0000, 50.0000)
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   expand_mode = 1
   stretch_mode = 5
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ ColorRect hidden
+  position = (0.0000, 0.0000)
+  size = (50.0000, 50.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (3.0000, 0.0000)
@@ -417,20 +468,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ 
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 10
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#19a986f65ff0408b
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#02d04aeef62ef8a4
@@ -465,19 +516,19 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/
   theme_override_font_sizes/font_size = 12
   text = "\"Formation tight. Do not scratch the paint.\""
   autowrap_mode = 3
--- checkpoint 3 at frame 4: #3bc628657c376acf over 27 blocks
--- checkpoint 4 at frame 5: #8428b967f590f316 over 27 blocks
--- checkpoint 5 at frame 6: #b3d6d99f5d9a8577 over 27 blocks
--- checkpoint 6 at frame 7: #74356d02f8aeffc6 over 27 blocks
--- checkpoint 7 at frame 8: #217b2583983a69c2 over 27 blocks
--- checkpoint 8 at frame 9: #ad3135ccf079d9ee over 27 blocks
--- checkpoint 9 at frame 10: #ecb9ae1a69448408 over 27 blocks
--- checkpoint 10 at frame 11: #7ed8d6bc6df13084 over 27 blocks
--- checkpoint 11 at frame 12: #aa95a32b03da2081 over 27 blocks
--- checkpoint 12 at frame 13: #d281cb610e7e3ee4 over 27 blocks
--- checkpoint 13 at frame 14: #57b7e5eba220b497 over 27 blocks
--- checkpoint 14 at frame 15: #c7b06e956d157cdc over 27 blocks
--- checkpoint 15 at frame 16: #8bd12df394ebae1e over 27 blocks
+-- checkpoint 3 at frame 4: #16248e579144cd98 over 31 blocks
+-- checkpoint 4 at frame 5: #b233074b747379e3 over 31 blocks
+-- checkpoint 5 at frame 6: #7b2ea3a89114eda7 over 31 blocks
+-- checkpoint 6 at frame 7: #1eb580d6d2b355d9 over 31 blocks
+-- checkpoint 7 at frame 8: #4cbe988974f4f2e4 over 31 blocks
+-- checkpoint 8 at frame 9: #7d8b588044110b6a over 31 blocks
+-- checkpoint 9 at frame 10: #0ef3d2c1bdc64fee over 31 blocks
+-- checkpoint 10 at frame 11: #2551badd6c9fc495 over 31 blocks
+-- checkpoint 11 at frame 12: #385933999c58f641 over 31 blocks
+-- checkpoint 12 at frame 13: #c715f236c6628762 over 31 blocks
+-- checkpoint 13 at frame 14: #c2fb9549d0a06e90 over 31 blocks
+-- checkpoint 14 at frame 15: #e912b75ec2518fc6 over 31 blocks
+-- checkpoint 15 at frame 16: #d8baec03f4999c7e over 31 blocks
 == checkpoint 16 at frame 17: Vaelis's bark slid in, holding
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -501,23 +552,23 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~ PanelContainer 
   theme_override_styles/panel = StyleBoxFlat#4aa250a58fd8672b
 event unhandled input: motion to (327.5000, 96.0000)
 event unhandled input: Left press at (327.5000, 96.0000)
--- checkpoint 17 at frame 18: #8f0a487cebf66cb9 over 27 blocks
+-- checkpoint 17 at frame 18: #41e3d0d7b302fee9 over 31 blocks
 event unhandled input: Left release at (327.5000, 96.0000)
 == checkpoint 18 at frame 19: Vaelis's bark clicked: the click passed through it
--- checkpoint 19 at frame 168: #8f0a487cebf66cb9 over 27 blocks
--- checkpoint 20 at frame 169: #8f0a487cebf66cb9 over 27 blocks
--- checkpoint 21 at frame 170: #8f0a487cebf66cb9 over 27 blocks
--- checkpoint 22 at frame 171: #8661429430d84e30 over 27 blocks
--- checkpoint 23 at frame 172: #8cd02de3577f5737 over 27 blocks
--- checkpoint 24 at frame 173: #c1183c07d174add5 over 27 blocks
--- checkpoint 25 at frame 174: #6a96127203a8d455 over 27 blocks
--- checkpoint 26 at frame 175: #3db0547efec4c8d9 over 27 blocks
--- checkpoint 27 at frame 176: #4a2572078ed6d82f over 27 blocks
--- checkpoint 28 at frame 177: #aa0afbb3077ac207 over 27 blocks
--- checkpoint 29 at frame 178: #5f816d512c2f7aad over 27 blocks
--- checkpoint 30 at frame 179: #cb4e0afe7f992ba9 over 27 blocks
--- checkpoint 31 at frame 180: #16de9699d00a3f41 over 27 blocks
--- checkpoint 32 at frame 181: #fde8c780d28f674f over 27 blocks
+-- checkpoint 19 at frame 168: #41e3d0d7b302fee9 over 31 blocks
+-- checkpoint 20 at frame 169: #41e3d0d7b302fee9 over 31 blocks
+-- checkpoint 21 at frame 170: #41e3d0d7b302fee9 over 31 blocks
+-- checkpoint 22 at frame 171: #ca2b4624a078cc3f over 31 blocks
+-- checkpoint 23 at frame 172: #3744bee283dba10b over 31 blocks
+-- checkpoint 24 at frame 173: #38af6e2b5194beb9 over 31 blocks
+-- checkpoint 25 at frame 174: #29f702d7d84b35a1 over 31 blocks
+-- checkpoint 26 at frame 175: #d68d7cea70d6190b over 31 blocks
+-- checkpoint 27 at frame 176: #8fbbbceff5b701ba over 31 blocks
+-- checkpoint 28 at frame 177: #cbe6590ef30af22e over 31 blocks
+-- checkpoint 29 at frame 178: #b80a900f95809c30 over 31 blocks
+-- checkpoint 30 at frame 179: #423210404f025b1b over 31 blocks
+-- checkpoint 31 at frame 180: #c2cdf6797528baf9 over 31 blocks
+-- checkpoint 32 at frame 181: #8cd4e38da7ea89bd over 31 blocks
 == checkpoint 33 at frame 182: Vaelis's bark fading
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -541,19 +592,19 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~ PanelContainer 
   offset_bottom = 64.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#4aa250a58fd8672b
--- checkpoint 34 at frame 183: #98b374df5f3534a0 over 27 blocks
--- checkpoint 35 at frame 184: #0128dc9032405ba0 over 27 blocks
--- checkpoint 36 at frame 185: #c61aa846ca27930f over 27 blocks
--- checkpoint 37 at frame 186: #5519ad23af40c563 over 27 blocks
--- checkpoint 38 at frame 187: #92c20b89976b6a41 over 27 blocks
--- checkpoint 39 at frame 188: #bce13d03897266e8 over 27 blocks
--- checkpoint 40 at frame 189: #e17a05e895a5d2d9 over 27 blocks
--- checkpoint 41 at frame 190: #7e9da1e574a02021 over 27 blocks
--- checkpoint 42 at frame 191: #078b25e03085f543 over 27 blocks
--- checkpoint 43 at frame 192: #be627168ec07ed7a over 27 blocks
--- checkpoint 44 at frame 193: #af94586536be9bfe over 27 blocks
--- checkpoint 45 at frame 194: #5f522a56373a9c45 over 27 blocks
--- checkpoint 46 at frame 195: #ba094db1f756d12c over 27 blocks
+-- checkpoint 34 at frame 183: #e9afb72d4918b67b over 31 blocks
+-- checkpoint 35 at frame 184: #66eb2382905f668d over 31 blocks
+-- checkpoint 36 at frame 185: #05470a1615dd2929 over 31 blocks
+-- checkpoint 37 at frame 186: #5a4ae6a6b51c89a7 over 31 blocks
+-- checkpoint 38 at frame 187: #25cd4e6a370cdf1e over 31 blocks
+-- checkpoint 39 at frame 188: #824c994f7abe225e over 31 blocks
+-- checkpoint 40 at frame 189: #df7e2c4fbcc94871 over 31 blocks
+-- checkpoint 41 at frame 190: #59ede9128a67246e over 31 blocks
+-- checkpoint 42 at frame 191: #35867400729a6687 over 31 blocks
+-- checkpoint 43 at frame 192: #f785fabec36e923b over 31 blocks
+-- checkpoint 44 at frame 193: #76ef3da13701ebf8 over 31 blocks
+-- checkpoint 45 at frame 194: #22c472a1d33d067d over 31 blocks
+-- checkpoint 46 at frame 195: #d11cbd53847810a2 over 31 blocks
 == checkpoint 47 at frame 196: Vaelis's bark hidden
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control hidden
   position = (196.0000, 64.0000)
@@ -579,10 +630,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~ PanelContainer 
   theme_override_styles/panel = StyleBoxFlat#4aa250a58fd8672b
 event no bark shown
 == checkpoint 48 at frame 197: a big hit 194 frames after Vaelis's bark: it cools down, no bark
--- checkpoint 49 at frame 356: #ba094db1f756d12c over 27 blocks
+-- checkpoint 49 at frame 356: #d11cbd53847810a2 over 31 blocks
 event no bark shown
 == checkpoint 50 at frame 357: a big hit 354 frames after: still cooling down, no bark
--- checkpoint 51 at frame 367: #ba094db1f756d12c over 27 blocks
+-- checkpoint 51 at frame 367: #d11cbd53847810a2 over 31 blocks
 event bark shown in the commander slot: VAELIS says "Right through the seam. Textbook."
 == checkpoint 52 at frame 368: a big hit 365 frames after: cooled down, Vaelis barks
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
@@ -792,20 +843,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Drop chutes hot. Let's see how you dance around live rotary fire.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#568d0ab412d2b8c8
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2dfd67a6dea1f7fc
@@ -821,31 +872,31 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[1]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
--- checkpoint 55 at frame 371: #d752d26121c2b5fc over 27 blocks
--- checkpoint 56 at frame 372: #7856d4282ad6023f over 27 blocks
--- checkpoint 57 at frame 373: #bd6ee758edf48bee over 27 blocks
--- checkpoint 58 at frame 374: #cc5600e5a3759d41 over 27 blocks
--- checkpoint 59 at frame 375: #85fe18db8dc91614 over 27 blocks
--- checkpoint 60 at frame 376: #0ed03154a7008e5a over 27 blocks
--- checkpoint 61 at frame 377: #6970ff966d885b97 over 27 blocks
--- checkpoint 62 at frame 378: #ad0f6095dcc80b38 over 27 blocks
--- checkpoint 63 at frame 379: #d2e3b2bdc989fb44 over 27 blocks
--- checkpoint 64 at frame 380: #60f3ed88f828f99c over 27 blocks
--- checkpoint 65 at frame 381: #3917a273bda91a4d over 27 blocks
--- checkpoint 66 at frame 382: #6fe56e6c37740cce over 27 blocks
--- checkpoint 67 at frame 383: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 68 at frame 384: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 69 at frame 385: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 70 at frame 386: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 71 at frame 387: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 72 at frame 388: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 73 at frame 389: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 74 at frame 390: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 75 at frame 391: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 76 at frame 392: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 77 at frame 393: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 78 at frame 394: #463f4538a69b4ae4 over 27 blocks
--- checkpoint 79 at frame 395: #463f4538a69b4ae4 over 27 blocks
+-- checkpoint 55 at frame 371: #1c7924936934b151 over 31 blocks
+-- checkpoint 56 at frame 372: #908eea88d83f5f8c over 31 blocks
+-- checkpoint 57 at frame 373: #aa5dedf2b071ead0 over 31 blocks
+-- checkpoint 58 at frame 374: #98543f97327c7d82 over 31 blocks
+-- checkpoint 59 at frame 375: #48adc69eed67ab48 over 31 blocks
+-- checkpoint 60 at frame 376: #9e2e3b08f8291819 over 31 blocks
+-- checkpoint 61 at frame 377: #2fc099fe5c84aa45 over 31 blocks
+-- checkpoint 62 at frame 378: #4320bbccc1ca4256 over 31 blocks
+-- checkpoint 63 at frame 379: #071e98bd536f3842 over 31 blocks
+-- checkpoint 64 at frame 380: #a8db46245de9b593 over 31 blocks
+-- checkpoint 65 at frame 381: #a5e8f7039c40e6de over 31 blocks
+-- checkpoint 66 at frame 382: #70a6a22da7e9b670 over 31 blocks
+-- checkpoint 67 at frame 383: #539829958065c26e over 31 blocks
+-- checkpoint 68 at frame 384: #539829958065c26e over 31 blocks
+-- checkpoint 69 at frame 385: #539829958065c26e over 31 blocks
+-- checkpoint 70 at frame 386: #539829958065c26e over 31 blocks
+-- checkpoint 71 at frame 387: #539829958065c26e over 31 blocks
+-- checkpoint 72 at frame 388: #539829958065c26e over 31 blocks
+-- checkpoint 73 at frame 389: #539829958065c26e over 31 blocks
+-- checkpoint 74 at frame 390: #539829958065c26e over 31 blocks
+-- checkpoint 75 at frame 391: #539829958065c26e over 31 blocks
+-- checkpoint 76 at frame 392: #539829958065c26e over 31 blocks
+-- checkpoint 77 at frame 393: #539829958065c26e over 31 blocks
+-- checkpoint 78 at frame 394: #539829958065c26e over 31 blocks
+-- checkpoint 79 at frame 395: #539829958065c26e over 31 blocks
 == checkpoint 80 at frame 396: the taunt at the end of its delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -932,7 +983,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Drop chutes hot. Let's see how you dance around live rotary fire.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ Control (CosmeticPortraitFrame) visible
   position = (190.0000, 0.0000)
   size = (50.0000, 50.0000)
   minimum_size = (50.0000, 50.0000)
@@ -940,12 +991,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#568d0ab412d2b8c8
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2dfd67a6dea1f7fc
@@ -961,8 +1010,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[1]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
--- checkpoint 81 at frame 397: #93ba7b829ebb278f over 27 blocks
--- checkpoint 82 at frame 398: #74cbca1a19082b82 over 27 blocks
+-- checkpoint 81 at frame 397: #32d3b16d534a44f2 over 31 blocks
+-- checkpoint 82 at frame 398: #d43ed8abe94a543e over 31 blocks
 == checkpoint 83 at frame 399: the taunt sliding in
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
@@ -991,19 +1040,19 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
--- checkpoint 84 at frame 400: #5f5a8172c8fe5cb6 over 27 blocks
--- checkpoint 85 at frame 401: #b2ed2ed23f39b8aa over 27 blocks
--- checkpoint 86 at frame 402: #59fd97487ccd2131 over 27 blocks
--- checkpoint 87 at frame 403: #a99fd9276ec168c0 over 27 blocks
--- checkpoint 88 at frame 404: #a8e210053f0424d2 over 27 blocks
--- checkpoint 89 at frame 405: #7903992e18804e95 over 27 blocks
--- checkpoint 90 at frame 406: #afac55ca08d06ac7 over 27 blocks
--- checkpoint 91 at frame 407: #d068711d55edd30b over 27 blocks
--- checkpoint 92 at frame 408: #0b2ac7f95fac754d over 27 blocks
--- checkpoint 93 at frame 409: #e223a64f04cd5beb over 27 blocks
--- checkpoint 94 at frame 410: #65814265d8432b7c over 27 blocks
--- checkpoint 95 at frame 411: #65814265d8432b7c over 27 blocks
--- checkpoint 96 at frame 412: #65814265d8432b7c over 27 blocks
+-- checkpoint 84 at frame 400: #b5b32e3abb5e7f56 over 31 blocks
+-- checkpoint 85 at frame 401: #6376f1aeeca64262 over 31 blocks
+-- checkpoint 86 at frame 402: #ddc3de6fecf227ea over 31 blocks
+-- checkpoint 87 at frame 403: #f6811852cbf2f62d over 31 blocks
+-- checkpoint 88 at frame 404: #156c49a5ce290aec over 31 blocks
+-- checkpoint 89 at frame 405: #0b2158ad7fda5c52 over 31 blocks
+-- checkpoint 90 at frame 406: #01aca2cba5d27a61 over 31 blocks
+-- checkpoint 91 at frame 407: #b122833d9f9b4812 over 31 blocks
+-- checkpoint 92 at frame 408: #48a67688749c7cbc over 31 blocks
+-- checkpoint 93 at frame 409: #1f4a28231c5f92a9 over 31 blocks
+-- checkpoint 94 at frame 410: #cdf5cebf22bb5da6 over 31 blocks
+-- checkpoint 95 at frame 411: #cdf5cebf22bb5da6 over 31 blocks
+-- checkpoint 96 at frame 412: #cdf5cebf22bb5da6 over 31 blocks
 == checkpoint 97 at frame 413: the taunt slid in, holding
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
@@ -1030,23 +1079,23 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
--- checkpoint 98 at frame 559: #e42cef09ad2426ee over 27 blocks
--- checkpoint 99 at frame 560: #fa6360e9edf2d5e5 over 27 blocks
--- checkpoint 100 at frame 561: #598bb772c41f5f0b over 27 blocks
--- checkpoint 101 at frame 562: #598bb772c41f5f0b over 27 blocks
--- checkpoint 102 at frame 563: #598bb772c41f5f0b over 27 blocks
--- checkpoint 103 at frame 564: #20ee979291676a02 over 27 blocks
--- checkpoint 104 at frame 565: #34173f59dbed73a9 over 27 blocks
--- checkpoint 105 at frame 566: #84f2f27650ba08b7 over 27 blocks
--- checkpoint 106 at frame 567: #0b414a45e15edc1c over 27 blocks
--- checkpoint 107 at frame 568: #4ff68bc05a15a575 over 27 blocks
--- checkpoint 108 at frame 569: #6802616a81e04e82 over 27 blocks
--- checkpoint 109 at frame 570: #4ab14e6ed049d6a0 over 27 blocks
--- checkpoint 110 at frame 571: #ba3f609b00909f37 over 27 blocks
--- checkpoint 111 at frame 572: #45d7bdc58c1595c9 over 27 blocks
--- checkpoint 112 at frame 573: #aa435e6144e08c3c over 27 blocks
--- checkpoint 113 at frame 574: #3021622397c7c0af over 27 blocks
--- checkpoint 114 at frame 575: #7abe9266a9458228 over 27 blocks
+-- checkpoint 98 at frame 559: #d9c471d0e024c419 over 31 blocks
+-- checkpoint 99 at frame 560: #1b0a3f6546dacf91 over 31 blocks
+-- checkpoint 100 at frame 561: #ed7357c43ae6b243 over 31 blocks
+-- checkpoint 101 at frame 562: #ed7357c43ae6b243 over 31 blocks
+-- checkpoint 102 at frame 563: #ed7357c43ae6b243 over 31 blocks
+-- checkpoint 103 at frame 564: #c4a03095d0f66272 over 31 blocks
+-- checkpoint 104 at frame 565: #6c842c5d09eb4a64 over 31 blocks
+-- checkpoint 105 at frame 566: #143cd0885c824519 over 31 blocks
+-- checkpoint 106 at frame 567: #8822190775127987 over 31 blocks
+-- checkpoint 107 at frame 568: #8e6206b24c2e590b over 31 blocks
+-- checkpoint 108 at frame 569: #27f93f0bedc0082f over 31 blocks
+-- checkpoint 109 at frame 570: #4ed0a43a4f7f5d68 over 31 blocks
+-- checkpoint 110 at frame 571: #cf0a30ac814a1f41 over 31 blocks
+-- checkpoint 111 at frame 572: #1179f69a96c412da over 31 blocks
+-- checkpoint 112 at frame 573: #80f4085c8e90d136 over 31 blocks
+-- checkpoint 113 at frame 574: #6876ab7e15ecf42d over 31 blocks
+-- checkpoint 114 at frame 575: #049e1672a0ad184d over 31 blocks
 == checkpoint 115 at frame 576: the taunt fading
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control hidden
   position = (196.0000, 64.0000)
@@ -1097,20 +1146,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
--- checkpoint 116 at frame 577: #f093368f2f379533 over 27 blocks
--- checkpoint 117 at frame 578: #a6c9cadcf082b59f over 27 blocks
--- checkpoint 118 at frame 579: #23319fe81960b1d7 over 27 blocks
--- checkpoint 119 at frame 580: #67e818a6eca44b8c over 27 blocks
--- checkpoint 120 at frame 581: #e82f4b6518e6a34b over 27 blocks
--- checkpoint 121 at frame 582: #88523e3c54c18e6f over 27 blocks
--- checkpoint 122 at frame 583: #9f924f633363816f over 27 blocks
--- checkpoint 123 at frame 584: #4be120dcf916e97d over 27 blocks
--- checkpoint 124 at frame 585: #0cbf6e73c919e61b over 27 blocks
--- checkpoint 125 at frame 586: #302ee8e490ec6e53 over 27 blocks
--- checkpoint 126 at frame 587: #0037fce5a6b95229 over 27 blocks
--- checkpoint 127 at frame 588: #07406a78637349be over 27 blocks
--- checkpoint 128 at frame 589: #07406a78637349be over 27 blocks
--- checkpoint 129 at frame 590: #07406a78637349be over 27 blocks
+-- checkpoint 116 at frame 577: #417631cc95d9c001 over 31 blocks
+-- checkpoint 117 at frame 578: #132d72fe6ff06564 over 31 blocks
+-- checkpoint 118 at frame 579: #dce0d1d0e58338a0 over 31 blocks
+-- checkpoint 119 at frame 580: #1cbca98daa345981 over 31 blocks
+-- checkpoint 120 at frame 581: #aecd3468fad28f0c over 31 blocks
+-- checkpoint 121 at frame 582: #0ce39a39a124ffbe over 31 blocks
+-- checkpoint 122 at frame 583: #b86253a25c008559 over 31 blocks
+-- checkpoint 123 at frame 584: #073c84bc562ee2e1 over 31 blocks
+-- checkpoint 124 at frame 585: #37ad119958d9777d over 31 blocks
+-- checkpoint 125 at frame 586: #b1b60bc36b91945e over 31 blocks
+-- checkpoint 126 at frame 587: #6543d634a8369223 over 31 blocks
+-- checkpoint 127 at frame 588: #e291e276f83ec6f7 over 31 blocks
+-- checkpoint 128 at frame 589: #e291e276f83ec6f7 over 31 blocks
+-- checkpoint 129 at frame 590: #e291e276f83ec6f7 over 31 blocks
 == checkpoint 130 at frame 591: the taunt hidden
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
   position = (772.0000, 64.0000)
@@ -1218,20 +1267,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[0]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#e44e4b1527bd9fbb
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#f703345e2e1ccf96
@@ -1627,20 +1676,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[0]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#1c8d593ba6c30c68
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#b9339636990adf4b
@@ -2018,20 +2067,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[0]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#cb66b632cf0d18f8
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#0e64213d6f810f0f
@@ -2382,20 +2431,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[0]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#19a986f65ff0408b
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#02d04aeef62ef8a4
@@ -2719,20 +2768,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[0]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.9600, 0.3800, 0.2400, 1.0000)
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#aaa6248c090e833d
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#cd68f0cdd0712dd8
@@ -3146,20 +3195,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[0]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.3850, 0.6500, 0.5850, 1.0000)
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#30b1d9425e27ed3c
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#3aa9bc498a71b161
@@ -3556,11 +3605,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Nothing on this grid survives a full-burn hull ram.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#7269736e4d9a8b27
@@ -3863,11 +3911,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Swim against the undertow if you like. Every lane feeds the maw.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#37cf3c84e82c1b7f
@@ -4020,7 +4067,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Feel the pressure? Your formation is already cracking beneath the trench.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ Control (CosmeticPortraitFrame) visible
   position = (304.0000, 8.0000)
   size = (50.0000, 50.0000)
   minimum_size = (50.0000, 50.0000)
@@ -4028,7 +4075,6 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#568d0ab412d2b8c8
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[1]~ ColorRect visible
   position = (374.0000, 0.0000)
   size = (3.0000, 81.0000)
@@ -4155,11 +4201,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"The hive is waking. Every hatchling smells fresh meat.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1d2b745eef88558b
@@ -4364,11 +4409,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Your timing's off by half a phase. Step in and burn.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#3b9727b41fe6af58
@@ -4572,11 +4616,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"All batteries loaded. Brace for a full broadside.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#c29809b3ae5eec38
@@ -4750,11 +4793,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Flesh is an insult to bone. Let the Ossuary correct you.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1c1159aeaa8956e9
@@ -4909,11 +4951,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Welcome to the crusher pit. Wipe your boots on the turrets.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2dfd67a6dea1f7fc
@@ -5068,11 +5109,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"You descended into the Breach to warm my clutch. Kneel and burn.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a4d6912011b2c0ae
@@ -5227,11 +5267,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Step back all you like. The sweep brings you to me.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#8a7150274afd8b41
@@ -5370,11 +5409,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Small hammers. Loud mouths. Feed the slag pit.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#346f78002e44c585
@@ -5513,11 +5551,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Perimeter sealed. Trespassers get ground to dust.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#a4ab873535ab2d36
@@ -5638,11 +5675,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Gravity bends inward. So will your line.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#5e9eb08b41cfcf99
@@ -5727,11 +5763,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Step back all you like. The sweep brings you to me.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#8a7150274afd8b41
@@ -5761,11 +5796,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Nothing on this grid survives a full-burn hull ram.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#7269736e4d9a8b27
@@ -5805,20 +5839,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[0]~ Color
   size_flags_vertical = 3
   mouse_filter = 2
   color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
-  minimum_size = (50.0000, 50.0000)
-  custom_minimum_size = (50.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#19a986f65ff0408b
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#02d04aeef62ef8a4
@@ -6035,7 +6069,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
 event bark shown in the commander slot: VAELIS says "Check your firing arcs. I will not repeat the briefing."
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "Welcome to the crusher pit. Wipe your boots on the turrets."
--- checkpoint 281 at frame 770: #d40471cf16c7d220 over 27 blocks
+-- checkpoint 281 at frame 770: #da3a7cac139c3743 over 31 blocks
 == checkpoint 282 at frame 771: both barks holding
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -6125,11 +6159,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Welcome to the crusher pit. Wipe your boots on the turrets.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2dfd67a6dea1f7fc
@@ -6196,8 +6229,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/
   text = "\"That is what calibrated optics buy you.\""
   autowrap_mode = 3
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "That hull armor you're wearing? Looks like scrap metal to me."
--- checkpoint 285 at frame 783: #f301ca9080024bd2 over 27 blocks
--- checkpoint 286 at frame 813: #f30a87cb4ef18300 over 27 blocks
+-- checkpoint 285 at frame 783: #c9f3517acac85da5 over 31 blocks
+-- checkpoint 286 at frame 813: #f9be49233fa9171c over 31 blocks
 == checkpoint 287 at frame 814: a taunt reset during its delay: it never shows
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control hidden
   position = (196.0000, 64.0000)
@@ -6357,7 +6390,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 12
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ Control (CosmeticPortraitFrame) visible
   position = (0.0000, 0.0000)
   size = (50.0000, 50.0000)
   minimum_size = (50.0000, 50.0000)
@@ -6365,11 +6398,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  size = (50.0000, 50.0000)
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   expand_mode = 1
@@ -6385,7 +6427,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[1]~ Color
   mouse_filter = 2
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "That hull armor you're wearing? Looks like scrap metal to me."
--- checkpoint 289 at frame 834: #50590441a92cf509 over 27 blocks
+-- checkpoint 289 at frame 834: #b9ae343c4827c095 over 31 blocks
 == checkpoint 290 at frame 835: synthesized: its boss taunt holding, on the screen's right
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -6470,7 +6512,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"That hull armor you're wearing? Looks like scrap metal to me.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ Control (CosmeticPortraitFrame) visible
   position = (190.0000, 0.0000)
   size = (50.0000, 50.0000)
   minimum_size = (50.0000, 50.0000)
@@ -6478,12 +6520,20 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (50.0000, 50.0000)
+  minimum_size = (2.0000, 2.0000)
+  clip_children = 2
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#568d0ab412d2b8c8
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (48.0000, 48.0000)
-  minimum_size = (48.0000, 48.0000)
-  custom_minimum_size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2dfd67a6dea1f7fc

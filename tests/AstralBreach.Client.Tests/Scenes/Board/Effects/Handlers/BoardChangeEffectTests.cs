@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
@@ -64,6 +65,22 @@ public sealed class BoardChangeEffectTests
         Color color = faction == Faction.Player ? AstralPalette.HpRed : AstralPalette.FluxViolet;
         Assert.Equal(new RingCue(Above(BoardGeometry.Standard.FloorOf(From), 0.08f), color, 0.35f, 1.45f, 0.45f), cues[0]);
         Assert.Equal<IBoardCue>([new CameraShakeCue(0.42f), new CameraPunchCue(punch), new HitstopCue(hitstop)], cues.TakeLast(3));
+    }
+
+    [Fact]
+    public void AnEquippedPlayerCommanderDeathUsesCosmeticAccent()
+    {
+        UnitSnapshot commander = _unit.AsClass(UnitClass.Commander);
+        _units.Remove(commander.Id, BoardGeometry.Standard.FloorOf(From), isHighValue: true);
+        var accent = new CommanderVfxAccent(new Color(0.95f, 0.65f, 0.15f), new Color(0.35f, 0.90f, 1.0f));
+
+        List<IBoardCue> cues = EffectCues.Of(
+            new UnitDiedEffect(),
+            new UnitDiedEvent(1, commander.Id, null, Faction.Player, From),
+            EffectCues.Batch(_units, TestBattle.With(commander), accent));
+
+        Assert.Equal(accent.Primary, Assert.IsType<RingCue>(cues[0]).Color);
+        Assert.Equal(accent.Secondary, Assert.IsType<SparkBurstCue>(cues[1]).Color);
     }
 
     [Theory]

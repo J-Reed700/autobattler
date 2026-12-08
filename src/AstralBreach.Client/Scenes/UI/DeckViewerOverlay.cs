@@ -34,7 +34,13 @@ public sealed partial class DeckViewerOverlay : Control
 
     private LiveDeckViewer Live => _live ?? throw new InvalidOperationException("The deck viewer's scene has not been built yet.");
 
-    public override void _Ready() => EnsureSceneBuilt();
+    public override void _Ready()
+    {
+        EnsureSceneBuilt();
+        VisibilityChanged += OnVisibilityChanged;
+    }
+
+    public override void _ExitTree() => VisibilityChanged -= OnVisibilityChanged;
 
     public override void _UnhandledInput(InputEvent @event)
     {
@@ -70,8 +76,19 @@ public sealed partial class DeckViewerOverlay : Control
 
         _state.Show(new DeckViewerSource(snapshot, catalog, cosmetics));
         EnsureSceneBuilt();
-        Live.Show();
         Visible = true;
+        Live.Show();
+        Live.SetPreviewActive(true);
+    }
+
+    private void OnVisibilityChanged()
+    {
+        if (!Visible)
+        {
+            _state.MarkWardrobeViewedIfOpen();
+        }
+
+        _live?.SetPreviewActive(Visible);
     }
 
     private void EnsureSceneBuilt() => _live ??= new LiveDeckViewer(_art, this, _state, Signals());

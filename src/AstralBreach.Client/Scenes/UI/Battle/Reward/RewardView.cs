@@ -52,7 +52,7 @@ internal sealed class RewardView
         AddSpoils(content, reward.MajorSpoils);
         if (reward.Cosmetic is { } cosmetic)
         {
-            AddCosmetic(content, _state.Binding.Catalog.GetCosmetic(cosmetic), run.Commander.Definition.Id);
+            AddCosmetic(content, _state.Binding.Catalog.GetCosmetic(cosmetic), run.Commander.Definition);
         }
 
         AddDraft(content, reward);
@@ -90,14 +90,19 @@ internal sealed class RewardView
     }
 
     // The cosmetic joined the player's collection when the battle completed; the showcase only puts it on or off.
-    private void AddCosmetic(VBoxContainer content, HeroCosmeticDefinition cosmetic, CommanderDefId commander)
+    private void AddCosmetic(VBoxContainer content, HeroCosmeticDefinition cosmetic, CommanderDefinition commander)
     {
-        bool isEquipped = CosmeticWear.IsWorn(_state.Cosmetics, commander, cosmetic);
-        content.AddChild(AstralUiKit.BuildCosmeticDropShowcase(
-            cosmetic: cosmetic,
-            isEquipped: isEquipped,
-            headerLabel: "BONUS HERO COSMETIC (0 STATS · ADDED ON TOP)",
-            onToggleEquip: () => ToggleCosmetic(commander, cosmetic, isEquipped)));
+        bool isEquipped = _state.Cosmetics.IsWorn(commander.Id, cosmetic);
+        var model = new CosmeticDropShowcaseModel(
+            cosmetic,
+            commander,
+            _state.Cosmetics,
+            _state.Binding.Catalog,
+            CosmeticText.BonusDropHeader);
+        content.AddChild(UiCosmeticShowcase.Build(
+            _art,
+            model,
+            () => ToggleCosmetic(commander.Id, cosmetic, isEquipped)));
     }
 
     private void AddDraft(VBoxContainer content, BattleRewardSnapshot reward)

@@ -12,13 +12,9 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 /// </summary>
 internal static class HeroWardrobeMapper
 {
-    /// <summary>What the WARDROBE button reads: the trophies unlocked of all there are, e.g. "WARDROBE (3/20)".</summary>
-    public static string ButtonText(IContentCatalog catalog, HeroCosmeticsSnapshot owned)
-    {
-        ArgumentNullException.ThrowIfNull(catalog);
-        ArgumentNullException.ThrowIfNull(owned);
-        return $"WARDROBE ({owned.UnlockedIds.Count}/{catalog.Cosmetics.Count})";
-    }
+    /// <summary>What the WARDROBE button reads: the trophies unlocked out of all there are.</summary>
+    public static string ButtonText(IContentCatalog catalog, HeroCosmeticsSnapshot owned) =>
+        CosmeticText.WardrobeButtonText(catalog, owned);
 
     /// <summary>What the wardrobe shows <paramref name="commander"/> of <paramref name="owned"/>.</summary>
     /// <exception cref="KeyNotFoundException">The catalog lacks <paramref name="commander"/>.</exception>
@@ -30,7 +26,8 @@ internal static class HeroWardrobeMapper
         IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = owned.EquippedFor(commander);
         CosmeticSlot[] slots = Enum.GetValues<CosmeticSlot>();
         return new HeroWardrobeModel(
-            $"Customizing {name} — {equipped.Count}/{slots.Length} slots equipped, {owned.UnlockedIds.Count}/{catalog.Cosmetics.Count} trophies unlocked (Elite & Boss bonus drops).",
+            commander,
+            CosmeticText.WardrobeSubtitle(name, equipped.Count, slots.Length, owned.UnlockedIds.Count, catalog.Cosmetics.Count),
             [.. slots.Select(slot => Shelf(slot, catalog, owned, equipped))]);
     }
 
@@ -40,8 +37,8 @@ internal static class HeroWardrobeMapper
         // An empty slot is a real state: the commander wears nothing there.
         CosmeticDefId? worn = equipped.TryGetValue(slot, out CosmeticDefId wornId) ? wornId : null;
         return new WardrobeSlotModel(
-            $"{BadgeText.For(slot)} SLOT",
+            CosmeticText.SlotHeading(slot),
             [.. WardrobeShelf.InSlot(catalog.Cosmetics.Values, owned, slot)
-                .Select(cosmetic => CosmeticCardMapper.For(cosmetic, WardrobeShelf.Wear(cosmetic, owned, worn)))]);
+                .Select(cosmetic => CosmeticCardMapper.For(cosmetic, WardrobeShelf.Wear(cosmetic, owned, worn), isNew: false))]);
     }
 }

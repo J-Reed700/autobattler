@@ -23,6 +23,9 @@ internal sealed class ActMapState
     /// <summary>The room outcome whose toast the player dismissed: it shows no toast while the run reports it.</summary>
     public RoomOutcomeSnapshot? DismissedOutcome { get; private set; }
 
+    /// <summary>The player's hero cosmetics, used to style the header badge and commander map pin.</summary>
+    public HeroCosmeticsSnapshot Cosmetics { get; private set; } = HeroCosmeticsSnapshot.Empty;
+
     /// <summary>Takes what the map is asked to show.</summary>
     public void Show(ActMapSource source)
     {
@@ -36,6 +39,13 @@ internal sealed class ActMapState
         }
 
         _source = source;
+    }
+
+    /// <summary>Updates the hero cosmetics displayed on the map HUD and commander pin.</summary>
+    public void SetCosmetics(HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        Cosmetics = cosmetics;
     }
 
     /// <summary>Dismisses the toast of the room outcome the run now reports.</summary>

@@ -87,16 +87,29 @@ internal sealed class LiveBoard
         _refresh.All();
     }
 
-    public void ShowUnits(BattleSnapshot snapshot, bool instant, IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics) =>
-        _roster.Sync(snapshot, instant, commanderCosmetics);
+    public void ShowUnits(
+        BattleSnapshot snapshot,
+        bool instant,
+        IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics,
+        ActiveCosmeticSetSnapshot? commanderSet) =>
+        _roster.Sync(snapshot, instant, commanderCosmetics, commanderSet);
 
-    public void ApplyCommanderCosmetics(IReadOnlyList<HeroCosmeticDefinition> cosmetics) =>
+    public void ApplyCommanderCosmetics(IReadOnlyList<HeroCosmeticDefinition> cosmetics)
+    {
         _roster.ApplyCommanderCosmetics(cosmetics);
+        if (_state.Battle.Snapshot is not null)
+        {
+            _refresh.Tiles();
+        }
+    }
+
+    public void ApplyCommanderSetResonance(ActiveCosmeticSetSnapshot? activeSet) =>
+        _roster.ApplyCommanderSetResonance(activeSet);
 
     /// <summary>Plays the effects of <paramref name="events"/>, then forgets the units their snapshot removed.</summary>
-    public void Play(IReadOnlyList<IDomainEvent> events)
+    public void Play(IReadOnlyList<IDomainEvent> events, CommanderVfxAccent? commanderAccent)
     {
-        _effects.Play(events, _units, _state.Battle.Snapshot);
+        _effects.Play(events, _units, _state.Battle.Snapshot, commanderAccent);
         _removed.Forget();
     }
 

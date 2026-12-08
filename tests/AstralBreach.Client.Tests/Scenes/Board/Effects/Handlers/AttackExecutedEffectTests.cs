@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Client.Scenes.Board.Effects.Handlers;
 using AstralBreach.Domain.Events;
@@ -84,6 +85,25 @@ public sealed class AttackExecutedEffectTests
 
         _units.Stand(_attacker);
         Assert.Empty(Show(_adjacent, isCritical: false));
+    }
+
+    [Fact]
+    public void AnEquippedPlayerCommanderAttacksInItsCosmeticColors()
+    {
+        UnitSnapshot commander = _attacker.AsClass(UnitClass.Commander);
+        _units.Stand(commander);
+        _units.Stand(_adjacent);
+        _units.Stand(_distant);
+        var accent = new CommanderVfxAccent(new Color(0.20f, 0.95f, 0.60f), new Color(0.95f, 0.80f, 0.25f));
+        EffectBatch batch = EffectCues.Batch(_units, TestBattle.With(commander), accent);
+
+        SlashArcCue slash = Assert.IsType<SlashArcCue>(
+            EffectCues.Of(new AttackExecutedEffect(), new AttackExecutedEvent(1, commander.Id, _adjacent.Id, 5, false), batch)[^1]);
+        List<IBoardCue> ranged = EffectCues.Of(new AttackExecutedEffect(), new AttackExecutedEvent(1, commander.Id, _distant.Id, 5, false), batch);
+
+        Assert.Equal(accent.Primary, slash.Color);
+        Assert.Equal(accent.Secondary, Assert.IsType<ImpactBurstCue>(ranged[1]).Color);
+        Assert.Equal(accent.Primary, Assert.IsType<BeamCue>(ranged[2]).Color);
     }
 
     private List<IBoardCue> Show(UnitSnapshot target, bool isCritical) =>
