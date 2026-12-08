@@ -11,6 +11,10 @@ public sealed class RunRewardRulesTests
     [
         RestoreCase.OnMap("upgrade levels not one per card choice", $"Saved reward has 1 upgrade levels for {RestoreFixture.Reward.CardDraft.Choices.Count} card choices.",
             static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { UpgradeLevels = [0] } })),
+        RestoreCase.OnMap("starting tiers fewer than card choices", $"Saved reward has 1 starting tiers for {RestoreFixture.Reward.CardDraft.Choices.Count} card choices.",
+            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { StartingTiers = [PromotionTiers.Base] } })),
+        RestoreCase.OnMap("starting tiers more than card choices", $"Saved reward has {RestoreFixture.Reward.CardDraft.Choices.Count + 1} starting tiers for {RestoreFixture.Reward.CardDraft.Choices.Count} card choices.",
+            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { StartingTiers = [.. reward.CardDraft.StartingTiers, PromotionTiers.Base] } })),
         RestoreCase.OnMap("reward taking Salvage away", "Saved reward pays -1 Salvage; a reward never takes Salvage away.",
             static () => RestoreFixture.AtReward(static reward => reward with { SalvageReward = -1 })),
         RestoreCase.OnMap("both spoils allowed off an apex", $"Saved reward allows both major spoils after a battle on node {RestoreFixture.NodeOf(MapNodeType.Skirmish).Id}, which is not an apex.",

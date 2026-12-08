@@ -43,7 +43,7 @@ internal static class ForgeAscendTargetRow
         selectBtn.Disabled = !target.CanAscendNow;
         if (!target.CanAscendNow)
         {
-            panel.Modulate = new Color(0.70f, 0.70f, 0.74f, 0.85f);
+            panel.Modulate = ForgeCampPalette.UnaffordableTint;
         }
 
         return (panel, selectBtn);

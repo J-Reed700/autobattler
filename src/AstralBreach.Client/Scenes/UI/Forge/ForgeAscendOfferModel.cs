@@ -31,7 +31,7 @@ internal sealed record ForgeAscendOfferModel(
         ForgeSacrificeKind.Card => target?.Options.CardSacrifices ?? [],
         ForgeSacrificeKind.Gear or ForgeSacrificeKind.Relic => Choices.SharedSacrifices.Items,
         ForgeSacrificeKind.None => throw new InvalidOperationException($"{Tribute} destroys no asset, so it lists no sacrifices."),
-        _ => throw new ArgumentOutOfRangeException(nameof(target), Sacrifice, "Unknown sacrifice kind.")
+        _ => throw new ArgumentOutOfRangeException(nameof(Sacrifice), Sacrifice, "Unknown sacrifice kind.")
     };
 
     /// <summary>The resource ledger to show, for <paramref name="target"/> once one is picked.</summary>

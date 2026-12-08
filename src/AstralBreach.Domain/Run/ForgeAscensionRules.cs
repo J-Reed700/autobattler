@@ -8,20 +8,20 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 public static class ForgeAscensionRules
 {
-    public const int BullionVeteranSalvage = 280;
-    public const int BullionApexSalvage = 560;
-    public const int LiquidationVeteranSalvage = 180;
-    public const int LiquidationApexSalvage = 360;
-    public const int StandardSacrificeVeteranSalvage = 120;
-    public const int StandardSacrificeApexSalvage = 280;
-    public const int PremiumSacrificeVeteranSalvage = 100;
-    public const int PremiumSacrificeApexSalvage = 240;
-    public const int BloodTitheVeteranSalvage = 80;
-    public const int BloodTitheApexSalvage = 180;
-    public const int BloodTitheVeteranHull = 20;
-    public const int BloodTitheApexHull = 30;
-    public const int BloodTitheVeteranMaxHp = 7;
-    public const int BloodTitheApexMaxHp = 12;
+    private const int BullionVeteranSalvage = 280;
+    private const int BullionApexSalvage = 560;
+    private const int LiquidationVeteranSalvage = 180;
+    private const int LiquidationApexSalvage = 360;
+    private const int StandardSacrificeVeteranSalvage = 120;
+    private const int StandardSacrificeApexSalvage = 280;
+    private const int PremiumSacrificeVeteranSalvage = 100;
+    private const int PremiumSacrificeApexSalvage = 240;
+    private const int BloodTitheVeteranSalvage = 80;
+    private const int BloodTitheApexSalvage = 180;
+    private const int BloodTitheVeteranHull = 20;
+    private const int BloodTitheApexHull = 30;
+    private const int BloodTitheVeteranMaxHp = 7;
+    private const int BloodTitheApexMaxHp = 12;
 
     /// <summary>Salvage demanded by <paramref name="kind"/> to ascend a unit to <paramref name="targetTier"/>.</summary>
     public static int SalvageCost(ForgeAscensionTributeKind kind, int targetTier)

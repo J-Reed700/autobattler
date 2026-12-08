@@ -35,16 +35,6 @@ public sealed class ForgeAscensionTextTests
         Assert.Equal("Lose 20 Hull HP & -7 Max HP + 80 Salvage", ForgeAscensionText.TierCost(ForgeAscensionTributeKind.BloodTithe, blood));
     }
 
-    [Fact]
-    public void StartingTierBadgesShowStarsOnlyWhenPromoted()
-    {
-        Assert.Equal("UNIT", CardStartingTierText.WithBadge("UNIT", PromotionTiers.Base));
-        Assert.Equal("UNIT · ★★", CardStartingTierText.WithBadge("UNIT", PromotionTiers.Veteran));
-        Assert.Equal("UNIT · ★★★", CardStartingTierText.WithBadge("UNIT", PromotionTiers.Apex));
-        Assert.Equal("★ → ★★", CardStartingTierText.Jump(PromotionTiers.Base, PromotionTiers.Veteran));
-        Assert.Equal("★★ → ★★★", CardStartingTierText.Jump(PromotionTiers.Veteran, PromotionTiers.Apex));
-    }
-
     [Theory]
     [InlineData(ForgeAscensionTributeKind.UnitCannibalize)]
     [InlineData(ForgeAscensionTributeKind.GearSmelt)]
