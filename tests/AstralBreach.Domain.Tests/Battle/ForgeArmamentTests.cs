@@ -38,7 +38,7 @@ public sealed class ForgeArmamentTests
             .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
             .WithAugment(PlainId, new TriggerDefinition(PlainId, "Net Plain", "", null, new TriggerAttachment()))
             .Build();
-        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), 0, null, []));
+        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), DeployedCardLoadouts.Plain));
         return battle;
     }
 }

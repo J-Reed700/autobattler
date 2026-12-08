@@ -19,7 +19,7 @@ internal sealed class ShopPolicy
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(snapshot);
         StartVisitIfNew(snapshot);
-        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase);
+        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveShop, snapshot.Phase);
 
         return TryBuyCard(session, shop, snapshot.Inventory.Salvage)
             ?? TryBuyRelic(session, shop, snapshot.Inventory.Salvage)
@@ -33,7 +33,7 @@ internal sealed class ShopPolicy
     {
         ShopCardOfferSnapshot? offer = shop.Cards.FirstOrDefault(o => !o.IsPurchased && o.Price.Amount <= salvage);
         return offer is not null && _boughtThisVisit.Add(ShopPurchaseKind.Card)
-            ? RunPolicy.Do(session.BuyShopCard(offer.OfferIndex), RunPolicy.Describe($"buy card {offer.CardDefId} #{offer.OfferIndex}"))
+            ? RunPolicy.Do(session.BuyShopCard(offer.OfferIndex), RunPolicy.Describe($"buy card {offer.Card.CardDefId} #{offer.OfferIndex}"))
             : null;
     }
 

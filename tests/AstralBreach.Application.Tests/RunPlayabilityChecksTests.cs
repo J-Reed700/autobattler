@@ -70,7 +70,7 @@ public sealed class RunPlayabilityChecksTests
         SyntheticContentCatalog catalog = Real();
         UnitDefId trooper = catalog.Units.Values.First(static unit => unit.Profile.UnitClass != UnitClass.Boss).Id;
         EncounterDefinition boss = catalog.Encounters.Values.First(static encounter => encounter.IsBoss);
-        catalog.Put(boss with { Spawns = [new EnemySpawnSpec(trooper, 4, 2)] });
+        catalog.Put(boss with { Spawns = [new EnemySpawnSpec(trooper, 4, 2, StartingTier: PromotionTiers.Base)] });
 
         Assert.Equal(
             [new ContentProblem(ContentProblemKind.BossEncounterWithoutBoss, $"{EncountersSection}[{boss.Id.Value}]", boss.Name)],
@@ -84,7 +84,7 @@ public sealed class RunPlayabilityChecksTests
         UnitDefId trooper = catalog.Units.Values.First(static unit => unit.Profile.UnitClass != UnitClass.Boss).Id;
         UnitDefId bossUnit = catalog.Units.Values.First(static unit => unit.Profile.UnitClass == UnitClass.Boss).Id;
         EncounterDefinition boss = catalog.Encounters.Values.First(static encounter => encounter.IsBoss);
-        catalog.Put(boss with { Spawns = [new EnemySpawnSpec(trooper, 4, 2), new EnemySpawnSpec(bossUnit, 5, 2, SpawnPulse: 2)] });
+        catalog.Put(boss with { Spawns = [new EnemySpawnSpec(trooper, 4, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(bossUnit, 5, 2, SpawnPulse: 2, StartingTier: PromotionTiers.Base)] });
 
         Assert.Equal(
             [new ContentProblem(ContentProblemKind.BossEncounterWithoutBoss, $"{EncountersSection}[{boss.Id.Value}]", boss.Name)],
@@ -96,7 +96,7 @@ public sealed class RunPlayabilityChecksTests
     {
         SyntheticContentCatalog catalog = Real();
         EncounterDefinition boss = catalog.Encounters.Values.First(static encounter => encounter.IsBoss);
-        catalog.Put(boss with { Spawns = [new EnemySpawnSpec(new UnitDefId(MissingUnit), 4, 2)] });
+        catalog.Put(boss with { Spawns = [new EnemySpawnSpec(new UnitDefId(MissingUnit), 4, 2, StartingTier: PromotionTiers.Base)] });
 
         Assert.Equal(
             [new ContentProblem(ContentProblemKind.DanglingReference, $"{EncountersSection}[{boss.Id.Value}].Spawns[0].UnitDefId", MissingUnit)],

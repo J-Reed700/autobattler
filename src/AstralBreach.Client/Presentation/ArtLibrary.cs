@@ -153,11 +153,12 @@ public sealed class ArtLibrary
         UnitDefId? deployUnitDefId,
         ArmamentSlot? augmentSlot,
         string? cardName,
-        string? description)
+        string? description,
+        PromotionStage startingStage)
     {
         if (deployUnitDefId.HasValue)
         {
-            return GetUnitPortrait(deployUnitDefId.Value);
+            return GetUnitPortrait(deployUnitDefId.Value, startingStage);
         }
 
         if (cardType == CardType.Unit)

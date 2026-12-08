@@ -81,7 +81,7 @@ public sealed class EndedBattleTests
         BattleAggregate battle = new BattleBuilder()
             .InEncounter(EncounterTier.Boss)
             .WithUnit(boss)
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(bossId, 5, 1, SpawnPulse: 2))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(bossId, 5, 1, SpawnPulse: 2, StartingTier: PromotionTiers.Base))
             .Build();
 
         Unit vanguard = Assert.Single(battle.GetAliveUnits(Faction.Enemy));

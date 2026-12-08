@@ -20,7 +20,7 @@ internal static class WidgetHands
     [
         Plain("card_stoke_the_forge"),
         Plain("card_hammer_of_dawn"),
-        new BattleDeckCard(new CardDefId("card_aegis_bulwark"), UpgradeLevel: 1, new EnchantmentDefId("ench_vampiric"), [new ItemDefId("item_aegis_core")]),
+        new BattleDeckCard(new CardDefId("card_aegis_bulwark"), UpgradeLevel: 1, PromotionTiers.Base, new EnchantmentDefId("ench_vampiric"), [new ItemDefId("item_aegis_core")]),
         Plain("card_astral_nova"),
         Plain("card_arm_starforged_glaive"),
         Plain("card_hardlight_pylon"),
@@ -42,10 +42,10 @@ internal static class WidgetHands
     [
         Plain("card_hardlight_link"),
         Plain("card_forge_hyperion_dreadnought"),
-        new BattleDeckCard(new CardDefId("card_bastion_protocol"), UpgradeLevel: 1, EnchantmentId: null, EquippedItemIds: []),
+        new BattleDeckCard(new CardDefId("card_bastion_protocol"), UpgradeLevel: 1, PromotionTiers.Base, EnchantmentId: null, EquippedItemIds: []),
         Plain("card_celestial_hoard"),
-        new BattleDeckCard(new CardDefId("card_flux_battery"), UpgradeLevel: 0, new EnchantmentDefId("ench_bastion"), []),
-        new BattleDeckCard(new CardDefId("card_railgunner"), UpgradeLevel: 0, EnchantmentId: null, [new ItemDefId("item_vampiric_fang"), new ItemDefId("item_thorns_carapace")]),
+        new BattleDeckCard(new CardDefId("card_flux_battery"), UpgradeLevel: 0, PromotionTiers.Base, new EnchantmentDefId("ench_bastion"), []),
+        new BattleDeckCard(new CardDefId("card_railgunner"), UpgradeLevel: 0, PromotionTiers.Base, EnchantmentId: null, [new ItemDefId("item_vampiric_fang"), new ItemDefId("item_thorns_carapace")]),
     ]);
 
     /// <summary>The other augment slots, an ally and an enemy order, a unit that grants Stars and an ally order with a Star cost.</summary>

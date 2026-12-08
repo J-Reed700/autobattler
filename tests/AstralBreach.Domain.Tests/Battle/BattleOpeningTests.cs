@@ -48,7 +48,7 @@ public sealed class BattleOpeningTests
         expected.TryPlace(new UnitId(2), EnemyHex, UnitFootprint.Single);
 
         BattleAggregate battle = new BattleBuilder()
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base))
             .Build();
 
         IReadOnlyList<Unit> enemies = battle.GetAliveUnits(Faction.Enemy);
@@ -61,7 +61,7 @@ public sealed class BattleOpeningTests
     public void AnOpeningEnemyWithNoOpenHexLeftDoesNotArrive()
     {
         int hexes = new BattlefieldGrid(BattlefieldLayout.Standard7x6).AllHexes.Count;
-        EnemySpawnSpec[] spawns = [.. Enumerable.Repeat(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), hexes)];
+        EnemySpawnSpec[] spawns = [.. Enumerable.Repeat(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), hexes)];
 
         BattleAggregate battle = new BattleBuilder().WithSpawns(spawns).Build();
 
@@ -83,7 +83,7 @@ public sealed class BattleOpeningTests
     public void DepthFourBringsALateWaveOnePulseSooner()
     {
         BattleAggregate battle = new BattleBuilder()
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1, SpawnPulse: 5))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1, SpawnPulse: 5, StartingTier: PromotionTiers.Base))
             .AtSector(actNumber: 1, floorIndex: 0, breachDepth: 4, SectorModifier.None)
             .Build();
 
@@ -95,7 +95,7 @@ public sealed class BattleOpeningTests
     [Fact]
     public void AnOpeningEnemyMissingFromTheUnitCatalogIsAFault()
     {
-        var builder = new BattleBuilder().WithSpawns(new EnemySpawnSpec(MissingUnitId, 5, 2));
+        var builder = new BattleBuilder().WithSpawns(new EnemySpawnSpec(MissingUnitId, 5, 2, StartingTier: PromotionTiers.Base));
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(builder.Build);
 
@@ -106,7 +106,7 @@ public sealed class BattleOpeningTests
     public void AWaveEnemyMissingFromTheUnitCatalogIsAFaultWhenItIsDue()
     {
         BattleAggregate battle = new BattleBuilder()
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(MissingUnitId, 6, 1, SpawnPulse: 2))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(MissingUnitId, 6, 1, SpawnPulse: 2, StartingTier: PromotionTiers.Base))
             .Build();
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 

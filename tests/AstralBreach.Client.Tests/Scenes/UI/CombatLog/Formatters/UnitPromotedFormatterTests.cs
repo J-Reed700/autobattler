@@ -12,6 +12,7 @@ public sealed class UnitPromotedFormatterTests
         Assert.Equal(
             LoggedEvent.Line(
                 $"{CombatLogMarkup.TimeTag(80)} [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Astral Railgunner[/color] [color=#9EAABB]→ T2[/color]",
-                isCommanderFocus: false),
+                isCommanderFocus: false,
+                CombatLogCategory.Cast),
             new UnitPromotedFormatter().Format(new UnitPromotedEvent(80, LogUnits.Railgunner.Id, NewTier: 2, new HexCoord(1, 0)), LogUnits.Roster()));
 }

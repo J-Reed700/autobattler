@@ -26,7 +26,7 @@ internal sealed class SquadBattle
         [HexCoord.FromOffset(0, 0), HexCoord.FromOffset(0, 1), HexCoord.FromOffset(0, 2), HexCoord.FromOffset(0, 4)];
 
     private readonly List<UnitDefId> _playerSquad = [];
-    private readonly List<EnemySpawnSpec> _enemySpawns = [new(PlainEnemyId, 6, 4)];
+    private readonly List<EnemySpawnSpec> _enemySpawns = [new(PlainEnemyId, 6, 4, StartingTier: PromotionTiers.Base)];
 
     public SquadBattle()
     {
@@ -57,7 +57,7 @@ internal sealed class SquadBattle
                     _playerSquad.Add(id);
                     break;
                 case Faction.Enemy:
-                    _enemySpawns.Add(new EnemySpawnSpec(id, 6, i));
+                    _enemySpawns.Add(new EnemySpawnSpec(id, 6, i, StartingTier: PromotionTiers.Base));
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(side), side, "A squad fights for the player or the enemy.");
@@ -74,7 +74,7 @@ internal sealed class SquadBattle
         var playerSquad = new List<Unit>();
         for (int i = 0; i < _playerSquad.Count; i++)
         {
-            Unit? deployed = battle.TryDeployUnitFromCard(_playerSquad[i], Faction.Player, PlayerSquadHexes[i], new CardInstanceId(i + 1), 0, null, []);
+            Unit? deployed = battle.TryDeployUnitFromCard(_playerSquad[i], Faction.Player, PlayerSquadHexes[i], new CardInstanceId(i + 1), DeployedCardLoadouts.Plain);
             playerSquad.Add(deployed ?? throw new InvalidOperationException($"{_playerSquad[i]} was not deployed."));
         }
 

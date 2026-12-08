@@ -207,6 +207,10 @@ internal sealed class ContentValidationRun
                     : null;
                 _values.OnBoard(spawnAt, spawn, encounter.BoardLayout, footprint);
                 _values.InRange($"{spawnAt}.SpawnPulse", spawn.SpawnPulse >= ReinforcementWaves.OpeningPulse, spawn.SpawnPulse);
+                _values.InRange(
+                    $"{spawnAt}.StartingTier",
+                    PromotionTiers.IsStartingTier(spawn.StartingTier),
+                    spawn.StartingTier);
             }
 
             _spawnFootprints.CheckOverlaps(at, encounter);

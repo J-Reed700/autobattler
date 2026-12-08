@@ -8,8 +8,9 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Augments;
 
 /// <summary>
-/// Promotes a unit a tier and fits the augment its new tier unlocks: at tier 2 the one its definition names, or else
-/// its movement archetype's; at tier 3 the apex unlock.
+/// Promotes a unit a tier and fits the augment its new tier unlocks: at Veteran the one its definition names, or else
+/// its movement archetype's; at Apex the apex unlock. A unit deployed from a card at a starting tier takes each tier's
+/// unlock as it is promoted past it, as a promotion in battle does.
 /// </summary>
 internal sealed class UnitPromotions(
     AugmentCatalog augments,
@@ -32,12 +33,13 @@ internal sealed class UnitPromotions(
         }
 
         unit.Promote();
-        UnlockTier(unit);
+        FitUnlockOfCurrentTier(unit);
         bus.Publish(new UnitPromotedEvent(timeline.CurrentTick, unit.Id, unit.Tier, hex.Value));
         return true;
     }
 
-    private void UnlockTier(Unit unit)
+    /// <summary>Fits the augment that the tier <paramref name="unit"/> has just reached unlocks, if it unlocks one.</summary>
+    public void FitUnlockOfCurrentTier(Unit unit)
     {
         switch (unit.Stage)
         {

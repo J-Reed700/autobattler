@@ -133,6 +133,17 @@ public sealed class CardFaceMapperTests
     }
 
     [Fact]
+    public void APromotedCardsTypeTagCarriesItsStarsAndABaseCardsDoesNot()
+    {
+        CardSnapshot veteran = Unit with { Loadout = Unit.Loadout with { StartingTier = PromotionTiers.Veteran } };
+        CardSnapshot apexHero = Unit.AsHero() with { Loadout = Unit.Loadout with { StartingTier = PromotionTiers.Apex } };
+
+        Assert.Equal(CardStartingTierText.WithBadge("UNIT", PromotionTiers.Veteran), Look(veteran).Header.TypeTag.Text);
+        Assert.Equal(CardStartingTierText.WithBadge("UNIT · HERO", PromotionTiers.Apex), Look(apexHero).Header.TypeTag.Text);
+        Assert.Equal("UNIT", Look(Unit).Header.TypeTag.Text);
+    }
+
+    [Fact]
     public void AnUpgradedCardsNameCarriesItsLevel() =>
         Assert.Equal("Test Card +2", Look(Order.UpgradedTo(2)).Body.Name);
 

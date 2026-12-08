@@ -31,6 +31,18 @@ public sealed class ArmoryRelayTests
     }
 
     [Fact]
+    public void ARequisitionedCardJoinsTheDeckUnpromoted()
+    {
+        CardDefId requisitioned = _run.ActiveArmory!.RequisitionCards[0];
+
+        Assert.Equal(RunOperationError.None, _run.ClaimArmoryCard(requisitioned));
+
+        RunCardEntry joined = _run.Deck[^1];
+        Assert.Equal(requisitioned, joined.CardDefId);
+        Assert.False(PromotionTiers.IsPromoted(joined.StartingTier));
+    }
+
+    [Fact]
     public void ReplicatingADeckCardAddsACopyAndLeavesTheArmory()
     {
         int deckBefore = _run.Deck.Count;

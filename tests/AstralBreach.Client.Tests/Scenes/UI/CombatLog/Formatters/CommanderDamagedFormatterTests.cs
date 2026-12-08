@@ -15,7 +15,8 @@ public sealed class CommanderDamagedFormatterTests
             new LoggedEvent(
                 new CombatLogEntry(
                     $"{CombatLogMarkup.TimeTag(72)} [b][color=#C85360]CMD -8 HP[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#9EAABB](74 left)[/color]",
-                    IsCommanderFocus: true),
+                    IsCommanderFocus: true,
+                    CombatLogCategory.Damage),
                 $"{CombatLogMarkup.Stamp(72)} Commander Vaelis took 8 HP damage (Remaining HP: 74)",
                 KillingBlow: null,
                 Sighting: null),

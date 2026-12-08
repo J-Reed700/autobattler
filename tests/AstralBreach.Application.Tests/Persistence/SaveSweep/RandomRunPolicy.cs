@@ -3,6 +3,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence.SaveSweep;
 
@@ -121,12 +122,26 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
         EnchantmentDefId enchantment = Pick(session.Catalog.Enchantments.Keys.OrderBy(static id => id.Value, StringComparer.Ordinal).ToList());
         Offer($"forge upgrade card {runCardId}", () => session.UseForgeUpgrade(runCardId));
         Offer($"forge enchant card {runCardId} with {enchantment}", () => session.UseForgeEnchant(runCardId, enchantment));
+        if (snapshot.PhaseState.Stops.ActiveForge is { } forge)
+        {
+            foreach (ForgeAscensionOfferSnapshot offer in forge.AscensionOffers)
+            {
+                if (offer.AscensionOptions.FirstOrDefault(static o => o.CanAscendNow) is not { } target)
+                {
+                    continue;
+                }
+
+                ForgeAscensionPayment payment = ForgeAscensionPayments.ForFirstSacrifice(offer, target);
+                Offer($"forge ascend card {target.TargetCardId} via {offer.Tribute}", () => session.UseForgeAscend(target.TargetCardId, payment));
+            }
+        }
+
         OfferLast("forge rest", session.UseForgeRest);
     }
 
     private void OfferMarket(RunSession session, RunSnapshot snapshot)
     {
-        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase);
+        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveShop, snapshot.Phase);
         foreach (int offer in shop.Cards.Select(static offer => offer.OfferIndex))
         {
             Offer($"buy card offer {offer}", () => session.BuyShopCard(offer));
@@ -170,7 +185,7 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
 
     private void OfferArmory(RunSession session, RunSnapshot snapshot)
     {
-        ArmoryRelaySnapshot armory = RunPhaseState.Require(snapshot.PhaseState.ActiveArmory, snapshot.Phase);
+        ArmoryRelaySnapshot armory = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveArmory, snapshot.Phase);
         foreach (ItemDefId gear in armory.GearChoices)
         {
             Offer($"armory gear {gear}", () => session.ClaimArmoryGear(gear));

@@ -10,6 +10,7 @@ internal sealed record LoggedEvent(CombatLogEntry? Entry, string? CommanderSumma
     /// <summary>An event the log shows nothing for.</summary>
     public static LoggedEvent Nothing { get; } = new(null, null, null, null);
 
-    /// <summary>An event the log shows as <paramref name="bbLine"/> and remembers nothing else of.</summary>
-    public static LoggedEvent Line(string bbLine, bool isCommanderFocus) => new(new CombatLogEntry(bbLine, isCommanderFocus), null, null, null);
+    /// <summary>An event the log shows as <paramref name="bbLine"/> under <paramref name="category"/> and remembers nothing else of.</summary>
+    public static LoggedEvent Line(string bbLine, bool isCommanderFocus, CombatLogCategory category) =>
+        new(new CombatLogEntry(bbLine, isCommanderFocus, category), null, null, null);
 }

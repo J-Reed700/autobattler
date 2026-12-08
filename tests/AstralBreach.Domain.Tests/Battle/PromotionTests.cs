@@ -4,6 +4,7 @@ using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Stats;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
 
@@ -56,7 +57,7 @@ public sealed class PromotionTests
         }
 
         BattleAggregate battle = builder.Build();
-        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
+        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), DeployedCardLoadouts.Plain);
         Assert.NotNull(unit);
 
         Assert.True(battle.TryPromoteUnit(unit.Id));
@@ -68,6 +69,39 @@ public sealed class PromotionTests
                 unlocks.Single(u => u.Attachment.Unlock is ApexUnlock).Id
             ],
             unit.AttachedAugments.Select(augment => augment.Id));
+    }
+
+    /// <summary>
+    /// A card deployed at a starting tier arrives promoted to it with the unlocks of each tier it passes, as a unit
+    /// promoted in battle has them, and announces no promotion. An enemy arriving at a tier does not (see
+    /// <see cref="SpawnRuleTests"/>): its content is tuned without them.
+    /// </summary>
+    [Fact]
+    public void ACardDeployedAtATierArrivesWithTheUnlocksOfEachTierAndNoPromotionEvent()
+    {
+        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build();
+        BattleBuilder builder = new BattleBuilder().WithUnit(ally);
+        TriggerDefinition[] unlocks = [.. PromotionUnlocks.Inert()];
+        foreach (TriggerDefinition unlock in unlocks)
+        {
+            builder.WithAugment(unlock.Id, unlock);
+        }
+
+        RecordingEventListener events = RecordingEventListener.AttachTo(builder.Bus);
+        BattleAggregate battle = builder.Build();
+        var loadout = new DeployedCardLoadout(UpgradeLevel: 0, PromotionTiers.Apex, Enchantment: null, EquippedItems: []);
+
+        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), loadout);
+
+        Assert.NotNull(unit);
+        Assert.Equal(PromotionTiers.Apex, unit.Tier);
+        Assert.Equal(
+            [
+                unlocks.Single(u => u.Attachment.Unlock is ArchetypeUnlock a && a.Archetype == ally.Profile.MovementArchetype).Id,
+                unlocks.Single(u => u.Attachment.Unlock is ApexUnlock).Id
+            ],
+            unit.AttachedAugments.Select(augment => augment.Id));
+        Assert.Empty(events.Events.OfType<UnitPromotedEvent>());
     }
 
     /// <summary>An unlock brings its stat bonuses with it: the unit gains the attack its unlock gives.</summary>
@@ -147,7 +181,7 @@ public sealed class PromotionTests
         UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").UnlockingAtTier2(UnlockId).Build();
         var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", null, new TriggerAttachment(StatBonuses: new StatModifier { Attack = bonusAttack }));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithAugment(UnlockId, unlock).Build();
-        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
+        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), DeployedCardLoadouts.Plain);
         Assert.NotNull(unit);
         return (battle, unit);
     }

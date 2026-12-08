@@ -31,7 +31,7 @@ public sealed class KnockbackTests
     [Fact]
     public void AKnockbackStopsAtTheBoardsEdge()
     {
-        BattleAggregate battle = new BattleBuilder().WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2)).Build();
+        BattleAggregate battle = new BattleBuilder().WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2, StartingTier: PromotionTiers.Base)).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
         battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 3, collisionDamage: 0);
@@ -68,7 +68,7 @@ public sealed class KnockbackTests
         BattleBuilder builder = new BattleBuilder()
             .WithUnit(commander)
             .WithUnit(new UnitDefinitionBuilder().Named(BattleBuilder.EnemyId, "Net Enemy").WithArmor(0).Build())
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2));
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2, StartingTier: PromotionTiers.Base));
         UnitDefId[] allies = [new("unit_net_kinetic_1"), new("unit_net_kinetic_2"), new("unit_net_kinetic_3")];
         foreach (UnitDefId ally in allies)
         {
@@ -78,7 +78,7 @@ public sealed class KnockbackTests
         BattleAggregate battle = builder.Build();
         for (int i = 0; i < allies.Length; i++)
         {
-            Assert.NotNull(battle.TryDeployUnitFromCard(allies[i], Faction.Player, HexCoord.FromOffset(0, i), new CardInstanceId(i + 1), 0, null, []));
+            Assert.NotNull(battle.TryDeployUnitFromCard(allies[i], Faction.Player, HexCoord.FromOffset(0, i), new CardInstanceId(i + 1), DeployedCardLoadouts.Plain));
         }
 
         return battle;

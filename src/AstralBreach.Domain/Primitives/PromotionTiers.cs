@@ -18,6 +18,43 @@ public static class PromotionTiers
     /// </summary>
     public const int PastApex = 4;
 
+    /// <summary>
+    /// Whether a unit or a deck card can start at <paramref name="tier"/>: Base, Veteran or Apex. A tier past Apex is only
+    /// ever reached by promotion in battle.
+    /// </summary>
+    public static bool IsStartingTier(int tier) => tier is >= Base and <= Apex;
+
+    /// <summary>Whether <paramref name="tier"/> is above the base tier, so the unit or card has been promoted at least once.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is below the base tier.</exception>
+    public static bool IsPromoted(int tier) => StageOf(tier).IsPromoted();
+
+    /// <summary>Whether a deck unit card at <paramref name="tier"/> can still ascend to a higher starting tier.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is not a valid starting tier.</exception>
+    public static bool CanAscendFrom(int tier)
+    {
+        if (!IsStartingTier(tier))
+        {
+            throw new ArgumentOutOfRangeException(nameof(tier), tier, $"A starting tier is {Base} to {Apex}.");
+        }
+
+        return tier < Apex;
+    }
+
+    /// <summary>Whether <paramref name="tier"/> is the Apex tier.</summary>
+    public static bool IsApexTier(int tier) => tier == Apex;
+
+    /// <summary>The starting tier a deck unit card at <paramref name="tier"/> ascends to.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is not a tier a deck unit card can ascend from.</exception>
+    public static int AscendedFrom(int tier)
+    {
+        if (!CanAscendFrom(tier))
+        {
+            throw new ArgumentOutOfRangeException(nameof(tier), tier, $"A deck unit at tier {tier} can't ascend further.");
+        }
+
+        return tier + 1;
+    }
+
     /// <summary>The stage a unit of <paramref name="tier"/> stands at.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is below the base tier.</exception>
     public static PromotionStage StageOf(int tier) => tier switch

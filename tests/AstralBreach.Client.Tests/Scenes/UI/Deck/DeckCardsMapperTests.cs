@@ -45,7 +45,7 @@ public sealed class DeckCardsMapperTests
         Assert.Equal(new DeckCardLook(CardType.Order, CardRarity.Rare, IsHero: false), tile.Look);
         Assert.Equal(new DeckCardBadges("1", "ORDER", "RARE", Upgrade: null), tile.Badges);
         Assert.Equal(
-            new DeckCardArtModel(new CardArtSubject(CardType.Order, null, "Orbital Lance", _samples.RareOrder.Description), Unit: null),
+            new DeckCardArtModel(new CardArtSubject(CardType.Order, null, "Orbital Lance", _samples.RareOrder.Description, PromotionStage.Base), Unit: null),
             tile.Art);
         Assert.Equal(("Orbital Lance", _samples.RareOrder.Description), (tile.Name, tile.Description));
         Assert.Null(tile.Enchantment);
@@ -73,6 +73,7 @@ public sealed class DeckCardsMapperTests
                 Banner: null,
                 new DeckUnitInsetModel(
                     deployed,
+                    PromotionStage.Base,
                     new DeckUnitStatsModel(
                         $"HP {stats.MaxHp}  ·  ATK {stats.Offense.Attack}",
                         $"FLX {stats.Offense.Flux}  ·  ARM {stats.Armor}  ·  RNG {stats.Range}"))),

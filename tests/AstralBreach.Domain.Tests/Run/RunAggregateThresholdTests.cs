@@ -30,7 +30,7 @@ public sealed class RunAggregateThresholdTests
     {
         ActMap map = RestoreFixture.Map;
         RunMemento atShop = RestoreFixture.AtShop();
-        ShopState shop = atShop.Position.Room.ActiveShop!;
+        ShopState shop = atShop.Position.Room.Stops.Shop!;
         TestContent content = RestoreContent.For(map);
 
         AssertCostsExactly(atShop, map, content, shop.Cards[0].Price, run => run.BuyShopCard(shop.Cards[0].OfferIndex));

@@ -29,7 +29,7 @@ internal static class ArmoryRequisitionTile
         AddBadges(topRow, face, typeColor, offer.UpgradedBadge);
 
         CardArtSubject subject = offer.Art;
-        Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description);
+        Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description, subject.StartingStage);
         content.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 60f, BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = face.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart };

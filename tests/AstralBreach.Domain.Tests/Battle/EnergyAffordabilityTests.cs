@@ -40,7 +40,7 @@ public sealed class EnergyAffordabilityTests
     [InlineData(3.0 - 1e-8, false)]
     public void ACardIsPayableWhenEnergyCoversItsEffectiveCost(double energy, bool payable)
     {
-        var card = new CardInstance(new CardInstanceId(1), Order(cost: 3, isXCost: false));
+        var card = CardInstance.Unmodified(new CardInstanceId(1), Order(cost: 3, isXCost: false));
 
         Assert.Equal(payable, EnergyAffordability.CanPayFor(energy, card.EnergyCost));
         Assert.Equal(3, EnergyAffordability.CostToPlay(energy, card.EnergyCost));
@@ -53,7 +53,7 @@ public sealed class EnergyAffordabilityTests
     [InlineData(0.0, 1, true)]
     public void AnXCostCardIsPayableWhenItsXIsAboveZero(double energy, int upgradeLevel, bool payable)
     {
-        var card = new CardInstance(new CardInstanceId(1), Order(cost: 0, isXCost: true), upgradeLevel);
+        var card = new CardInstance(new CardInstanceId(1), Order(cost: 0, isXCost: true), upgradeLevel, enchantment: null, equippedItems: [], PromotionTiers.Base);
 
         Assert.Equal(payable, EnergyAffordability.CanPayFor(energy, card.EnergyCost));
     }
@@ -61,7 +61,7 @@ public sealed class EnergyAffordabilityTests
     [Fact]
     public void AnXCostCardSpendsTheWholeEnergyAndAddsItsUpgradesToX()
     {
-        var card = new CardInstance(new CardInstanceId(1), Order(cost: 0, isXCost: true), upgradeLevel: 1);
+        var card = new CardInstance(new CardInstanceId(1), Order(cost: 0, isXCost: true), upgradeLevel: 1, enchantment: null, equippedItems: [], PromotionTiers.Base);
 
         Assert.Equal(1, EnergyAffordability.CostToPlay(OneAccruedInTenths, card.EnergyCost));
         Assert.Equal(2, EnergyAffordability.XValue(OneAccruedInTenths, card.EnergyCost));

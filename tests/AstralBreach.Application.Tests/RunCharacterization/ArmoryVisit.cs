@@ -16,7 +16,7 @@ internal sealed class ArmoryVisit(ExplorationContext context)
     public void Play(RunSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
-        ArmoryRelaySnapshot armory = RunPhaseState.Require(snapshot.PhaseState.ActiveArmory, snapshot.Phase);
+        ArmoryRelaySnapshot armory = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveArmory, snapshot.Phase);
         Probe(armory);
         RunRecorder recorder = context.Recorder;
         IReadOnlyList<RunCardSnapshot> deck = snapshot.Inventory.Deck;

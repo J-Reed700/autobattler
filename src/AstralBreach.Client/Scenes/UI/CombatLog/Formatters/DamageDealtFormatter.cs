@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Events;
 
 namespace AstralBreach.Client.Scenes.UI.CombatLog.Formatters;
@@ -14,19 +15,19 @@ internal sealed class DamageDealtFormatter : CombatLogFormatter<DamageDealtEvent
     {
         bool targetIsPlayer = names.IsPlayerUnit(ev.TargetId);
         string targetName = names.NameOf(ev.TargetId);
-        string sourceName = ev.SourceId.HasValue ? names.NameOf(ev.SourceId.Value) : "Hazard";
-        string hit = $"[color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(sourceName)}[/color] [color={CombatLogInk.Dim}]→[/color] [color={CombatLogInk.Actor}]{CombatLogMarkup.Escape(targetName)}[/color]: {DamageBreakdown.Markup(ev.Damage)}";
+        string sourceName = ev.SourceId.HasValue ? names.NameOf(ev.SourceId.Value) : CombatLogText.HazardName;
+        string hit = $"{CombatLogMarkup.Between(sourceName, targetName)}: {DamageBreakdown.Markup(ev.Damage)}";
         if (names.IsCommander(ev.TargetId) && ev.Damage.HpDamage > 0)
         {
             string summary = $"{CombatLogMarkup.Stamp(ev.Tick)} {sourceName} hit {targetName} for {DamageBreakdown.Plain(ev.Damage)} ({ev.Damage.DamageType})";
-            var warning = new CombatLogEntry($"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]WARN[/color][/b] {hit}", IsCommanderFocus: true);
+            var warning = new CombatLogEntry($"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Damage}]{CombatLogText.WarnTag}[/color][/b] {hit}", IsCommanderFocus: true, CombatLogCategory.Damage);
             return new LoggedEvent(warning, summary, KillingBlow: null, Sighting: null);
         }
 
         // Keep non-commander basic log concise so log stays readable without noise.
         if (ev.Damage.HpDamage >= NotableHpDamage || ev.Damage.IsAbilityDamage || !targetIsPlayer)
         {
-            return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} {hit}", isCommanderFocus: false);
+            return LoggedEvent.Line($"{CombatLogMarkup.TimeTag(ev.Tick)} {hit}", isCommanderFocus: false, CombatLogCategory.Damage);
         }
 
         return LoggedEvent.Nothing;

@@ -8,4 +8,5 @@ public sealed record ShopCardOffer(
     int Price,
     bool IsPurchased,
     bool IsExotic,
-    int UpgradeLevel);
+    int UpgradeLevel,
+    int StartingTier);

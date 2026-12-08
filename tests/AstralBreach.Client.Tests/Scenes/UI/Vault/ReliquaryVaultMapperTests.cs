@@ -66,6 +66,10 @@ public sealed class ReliquaryVaultMapperTests
     private RunSnapshot AtVault(VaultCacheSnapshot? vault, IReadOnlyList<RunCardSnapshot> deck)
     {
         RunSnapshot run = _samples.Run(Inventory(deck), armory: null);
-        return run with { Phase = RunPhase.TreasureVault, PhaseState = run.PhaseState with { ActiveVault = vault } };
+        return run with
+        {
+            Phase = RunPhase.TreasureVault,
+            PhaseState = run.PhaseState with { Stops = run.PhaseState.Stops with { ActiveVault = vault } }
+        };
     }
 }

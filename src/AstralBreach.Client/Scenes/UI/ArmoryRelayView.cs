@@ -45,7 +45,7 @@ public sealed partial class ArmoryRelayView : Control
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
 
-        _state.Refresh(snapshot, ArmoryRelayMapper.Map(snapshot.Inventory, snapshot.PhaseState.ActiveArmory, catalog));
+        _state.Refresh(snapshot, ArmoryRelayMapper.Map(snapshot.Inventory, snapshot.PhaseState.Stops.ActiveArmory, catalog));
         EnsureSceneBuilt();
         Live.Show();
     }

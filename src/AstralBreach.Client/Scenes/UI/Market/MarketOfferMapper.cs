@@ -23,23 +23,25 @@ internal sealed class MarketOfferMapper
     public MarketCardOfferModel Card(ShopCardOfferSnapshot offer)
     {
         ArgumentNullException.ThrowIfNull(offer);
-        CardDefinition card = _catalog.GetCard(offer.CardDefId);
+        CardDefinition card = _catalog.GetCard(offer.Card.CardDefId);
         CardType type = card.Play.CardType;
+        string baseType = BadgeText.For(type);
+        string typeBadge = CardStartingTierText.WithBadge(baseType, offer.Card.StartingTier);
         return new MarketCardOfferModel(
             offer.OfferIndex,
             type,
             card.Rarity,
             offer.IsExotic,
             new MarketCardBadgesModel(
-                offer.Cost,
-                offer.Cost.IsBelowPrintedCost(card),
+                offer.Card.Cost,
+                offer.Card.Cost.IsBelowPrintedCost(card),
                 offer.IsExotic ? Faction(card) : null,
                 BadgeText.ForCardRarity(card.Rarity),
-                BadgeText.For(type)),
+                typeBadge),
             new MarketCardFaceModel(
-                new CardArtSubject(type, card.Play.DeployUnitDefId, card.Name, card.Description),
-                CardNameText.WithUpgrade(card.Name, offer.UpgradeLevel),
-                offer.UpgradeLevel > 0,
+                new CardArtSubject(type, card.Play.DeployUnitDefId, card.Name, card.Description, offer.Card.StartingStage),
+                CardNameText.WithUpgrade(card.Name, offer.Card.UpgradeLevel),
+                offer.Card.UpgradeLevel > 0,
                 card.Description),
             Price(offer.Price, offer.IsPurchased));
     }

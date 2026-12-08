@@ -77,7 +77,7 @@ public sealed class BlightSynergyTests
         CardDefinition c2 = DeployCard("c_b2", blight2Id);
         BattleAggregate battle = SystemsBattle.Create(new()
         {
-            Cards = [new CardInstance(new CardInstanceId(1), c1), new CardInstance(new CardInstanceId(2), c2)],
+            Cards = [CardInstance.Unmodified(new CardInstanceId(1), c1), CardInstance.Unmodified(new CardInstanceId(2), c2)],
             UnitCatalog = units
         });
         battle.BeginCommandPhase();

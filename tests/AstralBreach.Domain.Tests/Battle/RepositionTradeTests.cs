@@ -25,8 +25,8 @@ public sealed class RepositionTradeTests
             .Build();
         battle.BeginCommandPhase();
         HexCoord bannerHex = HexCoord.FromOffset(2, 0);
-        Assert.NotNull(battle.TryDeployUnitFromCard(BannerId, Faction.Player, bannerHex, new CardInstanceId(1), 0, null, []));
-        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(3, 0), new CardInstanceId(2), 0, null, []);
+        Assert.NotNull(battle.TryDeployUnitFromCard(BannerId, Faction.Player, bannerHex, new CardInstanceId(1), DeployedCardLoadouts.Plain));
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(3, 0), new CardInstanceId(2), DeployedCardLoadouts.Plain);
         Assert.NotNull(ally);
 
         Assert.False(battle.IsValidRepositionDestination(ally.Id, bannerHex));
@@ -39,7 +39,7 @@ public sealed class RepositionTradeTests
         BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build()).Build();
         battle.BeginCommandPhase();
         HexCoord commanderHex = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
-        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(1), 0, null, []);
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(1), DeployedCardLoadouts.Plain);
         Assert.NotNull(ally);
 
         Assert.False(battle.IsValidRepositionDestination(ally.Id, commanderHex));
@@ -53,8 +53,8 @@ public sealed class RepositionTradeTests
         battle.BeginCommandPhase();
         HexCoord first = HexCoord.FromOffset(1, 0);
         HexCoord second = HexCoord.FromOffset(1, 1);
-        Unit? mover = battle.TryDeployUnitFromCard(AllyId, Faction.Player, first, new CardInstanceId(1), 0, null, []);
-        Unit? other = battle.TryDeployUnitFromCard(AllyId, Faction.Player, second, new CardInstanceId(2), 0, null, []);
+        Unit? mover = battle.TryDeployUnitFromCard(AllyId, Faction.Player, first, new CardInstanceId(1), DeployedCardLoadouts.Plain);
+        Unit? other = battle.TryDeployUnitFromCard(AllyId, Faction.Player, second, new CardInstanceId(2), DeployedCardLoadouts.Plain);
         Assert.NotNull(mover);
         Assert.NotNull(other);
         RecordingEventListener events = RecordingEventListener.AttachTo(battle.EventBus);

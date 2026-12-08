@@ -292,7 +292,7 @@ public sealed class TacticalAiTests
         UnitDefinition cmdDef = new UnitDefinitionBuilder().Named(new UnitDefId("cmd"), "Cmd").OfClass(UnitClass.Commander).Build();
         UnitDefinition foeDef = new UnitDefinitionBuilder().Named(new UnitDefId("foe"), "Foe").Build();
         var setup = new BattleSetup(
-            new EncounterDefinition(new EncounterDefId("e"), "E", [new EnemySpawnSpec(foeDef.Id, 2, 2)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
+            new EncounterDefinition(new EncounterDefId("e"), "E", [new EnemySpawnSpec(foeDef.Id, 2, 2, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
             new BattleSector(1, 0, 0, SectorModifier.None),
             new BattleCommander(cmdDef, 80, 80, []),
             [],

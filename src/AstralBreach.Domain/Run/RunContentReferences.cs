@@ -55,7 +55,7 @@ internal static class RunContentReferences
         // removed card there is harmless and must not block the player from continuing.
         CheckDeck(check, memento.Deck.Cards, content);
         CheckPendingReward(check, memento.Position.Room.PendingReward, content);
-        CheckShop(check, memento.Position.Room.ActiveShop, content);
+        CheckShop(check, memento.Position.Room.Stops.Shop, content);
         CheckRoomStates(check, memento, content);
     }
 
@@ -79,13 +79,13 @@ internal static class RunContentReferences
             check.Require(content.Cosmetics, transition.CosmeticReward, "act transition cosmetic");
         }
 
-        if (memento.Position.Room.ActiveVault is { } vault)
+        if (memento.Position.Room.Stops.Vault is { } vault)
         {
             check.Require(content.Items, vault.OfferedItemId, "vault item");
             check.Require(content.Relics, vault.OfferedRelicId, "vault relic");
         }
 
-        if (memento.Position.Room.ActiveArmory is { } armory)
+        if (memento.Position.Room.Stops.Armory is { } armory)
         {
             check.RequireAll(content.Items, armory.GearChoices, "armory item");
             check.RequireAll(content.Cards, armory.RequisitionCards, "armory card");

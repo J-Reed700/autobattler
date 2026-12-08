@@ -7,17 +7,13 @@ namespace AstralBreach.Domain.Run;
 /// is null.
 /// </summary>
 /// <param name="PendingReward">The battle reward waiting to be claimed.</param>
-/// <param name="ActiveShop">The Void Market's stock.</param>
 /// <param name="ActiveEventId">The anomaly the run is at.</param>
 /// <param name="LastOutcome">What the room the run last left did.</param>
 /// <param name="PendingActTransition">The pause between two acts.</param>
-/// <param name="ActiveVault">The vault cache's offer.</param>
-/// <param name="ActiveArmory">The armory relay's offer.</param>
+/// <param name="Stops">The open stop room, when the run is at a Void Market, Reliquary Vault, Armory Relay, or Forge Camp.</param>
 public sealed record RunRoomMemento(
     BattleRewardState? PendingReward,
-    ShopState? ActiveShop,
     AnomalyEventDefId? ActiveEventId,
     RoomOutcome? LastOutcome,
     ActTransitionState? PendingActTransition,
-    VaultCacheState? ActiveVault,
-    ArmoryRelayState? ActiveArmory);
+    RunRoomStops Stops);

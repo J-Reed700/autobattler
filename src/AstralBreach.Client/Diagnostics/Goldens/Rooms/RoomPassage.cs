@@ -74,6 +74,91 @@ internal static class RoomPassage
         throw new InvalidOperationException($"The run met no battle in {MaxNodesToBattle} nodes.");
     }
 
+    /// <summary>
+    /// Wins the run's battle and arms the run with its spoils, so it meets a later boss with more than its starter deck:
+    /// the spoils claimed (see <see cref="ClaimAllSpoils"/>) and the stash's gear mounted.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The run has no battle, or the battle was lost, or a claim was refused.</exception>
+    public static void WinAndArm(RunSession run, MetaProgression meta)
+    {
+        RoomBattle.Fight(run, meta);
+        ClaimAllSpoils(run);
+        EquipStashGear(run);
+    }
+
+    /// <summary>
+    /// Claims the won battle's relic, else its gear, and its card, then closes the reward. The card is a hero when one is
+    /// offered, else a promoted card, else the first.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The battle left no reward open, or a claim was refused.</exception>
+    public static void ClaimAllSpoils(RunSession run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        BattleRewardSnapshot reward = run.GetSnapshot().PhaseState.PendingReward
+            ?? throw new InvalidOperationException("The won battle left no reward to claim.");
+
+        if (reward.MajorSpoils.Relic is { Claimed: false, Forfeited: false })
+        {
+            RoomRequire.Succeeded(run.ClaimRewardRelic(), "claiming the battle's relic");
+        }
+        else if (reward.MajorSpoils.Item is { Claimed: false, Forfeited: false })
+        {
+            RoomRequire.Succeeded(run.ClaimRewardItem(), "claiming the battle's gear");
+        }
+
+        FinishCardAndReward(run);
+    }
+
+    // A reward whose card is already claimed, or that offers none, is left as it is; a claim that is refused throws.
+    private static void FinishCardAndReward(RunSession run)
+    {
+        if (run.GetSnapshot().PhaseState.PendingReward is { CardClaimed: false, CardChoices.Count: > 0 } after)
+        {
+            OfferedCardSnapshot pick = after.CardChoices.FirstOrDefault(static c => c.IsHero)
+                ?? after.CardChoices.FirstOrDefault(static c => PromotionTiers.IsPromoted(c.StartingTier))
+                ?? after.CardChoices[0];
+            RoomRequire.Succeeded(run.ClaimRewardCard(pick.CardDefId), "claiming the battle's card");
+        }
+
+        if (run.GetSnapshot().Phase == RunPhase.BattleReward)
+        {
+            RoomRequire.Succeeded(run.FinishReward(), "leaving the battle's reward");
+        }
+    }
+
+    /// <summary>Mounts stashed Cybernetic Gear onto the commander and then onto deck units while slots remain open.</summary>
+    public static void EquipStashGear(RunSession run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        while (NextGearMount(run.GetSnapshot()) is { } mount)
+        {
+            RoomRequire.Succeeded(
+                mount.Card is { } card ? run.EquipItemOnCard(card, mount.Item) : run.EquipItemOnCommander(mount.Item),
+                "equipping stash gear");
+        }
+    }
+
+    // The gear the stash's first item mounts on next, the commander before the deck's units, or none while the run is off
+    // its map, the stash is empty or no slot is open.
+    private static GearMount? NextGearMount(RunSnapshot snapshot)
+    {
+        if (snapshot.Phase != RunPhase.MapNavigation || snapshot.Inventory.ItemStash.Count == 0)
+        {
+            return null;
+        }
+
+        ItemDefId item = snapshot.Inventory.ItemStash[0];
+        if (snapshot.Commander.HasFreeItemSlot)
+        {
+            return new GearMount(item, Card: null);
+        }
+
+        RunCardSnapshot? unit = snapshot.Inventory.Deck.FirstOrDefault(static c => c.Loadout.Gear is { CanCarryItems: true, HasFreeItemSlot: true });
+        return unit is null ? null : new GearMount(item, unit.RunCardId);
+    }
+
+    private sealed record GearMount(ItemDefId Item, RunCardId? Card);
+
     private static void ChooseAtShrine(RunSession run)
     {
         RunSnapshot snapshot = run.GetSnapshot();

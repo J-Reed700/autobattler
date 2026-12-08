@@ -14,6 +14,7 @@ internal sealed class ShopCardOfferDto
     public required bool IsPurchased { get; init; }
     public required bool IsExotic { get; init; }
     public required int UpgradeLevel { get; init; }
+    public required int StartingTier { get; init; }
 
     public static ShopCardOfferDto FromDomain(ShopCardOffer offer)
     {
@@ -25,9 +26,10 @@ internal sealed class ShopCardOfferDto
             Price = offer.Price,
             IsPurchased = offer.IsPurchased,
             IsExotic = offer.IsExotic,
-            UpgradeLevel = offer.UpgradeLevel
+            UpgradeLevel = offer.UpgradeLevel,
+            StartingTier = offer.StartingTier
         };
     }
 
-    public ShopCardOffer ToDomain() => new(OfferIndex, CardDefId, Price, IsPurchased, IsExotic, UpgradeLevel);
+    public ShopCardOffer ToDomain() => new(OfferIndex, CardDefId, Price, IsPurchased, IsExotic, UpgradeLevel, StartingTier);
 }

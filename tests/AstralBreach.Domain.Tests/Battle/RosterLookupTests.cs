@@ -32,7 +32,7 @@ public sealed class RosterLookupTests
         BattleAggregate battle = builder.Build();
         HexCoord centre = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
         HexCoord foeHex = battle.Grid.GetValidNeighbors(centre).First(hex => !battle.Grid.IsOccupied(hex));
-        Unit foe = battle.TryDeployUnitFromCard(BattleBuilder.EnemyId, Faction.Enemy, foeHex, new CardInstanceId(1), 0, null, [])!;
+        Unit foe = battle.TryDeployUnitFromCard(BattleBuilder.EnemyId, Faction.Enemy, foeHex, new CardInstanceId(1), DeployedCardLoadouts.Plain)!;
 
         Assert.Equal([foe.Id], battle.LivingNeighbours(centre, Faction.Enemy).Select(unit => unit.Id));
         Assert.DoesNotContain(battle.LivingNeighbours(centre, Faction.Player), unit => unit.Id == foe.Id);
@@ -53,7 +53,7 @@ public sealed class RosterLookupTests
         int card = 1;
         foreach (HexCoord hex in battle.Grid.GetValidNeighbors(centre).Where(hex => battle.Grid.IsInStartingZone(Faction.Player, hex) && !battle.Grid.IsOccupied(hex)).Take(3))
         {
-            placed.Add(battle.TryDeployUnitFromCard(allyId, Faction.Player, hex, new CardInstanceId(card++), 0, null, [])!);
+            placed.Add(battle.TryDeployUnitFromCard(allyId, Faction.Player, hex, new CardInstanceId(card++), DeployedCardLoadouts.Plain)!);
         }
 
         Assert.Equal(3, placed.Count);

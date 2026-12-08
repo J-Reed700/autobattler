@@ -9,10 +9,10 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal static class DraftedCards
 {
-    public static RunState Joining(RunState state, RunContent content, CardDefId cardId, int offeredLevel)
+    public static RunState JoiningAtTier(RunState state, RunContent content, CardDefId cardId, int offeredLevel, int startingTier)
     {
         bool relicUpgrades = DraftedCardUpgrade.Applies(content.Cards[cardId].Play.CardType, content.OwnedRelics(state.Loadout));
         int level = Math.Max(offeredLevel, relicUpgrades ? CardUpgradeLevel.Upgraded : 0);
-        return state with { Deck = state.Deck.Joining(cardId, level) };
+        return state with { Deck = state.Deck.JoiningAtTier(cardId, level, startingTier) };
     }
 }

@@ -14,7 +14,7 @@ internal sealed class ShopProbes(ExplorationContext context)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         RunRecorder recorder = context.Recorder;
-        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase);
+        ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveShop, snapshot.Phase);
         int cards = shop.Cards.Count;
         int relics = shop.Relics.Count;
         recorder.Refused($"buy card #{cards}", RunOperationError.InvalidOfferIndex, s => s.BuyShopCard(cards));

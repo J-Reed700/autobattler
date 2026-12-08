@@ -14,7 +14,7 @@ internal static class RoomEntry
     public static RunChange Enter(RunState state, RunContent content, MapNode node) => MapNodePhases.Entered(node.NodeType) switch
     {
         RunPhase.InBattle => Entering(state, node, BattleRoom.Entered),
-        RunPhase.ForgeCamp => Entering(state, node, ForgeRoom.Entered),
+        RunPhase.ForgeCamp => Entering(ForgeStock.Open(state, content), node),
         RunPhase.VoidMarket => Entering(ShopStock.Open(state, content), node),
         RunPhase.AnomalyShrine => Entering(state, node, new ShrineRoom(
             node.EventId ?? throw new ArgumentException($"Shrine node {node.Id.Value} names no event; every shrine names one.", nameof(node)))),

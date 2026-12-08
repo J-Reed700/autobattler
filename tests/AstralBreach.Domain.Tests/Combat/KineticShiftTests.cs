@@ -27,13 +27,13 @@ public sealed class KineticShiftTests
                 CardTargetRule.AnyAlly,
                 OrderEffects: [TestSteps.SwapWithAlly(shield: 16, attackBonus: 3)]));
 
-        var swapCard = new CardInstance(new CardInstanceId(1), swapDef);
+        var swapCard = CardInstance.Unmodified(new CardInstanceId(1), swapDef);
         BattleAggregate battle = _fixture.CreateBattle([swapCard]);
         battle.BeginCommandPhase();
 
         HexCoord commanderStart = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
         HexCoord allyStart = HexCoord.FromOffset(2, 2);
-        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, allyStart, new CardInstanceId(99), 0, null, [])!;
+        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, allyStart, new CardInstanceId(99), DeployedCardLoadouts.Plain)!;
 
         int commanderAtkBefore = battle.PlayerCommander.Stats.Offense.Attack;
         int allyAtkBefore = ally.Stats.Offense.Attack;
@@ -64,9 +64,9 @@ public sealed class KineticShiftTests
             new EncounterDefId("enc_knockback_collisions"),
             "Knockback Collisions",
             [
-                new EnemySpawnSpec(EnemyDummyDefId, 6, 3), // On right board edge (col 6 of 0..6)
-                new EnemySpawnSpec(EnemyDummyDefId, 4, 3), // Will be pushed East into (5, 3)
-                new EnemySpawnSpec(EnemyDummyDefId, 5, 3)  // Blocker enemy at (5, 3)
+                new EnemySpawnSpec(EnemyDummyDefId, 6, 3, StartingTier: PromotionTiers.Base), // On right board edge (col 6 of 0..6)
+                new EnemySpawnSpec(EnemyDummyDefId, 4, 3, StartingTier: PromotionTiers.Base), // Will be pushed East into (5, 3)
+                new EnemySpawnSpec(EnemyDummyDefId, 5, 3, StartingTier: PromotionTiers.Base)  // Blocker enemy at (5, 3)
             ],
             BattlefieldLayout.Standard7x6);
 
@@ -78,8 +78,8 @@ public sealed class KineticShiftTests
             new CardCost(Energy: 1),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.KnockTargetBack(collisionDamage: 20, distance: 2)]));
 
-        var knockEdge = new CardInstance(new CardInstanceId(1), knockbackDef);
-        var knockSlam = new CardInstance(new CardInstanceId(2), knockbackDef);
+        var knockEdge = CardInstance.Unmodified(new CardInstanceId(1), knockbackDef);
+        var knockSlam = CardInstance.Unmodified(new CardInstanceId(2), knockbackDef);
 
         BattleAggregate battle = _fixture.CreateBattle([knockEdge, knockSlam], encounter);
         battle.BeginCommandPhase();
@@ -108,8 +108,8 @@ public sealed class KineticShiftTests
         battle.BeginCommandPhase();
 
         // Deploy 2 unique Kinetic units -> activates Kinetic Tier 1 (+6 Shield, +1 ATK per shift, capped per pulse).
-        Unit kineticA = battle.TryDeployUnitFromCard(AllyKineticADefId, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(10), 0, null, [])!;
-        _ = battle.TryDeployUnitFromCard(AllyKineticBDefId, Faction.Player, HexCoord.FromOffset(1, 4), new CardInstanceId(11), 0, null, [])!;
+        Unit kineticA = battle.TryDeployUnitFromCard(AllyKineticADefId, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(10), DeployedCardLoadouts.Plain)!;
+        _ = battle.TryDeployUnitFromCard(AllyKineticBDefId, Faction.Player, HexCoord.FromOffset(1, 4), new CardInstanceId(11), DeployedCardLoadouts.Plain)!;
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 

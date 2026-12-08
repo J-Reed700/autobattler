@@ -89,11 +89,11 @@ public sealed class SwarmSynergyTests
         CardDefinition cAlly = DeployCard("c_ally", allyUnitId);
         var cards = new List<CardInstance>
         {
-            new(new CardInstanceId(1), cSwarm),
-            new(new CardInstanceId(2), cAlly),
-            new(new CardInstanceId(3), cAlly),
-            new(new CardInstanceId(4), cAlly),
-            new(new CardInstanceId(5), cAlly)
+            CardInstance.Unmodified(new CardInstanceId(1), cSwarm),
+            CardInstance.Unmodified(new CardInstanceId(2), cAlly),
+            CardInstance.Unmodified(new CardInstanceId(3), cAlly),
+            CardInstance.Unmodified(new CardInstanceId(4), cAlly),
+            CardInstance.Unmodified(new CardInstanceId(5), cAlly)
         };
 
         BattleAggregate battle = SystemsBattle.Create(new() { Cards = cards, UnitCatalog = units });

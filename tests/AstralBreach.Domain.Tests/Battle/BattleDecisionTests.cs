@@ -54,7 +54,7 @@ public sealed class BattleDecisionTests
     {
         var doctrine = new DoctrineDefinition(new DoctrineDefId("doctrine_net_strike"), "Net Strike", string.Empty, [Strike(DomainEventKinds.For<UnitDeployedEvent>(), Lethal, TriggerScope.Owner)]);
         BattleAggregate battle = new BattleBuilder()
-            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2, SpawnPulse: 2, IsDoctrineBearer: true))
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2, StartingTier: PromotionTiers.Base), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2, SpawnPulse: 2, IsDoctrineBearer: true, StartingTier: PromotionTiers.Base))
             .WithDoctrine(doctrine)
             .WithCards(FreeOrder())
             .Build();
@@ -159,7 +159,7 @@ public sealed class BattleDecisionTests
             .WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build())
             .Build();
         battle.BeginCommandPhase();
-        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9), 0, null, []);
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9), DeployedCardLoadouts.Plain);
         Assert.NotNull(ally);
 
         Assert.True(battle.TryRepositionUnit(ally.Id, PlayerZoneHex));
@@ -181,7 +181,7 @@ public sealed class BattleDecisionTests
             FactionTags.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AllyId));
-        BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithCards(new CardInstance(CardId, card)).Build();
+        BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithCards(CardInstance.Unmodified(CardId, card)).Build();
         battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
 
         Assert.True(Play(battle, PlayerZoneHex).Succeeded);
@@ -220,7 +220,7 @@ public sealed class BattleDecisionTests
 
     /// <summary>An order that costs nothing, needs no target and does nothing, so only the battle's end refuses it.</summary>
     private static CardInstance FreeOrder() =>
-        new(CardId, new CardDefinition(
+        CardInstance.Unmodified(CardId, new CardDefinition(
             new CardDefId("card_test_order"),
             "Test Order",
             string.Empty,

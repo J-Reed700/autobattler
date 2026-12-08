@@ -41,7 +41,7 @@ public sealed class TraitSynergyTests
     {
         CardDefinition bulwarkCardDef = DeployCard("card_aegis_bulwark", AegisBulwarkId);
 
-        BattleAggregate battle = SystemsBattle.Create(new() { Cards = [new CardInstance(new CardInstanceId(1), bulwarkCardDef)] });
+        BattleAggregate battle = SystemsBattle.Create(new() { Cards = [CardInstance.Unmodified(new CardInstanceId(1), bulwarkCardDef)] });
         battle.BeginCommandPhase();
 
         // Before deploying Bulwark: Aegis Tier 0 (only Commander Vaelis) -> 20 Shield grants 20.

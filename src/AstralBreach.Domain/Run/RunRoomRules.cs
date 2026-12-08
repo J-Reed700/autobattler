@@ -11,7 +11,7 @@ internal static class RunRoomRules
     /// <exception cref="UnreachableStateException">A room's state breaks one of the rules.</exception>
     public static void Check(RunMemento memento)
     {
-        if (memento.Position.Room.ActiveShop is { } shop)
+        if (memento.Position.Room.Stops.Shop is { } shop)
         {
             CheckShop(shop);
         }
@@ -21,11 +21,36 @@ internal static class RunRoomRules
             CheckTransition(transition, memento.Position.ActNumber);
         }
 
-        if (memento.Position.Room.ActiveVault is { } vault)
+        if (memento.Position.Room.Stops.Vault is { } vault)
         {
             UnreachableStateException.ThrowUnless(
                 vault.SalvageOffer >= 0,
                 $"Saved vault offers {vault.SalvageOffer} Salvage; a cache never takes Salvage away.");
+        }
+
+        if (memento.Position.Room.Stops.Forge is { } forge)
+        {
+            CheckForge(forge);
+        }
+    }
+
+    private static void CheckForge(ForgeCampState forge)
+    {
+        UnreachableStateException.ThrowUnless(
+            forge.AscensionTributes.Count >= ForgeCampState.MinimumTributeOfferCount,
+            $"Saved forge camp offers {forge.AscensionTributes.Count} ascension tributes; it offers at least {ForgeCampState.MinimumTributeOfferCount}.");
+        UnreachableStateException.ThrowUnless(
+            forge.AscensionTributes.Count <= ForgeCampState.TributeOfferCount,
+            $"Saved forge camp offers {forge.AscensionTributes.Count} ascension tributes; it offers at most {ForgeCampState.TributeOfferCount}.");
+        var seen = new HashSet<ForgeAscensionTributeKind>();
+        foreach (ForgeAscensionTributeKind tribute in forge.AscensionTributes)
+        {
+            UnreachableStateException.ThrowUnless(
+                Enum.IsDefined(tribute),
+                $"Saved forge camp holds unknown ascension tribute '{tribute}'.");
+            UnreachableStateException.ThrowUnless(
+                seen.Add(tribute),
+                $"Saved forge camp offers duplicate ascension tribute '{tribute}'.");
         }
     }
 

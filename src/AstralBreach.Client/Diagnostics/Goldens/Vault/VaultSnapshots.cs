@@ -24,8 +24,8 @@ internal static class VaultSnapshots
     };
 
     private static RunSnapshot WithVault(RunSnapshot vault, VaultCacheSnapshot cache) =>
-        vault with { PhaseState = vault.PhaseState with { ActiveVault = cache } };
+        vault with { PhaseState = vault.PhaseState with { Stops = vault.PhaseState.Stops with { ActiveVault = cache } } };
 
     private static VaultCacheSnapshot Vault(RunSnapshot vault) =>
-        vault.PhaseState.ActiveVault ?? throw new InvalidOperationException("The snapshot has no vault to change.");
+        vault.PhaseState.Stops.ActiveVault ?? throw new InvalidOperationException("The snapshot has no vault to change.");
 }

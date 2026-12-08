@@ -6,6 +6,7 @@ using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.BalanceRunner.Simulation;
 
@@ -73,7 +74,7 @@ internal sealed class DraftRunSimulator(
 
     private void CollectRewards(DraftRun run, DraftEntrant entrant, int fightIndex, DeterministicRng rng)
     {
-        DraftCard(run, entrant.DraftPool[rng.NextInt(entrant.DraftPool.Length)]);
+        DraftCard(run, entrant.DraftPool[rng.NextInt(entrant.DraftPool.Length)], fightIndex, rng);
 
         if (DraftCampaign.EndsAct(fightIndex))
         {
@@ -88,6 +89,14 @@ internal sealed class DraftRunSimulator(
         }
     }
 
-    private void DraftCard(DraftRun run, CardDefId cardId) =>
-        run.AddCard(cardId, cardLevels.LevelFor(cardId, run.Relics));
+    /// <summary>
+    /// Takes the reward card into the deck as the run would: at the upgrade level its owned relics give it, and at the
+    /// starting tier the act's reward odds roll for it.
+    /// </summary>
+    internal void DraftCard(DraftRun run, CardDefId cardId, int fightIndex, DeterministicRng rng)
+    {
+        CardDefinition card = catalog.GetCard(cardId);
+        int startingTier = CardStartingTierOdds.RollForReward(card, DraftCampaign.Fights[fightIndex].Act, rng);
+        run.AddCard(cardId, cardLevels.LevelFor(cardId, run.Relics), startingTier);
+    }
 }

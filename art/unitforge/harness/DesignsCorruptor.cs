@@ -5,17 +5,17 @@ using PixelForge.Sdf;
 using PixelForge.Shading;
 
 /// <summary>
-/// Aegis Corruptor (enemy): a fallen Aegis knight in dulled cobalt plate, its pauldrons and collar edged in plum where
-/// the corruption has eaten the gilt, over the rags of a navy tabard, hunched low behind the broken half (whole on the
-/// champion) of an iron-rimmed white tower shield, held up across its body in the far fist, whose painted cobalt hex
-/// survives under the break, lime corruption burning down from the break in a zigzag crack and grime streaking its
+/// Aegis Corruptor (enemy): a fallen Aegis knight in broad dulled cobalt plate, its pauldrons and collar edged in plum
+/// where the corruption has eaten the gilt, over the rags of a navy tabard, hunched low behind the broken half (whole
+/// on the champion) of an iron-rimmed white tower shield, held up across its body in the far fist, whose painted cobalt
+/// hex survives under the break, lime corruption burning down from the break in a zigzag crack and grime streaking its
 /// foot; its iron bucket helm sunk low but level, both eyes burning lime in its dark slit, and four bone spore chimneys
 /// with plum lips and lime vents rising like organ pipes from a mound of plum flesh on its left shoulder. Each tier
-/// swings a new weapon: a steel flanged mace, a spiked flail on an iron haft, then a double-bitted greataxe with
-/// lime-burning edges. The elite adds a plackart, a wider shield backed by dark crust showing past the break, a second
-/// crack and a crust of plum spore bulbs along the break, and swells the chimneys; the champion's corruption bursts a
-/// mirrored stack of chimneys from its right shoulder too, framing the helm like a crown, while its shield is whole,
-/// uncracked, rimmed in plum. The shoulder mounds are dark crust, not pink flesh.
+/// swings a new weapon: a steel flanged mace, a spiked flail on an iron haft, then an upright double-bitted greataxe
+/// with lime-burning edges. The elite adds a plackart, a wider shield backed by dark crust showing past the break, a
+/// second crack and a crust of plum spore bulbs along the break, and swells the chimneys; the champion's corruption
+/// bursts a mirrored stack of chimneys from its right shoulder too, framing the helm like a crown, while its shield is
+/// whole, uncracked, rimmed in plum. The shoulder mounds are dark crust, not pink flesh.
 /// </summary>
 public static partial class Designs
 {
@@ -47,15 +47,17 @@ public static partial class Designs
 
     private static UnitBuild AegisCorruptor(Tier tier)
     {
-        bool elite = tier >= Tier.Elite;
+        bool elite = tier >= Tier.Elite, king = tier == Tier.Champion;
         float girth = elite ? 1.15f : 1f;
         var u = CorruptorPalette(new UnitBuild(Ual, UnitFaction.Aegis))
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.22f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.3f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.2f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bones(1.26f * girth, 1f, "spine.001")
+            .Bones(1.34f * girth, 1f, "spine.002", "spine.003")
+            .Bones(1.16f * girth, 1.36f, "shoulder.L", "shoulder.R")
+            .Bones(1.32f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.22f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.16f, 1.12f, "hand.L", "hand.R")
             .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Tilt("spine.002", 12f).Tilt("spine.003", 16f).Bone("neck", 1.2f, 0.35f)
@@ -63,19 +65,36 @@ public static partial class Designs
         ChestSquare.Level(u);
         TokenStance.Square(u, knees: 36f, headOn: true);
         CorruptorStoop(u);
+        CorruptorKit(u, tier, elite, king);
+        return u;
+    }
+
+    private static void CorruptorKit(UnitBuild u, Tier tier, bool elite, bool king)
+    {
         u.With(new Greathelm { Flat = true, Tee = false, Ridge = false, Visor = 0.04f, Metal = MaterialSlot.Gunmetal,
             Trim = MaterialSlot.Armor, Slit = MaterialSlot.Abyss, Glare = ("#9cff4a", "#eaffc8"), Squared = true },
-            new Breastplate { Keel = null, Trim = MaterialSlot.Trim, Plackart = elite ? MaterialSlot.Armor : null },
-            new PlatePauldrons { Lames = elite ? 3 : 2, Size = elite ? 1.12f : 1f },
-            new Gauntlets { Trim = MaterialSlot.Trim, ClosedCuff = true, HandPlate = false }, new Tassets { Trim = MaterialSlot.Trim },
+            new Breastplate
+            {
+                Keel = null, Trim = MaterialSlot.Trim,
+                Plackart = elite ? MaterialSlot.Armor : null,
+                Width = king ? 1.36f : elite ? 1.30f : 1.24f,
+            },
+            new PlatePauldrons
+            {
+                Lames = elite ? 3 : 2,
+                Size = king ? 1.18f : elite ? 1.14f : 1.06f,
+                Tip = 34f,
+                Offset = new Vector3(0.080f, 0.010f, 0f),
+            },
+            new Gauntlets { Trim = MaterialSlot.Trim, ClosedCuff = true, HandPlate = false },
+            new Tassets { Trim = MaterialSlot.Trim },
             new Greaves { Trim = MaterialSlot.Armor, Knee = MaterialSlot.Armor, Pointed = true },
             new SporeChimneys
             {
-                Girth = 1f + (0.25f * (int)tier), Scale = elite ? 1.18f : 1f, Both = tier == Tier.Champion,
+                Girth = 1f + (0.25f * (int)tier), Scale = elite ? 1.18f : 1f, Both = king,
                 Stalk = MaterialSlot.Skin, Vent = MaterialSlot.Crystal, Flesh = MaterialSlot.Hair,
             },
             CorruptorWeapon(tier), CorruptorShield(tier));
-        return u;
     }
 
     /// <summary>
@@ -87,14 +106,14 @@ public static partial class Designs
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.25f, -1f, 0.15f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.2f, 0.05f, 0.95f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.72f, -0.68f, 0.12f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.84f, 0.16f, 0.50f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.76f, -0.64f, 0.10f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.90f, 0.18f, 0.36f));
         Hands.Curl(u, "hand.L", 75f);
     }
 
     /// <summary>
     /// The weapon, a new one each tier, aimed upward and outward so the fist unmistakably grips the haft: a steel
-    /// flanged mace, a spiked flail, then a double-bitted greataxe burning lime along its edges.
+    /// flanged mace, a spiked flail, then a straightened upright double-bitted greataxe burning lime along its edges.
     /// </summary>
     private static IPart CorruptorWeapon(Tier tier)
     {
@@ -114,7 +133,7 @@ public static partial class Designs
             },
             _ => new WarAxe
             {
-                Hand = "hand.L", Aim = new Vector3(0.76f, 0.68f, 0.18f), Size = 1.3f, Roll = 22f, Double = true,
+                Hand = "hand.L", Aim = new Vector3(0.22f, 0.97f, 0.08f), Size = 1.32f, Roll = -12f, Double = true,
                 Haft = MaterialSlot.Wood, Bands = MaterialSlot.Trim, Head = MaterialSlot.Stone,
                 Edge = MaterialSlot.Crystal,
             },

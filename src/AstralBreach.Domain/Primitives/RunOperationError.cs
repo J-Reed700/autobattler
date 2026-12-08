@@ -53,4 +53,12 @@ public enum RunOperationError
     CardRemovalAlreadyUsed,
     DeckAtMinimumSize,
     InvalidChoiceIndex,
+    CardCannotAscend,
+    CardAtMaxTier,
+    InsufficientHullHp,
+    InvalidSacrificeCard,
+    InvalidSacrificeGear,
+    InvalidSacrificeRelic,
+    StarterRelicProtected,
+    TributeNotOffered,
 }

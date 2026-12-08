@@ -45,7 +45,7 @@ internal static class BotInjectedCardBattles
             var card = new CardDefId(injection.Card);
             ProgressionProfile profile = built with
             {
-                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card), new BattleDeckCard(card, CardUpgradeLevel.Upgraded, null, [])],
+                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card), new BattleDeckCard(card, CardUpgradeLevel.Upgraded, PromotionTiers.Base, null, [])],
             };
             string key = string.Create(
                 CultureInfo.InvariantCulture,

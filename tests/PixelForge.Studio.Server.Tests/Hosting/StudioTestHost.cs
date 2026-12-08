@@ -110,6 +110,9 @@ public sealed class StudioTestHost : IAsyncDisposable
         Directory.CreateDirectory(Path.Combine(tempRoot, "src", "AstralBreach.Client", "Assets", "Units"));
         File.WriteAllText(Path.Combine(tempRoot, "AstralBreach.slnx"), "<Solution />");
         File.WriteAllText(Path.Combine(tempRoot, "art", "unitforge", "units.txt"), "knight:1:A:0.30\n");
+        Directory.CreateDirectory(Path.Combine(tempRoot, "art", "unitforge", "assets"));
+        // The harness reads the rig beside its own sources, never this tree's; the export only needs the file to exist to fingerprint it.
+        File.WriteAllText(new StudioPaths(tempRoot).RigPath, "rig");
         File.WriteAllText(Path.Combine(tempRoot, "data", "units.json"), "[]");
         return tempRoot;
     }

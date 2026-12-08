@@ -32,10 +32,10 @@ internal sealed class EncounterDoctrine
     /// <summary>The bearer once it has arrived; null before, and for good when it never does.</summary>
     public UnitId? BearerId { get; private set; }
 
-    /// <summary>The arrival of <paramref name="spawn"/>'s unit, carrying the doctrine's triggers when it is the bearer.</summary>
+    /// <summary>The arrival of <paramref name="spawn"/>'s unit, carrying its starting tier and any doctrine triggers.</summary>
     public UnitArrival ArrivalOf(EnemySpawnSpec spawn, UnitDefinition definition, HexCoord at)
     {
-        UnitArrival arrival = UnitArrival.Fresh(definition, Faction.Enemy, at);
+        UnitArrival arrival = UnitArrival.Fresh(definition, Faction.Enemy, at) with { StartingTier = spawn.StartingTier };
         return spawn.IsDoctrineBearer ? arrival with { DoctrineTriggers = _doctrine!.Triggers } : arrival;
     }
 

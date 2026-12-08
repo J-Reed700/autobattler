@@ -11,4 +11,7 @@ public sealed class GodotExportRequest
 
     /// <summary>Optional output directory path (defaults to <c>src/AstralBreach.Client/Assets/Units</c>).</summary>
     public string? OutDir { get; init; }
+
+    /// <summary>When true, bypasses the content-hash cache and re-bakes every targeted unit.</summary>
+    public bool Force { get; init; }
 }

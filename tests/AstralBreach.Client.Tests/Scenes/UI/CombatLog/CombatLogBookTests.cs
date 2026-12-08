@@ -18,10 +18,10 @@ public sealed class CombatLogBookTests
     private readonly CombatLogBook _book = new();
 
     [Fact]
-    public void ABookThatHasTakenNoLinesSaysTheCommanderHasNone()
+    public void ABookThatHasTakenNoLinesSaysSoAndTheCommanderHasNone()
     {
-        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.NothingForTheCommander, "0"), _book.Display(commanderOnly: false));
-        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.NothingForTheCommander, "0/0"), _book.Display(commanderOnly: true));
+        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.NothingYet, "0"), _book.Display(CombatLogFilter.All, string.Empty));
+        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.NothingForTheCommander, "0/0"), _book.Display(CombatLogFilter.Commander, string.Empty));
     }
 
     [Fact]
@@ -31,7 +31,7 @@ public sealed class CombatLogBookTests
 
         _book.Reset(ShippedContent.Catalog, battle with { Forecast = battle.Forecast with { CurrentWave = 2, TotalWaves = 5 } });
 
-        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.BattleEngaged(2, 5), "1"), _book.Display(commanderOnly: false));
+        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.BattleEngaged(2, 5), "1"), _book.Display(CombatLogFilter.All, string.Empty));
         Assert.Equal(1, _book.LinesLogged);
         Assert.Null(_book.KillingBlowSummary);
         Assert.Empty(_book.RecentCommanderEvents);
@@ -44,9 +44,9 @@ public sealed class CombatLogBookTests
         IDomainEvent crit = Crit(tick: 20);
         IDomainEvent pulse = new PulseStartedEvent(40, PulseNumber: 2);
 
-        _book.Record(LogUnits.Battle(), [crit, new HealAppliedEvent(30, null, LogUnits.Hound.Id, 3), pulse]);
+        _book.Record(LogUnits.Battle(), [crit, new ManaChangedEvent(30, null, LogUnits.Hound.Id, 10, 20), pulse]);
 
-        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, LineFor(crit), LineFor(pulse)), "3"), _book.Display(commanderOnly: false));
+        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, LineFor(crit), LineFor(pulse)), "3"), _book.Display(CombatLogFilter.All, string.Empty));
         Assert.Equal(3, _book.LinesLogged);
     }
 
@@ -58,7 +58,25 @@ public sealed class CombatLogBookTests
 
         _book.Record(LogUnits.Battle(), [Crit(tick: 20), pulse]);
 
-        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, LineFor(pulse)), "2/3"), _book.Display(commanderOnly: true));
+        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, LineFor(pulse)), "2/3"), _book.Display(CombatLogFilter.Commander, string.Empty));
+    }
+
+    [Fact]
+    public void CategoryFiltersAndPlainTextSearchIsolateHealsCastsAndUnitNamesWithoutMatchingBbCode()
+    {
+        Start();
+        IDomainEvent cast = new AbilityCastEvent(20, LogUnits.Railgunner.Id, new AbilityDefId("ab_rail_pierce"), LogUnits.Hound.Id);
+        IDomainEvent heal = new HealAppliedEvent(30, LogUnits.Railgunner.Id, LogUnits.Commander.Id, 24);
+        IDomainEvent shield = new ShieldGainedEvent(35, LogUnits.Commander.Id, LogUnits.Railgunner.Id, 18);
+        IDomainEvent crit = Crit(tick: 40);
+
+        _book.Record(LogUnits.Battle(), [cast, heal, shield, crit]);
+
+        Assert.Equal(new CombatLogDisplay(LineFor(cast), "1/5"), _book.Display(CombatLogFilter.Cast, string.Empty));
+        Assert.Equal(new CombatLogDisplay(string.Join("\n", LineFor(heal), LineFor(shield)), "2/5"), _book.Display(CombatLogFilter.Heal, string.Empty));
+        Assert.Equal(new CombatLogDisplay(LineFor(crit), "1/5"), _book.Display(CombatLogFilter.Damage, string.Empty));
+        Assert.Equal(new CombatLogDisplay(LineFor(cast), "1/5"), _book.Display(CombatLogFilter.All, "hypervelocity"));
+        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.NothingMatching(CombatLogFilter.All, "color"), "0/5"), _book.Display(CombatLogFilter.All, "color"));
     }
 
     [Fact]
@@ -73,23 +91,23 @@ public sealed class CombatLogBookTests
         _book.Record(battle, [new DamageDealtEvent(406, LogUnits.Hound.Id, kaelen.Id, new HexCoord(0, 0), new LandedDamage(9, 0, 9, DamageType.Kinetic, DamageOrigin.Attack, false, false))]);
 
         string warning = $"{CombatLogMarkup.TimeTag(406)} [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-9 HP[/color]";
-        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, warning), "2/2"), _book.Display(commanderOnly: true));
+        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, warning), "2/2"), _book.Display(CombatLogFilter.Commander, string.Empty));
         Assert.Equal([$"{CombatLogMarkup.Stamp(406)} Rift Hound hit Kaelen, The Reef Symbiont for 9 HP (Kinetic)"], _book.RecentCommanderEvents);
     }
 
     [Fact]
-    public void KeepsOnlyTheLatest140LinesButCountsEveryLineItTook()
+    public void KeepsOnlyTheLatest240LinesButCountsEveryLineItTook()
     {
         Start();
 
-        _book.Record(LogUnits.Battle(), [.. Enumerable.Range(1, 140).Select(Crit)]);
+        _book.Record(LogUnits.Battle(), [.. Enumerable.Range(1, 240).Select(Crit)]);
 
-        CombatLogDisplay display = _book.Display(commanderOnly: false);
-        Assert.Equal("140", display.Count);
+        CombatLogDisplay display = _book.Display(CombatLogFilter.All, string.Empty);
+        Assert.Equal("240", display.Count);
         Assert.StartsWith(LineFor(Crit(1)) + "\n", display.Text, StringComparison.Ordinal);
-        Assert.Equal(141, _book.LinesLogged);
+        Assert.Equal(241, _book.LinesLogged);
         // With the opening line gone, nothing is left for the commander.
-        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.NothingForTheCommander, "0/140"), _book.Display(commanderOnly: true));
+        Assert.Equal(new CombatLogDisplay(CombatLogMarkup.NothingForTheCommander, "0/240"), _book.Display(CombatLogFilter.Commander, string.Empty));
     }
 
     [Fact]
@@ -126,7 +144,7 @@ public sealed class CombatLogBookTests
         _book.Record(LogUnits.Battle(), [new UnitDeployedEvent(20, new UnitId(9), new UnitDefId("railgunner"), Faction.Enemy, new HexCoord(4, 0))]);
         _book.Record(LogUnits.Battle(), [frozen]);
 
-        Assert.EndsWith("[color=#ECEFF4]Astral Railgunner[/color] [color=#7CB5D1]frozen[/color]", _book.Display(commanderOnly: false).Text, StringComparison.Ordinal);
+        Assert.EndsWith("[color=#ECEFF4]Astral Railgunner[/color] [color=#7CB5D1]frozen[/color]", _book.Display(CombatLogFilter.All, string.Empty).Text, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -139,7 +157,7 @@ public sealed class CombatLogBookTests
 
         Assert.Null(_book.KillingBlowSummary);
         Assert.Empty(_book.RecentCommanderEvents);
-        Assert.Equal("1", _book.Display(commanderOnly: false).Count);
+        Assert.Equal("1", _book.Display(CombatLogFilter.All, string.Empty).Count);
         Assert.Throws<KeyNotFoundException>(
             () => _book.Record(TestBattle.With(), [new StatusAppliedEvent(30, null, LogUnits.Hound.Id, StatusType.Stasis, StacksAdded: 1, TriggeredFreeze: true)]));
     }
@@ -153,7 +171,7 @@ public sealed class CombatLogBookTests
     {
         Start();
 
-        _book.Record(LogUnits.Battle(), [new HealAppliedEvent(20, null, LogUnits.Hound.Id, 3), new AttackExecutedEvent(20, LogUnits.Hound.Id, LogUnits.Railgunner.Id, 4, IsCritical: false)]);
+        _book.Record(LogUnits.Battle(), [new ManaChangedEvent(20, null, LogUnits.Hound.Id, 10, 20), new AttackExecutedEvent(20, LogUnits.Hound.Id, LogUnits.Railgunner.Id, 4, IsCritical: false)]);
 
         Assert.Equal(1, _book.LinesLogged);
     }

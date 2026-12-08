@@ -48,7 +48,7 @@ public sealed class UnitExportRunnerTests : IDisposable
         }
     }
 
-    /// <summary>Partial export upserts updated units by case-insensitive id without dropping existing entries.</summary>
+    /// <summary>Partial export upserts updated units by exact id without dropping existing entries.</summary>
     [Fact]
     public void WriteOrMergeManifestPartialExportPreservesAndUpsertsEntries()
     {
@@ -69,15 +69,67 @@ public sealed class UnitExportRunnerTests : IDisposable
         SpriteManifest merged = _runner.WriteOrMergeManifest(
             manifestPath,
             [
-                new SpriteManifestUnit { UnitId = "Knight", Spec = "knight:new", HasOverride = true },
+                new SpriteManifestUnit { UnitId = "knight", Spec = "knight:new", HasOverride = true },
                 new SpriteManifestUnit { UnitId = "mage", Spec = "mage:new", HasOverride = true },
             ],
             isPartial: true);
 
         Assert.Equal(3, merged.UnitCount);
-        Assert.Equal(["archer", "Knight", "mage"], [.. merged.Units.Select(u => u.UnitId)]);
+        Assert.Equal(["archer", "knight", "mage"], [.. merged.Units.Select(u => u.UnitId)]);
         Assert.Equal("knight:new", merged.Units[1].Spec);
         Assert.True(merged.Units[1].HasOverride);
+    }
+
+    /// <summary>Unit ids compare exactly, as the baked PNG names do, so ids differing only by case are different units.</summary>
+    [Fact]
+    public void ReadManifestKeepsIdsThatDifferOnlyByCaseApart()
+    {
+        string manifestPath = Path.Combine(_paths.DefaultGodotUnitsDir, "manifest.json");
+        File.WriteAllText(
+            manifestPath,
+            JsonSerializer.Serialize(
+                new SpriteManifest { Units = [new SpriteManifestUnit { UnitId = "knight" }, new SpriteManifestUnit { UnitId = "Knight" }] },
+                StudioJson.CamelCaseIndented));
+
+        Dictionary<string, SpriteManifestUnit> read = UnitExportRunner.ReadManifest(manifestPath);
+
+        Assert.Equal(["Knight", "knight"], [.. read.Keys.Order(StringComparer.Ordinal)]);
+        Assert.False(read.ContainsKey("KNIGHT"));
+    }
+
+    /// <summary>Merged units are ordered by exact id, so ids whose exact and case-folded orders disagree sort by the exact one.</summary>
+    [Fact]
+    public void WriteOrMergeManifestOrdersUnitsByExactId()
+    {
+        string manifestPath = Path.Combine(_paths.DefaultGodotUnitsDir, "manifest.json");
+
+        SpriteManifest written = _runner.WriteOrMergeManifest(
+            manifestPath,
+            [
+                new SpriteManifestUnit { UnitId = "archer" },
+                new SpriteManifestUnit { UnitId = "Zealot" },
+            ],
+            isPartial: false);
+
+        Assert.Equal(["Zealot", "archer"], [.. written.Units.Select(unit => unit.UnitId)]);
+    }
+
+    /// <summary>A manifest not written yet lists no units.</summary>
+    [Fact]
+    public void ReadManifestOfAMissingFileListsNoUnits() =>
+        Assert.Empty(UnitExportRunner.ReadManifest(Path.Combine(_paths.DefaultGodotUnitsDir, "missing.json")));
+
+    /// <summary>A manifest that can't be read as one, or lists a unit with no id, is reported, not skipped.</summary>
+    [Theory]
+    [InlineData("null")]
+    [InlineData("""{"units":[{"unitId":" "}]}""")]
+    [InlineData("""{"units":[{"unitId":"knight"},{"unitId":"knight"}]}""")]
+    public void ReadManifestRejectsAManifestItCannotRead(string json)
+    {
+        string manifestPath = Path.Combine(_paths.DefaultGodotUnitsDir, "manifest.json");
+        File.WriteAllText(manifestPath, json);
+
+        Assert.Throws<InvalidDataException>(() => UnitExportRunner.ReadManifest(manifestPath));
     }
 
     /// <summary>Full export replaces existing manifest entries cleanly.</summary>

@@ -158,7 +158,7 @@ public sealed class MultiHexCombatTests
     }
 
     private static Unit DeployPlayerUnit(BattleAggregate battle, UnitDefId defId, HexCoord pos) =>
-        battle.TryDeployUnitFromCard(defId, Faction.Player, pos, new CardInstanceId(99), 0, null, [])
+        battle.TryDeployUnitFromCard(defId, Faction.Player, pos, new CardInstanceId(99), DeployedCardLoadouts.Plain)
         ?? throw new InvalidOperationException($"Failed to deploy test unit at {pos}.");
 
     private static BattleAggregate BuildColossalBattle(HexCoord bossAnchor)
@@ -170,7 +170,7 @@ public sealed class MultiHexCombatTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_colossal_test"),
             "Colossal Arena",
-            [new EnemySpawnSpec(BossDefId, col, row)],
+            [new EnemySpawnSpec(BossDefId, col, row, StartingTier: PromotionTiers.Base)],
             BattlefieldLayout.Colossal9x7,
             EncounterTier.Boss);
         var rng = new DeterministicRng(7);

@@ -22,7 +22,7 @@ public sealed class DeckAggregateTests
         var list = new List<CardInstance>(count);
         for (int i = 1; i <= count; i++)
         {
-            list.Add(new CardInstance(new CardInstanceId(i), MakeDef($"card_{i}", type)));
+            list.Add(CardInstance.Unmodified(new CardInstanceId(i), MakeDef($"card_{i}", type)));
         }
 
         return list;
@@ -74,9 +74,9 @@ public sealed class DeckAggregateTests
     public void DeployedCardThinsDeckUntilUnitDies()
     {
         var rng = new DeterministicRng(7);
-        var champion = new CardInstance(new CardInstanceId(1), MakeDef("champ", CardType.Unit));
-        var order1 = new CardInstance(new CardInstanceId(2), MakeDef("ord1", CardType.Order));
-        var order2 = new CardInstance(new CardInstanceId(3), MakeDef("ord2", CardType.Order));
+        var champion = CardInstance.Unmodified(new CardInstanceId(1), MakeDef("champ", CardType.Unit));
+        var order1 = CardInstance.Unmodified(new CardInstanceId(2), MakeDef("ord1", CardType.Order));
+        var order2 = CardInstance.Unmodified(new CardInstanceId(3), MakeDef("ord2", CardType.Order));
 
         var deck = new DeckAggregate([champion, order1, order2], rng);
         deck.Draw(3, rng);
@@ -99,8 +99,8 @@ public sealed class DeckAggregateTests
     public void ChampionDeathMovesCardToFracturedPileAndNeverRecycles()
     {
         var rng = new DeterministicRng(11);
-        var champion = new CardInstance(new CardInstanceId(1), MakeDef("champ", CardType.Unit));
-        var order = new CardInstance(new CardInstanceId(2), MakeDef("ord", CardType.Order));
+        var champion = CardInstance.Unmodified(new CardInstanceId(1), MakeDef("champ", CardType.Unit));
+        var order = CardInstance.Unmodified(new CardInstanceId(2), MakeDef("ord", CardType.Order));
 
         var deck = new DeckAggregate([champion, order], rng);
         deck.Draw(2, rng);
@@ -125,7 +125,7 @@ public sealed class DeckAggregateTests
     public void SwarmReformingDeathMovesCardToDiscardPileAndRecyclesIntoDraw()
     {
         var rng = new DeterministicRng(19);
-        var swarm = new CardInstance(new CardInstanceId(1), MakeDef("swarm", CardType.Unit));
+        var swarm = CardInstance.Unmodified(new CardInstanceId(1), MakeDef("swarm", CardType.Unit));
         var deck = new DeckAggregate([swarm], rng);
         deck.Draw(1, rng);
 
@@ -151,7 +151,7 @@ public sealed class DeckAggregateTests
     public void AugmentMovesToExhaustedPileAndDoesNotRecycle()
     {
         var rng = new DeterministicRng(23);
-        var augment = new CardInstance(new CardInstanceId(1), MakeDef("aug", CardType.Augment, cost: 1));
+        var augment = CardInstance.Unmodified(new CardInstanceId(1), MakeDef("aug", CardType.Augment, cost: 1));
 
         var deck = new DeckAggregate([augment], rng);
         deck.Draw(1, rng);
@@ -169,7 +169,7 @@ public sealed class DeckAggregateTests
     public void MovingACardTheHandDoesNotHoldIsAFault()
     {
         var rng = new DeterministicRng(29);
-        var card = new CardInstance(new CardInstanceId(1), MakeDef("held", CardType.Order));
+        var card = CardInstance.Unmodified(new CardInstanceId(1), MakeDef("held", CardType.Order));
         var deck = new DeckAggregate([card], rng);
 
         Assert.Throws<InvalidOperationException>(() => deck.MoveFromHandToDiscard(card.Id));

@@ -32,7 +32,7 @@ internal sealed class BattleBuilder
     private readonly List<RelicDefinition> _relics = [];
     private readonly List<ItemDefinition> _commanderItems = [];
     private readonly List<CardInstance> _cards = [];
-    private List<EnemySpawnSpec> _spawns = [new(EnemyId, 5, 2)];
+    private List<EnemySpawnSpec> _spawns = [new(EnemyId, 5, 2, StartingTier: PromotionTiers.Base)];
     private EncounterTier _tier = EncounterTier.Skirmish;
     private int _actNumber = 1;
     private int _floorIndex;
