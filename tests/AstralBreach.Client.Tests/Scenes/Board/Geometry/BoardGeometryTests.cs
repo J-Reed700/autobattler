@@ -127,8 +127,8 @@ public sealed class BoardGeometryTests
         BattleBoardSnapshot colossal = BattleFactory.BoardFor(BattlefieldLayout.Colossal9x7);
         HexCoord bossHex = HexCoord.FromOffset(6, 3);
 
-        HexTileLook normal = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: false);
-        HexTileLook footprint = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: true);
+        HexTileLook normal = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: false, HexConsecration.None);
+        HexTileLook footprint = HexTileLook.For(colossal, bossHex, HexHighlightKind.None, hovered: false, breachIncoming: false, colossalOccupied: true, HexConsecration.None);
 
         Assert.Equal(BoardPalette.EnemyZoneBase, normal.BaseColor);
         Assert.Equal(BoardPalette.ColossalFootprintBase, footprint.BaseColor);

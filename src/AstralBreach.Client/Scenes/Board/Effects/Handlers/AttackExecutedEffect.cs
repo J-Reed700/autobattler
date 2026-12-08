@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Scenes.Board.Effects.Handlers;
 
 /// <summary>
 /// An attack: a slash beside an adjacent target, or a shot across the board as a beam or a bolt, colored by the
-/// attacker's weapon or gold on a critical hit.
+/// attacker's weapon, the player commander's equipped cosmetics, or gold on a critical hit.
 /// </summary>
 internal sealed class AttackExecutedEffect : BoardEventEffect<AttackExecutedEvent>
 {
@@ -22,9 +22,11 @@ internal sealed class AttackExecutedEffect : BoardEventEffect<AttackExecutedEven
         }
 
         WeaponVfxProfile profile = WeaponVfxProfiles.For(attacker.Snapshot);
-        HexCoord fromHex = attacker.Snapshot.Position;
-        Color attackColor = ev.IsCritical ? AstralPalette.Gold : profile.PrimaryColor;
+        CommanderVfxAccent? accent = batch.CommanderAccentFor(ev.AttackerId);
+        Color attackColor = ev.IsCritical ? AstralPalette.Gold : (accent?.Primary ?? profile.PrimaryColor);
+        Color burstColor = accent?.Secondary ?? profile.PrimaryColor;
 
+        HexCoord fromHex = attacker.Snapshot.Position;
         if (fromHex.DistanceTo(target.Hex) <= 1)
         {
             cues.Add(new MeleeAttackCue(ev.AttackerId, target.Position, ev.IsCritical));
@@ -33,22 +35,34 @@ internal sealed class AttackExecutedEffect : BoardEventEffect<AttackExecutedEven
         }
 
         cues.Add(new RangedRecoilCue(ev.AttackerId, target.Position));
-        ShowShot(Above(attacker.Position, 0.78f), Above(target.Position, 0.75f), profile, attackColor, ev.IsCritical, cues);
+        ShowShot(
+            Above(attacker.Position, 0.78f),
+            Above(target.Position, 0.75f),
+            profile.UsesDirectionalBolt,
+            new CommanderVfxAccent(attackColor, burstColor),
+            ev.IsCritical,
+            cues);
     }
 
-    private static void ShowShot(Vector3 from, Vector3 to, WeaponVfxProfile profile, Color color, bool isCritical, ICollection<IBoardCue> cues)
+    private static void ShowShot(
+        Vector3 from,
+        Vector3 to,
+        bool usesDirectionalBolt,
+        CommanderVfxAccent colors,
+        bool isCritical,
+        ICollection<IBoardCue> cues)
     {
         Vector3 delta = to - from;
         Vector3 dir = delta.LengthSquared() > 1e-5f ? delta.Normalized() : Vector3.Right;
-        cues.Add(new ImpactBurstCue(from + (dir * 0.35f), profile.PrimaryColor, ImpactBurstStyle.Starburst, 0.72f, 0.13f));
+        cues.Add(new ImpactBurstCue(from + (dir * 0.35f), colors.Secondary, ImpactBurstStyle.Starburst, 0.72f, 0.13f));
 
-        if (profile.UsesDirectionalBolt)
+        if (usesDirectionalBolt)
         {
-            cues.Add(new BoltCue(from, to, color, 0.12f, BoltCue.DefaultLength, BoltCue.DefaultWidth));
+            cues.Add(new BoltCue(from, to, colors.Primary, 0.12f, BoltCue.DefaultLength, BoltCue.DefaultWidth));
         }
         else
         {
-            cues.Add(new BeamCue(from, to, color, isCritical ? 0.44f : 0.28f, isCritical ? 0.22f : 0.16f));
+            cues.Add(new BeamCue(from, to, colors.Primary, isCritical ? 0.44f : 0.28f, isCritical ? 0.22f : 0.16f));
         }
     }
 }

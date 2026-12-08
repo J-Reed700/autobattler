@@ -113,7 +113,7 @@ internal sealed class ChartView
         _folio.SetChartState(chart.ActNumber, chart.Map, chart.Floors.Current, chart.Floors.Reachable, chart.SeedHash);
         _sketch.SetBounds(StarChartLayoutSolver.GetFolioRect(size));
         _lanes.SetGraph(chart.ActNumber, chart.Floors.Current, _nodes, chart.Edges, _positions);
-        _pin.UpdatePin(chart.Pin.Commander, PinAnchor(chart.Pin, size));
+        _pin.UpdatePin(chart.Pin.Commander, PinAnchor(chart.Pin, size), chart.Pin.Cosmetics);
     }
 
     private Vector2 PinAnchor(ChartPin pin, Vector2 size) =>

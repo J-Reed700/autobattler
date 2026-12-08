@@ -4,7 +4,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Run.Picking;
 
 /// <summary>
-/// Draws one item from a pool, weighted by rarity. A draw that doesn't favor high rarity, which only act 1 has, keeps
+/// Draws one item from a pool, weighted by rarity. A draw that doesn't favor high rarity keeps
 /// to common and rare items while the pool has any, so mythic gear stays out of the earliest drops.
 /// </summary>
 internal static class ItemPicker

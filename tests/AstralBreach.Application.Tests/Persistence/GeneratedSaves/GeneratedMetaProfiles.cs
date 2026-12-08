@@ -21,27 +21,28 @@ internal static class GeneratedMetaProfiles
         return
         [
             ("empty", MetaProfile.Empty),
-            ("oneRun", MetaProfile.Empty.RecordRun(HistoryEntry(0, commanders))),
+            ("oneRun", MetaProfile.Empty.RecordRun(HistoryEntry(0, commanders), catalog)),
             ("firstFightLoss", MetaProfile.Empty.RecordRun(
                 RunHistoryEntry.Create(
                     HistoryEntry(0, commanders).Identity,
                     new RunOutcome(Victory: false, ActReached: 1, BattlesWon: 0, ElitesDefeated: 0, FloorsCleared: 0),
                     HistoryEntry(0, commanders).Performance with { RemainingHp = 0 },
                     HistoryEntry(0, commanders).Build,
-                    HistoryEntry(0, commanders).CompletedAtUtc))),
+                    HistoryEntry(0, commanders).CompletedAtUtc),
+                catalog)),
             ("shallowerVictory", MetaProfile.Empty
-                .RecordRun(AtBreachDepth(HistoryEntry(0, commanders), 4))
-                .RecordRun(AtBreachDepth(HistoryEntry(commanders.Length, commanders), 2))),
-            ("fullHistory", Equip(Unlock(FullHistory(commanders), catalog), commanders, catalog))
+                .RecordRun(AtBreachDepth(HistoryEntry(0, commanders), 4), catalog)
+                .RecordRun(AtBreachDepth(HistoryEntry(commanders.Length, commanders), 2), catalog)),
+            ("fullHistory", Equip(Unlock(FullHistory(commanders, catalog), catalog), commanders, catalog))
         ];
     }
 
-    private static MetaProfile FullHistory(CommanderDefinition[] commanders)
+    private static MetaProfile FullHistory(CommanderDefinition[] commanders, JsonContentCatalog catalog)
     {
         MetaProfile profile = MetaProfile.Empty;
         for (int i = 0; i <= MetaProfile.MaxRecentRuns; i++)
         {
-            profile = profile.RecordRun(HistoryEntry(i, commanders));
+            profile = profile.RecordRun(HistoryEntry(i, commanders), catalog);
         }
 
         return profile;

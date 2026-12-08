@@ -852,7 +852,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_solar_corona"
+      run.pendingReward.cosmeticReward="cos_aura_stasis_facets"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_executioners_edge"
       run.pendingReward.relicClaimed=false
@@ -1050,7 +1050,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_solar_corona"
+      run.pendingReward.cosmeticReward="cos_aura_stasis_facets"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_bulwark_exoskeleton"
       run.pendingReward.relicClaimed=false
@@ -1155,7 +1155,7 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
+      run.pendingActTransition.cosmeticReward="cos_frame_chrono_jade"
       run.pendingActTransition.hpRestored=24
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -1764,7 +1764,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_mantle_hardlight_pinions"
+      run.pendingReward.cosmeticReward="cos_frame_chrono_jade"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_dual_phase_prism"
       run.pendingReward.relicClaimed=false
@@ -1889,7 +1889,7 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_mantle_starforged_pauldrons"
+      run.pendingActTransition.cosmeticReward="cos_frame_chrono_jade"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -2374,7 +2374,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_crown_scrapyard_halo"
+      run.pendingReward.cosmeticReward="cos_frame_hazard_crimson"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_stasis_emitter"
       run.pendingReward.relicClaimed=false
@@ -2520,7 +2520,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_crown_void_glass_diadem"
+      run.pendingReward.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_stasis_emitter"
       run.pendingReward.relicClaimed=false
@@ -2587,7 +2587,7 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
+      run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
       run.pendingActTransition.hpRestored=13
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -2999,7 +2999,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_crown_scrapyard_halo"
+      run.pendingReward.cosmeticReward="cos_frame_hazard_crimson"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_stasis_emitter"
       run.pendingReward.relicClaimed=false
@@ -3215,7 +3215,7 @@
       run.maxHp=86
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
+      run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -3750,7 +3750,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_solar_corona"
+      run.pendingReward.cosmeticReward="cos_mantle_hardlight_pinions"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_chrono_greaves"
       run.pendingReward.relicClaimed=false
@@ -3823,7 +3823,7 @@
       run.maxHp=80
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
+      run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -4008,7 +4008,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[1,1,1]
-      run.pendingReward.cosmeticReward="cos_frame_slag_gold"
+      run.pendingReward.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_apex_warhead"
       run.pendingReward.relicClaimed=false
@@ -4255,7 +4255,7 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
-      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
+      run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=3
@@ -4665,7 +4665,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,2,1]
       run.pendingReward.cardUpgradeLevels=[0,1,0]
-      run.pendingReward.cosmeticReward="cos_mantle_starforged_pauldrons"
+      run.pendingReward.cosmeticReward="cos_mantle_hardlight_pinions"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_omni_stabilizer"
       run.pendingReward.relicClaimed=false
@@ -4822,7 +4822,7 @@
       run.maxHp=100
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
-      run.pendingActTransition.cosmeticReward="cos_aura_solar_corona"
+      run.pendingActTransition.cosmeticReward="cos_aura_stasis_facets"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=4
@@ -4846,7 +4846,7 @@
       ~end.salvage=1368
       ~end.stash=
       ~end.won=17 elites 4
-      ~victoryCosmetic=cos_aura_solar_corona
+      ~victoryCosmetic=cos_aura_stasis_facets
 0290 travel 41 -> WrongPhase
 0291 complete battle -> NoActiveBattle
 0292 claim card card_abyssal_bloom -> NoPendingReward
@@ -8121,7 +8121,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_mantle_abyssal_spines"
+      run.pendingReward.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_dual_phase_prism"
       run.pendingReward.relicClaimed=false
@@ -8373,7 +8373,7 @@
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_frame_hazard_crimson"
+      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -9108,7 +9108,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_frame_prismatic_prism"
+      run.pendingReward.cosmeticReward="cos_crown_void_glass_diadem"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_blight_reactor"
       run.pendingReward.relicClaimed=false
@@ -9289,7 +9289,7 @@
       run.maxHp=88
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_aura_spore_orbit"
+      run.pendingActTransition.cosmeticReward="cos_crown_anvil_sparks"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -9595,7 +9595,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_frame_chrono_jade"
+      run.pendingReward.cosmeticReward="cos_aura_hex_shards"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_apex_warhead"
       run.pendingReward.relicClaimed=false
@@ -9684,7 +9684,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_frame_eclipse_silver"
+      run.pendingReward.cosmeticReward="cos_mantle_abyssal_spines"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_omni_stabilizer"
       run.pendingReward.relicClaimed=false
@@ -9877,7 +9877,7 @@
       run.maxHp=82
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
-      run.pendingActTransition.cosmeticReward="cos_crown_singularity_ring"
+      run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
@@ -10185,7 +10185,7 @@
       run.pendingReward.cardClaimed=false
       run.pendingReward.cardStartingTiers=[1,1,1]
       run.pendingReward.cardUpgradeLevels=[0,0,0]
-      run.pendingReward.cosmeticReward="cos_aura_plasma_cinders"
+      run.pendingReward.cosmeticReward="cos_mantle_pendulum_blades"
       run.pendingReward.itemClaimed=false
       run.pendingReward.itemReward="item_omni_stabilizer"
       run.pendingReward.relicClaimed=false
@@ -10525,7 +10525,7 @@
       run.maxHp=92
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
-      run.pendingActTransition.cosmeticReward="cos_crown_void_glass_diadem"
+      run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
       run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=3

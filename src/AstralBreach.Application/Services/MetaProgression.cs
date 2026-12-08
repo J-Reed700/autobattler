@@ -64,7 +64,7 @@ public sealed class MetaProgression
         {
             ArgumentNullException.ThrowIfNull(run);
             RunHistoryEntry entry = ToEntry(run);
-            profile = profile.RecordRun(entry);
+            profile = profile.RecordRun(entry, catalog);
         }
 
         MetaProfile validated = MetaProfile.Restore(
@@ -87,11 +87,10 @@ public sealed class MetaProgression
     }
 
     /// <summary>
-    /// Adds the cosmetic the run's last won fight dropped to the player's collection: the one place the game unlocks a
-    /// cosmetic. Completing the battle collects it (<see cref="BattleCompleter"/>), and so does continuing the saved run
-    /// (<see cref="SavedRunResumer"/>), because the run is saved before the profile; the final victory leaves no saved
-    /// run, so only its completion collects its drop. A drop the player owns already, or a run showing none, changes and
-    /// saves nothing.
+    /// Adds the cosmetic the run's last won fight dropped to the player's collection. Completing the battle collects it
+    /// (<see cref="BattleCompleter"/>), and so does continuing the saved run (<see cref="SavedRunResumer"/>), because the
+    /// run is saved before the profile; the final victory leaves no saved run, so only its completion collects its drop.
+    /// A drop the player owns already, or a run showing none, changes and saves nothing.
     /// </summary>
     internal void CollectDrop(RunSession run)
     {
@@ -103,10 +102,16 @@ public sealed class MetaProgression
     }
 
     /// <summary>
-    /// Adds the cosmetic to the player's collection; a cosmetic they own already changes nothing. The game unlocks
-    /// cosmetics only through <see cref="CollectDrop"/>.
+    /// Adds the cosmetic to the player's collection; a cosmetic they own already changes nothing.
     /// </summary>
     internal void UnlockCosmetic(CosmeticDefId cosmeticId) => Apply(_profile.UnlockCosmetic(cosmeticId));
+
+    /// <summary>
+    /// Returns the prestige-mastery cosmetics that recording run <paramref name="runId"/> unlocked, in the order they were
+    /// unlocked; empty when it unlocked none.
+    /// </summary>
+    /// <exception cref="KeyNotFoundException"><paramref name="runId"/> is not currently recorded in this profile.</exception>
+    public IReadOnlyList<CosmeticDefId> MasteryUnlocksOf(RunId runId) => _profile.GetRecordedRun(runId).MasteryUnlocks.CosmeticIds;
 
     /// <summary>
     /// Dresses the commander in the cosmetic, in the slot the catalog says it is made for. Putting on what the commander
@@ -122,15 +127,15 @@ public sealed class MetaProgression
         Apply(_profile.ClearCosmetic(commanderId, slot));
 
     /// <summary>
-    /// Adds the session's run, finished at <paramref name="completedAtUtc"/>, to the player's history and records.
-    /// Recording the same run again changes nothing. The cosmetic a victory awards is already the player's: like every
-    /// fight's drop, it was collected when its battle completed (<see cref="CollectDrop"/>).
+    /// Adds the session's run, finished at <paramref name="completedAtUtc"/>, to the player's history, records, and
+    /// prestige-mastery cosmetic unlocks, which <see cref="MasteryUnlocksOf"/> then reports. Recording the same run again
+    /// changes nothing.
     /// </summary>
     /// <exception cref="ArgumentException">The run has not ended in victory or defeat.</exception>
     public void RecordFinishedRun(RunSession session, DateTimeOffset completedAtUtc)
     {
         ArgumentNullException.ThrowIfNull(session);
-        Apply(_profile.RecordRun(session.ToHistoryEntry(completedAtUtc)));
+        Apply(_profile.RecordRun(session.ToHistoryEntry(completedAtUtc), _catalog));
     }
 
     private void Apply(MetaProfile updated)

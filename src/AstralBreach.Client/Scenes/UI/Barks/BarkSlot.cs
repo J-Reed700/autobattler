@@ -13,8 +13,7 @@ internal sealed class BarkSlot
     private readonly Control _anchorRoot;
     private readonly PanelContainer _panel;
     private readonly ColorRect _accentStrip;
-    private readonly PanelContainer _portraitFrame;
-    private readonly TextureRect _portraitRect;
+    private readonly CosmeticPortraitFrame _portrait;
     private readonly Label _speakerLabel;
     private readonly Label _barkLabel;
     private readonly bool _isRightAligned;
@@ -41,9 +40,7 @@ internal sealed class BarkSlot
         HBoxContainer row = BarkSlotNodes.Row(10);
         contentMargin.AddChild(row);
 
-        _portraitFrame = BarkSlotNodes.PortraitFrame();
-        _portraitRect = BarkSlotNodes.PortraitRect();
-        _portraitFrame.AddChild(_portraitRect);
+        _portrait = BarkSlotNodes.Portrait();
 
         VBoxContainer textCol = BarkSlotNodes.TextColumn();
         _speakerLabel = BarkSlotNodes.SpeakerLabel(isRightAligned);
@@ -51,16 +48,17 @@ internal sealed class BarkSlot
         _barkLabel = BarkSlotNodes.BarkLabel(isRightAligned);
         textCol.AddChild(_barkLabel);
 
-        BarkSlotNodes.AddEdgeOutermost(row, _portraitFrame, textCol, isRightAligned);
+        BarkSlotNodes.AddEdgeOutermost(row, _portrait, textCol, isRightAligned);
     }
 
     /// <summary>Shows <paramref name="cue"/> after <paramref name="delaySeconds"/>, in place of any bark showing.</summary>
     public void Show(BarkCue cue, float delaySeconds)
     {
-        _portraitRect.Texture = _art.GetUnitPortrait(cue.PortraitId);
+        _portrait.SetPortrait(_art.GetUnitPortrait(cue.PortraitId));
+        _portrait.SetDefaultBorder(BarkPalette.PortraitBorder(cue.Accent));
+        _portrait.ApplyCosmetics(cue.Cosmetics);
 
         _panel.AddThemeStyleboxOverride("panel", PanelStyle(cue.Accent));
-        _portraitFrame.AddThemeStyleboxOverride("panel", PortraitFrameStyle(cue.Accent));
 
         _accentStrip.Color = cue.Accent;
         _speakerLabel.Text = cue.Speaker;
@@ -126,15 +124,5 @@ internal sealed class BarkSlot
         panelStyle.ContentMarginTop = 0.0f;
         panelStyle.ContentMarginBottom = 0.0f;
         return panelStyle;
-    }
-
-    private static StyleBoxFlat PortraitFrameStyle(Color accent)
-    {
-        StyleBoxFlat frameStyle = AstralUiKit.MakeInsetTrayStyle(BarkPalette.PortraitBorder(accent), cornerRadius: 2);
-        frameStyle.ContentMarginLeft = 1.0f;
-        frameStyle.ContentMarginRight = 1.0f;
-        frameStyle.ContentMarginTop = 1.0f;
-        frameStyle.ContentMarginBottom = 1.0f;
-        return frameStyle;
     }
 }

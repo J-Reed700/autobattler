@@ -14,14 +14,11 @@ internal static class VaultCache
     private const int BaseSalvageOffer = 75;
     private const int SalvageOfferRisePerAct = 30;
 
-    /// <summary>From this act on, the vault leans to rare relics and mythic items.</summary>
-    private const int RarerFindsFromAct = 2;
-
     public static (RunState State, RunRoom Room) Open(RunState state, RunContent content)
     {
         (RunState stepped, DeterministicRng rng) = state.Step(VaultSalt);
         int actNumber = stepped.ActNumber;
-        bool rarer = actNumber >= RarerFindsFromAct;
+        bool rarer = RarerDrops.LeanIn(actNumber);
         ItemDefId? item = content.ItemPool.IsEmpty
             ? null
             : ItemPicker.PickWeighted(content.ItemPool, rng, new ItemDraw(rarer ? DropLean.Mythic : DropLean.Rare, actNumber)).Id;

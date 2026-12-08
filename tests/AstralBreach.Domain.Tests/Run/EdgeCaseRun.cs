@@ -62,10 +62,22 @@ internal static class EdgeCaseRun
         new(new CardDefId(id), id, "Order", FactionTag: factionTag, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: rarity);
 
     /// <summary>An act map whose first room is <paramref name="firstRoom"/> and whose second is the boss.</summary>
-    public static ActMap MapOf(int actNumber, MapNodeType firstRoom)
+    public static ActMap MapOf(int actNumber, MapNodeType firstRoom) => MapOf(actNumber, firstRoom, SectorModifier.None);
+
+    /// <summary>
+    /// An act map whose first room is <paramref name="firstRoom"/>, in <paramref name="modifier"/>, and whose second is
+    /// the boss. A map of the boss alone is built by <c>TestMaps.Linear</c>.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="firstRoom"/> is a boss.</exception>
+    public static ActMap MapOf(int actNumber, MapNodeType firstRoom, SectorModifier modifier)
     {
+        if (firstRoom == MapNodeType.Boss)
+        {
+            throw new ArgumentOutOfRangeException(nameof(firstRoom), firstRoom, "A map of the boss alone is built by TestMaps.Linear.");
+        }
+
         EncounterDefId? encounter = firstRoom is MapNodeType.Skirmish or MapNodeType.Elite ? new EncounterDefId("enc_first") : null;
-        var first = new MapNode(FirstRoomId, new MapNodePlacement(0, 0), firstRoom, encounter, null, [BossRoomId]);
+        var first = new MapNode(FirstRoomId, new MapNodePlacement(0, 0), firstRoom, encounter, null, [BossRoomId], Modifier: modifier);
         var boss = new MapNode(BossRoomId, new MapNodePlacement(1, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
         return new ActMap(actNumber, 2, 1, [first, boss], boss.Id);
     }

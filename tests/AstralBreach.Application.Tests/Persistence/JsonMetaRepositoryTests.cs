@@ -37,7 +37,7 @@ public sealed class JsonMetaRepositoryTests : IDisposable
         string path = _directory.PathFor(MetaFileName);
         var cosmetic = new CosmeticDefId("cos_crown_scrapyard_halo");
         MetaProfile profile = MetaProfile.Empty
-            .RecordRun(SampleRun())
+            .RecordRun(SampleRun(), Catalog)
             .UnlockCosmetic(cosmetic)
             .EquipCosmetic(Vaelis, Catalog.GetCosmetic(cosmetic));
 
@@ -53,7 +53,9 @@ public sealed class JsonMetaRepositoryTests : IDisposable
         Assert.Equal(profile.RecentRuns, reloaded.RecentRuns);
         Assert.Equal(profile.HighestDepthByCommander, reloaded.HighestDepthByCommander);
         Assert.Equal(profile.Career, reloaded.Career);
-        Assert.Equal([cosmetic], reloaded.UnlockedCosmeticIds);
+        Assert.Equal(profile.UnlockedCosmeticIds, reloaded.UnlockedCosmeticIds);
+        Assert.Contains(cosmetic, reloaded.UnlockedCosmeticIds);
+        Assert.NotEmpty(reloaded.RecentRuns[0].MasteryUnlocks.CosmeticIds);
         Assert.Equal(cosmetic, reloaded.GetEquippedCosmetics(Vaelis)[CosmeticSlot.Crown]);
     }
 
@@ -71,7 +73,7 @@ public sealed class JsonMetaRepositoryTests : IDisposable
             Lines: [new RunScoreLine(RunScoreLineKind.VictoryClear, 1, 3100)],
             Feats: [new RunScoreFeat(RunScoreFeatKind.UnbrokenHull, 250)]);
         RunHistoryEntry legacyRun = sample with { Score = legacyScore };
-        MetaProfile legacyProfile = MetaProfile.Empty.RecordRun(legacyRun);
+        MetaProfile legacyProfile = MetaProfile.Empty.RecordRun(legacyRun, Catalog);
 
         new JsonMetaRepository(path).Save(legacyProfile);
         SaveLoadResult<MetaProfile> reloaded = new JsonMetaRepository(path).Load(Catalog);
@@ -91,13 +93,14 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     [Theory]
     [InlineData("""{ "schemaVersion": 999, "profile": {} }""", SaveLoadStatus.Incompatible)]
     [InlineData("""{ "schemaVersion": 2, "profile": {} }""", SaveLoadStatus.Incompatible)]
+    [InlineData("""{ "schemaVersion": 3, "profile": {} }""", SaveLoadStatus.Incompatible)]
     [InlineData("""{ "HighestBreachDepthCleared": 4, "TotalRuns": 9 }""", SaveLoadStatus.Incompatible)]
     [InlineData("""{ "unrelated": true }""", SaveLoadStatus.Incompatible)]
     [InlineData("{ not json", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 3, "profile": { "totalRuns": 3 } }""", SaveLoadStatus.Corrupt)]
-    [InlineData($$"""{ "schemaVersion": 3, "profile": { "commanderRecords": {}, "modeRecords": {}, "streaks": { "current": 0, "best": 0 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
-    [InlineData($$"""{ "schemaVersion": 3, "profile": { "commanderRecords": {}, "modeRecords": {}, "streaks": { "current": -1, "best": 0 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
-    [InlineData($$"""{ "schemaVersion": 3, "profile": { "commanderRecords": { "": { "runs": 1, "victories": 1, "clearedDepths": [0], "bestScore": 100, "bestGrade": "d", "totalBattlesWon": 1, "totalElitesDefeated": 0 } }, "modeRecords": {}, "streaks": { "current": 1, "best": 1 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 4, "profile": { "totalRuns": 3 } }""", SaveLoadStatus.Corrupt)]
+    [InlineData($$"""{ "schemaVersion": 4, "profile": { "commanderRecords": {}, "modeRecords": {}, "streaks": { "current": 0, "best": 0 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData($$"""{ "schemaVersion": 4, "profile": { "commanderRecords": {}, "modeRecords": {}, "streaks": { "current": -1, "best": 0 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData($$"""{ "schemaVersion": 4, "profile": { "commanderRecords": { "": { "runs": 1, "victories": 1, "clearedDepths": [0], "bestScore": 100, "bestGrade": "d", "totalBattlesWon": 1, "totalElitesDefeated": 0 } }, "modeRecords": {}, "streaks": { "current": 1, "best": 1 }, "careerRecords": {{EmptyCareerRecordsJson}}, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
     public void UnusableFileIsReportedAndSetAsideUntouched(string json, SaveLoadStatus expected)
     {
         string path = _directory.PathFor(MetaFileName);
@@ -124,7 +127,7 @@ public sealed class JsonMetaRepositoryTests : IDisposable
         var repository = new JsonMetaRepository(path, new FixedClock(SetAsideAt));
         Assert.Equal(SaveLoadStatus.Corrupt, repository.Load(Catalog).Status);
 
-        repository.Save(MetaProfile.Empty.RecordRun(SampleRun()));
+        repository.Save(MetaProfile.Empty.RecordRun(SampleRun(), Catalog));
 
         Assert.Equal(1, repository.Load(Catalog).Value?.TotalRuns);
         Assert.Equal("{ damaged", File.ReadAllText(path + SetAsideSuffix));

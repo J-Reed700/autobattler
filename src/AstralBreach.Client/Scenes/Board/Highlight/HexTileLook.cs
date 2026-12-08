@@ -6,9 +6,9 @@ using Godot;
 namespace AstralBreach.Client.Scenes.Board.Highlight;
 
 /// <summary>
-/// How one hex slab looks: its starting zone's face and edge colors (or colossal footprint tint when a multi-hex boss
-/// stands on it), and how strongly the selection's highlight, the pointer and an incoming breach light it. The hex tile
-/// shader takes these as they are.
+/// How one hex slab looks: its starting zone's face and edge colors (or the colossal footprint's tint where a multi-hex
+/// boss stands), how strongly the selection's highlight, the pointer and an incoming breach light it, and any commander
+/// cosmetic consecration glow. The hex tile shader takes these as they are.
 /// </summary>
 internal readonly record struct HexTileLook(
     Color BaseColor,
@@ -16,7 +16,8 @@ internal readonly record struct HexTileLook(
     Color HighlightColor,
     float HighlightStrength,
     float HoverStrength,
-    float BreachStrength)
+    float BreachStrength,
+    HexConsecration Consecration)
 {
     private const float LitHighlightStrength = 0.88f;
 
@@ -29,7 +30,8 @@ internal readonly record struct HexTileLook(
         HexHighlightKind highlight,
         bool hovered,
         bool breachIncoming,
-        bool colossalOccupied)
+        bool colossalOccupied,
+        HexConsecration consecration)
     {
         ArgumentNullException.ThrowIfNull(board);
         (Color baseColor, Color edgeColor) = colossalOccupied
@@ -42,7 +44,8 @@ internal readonly record struct HexTileLook(
             lit ? HexHighlightColors.For(highlight).Slab : UnlitHighlight,
             lit ? LitHighlightStrength : 0.0f,
             hovered ? 1.0f : 0.0f,
-            breachIncoming ? 1.0f : 0.0f);
+            breachIncoming ? 1.0f : 0.0f,
+            consecration);
     }
 
     private static (Color BaseColor, Color EdgeColor) ZoneColors(BattleBoardSnapshot board, HexCoord hex)

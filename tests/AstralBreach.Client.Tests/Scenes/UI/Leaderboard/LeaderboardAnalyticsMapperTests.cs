@@ -107,4 +107,30 @@ public sealed class LeaderboardAnalyticsMapperTests
         ScoreGradeBandFigure topBand = RuleFigures.Current.Score.GradeBands[0];
         Assert.Contains(RunScoreText.FormatScore(topBand.MinScore), gradeItems[0].Points, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void CommanderCardsCarryEquippedCosmeticsAndTrophyPip()
+    {
+        MetaSnapshot meta = LeaderboardFilterEngineTests.SampleMeta();
+        var vaelis = new CommanderDefId("vaelis");
+        var crown = new CosmeticDefId("cos_crown_scrapyard_halo");
+        var cosmetics = new HeroCosmeticsSnapshot(
+            new HashSet<CosmeticDefId> { crown },
+            new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>
+            {
+                [vaelis] = new Dictionary<CosmeticSlot, CosmeticDefId> { [CosmeticSlot.Crown] = crown }
+            },
+            new Dictionary<CommanderDefId, ActiveCosmeticSetSnapshot>());
+
+        IReadOnlyList<LeaderboardCommanderCardModel> cards =
+            LeaderboardAnalyticsMapper.Commanders(meta.CommanderStandings, ShippedContent.Catalog, cosmetics);
+        LeaderboardCommanderCardModel vaelisCard = cards.Single(c => c.CommanderId == vaelis);
+
+        Assert.NotNull(vailisCosmetics(vaelisCard).Crown);
+        Assert.Equal(crown, vailisCosmetics(vaelisCard).Crown!.Id);
+        Assert.Contains("1/4 WORN", vaelisCard.Cosmetics.TrophyPip, StringComparison.Ordinal);
+        Assert.Contains($"1/{ShippedContent.Catalog.Cosmetics.Count} TROPHIES", vaelisCard.Cosmetics.TrophyPip, StringComparison.Ordinal);
+
+        static CommanderCosmeticLook vailisCosmetics(LeaderboardCommanderCardModel c) => c.Cosmetics.Look;
+    }
 }

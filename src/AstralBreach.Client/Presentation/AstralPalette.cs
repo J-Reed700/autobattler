@@ -76,6 +76,21 @@ public static class AstralPalette
     public static readonly Color ArmamentArmor = new(0.42f, 0.74f, 0.86f, 1.0f);       // Armament: Armor
     public static readonly Color ArmamentAura = new(0.74f, 0.52f, 0.96f, 1.0f);        // Armament: Aura
 
+    /// <summary>The void behind the wardrobe's turntable.</summary>
+    public static readonly Color WardrobeStageBackdrop = new(0.040f, 0.046f, 0.064f, 1.0f);
+
+    /// <summary>The cool ambient light on the wardrobe's turntable.</summary>
+    public static readonly Color WardrobeStageAmbient = new(0.58f, 0.65f, 0.80f, 1.0f);
+
+    /// <summary>The metal plinth the wardrobe's commander stands on.</summary>
+    public static readonly Color WardrobeStagePlinth = new(0.08f, 0.09f, 0.13f, 1.0f);
+
+    /// <summary>The red chevron that marks the commander's place on the star chart.</summary>
+    public static readonly Color StarChartPinMarker = new(0.66f, 0.14f, 0.12f, 1.0f);
+
+    /// <summary>The parchment glow around the star chart's commander marker, which keeps it legible over the chart's inks.</summary>
+    public static readonly Color StarChartPinHalo = new(0.95f, 0.89f, 0.74f, 0.90f);
+
     /// <summary>The scrim every modal lays over the screen behind it.</summary>
     public static readonly Color ModalScrim = new(0.015f, 0.018f, 0.028f, 0.82f);
 

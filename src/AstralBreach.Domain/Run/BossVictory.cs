@@ -24,8 +24,12 @@ internal static class BossVictory
         RunState paid = state.Earning(salvage) with { Offers = state.Offers.WithPityReset() };
         (RunState stepped, DeterministicRng rng) = paid.Step(TransitionSalt);
         bool mythicAct = RunActs.IsMythicBreach(actNumber);
-        bool preferMythic = RunActs.CanWinIn(actNumber);
-        CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(content.CosmeticPool, ownedCosmeticIds, rng, preferMythic, isBoss: true);
+        CosmeticDefId? cosmetic = CosmeticDropPicker.Pick(
+            content.CosmeticPool,
+            ownedCosmeticIds,
+            rng,
+            CosmeticDropSource.ActBoss,
+            CosmeticDropLeans.For(CosmeticDropSource.ActBoss, actNumber));
         return mythicAct
             ? stepped.In(new VictoryRoom(cosmetic))
             : TowardsNextAct(stepped, content, rng, salvage, cosmetic);

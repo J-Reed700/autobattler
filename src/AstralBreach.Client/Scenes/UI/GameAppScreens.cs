@@ -61,6 +61,7 @@ internal sealed class GameAppScreens
     public void RefreshMeta(MetaSnapshot meta, IContentCatalog catalog, Action redrawOpenDeck)
     {
         Title.RefreshMeta(meta);
+        ActMap.RefreshHeroCosmetics(meta.Cosmetics);
         Battle.RefreshHeroCosmetics(meta.Cosmetics);
         ActTransition.RefreshHeroCosmetics(meta.Cosmetics);
         RunEnd.RefreshHeroCosmetics(meta.Cosmetics);

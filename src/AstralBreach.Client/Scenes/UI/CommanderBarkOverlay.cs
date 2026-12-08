@@ -31,6 +31,7 @@ public sealed partial class CommanderBarkOverlay : Control
 
     private BarkSlot _commanderSlot = null!;
     private BarkSlot _bossSlot = null!;
+    private CommanderCosmeticLook _commanderCosmetics = CommanderCosmeticLook.Empty;
     private float _commanderCooldownRemaining;
     private bool _built;
 
@@ -51,6 +52,13 @@ public sealed partial class CommanderBarkOverlay : Control
     public override void _Ready()
     {
         EnsureBuilt();
+    }
+
+    /// <summary>Sets the equipped cosmetics shown on the player Commander's bark portrait.</summary>
+    public void SetCommanderCosmetics(CommanderCosmeticLook cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _commanderCosmetics = cosmetics;
     }
 
     /// <summary>Hides both slots and lifts the commander's cooldown, for a new battle.</summary>
@@ -139,7 +147,7 @@ public sealed partial class CommanderBarkOverlay : Control
         string turns = BarkLineTurns.CommanderKey(commanderUnitDefId, trigger);
         _lineTurns.Draw(turns, lines, _rng);
         _commanderSlot.Show(
-            BarkCues.ForCommander(commanderUnitDefId, voice.Speaker, factionTag, _lineTurns.Drawn(turns, lines)),
+            BarkCues.ForCommander(commanderUnitDefId, voice.Speaker, factionTag, _lineTurns.Drawn(turns, lines), _commanderCosmetics),
             delaySeconds: 0.0f);
         _commanderCooldownRemaining = CommanderCooldownSeconds;
     }

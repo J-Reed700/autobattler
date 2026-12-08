@@ -10,13 +10,14 @@ namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 /// </summary>
 internal static class HudMapper
 {
-    /// <summary>What the header bar shows of <paramref name="run"/>.</summary>
-    public static HudModel Map(RunSnapshot run)
+    /// <summary>What the header bar shows of <paramref name="run"/> with <paramref name="cosmetics"/>.</summary>
+    public static HudModel Map(RunSnapshot run, CommanderCosmeticLook cosmetics)
     {
         ArgumentNullException.ThrowIfNull(run);
+        ArgumentNullException.ThrowIfNull(cosmetics);
         return new HudModel(
             Act(run.Progress),
-            Commander(run.Commander.Definition),
+            Commander(run.Commander.Definition, cosmetics),
             Telemetry(run),
             [.. run.Inventory.Relics.Select(RunTelemetryMapper.Relic)],
             new CommandButtonsModel(BattleModeText.TopBarReading(run.Settings.Mode), RunTelemetryMapper.Deck(run.Inventory)));
@@ -27,10 +28,11 @@ internal static class HudMapper
         StarChartTheme.GetActSubtitle(progress.ActNumber).ToUpperInvariant(),
         $"ACT {progress.ActNumber} / {progress.TotalActs} — {StarChartTheme.GetActTitle(progress.ActNumber)}");
 
-    private static CommanderBadgeModel Commander(CommanderDefinition commander) => new(
+    private static CommanderBadgeModel Commander(CommanderDefinition commander, CommanderCosmeticLook cosmetics) => new(
         commander.UnitDefId,
         commander.Name,
-        CommanderText.NameAndTitle(commander));
+        CommanderText.NameAndTitle(commander),
+        cosmetics);
 
     private static TelemetryModel Telemetry(RunSnapshot run) => new(
         HullSalvageMapper.For(run),

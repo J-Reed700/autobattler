@@ -45,28 +45,15 @@ internal static class LeaderboardChrome
         return row;
     }
 
-    public static PanelContainer AddPortrait(ArtLibrary art, Control parent, UnitDefId unitId, float size)
+    public static void AddPortrait(ArtLibrary art, Control parent, UnitDefId unitId, float size, CommanderCosmeticLook cosmetics)
     {
         ArgumentNullException.ThrowIfNull(art);
         ArgumentNullException.ThrowIfNull(parent);
-        var frame = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(size, size),
-            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        frame.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.HairlineStrong, 2));
-
-        var rect = new TextureRect
-        {
-            Texture = art.GetUnitPortrait(unitId),
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        frame.AddChild(rect);
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        var frame = new CosmeticPortraitFrame(size, AstralPalette.HairlineStrong, margin: 1.0f);
+        frame.SetPortrait(art.GetUnitPortrait(unitId));
+        frame.ApplyCosmetics(cosmetics);
         parent.AddChild(frame);
-        return frame;
     }
 
     public static void AddFillBar(Control parent, Color fillColor, float ratio, float width, float height = 7.0f)
