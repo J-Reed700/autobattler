@@ -20,10 +20,7 @@ internal sealed class RunPlayabilityChecks
         _catalog = catalog;
     }
 
-    /// <summary>
-    /// Each standard campaign act (1–3) has a skirmish, an elite and a boss; Act 4 (the Mythic Breach) requires an
-    /// elite and a boss.
-    /// </summary>
+    /// <summary>Every act has an encounter of each tier its map's layout requires (<see cref="ActMapSpec.RequiredEncounterTiers"/>).</summary>
     public void EveryActHasEveryTier()
     {
         string section = _log.Section(nameof(IContentCatalog.Encounters));
