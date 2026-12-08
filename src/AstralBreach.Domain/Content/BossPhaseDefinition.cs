@@ -10,7 +10,7 @@ namespace AstralBreach.Domain.Content;
 /// <param name="TargetingPriority">The targeting priority the boss adopts in this phase.</param>
 /// <param name="Transition">How waves, threat, and squad orders react on entering this phase.</param>
 /// <param name="TransitionEffects">One-shot effects executed when entering this phase.</param>
-/// <param name="PhaseAbility">Optional escalated active ability that replaces the boss's base ability while this phase is active.</param>
+/// <param name="PhaseAbility">The escalated active ability that replaces the boss's base ability while this phase is active, or null where the phase keeps the base ability.</param>
 public sealed record BossPhaseDefinition(
     string Name,
     double HpThresholdPercent,
@@ -18,7 +18,7 @@ public sealed record BossPhaseDefinition(
     TargetingPriority TargetingPriority,
     BossPhaseTransition Transition,
     IReadOnlyList<EffectStep> TransitionEffects,
-    AbilityDefinition? PhaseAbility = null)
+    AbilityDefinition? PhaseAbility)
 {
     /// <summary>Whether a living unit with <paramref name="currentHp"/> of <paramref name="maxHp"/> has crossed into this phase.</summary>
     public bool IsTriggeredAt(int currentHp, int maxHp) =>

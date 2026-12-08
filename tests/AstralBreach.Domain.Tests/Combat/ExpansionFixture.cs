@@ -19,7 +19,8 @@ internal sealed class ExpansionFixture
             Encounter = encounter ?? new EncounterDefinition(
             new EncounterDefId("enc_expansion_test"),
             "Expansion Test",
-            [new EnemySpawnSpec(EnemyDummyDefId, 6, 3)]),
+            [new EnemySpawnSpec(EnemyDummyDefId, 6, 3)],
+            BattlefieldLayout.Standard7x6),
             Cards = cards,
             AugmentCatalog = CreateAugmentCatalog(),
             Seed = 20260707UL,

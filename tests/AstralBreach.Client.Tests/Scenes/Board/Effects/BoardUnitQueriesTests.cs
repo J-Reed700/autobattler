@@ -53,6 +53,25 @@ public sealed class BoardUnitQueriesTests
         Assert.Equal(BoardGeometry.Standard.FloorOf(fallback), _units.LocateOr(_unit.Id, fallback));
     }
 
+    [Fact]
+    public void AUnitJustRemovedFromTheColossalBoardIsOnItsHexBeneath()
+    {
+        var units = new FakeBoardUnits(ColossalBoard.Space);
+        Vector3 fell = ColossalBoard.Space.FloorOf(ColossalBoard.FarCorner);
+        units.Remove(_unit.Id, fell, isHighValue: false);
+
+        Assert.True(units.TryLocate(_unit.Id, out UnitLocation location));
+        Assert.Equal(new UnitLocation(fell, ColossalBoard.FarCorner), location);
+    }
+
+    [Fact]
+    public void AUnitTheColossalBoardDoesNotShowIsOnItsFloorOfTheFallback()
+    {
+        var units = new FakeBoardUnits(ColossalBoard.Space);
+
+        Assert.Equal(ColossalBoard.Space.FloorOf(ColossalBoard.FarCorner), units.LocateOr(_unit.Id, ColossalBoard.FarCorner));
+    }
+
     [Theory]
     [InlineData(true, true)]
     [InlineData(false, false)]

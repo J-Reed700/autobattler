@@ -27,7 +27,7 @@ public sealed class MultiHexAndBossMechanicsContentTests
         var encounterId = new EncounterDefId("zz_colossal_enc");
         catalog.Put(new EncounterDefinition(
             encounterId, "Colossal Sanctum", [new EnemySpawnSpec(colossalId, Col: 6, Row: 3, SpawnPulse: 1)],
-            EncounterTier.Boss, ActNumber: 1, DoctrineId: null, BoardLayout: BattlefieldLayout.Colossal9x7));
+            BattlefieldLayout.Colossal9x7, EncounterTier.Boss));
 
         CommanderDefinition cmd = catalog.Commanders.Values.First();
         var setup = new BattleSetupConfig(
@@ -104,19 +104,19 @@ public sealed class MultiHexAndBossMechanicsContentTests
 
         catalog.Put(new EncounterDefinition(
             new EncounterDefId("zz_oob_colossal"), "OOB Boss", [new EnemySpawnSpec(colossalId, Col: 8, Row: 3)],
-            EncounterTier.Boss, ActNumber: 1, DoctrineId: null, BoardLayout: BattlefieldLayout.Colossal9x7));
+            BattlefieldLayout.Colossal9x7, EncounterTier.Boss));
 
         (int overlapCol, int overlapRow) = HexCoord.FromOffset(6, 3).Add(new(1, -1)).ToOffset();
         catalog.Put(new EncounterDefinition(
             new EncounterDefId("zz_overlap_colossal"), "Overlap Boss",
             [new EnemySpawnSpec(colossalId, Col: 6, Row: 3), new EnemySpawnSpec(trooperId, overlapCol, overlapRow)],
-            EncounterTier.Boss, ActNumber: 1, DoctrineId: null, BoardLayout: BattlefieldLayout.Colossal9x7));
+            BattlefieldLayout.Colossal9x7, EncounterTier.Boss));
 
         catalog.Put(new TriggerDefinition(
             new AugmentDefId("zz_bad_countdown"), "Bad Countdown", "Invalid countdown.",
             new TriggerReaction(
                 DomainEventKinds.For<PulseStartedEvent>(), TriggerPriority.Innate, TriggerScope.Any,
-                [new GrantEnergyStep(1)], AfterActivations: 0),
+                [new GrantEnergyStep(1)], AfterActivations: 0, FireOnce: false),
             new TriggerAttachment(ArmamentSlot.Augment, default)));
 
         ContentValidationReport report = ContentValidator.CreateDefault().Validate(

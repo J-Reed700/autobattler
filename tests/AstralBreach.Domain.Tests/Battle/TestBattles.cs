@@ -31,10 +31,11 @@ internal static class TestBattles
             new EncounterDefId("enc_test"),
             "Test Encounter",
             [new EnemySpawnSpec(EnemyId, 5, 2)],
+            BattlefieldLayout.Standard7x6,
             tier);
 
         return new BattleAggregate(
-            new BattleServices(new BattlefieldGrid(), new DeckAggregate(deck, rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate(deck, rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
                 encounter,
                 new BattleSector(ActNumber: 1, FloorIndex: 0, breachDepth, SectorModifier.None),

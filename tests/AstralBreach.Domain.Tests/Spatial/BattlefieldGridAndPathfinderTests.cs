@@ -8,7 +8,7 @@ public sealed class BattlefieldGridAndPathfinderTests
     [Fact]
     public void StartingZonesEnforcePlayerCols0To2NeutralCol3EnemyCols4To6()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
 
         Assert.Equal(42, grid.AllHexes.Count);
 
@@ -61,7 +61,7 @@ public sealed class BattlefieldGridAndPathfinderTests
         private readonly UnitId _unitB = new(2);
         private readonly UnitId _unitC = new(3);
 
-        private readonly BattlefieldGrid _grid = new();
+        private readonly BattlefieldGrid _grid = new(BattlefieldLayout.Standard7x6);
         private readonly HexCoord _aStart = HexCoord.FromOffset(1, 2);
         private readonly HexCoord _bStart = HexCoord.FromOffset(4, 2);
         private readonly HexCoord _openHex = HexCoord.FromOffset(2, 2);
@@ -113,7 +113,7 @@ public sealed class BattlefieldGridAndPathfinderTests
     [Fact]
     public void PathfinderAlreadyInRangeReturnsNull()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var pathfinder = new AStarHexPathfinder();
 
         HexCoord start = HexCoord.FromOffset(2, 2);
@@ -126,7 +126,7 @@ public sealed class BattlefieldGridAndPathfinderTests
     [Fact]
     public void PathfinderAdvancesTowardTheGoalWhenEveryHexInRangeIsTaken()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var pathfinder = new AStarHexPathfinder();
         HexCoord start = HexCoord.FromOffset(1, 2);
         HexCoord goal = HexCoord.FromOffset(5, 2);
@@ -149,7 +149,7 @@ public sealed class BattlefieldGridAndPathfinderTests
     [Fact]
     public void PathfinderRoutesAroundBlockingFrontline()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var pathfinder = new AStarHexPathfinder();
 
         HexCoord start = HexCoord.FromOffset(1, 2);
@@ -188,7 +188,7 @@ public sealed class BattlefieldGridAndPathfinderTests
     [Fact]
     public void PathfinderDeterministicTieBreakingMatchesAcrossRepeatedRuns()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var pathfinder = new AStarHexPathfinder();
 
         // Place start and goal with symmetric open routes above and below a single center blocker.
@@ -216,7 +216,7 @@ public sealed class BattlefieldGridAndPathfinderTests
     [Fact]
     public void PathfinderCompletelyBoxedInReturnsNull()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var pathfinder = new AStarHexPathfinder();
 
         HexCoord start = HexCoord.FromOffset(2, 2);

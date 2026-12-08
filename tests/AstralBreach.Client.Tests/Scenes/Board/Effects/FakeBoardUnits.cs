@@ -7,8 +7,9 @@ using Godot;
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects;
 
 /// <summary>
-/// The units a test puts on the board: standing ones, on the floor of their hex unless placed elsewhere, with their head
-/// <see cref="HeadHeight"/> above it, and removed ones where they fell.
+/// The units a test puts on a board, the standard one unless the test names another: standing ones, on the floor of
+/// their hex unless placed elsewhere, with their head <see cref="HeadHeight"/> above it, and removed ones where they
+/// fell.
 /// </summary>
 internal sealed class FakeBoardUnits : IBoardUnits
 {
@@ -17,7 +18,17 @@ internal sealed class FakeBoardUnits : IBoardUnits
     private readonly Dictionary<UnitId, BoardUnit> _standees = [];
     private readonly Dictionary<UnitId, RemovedUnit> _removed = [];
 
-    public BoardSpace Space { get; } = BoardGeometry.Standard;
+    public FakeBoardUnits()
+        : this(BoardGeometry.Standard)
+    {
+    }
+
+    public FakeBoardUnits(BoardSpace space)
+    {
+        Space = space;
+    }
+
+    public BoardSpace Space { get; }
 
     public IEnumerable<BoardUnit> Standees => _standees.Values;
 

@@ -303,7 +303,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         _a.Knockback.Knockback(sourceId, targetId, awayFromHex, distance, collisionDamage, collisionStatus, collisionStatusStacks);
 
     public bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => _a.Movement.TryPullToward(targetId, towardHex, distance);
-    public bool DespawnUnit(UnitId targetId) => _a.Despawner.Despawn(targetId);
+    public void DespawnUnit(UnitId targetId) => _a.Despawner.Despawn(targetId);
     public bool TryRelocateUnit(UnitId targetId, RelocateStrategy strategy) => _a.Relocation.TryRelocate(targetId, strategy);
 
     public void ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus) =>

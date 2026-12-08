@@ -135,7 +135,8 @@ public sealed class OssuaryTests
             [
                 new EnemySpawnSpec(EnemyGruntDefId, 5, 2), // Lower HP: 80
                 new EnemySpawnSpec(EnemyTankDefId, 6, 4)   // Higher HP: 160
-            ]);
+            ],
+            BattlefieldLayout.Standard7x6);
 
         var swarmCard = new CardInstance(new CardInstanceId(1), SwarmCardDef());
         var sacrificeCard = new CardInstance(new CardInstanceId(2), SacrificeCardDef());

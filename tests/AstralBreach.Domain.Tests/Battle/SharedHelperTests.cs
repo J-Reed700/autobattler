@@ -10,7 +10,7 @@ public sealed class SharedHelperTests
     [Fact]
     public void BattlefieldGridFrontlineMatchesMiddleColumns()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
 
         for (int col = 0; col < grid.Columns; col++)
         {
@@ -24,7 +24,7 @@ public sealed class SharedHelperTests
     [Fact]
     public void DashPathLandingWalksAndStopsWithinDistance()
     {
-        var grid = new BattlefieldGrid();
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         HexCoord origin = HexCoord.FromOffset(0, 2);
         HexCoord goal = HexCoord.FromOffset(3, 1);
         HexCoord detourBlocker = HexCoord.FromOffset(0, 1);

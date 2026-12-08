@@ -81,7 +81,8 @@ internal static class UnitMapper
                     default,
                     default,
                     new BossPhaseTransition(false, false, BossSquadOrder.None),
-                    []));
+                    [],
+                    PhaseAbility: null));
 
     private static BossPhaseDefinition BossPhase(BossPhaseDto phase, EntryFields fields, EffectJsonReader effects) => new(
         Name: fields.NonBlankText(nameof(phase.Name), phase.Name),

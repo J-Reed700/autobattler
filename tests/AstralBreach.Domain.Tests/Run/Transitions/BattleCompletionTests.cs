@@ -42,17 +42,17 @@ public sealed class BattleCompletionTests
     public void AnActThreeBossVictoryOpensTheBreachThresholdWithExtractionAllowed()
     {
         // Act 3 Boss opens the Breach Threshold transition (CanExtract = true -> Standard Victory, or descend to Act 4).
-        RunAggregate act3WinRun = StartOnABoss(actNumber: 3, seed: 14UL);
+        RunAggregate act3WinRun = StartOnABoss(actNumber: RunActs.StandardFinal, seed: 14UL);
 
         Assert.Equal(RunOperationError.None, act3WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
         Assert.Equal(RunPhase.ActTransition, act3WinRun.Phase);
         Assert.NotNull(act3WinRun.PendingActTransition);
-        Assert.Equal(3, act3WinRun.PendingActTransition!.CompletedActNumber);
-        Assert.Equal(4, act3WinRun.PendingActTransition.NextActNumber);
+        Assert.Equal(RunActs.StandardFinal, act3WinRun.PendingActTransition!.CompletedActNumber);
+        Assert.Equal(RunActs.Total, act3WinRun.PendingActTransition.NextActNumber);
         Assert.True(act3WinRun.PendingActTransition.CanExtract);
         Assert.Equal(110, act3WinRun.MaxHp);
         Assert.Equal(95, act3WinRun.CurrentHp);
-        Assert.Equal(80 + BattleSalvage.ForBoss(3), act3WinRun.Salvage);
+        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.StandardFinal), act3WinRun.Salvage);
         Assert.Equal(1, act3WinRun.BattlesWon);
 
         CosmeticDefId? trophy = act3WinRun.PendingActTransition.CosmeticReward;
@@ -66,15 +66,28 @@ public sealed class BattleCompletionTests
     [Fact]
     public void AnActFourBossVictoryWinsTheMythicBreachDirectly()
     {
-        RunAggregate act4WinRun = StartOnABoss(actNumber: 4, seed: 15UL);
+        RunAggregate act4WinRun = StartOnABoss(actNumber: RunActs.Total, seed: 15UL);
 
         Assert.Equal(RunOperationError.None, act4WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
         Assert.Equal(RunPhase.Victory, act4WinRun.Phase);
         Assert.Null(act4WinRun.PendingActTransition);
         Assert.True(act4WinRun.IsMythicVictory);
         Assert.Equal(40, act4WinRun.CurrentHp);
-        Assert.Equal(80 + BattleSalvage.ForBoss(4), act4WinRun.Salvage);
+        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.Total), act4WinRun.Salvage);
         Assert.Equal(1, act4WinRun.BattlesWon);
+    }
+
+    /// <summary>Only a won run is a Mythic victory: one still fighting the Mythic boss is not, nor one it defeated.</summary>
+    [Fact]
+    public void ARunOnTheMythicBossIsNoMythicVictoryWhileItFightsNorOnceItFalls()
+    {
+        RunAggregate run = StartOnABoss(actNumber: RunActs.Total, seed: 16UL);
+        Assert.Equal(RunPhase.InBattle, run.Phase);
+        Assert.False(run.IsMythicVictory);
+
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Defeat, 0, NoCosmetics));
+        Assert.Equal(RunPhase.Defeat, run.Phase);
+        Assert.False(run.IsMythicVictory);
     }
 
     [Fact]

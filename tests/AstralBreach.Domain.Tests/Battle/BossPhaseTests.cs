@@ -327,7 +327,7 @@ public sealed class BossPhaseTests
         TargetingPriority priority,
         BossPhaseTransition? transition = null,
         IReadOnlyList<EffectStep>? effects = null) =>
-        new(name, threshold, archetype, priority, transition ?? new BossPhaseTransition(false, false, BossSquadOrder.None), effects ?? []);
+        new(name, threshold, archetype, priority, transition ?? new BossPhaseTransition(false, false, BossSquadOrder.None), effects ?? [], PhaseAbility: null);
 
     private static BattleAggregate BuildBattle(
         IReadOnlyList<BossPhaseDefinition> phases,
@@ -346,9 +346,9 @@ public sealed class BossPhaseTests
             [Wave2Id] = MakeUnit(Wave2Id, UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, 80, 0),
             [Wave3Id] = MakeUnit(Wave3Id, UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, 80, 0)
         };
-        var encounter = new EncounterDefinition(new EncounterDefId("enc_boss_test"), "Boss Test", waveSpawns, EncounterTier.Boss);
+        var encounter = new EncounterDefinition(new EncounterDefId("enc_boss_test"), "Boss Test", waveSpawns, BattlefieldLayout.Standard7x6, EncounterTier.Boss);
         return new BattleAggregate(
-            new BattleServices(new BattlefieldGrid(), new DeckAggregate([], rng), bus, rng, new EffectExecutor(), []),
+            new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate([], rng), bus, rng, new EffectExecutor(), []),
             new BattleSetup(
                 encounter,
                 new BattleSector(1, 0, BreachDepth: 0, SectorModifier.None),

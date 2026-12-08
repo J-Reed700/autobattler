@@ -17,14 +17,11 @@ internal sealed class UnitDespawner(
     BattleTimeline timeline,
     IDomainEventBus bus)
 {
-    public bool Despawn(UnitId targetId)
+    /// <exception cref="InvalidOperationException"><paramref name="targetId"/> is not a living unit.</exception>
+    public void Despawn(UnitId targetId)
     {
-        Unit? target = roster.FindLiving(targetId);
-        if (target is null)
-        {
-            return false;
-        }
-
+        Unit target = roster.FindLiving(targetId)
+            ?? throw new InvalidOperationException($"{targetId} is not a living unit, so it cannot be despawned.");
         HexCoord lastHex = roster.PositionOfPlaced(target);
         target.MarkDespawned();
         roster.RemoveFromBoard(target.Id);
@@ -35,6 +32,5 @@ internal sealed class UnitDespawner(
 
         synergies.Recount(target.Faction);
         bus.Publish(new UnitDespawnedEvent(timeline.CurrentTick, target.Id, target.Faction, lastHex));
-        return true;
     }
 }

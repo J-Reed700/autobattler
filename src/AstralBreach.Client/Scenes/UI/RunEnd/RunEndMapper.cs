@@ -74,7 +74,7 @@ internal static class RunEndMapper
         string eyebrow = string.Create(
             CultureInfo.InvariantCulture,
             $"{run.Commander.Definition.Name.ToUpperInvariant()}  ·  {BreachDepthText.Badge(run.Settings.BreachDepth)}  ·  {BattleModeText.NameCaps(run.Settings.Mode)}  ·  SEED {run.Settings.Seed}");
-        bool mythicVictory = victory && run.Progress.IsMythicVictory;
+        bool mythicVictory = run.Progress.IsMythicVictory;
         string title = mythicVictory
             ? "MYTHIC BREACH CONQUERED"
             : victory

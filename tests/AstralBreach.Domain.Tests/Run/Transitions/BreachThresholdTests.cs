@@ -3,6 +3,7 @@ using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Run.MapGeneration;
+using AstralBreach.Domain.Tests.Run.MapGeneration;
 using static AstralBreach.Domain.Tests.Run.TestRuns;
 
 namespace AstralBreach.Domain.Tests.Run.Transitions;
@@ -42,8 +43,8 @@ public sealed class BreachThresholdTests
 
         Assert.Equal(RunPhase.ActTransition, run.Phase);
         ActTransitionState transition = run.PendingActTransition!;
-        Assert.Equal(3, transition.CompletedActNumber);
-        Assert.Equal(4, transition.NextActNumber);
+        Assert.Equal(RunActs.StandardFinal, transition.CompletedActNumber);
+        Assert.Equal(RunActs.Total, transition.NextActNumber);
         Assert.True(transition.CanExtract);
 
         CosmeticDefId? bossDrop = transition.CosmeticReward;
@@ -57,9 +58,9 @@ public sealed class BreachThresholdTests
     [Fact]
     public void DescendingFromActThreeIntoActFourPlaysThreeFloorsToMythicVictory()
     {
-        ActMap act3BossMap = TestMaps.Linear(3, (MapNodeType.Boss, new EncounterDefId("enc_boss_3"), null));
+        ActMap act3BossMap = TestMaps.Linear(RunActs.StandardFinal, (MapNodeType.Boss, new EncounterDefId("enc_boss_3"), null));
         ActMap act4Map = GenerateActFourMap();
-        IContentDefinitions content = ContentWith(act3BossMap, act4Map);
+        IContentDefinitions content = ContentWithActFour(act3BossMap);
         RunAggregate run = Start(_commander, act3BossMap, 44UL, content);
 
         Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
@@ -97,9 +98,9 @@ public sealed class BreachThresholdTests
     [Fact]
     public void RunOutcomeFlagsOnlyActFourVictoryAsMythic()
     {
-        Assert.True(new RunOutcome(Victory: true, ActReached: 4, BattlesWon: 12, ElitesDefeated: 3, FloorsCleared: 39).IsMythicVictory);
-        Assert.False(new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 10, ElitesDefeated: 2, FloorsCleared: 36).IsMythicVictory);
-        Assert.False(new RunOutcome(Victory: false, ActReached: 4, BattlesWon: 11, ElitesDefeated: 3, FloorsCleared: 38).IsMythicVictory);
+        Assert.True(new RunOutcome(Victory: true, ActReached: RunActs.Total, BattlesWon: 12, ElitesDefeated: 3, FloorsCleared: 39).IsMythicVictory);
+        Assert.False(new RunOutcome(Victory: true, ActReached: RunActs.StandardFinal, BattlesWon: 10, ElitesDefeated: 2, FloorsCleared: 36).IsMythicVictory);
+        Assert.False(new RunOutcome(Victory: false, ActReached: RunActs.Total, BattlesWon: 11, ElitesDefeated: 3, FloorsCleared: 38).IsMythicVictory);
     }
 
     [Fact]
@@ -151,33 +152,17 @@ public sealed class BreachThresholdTests
         return run;
     }
 
-    private static ActMap GenerateActFourMap()
-    {
-        var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
-        EncounterDefinition[] encounters =
-        [
-            new(new EncounterDefId("enc_a4_elite"), "Breach Vanguard", [], EncounterTier.Elite, ActNumber: 4),
-            new(new EncounterDefId("enc_a4_boss"), "Mythic Sovereign", [], EncounterTier.Boss, ActNumber: 4)
-        ];
-        return generator.Generate(RunActs.Total, 44UL, encounters, []);
-    }
+    private static ActMap GenerateActFourMap() =>
+        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(RunActs.Total, 44UL, GeneratorTestContent.ActFourEncounters, []);
 
-    private IContentDefinitions ContentWith(params ActMap[] maps)
+    /// <summary>The world's content for <paramref name="map"/>, with the encounters Act 4's map draws from beside it.</summary>
+    private IContentDefinitions ContentWithActFour(ActMap map)
     {
-        TestContent baseContent = VanguardWorld.Content(_commander, maps[0]);
+        TestContent baseContent = VanguardWorld.Content(_commander, map);
         var encounters = new Dictionary<EncounterDefId, EncounterDefinition>(baseContent.Encounters);
-        foreach (MapNode node in maps.SelectMany(static m => m.Nodes))
+        foreach (EncounterDefinition encounter in GeneratorTestContent.ActFourEncounters)
         {
-            if (node.EncounterId is { } id && !encounters.ContainsKey(id))
-            {
-                EncounterTier tier = node.NodeType switch
-                {
-                    MapNodeType.Boss => EncounterTier.Boss,
-                    MapNodeType.Elite => EncounterTier.Elite,
-                    _ => EncounterTier.Skirmish
-                };
-                encounters[id] = new EncounterDefinition(id, id.Value, [], tier, ActNumber: 4);
-            }
+            encounters.Add(encounter.Id, encounter);
         }
 
         return baseContent with { Encounters = encounters };

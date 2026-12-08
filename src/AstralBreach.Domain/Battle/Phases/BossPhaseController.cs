@@ -102,7 +102,7 @@ internal sealed class BossPhaseController(
             SourceFaction: boss.Faction,
             PrimaryTarget: primaryTarget,
             TargetHex: bossPos,
-            SourceHex: bossPos,
+            SourceHex: null,
             XValue: 0);
         effects.Execute(phase.TransitionEffects, context);
     }

@@ -268,7 +268,7 @@ public sealed class BalanceArgumentParserTests
     public void TheUsageLineNamesEveryFlag()
     {
         Assert.Equal(
-            "Usage: AstralBreach.BalanceRunner [--suite encounters|units|cards|drafts|all] [--trials N] [--mode tactical|blitz|both] [--act 1|2|3|all] [--depth N]",
+            "Usage: AstralBreach.BalanceRunner [--suite encounters|units|cards|drafts|all] [--trials N] [--mode tactical|blitz|both] [--act 1|2|3|4|all] [--depth N]",
             UsageText.Line);
     }
 }

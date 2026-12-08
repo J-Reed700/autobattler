@@ -181,6 +181,16 @@ public sealed class ContentDamageTests
     [InlineData("augments.json aug_arm_gilded_plate set /effects null",
         "WrongEffectFieldType at augments.json: Augments[aug_arm_gilded_plate].Effects: 'null'",
         "MissingEventKind at augments.json: Augments[aug_arm_gilded_plate].EventKind")]
+    // and a countdown or a fire-once flag it states makes it a reaction, which needs effects and an event kind
+    [InlineData("augments.json aug_arm_gilded_plate set /afterActivations 2",
+        "MissingEffectField at augments.json: Augments[aug_arm_gilded_plate].Effects",
+        "MissingEventKind at augments.json: Augments[aug_arm_gilded_plate].EventKind")]
+    [InlineData("augments.json aug_arm_gilded_plate set /fireOnce true",
+        "MissingEffectField at augments.json: Augments[aug_arm_gilded_plate].Effects",
+        "MissingEventKind at augments.json: Augments[aug_arm_gilded_plate].EventKind")]
+    [InlineData("augments.json aug_arm_gilded_plate set /fireOnce false",
+        "MissingEffectField at augments.json: Augments[aug_arm_gilded_plate].Effects",
+        "MissingEventKind at augments.json: Augments[aug_arm_gilded_plate].EventKind")]
     // F01 an unknown innate trigger (D12), F02 a blank one, and F03 the list as null: the loader resolves these
     [InlineData(Pylon + " set /innateTriggerIds/0 \"no_such_trigger\"", "DanglingReference at " + PylonAt + ".InnateTriggerIds[0]: 'no_such_trigger'")]
     [InlineData(Pylon + " set /innateTriggerIds/0 \"\"", "MissingReference at " + PylonAt + ".InnateTriggerIds[0]")]

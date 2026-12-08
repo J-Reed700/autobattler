@@ -44,7 +44,7 @@ internal sealed class BattleBuilder
     private IRandomNumberGenerator? _rng;
     private DoctrineDefinition? _doctrine;
 
-    public BattlefieldGrid Grid { get; } = new();
+    public BattlefieldGrid Grid { get; } = new(BattlefieldLayout.Standard7x6);
 
     public SynchronousDomainEventBus Bus { get; } = new();
 
@@ -137,7 +137,7 @@ internal sealed class BattleBuilder
     {
         IRandomNumberGenerator rng = _rng ?? new DeterministicRng(7UL);
         var encounter = new EncounterDefinition(
-            new EncounterDefId("enc_net"), "Net Encounter", _spawns, _tier, DoctrineId: _doctrine?.Id);
+            new EncounterDefId("enc_net"), "Net Encounter", _spawns, BattlefieldLayout.Standard7x6, _tier, DoctrineId: _doctrine?.Id);
         return new BattleAggregate(
             new BattleServices(Grid, new DeckAggregate(_cards, rng), Bus, rng, new EffectExecutor(), _statusHandlers),
             new BattleSetup(

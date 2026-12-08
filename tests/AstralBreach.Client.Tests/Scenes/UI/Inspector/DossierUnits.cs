@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Tests.Scenes.Board;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
@@ -29,6 +30,15 @@ internal static class DossierUnits
     /// <summary><paramref name="unit"/> moving as <paramref name="archetype"/>.</summary>
     public static UnitSnapshot Moving(this UnitSnapshot unit, MovementArchetype archetype) =>
         unit with { Profile = unit.Profile with { Behavior = unit.Profile.Behavior with { MovementArchetype = archetype } } };
+
+    /// <summary><paramref name="unit"/> casting an ability named <paramref name="name"/>.</summary>
+    public static UnitSnapshot Casting(this UnitSnapshot unit, string name, string description) => unit with
+    {
+        Profile = unit.Profile with
+        {
+            Behavior = unit.Profile.Behavior with { ActiveAbility = new AbilityDefinition(new AbilityDefId("ab_test"), name, description, []) }
+        }
+    };
 
     /// <summary><paramref name="unit"/> with <paramref name="traits"/>.</summary>
     public static UnitSnapshot WithTraits(this UnitSnapshot unit, params UnitTrait[] traits) =>

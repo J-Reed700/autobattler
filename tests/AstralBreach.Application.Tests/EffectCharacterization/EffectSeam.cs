@@ -42,7 +42,7 @@ internal static class EffectSeam
         ArgumentNullException.ThrowIfNull(catalog);
         return new BattleAggregate(
             new BattleServices(
-                new BattlefieldGrid(),
+                new BattlefieldGrid(BattlefieldLayout.Standard7x6),
                 deck,
                 new SynchronousDomainEventBus(),
                 rng,

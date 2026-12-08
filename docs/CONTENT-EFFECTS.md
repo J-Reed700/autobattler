@@ -94,7 +94,7 @@ lists the problems of the rest of an entry, and what else stops the load.
 | status | `PlasmaBurn`, `RiftBleed`, `Stasis`, `Overload`, `Blight` |
 | stat | `Attack`, `Flux`, `Armor` |
 | anchor | `TargetHex` is the hex the card or ability was aimed at. `SourceHex` is the hex the effect comes from (the caller's, else the source unit's). `PrimaryTarget` is the primary target's hex. `Commander` is the acting faction's commander's hex. |
-| relocate strategy | `DensestEnemyRow`, `TargetHex`, `FurthestFromEnemies` |
+| relocate strategy | `DensestEnemyRow` chooses the anchor on the unit's own side whose rows hold the most living enemies. |
 
 ### Hex point
 
@@ -104,7 +104,7 @@ that has one. An anchor has no hex when what it names is absent or off the board
 | Field | Type |
 |---|---|
 | `firstOf` | non-empty list of anchors |
-| `fallback` | optional. `{ "col": 0–8, "row": 0–6 }`. Used when no anchor has a hex. Without it, there is no hex. |
+| `fallback` | optional. `{ "col": 0–6, "row": 0–5 }`, a hex on every board. Used when no anchor has a hex. Without it, there is no hex. |
 
 ### Status dose
 
@@ -170,7 +170,7 @@ Each selector chooses only living units.
 | `promote` | none | Promotes the target one tier. Commanders are never promoted. |
 | `blink` | none | Moves the target to the target hex, when there is one. |
 | `despawn` | none | Cleanly removes the target from the battlefield without treating it as a kill (no `UnitDiedEvent`, no on-death triggers, and no kill rewards). |
-| `relocate` | `strategy`: relocate strategy; `destination`: hex point (required when `strategy` is `TargetHex`, omitted otherwise) | Relocates the target (including multi-hex immovable units) to a valid anchor chosen by `strategy`, displacing any single-hex occupants on the destination footprint to their nearest open hexes. |
+| `relocate` | `strategy`: relocate strategy | Moves the target, a multi-hex unit included, to the anchor its strategy chooses, moving any single-hex units standing there to their nearest open hexes. Nothing moves when no anchor fits. |
 | `buff` | `modifier`: stat modifier | Raises stats by the modifier for the rest of the battle. |
 | `buffStat` | `stat`; `amount`: amount | Raises one stat by the amount for the rest of the battle, when it is above 0. |
 | `execute` | `healthThreshold`: number 0–1 | Kills the target with a True hit when its health is at most this fraction of its maximum (half that for bosses). |

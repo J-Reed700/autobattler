@@ -43,7 +43,7 @@ public sealed class BattleOpeningTests
     [Fact]
     public void AnOpeningEnemyWhoseHexIsTakenArrivesOnTheNearestOpenHex()
     {
-        var expected = new BattlefieldGrid();
+        var expected = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         expected.TryPlace(new UnitId(1), CommanderStart, UnitFootprint.Single);
         expected.TryPlace(new UnitId(2), EnemyHex, UnitFootprint.Single);
 
@@ -60,7 +60,7 @@ public sealed class BattleOpeningTests
     [Fact]
     public void AnOpeningEnemyWithNoOpenHexLeftDoesNotArrive()
     {
-        int hexes = new BattlefieldGrid().AllHexes.Count;
+        int hexes = new BattlefieldGrid(BattlefieldLayout.Standard7x6).AllHexes.Count;
         EnemySpawnSpec[] spawns = [.. Enumerable.Repeat(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), hexes)];
 
         BattleAggregate battle = new BattleBuilder().WithSpawns(spawns).Build();

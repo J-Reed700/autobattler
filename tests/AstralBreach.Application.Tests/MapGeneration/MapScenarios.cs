@@ -73,11 +73,11 @@ internal static class MapScenarios
 
     private static ImmutableArray<ulong> Seeds(int count) => [.. Enumerable.Range(1, count).Select(static seed => (ulong)seed)];
 
-    private static EncounterDefinition Skirmish(string id) => new(new EncounterDefId(id), id, [], EncounterTier.Skirmish);
+    private static EncounterDefinition Skirmish(string id) => new(new EncounterDefId(id), id, [], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish);
 
-    private static EncounterDefinition Elite(string id) => new(new EncounterDefId(id), id, [], EncounterTier.Elite);
+    private static EncounterDefinition Elite(string id) => new(new EncounterDefId(id), id, [], BattlefieldLayout.Standard7x6, EncounterTier.Elite);
 
-    private static EncounterDefinition Boss(string id) => new(new EncounterDefId(id), id, [], EncounterTier.Boss);
+    private static EncounterDefinition Boss(string id) => new(new EncounterDefId(id), id, [], BattlefieldLayout.Standard7x6, EncounterTier.Boss);
 
     private static AnomalyEventDefinition Event(string id) => new(new AnomalyEventDefId(id), id, id, []);
 }

@@ -25,5 +25,6 @@ internal sealed class BoardScenario
             .Concat(new BoardRimColors(_stage).Play())
             .Concat(new BoardStandeeChanges(_stage).Play())
             .Concat(new BoardStandeeMoves(_stage).Play())
-            .Concat(new BoardCloseCalls(_stage).Play());
+            .Concat(new BoardCloseCalls(_stage).Play())
+            .Concat(new BoardColossal(_stage).Play());
 }
