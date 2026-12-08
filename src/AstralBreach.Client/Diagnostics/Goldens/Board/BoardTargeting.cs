@@ -36,8 +36,8 @@ internal sealed class BoardTargeting
         BattleSnapshot snapshot = _stage.Snapshot;
         CardSnapshot unit = BoardHexes.Card(snapshot, "card_aegis_bulwark");
         CardSnapshot banner = BoardHexes.Card(snapshot, "card_hardlight_pylon");
-        HexCoord deployHex = BoardHexes.First("valid deploy hex", _stage.Session.IsValidPlayerDeployHex);
-        HexCoord enemyZoneHex = BoardHexes.EmptyIn(snapshot, Faction.Enemy);
+        HexCoord deployHex = BoardHexes.FirstOn(_stage.Session.Board, "valid deploy hex", _stage.Session.IsValidPlayerDeployHex);
+        HexCoord enemyZoneHex = BoardHexes.EmptyIn(_stage.Session, Faction.Enemy);
         HexCoord commander = BoardHexes.Commander(snapshot).Position;
         HexCoord boss = BoardHexes.Unit(snapshot, "boss", u => u.Profile.UnitClass == UnitClass.Boss).Position;
         HexCoord trooper = BoardHexes.Unit(snapshot, "breach trooper", u => u.Profile.DefId.Value == "breach_trooper").Position;

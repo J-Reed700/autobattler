@@ -56,9 +56,11 @@ internal sealed class BoardShowcase
     private readonly List<UnitSnapshot> _units;
     private int _nextId = FirstId;
 
-    public BoardShowcase(IContentCatalog catalog, BattleSnapshot battle)
+    public BoardShowcase(IContentCatalog catalog, BattleSession session)
     {
         _catalog = catalog;
+        Board = session.Board;
+        BattleSnapshot battle = session.GetSnapshot();
         _units = [.. battle.Battlefield.Units];
         UnitSnapshot boss = BoardHexes.Unit(battle, "boss", u => u.Profile.UnitClass == UnitClass.Boss);
         Add(Oracle, Faction.Player, 3, new UnitConditionSnapshot(60, 30, 40.0, IsFrozen: true, EveryStatus(), CanReposition: false));
@@ -73,6 +75,9 @@ internal sealed class BoardShowcase
         Add(Warden, Faction.Enemy, 1, Healthy());
         Snapshot = battle with { Battlefield = battle.Battlefield with { Units = _units } };
     }
+
+    /// <summary>The board of the battle the showcase stands its units on.</summary>
+    public BattleBoardSnapshot Board { get; }
 
     /// <summary>The battle's snapshot with the showcase units added.</summary>
     public BattleSnapshot Snapshot { get; }
@@ -92,14 +97,14 @@ internal sealed class BoardShowcase
         Enum.GetValues<StatusType>().ToDictionary(status => status, status => (int)status + 1);
 
     private void Add(string defId, Faction faction, int tier, UnitConditionSnapshot condition) =>
-        Add(defId, faction, tier, condition, hex => BattleFactory.Board.IsInStartingZone(faction, hex));
+        Add(defId, faction, tier, condition, hex => Board.IsInStartingZone(faction, hex));
 
     private void Add(string defId, Faction faction, int tier, UnitConditionSnapshot condition, Func<HexCoord, bool> where)
     {
         UnitDefinition definition = _catalog.Units[new UnitDefId(defId)];
         UnitProfile profile = definition.Profile;
         UnitStats stats = definition.BaseStats;
-        HexCoord position = BoardHexes.First($"open hex for {defId}", hex => where(hex) && _units.All(u => u.Position != hex));
+        HexCoord position = BoardHexes.FirstOn(Board, $"open hex for {defId}", hex => where(hex) && _units.All(u => u.Position != hex));
         _units.Add(new UnitSnapshot(
             new UnitId(_nextId++),
             faction,
