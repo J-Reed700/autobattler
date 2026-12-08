@@ -66,7 +66,7 @@ internal sealed class BoardUnitEvents
     public IReadOnlyList<IDomainEvent> Blinks()
     {
         UnitSnapshot drone = _showcase.Unit(BoardShowcase.KineticDrone);
-        HexCoord open = BoardHexes.First("open hex to blink to", hex => BoardHexes.IsEmpty(_showcase.Snapshot, hex) && hex.DistanceTo(drone.Position) == 2);
+        HexCoord open = BoardHexes.FirstOn(_showcase.Board, "open hex to blink to", hex => BoardHexes.IsEmpty(_showcase.Snapshot, hex) && hex.DistanceTo(drone.Position) == 2);
         return
         [
             new UnitBlinkedEvent(Tick, drone.Id, drone.Position, open),

@@ -82,10 +82,12 @@ internal sealed class CommandMoves
 
     private UnitSnapshot Ally() => BoardHexes.Ally(_stage.Snapshot, "an ally");
 
-    private HexCoord FarFromCommander() => BoardHexes.First(
+    private HexCoord FarFromCommander() => BoardHexes.FirstOn(
+        _stage.Battle.Board,
         "an empty hex far from the commander",
         hex => BoardHexes.IsEmpty(_stage.Snapshot, hex) && hex.DistanceTo(Commander().Position) > 3);
 
-    private HexCoord StepHex() => BoardHexes.First(
+    private HexCoord StepHex() => BoardHexes.FirstOn(
+        _stage.Battle.Board,
         "a hex the commander can step to", hex => hex != Commander().Position && _stage.Battle.CanMoveCommanderTo(hex));
 }

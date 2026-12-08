@@ -21,7 +21,7 @@ internal sealed class BoardStandeeChanges
 
     public IEnumerable<GoldenCue> Play()
     {
-        var gallery = new BoardGallery(_stage.Snapshot);
+        var gallery = new BoardGallery(_stage.Session);
         IReadOnlyList<BoardGalleryUnit> named = BoardRimColors.Named();
         _stage.Bind(gallery.WithCommander(BoardRimColors.FirstNamedId, Grown(named), CommanderIndex));
         yield return GoldenCue.Checkpoint("standees grown, one made the commander, given new portraits and past the look's limits");

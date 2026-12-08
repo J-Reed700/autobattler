@@ -59,5 +59,5 @@ internal sealed class CommandControls
 
     private UnitSnapshot Enemy() => BoardHexes.Unit(_stage.Snapshot, "an enemy", unit => unit.Faction == Faction.Enemy);
 
-    private HexCoord EmptyHex() => BoardHexes.First("an empty hex", hex => BoardHexes.IsEmpty(_stage.Snapshot, hex));
+    private HexCoord EmptyHex() => BoardHexes.FirstOn(_stage.Battle.Board, "an empty hex", hex => BoardHexes.IsEmpty(_stage.Snapshot, hex));
 }

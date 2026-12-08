@@ -34,12 +34,12 @@ internal sealed class BoardPlacement
     private IEnumerable<GoldenCue> Deploy()
     {
         _bulwarkCard = BoardHexes.Card(_stage.Snapshot, BulwarkCard);
-        foreach (GoldenCue cue in _plays.ByClick(BulwarkCard, _ => BoardHexes.First("deploy hex", _stage.Session.IsValidPlayerDeployHex)))
+        foreach (GoldenCue cue in _plays.ByClick(BulwarkCard, _ => BoardHexes.FirstOn(_stage.Session.Board, "deploy hex", _stage.Session.IsValidPlayerDeployHex)))
         {
             yield return cue;
         }
 
-        foreach (GoldenCue cue in _plays.ByClick(BatteryCard, _ => BoardHexes.First("deploy hex", _stage.Session.IsValidPlayerDeployHex)))
+        foreach (GoldenCue cue in _plays.ByClick(BatteryCard, _ => BoardHexes.FirstOn(_stage.Session.Board, "deploy hex", _stage.Session.IsValidPlayerDeployHex)))
         {
             yield return cue;
         }
@@ -66,7 +66,7 @@ internal sealed class BoardPlacement
         yield return GoldenCue.Checkpoint("picked up, pointer over a free hex");
         _stage.Pointer.Hover(Battery.Position);
         yield return GoldenCue.Checkpoint("picked up, pointer over the battery it would swap with");
-        _stage.Pointer.Hover(BoardHexes.EmptyIn(_stage.Snapshot, Faction.Enemy));
+        _stage.Pointer.Hover(BoardHexes.EmptyIn(_stage.Session, Faction.Enemy));
         yield return GoldenCue.Checkpoint("picked up, pointer over a hex it can't go to");
 
         // A press on another hex raises HexClicked there, and BattleScreen moves the picked-up unit to it.

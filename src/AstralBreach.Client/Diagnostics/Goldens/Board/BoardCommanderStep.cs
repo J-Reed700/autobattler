@@ -26,10 +26,10 @@ internal sealed class BoardCommanderStep
 
         yield return GoldenCue.Checkpoint("a click on the commander turned step mode on");
 
-        HexCoord step = BoardHexes.First("hex the commander can step to", hex => hex != commander.Position && _stage.Session.CanMoveCommanderTo(hex));
+        HexCoord step = BoardHexes.FirstOn(_stage.Session.Board, "hex the commander can step to", hex => hex != commander.Position && _stage.Session.CanMoveCommanderTo(hex));
         _stage.Pointer.Hover(step);
         yield return GoldenCue.Checkpoint("step mode, pointer over a hex the commander can step to");
-        _stage.Pointer.Hover(BoardHexes.EmptyIn(_stage.Snapshot, Faction.Enemy));
+        _stage.Pointer.Hover(BoardHexes.EmptyIn(_stage.Session, Faction.Enemy));
         yield return GoldenCue.Checkpoint("step mode, pointer over a hex the commander can't step to");
 
         foreach (GoldenCue cue in _stage.Pointer.ClickHex(step, () => _stage.Execute(session => session.Execute(new MoveCommanderCommand(step)))))
