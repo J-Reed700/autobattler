@@ -26,7 +26,8 @@ The client project (`src/AstralBreach.Client/AstralBreach.Client.csproj`) uses `
   brew install --cask godot-mono
   /opt/homebrew/bin/godot-mono --version   # should report 4.7.2.stable.mono...
   ```
-- **Linux / Windows:** Download **Godot 4.7.2 .NET** from [godotengine.org](https://godotengine.org/download) and ensure the `godot` / `godot-mono` binary is on your `PATH` (or note its full path for the `GODOT` environment variable).
+- **Windows:** `winget install -e --id GodotEngine.GodotEngine.Mono`. The plain `GodotEngine.GodotEngine` package is the build without C# support. `tools\run` finds the installed `.exe` itself.
+- **Linux:** Download **Godot 4.7.2 .NET** from [godotengine.org](https://godotengine.org/download) and ensure the `godot` / `godot-mono` binary is on your `PATH` (or note its full path for the `GODOT` environment variable).
 
 ### Optional Tools (Only for Art & Studio Tooling)
 
@@ -56,7 +57,7 @@ git submodule update --init --recursive
 
 ## 3. Configure Tool Paths (Recommended)
 
-The helper scripts in `tools/` (`smoke.sh`, `sfx-golden.sh`, `client-goldens.sh`) default to macOS paths:
+The helper scripts in `tools/` (`run.sh`, `smoke.sh`, `sfx-golden.sh`, `client-goldens.sh`) default to macOS paths:
 
 - `DOTNET=/usr/local/share/dotnet/dotnet`
 - `GODOT=/opt/homebrew/bin/godot-mono`
@@ -84,24 +85,9 @@ export DOTNET_CLI_USE_MSBUILD_SERVER=0        # prevents stale MSBuild server pr
 
 ### Run directly from the command line
 
-> **Important:** Launching `godot-mono --path src/AstralBreach.Client` from the terminal **does NOT rebuild C#** — Godot loads the prebuilt DLL in `src/AstralBreach.Client/.godot/mono/temp/bin/Debug/AstralBreach.Client.dll`. Always run `dotnet build` first (or use the combined command below) after pulling, switching branches, or editing C# files, otherwise you will run a stale build/UI.
+Run `tools/run.sh` on macOS or Linux, or `tools\run` on Windows. Each builds the C# code and then opens the game. Godot started on its own loads the last compiled DLL and doesn't rebuild C#, so use the script after pulling, switching branches or editing C# files. Both scripts read `GODOT`, and `run.sh` also reads `DOTNET` (see above).
 
-```sh
-# If running from main, pull latest first:
-git pull --ff-only origin main
-
-# Build + launch together:
-DOTNET_CLI_USE_MSBUILD_SERVER=0 "$DOTNET" build src/AstralBreach.Client/AstralBreach.Client.csproj && \
-  "$GODOT" --path src/AstralBreach.Client
-```
-
-If you are testing a feature branch inside a **git worktree**, `cd` into that worktree (so both `dotnet build` and `--path src/AstralBreach.Client` target that worktree's code and DLL rather than the main checkout):
-
-```sh
-cd .claude/worktrees/<branch-worktree>
-DOTNET_CLI_USE_MSBUILD_SERVER=0 "$DOTNET" build src/AstralBreach.Client/AstralBreach.Client.csproj && \
-  "$GODOT" --path src/AstralBreach.Client
-```
+To test a feature branch in a **git worktree**, run that worktree's own script, for example `.claude/worktrees/<name>/tools/run.sh` (on Windows, `.claude\worktrees\<name>\tools\run`). It builds and opens that worktree's code, not the main checkout's.
 
 If this is a fresh clone with no `src/AstralBreach.Client/.godot/` folder yet, run an initial import once:
 

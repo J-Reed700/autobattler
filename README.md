@@ -26,9 +26,11 @@ All game art is rendered procedurally in C# by [PixelForge](external/PixelForge/
 - **Git** (with submodule support for `external/PixelForge`)
 - **.NET 11 SDK** (`net11.0`)
   - *macOS note:* Install the official Microsoft .NET 11 SDK (installs to `/usr/local/share/dotnet/dotnet`). Homebrew's `dotnet` formula may be SDK 10 and cannot build `net11.0`.
+  - *Windows:* `winget install -e --id Microsoft.DotNet.SDK.11`, then open a new terminal and check that `dotnet --list-sdks` lists an `11.x` SDK.
 - **Godot 4.7.2 (.NET / Mono)**
   - *macOS:* `brew install --cask godot-mono` (installs `/opt/homebrew/bin/godot-mono`)
-  - *Linux / Windows:* Download **Godot 4.7.2 .NET** from [godotengine.org](https://godotengine.org/download)
+  - *Windows:* `winget install -e --id GodotEngine.GodotEngine.Mono`. The package id must end in `.Mono`: plain `GodotEngine.GodotEngine` is the build without C# support and cannot run this project. If you installed that one, remove it first with `winget uninstall -e --id GodotEngine.GodotEngine`, because both packages claim the same `godot` command alias.
+  - *Linux:* Download **Godot 4.7.2 .NET** from [godotengine.org](https://godotengine.org/download)
 - **Optional (art & studio tooling only):**
   - **Node.js + npm** — for the PixelForge Studio web UI (`tools/pf-studio.sh`)
   - **Python 3** (stdlib only, no pip packages) — for Unit Forge inspection & lint scripts (`art/unitforge/scripts/`)
@@ -56,30 +58,20 @@ git submodule update --init --recursive
 
 ### 2. Build & run the game
 
-> **Important (terminal runs):** Launching `godot-mono --path src/AstralBreach.Client` directly **does NOT rebuild C#** — Godot runs whatever compiled DLL is already in `src/AstralBreach.Client/.godot/mono/temp/bin/Debug/AstralBreach.Client.dll`. Whenever you pull changes, switch branches, or edit C# code, always rebuild before launching (or run the combined command below) or you will see an outdated build/UI.
+From the repository root, run one command. It builds the C# code, then opens the game:
 
-- **From Godot Editor:** Open Godot 4.7.2 (.NET), import `src/AstralBreach.Client/project.godot`, and press **F5** (Play) (the editor rebuilds C# automatically).
-- **From the terminal (always build + launch together):**
+| Platform | Command |
+|---|---|
+| macOS / Linux | `tools/run.sh` |
+| Windows (Command Prompt or PowerShell) | `tools\run` |
 
-```sh
-# Optional: make sure you are on latest main first
-git pull --ff-only origin main
+Always start the game this way from a terminal. Godot started on its own doesn't rebuild C#. It runs whatever was last compiled, so after a pull, a branch switch or a code edit you would see an old build.
 
-# macOS (uses official .NET 11 SDK + Godot Mono):
-DOTNET_CLI_USE_MSBUILD_SERVER=0 /usr/local/share/dotnet/dotnet build src/AstralBreach.Client/AstralBreach.Client.csproj && \
-  /opt/homebrew/bin/godot-mono --path src/AstralBreach.Client
+The scripts look for the tools in their usual install places: on macOS, `/usr/local/share/dotnet/dotnet` and `/opt/homebrew/bin/godot-mono`; on Windows, `dotnet` on your `PATH` and the Godot that winget installed. If yours are somewhere else, set `DOTNET` and `GODOT` to their full paths (`run.cmd` reads only `GODOT`).
 
-# Linux / Windows (if dotnet 11 and godot-mono are on PATH):
-# DOTNET_CLI_USE_MSBUILD_SERVER=0 dotnet build src/AstralBreach.Client/AstralBreach.Client.csproj && godot-mono --path src/AstralBreach.Client
-```
+You can also run the game from the editor. Open Godot 4.7.2 (.NET), import `src/AstralBreach.Client/project.godot` and press **F5**; the editor rebuilds C# itself.
 
-- **Running from a git worktree (e.g. `.claude/worktrees/<name>`):** `cd` into that worktree (or pass its `--path .claude/worktrees/<name>/src/AstralBreach.Client`) before building and launching so you don't accidentally run the main checkout's older branch or stale DLL:
-
-```sh
-cd .claude/worktrees/<branch-worktree>
-DOTNET_CLI_USE_MSBUILD_SERVER=0 /usr/local/share/dotnet/dotnet build src/AstralBreach.Client/AstralBreach.Client.csproj && \
-  /opt/homebrew/bin/godot-mono --path src/AstralBreach.Client
-```
+To run a git worktree (for example `.claude/worktrees/<name>`), use that worktree's own script, such as `.claude/worktrees/<name>/tools/run.sh` (on Windows, `.claude\worktrees\<name>\tools\run`). It builds and opens that worktree, not the main checkout.
 
 > On a brand-new clone, Godot will import project metadata into `src/AstralBreach.Client/.godot/` (git-ignored) on first launch.
 
@@ -98,6 +90,8 @@ If `dotnet` or `godot-mono` live at custom paths on your machine, override them 
 DOTNET=/path/to/dotnet GODOT=/path/to/godot-mono tools/smoke.sh
 ```
 
+**Windows:** Run `dotnet test tests\AstralBreach.Domain.Tests\AstralBreach.Domain.Tests.csproj` from any terminal. The Godot check scripts (`tools/smoke.sh`, `tools/sfx-golden.sh`, `tools/client-goldens.sh`) run on macOS and Linux only. They move Godot's save folder to a throwaway directory through `HOME` and the XDG folders, which Godot on Windows ignores, so the smoke test refuses to start there rather than touch your saves.
+
 ---
 
 ## Repository Map
@@ -112,7 +106,7 @@ DOTNET=/path/to/dotnet GODOT=/path/to/godot-mono tools/smoke.sh
 | `src/AstralBreach.Client` | Godot 4.7.2 presentation layer: scenes, presenters/views, shaders, audio playback, and baked unit sprites (`Assets/Units/`). |
 | `data/` | Single source of truth for game content (`units.json`, `cards.json`, `augments.json`, `relics.json`, `commanders.json`, `encounters.json`, `doctrines.json`, `items.json`, `enchantments.json`, `events.json`, `cosmetics.json`). |
 | `tests/` | Unit, characterization/golden, architecture-enforcement, audio, art, client-presentation, and tool test suites. |
-| `tools/` | `AstralBreach.BalanceRunner`, `PixelForge.Studio.Server` / `Web`, `AstralBreach.Art.Sheet`, client goldens, and verification scripts (`smoke.sh`, `sfx-golden.sh`, `client-goldens.sh`, `pf-studio.sh`). |
+| `tools/` | `AstralBreach.BalanceRunner`, `PixelForge.Studio.Server` / `Web`, `AstralBreach.Art.Sheet`, client goldens, and the game launchers (`run.sh`, `run.cmd`), and verification scripts (`smoke.sh`, `sfx-golden.sh`, `client-goldens.sh`, `pf-studio.sh`). |
 | `art/unitforge/` | Procedural 3D-to-pixel-art Unit Forge for authoring standing unit tokens (Standard / Elite / Champion). |
 | `external/PixelForge/` | Git submodule: the pure-C# SDF raymarching & cel-shading pixel-art engine. |
 | `docs/` | Architecture contract, onboarding guides, and content schemas. |
