@@ -35,6 +35,12 @@ internal sealed class ActMapSamples
     public ActMapSource InAct(int act) =>
         new(Run with { Progress = Run.Progress with { ActNumber = act } }, Catalog);
 
+    /// <summary>The act's boss pact, offered and not yet struck.</summary>
+    public static BossPactSnapshot PactOffered => new(CanAwaken: true, IsAwakened: false, TestPact.Terms);
+
+    /// <summary>The act's boss pact, struck: the boss is awake.</summary>
+    public static BossPactSnapshot PactStruck => new(CanAwaken: false, IsAwakened: true, TestPact.Terms);
+
     public static MapNodeId Id(int value) => new(value);
 
     /// <summary>The encounter a node of <paramref name="type"/> holds: one of the game's own for a battle, none for a room.</summary>
@@ -56,7 +62,12 @@ internal sealed class ActMapSamples
         [.. leadsTo.Select(Id)],
         EncounterOf(type),
         EventId: null,
-        new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), EnemyHpMultiplier: 1.0, EnemyDamageMultiplier: 1.0, TotalWaves: 0));
+        new SectorThreatSnapshot(
+            SectorModifierRules.For(SectorModifier.None),
+            EnemyHpMultiplier: 1.0,
+            EnemyDamageMultiplier: 1.0,
+            TotalWaves: 0,
+            Featured: null));
 
     /// <summary>
     /// A map of three floors: node 1 leads to 2 and 3, which both lead to 4, which leads to the boss 5. The commander
@@ -67,5 +78,6 @@ internal sealed class ActMapSamples
         new ActMapLayoutSnapshot(TotalFloors: 4, LanesPerFloor: 2, BossFloor: 3, VaultFloor: null, ForgeFloor: null, []),
         [Node(1, 0, 2, 3), Node(2, 1, 4), Node(3, 1, 4), Node(4, 2, 5), Node(5, 3, MapNodeType.Boss)],
         Id(5),
-        new MapRouteSnapshot(current is { } at ? Id(at) : null, [.. visited.Select(Id)], [.. reachable.Select(Id)]));
+        new MapRouteSnapshot(current is { } at ? Id(at) : null, [.. visited.Select(Id)], [.. reachable.Select(Id)]),
+        PactOffered);
 }

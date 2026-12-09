@@ -98,6 +98,24 @@ public sealed class BattleAggregate : IBattleCombatContext
     public Unit PlayerCommander => _a.Roster.Get(PlayerCommanderId);
 
     public Unit GetUnit(UnitId id) => _a.Roster.Get(id);
+
+    /// <summary>
+    /// How far promoted <paramref name="unit"/> shows: its own stage, and for the enemy the encounter features, at least
+    /// the stage the encounter shows it at. Only the art reads it; combat reads the unit's own stage.
+    /// </summary>
+    public PromotionStage ShownPromotion(Unit unit)
+    {
+        ArgumentNullException.ThrowIfNull(unit);
+        return unit.Faction switch
+        {
+            Faction.Player => unit.Stage,
+            Faction.Enemy => EncounterTierRules.Features(Encounter.Tier, unit.Definition.Profile.UnitClass, bearsDoctrine: DoctrineBearerId == unit.Id)
+                ? PromotionStages.Furthest(unit.Stage, EncounterTierRules.FeaturedStage(Encounter.Tier, ActNumber, BreachDepth, SectorModifier))
+                : unit.Stage,
+            _ => throw new ArgumentOutOfRangeException(nameof(unit), unit.Faction, "A unit fights for the player or the enemy.")
+        };
+    }
+
     public IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction) => _a.Roster.LivingNeighbours(hex, faction);
 
     /// <summary>Every unit placed, alive or dead, in id order; <see cref="GetAliveUnits"/> drops the fallen and keeps arrival order.</summary>

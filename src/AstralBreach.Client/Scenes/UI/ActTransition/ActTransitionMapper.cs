@@ -29,7 +29,7 @@ internal static class ActTransitionMapper
             Vault(transition, catalog),
             transition.CosmeticReward,
             run.Commander.Definition.Id,
-            Readiness(run, transition.Awards),
+            Readiness(run, transition.Awards, catalog),
             transition.Threshold);
     }
 
@@ -96,10 +96,11 @@ internal static class ActTransitionMapper
     }
 
     /// <summary>The run's readiness for the next act, after the transition's <paramref name="awards"/>.</summary>
-    public static TransitionReadinessModel Readiness(RunSnapshot run, ActTransitionAwardsSnapshot awards)
+    public static TransitionReadinessModel Readiness(RunSnapshot run, ActTransitionAwardsSnapshot awards, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(awards);
+        ArgumentNullException.ThrowIfNull(catalog);
         RunCommanderSnapshot commander = run.Commander;
         string hull = HullReadoutText.For(commander.CurrentHp, commander.MaxHp);
         int salvage = run.Inventory.Salvage;
@@ -113,8 +114,13 @@ internal static class ActTransitionMapper
                 ? $"{SalvageAmountText.For(salvage)}  ({SalvageAmountText.Delta(awards.SalvageAwarded)})"
                 : SalvageAmountText.For(salvage),
             string.Create(CultureInfo.InvariantCulture, $"{run.Inventory.Deck.Count} CARDS"),
-            BreachDepthText.Compact(BreachDepthModifiers.ForDepth(depth)));
+            BreachDepthText.Compact(BreachDepthModifiers.ForDepth(depth)),
+            awards.AwakenedBounty is { } bounty ? BountyPaid(bounty, catalog) : null);
     }
+
+    // An awakened boss's bounty is a relic, or the Salvage paid in its place once the run owns every relic.
+    private static string BountyPaid(AwakenedBountySnapshot bounty, IContentCatalog catalog) =>
+        bounty.RelicId is { } relicId ? catalog.GetRelic(relicId).Name : SalvageAmountText.Delta(bounty.Salvage);
 
     // The act the transition follows, in Roman numerals. Acts I–IV can transition onward; Act V ends the run.
     private static string CompletedActNumeral(ActTransitionSnapshot transition) => transition.CompletedActNumber switch

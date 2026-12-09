@@ -14,7 +14,7 @@ public sealed class ActTransitionMapperTests
 {
     private readonly ArmorySamples _samples = new(ShippedContent.Catalog);
 
-    private static ActTransitionAwardsSnapshot Repaired => new(SalvageAwarded: 25, HpRestored: 10, MaxHpBonus: 0);
+    private static ActTransitionAwardsSnapshot Repaired => new(SalvageAwarded: 25, HpRestored: 10, MaxHpBonus: 0, AwakenedBounty: null);
 
     // A boss offers three relics at most.
     private static IReadOnlyList<RelicDefId> ThreeRelics => [new("nanite_hive"), new("astral_reactor"), new("astral_crown")];
@@ -151,21 +151,22 @@ public sealed class ActTransitionMapperTests
     [Fact]
     public void ReadinessShowsTheHullTheSalvageTheDeckAndTheDepth()
     {
-        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([_samples.Catalog.DeckCard(4, _samples.Banner)]), armory: null), Repaired);
+        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([_samples.Catalog.DeckCard(4, _samples.Banner)]), armory: null), Repaired, _samples.Catalog);
 
         Assert.Equal("60/75  (+10 REPAIRED)", readiness.Hull);
         Assert.Equal(TransitionTone.HpGreen, readiness.HullTone);
         Assert.Equal("120 ◈  (+25 ◈)", readiness.Salvage);
         Assert.Equal("1 CARDS", readiness.Deck);
         Assert.Equal("D0 STANDARD BREACH", readiness.Depth);
+        Assert.Null(readiness.AwakenedBounty);
     }
 
     [Fact]
     public void AMaxHullBonusIsNamedAndNoSalvageAwardIsLeftOut()
     {
-        var awards = new ActTransitionAwardsSnapshot(SalvageAwarded: 0, HpRestored: 10, MaxHpBonus: 5);
+        var awards = new ActTransitionAwardsSnapshot(SalvageAwarded: 0, HpRestored: 10, MaxHpBonus: 5, AwakenedBounty: null);
 
-        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([]), armory: null), awards);
+        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([]), armory: null), awards, _samples.Catalog);
 
         Assert.Equal("60/75  (+10 HP, +5 MAX)", readiness.Hull);
         Assert.Equal("120 ◈", readiness.Salvage);
@@ -177,7 +178,28 @@ public sealed class ActTransitionMapperTests
         RunSnapshot run = _samples.Run(Inventory([]), armory: null);
         RunSnapshot low = run with { Commander = run.Commander with { CurrentHp = 26 } };
 
-        Assert.Equal(TransitionTone.EnemyAccent, ActTransitionMapper.Readiness(low, Repaired).HullTone);
+        Assert.Equal(TransitionTone.EnemyAccent, ActTransitionMapper.Readiness(low, Repaired, _samples.Catalog).HullTone);
+    }
+
+    [Fact]
+    public void ReadinessNamesTheRelicAnAwakenedBossGranted()
+    {
+        var relicId = new RelicDefId("nanite_hive");
+        var awards = Repaired with { AwakenedBounty = new AwakenedBountySnapshot(relicId, Salvage: 0) };
+
+        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([]), armory: null), awards, _samples.Catalog);
+
+        Assert.Equal(_samples.Catalog.GetRelic(relicId).Name, readiness.AwakenedBounty);
+    }
+
+    [Fact]
+    public void ReadinessShowsTheSalvageAnAwakenedBossPaidInPlaceOfARelic()
+    {
+        var awards = Repaired with { AwakenedBounty = new AwakenedBountySnapshot(RelicId: null, TestPact.Terms.SalvageInPlaceOfRelic) };
+
+        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([]), armory: null), awards, _samples.Catalog);
+
+        Assert.Equal(SalvageAmountText.Delta(TestPact.Terms.SalvageInPlaceOfRelic), readiness.AwakenedBounty);
     }
 
     private static ActTransitionSnapshot Transition(IReadOnlyList<RelicDefId> relics, RelicDefId? claimed) =>

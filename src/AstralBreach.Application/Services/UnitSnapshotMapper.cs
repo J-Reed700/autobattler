@@ -11,9 +11,10 @@ internal static class UnitSnapshotMapper
 {
     /// <summary>
     /// <paramref name="u"/> as it stands at <paramref name="position"/> with <paramref name="footprint"/>;
-    /// <paramref name="canReposition"/> is the battle's answer, which only a unit in a battle has.
+    /// <paramref name="canReposition"/> is the battle's answer, which only a unit in a battle has, and
+    /// <paramref name="shownPromotion"/> is how far promoted its art shows it.
     /// </summary>
-    public static UnitSnapshot Map(Unit u, HexCoord position, UnitFootprint footprint, bool canReposition) =>
+    public static UnitSnapshot Map(Unit u, HexCoord position, UnitFootprint footprint, bool canReposition, PromotionStage shownPromotion) =>
         new(
             Id: u.Id,
             Faction: u.Faction,
@@ -35,7 +36,7 @@ internal static class UnitSnapshotMapper
                 CanReposition: canReposition,
                 BossPhase: BuildBossPhase(u)),
             Stats: BuildStats(u),
-            Loadout: BuildLoadout(u));
+            Loadout: BuildLoadout(u, shownPromotion));
 
     private static UnitStatsSnapshot BuildStats(Unit u) =>
         new(
@@ -47,7 +48,7 @@ internal static class UnitSnapshotMapper
             ThornsDamage: u.ThornsDamage,
             Strike: new UnitStrikeSnapshot(Range: u.Stats.Range, Haste: u.Stats.Offense.Haste));
 
-    private static UnitLoadoutSnapshot BuildLoadout(Unit u)
+    private static UnitLoadoutSnapshot BuildLoadout(Unit u, PromotionStage shownPromotion)
     {
         UnitStats baseline = u.TierBaseline;
         return new UnitLoadoutSnapshot(
@@ -60,7 +61,8 @@ internal static class UnitSnapshotMapper
                 Range: baseline.Range,
                 Haste: baseline.Offense.Haste),
             AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
-            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
+            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList(),
+            ShownPromotion: shownPromotion);
     }
 
     private static BossPhaseSnapshot? BuildBossPhase(Unit u)

@@ -34,6 +34,7 @@ public sealed class RunRestoreRulesTests
         ("on the boss with gear and an enchantment", static () => (RestoreFixture.OnTheBoss(), RestoreFixture.Map)),
         ("at the act transition", static () => (RestoreFixture.AtTransition(), RestoreFixture.Map)),
         ("at the act transition with its relic claimed", static () => (RestoreFixture.AtTransitionRelicClaimed(), RestoreFixture.Map)),
+        ("at the act transition from an awakened boss", static () => RestoreFixture.AtTransitionFromAnAwakenedBoss()),
         ("at the transition into the last act", RestoreFixture.AtTransitionIntoLastAct),
         ("on the last act's boss", RestoreFixture.OnTheLastBoss)
     ];

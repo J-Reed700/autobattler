@@ -36,6 +36,6 @@ internal static class BattleCompletion
         };
         return RunChange.To(MapNodePhases.AfterBattleWon(node.NodeType) == RunPhase.BattleReward
             ? BattleSpoils.Award(won, content, node, ownedCosmeticIds)
-            : BossVictory.Settle(won, content, ownedCosmeticIds));
+            : BossVictory.Settle(won, content, node, ownedCosmeticIds));
     }
 }

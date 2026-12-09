@@ -106,6 +106,25 @@ public sealed class RunPlayabilityChecksTests
             Problems(catalog, ContentProblemKind.DanglingReference, ContentProblemKind.BossEncounterWithoutBoss));
     }
 
+    [Theory]
+    [InlineData(EncounterTier.Skirmish)]
+    [InlineData(EncounterTier.Elite)]
+    public void ABossClassUnitSpawnedBelowTheBossTierIsReportedAtItsSpawn(EncounterTier tier)
+    {
+        SyntheticContentCatalog catalog = Real();
+        UnitDefId bossUnit = catalog.Units.Values.First(static unit => unit.Profile.UnitClass == UnitClass.Boss).Id;
+        EncounterDefinition fight = catalog.Encounters.Values.First(encounter => encounter.Tier == tier);
+        catalog.Put(fight with { Spawns = [.. fight.Spawns, new EnemySpawnSpec(bossUnit, 5, 2, SpawnPulse: 2, StartingTier: PromotionTiers.Base)] });
+
+        Assert.Equal(
+            [new ContentProblem(ContentProblemKind.BossOutsideBossFight, $"{EncountersSection}[{fight.Id.Value}].Spawns[{fight.Spawns.Count}]", bossUnit.Value)],
+            Problems(catalog, ContentProblemKind.BossOutsideBossFight));
+    }
+
+    [Fact]
+    public void TheShippedBossesFightOnlyInBossFights() =>
+        Assert.Empty(Problems(Real(), ContentProblemKind.BossOutsideBossFight));
+
     [Fact]
     public void AnAnomalyWithABlankDescriptionIsReportedAtItsDescription()
     {

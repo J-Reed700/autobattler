@@ -68,6 +68,21 @@ public sealed class RunRoomRulesTests
             static () => AtForgeOffering([.. Enum.GetValues<ForgeAscensionTributeKind>().Take(ForgeCampState.MinimumTributeOfferCount - 1), (ForgeAscensionTributeKind)99])),
         RestoreCase.OnMap("forge camp offering a tribute twice", "Saved forge camp offers duplicate ascension tribute 'BloodTithe'.",
             static () => AtForgeOffering([ForgeAscensionTributeKind.BloodTithe, ForgeAscensionTributeKind.BloodTithe])),
+        RestoreCase.OnMap("bounty for a boss left asleep", "Saved transition pays a bounty for a boss that was not awakened.",
+            static () => RestoreFixture.AtTransition(static transition => transition with
+            {
+                Awards = transition.Awards with { AwakenedBounty = new AwakenedBossBounty(RelicId: null) }
+            })),
+        new("no bounty for an awakened boss", "Saved transition pays no bounty for an awakened boss.",
+            static () => RestoreFixture.AtTransitionFromAnAwakenedBoss(static transition => transition with
+            {
+                Awards = transition.Awards with { AwakenedBounty = null }
+            })),
+        new("bounty relic not owned", $"Saved transition's bounty granted relic {RestoreContent.BossRelic}, which the run does not own.",
+            static () => RestoreFixture.AtTransitionFromAnAwakenedBoss(static transition => transition with
+            {
+                Awards = transition.Awards with { AwakenedBounty = new AwakenedBossBounty(RestoreContent.BossRelic) }
+            })),
         RestoreCase.OnMap("vault taking Salvage away", "Saved vault offers -1 Salvage; a cache never takes Salvage away.",
             static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { SalvageOffer = -1 } } }))
     ];

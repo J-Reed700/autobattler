@@ -52,7 +52,7 @@ internal static class UnitDossierMapper
             accent.Lerp(AstralPalette.TextSecondary, 0.35f),
             unit.Profile.Name,
             unit.Profile.DefId,
-            unit.Loadout.Stage,
+            unit.Loadout.ShownPromotion,
             cosmetics);
     }
 
