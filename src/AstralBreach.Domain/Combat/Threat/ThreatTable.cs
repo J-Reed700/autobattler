@@ -4,8 +4,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Combat.Threat;
 
 /// <summary>
-/// Tracks per-unit accumulated aggro/threat from damage, Bulwark tanking, support healing/shielding, and status
-/// infliction, together with active target locks for hysteresis and deterministic decay.
+/// Tracks per-unit accumulated aggro/threat on enemy units (from damage, Bulwark tanking, support healing/shielding,
+/// and status infliction), together with active target locks for hysteresis and deterministic decay.
 /// </summary>
 public sealed class ThreatTable : IReadOnlyThreatTable
 {
@@ -39,7 +39,7 @@ public sealed class ThreatTable : IReadOnlyThreatTable
         }
 
         double gain = finalDamage * ThreatTuning.DamageThreatFactor * ArchetypeMultiplier(source);
-        AddThreat(target.Id, source.Id, gain);
+        AddPassiveThreat(target, source.Id, gain);
     }
 
     public void RecordSupport(Unit source, HexCoord beneficiaryPos, int amount, IReadOnlyList<PositionedUnit> livingOpponents)
@@ -54,7 +54,7 @@ public sealed class ThreatTable : IReadOnlyThreatTable
         {
             if (opponent.DistanceTo(beneficiaryPos) <= ThreatTuning.SupportThreatRadius)
             {
-                AddThreat(opponent.Unit.Id, source.Id, gain);
+                AddPassiveThreat(opponent.Unit, source.Id, gain);
             }
         }
     }
@@ -67,7 +67,7 @@ public sealed class ThreatTable : IReadOnlyThreatTable
         }
 
         double gain = stacks * ThreatTuning.StatusThreatPerStack * ArchetypeMultiplier(source);
-        AddThreat(target.Id, source.Id, gain);
+        AddPassiveThreat(target, source.Id, gain);
     }
 
     public void LockTarget(UnitId actorId, UnitId targetId) => _locks[actorId] = targetId;
@@ -144,6 +144,15 @@ public sealed class ThreatTable : IReadOnlyThreatTable
             {
                 map[key] = decayed;
             }
+        }
+    }
+
+    private void AddPassiveThreat(Unit actor, UnitId opponentId, double amount)
+    {
+        // Player units ignore passive aggro and stick to their targeting roles and Taunts.
+        if (actor.Faction == Faction.Enemy)
+        {
+            AddThreat(actor.Id, opponentId, amount);
         }
     }
 
