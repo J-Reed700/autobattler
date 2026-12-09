@@ -14,13 +14,9 @@ Complete command reference for every developer tool, test project, and headless 
 
 ## 1. Running the Game
 
+`tools/run.sh` (macOS / Linux) or `tools\run` (Windows) builds the C# client and then launches the game.
+
 ```sh
-# Build the Godot C# client
-$DOTNET build src/AstralBreach.Client/AstralBreach.Client.csproj
-
-# Launch the game from terminal
-"$GODOT" --path src/AstralBreach.Client
-
 # First-time headless import (if .godot/ doesn't exist yet)
 "$GODOT" --headless --path src/AstralBreach.Client --import
 ```
