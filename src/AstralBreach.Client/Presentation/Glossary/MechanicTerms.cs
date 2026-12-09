@@ -64,7 +64,7 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("AGGRO • TARGET SWITCHING", AstralPalette.Gold),
             pattern: @"Aggro|Combat\s+Threat",
-            body: $"Damage, nearby healing/shielding, and status stacks build threat against enemies; Bulwark hits generate {Figure(Rules.Combat.Threat.BulwarkThreatMultiplier)}× threat. Switching away from a locked target requires +{PercentOver(Rules.Combat.Threat.MeleePullMultiplier)}% more threat in melee or +{PercentOver(Rules.Combat.Threat.RangedPullMultiplier)}% at range.",
+            body: $"Damage, nearby healing/shielding, and status stacks build threat against enemies; Bulwark hits generate {Figure(Rules.Combat.Threat.BulwarkThreatMultiplier)}× threat. Allied units ignore passive threat and stick to their targeting roles and Taunts. Switching away from a locked target requires +{PercentOver(Rules.Combat.Threat.MeleePullMultiplier)}% more threat in melee or +{PercentOver(Rules.Combat.Threat.RangedPullMultiplier)}% at range.",
             relatedIds: ["taunt", "bulwark"]),
 
         GlossaryTerm.Of(
