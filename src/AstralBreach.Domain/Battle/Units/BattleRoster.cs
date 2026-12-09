@@ -57,7 +57,7 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
     }
 
     /// <summary>The enemy's leader: its first living boss or commander; null when none lives.</summary>
-    public Unit? EnemyLeader() => GetAlive(Faction.Enemy).FirstOrDefault(unit => unit.IsBoss || unit.IsCommander);
+    public Unit? EnemyLeader() => GetAlive(Faction.Enemy).FirstOrDefault(unit => unit.IsLeader);
 
     public HexCoord? PositionOf(UnitId id) => Grid.GetUnitPosition(id);
 
