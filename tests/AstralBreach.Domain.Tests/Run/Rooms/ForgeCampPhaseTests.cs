@@ -22,5 +22,8 @@ public sealed class ForgeCampPhaseTests
         Assert.Equal(RunOperationError.WrongPhase, _run.UseForgeRest());
         Assert.Equal(RunOperationError.WrongPhase, _run.UseForgeUpgrade(_run.Deck[0].RunCardId));
         Assert.Equal(RunOperationError.WrongPhase, _run.UseForgeEnchant(_run.Deck[0].RunCardId, VanguardWorld.EnchantmentId));
+        Assert.Equal(
+            RunOperationError.WrongPhase,
+            _run.UseForgeAscend(_run.Deck[0].RunCardId, ForgeAscensionPayment.ResourceOnly(ForgeAscensionTributeKind.AstralBullion)));
     }
 }

@@ -86,11 +86,12 @@ internal sealed class ForgeAscendPage
     public void ShowPicks(ForgeSelection selection, ForgeConfirmModel confirm)
     {
         ArgumentNullException.ThrowIfNull(selection);
-        if (_shown is not null && selection.AscendTribute != _renderedTribute)
+        _ = _shown ?? throw new InvalidOperationException("Picks were shown before the ascend page showed any offer.");
+        if (selection.AscendTribute != _renderedTribute)
         {
             RebuildForTribute(selection.AscendTribute, selection.AscendTarget);
         }
-        else if (_shown is not null && selection.AscendTarget != _renderedSacrificesForTarget)
+        else if (selection.AscendTarget != _renderedSacrificesForTarget)
         {
             RebuildStep3(FindOffer(selection.AscendTribute), selection.AscendTarget);
         }

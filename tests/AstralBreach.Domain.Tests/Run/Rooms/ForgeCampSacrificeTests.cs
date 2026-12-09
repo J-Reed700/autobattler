@@ -55,14 +55,24 @@ public sealed class ForgeCampSacrificeTests
     [Fact]
     public void SmeltingStashGearRemovesOnlyOneCopy()
     {
-        RunAggregate run = AtForgeWithTribute(ForgeAscensionTributeKind.GearSmelt, GearSalvage);
+        RunAggregate run = AtForgeWith(
+            [ForgeAscensionTributeKind.GearSmelt],
+            memento =>
+            {
+                RunMemento rich = WithRichLoadout(memento);
+                return rich with
+                {
+                    Loadout = rich.Loadout with { ItemStash = [GearItemId, GearItemId] },
+                    Resources = rich.Resources with { Salvage = GearSalvage }
+                };
+            });
 
         Assert.Equal(
             RunOperationError.None,
             run.UseForgeAscend(
                 run.Deck[0].RunCardId,
                 ForgeAscensionPayments.WithGear(ForgeAscensionTributeKind.GearSmelt, GearSacrificeTarget.FromStash(GearItemId))));
-        Assert.Empty(run.ItemStash);
+        Assert.Equal([GearItemId], run.ItemStash);
         Assert.Equal([GearItemId], run.CommanderEquippedItemIds);
     }
 

@@ -15,7 +15,7 @@ internal sealed class ShieldGainedFormatter : CombatLogFormatter<ShieldGainedEve
 
         string subject = CombatLogMarkup.Subject(names, ev.SourceId, ev.TargetId);
         return LoggedEvent.Line(
-            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Shield}]{CombatLogText.ShieldTag}[/color][/b] {subject}: [b][color={CombatLogInk.Shield}]+{ev.Amount} SHD[/color][/b]",
+            $"{CombatLogMarkup.TimeTag(ev.Tick)} [b][color={CombatLogInk.Shield}]{CombatLogText.ShieldTag}[/color][/b] {subject}: [b][color={CombatLogInk.Shield}]+{ev.Amount} {CombatLogText.ShieldTag}[/color][/b]",
             isCommanderFocus: names.IsCommander(ev.TargetId),
             CombatLogCategory.Heal);
     }

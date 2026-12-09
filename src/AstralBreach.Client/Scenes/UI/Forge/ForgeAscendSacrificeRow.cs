@@ -4,7 +4,7 @@ using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Forge;
 
-/// <summary>One sacrificeable card, gear item, or relic row in Step 2 of the Forge's Ascend Unit tab.</summary>
+/// <summary>One sacrificeable card, gear item, or relic row in Step 3 of the Forge's Ascend Unit tab.</summary>
 internal static class ForgeAscendSacrificeRow
 {
     public static (PanelContainer Panel, Button Select) Build(

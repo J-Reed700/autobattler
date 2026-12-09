@@ -175,10 +175,7 @@ internal sealed class RunPolicy
 
     private static string? TryAscendAtForge(RunSession session, RunSnapshot snapshot)
     {
-        if (snapshot.PhaseState.Stops.ActiveForge is not { } forge)
-        {
-            return null;
-        }
+        ForgeCampSnapshot forge = RunPhaseState.Require(snapshot.PhaseState.Stops.ActiveForge, snapshot.Phase);
 
         foreach (ForgeAscensionOfferSnapshot offer in forge.AscensionOffers)
         {

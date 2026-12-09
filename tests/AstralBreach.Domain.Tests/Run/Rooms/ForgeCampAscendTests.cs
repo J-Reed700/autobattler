@@ -271,4 +271,55 @@ public sealed class ForgeCampAscendTests
         Assert.Equal(PromotionTiers.Apex, unit.Tier);
         Assert.Equal(2, unit.AttachedAugments.Count);
     }
+
+    [Fact]
+    public void UnknownTargetCardAndMinimumSizeDeckCardSacrificeAreRefused()
+    {
+        RunAggregate run = AtForgeWithTribute(ForgeAscensionTributeKind.AstralBullion, salvage: 700);
+        Assert.Equal(
+            RunOperationError.RunCardNotFound,
+            run.UseForgeAscend(new RunCardId(9999), ForgeAscensionPayment.ResourceOnly(ForgeAscensionTributeKind.AstralBullion)));
+
+        int cannibalizeSalvage = ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.UnitCannibalize, PromotionTiers.Veteran);
+        RunAggregate smallestDeck = AtForgeWithTribute(
+            ForgeAscensionTributeKind.UnitCannibalize,
+            salvage: cannibalizeSalvage,
+            deckTransform: deck => deck with { Cards = [.. deck.Cards.Take(RunDeck.MinimumSize)] });
+        Assert.Equal(
+            RunOperationError.DeckAtMinimumSize,
+            smallestDeck.UseForgeAscend(
+                smallestDeck.Deck[0].RunCardId,
+                ForgeAscensionPayments.WithCard(ForgeAscensionTributeKind.UnitCannibalize, smallestDeck.Deck[1].RunCardId)));
+    }
+
+    [Theory]
+    [InlineData(PromotionTiers.Base - 1)]
+    [InlineData(PromotionTiers.PastApex)]
+    public void CardInstanceRefusesOutOfRangeStartingTierOnAUnitCard(int invalidTier)
+    {
+        CardDefinition unitCard = RestoreContent.For(RestoreFixture.Map).Cards[RestoreContent.StarterUnit];
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => new CardInstance(new CardInstanceId(1), unitCard, upgradeLevel: 0, enchantment: null, equippedItems: [], invalidTier));
+    }
+
+    [Theory]
+    [InlineData(PromotionTiers.Base)]
+    [InlineData(PromotionTiers.PastApex)]
+    public void ForgeAscensionRulesRefusesOutOfRangeTargetTier(int invalidTargetTier)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.AstralBullion, invalidTargetTier));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ForgeAscensionRules.HullHpCost(ForgeAscensionTributeKind.BloodTithe, invalidTargetTier));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ForgeAscensionRules.MaxHpCost(ForgeAscensionTributeKind.BloodTithe, invalidTargetTier));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(RunActs.Total + 1)]
+    public void CardStartingTierOddsRefusesUnknownActNumber(int invalidAct)
+    {
+        CardDefinition unitCard = RestoreContent.For(RestoreFixture.Map).Cards[RestoreContent.StarterUnit];
+        var rng = new DeterministicRng(1UL);
+        Assert.Throws<ArgumentOutOfRangeException>(() => CardStartingTierOdds.RollForReward(unitCard, invalidAct, rng));
+        Assert.Throws<ArgumentOutOfRangeException>(() => CardStartingTierOdds.RollForShop(unitCard, invalidAct, rng));
+    }
 }
