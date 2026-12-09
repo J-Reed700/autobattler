@@ -8,7 +8,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 /// <summary>
 /// The seeded battles the board golden shows: Vaelis's starter deck against the act 1 boss, whose vault brings a boss,
 /// a turret, troopers and later breaches, so one battle reaches most of what the board draws; then the same deck and
-/// seed against an Act 4 boss fought on the Colossal 9x7 board.
+/// seed against an Act 4 boss, bound afresh in that act's theme. Both are fought on the Colossal 9x7 board.
 /// </summary>
 internal static class BoardBattle
 {

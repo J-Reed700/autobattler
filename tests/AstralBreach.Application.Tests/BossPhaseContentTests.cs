@@ -15,6 +15,7 @@ using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.TestSupport;
@@ -126,6 +127,17 @@ public sealed class BossPhaseContentTests
             Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 2);
             Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 3);
         }
+    }
+
+    [Fact]
+    public void EveryStandardActBossFightsOnTheColossalBoard()
+    {
+        List<EncounterDefinition> bosses = _catalog.Encounters.Values
+            .Where(e => e.IsBoss && e.ActNumber <= RunActs.StandardFinal)
+            .ToList();
+
+        Assert.Equal(9, bosses.Count);
+        Assert.All(bosses, boss => Assert.Equal(BattlefieldLayout.Colossal9x7, boss.BoardLayout));
     }
 
     [Fact]
