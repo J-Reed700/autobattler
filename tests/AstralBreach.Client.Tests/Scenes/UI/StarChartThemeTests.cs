@@ -34,6 +34,13 @@ public sealed class StarChartThemeTests
         }
     }
 
+    [Fact]
+    public void TheVoidDimensionReadsAsItsOwnAct()
+    {
+        Assert.Equal("THE VOID DIMENSION", StarChartTheme.GetActTitle(RunActs.Total));
+        Assert.Equal("bg_act5_void_dimension", StarChartTheme.GetActBackdropKey(RunActs.Total));
+    }
+
     [Theory]
     [InlineData(RunActs.First - 1)]
     [InlineData(RunActs.Total + 1)]

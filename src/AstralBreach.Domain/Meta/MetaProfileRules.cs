@@ -75,7 +75,7 @@ internal static class MetaProfileRules
             $"Saved run '{run.RunId}' reached Act {outcome.ActReached}; {RunActs.PlayedRange}.");
         UnreachableStateException.ThrowUnless(
             !outcome.Victory || RunActs.CanWinIn(outcome.ActReached),
-            $"Saved run '{run.RunId}' was won in Act {outcome.ActReached}; a run is won by beating Act {RunActs.StandardFinal} or Act {RunActs.Total}.");
+            $"Saved run '{run.RunId}' was won in Act {outcome.ActReached}; {RunActs.WinnableRange}.");
         RequireAtLeast(outcome.BattlesWon, 0, $"run '{run.RunId}' has battles won");
         RequireAtLeast(outcome.ElitesDefeated, 0, $"run '{run.RunId}' has elites defeated");
         UnreachableStateException.ThrowUnless(

@@ -93,7 +93,7 @@ public sealed class MetaProgressionTests
         RunHistorySnapshot run = Assert.Single(meta.RecentRuns);
         Assert.Equal(new RunSettingsSnapshot(entry.Identity.RunId, 42UL, BattleModeKind.RealtimeBlitz, 3), run.Settings);
         Assert.Equal((Vaelis, FinishedAt), (run.CommanderId, run.CompletedAtUtc));
-        Assert.Equal(new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2, FloorsCleared: 18, IsMythicVictory: false), run.Outcome);
+        Assert.Equal(new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2, FloorsCleared: 18, VictoryTier: RunVictoryTier.Standard), run.Outcome);
         Assert.Single(meta.Leaderboard);
         Assert.Equal(1, meta.Leaderboard[0].OverallRank);
         Assert.True(meta.Cosmetics.IsUnlocked(Crown));
@@ -207,7 +207,7 @@ public sealed class MetaProgressionTests
         Assert.Equal(won.Settings, run.Settings);
         Assert.Equal((Vaelis, FinishedAt), (run.CommanderId, run.CompletedAtUtc));
         Assert.Equal(
-            new RunOutcomeSnapshot(true, won.Progress.ActNumber, won.Progress.BattlesWon, won.Progress.ElitesDefeated, won.Progress.FloorsCleared, won.Progress.IsMythicVictory),
+            new RunOutcomeSnapshot(true, won.Progress.ActNumber, won.Progress.BattlesWon, won.Progress.ElitesDefeated, won.Progress.FloorsCleared, won.Progress.VictoryTier),
             run.Outcome);
         Assert.Equal(1, progression.StandingOf(won.Settings.RunId).LeaderboardRank);
         Assert.Equal(

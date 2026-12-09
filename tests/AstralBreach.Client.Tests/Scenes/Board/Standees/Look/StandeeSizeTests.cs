@@ -6,6 +6,13 @@ namespace AstralBreach.Client.Tests.Scenes.Board.Standees.Look;
 public sealed class StandeeSizeTests
 {
     [Fact]
+    public void ALeviathanUnitTowersAboveColossalWhateverElseItIs()
+    {
+        Assert.Same(StandeeSize.Leviathan, StandeeSize.Of(new StandeeRank(Large: true, Hero: false, Stage: PromotionStage.Base, Footprint: UnitFootprint.LeviathanRing)));
+        Assert.Same(StandeeSize.Leviathan, StandeeSize.Of(new StandeeRank(Large: false, Hero: false, Stage: PromotionStage.Base, Footprint: UnitFootprint.LeviathanRing)));
+    }
+
+    [Fact]
     public void AColossalUnitTowersAboveLargeWhateverElseItIs()
     {
         Assert.Same(StandeeSize.Colossal, StandeeSize.Of(new StandeeRank(Large: true, Hero: false, Stage: PromotionStage.Base, Footprint: UnitFootprint.ColossalDiamond)));
@@ -39,5 +46,6 @@ public sealed class StandeeSizeTests
         Assert.Equal(new StandeeSize(1.12f, 1.86f, 0.85f, 1.74f, 1.12f), StandeeSize.Hero);
         Assert.Equal(new StandeeSize(1.18f, 2.00f, 0.91f, 1.84f, 1.18f), StandeeSize.Large);
         Assert.Equal(new StandeeSize(1.85f, 3.30f, 1.50f, 2.95f, 1.85f), StandeeSize.Colossal);
+        Assert.Equal(new StandeeSize(2.40f, 4.35f, 1.95f, 3.80f, 2.40f), StandeeSize.Leviathan);
     }
 }

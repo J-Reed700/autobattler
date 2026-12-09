@@ -4273,5 +4273,501 @@
         "spawnPulse": 3
       }
     ]
+  },
+  {
+    "id": "enc_act5_skirmish_nether_prowl",
+    "name": "Nether Prowl Pack",
+    "actNumber": 5,
+    "tier": "Skirmish",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "nether_void_stalker",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_eye_watcher",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_skirmish_monolith_vanguard",
+    "name": "Monolith Husk Phalanx",
+    "actNumber": 5,
+    "tier": "Skirmish",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_abyssal_hulker",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "enemy_null_reaver",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_skirmish_rift_chorus",
+    "name": "Rift Chorus",
+    "actNumber": 5,
+    "tier": "Skirmish",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_eye_watcher",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "enemy_horizon_rift_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 4,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_elite_nether_coven",
+    "name": "Nether Coven Strike",
+    "actNumber": 5,
+    "doctrineId": "doctrine_umbral_mark",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_void_stalker",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_void_stalker",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_eye_watcher",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true,
+        "startingTier": 3
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "enemy_null_reaver",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_elite_chasm_stampede",
+    "name": "Chasm Stampede",
+    "actNumber": 5,
+    "doctrineId": "doctrine_blood_in_the_water",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "nether_abyssal_hulker",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true,
+        "startingTier": 3
+      },
+      {
+        "unitDefId": "nether_abyssal_hulker",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_elite_unraveling_choir",
+    "name": "The Unraveling Choir",
+    "actNumber": 5,
+    "doctrineId": "doctrine_temporal_backlash",
+    "tier": "Elite",
+    "boardLayout": "Standard7x6",
+    "spawns": [
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true,
+        "startingTier": 3
+      },
+      {
+        "unitDefId": "nether_eye_watcher",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "enemy_horizon_rift_weaver",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_void_stalker",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "nether_eye_watcher",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_boss_ocularis",
+    "name": "Sanctum of the Blind Star",
+    "actNumber": 5,
+    "doctrineId": "doctrine_feedback_loop",
+    "tier": "Boss",
+    "boardLayout": "Leviathan11x8",
+    "spawns": [
+      {
+        "unitDefId": "boss_ocularis_unseen",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "startingTier": 3
+      },
+      {
+        "unitDefId": "nether_eye_watcher",
+        "col": 10,
+        "row": 2,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 10,
+        "row": 5,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 7,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "nether_eye_watcher",
+        "col": 9,
+        "row": 6,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 10,
+        "row": 3,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 7,
+        "row": 6,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_boss_yogg_vael",
+    "name": "The Crawling Chasm",
+    "actNumber": 5,
+    "doctrineId": "doctrine_blood_in_the_water",
+    "tier": "Boss",
+    "boardLayout": "Leviathan11x8",
+    "spawns": [
+      {
+        "unitDefId": "boss_yogg_vael",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_abyssal_hulker",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "startingTier": 3
+      },
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 6,
+        "row": 5,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 7,
+        "row": 1,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 7,
+        "row": 6,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "mythic_abyssal_tendril",
+        "col": 9,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "nether_abyssal_hulker",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "nether_maw_hound",
+        "col": 10,
+        "row": 6,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act5_boss_khathun",
+    "name": "Spire of Unmaking",
+    "actNumber": 5,
+    "doctrineId": "doctrine_temporal_backlash",
+    "tier": "Boss",
+    "boardLayout": "Leviathan11x8",
+    "spawns": [
+      {
+        "unitDefId": "boss_khathun_architect",
+        "col": 8,
+        "row": 4,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "startingTier": 3
+      },
+      {
+        "unitDefId": "nether_void_stalker",
+        "col": 6,
+        "row": 5,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "enemy_null_reaver",
+        "col": 10,
+        "row": 2,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
+        "unitDefId": "nether_rift_acolyte",
+        "col": 10,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "nether_void_stalker",
+        "col": 7,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "nether_shard_sentinel",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "enemy_null_reaver",
+        "col": 9,
+        "row": 6,
+        "spawnPulse": 3
+      }
+    ]
   }
 ]

@@ -87,7 +87,7 @@ public sealed class MetaProfileRulesTests
             static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ActReached = RunActs.First - 1 } })),
         ("entry after the last act", $"reached Act {RunActs.Total + 1}; {RunActs.PlayedRange}.",
             static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ActReached = RunActs.Total + 1 } })),
-        ("entry won before the standard final act", $"was won in Act 2; a run is won by beating Act {RunActs.StandardFinal} or Act {RunActs.Total}.",
+        ("entry won before the standard final act", $"was won in Act 2; {RunActs.WinnableRange}.",
             static () => WithVictory(static victory => victory with { Outcome = victory.Outcome with { ActReached = 2 } })),
         ("entry with fewer floors than battles", "cleared 3 floors with 4 battles won.",
             static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { FloorsCleared = 3 } })),

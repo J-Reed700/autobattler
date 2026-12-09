@@ -48,7 +48,7 @@ public sealed class BattleCompletionTests
         Assert.Equal(RunPhase.ActTransition, act3WinRun.Phase);
         Assert.NotNull(act3WinRun.PendingActTransition);
         Assert.Equal(RunActs.StandardFinal, act3WinRun.PendingActTransition!.CompletedActNumber);
-        Assert.Equal(RunActs.Total, act3WinRun.PendingActTransition.NextActNumber);
+        Assert.Equal(RunActs.MythicFinal, act3WinRun.PendingActTransition.NextActNumber);
         Assert.True(act3WinRun.PendingActTransition.CanExtract);
         Assert.Equal(110, act3WinRun.MaxHp);
         Assert.Equal(95, act3WinRun.CurrentHp);
@@ -56,38 +56,57 @@ public sealed class BattleCompletionTests
         Assert.Equal(1, act3WinRun.BattlesWon);
 
         CosmeticDefId? trophy = act3WinRun.PendingActTransition.CosmeticReward;
-        Assert.Equal(RunOperationError.None, act3WinRun.ExtractFromBreachThreshold());
+        Assert.Equal(RunOperationError.None, act3WinRun.ExtractForVictory());
         Assert.Equal(RunPhase.Victory, act3WinRun.Phase);
         Assert.Null(act3WinRun.PendingActTransition);
-        Assert.False(act3WinRun.IsMythicVictory);
+        Assert.Equal(RunVictoryTier.Standard, act3WinRun.VictoryTier);
         Assert.Equal(trophy, act3WinRun.VictoryCosmeticReward);
     }
 
     [Fact]
-    public void AnActFourBossVictoryWinsTheMythicBreachDirectly()
+    public void AnActFourBossVictoryOpensTheVoidPortalWithMythicExtractionAllowed()
     {
-        RunAggregate act4WinRun = StartOnABoss(actNumber: RunActs.Total, seed: 15UL);
+        RunAggregate act4WinRun = StartOnABoss(actNumber: RunActs.MythicFinal, seed: 15UL);
 
         Assert.Equal(RunOperationError.None, act4WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
+        Assert.Equal(RunPhase.ActTransition, act4WinRun.Phase);
+        Assert.NotNull(act4WinRun.PendingActTransition);
+        Assert.Equal(RunActs.MythicFinal, act4WinRun.PendingActTransition!.CompletedActNumber);
+        Assert.Equal(RunActs.Total, act4WinRun.PendingActTransition.NextActNumber);
+        Assert.Equal(ActTransitionKind.VoidPortal, act4WinRun.PendingActTransition.Kind);
+        Assert.True(act4WinRun.PendingActTransition.CanExtract);
+        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.MythicFinal), act4WinRun.Salvage);
+
+        Assert.Equal(RunOperationError.None, act4WinRun.ExtractForVictory());
         Assert.Equal(RunPhase.Victory, act4WinRun.Phase);
-        Assert.Null(act4WinRun.PendingActTransition);
-        Assert.True(act4WinRun.IsMythicVictory);
-        Assert.Equal(40, act4WinRun.CurrentHp);
-        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.Total), act4WinRun.Salvage);
-        Assert.Equal(1, act4WinRun.BattlesWon);
+        Assert.Equal(RunVictoryTier.Mythic, act4WinRun.VictoryTier);
     }
 
-    /// <summary>Only a won run is a Mythic victory: one still fighting the Mythic boss is not, nor one it defeated.</summary>
     [Fact]
-    public void ARunOnTheMythicBossIsNoMythicVictoryWhileItFightsNorOnceItFalls()
+    public void AnActFiveBossVictoryWinsTheVoidDimensionDirectly()
+    {
+        RunAggregate act5WinRun = StartOnABoss(actNumber: RunActs.Total, seed: 16UL);
+
+        Assert.Equal(RunOperationError.None, act5WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
+        Assert.Equal(RunPhase.Victory, act5WinRun.Phase);
+        Assert.Null(act5WinRun.PendingActTransition);
+        Assert.Equal(RunVictoryTier.VoidAscendant, act5WinRun.VictoryTier);
+        Assert.Equal(40, act5WinRun.CurrentHp);
+        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.Total), act5WinRun.Salvage);
+        Assert.Equal(1, act5WinRun.BattlesWon);
+    }
+
+    /// <summary>Only a won run has a victory tier: one still fighting the Void boss has none, nor one it defeated.</summary>
+    [Fact]
+    public void ARunOnTheVoidBossHasNoVictoryTierWhileItFightsNorOnceItFalls()
     {
         RunAggregate run = StartOnABoss(actNumber: RunActs.Total, seed: 16UL);
         Assert.Equal(RunPhase.InBattle, run.Phase);
-        Assert.False(run.IsMythicVictory);
+        Assert.Equal(RunVictoryTier.None, run.VictoryTier);
 
         Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Defeat, 0, NoCosmetics));
         Assert.Equal(RunPhase.Defeat, run.Phase);
-        Assert.False(run.IsMythicVictory);
+        Assert.Equal(RunVictoryTier.None, run.VictoryTier);
     }
 
     [Fact]

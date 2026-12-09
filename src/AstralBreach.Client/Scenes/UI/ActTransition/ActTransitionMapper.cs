@@ -30,21 +30,29 @@ internal static class ActTransitionMapper
             transition.CosmeticReward,
             run.Commander.Definition.Id,
             Readiness(run, transition.Awards),
-            transition.CanExtract);
+            transition.Threshold);
     }
 
     /// <summary>The chapter header for <paramref name="transition"/> in a run of <paramref name="totalActs"/> acts.</summary>
-    /// <exception cref="ArgumentOutOfRangeException">The transition follows an act past the third.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The transition follows an act with no next act.</exception>
     public static TransitionHeaderModel Header(ActTransitionSnapshot transition, int totalActs)
     {
         ArgumentNullException.ThrowIfNull(transition);
         int nextAct = transition.NextActNumber;
-        string eyebrow = transition.CanExtract
-            ? $"ACT {CompletedActNumeral(transition)} COMPLETE  ·  BREACH THRESHOLD"
-            : $"ACT {CompletedActNumeral(transition)} COMPLETE  ·  SECTOR BREACHED";
-        string tail = transition.CanExtract
-            ? "Extract now to claim standard victory, or descend into the Mythic Breach."
-            : "Systems repaired and tactical manifest synchronized for descent.";
+        string numeral = CompletedActNumeral(transition);
+        (string eyebrow, string tail) = transition.Threshold.Kind switch
+        {
+            ActTransitionKind.Standard => (
+                $"ACT {numeral} COMPLETE  ·  SECTOR BREACHED",
+                "Systems repaired and tactical manifest synchronized for descent."),
+            ActTransitionKind.BreachThreshold => (
+                $"ACT {numeral} COMPLETE  ·  BREACH THRESHOLD",
+                "Extract now to claim standard victory, or descend into the Mythic Breach."),
+            ActTransitionKind.VoidPortal => (
+                $"ACT {numeral} CONQUERED  ·  VOID PORTAL OPENED",
+                "BEYOND THE ASTRAL BREACH — STEP INTO THE VOID DIMENSION"),
+            _ => throw new ArgumentOutOfRangeException(nameof(transition), transition.Threshold.Kind, "Unknown act transition kind.")
+        };
         return new TransitionHeaderModel(
             eyebrow,
             StarChartTheme.GetActTitle(nextAct),
@@ -108,12 +116,13 @@ internal static class ActTransitionMapper
             BreachDepthText.Compact(BreachDepthModifiers.ForDepth(depth)));
     }
 
-    // The act the transition follows, in Roman numerals. Acts I–III can transition onward; Act IV ends the run.
+    // The act the transition follows, in Roman numerals. Acts I–IV can transition onward; Act V ends the run.
     private static string CompletedActNumeral(ActTransitionSnapshot transition) => transition.CompletedActNumber switch
     {
         1 => "I",
         2 => "II",
         3 => "III",
-        int act => throw new ArgumentOutOfRangeException(nameof(transition), act, "Only the first three acts end in an act transition."),
+        4 => "IV",
+        int act => throw new ArgumentOutOfRangeException(nameof(transition), act, "Only the first four acts end in an act transition."),
     };
 }
