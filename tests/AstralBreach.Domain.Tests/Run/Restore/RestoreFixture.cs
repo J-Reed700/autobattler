@@ -141,6 +141,8 @@ internal static class RestoreFixture
 
     public static ArmoryRelayState Armory => AtArmory().Position.Room.Stops.Armory!;
 
+    public static ForgeCampState Forge => AtForge().Position.Room.Stops.Forge!;
+
     public static ActTransitionState Transition => AtTransition().Position.Room.PendingActTransition!;
 
     private static RunPlayer Start() => RunPlayer.Start(Seed, RestoreContent.CommanderUnit, breachDepth: 0);

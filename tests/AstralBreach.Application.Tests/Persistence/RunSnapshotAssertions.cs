@@ -13,6 +13,7 @@ internal static class RunSnapshotAssertions
         AssertInventory(expected, actual);
         AssertBoth(expected.PhaseState.PendingReward, actual.PhaseState.PendingReward, AssertRewardEquivalent);
         AssertBoth(expected.PhaseState.Stops.ActiveShop, actual.PhaseState.Stops.ActiveShop, AssertShopEquivalent);
+        AssertBoth(expected.PhaseState.Stops.ActiveForge, actual.PhaseState.Stops.ActiveForge, AssertForgeEquivalent);
         Assert.Equal(expected.PhaseState.ActiveEvent, actual.PhaseState.ActiveEvent);
         AssertBoth(expected.PhaseState.PendingActTransition, actual.PhaseState.PendingActTransition, AssertTransitionEquivalent);
         AssertMap(expected, actual);
@@ -90,6 +91,36 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Relics, actual.Relics);
         Assert.Equal(expected.Items, actual.Items);
         Assert.Equal(expected.CardRemoval, actual.CardRemoval);
+    }
+
+    private static void AssertForgeEquivalent(ForgeCampSnapshot expected, ForgeCampSnapshot actual)
+    {
+        Assert.Equal(expected.AscensionOffers.Count, actual.AscensionOffers.Count);
+        for (int i = 0; i < expected.AscensionOffers.Count; i++)
+        {
+            AssertForgeOfferEquivalent(expected.AscensionOffers[i], actual.AscensionOffers[i]);
+        }
+    }
+
+    private static void AssertForgeOfferEquivalent(ForgeAscensionOfferSnapshot expected, ForgeAscensionOfferSnapshot actual)
+    {
+        Assert.Equal(expected.Tribute, actual.Tribute);
+        Assert.Equal(expected.VeteranPrice, actual.VeteranPrice);
+        Assert.Equal(expected.ApexPrice, actual.ApexPrice);
+        Assert.Equal(expected.Sacrifices.Required, actual.Sacrifices.Required);
+        Assert.Equal(expected.Sacrifices.DestroysNothing, actual.Sacrifices.DestroysNothing);
+        Assert.Equal(expected.Sacrifices.EligibleGear, actual.Sacrifices.EligibleGear);
+        Assert.Equal(expected.Sacrifices.EligibleRelics, actual.Sacrifices.EligibleRelics);
+        Assert.Equal(expected.AscensionOptions.Count, actual.AscensionOptions.Count);
+        for (int i = 0; i < expected.AscensionOptions.Count; i++)
+        {
+            ForgeAscensionOptionSnapshot expectedOption = expected.AscensionOptions[i];
+            ForgeAscensionOptionSnapshot actualOption = actual.AscensionOptions[i];
+            Assert.Equal(expectedOption.TargetCardId, actualOption.TargetCardId);
+            Assert.Equal(expectedOption.Price, actualOption.Price);
+            Assert.Equal(expectedOption.EligibleSacrificeCardIds, actualOption.EligibleSacrificeCardIds);
+            Assert.Equal(expectedOption.CanAscendNow, actualOption.CanAscendNow);
+        }
     }
 
     private static void AssertTransitionEquivalent(ActTransitionSnapshot expected, ActTransitionSnapshot actual)

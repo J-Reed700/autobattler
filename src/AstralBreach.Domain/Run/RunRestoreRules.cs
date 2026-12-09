@@ -21,6 +21,7 @@ internal static class RunRestoreRules
         RunProgressRules.Check(memento, map);
         RunDeckRules.Check(memento);
         RunUpgradeLevelRules.Check(memento);
+        RunStartingTierRules.Check(memento);
         RunMapRules.Check(memento, map);
         RunRoom room = RunPhaseRules.CheckedRoom(memento, map);
         RunRewardRules.Check(memento, map);
