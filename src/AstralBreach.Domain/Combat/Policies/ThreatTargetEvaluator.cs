@@ -40,28 +40,11 @@ internal static class ThreatTargetEvaluator
     private static (PositionedUnit Target, double Effective)? FindTopThreat(
         PositionedUnit actor,
         IReadOnlyList<PositionedUnit> eligible,
-        IReadOnlyThreatTable threat)
-    {
-        PositionedUnit? best = null;
-        double bestEff = double.NegativeInfinity;
-        int bestDist = int.MaxValue;
-
-        foreach (PositionedUnit candidate in eligible)
-        {
-            double eff = EffectiveThreat(actor, candidate, threat);
-            int dist = actor.DistanceTo(candidate);
-            if (eff > bestEff + ThreatTuning.ThreatTieEpsilon ||
-                (Math.Abs(eff - bestEff) <= ThreatTuning.ThreatTieEpsilon &&
-                 (dist < bestDist || (dist == bestDist && candidate.Unit.Id < best!.Value.Unit.Id))))
-            {
-                best = candidate;
-                bestEff = eff;
-                bestDist = dist;
-            }
-        }
-
-        return best.HasValue ? (best.Value, bestEff) : null;
-    }
+        IReadOnlyThreatTable threat) =>
+        ThreatRanking.SelectTop(
+            eligible,
+            candidate => EffectiveThreat(actor, candidate, threat),
+            candidate => (actor.DistanceTo(candidate), candidate.Unit.Id));
 
     private static PositionedUnit ApplyHysteresis(
         PositionedUnit actor,
