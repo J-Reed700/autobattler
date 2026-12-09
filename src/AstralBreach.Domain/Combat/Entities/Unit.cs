@@ -91,6 +91,9 @@ public sealed class Unit
     public bool IsCommander => Definition.Profile.UnitClass == UnitClass.Commander;
     public bool IsChampion => Definition.Profile.UnitClass == UnitClass.Champion;
     public bool IsBoss => Definition.Profile.UnitClass == UnitClass.Boss;
+
+    /// <summary>Whether this unit leads its side: a Commander or a Boss.</summary>
+    public bool IsLeader => IsCommander || IsBoss;
     public bool IsLegendaryHero => Definition.Profile.IsLegendaryHero;
     public bool IsImmovable => UnitFootprints.IsImmovable(Definition.Profile.Footprint);
     public bool IsImmobile => MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0 || IsImmovable;

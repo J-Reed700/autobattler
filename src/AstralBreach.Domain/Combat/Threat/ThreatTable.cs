@@ -97,50 +97,14 @@ public sealed class ThreatTable : IReadOnlyThreatTable
         }
     }
 
-    public UnitId? HighestThreatOpponentOf(UnitId actorId, IEnumerable<Unit> candidates)
-    {
-        UnitId? bestId = null;
-        double bestValue = 0.0;
-        foreach (Unit candidate in candidates)
-        {
-            if (!candidate.IsAlive)
-            {
-                continue;
-            }
+    public UnitId? HighestThreatOpponentOf(UnitId actorId, IEnumerable<Unit> candidates) =>
+        ThreatRanking.SelectTop(
+            candidates.Where(static c => c.IsAlive),
+            c => ThreatOf(actorId, c.Id),
+            static c => c.Id)?.Item.Id;
 
-            double value = ThreatOf(actorId, candidate.Id);
-            if (value > bestValue + ThreatTuning.ThreatTieEpsilon ||
-                (value > 0.0 && Math.Abs(value - bestValue) <= ThreatTuning.ThreatTieEpsilon && (!bestId.HasValue || candidate.Id < bestId.Value)))
-            {
-                bestValue = value;
-                bestId = candidate.Id;
-            }
-        }
-
-        return bestId;
-    }
-
-    public void DecayTick()
-    {
-        if (_threat.Count == 0)
-        {
-            return;
-        }
-
-        List<(UnitId ActorId, UnitId OpponentId)> keys = [.. _threat.Keys.OrderBy(k => k.ActorId).ThenBy(k => k.OpponentId)];
-        foreach ((UnitId ActorId, UnitId OpponentId) key in keys)
-        {
-            double decayed = _threat[key] * ThreatTuning.ThreatRetentionPerTick;
-            if (decayed < ThreatTuning.PruneThreshold)
-            {
-                _threat.Remove(key);
-            }
-            else
-            {
-                _threat[key] = decayed;
-            }
-        }
-    }
+    public void DecayTick() =>
+        DecayMap(_threat, ThreatTuning.ThreatRetentionPerTick, static k => k.ActorId, static k => k.OpponentId);
 
     public void Forget(UnitId unitId)
     {
@@ -153,6 +117,33 @@ public sealed class ThreatTable : IReadOnlyThreatTable
         foreach ((UnitId ActorId, UnitId OpponentId) key in _threat.Keys.Where(k => k.ActorId == unitId || k.OpponentId == unitId).ToList())
         {
             _threat.Remove(key);
+        }
+    }
+
+    private static void DecayMap<TKey, TFirst, TSecond>(
+        Dictionary<TKey, double> map,
+        double retentionPerTick,
+        Func<TKey, TFirst> firstOrder,
+        Func<TKey, TSecond> secondOrder)
+        where TKey : notnull
+    {
+        if (map.Count == 0)
+        {
+            return;
+        }
+
+        List<TKey> keys = [.. map.Keys.OrderBy(firstOrder).ThenBy(secondOrder)];
+        foreach (TKey key in keys)
+        {
+            double decayed = map[key] * retentionPerTick;
+            if (decayed < ThreatTuning.PruneThreshold)
+            {
+                map.Remove(key);
+            }
+            else
+            {
+                map[key] = decayed;
+            }
         }
     }
 
