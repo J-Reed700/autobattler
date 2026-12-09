@@ -143,8 +143,8 @@ Battle results stay identical unless your change is meant to change them.
   - The message is a one-line subject, then a body that says why, lists what changed and attributes every golden
     change.
   - Never mix a refactor and a behaviour change in one commit.
-- **PixelForge** is a submodule at `external/PixelForge`. Commit engine changes in its own repository first, then
-  commit the new pointer here.
+- **PixelForge**, the renderer at `external/PixelForge`, is part of this repository. Commit engine changes here like
+  any other change.
 
 ## Reviewing a change
 

@@ -9,7 +9,7 @@ For deep design philosophy and historical pixel-craft notes, see [art/unitforge/
 ## 1. How the 4 Art Layers Connect
 
 ```text
-external/PixelForge/          (Git submodule: SDF + mesh rasterizer + cel-shading + edge-line pass)
+external/PixelForge/          (Engine: SDF + mesh rasterizer + cel-shading + edge-line pass)
          │
          ▼
 src/AstralBreach.Art/         (Shared palettes, faction profiles, backdrops, emblems, banners, rigs)

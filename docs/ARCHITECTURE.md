@@ -9,7 +9,7 @@ and the architecture tests (`tests/AstralBreach.Architecture.Tests`) enforce the
             ┌──────────────────────────────────────────┐      ┌────────────────┐
             │ Client (Godot)  — presentation only      ├─────►│     Audio      │  sound synthesis, BCL only
             │                                          │ uses └────────────────┘
-            │                                          ├──────► Art ──► PixelForge  (engine, git submodule)
+            │                                          ├──────► Art ──► PixelForge  (engine)
             └───────┬───────────────────────┬──────────┘
                     │ uses                  │ composition roots only
             ┌───────▼────────┐      ┌───────▼────────┐
@@ -267,8 +267,5 @@ tools/client-goldens.sh                                                   # clie
 
 ## PixelForge engine
 
-The renderer is its own repository, [J-Reed700/PixelForge](https://github.com/J-Reed700/PixelForge), checked out
-as a git submodule at `external/PixelForge`. `AstralBreach.Art` references its project directly, so the engine
-builds with the game. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an
-existing clone. Engine changes are made and committed in that repository; this repo then commits the new
-submodule pointer.
+The renderer lives at `external/PixelForge`, with its own projects and tests, and is committed in this repository
+like the rest of the game. `AstralBreach.Art` references its project directly, so the engine builds with the game.
