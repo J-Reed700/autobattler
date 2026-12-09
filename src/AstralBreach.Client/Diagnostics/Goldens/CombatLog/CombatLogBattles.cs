@@ -15,7 +15,7 @@ internal static class CombatLogBattles
     public static WidgetBattle VaelisOverrun(IContentCatalog catalog) =>
         WidgetBattle.WithStarterDeck(catalog, "vaelis", Stalkers, 0x5A11D011UL);
 
-    /// <summary>The act 1 boss beaten in four pulses: deployments, promotions, casts, breaches and kills.</summary>
+    /// <summary>The act 1 boss beaten: deployments, promotions, casts, breaches and kills.</summary>
     public static WidgetBattle BossBeaten(IContentCatalog catalog) =>
         WidgetBattle.WithStarterDeck(catalog, "vaelis", "enc_act1_boss_scrapyard_sovereign", 0xB0A2D601UL);
 

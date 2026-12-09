@@ -18,7 +18,7 @@ internal sealed class CombatLogFight
     // every couple of ticks, so the log sees the events in the small batches the game shows them in.
     private const int TicksPerFrame = 2;
 
-    // Each seeded battle is over within four pulses; more means the scenario lost its way.
+    // Each seeded battle is over before this; more means the scenario lost its way.
     private const int MaxPulses = 6;
     private const int MaxStepsPerPulse = 400;
 
