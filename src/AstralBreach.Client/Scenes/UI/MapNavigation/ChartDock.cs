@@ -40,10 +40,11 @@ internal static class ChartDock
         area.AddChild(legendHost);
     }
 
-    /// <summary>Docks the dossier of the hovered node in <paramref name="area"/>'s bottom-right corner.</summary>
-    public static StarChartDossierPanel AttachDossier(ArtLibrary art, Control area)
+    /// <summary>Docks the dossier of the hovered or pinned node in <paramref name="area"/>'s bottom-right corner.</summary>
+    public static StarChartDossierPanel AttachDossier(ArtLibrary art, Control area, Action awakenActBoss)
     {
         ArgumentNullException.ThrowIfNull(area);
+        ArgumentNullException.ThrowIfNull(awakenActBoss);
         var dossierHost = new MarginContainer
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
@@ -54,6 +55,7 @@ internal static class ChartDock
         dossierHost.AddThemeConstantOverride("margin_right", 30);
         dossierHost.AddThemeConstantOverride("margin_bottom", 22);
         var dossier = new StarChartDossierPanel(art);
+        dossier.AwakenBossRequested += awakenActBoss;
         dossierHost.AddChild(dossier);
         area.AddChild(dossierHost);
         return dossier;

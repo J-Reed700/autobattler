@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
@@ -6,8 +7,8 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
-/// Bottom-right Tactical Sector Dossier displayed on Star-Chart node hover, featuring sector badges,
-/// hostile squad mini-portraits, threat telemetry, and encounter rules.
+/// Bottom-right Tactical Sector Dossier displayed on Star-Chart node hover (or pinned for the Boss Sanctum), featuring
+/// sector badges, hostile squad mini-portraits, threat telemetry, encounter rules, and the Awakened Boss pact action.
 /// </summary>
 internal sealed partial class StarChartDossierPanel : PanelContainer
 {
@@ -18,6 +19,9 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
     private readonly HBoxContainer _squadStrip;
     private readonly GlossaryRichText _detailText;
     private readonly Label _statusLabel;
+    private readonly Button _awakenButton;
+
+    public event Action? AwakenBossRequested;
 
     public StarChartDossierPanel(ArtLibrary art)
     {
@@ -38,28 +42,16 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         _accentStrip = AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, 2f);
         stack.AddChild(_accentStrip);
 
-        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        margin.AddThemeConstantOverride("margin_left", 14);
-        margin.AddThemeConstantOverride("margin_right", 14);
-        margin.AddThemeConstantOverride("margin_top", 10);
-        margin.AddThemeConstantOverride("margin_bottom", 10);
+        var margin = BuildContentMargin();
         stack.AddChild(margin);
 
         var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         row.AddThemeConstantOverride("separation", 14);
         margin.AddChild(row);
 
-        var leftCol = BuildTextColumn(out _badgeSlot, out _titleLabel, out _squadStrip, out _detailText);
-        row.AddChild(leftCol);
-
-        _statusLabel = new Label
-        {
-            Text = string.Empty,
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(_statusLabel, 11, AstralPalette.AccentBrass, bold: true, letterSpacing: 1);
-        row.AddChild(_statusLabel);
+        row.AddChild(BuildTextColumn(out _badgeSlot, out _titleLabel, out _squadStrip, out _detailText));
+        row.AddChild(BuildActionColumn(out _statusLabel, out _awakenButton));
+        _awakenButton.Pressed += OnAwakenPressed;
     }
 
     public void ShowNode(StarChartNodeView? node)
@@ -67,6 +59,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         if (node is null)
         {
             Visible = false;
+            MouseFilter = MouseFilterEnum.Ignore;
             return;
         }
 
@@ -80,8 +73,29 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         _detailText.SetGlossaryText(node.Detail, fontSize: 12, baseColor: AstralPalette.TextSecondary);
         _statusLabel.Text = node.StatusText;
         _statusLabel.AddThemeColorOverride("font_color", node.StatusColor);
+        UpdateAwakenButton(node.BossPact);
         Visible = true;
     }
+
+    public override void _ExitTree()
+    {
+        _awakenButton.Pressed -= OnAwakenPressed;
+        base._ExitTree();
+    }
+
+    // The pact's button shows on the boss's dossier while the pact can be struck, and only then takes the pointer.
+    private void UpdateAwakenButton(BossPactSnapshot? pact)
+    {
+        bool canAwaken = pact is { CanAwaken: true };
+        _awakenButton.Visible = canAwaken;
+        MouseFilter = canAwaken ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
+        if (pact is { CanAwaken: true })
+        {
+            _awakenButton.TooltipText = BossAwakeningText.AwakenButtonTooltip(pact.Terms);
+        }
+    }
+
+    private void OnAwakenPressed() => AwakenBossRequested?.Invoke();
 
     private void RebuildBadges(StarChartNodeView node, Color typeColor)
     {
@@ -94,9 +108,10 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
 
         if (node.Modifier != SectorModifier.None)
         {
-            SectorModifierInfo modInfo = SectorModifierInfo.For(node.Sector);
-            Color modColor = StarChartTheme.GetModifierColor(node.Modifier);
-            PanelContainer modBadge = AstralUiKit.CreateBadge(modInfo.Title, modColor, 10);
+            bool awakenedBoss = node.BossPact is { IsAwakened: true };
+            string badgeTitle = awakenedBoss ? BossAwakeningText.AwakenedBadgeLabel : SectorModifierInfo.For(node.Sector).Title;
+            Color modColor = awakenedBoss ? AstralPalette.TierApexGold : StarChartTheme.GetModifierColor(node.Modifier);
+            PanelContainer modBadge = AstralUiKit.CreateBadge(badgeTitle, modColor, 10);
             modBadge.MouseFilter = MouseFilterEnum.Ignore;
             _badgeSlot.AddChild(modBadge);
         }
@@ -115,7 +130,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         for (int i = 0; i < shown; i++)
         {
             UnitDefId unitId = node.SquadUnitDefIds[i];
-            Texture2D tex = _art.GetUnitPortrait(unitId);
+            Texture2D tex = _art.GetUnitPortrait(unitId, node.PortraitStageOf(unitId));
             bool isLead = node.BossUnitDefId.HasValue && node.BossUnitDefId.Value == unitId;
             Color frameBorder = isLead ? AstralPalette.EnemyAccent : AstralPalette.HairlineStrong;
 
@@ -136,6 +151,47 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         }
 
         _squadStrip.Visible = true;
+    }
+
+    private static MarginContainer BuildContentMargin()
+    {
+        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
+        margin.AddThemeConstantOverride("margin_left", 14);
+        margin.AddThemeConstantOverride("margin_right", 14);
+        margin.AddThemeConstantOverride("margin_top", 10);
+        margin.AddThemeConstantOverride("margin_bottom", 10);
+        return margin;
+    }
+
+    private static VBoxContainer BuildActionColumn(out Label statusLabel, out Button awakenButton)
+    {
+        var col = new VBoxContainer
+        {
+            Alignment = BoxContainer.AlignmentMode.Center,
+            SizeFlagsVertical = SizeFlags.ShrinkCenter,
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        col.AddThemeConstantOverride("separation", 6);
+
+        statusLabel = new Label
+        {
+            Text = string.Empty,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            VerticalAlignment = VerticalAlignment.Center,
+            MouseFilter = MouseFilterEnum.Ignore
+        };
+        AstralUiKit.StyleMonoLabel(statusLabel, 11, AstralPalette.AccentBrass, bold: true, letterSpacing: 1);
+        col.AddChild(statusLabel);
+
+        awakenButton = AstralUiKit.CreateActionButton(
+            BossAwakeningText.AwakenButtonLabel,
+            AstralPalette.EnemyAccent,
+            minHeight: 30f,
+            fontSize: 11,
+            primary: true);
+        awakenButton.Visible = false;
+        col.AddChild(awakenButton);
+        return col;
     }
 
     private static VBoxContainer BuildTextColumn(

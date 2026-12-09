@@ -21,7 +21,7 @@ internal sealed class ActMapView
         ArgumentNullException.ThrowIfNull(signals);
         _frame = new ActMapFrame(art, screen);
         _hud = new ActMapHud(art, _frame.Column, signals);
-        _chart = new ChartView(art, _frame.Column, signals.SelectNode);
+        _chart = new ChartView(art, _frame.Column, signals.SelectNode, signals.AwakenActBoss);
         _toast = new ToastBanner(_chart.Area, signals.DismissToast);
     }
 

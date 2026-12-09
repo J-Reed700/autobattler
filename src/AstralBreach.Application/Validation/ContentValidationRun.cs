@@ -200,6 +200,7 @@ internal sealed class ContentValidationRun
             _references.OptionalReference($"{at}.DoctrineId", encounter.DoctrineId, _catalog.Doctrines);
             _triggers.DoctrineBearers(at, encounter);
             _playability.BossFieldsBoss(encounter, at);
+            _playability.BossOnlyInBossFight(encounter, at);
             for (int i = 0; i < encounter.Spawns.Count; i++)
             {
                 EnemySpawnSpec spawn = encounter.Spawns[i];

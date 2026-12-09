@@ -166,7 +166,7 @@ internal sealed class BarkScenario
     // Synthesized: BattleScreen names every boss and passes every commander's faction, so these are broken content.
     private IEnumerable<GoldenCue> Refusals()
     {
-        _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.ShowBossEntranceTaunt(_sovereign.Id, "   ", 0.0f));
+        _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.ShowBossEntranceTaunt(_sovereign.Id, "   ", 0.0f, PromotionStage.Base));
         yield return GoldenCue.Checkpoint("synthesized: a taunt with a blank name: refused");
         _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.BarkNow(_vaelis.UnitDefId, " ", BarkTrigger.Victory));
         yield return GoldenCue.Checkpoint("synthesized: a forced bark with a blank faction tag: refused");
@@ -219,5 +219,5 @@ internal sealed class BarkScenario
 
     private void Taunt(UnitDefId bossId, string name, float delaySeconds) => _watch.Call(
         _stage.Overlay,
-        overlay => overlay.ShowBossEntranceTaunt(bossId, name, delaySeconds));
+        overlay => overlay.ShowBossEntranceTaunt(bossId, name, delaySeconds, PromotionStage.Base));
 }

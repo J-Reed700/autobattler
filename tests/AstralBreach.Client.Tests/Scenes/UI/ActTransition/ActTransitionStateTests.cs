@@ -45,6 +45,6 @@ public sealed class ActTransitionStateTests
         new TransitionVaultModel("SANCTUM ARMORY  ·  VAULT DEPLETED", TransitionTone.TextSecondary, Depleted: true, []),
         Trophy: null,
         new CommanderDefId("vaelis"),
-        new TransitionReadinessModel("60/75", TransitionTone.HpGreen, "120", "0 CARDS", "D0"),
+        new TransitionReadinessModel("60/75", TransitionTone.HpGreen, "120", "0 CARDS", "D0", AwakenedBounty: null),
         new ActTransitionThresholdSnapshot(ActTransitionKind.Standard, CanExtract: false));
 }

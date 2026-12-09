@@ -26,6 +26,7 @@ internal static class PhaseCommands
     {
         MapNodeId node = snapshot.Map.Route.ReachableNodeIds.Count > 0 ? snapshot.Map.Route.ReachableNodeIds[0] : snapshot.Map.BossNodeId;
         yield return new(RunPhase.MapNavigation, $"travel {node.Value}", RunOperationError.WrongPhase, s => s.SelectMapNode(node));
+        yield return new(RunPhase.MapNavigation, $"awaken the act's boss", RunOperationError.WrongPhase, static s => s.AwakenActBoss());
     }
 
     private static IEnumerable<PhaseCommand> Battle()

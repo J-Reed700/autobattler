@@ -73,5 +73,5 @@ public sealed class BreachDepthRunTests : IClassFixture<RealContentFixture>
     }
 
     private static (int Hp, int Damage) EnemyBonusPercents(EncounterSnapshot encounter) =>
-        (encounter.EnemyHpBonusPercent, encounter.EnemyDamageBonusPercent);
+        (encounter.EnemyScaling.HpBonusPercent, encounter.EnemyScaling.DamageBonusPercent);
 }

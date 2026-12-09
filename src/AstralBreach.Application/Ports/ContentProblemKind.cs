@@ -194,5 +194,11 @@ public enum ContentProblemKind
     /// victory or <c>requiredGrade</c> outside a Run Grade unlock; it lies at the requirement, and the value is the
     /// unlock's kind.
     /// </summary>
-    MisplacedUnlockRequirement = 42
+    MisplacedUnlockRequirement = 42,
+
+    /// <summary>
+    /// An encounter below the boss tier spawns a unit of the boss class, which only a boss fight features; it lies at the
+    /// spawn, and the value is the unit's ID.
+    /// </summary>
+    BossOutsideBossFight = 43
 }

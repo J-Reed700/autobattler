@@ -58,5 +58,12 @@ internal sealed class ReadinessStrip
         _strip.AddChild(AstralUiKit.CreateVerticalRule(28f));
 
         _strip.AddChild(AstralUiKit.CreateTelemetryCell("BREACH DEPTH", readiness.Depth, out _, AstralPalette.TextSecondary, valueFontSize: 13));
+
+        if (readiness.AwakenedBounty is { } bounty)
+        {
+            _strip.AddChild(AstralUiKit.CreateVerticalRule(28f));
+            _strip.AddChild(AstralUiKit.CreateTelemetryCell(
+                BossAwakeningText.BountyTelemetryTitle, bounty, out _, AstralPalette.TierApexGold, valueFontSize: 13));
+        }
     }
 }

@@ -39,6 +39,7 @@ everything else in an entry.
 | `InvalidCosmeticSet` | A cosmetic set does not hold one piece for each slot (`cosmetics.json: Cosmetics`). A cosmetic's slot is the one its `style` is made for. | the `setId` name |
 | `EmptyCosmeticDropPool` | A battle trophy tier (`EliteAndBoss`, `ApexOrBoss` or `ActBoss`, the unlock kinds `EliteAndBossDrop`, `ApexOrBossDrop` and `ActBossDrop`) has no cosmetic in the catalog (`cosmetics.json: Cosmetics`). | the trophy tier |
 | `MisplacedUnlockRequirement` | A cosmetic's `unlock` states a requirement its `kind` does not use: `requiredBreachDepth` unless the kind is `BreachDepthVictory`, or `requiredGrade` unless it is `RunGradeAchieved`; it lies at the requirement. | the unlock kind |
+| `BossOutsideBossFight` | An encounter whose `tier` is not `Boss` spawns a unit whose `unitClass` is `Boss`, which only a boss fight features; it lies at the spawn. | the unit's ID |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an

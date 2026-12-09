@@ -25,6 +25,7 @@ internal static class GameAppWiring
         screens.ActMap.ViewDeckRequested += app.OpenDeckViewer;
         screens.ActMap.ToggleModeRequested += app.OnToggleRunMode;
         screens.ActMap.SaveAndReturnToTitleRequested += app.OnSaveAndReturnToTitle;
+        screens.ActMap.AwakenActBossRequested += () => app.ExecuteRunAction(s => s.AwakenActBoss(), sfx => sfx.PlayWaveHorn());
     }
 
     private static void WireBattleAndForge(GameAppScreens screens, GameApp app)

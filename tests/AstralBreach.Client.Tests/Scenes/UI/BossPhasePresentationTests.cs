@@ -67,12 +67,28 @@ public sealed class BossPhasePresentationTests
         var wardenId = new UnitDefId("obsidian_warden");
         var juices = new Juices();
         JuicePlan plan = juices.Plan(
-            TestBattle.With(),
+            TestBattle.BossFight(wardenId, PromotionStage.Base),
             new BossPhaseShiftedEvent(25, new UnitId(9), wardenId, PhaseNumber: 2, "Breach Lockdown", SurgedWaveCount: 2, OrderedTargetId: null));
 
         Assert.Equal(new MomentCue("PHASE 2 · BREACH LOCKDOWN", BattleTone.EnemyAccent), plan.Callout);
-        Assert.Equal(new BossArrival(wardenId, "Obsidian Warden", PhaseNumber: 2), plan.BossTaunt);
+        Assert.Equal(new BossArrival(wardenId, "Obsidian Warden", PromotionStage.Base, PhaseNumber: 2), plan.BossTaunt);
         Assert.Equal<SfxCueId>([SfxCueId.WaveHorn, SfxCueId.PolarityShift], plan.Sounds);
+    }
+
+    [Fact]
+    public void BossPhaseShiftedJuiceAndBarkCueShowTheBossAtTheStageItsFightFeaturesItAt()
+    {
+        var wardenId = new UnitDefId("obsidian_warden");
+        UnitSnapshot boss = TestBattle.Unit(9, Faction.Enemy, new HexCoord(5, 2)).AsClass(UnitClass.Boss).AsDefinition("obsidian_warden");
+        var juices = new Juices();
+
+        JuicePlan plan = juices.Plan(
+            TestBattle.BossFight(wardenId, PromotionStage.Apex, boss),
+            new BossPhaseShiftedEvent(25, new UnitId(9), wardenId, PhaseNumber: 2, "Breach Lockdown", SurgedWaveCount: 1, OrderedTargetId: null));
+
+        Assert.Equal(new BossArrival(wardenId, "Obsidian Warden", PromotionStage.Apex, PhaseNumber: 2), plan.BossTaunt);
+        BarkCue cue = BarkCues.ForBoss(wardenId, PromotionStage.Apex, "Obsidian Warden", "Line");
+        Assert.Equal(PromotionStage.Apex, cue.PortraitStage);
     }
 
     [Fact]

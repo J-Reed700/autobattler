@@ -20,7 +20,11 @@ internal static class SectorPreviewMapper
         IContentCatalog catalog = source.Catalog;
         if (node.EncounterId is { } encounterId)
         {
-            return Battle(node.Threat, catalog.GetEncounter(encounterId));
+            EncounterDefinition encounter = catalog.GetEncounter(encounterId);
+            BossPactSnapshot pact = source.Run.Map.BossPact;
+            return node.Id == source.Run.Map.BossNodeId && pact.IsAwakened
+                ? AwakenedBossBattle(node.Threat, encounter, pact)
+                : Battle(node.Threat, encounter);
         }
 
         if (node.EventId is { } eventId)
@@ -45,13 +49,23 @@ internal static class SectorPreviewMapper
     }
 
     /// <summary>The preview of a battle against <paramref name="encounter"/> in a sector of <paramref name="threat"/>.</summary>
-    internal static SectorPreview Battle(SectorThreatSnapshot threat, EncounterDefinition encounter)
+    internal static SectorPreview Battle(SectorThreatSnapshot threat, EncounterDefinition encounter) =>
+        Preview(threat, encounter, SectorModifierInfo.For(threat.Sector).RewardBonus);
+
+    /// <summary>
+    /// The preview of the act's boss fight against <paramref name="encounter"/> once the boss is awakened, whose sector
+    /// pays the <paramref name="pact"/>'s reward.
+    /// </summary>
+    internal static SectorPreview AwakenedBossBattle(SectorThreatSnapshot threat, EncounterDefinition encounter, BossPactSnapshot pact) =>
+        Preview(threat, encounter, BossAwakeningText.AwakenedReward(pact.Terms));
+
+    private static SectorPreview Preview(SectorThreatSnapshot threat, EncounterDefinition encounter, string reward)
     {
         // The waves the battle brings, which the run's breach depth hastens, as the snapshot counts them.
         int waveCount = threat.TotalWaves;
         string waveTag = $" • {waveCount} {(waveCount == 1 ? "Wave" : "Waves")}";
         string hostileLabel = $"{encounter.Spawns.Count} {(encounter.Spawns.Count == 1 ? "Hostile" : "Hostiles")}";
-        return new SectorPreview($"{encounter.Name}{waveTag}", $"{hostileLabel} • {ThreatSummary(threat)}{ModifierSuffix(threat.Sector)}");
+        return new SectorPreview($"{encounter.Name}{waveTag}", $"{hostileLabel} • {ThreatSummary(threat)}{ModifierSuffix(threat.Sector, reward)}");
     }
 
     private static SectorPreview Room(MapNodeType nodeType, RunSnapshot run) => nodeType switch
@@ -76,7 +90,7 @@ internal static class SectorPreviewMapper
         return $"Threat {(hpPct >= 0 ? "+" : string.Empty)}{hpPct}% HP / {(atkPct >= 0 ? "+" : string.Empty)}{atkPct}% ATK";
     }
 
-    private static string ModifierSuffix(SectorModifierRule sector)
+    private static string ModifierSuffix(SectorModifierRule sector, string reward)
     {
         if (sector.Modifier == SectorModifier.None)
         {
@@ -84,6 +98,6 @@ internal static class SectorPreviewMapper
         }
 
         SectorModifierInfo modInfo = SectorModifierInfo.For(sector);
-        return $" — {modInfo.Title}: {modInfo.CombatRule} Reward: {modInfo.RewardBonus}";
+        return $" — {modInfo.Title}: {modInfo.CombatRule} Reward: {reward}";
     }
 }

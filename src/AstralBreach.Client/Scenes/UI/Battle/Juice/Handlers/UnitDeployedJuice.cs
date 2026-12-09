@@ -23,7 +23,7 @@ internal sealed class UnitDeployedJuice : EventJuice<UnitDeployedEvent>
             UnitDefinition enemy = batch.Catalog.GetUnit(ev.UnitDefId);
             if (enemy.Profile.UnitClass == UnitClass.Boss)
             {
-                batch.BossArrived(new BossArrival(ev.UnitDefId, enemy.Name));
+                batch.BossArrived(new BossArrival(ev.UnitDefId, enemy.Name, batch.BossPortraitStage));
             }
         }
     }

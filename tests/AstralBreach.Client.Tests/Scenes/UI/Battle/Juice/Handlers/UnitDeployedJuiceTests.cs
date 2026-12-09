@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Audio.Cues;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Scenes.UI.Battle.Juice;
@@ -51,9 +52,9 @@ public sealed class UnitDeployedJuiceTests
     [Fact]
     public void ABossInAWaveIsCalledOutAndTaunts()
     {
-        JuicePlan plan = Deploy(Warden, Faction.Enemy, tick: 120);
+        JuicePlan plan = DeployIn(TestBattle.BossFight(Warden, PromotionStage.Base), Warden, Faction.Enemy, tick: 120);
 
-        Assert.Equal(new BossArrival(Warden, "Obsidian Warden"), plan.BossTaunt);
+        Assert.Equal(new BossArrival(Warden, "Obsidian Warden", PromotionStage.Base), plan.BossTaunt);
         Assert.Equal(new MomentCue("BOSS CONTACT", BattleTone.EnemyAccent), plan.Callout);
         Assert.Equal<SfxCueId>([SfxCueId.WaveHorn], plan.Sounds);
     }
@@ -65,6 +66,8 @@ public sealed class UnitDeployedJuiceTests
         Assert.Throws<KeyNotFoundException>(() => Deploy(new UnitDefId("no_such_unit"), Faction.Enemy, tick: 120));
     }
 
-    private JuicePlan Deploy(UnitDefId unit, Faction faction, int tick) =>
-        _juices.Plan(TestBattle.With(), new UnitDeployedEvent(tick, new UnitId(7), unit, faction, new HexCoord(5, 1)));
+    private JuicePlan Deploy(UnitDefId unit, Faction faction, int tick) => DeployIn(TestBattle.With(), unit, faction, tick);
+
+    private JuicePlan DeployIn(BattleSnapshot battle, UnitDefId unit, Faction faction, int tick) =>
+        _juices.Plan(battle, new UnitDeployedEvent(tick, new UnitId(7), unit, faction, new HexCoord(5, 1)));
 }

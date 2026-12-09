@@ -18,14 +18,14 @@ internal static class GeneratedSaveSet
 
     /// <summary>
     /// A run that reaches act 3 before its defeat, an early defeat in the other mode, a run on a raised Breach Depth,
-    /// and a run that seeks out apex elites. Seeds and rotation offsets are the golden master's for the same commanders.
+    /// and a run that seeks out apex fights. Seeds and rotation offsets are the golden master's for the same commanders.
     /// </summary>
     public static readonly ImmutableArray<RecordedRun> Runs =
     [
-        new(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 0, RotationOffset: 6, SeeksApexElites: false),
-        new(new CommanderDefId("kaelen"), BattleModeKind.RealtimeBlitz, 0x5EED2002UL, BreachDepth: 0, RotationOffset: 1, SeeksApexElites: false),
-        new(new CommanderDefId("varek"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 3, RotationOffset: 8, SeeksApexElites: false),
-        new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 0, RotationOffset: 4, SeeksApexElites: true)
+        new(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 0, RotationOffset: 6, SeeksApexFights: false),
+        new(new CommanderDefId("kaelen"), BattleModeKind.RealtimeBlitz, 0x5EED2002UL, BreachDepth: 0, RotationOffset: 1, SeeksApexFights: false),
+        new(new CommanderDefId("varek"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 3, RotationOffset: 8, SeeksApexFights: false),
+        new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 0, RotationOffset: 4, SeeksApexFights: true)
     ];
 
     private static readonly Lazy<IReadOnlyList<GeneratedSave>> Saves = new(Generate);

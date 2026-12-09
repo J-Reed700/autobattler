@@ -29,12 +29,14 @@ internal sealed class ChartView
     private ChartModel? _model;
     private IReadOnlyList<StarChartNodeView> _nodes = [];
     private Dictionary<MapNodeId, Vector2> _positions = [];
+    private MapNodeId? _pinnedBossNodeId;
 
     /// <summary>Builds the chart, empty, under the header bar in <paramref name="column"/>; a click on a medallion calls <paramref name="select"/>.</summary>
-    public ChartView(ArtLibrary art, VBoxContainer column, Action<MapNodeId> select)
+    public ChartView(ArtLibrary art, VBoxContainer column, Action<MapNodeId> select, Action awakenActBoss)
     {
         ArgumentNullException.ThrowIfNull(column);
         ArgumentNullException.ThrowIfNull(select);
+        ArgumentNullException.ThrowIfNull(awakenActBoss);
         _area = new Control
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
@@ -42,6 +44,7 @@ internal sealed class ChartView
             MouseFilter = Control.MouseFilterEnum.Pass
         };
         _area.Resized += Relayout;
+        _area.GuiInput += OnAreaInput;
         column.AddChild(_area);
 
         _folio = new StarChartFolioSurface();
@@ -57,13 +60,13 @@ internal sealed class ChartView
 
         _pin = new StarChartCommanderPin(art);
         nodeLayer.AddChild(_pin);
-        _medallions = new ChartMedallions(art, nodeLayer, select, Hover);
+        _medallions = new ChartMedallions(art, nodeLayer, select, PinBossDossier, Hover);
 
         _sketch = new StarChartSketchCanvas();
         _area.AddChild(_sketch);
 
         ChartDock.AttachLegend(art, _area, _sketch, Filter);
-        _dossier = ChartDock.AttachDossier(art, _area);
+        _dossier = ChartDock.AttachDossier(art, _area, awakenActBoss);
     }
 
     /// <summary>The area the chart fills, which the toast banner is laid over.</summary>
@@ -87,7 +90,15 @@ internal sealed class ChartView
         }
 
         Relayout();
-        _dossier.ShowNode(null);
+        StarChartNodeView? pinned = _pinnedBossNodeId is { } pinnedId
+            ? _nodes.FirstOrDefault(node => node.Id == pinnedId)
+            : null;
+        if (pinned is null)
+        {
+            _pinnedBossNodeId = null;
+        }
+
+        _dossier.ShowNode(pinned);
     }
 
     private void Relayout()
@@ -129,17 +140,39 @@ internal sealed class ChartView
         _medallions.Refocus(_focus);
     }
 
-    // The pointer entering a medallion previews the paths ahead of it; leaving ends the preview.
+    // Clicking the Boss sanctum pins its dossier open so the player can reach the Awaken Boss button.
+    private void PinBossDossier(MapNodeId bossNodeId)
+    {
+        _pinnedBossNodeId = bossNodeId;
+        StarChartNodeView? boss = _nodes.FirstOrDefault(node => node.Id == bossNodeId);
+        _dossier.ShowNode(boss);
+    }
+
+    // Clicking empty chart space unpins a pinned Boss dossier.
+    private void OnAreaInput(InputEvent @event)
+    {
+        if (_pinnedBossNodeId.HasValue && @event is InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true })
+        {
+            _pinnedBossNodeId = null;
+            _dossier.ShowNode(null);
+        }
+    }
+
+    // The pointer entering a medallion previews the paths ahead of it; leaving ends the preview (keeping a pinned boss dossier open).
     private void Hover(StarChartNodeView? node)
     {
-        _dossier.ShowNode(node);
         if (node is null)
         {
+            StarChartNodeView? pinned = _pinnedBossNodeId is { } pinnedId
+                ? _nodes.FirstOrDefault(each => each.Id == pinnedId)
+                : null;
+            _dossier.ShowNode(pinned);
             _focus.EndPreview();
             _lanes.SetHoverPreview(null, [], []);
         }
         else
         {
+            _dossier.ShowNode(node);
             ChartModel chart = _model ?? throw new InvalidOperationException("A medallion was hovered before the chart was shown.");
             ChartTrajectory paths = HoverTrajectory.From(chart.Map, node.Id, node.IsReachable);
             _focus.Preview(paths.Nodes);

@@ -94,32 +94,33 @@
       run.visitedNodeIds=[1]
       ~battle=active
 0040 travel 38 -> WrongPhase
-0041 claim card card_abyssal_bloom -> NoPendingReward
-0042 claim relic -> NoPendingReward
-0043 claim item -> NoPendingReward
-0044 finish reward -> WrongPhase
-0045 claim act relic aegis_aether_cell -> NoActTransition
-0046 next act -> WrongPhase
-0047 forge rest -> WrongPhase
-0048 forge upgrade card 1 -> WrongPhase
-0049 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0050 buy card #0 -> NoActiveShop
-0051 buy relic #0 -> NoActiveShop
-0052 buy item #0 -> NoActiveShop
-0053 remove card 12 -> NoActiveShop
-0054 reroll -> NoActiveShop
-0055 leave shop -> WrongPhase
-0056 vault item -> NoActiveVault
-0057 vault relic -> NoActiveVault
-0058 vault salvage -> NoActiveVault
-0059 armory gear item_aegis_core -> NoActiveArmory
-0060 armory card card_abyssal_bloom -> NoActiveArmory
-0061 armory replicate card 1 -> NoActiveArmory
-0062 armory leave -> WrongPhase
-0063 anomaly choice 0 -> WrongPhase
-0064 complete the unfinished battle -> BattleStillInProgress
-0065 set mode TacticalClash in battle -> None
-0066 battle Victory tick=200 pulses=2 cmdHp=78 alive=P1/E0 hash=D59E97369027932F pulseHashes=B0D9828A6C35DE7D -> None
+0041 awaken the act's boss -> WrongPhase
+0042 claim card card_abyssal_bloom -> NoPendingReward
+0043 claim relic -> NoPendingReward
+0044 claim item -> NoPendingReward
+0045 finish reward -> WrongPhase
+0046 claim act relic aegis_aether_cell -> NoActTransition
+0047 next act -> WrongPhase
+0048 forge rest -> WrongPhase
+0049 forge upgrade card 1 -> WrongPhase
+0050 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0051 buy card #0 -> NoActiveShop
+0052 buy relic #0 -> NoActiveShop
+0053 buy item #0 -> NoActiveShop
+0054 remove card 12 -> NoActiveShop
+0055 reroll -> NoActiveShop
+0056 leave shop -> WrongPhase
+0057 vault item -> NoActiveVault
+0058 vault relic -> NoActiveVault
+0059 vault salvage -> NoActiveVault
+0060 armory gear item_aegis_core -> NoActiveArmory
+0061 armory card card_abyssal_bloom -> NoActiveArmory
+0062 armory replicate card 1 -> NoActiveArmory
+0063 armory leave -> WrongPhase
+0064 anomaly choice 0 -> WrongPhase
+0065 complete the unfinished battle -> BattleStillInProgress
+0066 set mode TacticalClash in battle -> None
+0067 battle Victory tick=200 pulses=2 cmdHp=78 alive=P1/E0 hash=D59E97369027932F pulseHashes=B0D9828A6C35DE7D -> None
       run.battlesWon=1
       run.currentHp=78
       run.pendingReward.allowBothMajorSpoils=false
@@ -140,30 +141,31 @@
       run.stepCounter=1
       ~battle=none
       -run.pendingReward
-0067 travel 38 -> WrongPhase
-0068 complete battle -> NoActiveBattle
-0069 claim act relic aegis_aether_cell -> NoActTransition
-0070 next act -> WrongPhase
-0071 forge rest -> WrongPhase
-0072 forge upgrade card 1 -> WrongPhase
-0073 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0074 buy card #0 -> NoActiveShop
-0075 buy relic #0 -> NoActiveShop
-0076 buy item #0 -> NoActiveShop
-0077 remove card 12 -> NoActiveShop
-0078 reroll -> NoActiveShop
-0079 leave shop -> WrongPhase
-0080 vault item -> NoActiveVault
-0081 vault relic -> NoActiveVault
-0082 vault salvage -> NoActiveVault
-0083 armory gear item_aegis_core -> NoActiveArmory
-0084 armory card card_abyssal_bloom -> NoActiveArmory
-0085 armory replicate card 1 -> NoActiveArmory
-0086 armory leave -> WrongPhase
-0087 anomaly choice 0 -> WrongPhase
-0088 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0089 claim relic (none) -> RelicRewardUnavailable
-0090 finish reward -> None
+0068 travel 38 -> WrongPhase
+0069 awaken the act's boss -> WrongPhase
+0070 complete battle -> NoActiveBattle
+0071 claim act relic aegis_aether_cell -> NoActTransition
+0072 next act -> WrongPhase
+0073 forge rest -> WrongPhase
+0074 forge upgrade card 1 -> WrongPhase
+0075 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0076 buy card #0 -> NoActiveShop
+0077 buy relic #0 -> NoActiveShop
+0078 buy item #0 -> NoActiveShop
+0079 remove card 12 -> NoActiveShop
+0080 reroll -> NoActiveShop
+0081 leave shop -> WrongPhase
+0082 vault item -> NoActiveVault
+0083 vault relic -> NoActiveVault
+0084 vault salvage -> NoActiveVault
+0085 armory gear item_aegis_core -> NoActiveArmory
+0086 armory card card_abyssal_bloom -> NoActiveArmory
+0087 armory replicate card 1 -> NoActiveArmory
+0088 armory leave -> WrongPhase
+0089 anomaly choice 0 -> WrongPhase
+0090 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0091 claim relic (none) -> RelicRewardUnavailable
+0092 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -177,38 +179,39 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0091 travel 6 (AnomalyShrine None) -> None
+0093 travel 6 (AnomalyShrine None) -> None
       run.activeEventId="evt_cryo_vault"
       run.currentNodeId=6
       run.phase="anomalyShrine"
       run.visitedNodeIds=[1,6]
-0092 travel 38 -> WrongPhase
-0093 complete battle -> NoActiveBattle
-0094 claim card card_abyssal_bloom -> NoPendingReward
-0095 claim relic -> NoPendingReward
-0096 claim item -> NoPendingReward
-0097 finish reward -> WrongPhase
-0098 claim act relic aegis_aether_cell -> NoActTransition
-0099 next act -> WrongPhase
-0100 forge rest -> WrongPhase
-0101 forge upgrade card 1 -> WrongPhase
-0102 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0103 buy card #0 -> NoActiveShop
-0104 buy relic #0 -> NoActiveShop
-0105 buy item #0 -> NoActiveShop
-0106 remove card 12 -> NoActiveShop
-0107 reroll -> NoActiveShop
-0108 leave shop -> WrongPhase
-0109 vault item -> NoActiveVault
-0110 vault relic -> NoActiveVault
-0111 vault salvage -> NoActiveVault
-0112 armory gear item_aegis_core -> NoActiveArmory
-0113 armory card card_abyssal_bloom -> NoActiveArmory
-0114 armory replicate card 1 -> NoActiveArmory
-0115 armory leave -> WrongPhase
-0116 anomaly choice 3 -> InvalidChoiceIndex
-0117 anomaly choice -1 -> InvalidChoiceIndex
-0118 anomaly evt_cryo_vault choice 2 -> None
+0094 travel 38 -> WrongPhase
+0095 awaken the act's boss -> WrongPhase
+0096 complete battle -> NoActiveBattle
+0097 claim card card_abyssal_bloom -> NoPendingReward
+0098 claim relic -> NoPendingReward
+0099 claim item -> NoPendingReward
+0100 finish reward -> WrongPhase
+0101 claim act relic aegis_aether_cell -> NoActTransition
+0102 next act -> WrongPhase
+0103 forge rest -> WrongPhase
+0104 forge upgrade card 1 -> WrongPhase
+0105 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0106 buy card #0 -> NoActiveShop
+0107 buy relic #0 -> NoActiveShop
+0108 buy item #0 -> NoActiveShop
+0109 remove card 12 -> NoActiveShop
+0110 reroll -> NoActiveShop
+0111 leave shop -> WrongPhase
+0112 vault item -> NoActiveVault
+0113 vault relic -> NoActiveVault
+0114 vault salvage -> NoActiveVault
+0115 armory gear item_aegis_core -> NoActiveArmory
+0116 armory card card_abyssal_bloom -> NoActiveArmory
+0117 armory replicate card 1 -> NoActiveArmory
+0118 armory leave -> WrongPhase
+0119 anomaly choice 3 -> InvalidChoiceIndex
+0120 anomaly choice -1 -> InvalidChoiceIndex
+0121 anomaly evt_cryo_vault choice 2 -> None
       run.activeEventId=null
       run.currentHp=86
       run.lastOutcome.kind="shrineChoice"
@@ -218,7 +221,7 @@
       run.phase="mapNavigation"
       run.stepCounter=2
       -run.lastOutcome
-0119 travel 9 (ArmoryRelay None) -> None
+0122 travel 9 (ArmoryRelay None) -> None
       run.activeArmory.gearChoices=["item_blight_reactor","item_flux_amplifier"]
       run.activeArmory.requisitionCards=["card_neutral_void_ronin","card_arm_war_banner_aura","card_neutral_field_rations"]
       run.activeArmory.requisitionUpgradeLevel=0
@@ -232,31 +235,32 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0120 travel 38 -> WrongPhase
-0121 complete battle -> NoActiveBattle
-0122 claim card card_abyssal_bloom -> NoPendingReward
-0123 claim relic -> NoPendingReward
-0124 claim item -> NoPendingReward
-0125 finish reward -> WrongPhase
-0126 claim act relic aegis_aether_cell -> NoActTransition
-0127 next act -> WrongPhase
-0128 forge rest -> WrongPhase
-0129 forge upgrade card 1 -> WrongPhase
-0130 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0131 buy card #0 -> NoActiveShop
-0132 buy relic #0 -> NoActiveShop
-0133 buy item #0 -> NoActiveShop
-0134 remove card 12 -> NoActiveShop
-0135 reroll -> NoActiveShop
-0136 leave shop -> WrongPhase
-0137 vault item -> NoActiveVault
-0138 vault relic -> NoActiveVault
-0139 vault salvage -> NoActiveVault
-0140 anomaly choice 0 -> WrongPhase
-0141 armory gear item_aegis_core (not offered) -> ItemNotOffered
-0142 armory card card_abyssal_bloom (not offered) -> CardNotOffered
-0143 armory replicate card 9999 -> RunCardNotFound
-0144 armory card card_neutral_void_ronin -> None
+0123 travel 38 -> WrongPhase
+0124 awaken the act's boss -> WrongPhase
+0125 complete battle -> NoActiveBattle
+0126 claim card card_abyssal_bloom -> NoPendingReward
+0127 claim relic -> NoPendingReward
+0128 claim item -> NoPendingReward
+0129 finish reward -> WrongPhase
+0130 claim act relic aegis_aether_cell -> NoActTransition
+0131 next act -> WrongPhase
+0132 forge rest -> WrongPhase
+0133 forge upgrade card 1 -> WrongPhase
+0134 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0135 buy card #0 -> NoActiveShop
+0136 buy relic #0 -> NoActiveShop
+0137 buy item #0 -> NoActiveShop
+0138 remove card 12 -> NoActiveShop
+0139 reroll -> NoActiveShop
+0140 leave shop -> WrongPhase
+0141 vault item -> NoActiveVault
+0142 vault relic -> NoActiveVault
+0143 vault salvage -> NoActiveVault
+0144 anomaly choice 0 -> WrongPhase
+0145 armory gear item_aegis_core (not offered) -> ItemNotOffered
+0146 armory card card_abyssal_bloom (not offered) -> CardNotOffered
+0147 armory replicate card 9999 -> RunCardNotFound
+0148 armory card card_neutral_void_ronin -> None
       run.activeArmory=null
       run.deck=[13]
       run.deck[12]={"runCardId":13,"cardDefId":"card_neutral_void_ronin","upgradeLevel":0,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
@@ -269,7 +273,7 @@
       -run.activeArmory.requisitionCards
       -run.activeArmory.requisitionUpgradeLevel
       -run.lastOutcome
-0145 travel 11 (Elite IonStorm) -> None
+0149 travel 11 (Elite IonStorm) -> None
       run.currentNodeId=11
       run.lastOutcome=null
       run.phase="inBattle"
@@ -278,7 +282,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0146 battle Victory tick=223 pulses=3 cmdHp=78 alive=P6/E0 hash=76B57CC3D803378E pulseHashes=973579187AAB8814 -> None
+0150 battle Victory tick=223 pulses=3 cmdHp=78 alive=P6/E0 hash=76B57CC3D803378E pulseHashes=973579187AAB8814 -> None
       run.battlesWon=2
       run.currentHp=78
       run.elitesDefeated=1
@@ -300,19 +304,19 @@
       run.stepCounter=4
       ~battle=none
       -run.pendingReward
-0147 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0148 claim card card_aug_spore_reincarnation -> None
+0151 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0152 claim card card_aug_spore_reincarnation -> None
       run.deck=[14]
       run.deck[13]={"runCardId":14,"cardDefId":"card_aug_spore_reincarnation","upgradeLevel":0,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
       run.nextRunCardId=15
       run.pendingReward.cardClaimed=true
-0149 claim card card_aug_spore_reincarnation again -> CardAlreadyClaimed
-0150 claim relic chrono_prism -> None
+0153 claim card card_aug_spore_reincarnation again -> CardAlreadyClaimed
+0154 claim relic chrono_prism -> None
       run.pendingReward.relicClaimed=true
       run.relics=["ossuary_sigil","chrono_prism"]
-0151 claim relic again -> RelicAlreadyClaimed
-0152 claim item item_bulwark_exoskeleton -> MajorSpoilAlreadyChosen
-0153 finish reward -> None
+0155 claim relic again -> RelicAlreadyClaimed
+0156 claim item item_bulwark_exoskeleton -> MajorSpoilAlreadyChosen
+0157 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -326,7 +330,7 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0154 travel 14 (VoidMarket None) -> None
+0158 travel 14 (VoidMarket None) -> None
       run.activeShop.cardRemovalPrice=60
       run.activeShop.cardRemovalUsed=false
       run.activeShop.cards=[6]
@@ -350,35 +354,36 @@
       run.stepCounter=5
       run.visitedNodeIds=[1,6,9,11,14]
       -run.activeShop
-0155 travel 38 -> WrongPhase
-0156 complete battle -> NoActiveBattle
-0157 claim card card_abyssal_bloom -> NoPendingReward
-0158 claim relic -> NoPendingReward
-0159 claim item -> NoPendingReward
-0160 finish reward -> WrongPhase
-0161 claim act relic aegis_aether_cell -> NoActTransition
-0162 next act -> WrongPhase
-0163 forge rest -> WrongPhase
-0164 forge upgrade card 1 -> WrongPhase
-0165 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0166 vault item -> NoActiveVault
-0167 vault relic -> NoActiveVault
-0168 vault salvage -> NoActiveVault
-0169 armory gear item_aegis_core -> NoActiveArmory
-0170 armory card card_abyssal_bloom -> NoActiveArmory
-0171 armory replicate card 1 -> NoActiveArmory
-0172 armory leave -> WrongPhase
-0173 anomaly choice 0 -> WrongPhase
-0174 buy card #6 -> InvalidOfferIndex
-0175 buy relic #2 -> InvalidOfferIndex
-0176 buy item #-1 -> InvalidOfferIndex
-0177 remove card 9999 for 60 -> RunCardNotFound
-0178 buy relic #0 for 140 -> None
+0159 travel 38 -> WrongPhase
+0160 awaken the act's boss -> WrongPhase
+0161 complete battle -> NoActiveBattle
+0162 claim card card_abyssal_bloom -> NoPendingReward
+0163 claim relic -> NoPendingReward
+0164 claim item -> NoPendingReward
+0165 finish reward -> WrongPhase
+0166 claim act relic aegis_aether_cell -> NoActTransition
+0167 next act -> WrongPhase
+0168 forge rest -> WrongPhase
+0169 forge upgrade card 1 -> WrongPhase
+0170 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0171 vault item -> NoActiveVault
+0172 vault relic -> NoActiveVault
+0173 vault salvage -> NoActiveVault
+0174 armory gear item_aegis_core -> NoActiveArmory
+0175 armory card card_abyssal_bloom -> NoActiveArmory
+0176 armory replicate card 1 -> NoActiveArmory
+0177 armory leave -> WrongPhase
+0178 anomaly choice 0 -> WrongPhase
+0179 buy card #6 -> InvalidOfferIndex
+0180 buy relic #2 -> InvalidOfferIndex
+0181 buy item #-1 -> InvalidOfferIndex
+0182 remove card 9999 for 60 -> RunCardNotFound
+0183 buy relic #0 for 140 -> None
       run.activeShop.relics[0]={"offerIndex":0,"relicDefId":"execution_dynamo","price":140,"isPurchased":true}
       run.relics=["ossuary_sigil","chrono_prism","execution_dynamo"]
       run.salvage=60
-0179 buy relic #0 again -> OfferAlreadyPurchased
-0180 reroll for 25 -> None
+0184 buy relic #0 again -> OfferAlreadyPurchased
+0185 reroll for 25 -> None
       run.activeShop.cards[0]={"offerIndex":0,"cardDefId":"card_ossuary_acid_stalker","price":47,"isPurchased":false,"isExotic":false,"upgradeLevel":0,"startingTier":1}
       run.activeShop.cards[1]={"offerIndex":1,"cardDefId":"card_neutral_shred_sapper","price":64,"isPurchased":false,"isExotic":false,"upgradeLevel":0,"startingTier":1}
       run.activeShop.cards[2]={"offerIndex":2,"cardDefId":"card_ossuary_blight_apotheosis","price":82,"isPurchased":false,"isExotic":false,"upgradeLevel":0,"startingTier":1}
@@ -393,7 +398,7 @@
       run.recentlyOfferedCardIds=["card_neutral_aug_siphon_insignia","card_neutral_void_ronin","card_arm_war_banner_aura","card_neutral_field_rations","card_siphon_surge","card_aug_spore_reincarnation","card_void_leech","card_ossuary_spore_carrier","card_virulent_burst","card_ossuary_marrow_evolution","card_aug_vampiric_siphon","card_forge_star_cannon","card_ossuary_acid_stalker","card_neutral_shred_sapper","card_ossuary_blight_apotheosis","card_hive_surge","card_aug_aegis_plating","card_eclipse_dawn_templar"]
       run.salvage=35
       run.stepCounter=6
-0181 leave shop -> None
+0186 leave shop -> None
       run.activeShop=null
       run.phase="mapNavigation"
       -run.activeShop.cardRemovalPrice
@@ -413,12 +418,12 @@
       -run.activeShop.relics[1]
       -run.activeShop.rerollCount
       -run.activeShop.rerollPrice
-0182 travel 18 (Elite None) -> None
+0187 travel 18 (Elite None) -> None
       run.currentNodeId=18
       run.phase="inBattle"
       run.visitedNodeIds=[1,6,9,11,14,18]
       ~battle=active
-0183 battle Defeat tick=348 pulses=4 cmdHp=0 alive=P3/E6 hash=688F88626959B773 pulseHashes=CD491778A89625B4 -> None
+0188 battle Defeat tick=348 pulses=4 cmdHp=0 alive=P3/E6 hash=688F88626959B773 pulseHashes=CD491778A89625B4 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_shock_ram_greaves
@@ -430,36 +435,37 @@
       ~end.salvage=35
       ~end.stash=
       ~end.won=2 elites 1
-0184 travel 38 -> WrongPhase
-0185 complete battle -> NoActiveBattle
-0186 claim card card_abyssal_bloom -> NoPendingReward
-0187 claim relic -> NoPendingReward
-0188 claim item -> NoPendingReward
-0189 finish reward -> WrongPhase
-0190 claim act relic aegis_aether_cell -> NoActTransition
-0191 next act -> WrongPhase
-0192 forge rest -> WrongPhase
-0193 forge upgrade card 1 -> WrongPhase
-0194 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0195 buy card #0 -> NoActiveShop
-0196 buy relic #0 -> NoActiveShop
-0197 buy item #0 -> NoActiveShop
-0198 remove card 14 -> NoActiveShop
-0199 reroll -> NoActiveShop
-0200 leave shop -> WrongPhase
-0201 vault item -> NoActiveVault
-0202 vault relic -> NoActiveVault
-0203 vault salvage -> NoActiveVault
-0204 armory gear item_aegis_core -> NoActiveArmory
-0205 armory card card_abyssal_bloom -> NoActiveArmory
-0206 armory replicate card 1 -> NoActiveArmory
-0207 armory leave -> WrongPhase
-0208 anomaly choice 0 -> WrongPhase
-0209 equip item_aegis_core on commander -> WrongPhase
-0210 equip item_aegis_core on card 1 -> WrongPhase
-0211 unequip item_aegis_core from commander -> WrongPhase
-0212 unequip item_aegis_core from card 1 -> WrongPhase
-0213 set mode TacticalClash after the end -> WrongPhase
+0189 travel 38 -> WrongPhase
+0190 awaken the act's boss -> WrongPhase
+0191 complete battle -> NoActiveBattle
+0192 claim card card_abyssal_bloom -> NoPendingReward
+0193 claim relic -> NoPendingReward
+0194 claim item -> NoPendingReward
+0195 finish reward -> WrongPhase
+0196 claim act relic aegis_aether_cell -> NoActTransition
+0197 next act -> WrongPhase
+0198 forge rest -> WrongPhase
+0199 forge upgrade card 1 -> WrongPhase
+0200 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0201 buy card #0 -> NoActiveShop
+0202 buy relic #0 -> NoActiveShop
+0203 buy item #0 -> NoActiveShop
+0204 remove card 14 -> NoActiveShop
+0205 reroll -> NoActiveShop
+0206 leave shop -> WrongPhase
+0207 vault item -> NoActiveVault
+0208 vault relic -> NoActiveVault
+0209 vault salvage -> NoActiveVault
+0210 armory gear item_aegis_core -> NoActiveArmory
+0211 armory card card_abyssal_bloom -> NoActiveArmory
+0212 armory replicate card 1 -> NoActiveArmory
+0213 armory leave -> WrongPhase
+0214 anomaly choice 0 -> WrongPhase
+0215 equip item_aegis_core on commander -> WrongPhase
+0216 equip item_aegis_core on card 1 -> WrongPhase
+0217 unequip item_aegis_core from commander -> WrongPhase
+0218 unequip item_aegis_core from card 1 -> WrongPhase
+0219 set mode TacticalClash after the end -> WrongPhase
 === run selene TacticalClash seed=00000000C4A2101D depth=0 owned=EveryOther rotation=29 content=Full
 0000 start
       map=#4D6403F764A3C191
@@ -809,42 +815,43 @@
       run.visitedNodeIds=[1,5,9]
       -run.activeForge
 0034 travel 43 -> WrongPhase
-0035 complete battle -> NoActiveBattle
-0036 claim card card_abyssal_bloom -> NoPendingReward
-0037 claim relic -> NoPendingReward
-0038 claim item -> NoPendingReward
-0039 finish reward -> WrongPhase
-0040 claim act relic aegis_aether_cell -> NoActTransition
-0041 next act -> WrongPhase
-0042 buy card #0 -> NoActiveShop
-0043 buy relic #0 -> NoActiveShop
-0044 buy item #0 -> NoActiveShop
-0045 remove card 13 -> NoActiveShop
-0046 reroll -> NoActiveShop
-0047 leave shop -> WrongPhase
-0048 vault item -> NoActiveVault
-0049 vault relic -> NoActiveVault
-0050 vault salvage -> NoActiveVault
-0051 armory gear item_aegis_core -> NoActiveArmory
-0052 armory card card_abyssal_bloom -> NoActiveArmory
-0053 armory replicate card 1 -> NoActiveArmory
-0054 armory leave -> WrongPhase
-0055 anomaly choice 0 -> WrongPhase
-0056 forge upgrade card 9999 -> RunCardNotFound
-0057 forge enchant card 9999 with ench_apex_sigil -> RunCardNotFound
-0058 forge enchant card 1 with ench_probe_missing -> UnknownEnchantment
-0059 forge enchant card 7 (Augment) -> CardCannotBeEnchanted
-0060 forge upgrade card 2 -> None
+0035 awaken the act's boss -> WrongPhase
+0036 complete battle -> NoActiveBattle
+0037 claim card card_abyssal_bloom -> NoPendingReward
+0038 claim relic -> NoPendingReward
+0039 claim item -> NoPendingReward
+0040 finish reward -> WrongPhase
+0041 claim act relic aegis_aether_cell -> NoActTransition
+0042 next act -> WrongPhase
+0043 buy card #0 -> NoActiveShop
+0044 buy relic #0 -> NoActiveShop
+0045 buy item #0 -> NoActiveShop
+0046 remove card 13 -> NoActiveShop
+0047 reroll -> NoActiveShop
+0048 leave shop -> WrongPhase
+0049 vault item -> NoActiveVault
+0050 vault relic -> NoActiveVault
+0051 vault salvage -> NoActiveVault
+0052 armory gear item_aegis_core -> NoActiveArmory
+0053 armory card card_abyssal_bloom -> NoActiveArmory
+0054 armory replicate card 1 -> NoActiveArmory
+0055 armory leave -> WrongPhase
+0056 anomaly choice 0 -> WrongPhase
+0057 forge upgrade card 9999 -> RunCardNotFound
+0058 forge enchant card 9999 with ench_apex_sigil -> RunCardNotFound
+0059 forge enchant card 1 with ench_probe_missing -> UnknownEnchantment
+0060 forge enchant card 7 (Augment) -> CardCannotBeEnchanted
+0061 forge upgrade card 2 -> None
       run.activeForge=null
       run.deck[1]={"runCardId":2,"cardDefId":"card_forge_anvil_smith","upgradeLevel":1,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
       run.phase="mapNavigation"
       -run.activeForge.ascensionTributes
-0061 travel 14 (Elite IonStorm) -> None
+0062 travel 14 (Elite IonStorm) -> None
       run.currentNodeId=14
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14]
       ~battle=active
-0062 battle Victory tick=317 pulses=4 cmdHp=98 alive=P5/E0 hash=A636F90BC766271D pulseHashes=566817411A003EF0 -> None
+0063 battle Victory tick=317 pulses=4 cmdHp=98 alive=P5/E0 hash=A636F90BC766271D pulseHashes=566817411A003EF0 -> None
       run.battlesWon=3
       run.elitesDefeated=1
       run.pendingReward.allowBothMajorSpoils=false
@@ -865,19 +872,19 @@
       run.stepCounter=4
       ~battle=none
       -run.pendingReward
-0063 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0064 claim card card_forge_crucible_engineer -> None
+0064 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0065 claim card card_forge_crucible_engineer -> None
       run.deck=[14]
       run.deck[13]={"runCardId":14,"cardDefId":"card_forge_crucible_engineer","upgradeLevel":0,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
       run.nextRunCardId=15
       run.pendingReward.cardClaimed=true
-0065 claim card card_forge_crucible_engineer again -> CardAlreadyClaimed
-0066 claim relic reinforced_command_seal -> None
+0066 claim card card_forge_crucible_engineer again -> CardAlreadyClaimed
+0067 claim relic reinforced_command_seal -> None
       run.pendingReward.relicClaimed=true
       run.relics=["starlight_anvil","reinforced_command_seal"]
-0067 claim relic again -> RelicAlreadyClaimed
-0068 claim item item_executioners_edge -> MajorSpoilAlreadyChosen
-0069 finish reward -> None
+0068 claim relic again -> RelicAlreadyClaimed
+0069 claim item item_executioners_edge -> MajorSpoilAlreadyChosen
+0070 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -891,14 +898,14 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0070 travel 18 (AnomalyShrine None) -> None
+0071 travel 18 (AnomalyShrine None) -> None
       run.activeEventId="evt_slag_crucible"
       run.currentNodeId=18
       run.phase="anomalyShrine"
       run.visitedNodeIds=[1,5,9,14,18]
-0071 anomaly choice 3 -> InvalidChoiceIndex
-0072 anomaly choice -1 -> InvalidChoiceIndex
-0073 anomaly evt_slag_crucible choice 1 -> None
+0072 anomaly choice 3 -> InvalidChoiceIndex
+0073 anomaly choice -1 -> InvalidChoiceIndex
+0074 anomaly evt_slag_crucible choice 1 -> None
       run.activeEventId=null
       run.currentHp=66
       run.lastOutcome.kind="shrineChoice"
@@ -908,7 +915,7 @@
       run.salvage=330
       run.stepCounter=5
       -run.lastOutcome
-0074 travel 22 (Skirmish GravityWell) -> None
+0075 travel 22 (Skirmish GravityWell) -> None
       run.currentNodeId=22
       run.lastOutcome=null
       run.phase="inBattle"
@@ -917,7 +924,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0075 battle Victory tick=332 pulses=4 cmdHp=66 alive=P6/E0 hash=FFB804F9280DB644 pulseHashes=E80A98F0CA2E4046 -> None
+0076 battle Victory tick=332 pulses=4 cmdHp=66 alive=P6/E0 hash=FFB804F9280DB644 pulseHashes=E80A98F0CA2E4046 -> None
       run.battlesWon=4
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_neutral_battlefield_drill","card_neutral_siege_ballista","card_forge_anvil_tempering"]
@@ -937,16 +944,16 @@
       run.stepCounter=6
       ~battle=none
       -run.pendingReward
-0076 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0077 claim relic (none) -> RelicRewardUnavailable
-0078 claim item (none) -> ItemRewardUnavailable
-0079 claim card card_forge_anvil_tempering -> None
+0077 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0078 claim relic (none) -> RelicRewardUnavailable
+0079 claim item (none) -> ItemRewardUnavailable
+0080 claim card card_forge_anvil_tempering -> None
       run.deck=[15]
       run.deck[14]={"runCardId":15,"cardDefId":"card_forge_anvil_tempering","upgradeLevel":0,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
       run.nextRunCardId=16
       run.pendingReward.cardClaimed=true
-0080 claim card card_forge_anvil_tempering again -> CardAlreadyClaimed
-0081 finish reward -> None
+0081 claim card card_forge_anvil_tempering again -> CardAlreadyClaimed
+0082 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -960,7 +967,7 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0082 travel 25 (TreasureVault None) -> None
+0083 travel 25 (TreasureVault None) -> None
       run.activeVault.offeredItemId="item_volatile_capacitor"
       run.activeVault.offeredRelicId="medpod_injector"
       run.activeVault.salvageOffer=75
@@ -969,29 +976,30 @@
       run.stepCounter=7
       run.visitedNodeIds=[1,5,9,14,18,22,25]
       -run.activeVault
-0083 travel 43 -> WrongPhase
-0084 complete battle -> NoActiveBattle
-0085 claim card card_abyssal_bloom -> NoPendingReward
-0086 claim relic -> NoPendingReward
-0087 claim item -> NoPendingReward
-0088 finish reward -> WrongPhase
-0089 claim act relic aegis_aether_cell -> NoActTransition
-0090 next act -> WrongPhase
-0091 forge rest -> WrongPhase
-0092 forge upgrade card 1 -> WrongPhase
-0093 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0094 buy card #0 -> NoActiveShop
-0095 buy relic #0 -> NoActiveShop
-0096 buy item #0 -> NoActiveShop
-0097 remove card 15 -> NoActiveShop
-0098 reroll -> NoActiveShop
-0099 leave shop -> WrongPhase
-0100 armory gear item_aegis_core -> NoActiveArmory
-0101 armory card card_abyssal_bloom -> NoActiveArmory
-0102 armory replicate card 1 -> NoActiveArmory
-0103 armory leave -> WrongPhase
-0104 anomaly choice 0 -> WrongPhase
-0105 vault relic medpod_injector -> None
+0084 travel 43 -> WrongPhase
+0085 awaken the act's boss -> WrongPhase
+0086 complete battle -> NoActiveBattle
+0087 claim card card_abyssal_bloom -> NoPendingReward
+0088 claim relic -> NoPendingReward
+0089 claim item -> NoPendingReward
+0090 finish reward -> WrongPhase
+0091 claim act relic aegis_aether_cell -> NoActTransition
+0092 next act -> WrongPhase
+0093 forge rest -> WrongPhase
+0094 forge upgrade card 1 -> WrongPhase
+0095 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0096 buy card #0 -> NoActiveShop
+0097 buy relic #0 -> NoActiveShop
+0098 buy item #0 -> NoActiveShop
+0099 remove card 15 -> NoActiveShop
+0100 reroll -> NoActiveShop
+0101 leave shop -> WrongPhase
+0102 armory gear item_aegis_core -> NoActiveArmory
+0103 armory card card_abyssal_bloom -> NoActiveArmory
+0104 armory replicate card 1 -> NoActiveArmory
+0105 armory leave -> WrongPhase
+0106 anomaly choice 0 -> WrongPhase
+0107 vault relic medpod_injector -> None
       run.activeVault=null
       run.lastOutcome.kind="vaultRelic"
       run.lastOutcome.resultText=""
@@ -1002,7 +1010,7 @@
       -run.activeVault.offeredRelicId
       -run.activeVault.salvageOffer
       -run.lastOutcome
-0106 travel 28 (ArmoryRelay None) -> None
+0108 travel 28 (ArmoryRelay None) -> None
       run.activeArmory.gearChoices=["item_mana_prism","item_blight_reactor"]
       run.activeArmory.requisitionCards=["card_forge_arm_forge_beacon_core","card_neutral_aug_warlord_crest","card_starfall_barrage"]
       run.activeArmory.requisitionUpgradeLevel=0
@@ -1016,10 +1024,10 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0107 armory gear item_aegis_core (not offered) -> ItemNotOffered
-0108 armory card card_abyssal_bloom (not offered) -> CardNotOffered
-0109 armory replicate card 9999 -> RunCardNotFound
-0110 armory card card_starfall_barrage -> None
+0109 armory gear item_aegis_core (not offered) -> ItemNotOffered
+0110 armory card card_abyssal_bloom (not offered) -> CardNotOffered
+0111 armory replicate card 9999 -> RunCardNotFound
+0112 armory card card_starfall_barrage -> None
       run.activeArmory=null
       run.deck=[16]
       run.deck[15]={"runCardId":16,"cardDefId":"card_starfall_barrage","upgradeLevel":0,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
@@ -1032,7 +1040,7 @@
       -run.activeArmory.requisitionCards
       -run.activeArmory.requisitionUpgradeLevel
       -run.lastOutcome
-0111 travel 32 (Elite BountySignal) -> None
+0113 travel 32 (Elite BountySignal) -> None
       run.currentNodeId=32
       run.lastOutcome=null
       run.phase="inBattle"
@@ -1041,7 +1049,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0112 battle Victory tick=318 pulses=4 cmdHp=46 alive=P4/E0 hash=AC6DAB133AF4FE68 pulseHashes=DB9841CED56A3D31 -> None
+0114 battle Victory tick=318 pulses=4 cmdHp=46 alive=P4/E0 hash=AC6DAB133AF4FE68 pulseHashes=DB9841CED56A3D31 -> None
       run.battlesWon=5
       run.currentHp=46
       run.elitesDefeated=2
@@ -1063,8 +1071,8 @@
       run.stepCounter=9
       ~battle=none
       -run.pendingReward
-0113 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0114 finish reward -> None
+0115 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0116 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -1078,12 +1086,12 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0115 travel 35 (Skirmish None) -> None
+0117 travel 35 (Skirmish None) -> None
       run.currentNodeId=35
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,22,25,28,32,35]
       ~battle=active
-0116 battle Victory tick=188 pulses=2 cmdHp=54 alive=P5/E0 hash=B021E79689DD8C1A pulseHashes=02379D385035ED41 -> None
+0118 battle Victory tick=188 pulses=2 cmdHp=54 alive=P5/E0 hash=B021E79689DD8C1A pulseHashes=02379D385035ED41 -> None
       run.battlesWon=6
       run.currentHp=54
       run.pendingReward.allowBothMajorSpoils=false
@@ -1104,16 +1112,16 @@
       run.stepCounter=10
       ~battle=none
       -run.pendingReward
-0117 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0118 claim relic (none) -> RelicRewardUnavailable
-0119 claim item (none) -> ItemRewardUnavailable
-0120 claim card card_neutral_aug_apex_signet -> None
+0119 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0120 claim relic (none) -> RelicRewardUnavailable
+0121 claim item (none) -> ItemRewardUnavailable
+0122 claim card card_neutral_aug_apex_signet -> None
       run.deck=[17]
       run.deck[16]={"runCardId":17,"cardDefId":"card_neutral_aug_apex_signet","upgradeLevel":0,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
       run.nextRunCardId=18
       run.pendingReward.cardClaimed=true
-0121 claim card card_neutral_aug_apex_signet again -> CardAlreadyClaimed
-0122 finish reward -> None
+0123 claim card card_neutral_aug_apex_signet again -> CardAlreadyClaimed
+0124 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -1127,32 +1135,33 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0123 travel 39 (ForgeCamp None) -> None
+0125 travel 39 (ForgeCamp None) -> None
       run.activeForge.ascensionTributes=["astralBullion","bloodTithe","unitCannibalize"]
       run.currentNodeId=39
       run.phase="forgeCamp"
       run.stepCounter=11
       run.visitedNodeIds=[1,5,9,14,18,22,25,28,32,35,39]
       -run.activeForge
-0124 forge upgrade card 9999 -> RunCardNotFound
-0125 forge enchant card 9999 with ench_apex_sigil -> RunCardNotFound
-0126 forge enchant card 1 with ench_probe_missing -> UnknownEnchantment
-0127 forge upgrade card 2 (upgraded) -> CardAlreadyUpgraded
-0128 forge enchant card 7 (Augment) -> CardCannotBeEnchanted
-0129 forge enchant card 14 with ench_capacitor -> None
+0126 forge upgrade card 9999 -> RunCardNotFound
+0127 forge enchant card 9999 with ench_apex_sigil -> RunCardNotFound
+0128 forge enchant card 1 with ench_probe_missing -> UnknownEnchantment
+0129 forge upgrade card 2 (upgraded) -> CardAlreadyUpgraded
+0130 forge enchant card 7 (Augment) -> CardCannotBeEnchanted
+0131 forge enchant card 14 with ench_capacitor -> None
       run.activeForge=null
       run.deck[13]={"runCardId":14,"cardDefId":"card_forge_crucible_engineer","upgradeLevel":0,"startingTier":1,"enchantmentId":"ench_capacitor","equippedItemIds":[]}
       run.phase="mapNavigation"
       -run.activeForge.ascensionTributes
-0130 travel 43 (Boss None) -> None
+0132 travel 43 (Boss None) -> None
       run.currentNodeId=43
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,22,25,28,32,35,39,43]
       ~battle=active
-0131 battle Victory tick=238 pulses=3 cmdHp=66 alive=P4/E8 hash=9A016DA2F38F5925 pulseHashes=3E09A68410E29291 -> None
+0133 battle Victory tick=238 pulses=3 cmdHp=66 alive=P4/E8 hash=9A016DA2F38F5925 pulseHashes=3E09A68410E29291 -> None
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_frame_hazard_crimson"
@@ -1167,38 +1176,40 @@
       run.stepCounter=12
       ~battle=none
       -run.pendingActTransition
-0132 travel 43 -> WrongPhase
-0133 complete battle -> NoActiveBattle
-0134 claim card card_abyssal_bloom -> NoPendingReward
-0135 claim relic -> NoPendingReward
-0136 claim item -> NoPendingReward
-0137 finish reward -> WrongPhase
-0138 forge rest -> WrongPhase
-0139 forge upgrade card 1 -> WrongPhase
-0140 forge enchant card 1 with ench_apex_sigil -> WrongPhase
-0141 buy card #0 -> NoActiveShop
-0142 buy relic #0 -> NoActiveShop
-0143 buy item #0 -> NoActiveShop
-0144 remove card 17 -> NoActiveShop
-0145 reroll -> NoActiveShop
-0146 leave shop -> WrongPhase
-0147 vault item -> NoActiveVault
-0148 vault relic -> NoActiveVault
-0149 vault salvage -> NoActiveVault
-0150 armory gear item_aegis_core -> NoActiveArmory
-0151 armory card card_abyssal_bloom -> NoActiveArmory
-0152 armory replicate card 1 -> NoActiveArmory
-0153 armory leave -> WrongPhase
-0154 anomaly choice 0 -> WrongPhase
-0155 claim act relic aegis_aether_cell (not offered) -> RelicNotOffered
-0156 extract victory (not allowed) -> ExtractionNotAllowed
-0157 next act -> None
+0134 travel 43 -> WrongPhase
+0135 awaken the act's boss -> WrongPhase
+0136 complete battle -> NoActiveBattle
+0137 claim card card_abyssal_bloom -> NoPendingReward
+0138 claim relic -> NoPendingReward
+0139 claim item -> NoPendingReward
+0140 finish reward -> WrongPhase
+0141 forge rest -> WrongPhase
+0142 forge upgrade card 1 -> WrongPhase
+0143 forge enchant card 1 with ench_apex_sigil -> WrongPhase
+0144 buy card #0 -> NoActiveShop
+0145 buy relic #0 -> NoActiveShop
+0146 buy item #0 -> NoActiveShop
+0147 remove card 17 -> NoActiveShop
+0148 reroll -> NoActiveShop
+0149 leave shop -> WrongPhase
+0150 vault item -> NoActiveVault
+0151 vault relic -> NoActiveVault
+0152 vault salvage -> NoActiveVault
+0153 armory gear item_aegis_core -> NoActiveArmory
+0154 armory card card_abyssal_bloom -> NoActiveArmory
+0155 armory replicate card 1 -> NoActiveArmory
+0156 armory leave -> WrongPhase
+0157 anomaly choice 0 -> WrongPhase
+0158 claim act relic aegis_aether_cell (not offered) -> RelicNotOffered
+0159 extract victory (not allowed) -> ExtractionNotAllowed
+0160 next act -> None
       map=#9E9B3B831B0E3EFA
       run.actNumber=2
       run.currentNodeId=null
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -1207,28 +1218,28 @@
       -run.pendingActTransition.nextActNumber
       -run.pendingActTransition.relicChoices
       -run.pendingActTransition.salvageAwarded
-0158 travel 38 (boss, not yet reachable) -> NodeNotReachable
-0159 equip item_probe_missing on commander -> UnknownItem
-0160 equip item_probe_missing on card 1 -> UnknownItem
-0161 equip item_aegis_core on commander -> ItemSlotsFull
-0162 equip item_aegis_core on card 9999 -> RunCardNotFound
-0163 unequip item_aegis_core from card 9999 -> RunCardNotFound
-0164 unequip item_aegis_core from commander -> ItemNotEquipped
-0165 equip item_aegis_core on card 7 (Augment) -> CardCannotEquipItems
-0166 equip item_aegis_core on card 1 -> ItemNotInStash
-0167 unequip item_aegis_core from card 1 -> ItemNotEquipped
-0168 unequip item_dual_phase_prism from commander -> None
+0161 travel 38 (boss, not yet reachable) -> NodeNotReachable
+0162 equip item_probe_missing on commander -> UnknownItem
+0163 equip item_probe_missing on card 1 -> UnknownItem
+0164 equip item_aegis_core on commander -> ItemSlotsFull
+0165 equip item_aegis_core on card 9999 -> RunCardNotFound
+0166 unequip item_aegis_core from card 9999 -> RunCardNotFound
+0167 unequip item_aegis_core from commander -> ItemNotEquipped
+0168 equip item_aegis_core on card 7 (Augment) -> CardCannotEquipItems
+0169 equip item_aegis_core on card 1 -> ItemNotInStash
+0170 unequip item_aegis_core from card 1 -> ItemNotEquipped
+0171 unequip item_dual_phase_prism from commander -> None
       run.commanderEquippedItemIds=["item_mana_prism"]
       run.itemStash=["item_dual_phase_prism"]
-0169 equip item_dual_phase_prism on commander -> None
+0172 equip item_dual_phase_prism on commander -> None
       run.commanderEquippedItemIds=["item_mana_prism","item_dual_phase_prism"]
       run.itemStash=[]
-0170 travel 1 (Skirmish None) -> None
+0173 travel 1 (Skirmish None) -> None
       run.currentNodeId=1
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0171 battle Victory tick=417 pulses=5 cmdHp=90 alive=P7/E0 hash=204D3D5144A580AD pulseHashes=D257BABFA42DA25D -> None
+0174 battle Victory tick=417 pulses=5 cmdHp=90 alive=P7/E0 hash=204D3D5144A580AD pulseHashes=D257BABFA42DA25D -> None
       run.battlesWon=8
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_neutral_field_chevron","card_neutral_field_medic","card_forge_masterwork_temper"]
@@ -1248,16 +1259,16 @@
       run.stepCounter=13
       ~battle=none
       -run.pendingReward
-0172 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0173 claim relic (none) -> RelicRewardUnavailable
-0174 claim item (none) -> ItemRewardUnavailable
-0175 claim card card_forge_masterwork_temper -> None
+0175 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0176 claim relic (none) -> RelicRewardUnavailable
+0177 claim item (none) -> ItemRewardUnavailable
+0178 claim card card_forge_masterwork_temper -> None
       run.deck=[18]
       run.deck[17]={"runCardId":18,"cardDefId":"card_forge_masterwork_temper","upgradeLevel":0,"startingTier":1,"enchantmentId":null,"equippedItemIds":[]}
       run.nextRunCardId=19
       run.pendingReward.cardClaimed=true
-0176 claim card card_forge_masterwork_temper again -> CardAlreadyClaimed
-0177 finish reward -> None
+0179 claim card card_forge_masterwork_temper again -> CardAlreadyClaimed
+0180 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -1271,12 +1282,12 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0178 travel 4 (Skirmish None) -> None
+0181 travel 4 (Skirmish None) -> None
       run.currentNodeId=4
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0179 battle Victory tick=433 pulses=5 cmdHp=130 alive=P3/E0 hash=B0F25E475EC59B5C pulseHashes=12A7087B717AE2F7 -> None
+0182 battle Victory tick=433 pulses=5 cmdHp=130 alive=P3/E0 hash=B0F25E475EC59B5C pulseHashes=12A7087B717AE2F7 -> None
       run.battlesWon=9
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_forge_slag_cinder_burst","card_celestial_hoard","card_neutral_aug_drill_banner"]
@@ -1296,9 +1307,9 @@
       run.stepCounter=14
       ~battle=none
       -run.pendingReward
-0180 claim card card_abyssal_bloom (not offered) -> CardNotOffered
-0181 claim relic (none) -> RelicRewardUnavailable
-0182 finish reward -> None
+0183 claim card card_abyssal_bloom (not offered) -> CardNotOffered
+0184 claim relic (none) -> RelicRewardUnavailable
+0185 finish reward -> None
       run.pendingReward=null
       run.phase="mapNavigation"
       -run.pendingReward.allowBothMajorSpoils
@@ -1312,28 +1323,28 @@
       -run.pendingReward.relicClaimed
       -run.pendingReward.relicReward
       -run.pendingReward.salvageReward
-0183 travel 9 (ForgeCamp None) -> None
+0186 travel 9 (ForgeCamp None) -> None
       run.activeForge.ascensionTributes=["tacticalLiquidation","unitCannibalize","bloodTithe"]
       run.currentNodeId=9
       run.phase="forgeCamp"
       run.stepCounter=15
       run.visitedNodeIds=[1,4,9]
       -run.activeForge
-0184 forge upgrade card 9999 -> RunCardNotFound
-0185 forge enchant card 9999 with ench_apex_sigil -> RunCardNotFound
-0186 forge enchant card 1 with ench_probe_missing -> UnknownEnchantment
-0187 forge upgrade card 2 (upgraded) -> CardAlreadyUpgraded
-0188 forge enchant card 7 (Augment) -> CardCannotBeEnchanted
-0189 forge rest -> None
+0187 forge upgrade card 9999 -> RunCardNotFound
+0188 forge enchant card 9999 with ench_apex_sigil -> RunCardNotFound
+0189 forge enchant card 1 with ench_probe_missing -> UnknownEnchantment
+0190 forge upgrade card 2 (upgraded) -> CardAlreadyUpgraded
+0191 forge enchant card 7 (Augment) -> CardCannotBeEnchanted
+0192 forge rest -> None
       run.activeForge=null
       run.phase="mapNavigation"
       -run.activeForge.ascensionTributes
-0190 travel 13 (Skirmish None) -> None
+0193 travel 13 (Skirmish None) -> None
       run.currentNodeId=13
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,9,13]
       ~battle=active
-0191 battle Defeat tick=500 pulses=5 cmdHp=0 alive=P0/E8 hash=0C9C41CA09815B5D pulseHashes=4FCBF0F865CB963D -> None
+0194 battle Defeat tick=500 pulses=5 cmdHp=0 alive=P0/E8 hash=0C9C41CA09815B5D pulseHashes=4FCBF0F865CB963D -> None
       ~battle=none
       ~end.act=2
       ~end.commanderItems=item_mana_prism item_dual_phase_prism
@@ -1887,6 +1898,7 @@
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_mantle_starforged_pauldrons"
@@ -1914,6 +1926,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -2585,6 +2598,7 @@
       run.battlesWon=6
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
@@ -2608,6 +2622,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -3213,6 +3228,7 @@
       run.battlesWon=6
       run.currentHp=86
       run.maxHp=86
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
@@ -3236,6 +3252,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -3821,6 +3838,7 @@
       run.battlesWon=5
       run.currentHp=80
       run.maxHp=80
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_crown_scrapyard_halo"
@@ -3844,6 +3862,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -4253,6 +4272,7 @@
       run.battlesWon=10
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_frame_slag_gold"
@@ -4280,6 +4300,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -4820,6 +4841,7 @@
       run.battlesWon=17
       run.currentHp=100
       run.maxHp=100
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=3
       run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
@@ -4848,35 +4870,36 @@
       ~end.won=17 elites 4
       ~victoryCosmetic=cos_mantle_hardlight_pinions
 0290 travel 41 -> WrongPhase
-0291 complete battle -> NoActiveBattle
-0292 claim card card_abyssal_bloom -> NoPendingReward
-0293 claim relic -> NoPendingReward
-0294 claim item -> NoPendingReward
-0295 finish reward -> WrongPhase
-0296 claim act relic aegis_aether_cell -> NoActTransition
-0297 next act -> WrongPhase
-0298 forge rest -> WrongPhase
-0299 forge upgrade card 2 -> WrongPhase
-0300 forge enchant card 2 with ench_apex_sigil -> WrongPhase
-0301 buy card #0 -> NoActiveShop
-0302 buy relic #0 -> NoActiveShop
-0303 buy item #0 -> NoActiveShop
-0304 remove card 25 -> NoActiveShop
-0305 reroll -> NoActiveShop
-0306 leave shop -> WrongPhase
-0307 vault item -> NoActiveVault
-0308 vault relic -> NoActiveVault
-0309 vault salvage -> NoActiveVault
-0310 armory gear item_aegis_core -> NoActiveArmory
-0311 armory card card_abyssal_bloom -> NoActiveArmory
-0312 armory replicate card 2 -> NoActiveArmory
-0313 armory leave -> WrongPhase
-0314 anomaly choice 0 -> WrongPhase
-0315 equip item_aegis_core on commander -> WrongPhase
-0316 equip item_aegis_core on card 2 -> WrongPhase
-0317 unequip item_aegis_core from commander -> WrongPhase
-0318 unequip item_aegis_core from card 2 -> WrongPhase
-0319 set mode TacticalClash after the end -> WrongPhase
+0291 awaken the act's boss -> WrongPhase
+0292 complete battle -> NoActiveBattle
+0293 claim card card_abyssal_bloom -> NoPendingReward
+0294 claim relic -> NoPendingReward
+0295 claim item -> NoPendingReward
+0296 finish reward -> WrongPhase
+0297 claim act relic aegis_aether_cell -> NoActTransition
+0298 next act -> WrongPhase
+0299 forge rest -> WrongPhase
+0300 forge upgrade card 2 -> WrongPhase
+0301 forge enchant card 2 with ench_apex_sigil -> WrongPhase
+0302 buy card #0 -> NoActiveShop
+0303 buy relic #0 -> NoActiveShop
+0304 buy item #0 -> NoActiveShop
+0305 remove card 25 -> NoActiveShop
+0306 reroll -> NoActiveShop
+0307 leave shop -> WrongPhase
+0308 vault item -> NoActiveVault
+0309 vault relic -> NoActiveVault
+0310 vault salvage -> NoActiveVault
+0311 armory gear item_aegis_core -> NoActiveArmory
+0312 armory card card_abyssal_bloom -> NoActiveArmory
+0313 armory replicate card 2 -> NoActiveArmory
+0314 armory leave -> WrongPhase
+0315 anomaly choice 0 -> WrongPhase
+0316 equip item_aegis_core on commander -> WrongPhase
+0317 equip item_aegis_core on card 2 -> WrongPhase
+0318 unequip item_aegis_core from commander -> WrongPhase
+0319 unequip item_aegis_core from card 2 -> WrongPhase
+0320 set mode TacticalClash after the end -> WrongPhase
 === run kaelen TacticalClash seed=00000000C4A20003 depth=1 owned=All rotation=40 content=Full
 0000 start
       map=#43E8CCFA71A77AFC
@@ -5582,6 +5605,7 @@
       run.battlesWon=7
       run.currentHp=86
       run.maxHp=86
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -5605,6 +5629,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -6712,6 +6737,7 @@
       run.battlesWon=6
       run.currentHp=98
       run.maxHp=98
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -6735,6 +6761,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -7474,6 +7501,7 @@
       run.battlesWon=8
       run.currentHp=88
       run.maxHp=88
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -7497,6 +7525,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -8371,6 +8400,7 @@
       run.battlesWon=6
       run.currentHp=90
       run.maxHp=90
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
@@ -8398,6 +8428,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -9287,6 +9318,7 @@
       run.battlesWon=7
       run.currentHp=88
       run.maxHp=88
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_crown_lunar_horns"
@@ -9310,6 +9342,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -9875,6 +9908,7 @@
       run.battlesWon=6
       run.currentHp=82
       run.maxHp=82
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward="cos_mantle_hardlight_pinions"
@@ -9902,6 +9936,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -10523,6 +10558,7 @@
       run.battlesWon=14
       run.currentHp=92
       run.maxHp=92
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
       run.pendingActTransition.cosmeticReward="cos_aura_plasma_cinders"
@@ -10546,6 +10582,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward
@@ -11424,6 +11461,7 @@
       run.battlesWon=5
       run.currentHp=94
       run.maxHp=94
+      run.pendingActTransition.awakenedBounty=null
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
@@ -11447,6 +11485,7 @@
       run.pendingActTransition=null
       run.phase="mapNavigation"
       run.visitedNodeIds=[]
+      -run.pendingActTransition.awakenedBounty
       -run.pendingActTransition.claimedRelicId
       -run.pendingActTransition.completedActNumber
       -run.pendingActTransition.cosmeticReward

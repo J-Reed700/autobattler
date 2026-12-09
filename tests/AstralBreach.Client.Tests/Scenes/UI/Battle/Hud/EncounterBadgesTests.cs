@@ -17,7 +17,7 @@ public sealed class EncounterBadgesTests
     {
         Assert.Equal(
             new EncounterBadge("BOSS", BattleTone.EnemyAccent, 0.18f, Tooltip: null),
-            EncounterBadges.TierOf(_encounter with { IsBoss = true }));
+            EncounterBadges.TierOf(_encounter with { BossFight = new BossFightSnapshot(AwakenedBy: null) }));
     }
 
     [Fact]
@@ -45,7 +45,7 @@ public sealed class EncounterBadgesTests
     {
         Assert.Equal(
             new EncounterBadge("THREAT +20% HP", BattleTone.TextSecondary, 0.13f, "Sector Hostile Scaling: +20% HP, +10% ATK"),
-            EncounterBadges.SectorOf(_encounter with { EnemyHpBonusPercent = 20, EnemyDamageBonusPercent = 10 }));
+            EncounterBadges.SectorOf(_encounter with { EnemyScaling = new EnemyScalingSnapshot(HpBonusPercent: 20, DamageBonusPercent: 10) }));
     }
 
     [Fact]
@@ -63,14 +63,25 @@ public sealed class EncounterBadgesTests
     }
 
     [Fact]
+    public void AnAwakenedBossFightPromisesItsBountyNotTheSectorsSpoils()
+    {
+        SectorModifierInfo pact = SectorModifierInfo.For(TestPact.Terms.Sector);
+        EncounterSnapshot encounter = _encounter with { BossFight = new BossFightSnapshot(AwakenedBy: TestPact.Terms), Sector = TestPact.Terms.Sector };
+
+        Assert.Equal(
+            $"{pact.Title}\n{pact.CombatRule}\nBonus: {BossAwakeningText.AwakenedReward(TestPact.Terms)}\nHostile Scaling: +0% HP, +0% ATK",
+            EncounterBadges.SectorOf(encounter)?.Tooltip);
+        Assert.NotEqual(BossAwakeningText.AwakenedReward(TestPact.Terms), pact.RewardBonus);
+    }
+
+    [Fact]
     public void TheApexModifierReadsInTheEnemysColorWithItsScaling()
     {
         SectorModifierInfo apex = SectorModifierInfo.For(SectorModifierRules.For(SectorModifier.Overclocked));
         EncounterSnapshot encounter = _encounter with
         {
             Sector = SectorModifierRules.For(SectorModifier.Overclocked),
-            EnemyHpBonusPercent = 25,
-            EnemyDamageBonusPercent = 15
+            EnemyScaling = new EnemyScalingSnapshot(HpBonusPercent: 25, DamageBonusPercent: 15)
         };
 
         Assert.Equal(

@@ -32,6 +32,16 @@ public static class PromotionStages
     /// <summary>The stage further along the promotion path, <paramref name="first"/> when they are the same.</summary>
     public static PromotionStage Furthest(PromotionStage first, PromotionStage second) => first.Stars() >= second.Stars() ? first : second;
 
+    /// <summary>The stage one promotion past <paramref name="stage"/>, held at Apex.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="stage"/> is already past Apex, beyond the hold.</exception>
+    public static PromotionStage PromotedOnceUpToApex(this PromotionStage stage) => stage switch
+    {
+        PromotionStage.Base => PromotionStage.Veteran,
+        PromotionStage.Veteran or PromotionStage.Apex => PromotionStage.Apex,
+        PromotionStage.PastApex => throw new ArgumentOutOfRangeException(nameof(stage), stage, "A stage past Apex is beyond the hold at Apex."),
+        _ => throw Unknown(stage)
+    };
+
     private static ArgumentOutOfRangeException Unknown(PromotionStage stage) =>
         new(nameof(stage), stage, "The promotion stage has no rule here.");
 }

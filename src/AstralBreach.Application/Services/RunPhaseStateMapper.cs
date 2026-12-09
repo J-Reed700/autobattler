@@ -48,7 +48,11 @@ internal static class RunPhaseStateMapper
     public static ActTransitionSnapshot ToSnapshot(ActTransitionState transition) => new(
         transition.CompletedActNumber,
         transition.NextActNumber,
-        new ActTransitionAwardsSnapshot(transition.Awards.SalvageAwarded, transition.Awards.HpRestored, transition.Awards.MaxHpBonus),
+        new ActTransitionAwardsSnapshot(
+            transition.Awards.SalvageAwarded,
+            transition.Awards.HpRestored,
+            transition.Awards.MaxHpBonus,
+            transition.Awards.AwakenedBounty is { } bounty ? new AwakenedBountySnapshot(bounty.RelicId, bounty.Salvage) : null),
         [.. transition.RelicChoices],
         transition.ClaimedRelicId,
         transition.CosmeticReward,

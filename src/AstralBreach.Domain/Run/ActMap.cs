@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
@@ -107,5 +108,14 @@ public sealed class ActMap
 
         reachable.Sort(static (a, b) => a.Placement.Lane.CompareTo(b.Placement.Lane));
         return reachable;
+    }
+
+    /// <summary>This map with its boss fighting in <paramref name="sector"/>.</summary>
+    internal ActMap WithBossIn(SectorModifierRule sector)
+    {
+        ArgumentNullException.ThrowIfNull(sector);
+        MapNode boss = GetNode(BossNodeId) with { Modifier = sector.Modifier };
+        List<MapNode> updated = [.. _nodes.Select(node => node.Id == BossNodeId ? boss : node)];
+        return new ActMap(ActNumber, TotalFloors, LanesPerFloor, updated, BossNodeId);
     }
 }

@@ -19,7 +19,24 @@ internal static class TestBattle
         new DeckSnapshot([], 0, 0, 0, 0, 0),
         new BattlefieldSnapshot(units, [], []),
         new EnemyForecastSnapshot([], [], TotalWaves: 1, CurrentWave: 1, NextWavePulse: null, NextWaveCount: 0),
-        new EncounterSnapshot("Test Encounter", EncounterTier.Skirmish, IsBoss: false, SectorModifierRules.For(SectorModifier.None), 0, 0, Doctrine: null));
+        new EncounterSnapshot(
+            "Test Encounter",
+            EncounterTier.Skirmish,
+            BossFight: null,
+            SectorModifierRules.For(SectorModifier.None),
+            new EnemyScalingSnapshot(HpBonusPercent: 0, DamageBonusPercent: 0),
+            Doctrine: null,
+            Featured: null));
+
+    /// <summary>A boss fight against <paramref name="units"/>, which features the enemy <paramref name="boss"/> at <paramref name="stage"/>.</summary>
+    public static BattleSnapshot BossFight(UnitDefId boss, PromotionStage stage, params UnitSnapshot[] units)
+    {
+        BattleSnapshot battle = With(units);
+        return battle with
+        {
+            Encounter = battle.Encounter with { Tier = EncounterTier.Boss, BossFight = new BossFightSnapshot(AwakenedBy: null), Featured = new FeaturedEnemy(boss, stage) }
+        };
+    }
 
     // The id the commander status names when the player's commander is not on the board, as after it has fallen.
     private static readonly UnitId NoCommanderId = new(900_000);
@@ -47,7 +64,12 @@ internal static class TestBattle
             UnlockedTierBonuses: UnlockedTierBonuses.None,
             new UnitTierBaselineSnapshot(Attack: 5, Flux: 0, Armor: 0, Range: 1, Haste: 1.0),
             AttachedAugments: [],
-            EquippedItemIds: []));
+            EquippedItemIds: [],
+            ShownPromotion: PromotionStage.Base));
+
+    /// <summary><paramref name="unit"/> shown at <paramref name="stage"/>, as the enemy an encounter features is, at the tier it fights at.</summary>
+    public static UnitSnapshot ShownAt(this UnitSnapshot unit, PromotionStage stage) =>
+        unit with { Loadout = unit.Loadout with { ShownPromotion = stage } };
 
     /// <summary><paramref name="unit"/> as a unit of <paramref name="unitClass"/>.</summary>
     public static UnitSnapshot AsClass(this UnitSnapshot unit, UnitClass unitClass) =>

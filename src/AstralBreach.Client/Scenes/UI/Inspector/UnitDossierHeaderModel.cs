@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 /// <param name="EyebrowInk">The eyebrow's color.</param>
 /// <param name="Name">The unit's name.</param>
 /// <param name="Portrait">The unit whose portrait the header shows, when the art has one.</param>
-/// <param name="Stage">The unit's promotion stage, which picks the portrait the forge baked for it.</param>
+/// <param name="Stage">How far promoted the unit shows, which picks the portrait the forge baked for it.</param>
 /// <param name="Cosmetics">Equipped cosmetics for the player's Commander, or empty for any other unit.</param>
 internal sealed record UnitDossierHeaderModel(
     Color Accent,
