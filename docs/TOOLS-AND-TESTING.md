@@ -40,7 +40,7 @@ Always pass **individual `.csproj` paths** (do not run `dotnet test AstralBreach
 | **BalanceRunner** | `$DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj` | Balance CLI parser & simulation suites |
 | **Studio Server** | `$DOTNET test tests/PixelForge.Studio.Server.Tests/PixelForge.Studio.Server.Tests.csproj` | PixelForge Studio HTTP API, overrides, Godot export |
 | **Architecture** | `$DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj -c <Config>` | Enforces layer boundaries, file/method limits, complexity, static state (`Debug`, `Release`, `ExportDebug`, `ExportRelease`) |
-| **PixelForge** | `$DOTNET test external/PixelForge/tests/PixelForge.Tests/PixelForge.Tests.csproj` | Submodule raymarching, cel-shading, and edge-line unit tests |
+| **PixelForge** | `$DOTNET test external/PixelForge/tests/PixelForge.Tests/PixelForge.Tests.csproj` | Engine raymarching, cel-shading, and edge-line unit tests |
 
 ### Run the Full Verification Gate
 

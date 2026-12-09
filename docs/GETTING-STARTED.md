@@ -40,17 +40,9 @@ You do **not** need these to build, play, or test the game itself:
 
 ## 2. Clone the Repository
 
-`external/PixelForge` is a git submodule built directly by `src/AstralBreach.Art`. Always clone with submodules initialized:
-
 ```sh
-git clone --recurse-submodules https://github.com/J-Reed700/autobattler.git
+git clone https://github.com/J-Reed700/autobattler.git
 cd autobattler
-```
-
-If you cloned normally and `external/PixelForge/` is empty, run:
-
-```sh
-git submodule update --init --recursive
 ```
 
 ---
@@ -169,8 +161,6 @@ tools/pf-studio.sh export-godot --unit aegis_bulwark
 
 - **`NETSDK1045: The current .NET SDK does not support targeting .NET 11.0`**
   You are invoking an older `dotnet` (often Homebrew's SDK 10 on macOS). Use `/usr/local/share/dotnet/dotnet` (or install .NET 11 SDK and put it first on `PATH`).
-- **Build fails referencing `external/PixelForge/...`**
-  The submodule isn't checked out. Run `git submodule update --init --recursive`.
 - **`smoke.sh: '/opt/homebrew/bin/godot-mono' is missing or not executable`**
   Pass `GODOT=/path/to/your/godot-mono` (and/or `DOTNET=/path/to/dotnet`) in the environment.
 - **Build fails on unused `using` or XML doc comments**

@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- Compile XML doc comments, so a stale <see cref> or a mismatched <param> breaks the build. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Run the code-style rules whose severity .editorconfig sets (IDE0005) during the build, not only in the IDE. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Thresholds for the code-metrics analyzers (CA1502 cyclomatic complexity); severity lives in .editorconfig. -->
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)CodeMetricsConfig.txt" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -82,7 +82,7 @@ Astral Breach uses golden-master recordings to catch accidental changes to gamep
 - **Work on a feature branch** (e.g. `feat/long-range-units`, `fix/shield-bash-order`) and open a PR into `main`.
 - **Keep commits focused:** Never mix a pure refactor and a behavior change in the same commit.
 - **Write clear commit messages:** A concise one-line subject, followed by a body explaining *why*, what changed, and attributing any golden updates.
-- **PixelForge submodule changes:** `external/PixelForge` is its own repository (`J-Reed700/PixelForge`). Commit and push engine changes in `external/PixelForge` first, then commit the updated submodule pointer in this repo.
+- **PixelForge changes:** `external/PixelForge` is part of this repository. Commit engine changes here like any other change.
 - **Do not leave dirty tracked files:** Running builds, tests, or scripts should never modify tracked files.
 
 ---
