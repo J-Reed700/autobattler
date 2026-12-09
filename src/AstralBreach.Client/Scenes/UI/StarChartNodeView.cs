@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -28,5 +29,15 @@ internal sealed class StarChartNodeView
     public required Color StatusColor { get; init; }
     public string? BossDisplayName { get; init; }
     public UnitDefId? BossUnitDefId { get; init; }
+
+    /// <summary>The enemy the node's encounter features, with the stage its art shows; null when it features none.</summary>
+    public required FeaturedEnemy? Featured { get; init; }
+
+    /// <summary>The act's boss pact on the boss's node; null on every other node.</summary>
+    public required BossPactSnapshot? BossPact { get; init; }
     public required IReadOnlyList<UnitDefId> SquadUnitDefIds { get; init; }
+
+    /// <summary>The stage the portrait of <paramref name="unitId"/>, one of the squad, shows: the featured enemy's, or the stage every enemy spawns at.</summary>
+    public PromotionStage PortraitStageOf(UnitDefId unitId) =>
+        Featured is { } featured && featured.DefId == unitId ? featured.Stage : PromotionStage.Base;
 }

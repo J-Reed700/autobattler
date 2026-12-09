@@ -3,13 +3,17 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
 
-/// <summary>The current act's map: its nodes, Domain-owned floor layout, and the route the run has taken through it.</summary>
+/// <summary>
+/// The current act's map: its nodes, Domain-owned floor layout, the route the run has taken through it, and the pact
+/// that awakens its boss.
+/// </summary>
 public sealed record ActMapSnapshot(
     int ActNumber,
     ActMapLayoutSnapshot Layout,
     IReadOnlyList<MapNodeSnapshot> Nodes,
     MapNodeId BossNodeId,
-    MapRouteSnapshot Route)
+    MapRouteSnapshot Route,
+    BossPactSnapshot BossPact)
 {
     private readonly FrozenDictionary<MapNodeId, MapNodeSnapshot> _nodesById = Nodes.ToFrozenDictionary(n => n.Id);
 

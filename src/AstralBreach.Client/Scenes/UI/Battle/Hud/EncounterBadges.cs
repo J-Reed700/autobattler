@@ -10,7 +10,7 @@ internal static class EncounterBadges
     /// <summary>The BOSS or ELITE tag; null for an encounter of a lesser tier.</summary>
     public static EncounterBadge? TierOf(EncounterSnapshot encounter)
     {
-        if (encounter.IsBoss)
+        if (encounter.BossFight is not null)
         {
             return new EncounterBadge("BOSS", BattleTone.EnemyAccent, 0.18f, Tooltip: null);
         }
@@ -27,7 +27,7 @@ internal static class EncounterBadges
     public static EncounterBadge? SectorOf(EncounterSnapshot encounter)
     {
         bool hasSectorMod = encounter.Sector.Modifier != SectorModifier.None;
-        bool hasThreatScale = encounter.EnemyHpBonusPercent > 0 || encounter.EnemyDamageBonusPercent > 0;
+        bool hasThreatScale = encounter.EnemyScaling.HpBonusPercent > 0 || encounter.EnemyScaling.DamageBonusPercent > 0;
         if (!hasSectorMod && !hasThreatScale)
         {
             return null;
@@ -36,13 +36,15 @@ internal static class EncounterBadges
         SectorModifierInfo modInfo = SectorModifierInfo.For(encounter.Sector);
         bool isApex = encounter.Sector.IsApex;
         BattleTone tone = isApex ? BattleTone.EnemyAccent : hasSectorMod ? BattleTone.AccentBrass : BattleTone.TextSecondary;
-        string threatPart = hasThreatScale ? $"+{encounter.EnemyHpBonusPercent}% HP" : string.Empty;
+        string threatPart = hasThreatScale ? $"+{encounter.EnemyScaling.HpBonusPercent}% HP" : string.Empty;
         string text = hasSectorMod
             ? (string.IsNullOrEmpty(threatPart) ? modInfo.ShortTag : $"{modInfo.ShortTag} · {threatPart}")
             : $"THREAT {threatPart}";
-        string scaling = $"+{encounter.EnemyHpBonusPercent}% HP, +{encounter.EnemyDamageBonusPercent}% ATK";
+        string scaling = $"+{encounter.EnemyScaling.HpBonusPercent}% HP, +{encounter.EnemyScaling.DamageBonusPercent}% ATK";
+        // Beating an awakened boss pays its bounty, not the spoils its sector pays any other fight.
+        string reward = encounter.BossFight is { AwakenedBy: { } pact } ? BossAwakeningText.AwakenedReward(pact) : modInfo.RewardBonus;
         string tooltip = hasSectorMod
-            ? $"{modInfo.Title}\n{modInfo.CombatRule}\nBonus: {modInfo.RewardBonus}\nHostile Scaling: {scaling}"
+            ? $"{modInfo.Title}\n{modInfo.CombatRule}\nBonus: {reward}\nHostile Scaling: {scaling}"
             : $"Sector Hostile Scaling: {scaling}";
         return new EncounterBadge(text, tone, isApex ? 0.22f : 0.13f, tooltip);
     }

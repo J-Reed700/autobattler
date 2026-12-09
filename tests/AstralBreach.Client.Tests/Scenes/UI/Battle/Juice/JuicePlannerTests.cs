@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Juice;
 
 public sealed class JuicePlannerTests
 {
-    private static readonly BossArrival Warden = new(new UnitDefId("obsidian_warden"), "Obsidian Warden");
+    private static readonly BossArrival Warden = new(new UnitDefId("obsidian_warden"), "Obsidian Warden", PromotionStage.Base);
 
     private readonly JuiceBatch _batch = new Juices().Batch(TestBattle.With());
 

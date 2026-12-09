@@ -36,7 +36,8 @@ internal static class ChartMapper
             SectorPreviewMapper.Map(node, source),
             status,
             StatusText(status),
-            SquadMapper.Map(node, source.Catalog));
+            SquadMapper.Map(node, source.Catalog),
+            node.Id == source.Run.Map.BossNodeId ? source.Run.Map.BossPact : null);
     }
 
     private static ChartNodeStatus Status(ChartNodeStanding standing) =>

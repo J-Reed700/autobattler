@@ -103,6 +103,22 @@ internal static class RestoreFixture
         return player.Do(player.Run.ClaimActTransitionRelic(player.Run.PendingActTransition!.RelicChoices[0])).Memento();
     }
 
+    /// <summary>The Act 1 boss awakened as the run sets out, then beaten, which pays its bounty on the way to Act 2.</summary>
+    public static (RunMemento Memento, ActMap Map) AtTransitionFromAnAwakenedBoss()
+    {
+        RunPlayer player = Start();
+        player.Do(player.Run.AwakenActBoss());
+        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle();
+        return (player.Memento(), player.Run.Map);
+    }
+
+    /// <summary>The transition <see cref="AtTransitionFromAnAwakenedBoss()"/> opens, changed by <paramref name="change"/>.</summary>
+    public static (RunMemento Memento, ActMap Map) AtTransitionFromAnAwakenedBoss(Func<ActTransitionState, ActTransitionState> change)
+    {
+        (RunMemento memento, ActMap map) = AtTransitionFromAnAwakenedBoss();
+        return (memento.WithRoom(room => room with { PendingActTransition = change(room.PendingActTransition!) }), map);
+    }
+
     /// <summary>The Act 4 boss beaten, which opens the Void Portal transition to the last act (Act 5).</summary>
     public static (RunMemento Memento, ActMap Map) AtTransitionIntoLastAct()
     {

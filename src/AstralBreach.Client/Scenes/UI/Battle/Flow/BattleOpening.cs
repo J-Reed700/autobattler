@@ -76,7 +76,7 @@ internal sealed class BattleOpening
         _barks.BarkNow(commander.UnitDefId, commander.FactionTag, intro.Bark);
         if (intro.Boss is { } boss)
         {
-            _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntAtOpeningSeconds);
+            _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntAtOpeningSeconds, boss.PortraitStage);
         }
     }
 }

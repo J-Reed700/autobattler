@@ -14,7 +14,7 @@ public sealed class UnitLoadoutSnapshotTests
     [InlineData(4, PromotionStage.PastApex)]
     public void AUnitLoadoutStandsAtTheStageOfItsTier(int tier, PromotionStage stage)
     {
-        var loadout = new UnitLoadoutSnapshot(tier, UnlockedTierBonuses.None, new UnitTierBaselineSnapshot(1, 0, 0, 1, 1.0), [], []);
+        var loadout = new UnitLoadoutSnapshot(tier, UnlockedTierBonuses.None, new UnitTierBaselineSnapshot(1, 0, 0, 1, 1.0), [], [], stage);
 
         Assert.Equal(stage, loadout.Stage);
     }

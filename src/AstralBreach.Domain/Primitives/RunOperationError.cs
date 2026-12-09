@@ -21,6 +21,9 @@ public enum RunOperationError
     ItemSlotsFull,
     ItemNotEquipped,
     NodeNotReachable,
+
+    /// <summary>The act's boss is already awakened, so the pact cannot be struck again.</summary>
+    BossAlreadyAwakened,
     NoActiveBattle,
     BattleStillInProgress,
     NoPendingReward,

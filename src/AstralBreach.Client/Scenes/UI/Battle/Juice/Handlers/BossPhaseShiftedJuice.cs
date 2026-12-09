@@ -15,6 +15,6 @@ internal sealed class BossPhaseShiftedJuice : EventJuice<BossPhaseShiftedEvent>
             batch.Mark(BatchMoment.EnemyWave);
         }
 
-        batch.BossPhaseShifted(new BossPhaseShiftNotice(ev.BossDefId, boss.Name, ev.PhaseNumber, ev.PhaseName));
+        batch.BossPhaseShifted(new BossPhaseShiftNotice(ev.BossDefId, boss.Name, ev.PhaseNumber, ev.PhaseName, batch.BossPortraitStage));
     }
 }

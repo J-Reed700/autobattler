@@ -11,7 +11,8 @@ public static class CommanderPreview
 {
     /// <summary>
     /// <paramref name="commander"/> at full health on the origin hex, mapped as a battle's units are. The unit stands
-    /// alone, so its id and hex only have to be real values, not unique ones.
+    /// alone, so its id and hex only have to be real values, not unique ones, and with no encounter to feature it, it
+    /// shows its own stage.
     /// </summary>
     public static UnitSnapshot Of(CommanderDefinition commander, IContentCatalog catalog)
     {
@@ -19,6 +20,6 @@ public static class CommanderPreview
         ArgumentNullException.ThrowIfNull(catalog);
         UnitDefinition definition = catalog.GetUnit(commander.UnitDefId);
         var unit = new Unit(new UnitId(1), definition, Faction.Player);
-        return UnitSnapshotMapper.Map(unit, new HexCoord(0, 0), definition.Profile.Footprint, canReposition: false);
+        return UnitSnapshotMapper.Map(unit, new HexCoord(0, 0), definition.Profile.Footprint, canReposition: false, shownPromotion: unit.Stage);
     }
 }

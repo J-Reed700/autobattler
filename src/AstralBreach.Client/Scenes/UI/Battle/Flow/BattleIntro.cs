@@ -24,7 +24,7 @@ internal sealed record BattleIntro(string Toast, bool IsBossFight, BossArrival? 
             unit => unit.Faction == Faction.Enemy && unit.Profile.UnitClass == UnitClass.Boss);
         return new BattleIntro(
             $"Entered {battle.Encounter.Name}.",
-            battle.Encounter.IsBoss,
-            boss is null ? null : new BossArrival(boss.Profile.DefId, boss.Profile.Name));
+            battle.Encounter.BossFight is not null,
+            boss is null ? null : new BossArrival(boss.Profile.DefId, boss.Profile.Name, BossArrival.PortraitStageIn(battle.Encounter)));
     }
 }

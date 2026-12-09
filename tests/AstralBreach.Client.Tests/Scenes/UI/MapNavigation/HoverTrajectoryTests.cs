@@ -60,7 +60,8 @@ public sealed class HoverTrajectoryTests
             new ActMapLayoutSnapshot(TotalFloors: 2, LanesPerFloor: 1, BossFloor: 1, VaultFloor: null, ForgeFloor: null, []),
             [Node(1, 0, 9)],
             Id(1),
-            whole.Route);
+            whole.Route,
+            whole.BossPact);
 
         Assert.Throws<KeyNotFoundException>(() => HoverTrajectory.From(map, Id(1), enterable: false));
     }

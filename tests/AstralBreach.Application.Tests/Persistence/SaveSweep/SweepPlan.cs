@@ -18,7 +18,7 @@ internal static class SweepPlan
     /// <summary>One golden run, to be played through <see cref="PushoverContent"/>, which wins it.</summary>
     public static IReadOnlyList<SweepRun> WonRun() =>
     [
-        new(new RecordedRun(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, SeedBase, BreachDepth: 0, RotationOffset: 0, SeeksApexElites: false), SweepPolicy.Golden)
+        new(new RecordedRun(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, SeedBase, BreachDepth: 0, RotationOffset: 0, SeeksApexFights: false), SweepPolicy.Golden)
     ];
 
     public static IReadOnlyList<IReadOnlyList<SweepRun>> ByPlayer(IContentDefinitions content)
@@ -27,7 +27,7 @@ internal static class SweepPlan
         IEnumerable<SweepRun> extras = GeneratedSaveSet.Runs
             .Select(static run => new SweepRun(run, SweepPolicy.Golden))
             .Append(new SweepRun(
-                new RecordedRun(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, SeedBase, BreachDepth: 0, RotationOffset: 0, SeeksApexElites: false),
+                new RecordedRun(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, SeedBase, BreachDepth: 0, RotationOffset: 0, SeeksApexFights: false),
                 SweepPolicy.LoseFirstFight))
             .ToList();
         var players = new List<IReadOnlyList<SweepRun>>();
@@ -47,15 +47,15 @@ internal static class SweepPlan
 
     /// <summary>
     /// The golden and random policies take turns by depth, starting with the other one in the other mode, so each plays
-    /// every commander at every depth. Two of each player's three golden runs seek apex elites.
+    /// every commander at every depth. Two of each player's three golden runs seek apex fights.
     /// </summary>
     private static SweepRun GridRun(CommanderDefId commander, BattleModeKind mode, int depth, int player)
     {
         int index = (player * (BreachDepthModifiers.MaxBreachDepth + 1)) + depth;
         bool golden = (player + depth) % 2 == 0;
-        bool seeksApexElites = golden && depth / 2 % 2 == 0;
+        bool seeksApexFights = golden && depth / 2 % 2 == 0;
         var start = new RecordedRun(
-            commander, mode, SeedBase + ((ulong)index * SeedStride), depth, index % RotationOffsets, seeksApexElites);
+            commander, mode, SeedBase + ((ulong)index * SeedStride), depth, index % RotationOffsets, seeksApexFights);
         return new SweepRun(start, golden ? SweepPolicy.Golden : SweepPolicy.Random);
     }
 }

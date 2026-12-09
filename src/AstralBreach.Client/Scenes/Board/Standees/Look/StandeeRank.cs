@@ -25,6 +25,6 @@ internal readonly record struct StandeeRank(bool Large, bool Hero, PromotionStag
     public static StandeeRank Of(UnitSnapshot unit) => new(
         unit.Profile.UnitClass is UnitClass.Commander or UnitClass.Boss,
         unit.Profile.IsLegendaryHero,
-        unit.Loadout.Stage,
+        unit.Loadout.ShownPromotion,
         unit.Footprint);
 }

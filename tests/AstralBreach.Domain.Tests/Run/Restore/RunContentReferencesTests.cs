@@ -54,6 +54,7 @@ public sealed class RunContentReferencesTests
                 RelicChoices = [.. transition.RelicChoices.SkipLast(1), new RelicDefId(Missing)],
                 ClaimedRelicId = new RelicDefId(Missing)
             })),
+        new("act transition bounty relic", $"act transition bounty relic {Missing}", static () => BountyRelicRemoved()),
         RestoreCase.OnMap("act transition cosmetic", $"act transition cosmetic {Missing}",
             static () => RestoreFixture.AtTransition(static transition => transition with { CosmeticReward = new CosmeticDefId(Missing) })),
         RestoreCase.OnMap("vault item", $"vault item {Missing}",
@@ -65,6 +66,23 @@ public sealed class RunContentReferencesTests
         RestoreCase.OnMap("armory card", $"armory card {Missing}",
             static () => RestoreFixture.AtArmory().WithRoom(static room => room with { Stops = room.Stops with { Armory = RestoreFixture.Armory with { RequisitionCards = [new CardDefId(Missing)] } } }))
     ];
+
+    // The relic an awakened boss's bounty granted, removed from content since: the run owns it and the bounty names it.
+    private static (RunMemento Memento, ActMap Map) BountyRelicRemoved()
+    {
+        (RunMemento memento, ActMap map) = RestoreFixture.AtTransitionFromAnAwakenedBoss();
+        ActTransitionState transition = memento.Position.Room.PendingActTransition!;
+        RelicDefId granted = transition.Awards.AwakenedBounty?.RelicId
+            ?? throw new InvalidOperationException("The fixture's bounty paid Salvage, not a relic.");
+        var removed = new RelicDefId(Missing);
+        RunMemento saved = memento
+            .WithLoadout(loadout => loadout with { Relics = [.. loadout.Relics.Select(relic => relic == granted ? removed : relic)] })
+            .WithRoom(room => room with
+            {
+                PendingActTransition = transition with { Awards = transition.Awards with { AwakenedBounty = new AwakenedBossBounty(removed) } }
+            });
+        return (saved, map);
+    }
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));
 

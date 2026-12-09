@@ -39,7 +39,7 @@ internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
                 return;
             }
 
-            if (!run.SeeksApexElites || ApexEliteSeeker.TryEnter(session, snapshot) is null)
+            if (!run.SeeksApexFights || ApexFightSeeker.TryAct(session, snapshot) is null)
             {
                 policy.Act(session, snapshot);
             }

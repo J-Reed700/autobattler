@@ -101,9 +101,9 @@ public sealed partial class CommanderBarkOverlay : Control
         Bark(commanderUnitDefId, factionTag, trigger);
     }
 
-    /// <summary>Has the boss <paramref name="bossUnitDefId"/>, named <paramref name="bossDisplayName"/>, taunt its next line after <paramref name="delaySeconds"/>.</summary>
+    /// <summary>Has the boss <paramref name="bossUnitDefId"/> at <paramref name="portraitStage"/>, named <paramref name="bossDisplayName"/>, taunt its next line after <paramref name="delaySeconds"/>.</summary>
     /// <exception cref="ArgumentException">The boss's name is blank.</exception>
-    public void ShowBossEntranceTaunt(UnitDefId bossUnitDefId, string bossDisplayName, float delaySeconds)
+    public void ShowBossEntranceTaunt(UnitDefId bossUnitDefId, string bossDisplayName, float delaySeconds, PromotionStage portraitStage)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(bossDisplayName);
         EnsureBuilt();
@@ -111,12 +111,12 @@ public sealed partial class CommanderBarkOverlay : Control
         ImmutableArray<string> lines = BossTaunts.For(bossUnitDefId);
         string turns = BarkLineTurns.BossKey(bossUnitDefId);
         _lineTurns.Draw(turns, lines, _rng);
-        _bossSlot.Show(BarkCues.ForBoss(bossUnitDefId, bossDisplayName, _lineTurns.Drawn(turns, lines)), delaySeconds);
+        _bossSlot.Show(BarkCues.ForBoss(bossUnitDefId, portraitStage, bossDisplayName, _lineTurns.Drawn(turns, lines)), delaySeconds);
     }
 
-    /// <summary>Has the boss <paramref name="bossUnitDefId"/> shout its phase-shift taunt as it enters <paramref name="phaseNumber"/>.</summary>
+    /// <summary>Has the boss <paramref name="bossUnitDefId"/> at <paramref name="portraitStage"/> shout its phase-shift taunt as it enters <paramref name="phaseNumber"/>.</summary>
     /// <exception cref="ArgumentException">The boss's name is blank.</exception>
-    public void ShowBossPhaseTaunt(UnitDefId bossUnitDefId, string bossDisplayName, int phaseNumber)
+    public void ShowBossPhaseTaunt(UnitDefId bossUnitDefId, string bossDisplayName, int phaseNumber, PromotionStage portraitStage)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(bossDisplayName);
         EnsureBuilt();
@@ -124,7 +124,7 @@ public sealed partial class CommanderBarkOverlay : Control
         ImmutableArray<string> lines = BossPhaseTaunts.For(bossUnitDefId, phaseNumber);
         string turns = BarkLineTurns.BossPhaseKey(bossUnitDefId, phaseNumber);
         _lineTurns.Draw(turns, lines, _rng);
-        _bossSlot.Show(BarkCues.ForBoss(bossUnitDefId, bossDisplayName, _lineTurns.Drawn(turns, lines)), delaySeconds: 0.0f);
+        _bossSlot.Show(BarkCues.ForBoss(bossUnitDefId, portraitStage, bossDisplayName, _lineTurns.Drawn(turns, lines)), delaySeconds: 0.0f);
     }
 
     /// <summary>Runs the commander's cooldown down and moves both slots' barks on.</summary>

@@ -25,7 +25,7 @@ internal static class RunRestoreRules
         RunMapRules.Check(memento, map);
         RunRoom room = RunPhaseRules.CheckedRoom(memento, map);
         RunRewardRules.Check(memento, map);
-        RunRoomRules.Check(memento);
+        RunRoomRules.Check(memento, map);
         RunContentReferences.Check(memento, map, content);
         RunCardKindRules.Check(memento, content);
         return room;

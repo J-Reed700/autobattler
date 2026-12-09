@@ -124,6 +124,7 @@ internal sealed class BoardShowcase
                 UnlockedTierBonuses: UnlockedTierBonuses.None,
                 new UnitTierBaselineSnapshot(stats.Offense.Attack, stats.Offense.Flux, stats.Armor, stats.Range, stats.Offense.Haste),
                 AttachedAugments: [],
-                EquippedItemIds: [])));
+                EquippedItemIds: [],
+                ShownPromotion: PromotionTiers.StageOf(tier))));
     }
 }

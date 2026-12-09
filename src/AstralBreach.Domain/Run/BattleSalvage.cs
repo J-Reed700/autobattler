@@ -23,7 +23,18 @@ public static class BattleSalvage
     private const int SkirmishBonusPerFloor = 3;
     private const int EliteBonusPerFloor = 4;
 
-    public static int ForBoss(int actNumber) => BossReward + ((actNumber - 1) * BossRisePerAct);
+    /// <summary>The Salvage the boss won on <paramref name="boss"/> pays.</summary>
+    /// <exception cref="ArgumentException"><paramref name="boss"/> is not a boss node.</exception>
+    public static int ForBoss(MapNode boss, int actNumber)
+    {
+        ArgumentNullException.ThrowIfNull(boss);
+        if (boss.NodeType != MapNodeType.Boss)
+        {
+            throw new ArgumentException($"Node {boss.Id} is a {boss.NodeType}, not a boss.", nameof(boss));
+        }
+
+        return SectorModifierRules.For(boss.Modifier).Salvage.Apply(BossReward + ((actNumber - 1) * BossRisePerAct));
+    }
 
     /// <summary>The Salvage a skirmish or elite won on <paramref name="node"/> pays.</summary>
     public static int ForBattle(MapNode node, int actNumber)

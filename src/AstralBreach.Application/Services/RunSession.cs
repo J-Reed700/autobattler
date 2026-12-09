@@ -134,6 +134,9 @@ public sealed class RunSession
         return result;
     }
 
+    /// <summary>Strikes the act's boss pact, awakening its boss, and saves the run.</summary>
+    public RunOperationResult AwakenActBoss() => ExecuteAndPersist(Run.AwakenActBoss);
+
     /// <summary>
     /// Settles the finished battle into the run and rolls its spoils. The game completes a battle through
     /// <see cref="BattleCompleter"/>, which also collects the fight's cosmetic drop; tests that play a run without a

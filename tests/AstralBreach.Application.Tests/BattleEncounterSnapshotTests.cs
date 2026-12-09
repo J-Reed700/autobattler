@@ -2,6 +2,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.TestSupport;
 
@@ -22,7 +23,7 @@ public sealed class BattleEncounterSnapshotTests
 
         Assert.Equal(definition.Name, encounter.Name);
         Assert.Equal(definition.Tier, encounter.Tier);
-        Assert.Equal(definition.IsBoss, encounter.IsBoss);
+        Assert.Equal(definition.IsBoss, encounter.BossFight is not null);
     }
 
     [Fact]
@@ -33,7 +34,21 @@ public sealed class BattleEncounterSnapshotTests
 
         EncounterSnapshot encounter = session.GetSnapshot().Encounter;
 
-        Assert.True(encounter.IsBoss);
+        Assert.Null(Assert.IsType<BossFightSnapshot>(encounter.BossFight).AwakenedBy);
         Assert.Equal(EncounterTier.Boss, encounter.Tier);
+    }
+
+    [Fact]
+    public void ABossFoughtInThePactsSectorIsReportedAwakened()
+    {
+        JsonContentCatalog catalog = ShippedContent.Catalog;
+        BattleSetupConfig setup = TestHelpers.VaelisSetup(TestHelpers.BossEncounterId);
+        BattleSession session = TestHelpers.CreateBattle(catalog, setup with { Encounter = setup.Encounter with { SectorModifier = BossPact.Sector.Modifier } });
+
+        EncounterSnapshot encounter = session.GetSnapshot().Encounter;
+
+        Assert.Equal(
+            new BossPactTermsSnapshot(BossPact.Sector, AwakenedBossBounty.SalvageInPlaceOfRelic),
+            Assert.IsType<BossFightSnapshot>(encounter.BossFight).AwakenedBy);
     }
 }

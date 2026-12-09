@@ -159,5 +159,20 @@ public sealed class UnitDossierMapperTests
         Assert.Equal(CommanderCosmeticLook.Empty, nonCmd.Header.Cosmetics);
     }
 
+    /// <summary>The portrait shows how far promoted a featured boss shows; the eyebrow and badge name the tier it fights at.</summary>
+    [Theory]
+    [InlineData(PromotionStage.Veteran)]
+    [InlineData(PromotionStage.Apex)]
+    public void AFeaturedBossShowsItsFeaturedPortraitButNamesTheTierItFightsAt(PromotionStage shown)
+    {
+        UnitSnapshot boss = DossierUnits.Hostile.AsClass(UnitClass.Boss).ShownAt(shown);
+
+        UnitDossierModel dossier = Map(boss);
+
+        Assert.Equal(shown, dossier.Header.Stage);
+        Assert.Equal("BOSS · T1 · VANGUARD", dossier.Header.Eyebrow);
+        Assert.Equal("★ TIER 1", Assert.Single(dossier.Tags.Leading).Text);
+    }
+
     private UnitDossierModel Map(UnitSnapshot unit) => UnitDossierMapper.Map(unit, DossierDefinitions.Plain, _catalog, CommanderCosmeticLook.Empty);
 }
