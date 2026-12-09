@@ -22,6 +22,7 @@ internal static class RestoreContent
     public static readonly CardDefId FactionUnit = new("card_lancer");
     public static readonly CardDefId ExoticCard = new("card_hexer");
     public static readonly RelicDefId StartingRelic = new("relic_starter");
+    public static readonly RelicDefId BossRelic = new("relic_boss_a");
     public static readonly ItemDefId Item = new("item_plating");
     public static readonly EnchantmentDefId Enchantment = new("ench_reactive");
 
@@ -65,7 +66,7 @@ internal static class RestoreContent
         RelicOf(new RelicDefId("relic_found"), RelicRarity.Common),
         RelicOf(new RelicDefId("relic_other"), RelicRarity.Common),
         RelicOf(new RelicDefId("relic_rare"), RelicRarity.Rare),
-        RelicOf(new RelicDefId("relic_boss_a"), RelicRarity.Boss),
+        RelicOf(BossRelic, RelicRarity.Boss),
         RelicOf(new RelicDefId("relic_boss_b"), RelicRarity.Boss),
         RelicOf(new RelicDefId("relic_boss_c"), RelicRarity.Boss)
     ];

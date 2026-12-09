@@ -9,7 +9,7 @@ namespace AstralBreach.Application.Services;
 
 /// <summary>
 /// Copies the run's act map and route into a snapshot, with the enemy scaling each node's sector applies to the
-/// encounter it holds.
+/// encounter it holds, the enemy that encounter features, and the act's boss pact.
 /// </summary>
 internal static class ActMapSnapshotBuilder
 {
@@ -33,7 +33,8 @@ internal static class ActMapSnapshotBuilder
             layout,
             [.. map.Nodes.Select(node => ToSnapshot(node, run, catalog))],
             map.BossNodeId,
-            route);
+            route,
+            new BossPactSnapshot(run.CanAwakenActBoss(), BossPact.IsAwakened(map.GetNode(map.BossNodeId)), BossPactTermsSnapshot.OfThePact));
     }
 
     private static MapNodeSnapshot ToSnapshot(MapNode node, RunAggregate run, IContentCatalog catalog) => new(
@@ -46,8 +47,9 @@ internal static class ActMapSnapshotBuilder
         Threat(node, run, catalog));
 
     /// <summary>
-    /// The scaling and the waves the battle at <paramref name="node"/> brings, which its encounter's tier and spawns
-    /// decide as the battle's do; a room with no encounter holds no elite or boss and no wave.
+    /// The scaling, the waves and the featured enemy the battle at <paramref name="node"/> brings, which its encounter's
+    /// tier and spawns decide as the battle's do; a room with no encounter holds no elite or boss, no wave and no
+    /// featured enemy.
     /// </summary>
     private static SectorThreatSnapshot Threat(MapNode node, RunAggregate run, IContentCatalog catalog)
     {
@@ -57,6 +59,14 @@ internal static class ActMapSnapshotBuilder
         int totalWaves = encounter is null
             ? 0
             : ReinforcementWaves.Total(encounter.Spawns, BreachDepthModifiers.ForDepth(run.BreachDepth).Enemies);
-        return new SectorThreatSnapshot(SectorModifierRules.For(node.Modifier), scaling.EnemyStats.HpMultiplier, scaling.EnemyStats.DamageMultiplier, totalWaves);
+        FeaturedEnemy? featured = encounter is null
+            ? null
+            : EncounterTierRules.FeaturedEnemyOf(encounter, catalog.Units, run.ActNumber, run.BreachDepth, node.Modifier);
+        return new SectorThreatSnapshot(
+            SectorModifierRules.For(node.Modifier),
+            scaling.EnemyStats.HpMultiplier,
+            scaling.EnemyStats.DamageMultiplier,
+            totalWaves,
+            featured);
     }
 }

@@ -6,8 +6,8 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Application.Validation.Checks;
 
 /// <summary>
-/// Checks the content a run draws on without a fallback: every act's tiers, the boss of a boss fight, the Void Market's
-/// shelves for each faction, and the text a map preview shows.
+/// Checks the content a run draws on without a fallback: every act's tiers, the boss of a boss fight and no boss outside
+/// one, the Void Market's shelves for each faction, and the text a map preview shows.
 /// </summary>
 internal sealed class RunPlayabilityChecks
 {
@@ -60,6 +60,27 @@ internal sealed class RunPlayabilityChecks
         if (!fieldsBoss && !unknownUnit)
         {
             _log.Report(ContentProblemKind.BossEncounterWithoutBoss, at, encounter.Name);
+        }
+    }
+
+    /// <summary>
+    /// Only a boss-tier encounter spawns a unit of the boss class, so every boss on a battlefield is the one its encounter
+    /// features. A spawn of an unknown unit is the reference check's to report.
+    /// </summary>
+    public void BossOnlyInBossFight(EncounterDefinition encounter, string at)
+    {
+        if (encounter.IsBoss)
+        {
+            return;
+        }
+
+        for (int i = 0; i < encounter.Spawns.Count; i++)
+        {
+            UnitDefId unitId = encounter.Spawns[i].UnitDefId;
+            if (_catalog.Units.TryGetValue(unitId, out UnitDefinition? unit) && unit.Profile.UnitClass == UnitClass.Boss)
+            {
+                _log.Report(ContentProblemKind.BossOutsideBossFight, $"{at}.Spawns[{i}]", unitId.Value);
+            }
         }
     }
 

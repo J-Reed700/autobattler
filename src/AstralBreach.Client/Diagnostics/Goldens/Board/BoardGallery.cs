@@ -69,5 +69,6 @@ internal sealed class BoardGallery
                 UnlockedTierBonuses: UnlockedTierBonuses.None,
                 new UnitTierBaselineSnapshot(Attack, Flux: Attack, Armor: 0, Range, Haste),
                 AttachedAugments: [],
-                EquippedItemIds: []));
+                EquippedItemIds: [],
+                ShownPromotion: PromotionTiers.StageOf(unit.Tier)));
 }

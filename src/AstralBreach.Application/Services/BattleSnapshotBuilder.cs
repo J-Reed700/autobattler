@@ -9,6 +9,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Services;
 
@@ -90,11 +91,13 @@ internal sealed class BattleSnapshotBuilder
         new(
             Name: _battle.Encounter.Name,
             Tier: _battle.Encounter.Tier,
-            IsBoss: _battle.Encounter.IsBoss,
+            BossFight: _battle.Encounter.IsBoss ? new BossFightSnapshot(BossPact.IsAwakened(_battle.Encounter, _battle.SectorModifier) ? BossPactTermsSnapshot.OfThePact : null) : null,
             Sector: SectorModifierRules.For(_battle.SectorModifier),
-            EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.HpMultiplier - 1.0) * 100.0),
-            EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.DamageMultiplier - 1.0) * 100.0),
-            Doctrine: BuildDoctrine());
+            EnemyScaling: new EnemyScalingSnapshot(
+                HpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.HpMultiplier - 1.0) * 100.0),
+                DamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.DamageMultiplier - 1.0) * 100.0)),
+            Doctrine: BuildDoctrine(),
+            Featured: EncounterTierRules.FeaturedEnemyOf(_battle.Encounter, _unitCatalog, _battle.ActNumber, _battle.BreachDepth, _battle.SectorModifier));
 
     private DeckSnapshot BuildDeck() =>
         new(
@@ -106,7 +109,7 @@ internal sealed class BattleSnapshotBuilder
             ExhaustedPileCount: _battle.Deck.ExhaustedPile.Count);
 
     private UnitSnapshot BuildUnit(Unit u) =>
-        UnitSnapshotMapper.Map(u, PositionOf(u), _battle.Grid.FootprintOf(u.Id), _battle.CanRepositionUnit(u.Id));
+        UnitSnapshotMapper.Map(u, PositionOf(u), _battle.Grid.FootprintOf(u.Id), _battle.CanRepositionUnit(u.Id), _battle.ShownPromotion(u));
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it
     // from the grid the moment it dies.

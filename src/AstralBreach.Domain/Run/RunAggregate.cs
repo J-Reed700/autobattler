@@ -120,6 +120,12 @@ public sealed class RunAggregate
     /// <summary>Whether the run's Salvage covers <paramref name="price"/>.</summary>
     public bool CanAfford(int price) => _state.Resources.CanAfford(price);
 
+    /// <summary>Whether the run can strike the <see cref="BossPact"/> now, awakening its act's boss.</summary>
+    public bool CanAwakenActBoss() => BossPact.CanAwaken(_state);
+
+    /// <summary>Strikes the <see cref="BossPact"/>, awakening the act's boss.</summary>
+    public RunOperationError AwakenActBoss() => Apply(BossPact.Awaken(_state));
+
     public RunOperationError SetMode(BattleModeKind mode) => Apply(BattleModeChoice.Choose(_state, mode));
 
     public RunOperationError EquipItemOnCard(RunCardId runCardId, ItemDefId itemId) =>

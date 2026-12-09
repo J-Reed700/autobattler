@@ -9,7 +9,7 @@ namespace AstralBreach.Domain.Run;
 internal static class RunRoomRules
 {
     /// <exception cref="UnreachableStateException">A room's state breaks one of the rules.</exception>
-    public static void Check(RunMemento memento)
+    public static void Check(RunMemento memento, ActMap map)
     {
         if (memento.Position.Room.Stops.Shop is { } shop)
         {
@@ -18,7 +18,7 @@ internal static class RunRoomRules
 
         if (memento.Position.Room.PendingActTransition is { } transition)
         {
-            CheckTransition(transition, memento.Position.ActNumber);
+            CheckTransition(transition, memento, map);
         }
 
         if (memento.Position.Room.Stops.Vault is { } vault)
@@ -97,10 +97,12 @@ internal static class RunRoomRules
 
     /// <summary>
     /// Beating the boss of any act before the last opens the transition to the next act, paying out Salvage, healing and
-    /// raising max HP. Only one of the offered relics can be claimed.
+    /// raising max HP. Only one of the offered relics can be claimed. The boss's bounty is paid exactly when the boss was
+    /// awakened, and a relic it granted is the run's.
     /// </summary>
-    private static void CheckTransition(ActTransitionState transition, int actNumber)
+    private static void CheckTransition(ActTransitionState transition, RunMemento memento, ActMap map)
     {
+        int actNumber = memento.Position.ActNumber;
         UnreachableStateException.ThrowUnless(
             RunActs.HasNext(actNumber),
             $"Saved run is in a transition in Act {actNumber}; beating the last act's boss wins the run instead.");
@@ -116,6 +118,15 @@ internal static class RunRoomRules
         UnreachableStateException.ThrowUnless(
             transition.ClaimedRelicId is not { } claimed || transition.RelicChoices.Contains(claimed),
             $"Saved transition has relic {transition.ClaimedRelicId} claimed, which it didn't offer.");
+        AwakenedBossBounty? bounty = transition.Awards.AwakenedBounty;
+        UnreachableStateException.ThrowUnless(
+            (bounty is not null) == BossPact.IsAwakened(map.GetNode(map.BossNodeId)),
+            bounty is null
+                ? "Saved transition pays no bounty for an awakened boss."
+                : "Saved transition pays a bounty for a boss that was not awakened.");
+        UnreachableStateException.ThrowUnless(
+            bounty?.RelicId is not { } relic || memento.Loadout.Relics.Contains(relic),
+            $"Saved transition's bounty granted relic {bounty?.RelicId}, which the run does not own.");
     }
 
     private static void RequireAwardNotNegative(int award, string what) =>

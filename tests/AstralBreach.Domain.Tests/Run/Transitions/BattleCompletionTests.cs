@@ -10,6 +10,8 @@ public sealed class BattleCompletionTests
 {
     private static readonly MapNodeId OnlyNode = new(1);
 
+    private static MapNode BossOf(RunAggregate run) => run.Map.GetNode(run.Map.BossNodeId);
+
     private readonly CommanderDefinition _commander = VanguardWorld.Commander();
 
     [Fact]
@@ -52,7 +54,7 @@ public sealed class BattleCompletionTests
         Assert.True(act3WinRun.PendingActTransition.CanExtract);
         Assert.Equal(110, act3WinRun.MaxHp);
         Assert.Equal(95, act3WinRun.CurrentHp);
-        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.StandardFinal), act3WinRun.Salvage);
+        Assert.Equal(80 + BattleSalvage.ForBoss(BossOf(act3WinRun), RunActs.StandardFinal), act3WinRun.Salvage);
         Assert.Equal(1, act3WinRun.BattlesWon);
 
         CosmeticDefId? trophy = act3WinRun.PendingActTransition.CosmeticReward;
@@ -75,7 +77,7 @@ public sealed class BattleCompletionTests
         Assert.Equal(RunActs.Total, act4WinRun.PendingActTransition.NextActNumber);
         Assert.Equal(ActTransitionKind.VoidPortal, act4WinRun.PendingActTransition.Kind);
         Assert.True(act4WinRun.PendingActTransition.CanExtract);
-        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.MythicFinal), act4WinRun.Salvage);
+        Assert.Equal(80 + BattleSalvage.ForBoss(BossOf(act4WinRun), RunActs.MythicFinal), act4WinRun.Salvage);
 
         Assert.Equal(RunOperationError.None, act4WinRun.ExtractForVictory());
         Assert.Equal(RunPhase.Victory, act4WinRun.Phase);
@@ -92,7 +94,7 @@ public sealed class BattleCompletionTests
         Assert.Null(act5WinRun.PendingActTransition);
         Assert.Equal(RunVictoryTier.VoidAscendant, act5WinRun.VictoryTier);
         Assert.Equal(40, act5WinRun.CurrentHp);
-        Assert.Equal(80 + BattleSalvage.ForBoss(RunActs.Total), act5WinRun.Salvage);
+        Assert.Equal(80 + BattleSalvage.ForBoss(BossOf(act5WinRun), RunActs.Total), act5WinRun.Salvage);
         Assert.Equal(1, act5WinRun.BattlesWon);
     }
 

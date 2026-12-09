@@ -61,7 +61,7 @@ internal sealed class RunSweep(JsonContentCatalog catalog, SweepReach reach)
         return run.Policy switch
         {
             SweepPolicy.Golden => (session, snapshot) =>
-                (run.Start.SeeksApexElites ? ApexEliteSeeker.TryEnter(session, snapshot) : null) ?? golden.Act(session, snapshot),
+                (run.Start.SeeksApexFights ? ApexFightSeeker.TryAct(session, snapshot) : null) ?? golden.Act(session, snapshot),
             SweepPolicy.Random => new RandomRunPolicy(new DeterministicRng(run.Start.Seed), meta).Act,
             SweepPolicy.LoseFirstFight => (session, snapshot) => snapshot.Phase == RunPhase.InBattle
                 ? PassiveBattle.Lose(session, meta)

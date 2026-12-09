@@ -26,7 +26,7 @@ public sealed class BattleIntroTests
     public void ABossEncounterOpensAsABossFight()
     {
         BattleSnapshot battle = TestBattle.With();
-        battle = battle with { Encounter = battle.Encounter with { IsBoss = true } };
+        battle = battle with { Encounter = battle.Encounter with { BossFight = new BossFightSnapshot(AwakenedBy: null) } };
 
         BattleIntro intro = BattleIntro.For(battle);
 
@@ -41,12 +41,10 @@ public sealed class BattleIntroTests
     {
         UnitSnapshot boss = TestBattle.Unit(1, Faction.Enemy, Hex).AsClass(UnitClass.Boss).AsDefinition("obsidian_warden");
 
-        BattleSnapshot battle = TestBattle.With(boss);
-
-        BattleIntro intro = BattleIntro.For(battle with { Encounter = battle.Encounter with { IsBoss = true } });
+        BattleIntro intro = BattleIntro.For(TestBattle.BossFight(boss.Profile.DefId, PromotionStage.Base, boss));
 
         Assert.True(intro.IsBossFight);
-        Assert.Equal(new BossArrival(new UnitDefId("obsidian_warden"), "Test Unit"), intro.Boss);
+        Assert.Equal(new BossArrival(new UnitDefId("obsidian_warden"), "Test Unit", PromotionStage.Base), intro.Boss);
         Assert.Equal(CommanderBarkOverlay.BarkTrigger.BossStart, intro.Bark);
         Assert.Equal(MomentCue.BossContact, intro.Callout);
     }
@@ -60,5 +58,15 @@ public sealed class BattleIntroTests
 
         Assert.False(intro.IsBossFight);
         Assert.Null(intro.Boss);
+    }
+
+    [Fact]
+    public void ABossArrivesAtTheStageItsFightFeaturesItAt()
+    {
+        UnitSnapshot boss = TestBattle.Unit(1, Faction.Enemy, Hex).AsClass(UnitClass.Boss).AsDefinition("obsidian_warden");
+
+        BattleIntro intro = BattleIntro.For(TestBattle.BossFight(boss.Profile.DefId, PromotionStage.Apex, boss));
+
+        Assert.Equal(new BossArrival(new UnitDefId("obsidian_warden"), "Test Unit", PromotionStage.Apex), intro.Boss);
     }
 }

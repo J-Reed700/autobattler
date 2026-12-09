@@ -29,6 +29,7 @@ public sealed partial class ActMapScreen : Control
     public event Action? ViewDeckRequested;
     public event Action? ToggleModeRequested;
     public event Action? SaveAndReturnToTitleRequested;
+    public event Action? AwakenActBossRequested;
 
     public override void _Ready()
     {
@@ -68,7 +69,7 @@ public sealed partial class ActMapScreen : Control
     private ActMapView BuildUiIfNeeded() => _view ??= new ActMapView(
         _art,
         this,
-        new ActMapSignals(RaiseNodeSelected, RaiseViewDeck, RaiseToggleMode, RaiseSaveAndReturnToTitle, DismissToast));
+        new ActMapSignals(RaiseNodeSelected, RaiseViewDeck, RaiseToggleMode, RaiseSaveAndReturnToTitle, DismissToast, RaiseAwakenActBoss));
 
     private void Show(ActMapView view) => view.Show(ActMapMapper.Map(_state));
 
@@ -85,6 +86,8 @@ public sealed partial class ActMapScreen : Control
     private void RaiseToggleMode() => ToggleModeRequested?.Invoke();
 
     private void RaiseSaveAndReturnToTitle() => SaveAndReturnToTitleRequested?.Invoke();
+
+    private void RaiseAwakenActBoss() => AwakenActBossRequested?.Invoke();
 
     // Smoke-test seams (Diagnostics/SmokeTestDriver): keep working when refactoring.
     internal void SmokeSelectNode(MapNodeId nodeId) => RaiseNodeSelected(nodeId);

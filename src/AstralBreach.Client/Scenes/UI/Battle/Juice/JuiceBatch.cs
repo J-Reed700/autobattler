@@ -60,11 +60,14 @@ internal sealed class JuiceBatch
     public void BossPhaseShifted(BossPhaseShiftNotice shift)
     {
         BossPhase = shift;
-        Boss ??= new BossArrival(shift.DefId, shift.Name, shift.PhaseNumber);
+        Boss ??= new BossArrival(shift.DefId, shift.Name, shift.PortraitStage, shift.PhaseNumber);
     }
 
     /// <summary>Whether <paramref name="unitId"/> is on the player's side; false once it has left the battlefield.</summary>
     public bool IsPlayerUnit(UnitId unitId) => UnitOf(unitId) is { Faction: Faction.Player };
+
+    /// <summary>The stage the portrait of the battle's boss shows.</summary>
+    public PromotionStage BossPortraitStage => BossArrival.PortraitStageIn(_battle.Encounter);
 
     private UnitSnapshot? UnitOf(UnitId unitId) => _battle.Battlefield.Units.FirstOrDefault(unit => unit.Id == unitId);
 }

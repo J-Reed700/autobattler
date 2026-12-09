@@ -7,5 +7,5 @@ internal sealed record SweepRun(RecordedRun Start, SweepPolicy Policy)
 {
     public override string ToString() =>
         $"{Start.Commander} {Start.Mode} seed 0x{Start.Seed:X} depth {Start.BreachDepth} rotation {Start.RotationOffset}" +
-        $"{(Start.SeeksApexElites ? " seeking apex elites" : "")}, played {Policy}";
+        $"{(Start.SeeksApexFights ? " seeking apex fights" : "")}, played {Policy}";
 }
