@@ -1149,7 +1149,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,22,25,28,32,35,39,43]
       ~battle=active
-0131 battle Victory tick=250 pulses=3 cmdHp=66 alive=P5/E8 hash=DD094B9243A53E98 pulseHashes=EFB422164F52C4B4 -> None
+0131 battle Victory tick=238 pulses=3 cmdHp=66 alive=P4/E8 hash=9A016DA2F38F5925 pulseHashes=3E09A68410E29291 -> None
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90
@@ -1883,7 +1883,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,7,11,15,19,22,27,31,35,40,44]
       ~battle=active
-0097 battle Victory tick=500 pulses=5 cmdHp=110 alive=P3/E0 hash=41EE98DCD06C9EF6 pulseHashes=9ACCA1DBAF516A1F -> None
+0097 battle Victory tick=413 pulses=5 cmdHp=110 alive=P5/E0 hash=F801EB87AA895DC0 pulseHashes=7A57465C561F6EE4 -> None
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90
@@ -2581,7 +2581,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,6,9,11,14,18,21,24,28,31,35,38]
       ~battle=active
-0088 battle Victory tick=178 pulses=2 cmdHp=77 alive=P4/E4 hash=A0D9A0D88FF58A5C pulseHashes=B6CDFF577081E0E4 -> None
+0088 battle Victory tick=200 pulses=2 cmdHp=77 alive=P5/E4 hash=CB8A46AE52A44254 pulseHashes=4E4FF7DB4CEF2CF2 -> None
       run.battlesWon=6
       run.currentHp=90
       run.maxHp=90
@@ -3209,7 +3209,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,6,9,11,14,18,21,24,28,33,36,38]
       ~battle=active
-0090 battle Victory tick=220 pulses=3 cmdHp=76 alive=P3/E4 hash=B463866B501BC6DF pulseHashes=7470917B5B24357F -> None
+0090 battle Victory tick=293 pulses=3 cmdHp=76 alive=P2/E1 hash=A2EE45FE67448610 pulseHashes=90B952BA9E3A7698 -> None
       run.battlesWon=6
       run.currentHp=86
       run.maxHp=86
@@ -3817,7 +3817,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,9,13,16,20,24,27,31,34,38,41]
       ~battle=active
-0093 battle Victory tick=125 pulses=2 cmdHp=95 alive=P5/E8 hash=ABBBECB2A789769E pulseHashes=1CE7C4FAE3981E5E -> None
+0093 battle Victory tick=147 pulses=2 cmdHp=95 alive=P5/E8 hash=E137A1283977BD85 pulseHashes=16F55EC7BED88923 -> None
       run.battlesWon=5
       run.currentHp=80
       run.maxHp=80
@@ -4249,7 +4249,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,15,18,20,25,29,32,37,41]
       ~battle=active
-0178 battle Victory tick=283 pulses=3 cmdHp=105 alive=P4/E5 hash=6730DC3199732209 pulseHashes=B6D30D4B44AB6B3D -> None
+0178 battle Victory tick=225 pulses=3 cmdHp=105 alive=P4/E5 hash=FF54D6937688A69C pulseHashes=3BC11127608A9E0B -> None
       run.battlesWon=10
       run.currentHp=90
       run.maxHp=90
@@ -4816,7 +4816,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,10,14,18,21,25,29,32,36,38,41]
       ~battle=active
-0287 battle Victory tick=416 pulses=5 cmdHp=115 alive=P6/E6 hash=3A7B991C2139C5C6 pulseHashes=478EF1EECB0E04A0 -> None
+0287 battle Victory tick=424 pulses=5 cmdHp=115 alive=P7/E0 hash=07B3E970B8EBA21F pulseHashes=AF517342E53B2EEC -> None
       run.battlesWon=17
       run.currentHp=100
       run.maxHp=100
@@ -5578,7 +5578,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16,20,24,27,31,34,37,40]
       ~battle=active
-0091 battle Victory tick=368 pulses=4 cmdHp=137 alive=P2/E1 hash=629174C9A35A2003 pulseHashes=2654092FD5B4C4C2 -> None
+0091 battle Victory tick=451 pulses=5 cmdHp=137 alive=P2/E4 hash=434C27D93DE30E2E pulseHashes=135B91DF2AD587AA -> None
       run.battlesWon=7
       run.currentHp=86
       run.maxHp=86
@@ -6708,7 +6708,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16,20,23,28,32,36,40,45]
       ~battle=active
-0093 battle Victory tick=319 pulses=4 cmdHp=161 alive=P1/E11 hash=0C2B211EBE7ECA44 pulseHashes=1B19F1C96E57309D -> None
+0093 battle Victory tick=341 pulses=4 cmdHp=222 alive=P1/E9 hash=594CD6D20C73C9C9 pulseHashes=CE3501630645FF3E -> None
       run.battlesWon=6
       run.currentHp=98
       run.maxHp=98
@@ -7470,14 +7470,14 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,13,18,22,25,27,32,37,40,44]
       ~battle=active
-0096 battle Victory tick=393 pulses=4 cmdHp=54 alive=P1/E3 hash=63704C42590E7836 pulseHashes=B7B5D8204F22D78D -> None
+0096 battle Victory tick=304 pulses=4 cmdHp=98 alive=P5/E2 hash=E5360CE4155BD40D pulseHashes=1A78ED443CEC076B -> None
       run.battlesWon=8
       run.currentHp=88
       run.maxHp=88
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=1
       run.pendingActTransition.cosmeticReward=null
-      run.pendingActTransition.hpRestored=34
+      run.pendingActTransition.hpRestored=10
       run.pendingActTransition.maxHpBonus=10
       run.pendingActTransition.nextActNumber=2
       run.pendingActTransition.relicChoices=["astral_crown","crucible_heart","astral_reactor"]
@@ -8367,7 +8367,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16,20,23,28,32,36,40,45]
       ~battle=active
-0088 battle Victory tick=163 pulses=2 cmdHp=125 alive=P4/E4 hash=6B58F192941602AB pulseHashes=580C2AFA0C0982D6 -> None
+0088 battle Victory tick=169 pulses=2 cmdHp=125 alive=P4/E7 hash=FB0BA2FD74108083 pulseHashes=9C364C7B35C3475E -> None
       run.battlesWon=6
       run.currentHp=90
       run.maxHp=90
@@ -9283,7 +9283,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,17,21,26,30,32,36,40,45]
       ~battle=active
-0089 battle Victory tick=169 pulses=2 cmdHp=142 alive=P3/E3 hash=311E0354EE55882F pulseHashes=13D6B1BD774D19C1 -> None
+0089 battle Victory tick=306 pulses=4 cmdHp=142 alive=P2/E2 hash=5117CED0168A6598 pulseHashes=EA1D5713A77DF62B -> None
       run.battlesWon=7
       run.currentHp=88
       run.maxHp=88
@@ -9871,7 +9871,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,17,21,25,29,32,35,38,41]
       ~battle=active
-0093 battle Victory tick=220 pulses=3 cmdHp=107 alive=P5/E3 hash=5E3C25B9328675BE pulseHashes=8B81A9FA6E2D74E9 -> None
+0093 battle Victory tick=233 pulses=3 cmdHp=107 alive=P5/E3 hash=3FFE544F6082EC53 pulseHashes=D85958F0AE1DE51A -> None
       run.battlesWon=6
       run.currentHp=82
       run.maxHp=82
@@ -10519,7 +10519,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,9,13,17,22,26,29,34,38,40,44]
       ~battle=active
-0216 battle Victory tick=204 pulses=3 cmdHp=86 alive=P3/E4 hash=45B7ED2E4E3E3383 pulseHashes=DAA108515C1F9744 -> None
+0216 battle Victory tick=257 pulses=3 cmdHp=117 alive=P3/E4 hash=5C7874700697C8CC pulseHashes=7939E4D16D037AD7 -> None
       run.battlesWon=14
       run.currentHp=92
       run.maxHp=92
@@ -11420,7 +11420,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,12,15,18,21,25,30,34,39,42]
       ~battle=active
-0075 battle Victory tick=276 pulses=3 cmdHp=84 alive=P4/E3 hash=866F4585F30154EC pulseHashes=4FE766882A891362 -> None
+0075 battle Victory tick=421 pulses=5 cmdHp=84 alive=P5/E4 hash=CC83D1236FAA77C0 pulseHashes=0B7381F5B815294B -> None
       run.battlesWon=5
       run.currentHp=94
       run.maxHp=94
