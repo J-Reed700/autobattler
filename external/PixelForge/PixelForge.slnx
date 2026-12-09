@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/PixelForge/PixelForge.csproj" />
+  <Project Path="tests/PixelForge.Tests/PixelForge.Tests.csproj" />
+</Solution>

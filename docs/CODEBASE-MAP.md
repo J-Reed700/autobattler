@@ -38,7 +38,7 @@ For the strict dependency rules between layers, see [ARCHITECTURE.md](ARCHITECTU
 | Procedural unit tokens (3D-to-pixel-art Unit Forge) | `art/unitforge/harness/` (see [UNIT-FORGE-AND-STUDIO.md](UNIT-FORGE-AND-STUDIO.md)) |
 | Baked Godot unit portraits & strips | `src/AstralBreach.Client/Assets/Units/` |
 | Procedural emblems, banners, vistas, runtime SDF fallbacks | `src/AstralBreach.Art/` |
-| Core PixelForge raymarching & cel-shading engine | `external/PixelForge/` (git submodule) |
+| Core PixelForge raymarching & cel-shading engine | `external/PixelForge/` |
 | Balance simulation bot | `tools/AstralBreach.BalanceRunner/` |
 
 ---
@@ -146,4 +146,4 @@ Presentation only — reads Application snapshots, dispatches Commands, owns no 
 - **`art/unitforge/`** — Standalone 3D-to-pixel-art token authoring harness, scripts, overrides, and design briefs. See [UNIT-FORGE-AND-STUDIO.md](UNIT-FORGE-AND-STUDIO.md).
 - **`tools/`** — Balance runner, PixelForge Studio server/web app, art contact-sheet generator, and headless verification scripts. See [TOOLS-AND-TESTING.md](TOOLS-AND-TESTING.md).
 - **`data/`** — All 11 game content JSON catalogs. See [CONTENT-AUTHORING.md](CONTENT-AUTHORING.md).
-- **`external/PixelForge/`** — Git submodule for the procedural renderer. See [external/PixelForge/README.md](../external/PixelForge/README.md).
+- **`external/PixelForge/`** — The procedural renderer engine. See [external/PixelForge/README.md](../external/PixelForge/README.md).

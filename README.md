@@ -23,7 +23,7 @@ All game art is rendered procedurally in C# by [PixelForge](external/PixelForge/
 
 ## Prerequisites
 
-- **Git** (with submodule support for `external/PixelForge`)
+- **Git**
 - **.NET 11 SDK** (`net11.0`)
   - *macOS note:* Install the official Microsoft .NET 11 SDK (installs to `/usr/local/share/dotnet/dotnet`). Homebrew's `dotnet` formula may be SDK 10 and cannot build `net11.0`.
   - *Windows:* `winget install -e --id Microsoft.DotNet.SDK.11`, then open a new terminal and check that `dotnet --list-sdks` lists an `11.x` SDK.
@@ -41,19 +41,11 @@ For platform-specific installation notes, IDE setup, and troubleshooting, see [d
 
 ## Quick Start
 
-### 1. Clone with submodules
-
-`external/PixelForge` is a git submodule referenced directly by `AstralBreach.Art`:
+### 1. Clone
 
 ```sh
-git clone --recurse-submodules https://github.com/J-Reed700/autobattler.git
+git clone https://github.com/J-Reed700/autobattler.git
 cd autobattler
-```
-
-If you already cloned without `--recurse-submodules`:
-
-```sh
-git submodule update --init --recursive
 ```
 
 ### 2. Build & run the game
@@ -108,7 +100,7 @@ DOTNET=/path/to/dotnet GODOT=/path/to/godot-mono tools/smoke.sh
 | `tests/` | Unit, characterization/golden, architecture-enforcement, audio, art, client-presentation, and tool test suites. |
 | `tools/` | `AstralBreach.BalanceRunner`, `PixelForge.Studio.Server` / `Web`, `AstralBreach.Art.Sheet`, client goldens, and the game launchers (`run.sh`, `run.cmd`), and verification scripts (`smoke.sh`, `sfx-golden.sh`, `client-goldens.sh`, `pf-studio.sh`). |
 | `art/unitforge/` | Procedural 3D-to-pixel-art Unit Forge for authoring standing unit tokens (Standard / Elite / Champion). |
-| `external/PixelForge/` | Git submodule: the pure-C# SDF raymarching & cel-shading pixel-art engine. |
+| `external/PixelForge/` | PixelForge, the pure-C# SDF raymarching & cel-shading pixel-art engine. |
 | `docs/` | Architecture contract, onboarding guides, and content schemas. |
 
 ---
@@ -119,7 +111,7 @@ DOTNET=/path/to/dotnet GODOT=/path/to/godot-mono tools/smoke.sh
             ┌──────────────────────────────────────────┐      ┌────────────────┐
             │ Client (Godot)  — presentation only      ├─────►│     Audio      │  pure C# DSP (BCL only)
             │                                          │ uses └────────────────┘
-            │                                          ├──────► Art ──► PixelForge (submodule)
+            │                                          ├──────► Art ──► PixelForge (engine)
             └───────┬───────────────────────┬──────────┘
                     │ uses                  │ composition roots only
             ┌───────▼────────┐      ┌───────▼────────┐
@@ -202,7 +194,7 @@ While iterating, run only the test projects and golden scenes relevant to your c
 - **[docs/UNIT-FORGE-AND-STUDIO.md](docs/UNIT-FORGE-AND-STUDIO.md)** — Practical handbook for running Unit Forge (`look.sh`, `lintall.sh`, `regress.sh`, `forge.sh`), PixelForge Studio (`tools/pf-studio.sh`), and baking PNGs to Godot (`export-godot`).
 - **[art/unitforge/GUIDE.md](art/unitforge/GUIDE.md)** — Deep design guide for procedural 3D-to-pixel-art unit authoring.
 - **[art/unitforge/design/factions.md](art/unitforge/design/factions.md)** — Authoritative faction palettes, shape languages, emissives, and silhouette hooks.
-- **[external/PixelForge/README.md](external/PixelForge/README.md)** — Overview of the PixelForge procedural pixel-art renderer submodule.
+- **[external/PixelForge/README.md](external/PixelForge/README.md)** — Overview of the PixelForge procedural pixel-art renderer.
 
 ### Content & Architecture
 - **[docs/CONTENT-AUTHORING.md](docs/CONTENT-AUTHORING.md)** — Step-by-step cookbook for adding/editing units, cards, relics, augments, and encounters in `data/*.json`.
