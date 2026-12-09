@@ -84,43 +84,44 @@
     "spawns": [
       {
         "unitDefId": "obsidian_warden",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true
       },
       {
         "unitDefId": "breach_trooper",
-        "col": 4,
-        "row": 3,
+        "col": 5,
+        "row": 4,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "plasma_marksman",
-        "col": 6,
-        "row": 4,
+        "col": 7,
+        "row": 5,
         "spawnPulse": 1
       },
       {
         "unitDefId": "void_assassin",
-        "col": 5,
-        "row": 0,
+        "col": 6,
+        "row": 1,
         "spawnPulse": 2
       },
       {
         "unitDefId": "breach_trooper",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 2
       },
       {
         "unitDefId": "enemy_null_warden",
-        "col": 6,
-        "row": 1,
+        "col": 7,
+        "row": 2,
         "spawnPulse": 3
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_04_hound_pack",
@@ -651,56 +652,57 @@
     "spawns": [
       {
         "unitDefId": "forge_colossus",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
         "unitDefId": "slag_juggernaut",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "arc_conductor",
-        "col": 6,
-        "row": 4,
+        "col": 7,
+        "row": 5,
         "spawnPulse": 1
       },
       {
         "unitDefId": "void_assassin",
-        "col": 5,
-        "row": 0,
+        "col": 6,
+        "row": 1,
         "spawnPulse": 2
       },
       {
         "unitDefId": "breach_trooper",
-        "col": 4,
-        "row": 4,
+        "col": 5,
+        "row": 5,
         "spawnPulse": 2
       },
       {
         "unitDefId": "arc_conductor",
-        "col": 6,
-        "row": 1,
+        "col": 7,
+        "row": 2,
         "spawnPulse": 3
       },
       {
         "unitDefId": "aegis_corruptor",
-        "col": 5,
-        "row": 3,
+        "col": 6,
+        "row": 4,
         "spawnPulse": 3
       },
       {
         "unitDefId": "enemy_kinetic_breacher",
-        "col": 6,
-        "row": 0,
+        "col": 7,
+        "row": 1,
         "spawnPulse": 2
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_act3_horizon_patrol",
@@ -1045,58 +1047,59 @@
     "spawns": [
       {
         "unitDefId": "singularity_core",
-        "col": 6,
-        "row": 2,
+        "col": 7,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
         "unitDefId": "aegis_corruptor",
-        "col": 4,
-        "row": 2,
+        "col": 5,
+        "row": 3,
         "spawnPulse": 1,
         "startingTier": 3
       },
       {
         "unitDefId": "void_inquisitor",
-        "col": 5,
-        "row": 0,
+        "col": 6,
+        "row": 1,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_null_reaver",
-        "col": 5,
-        "row": 4,
+        "col": 6,
+        "row": 5,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_vector_sniper",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 1
       },
       {
         "unitDefId": "horizon_wraith",
-        "col": 5,
-        "row": 3,
+        "col": 6,
+        "row": 4,
         "spawnPulse": 2
       },
       {
         "unitDefId": "void_inquisitor",
-        "col": 6,
-        "row": 4,
+        "col": 7,
+        "row": 5,
         "spawnPulse": 1
       },
       {
         "unitDefId": "enemy_singularity_bulwark",
-        "col": 6,
-        "row": 0,
+        "col": 7,
+        "row": 1,
         "spawnPulse": 2
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_07_sniper_cordon",
@@ -1550,43 +1553,44 @@
     "spawns": [
       {
         "unitDefId": "boss_scrapyard_sovereign",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_scrap_turret",
-        "col": 6,
-        "row": 0,
+        "col": 7,
+        "row": 1,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "breach_trooper",
-        "col": 4,
-        "row": 3,
+        "col": 5,
+        "row": 4,
         "spawnPulse": 1
       },
       {
         "unitDefId": "void_assassin",
-        "col": 5,
-        "row": 4,
+        "col": 6,
+        "row": 5,
         "spawnPulse": 2
       },
       {
         "unitDefId": "plasma_marksman",
-        "col": 6,
-        "row": 4,
+        "col": 7,
+        "row": 5,
         "spawnPulse": 2
       },
       {
         "unitDefId": "breach_trooper",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 3
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_act2_boss_eclipse_archon",
@@ -1597,57 +1601,58 @@
     "spawns": [
       {
         "unitDefId": "boss_eclipse_archon",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_starforged_praetorian",
-        "col": 4,
-        "row": 2,
+        "col": 5,
+        "row": 3,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "arc_conductor",
-        "col": 6,
-        "row": 1,
+        "col": 7,
+        "row": 2,
         "spawnPulse": 1,
         "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
         "unitDefId": "void_assassin",
-        "col": 5,
-        "row": 0,
+        "col": 6,
+        "row": 1,
         "spawnPulse": 2
       },
       {
         "unitDefId": "enemy_blight_censor",
-        "col": 6,
-        "row": 4,
+        "col": 7,
+        "row": 5,
         "spawnPulse": 2
       },
       {
         "unitDefId": "aegis_corruptor",
-        "col": 5,
-        "row": 4,
+        "col": 6,
+        "row": 5,
         "spawnPulse": 3
       },
       {
         "unitDefId": "void_inquisitor",
-        "col": 6,
-        "row": 3,
+        "col": 7,
+        "row": 4,
         "spawnPulse": 3
       },
       {
         "unitDefId": "enemy_ironclad_mortar",
-        "col": 6,
-        "row": 0,
+        "col": 7,
+        "row": 1,
         "spawnPulse": 2
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_act3_boss_apex_leviathan",
@@ -1658,58 +1663,59 @@
     "spawns": [
       {
         "unitDefId": "boss_apex_leviathan",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_vector_executioner",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 1,
         "startingTier": 3
       },
       {
         "unitDefId": "horizon_wraith",
-        "col": 6,
-        "row": 0,
+        "col": 7,
+        "row": 1,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "aegis_corruptor",
-        "col": 6,
-        "row": 4,
+        "col": 7,
+        "row": 5,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "void_inquisitor",
-        "col": 5,
-        "row": 4,
+        "col": 6,
+        "row": 5,
         "spawnPulse": 2
       },
       {
         "unitDefId": "slag_juggernaut",
-        "col": 4,
-        "row": 4,
+        "col": 5,
+        "row": 5,
         "spawnPulse": 2
       },
       {
         "unitDefId": "void_inquisitor",
-        "col": 6,
-        "row": 2,
+        "col": 7,
+        "row": 3,
         "spawnPulse": 3
       },
       {
         "unitDefId": "enemy_plague_reaper",
-        "col": 6,
-        "row": 0,
+        "col": 7,
+        "row": 1,
         "spawnPulse": 2
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_act1_elite_scrap_turrets",
@@ -2391,43 +2397,44 @@
     "spawns": [
       {
         "unitDefId": "boss_chitin_brood_queen",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_blight_spitter",
-        "col": 6,
-        "row": 2,
+        "col": 7,
+        "row": 3,
         "spawnPulse": 2,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_chitin_scuttler",
-        "col": 4,
-        "row": 2,
+        "col": 5,
+        "row": 3,
         "spawnPulse": 1
       },
       {
         "unitDefId": "enemy_scrap_mender_drone",
-        "col": 5,
-        "row": 3,
+        "col": 6,
+        "row": 4,
         "spawnPulse": 2
       },
       {
         "unitDefId": "breach_trooper",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 2
       },
       {
         "unitDefId": "enemy_blight_hive_totem",
-        "col": 5,
-        "row": 1,
+        "col": 6,
+        "row": 2,
         "spawnPulse": 3
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_act2_stasis_cordon",
@@ -3078,56 +3085,57 @@
     "spawns": [
       {
         "unitDefId": "boss_kinetic_dreadnought",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_kinetic_railgun_sniper",
-        "col": 6,
-        "row": 2,
+        "col": 7,
+        "row": 3,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_forge_tesla_pylon",
-        "col": 6,
-        "row": 3,
+        "col": 7,
+        "row": 4,
         "spawnPulse": 1
       },
       {
         "unitDefId": "enemy_hardlight_arc_sentinel",
-        "col": 5,
-        "row": 3,
+        "col": 6,
+        "row": 4,
         "spawnPulse": 1
       },
       {
         "unitDefId": "enemy_kinetic_breacher",
-        "col": 4,
-        "row": 2,
-        "spawnPulse": 2
-      },
-      {
-        "unitDefId": "enemy_slag_cinder_drone",
-        "col": 4,
+        "col": 5,
         "row": 3,
         "spawnPulse": 2
       },
       {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
         "unitDefId": "slag_juggernaut",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 3
       },
       {
         "unitDefId": "arc_conductor",
-        "col": 5,
-        "row": 1,
+        "col": 6,
+        "row": 2,
         "spawnPulse": 3
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_act3_gravity_well",
@@ -3816,58 +3824,59 @@
     "spawns": [
       {
         "unitDefId": "boss_void_harvester",
-        "col": 5,
-        "row": 2,
+        "col": 6,
+        "row": 3,
         "spawnPulse": 1,
         "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
         "unitDefId": "enemy_plague_reaper",
-        "col": 5,
-        "row": 3,
+        "col": 6,
+        "row": 4,
         "spawnPulse": 1,
         "startingTier": 3
       },
       {
         "unitDefId": "enemy_singularity_bulwark",
-        "col": 4,
-        "row": 2,
-        "spawnPulse": 1,
-        "startingTier": 2
-      },
-      {
-        "unitDefId": "enemy_horizon_void_wisp",
-        "col": 4,
+        "col": 5,
         "row": 3,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 1,
+        "startingTier": 2
+      },
+      {
         "unitDefId": "enemy_chrono_temporal_acolyte",
-        "col": 6,
-        "row": 2,
+        "col": 7,
+        "row": 3,
         "spawnPulse": 2
       },
       {
         "unitDefId": "enemy_rift_ravager",
-        "col": 4,
-        "row": 1,
+        "col": 5,
+        "row": 2,
         "spawnPulse": 2
       },
       {
         "unitDefId": "horizon_wraith",
-        "col": 4,
-        "row": 4,
+        "col": 5,
+        "row": 5,
         "spawnPulse": 2
       },
       {
         "unitDefId": "enemy_horizon_rift_weaver",
-        "col": 5,
-        "row": 1,
+        "col": 6,
+        "row": 2,
         "spawnPulse": 3
       }
-    ]
+    ],
+    "boardLayout": "Colossal9x7"
   },
   {
     "id": "enc_act4_elite_wyrmkin_vanguard",

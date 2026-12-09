@@ -38335,34 +38335,6 @@ resource ShaderMaterial#e7ddce41d3ee5516
   shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
   shader_parameter/foil_strength: Float = Float 0.0000
   shader_parameter/shimmer_speed: Float = never set, shader default 1.1
-resource StyleBoxFlat#3dcd9310b262da34
-  bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
-  border_width_left = 1
-  border_width_top = 1
-  border_width_right = 1
-  border_width_bottom = 1
-  border_color = rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
-  corner_detail = 4
-  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
-  shadow_size = 4
-  shadow_offset = (0.0000, 3.0000)
-resource Shader#aea99bc101079f1a
-  code = text[5081] #dce7ddb13fc5608e
-resource ShaderMaterial#ae52f937cfed963a
-  shader = Shader#aea99bc101079f1a
-  render_priority = 0
-  next_pass = null
-  shader_parameter/primary_color: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  shader_parameter/secondary_color: Color = Color rgba(0.5490, 0.4235, 1.0000, 1.0000)
-  shader_parameter/slot_kind: Int = Int 0
-  shader_parameter/style_variant: Int = Int 1
-  shader_parameter/rarity_boost: Float = Float 0.5000
-  shader_parameter/is_locked: Float = Float 0.0000
-  shader_parameter/is_worn: Float = Float 0.0000
 resource StyleBoxFlat#fcb39c2c6c1d3591
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
   border_width_left = 1
@@ -38378,6 +38350,8 @@ resource StyleBoxFlat#fcb39c2c6c1d3591
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 4
   shadow_offset = (0.0000, 3.0000)
+resource Shader#aea99bc101079f1a
+  code = text[5081] #dce7ddb13fc5608e
 resource ShaderMaterial#48e8e471da61de63
   shader = Shader#aea99bc101079f1a
   render_priority = 0
@@ -38408,6 +38382,17 @@ resource ShaderMaterial#015581d73f826e37
   shader_parameter/secondary_color: Color = Color rgba(1.0000, 0.7216, 0.3020, 1.0000)
   shader_parameter/slot_kind: Int = Int 0
   shader_parameter/style_variant: Int = Int 3
+  shader_parameter/rarity_boost: Float = Float 0.5000
+  shader_parameter/is_locked: Float = Float 1.0000
+  shader_parameter/is_worn: Float = Float 0.0000
+resource ShaderMaterial#883859860a047175
+  shader = Shader#aea99bc101079f1a
+  render_priority = 0
+  next_pass = null
+  shader_parameter/primary_color: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
+  shader_parameter/secondary_color: Color = Color rgba(0.5490, 0.4235, 1.0000, 1.0000)
+  shader_parameter/slot_kind: Int = Int 0
+  shader_parameter/style_variant: Int = Int 1
   shader_parameter/rarity_boost: Float = Float 0.5000
   shader_parameter/is_locked: Float = Float 1.0000
   shader_parameter/is_worn: Float = Float 0.0000
@@ -38610,6 +38595,32 @@ resource ShaderMaterial#b666e96547aa7179
   shader_parameter/rarity_boost: Float = Float 0.0000
   shader_parameter/is_locked: Float = Float 1.0000
   shader_parameter/is_worn: Float = Float 0.0000
+resource StyleBoxFlat#9cb25b9b4f49e8b3
+  bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.2353, 0.9098, 1.0000, 1.0000)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 4
+  shadow_offset = (0.0000, 3.0000)
+resource ShaderMaterial#043187656e50fe91
+  shader = Shader#aea99bc101079f1a
+  render_priority = 0
+  next_pass = null
+  shader_parameter/primary_color: Color = Color rgba(0.2353, 0.9098, 1.0000, 1.0000)
+  shader_parameter/secondary_color: Color = Color rgba(0.8902, 0.7216, 0.3412, 1.0000)
+  shader_parameter/slot_kind: Int = Int 3
+  shader_parameter/style_variant: Int = Int 0
+  shader_parameter/rarity_boost: Float = Float 0.5000
+  shader_parameter/is_locked: Float = Float 0.0000
+  shader_parameter/is_worn: Float = Float 0.0000
 resource ShaderMaterial#920101a912a3bb2c
   shader = Shader#aea99bc101079f1a
   render_priority = 0
@@ -38630,17 +38641,6 @@ resource ShaderMaterial#a223bc15eec21390
   shader_parameter/slot_kind: Int = Int 3
   shader_parameter/style_variant: Int = Int 4
   shader_parameter/rarity_boost: Float = Float 1.0000
-  shader_parameter/is_locked: Float = Float 1.0000
-  shader_parameter/is_worn: Float = Float 0.0000
-resource ShaderMaterial#2ad8ada432ee32cf
-  shader = Shader#aea99bc101079f1a
-  render_priority = 0
-  next_pass = null
-  shader_parameter/primary_color: Color = Color rgba(0.2353, 0.9098, 1.0000, 1.0000)
-  shader_parameter/secondary_color: Color = Color rgba(0.8902, 0.7216, 0.3412, 1.0000)
-  shader_parameter/slot_kind: Int = Int 3
-  shader_parameter/style_variant: Int = Int 0
-  shader_parameter/rarity_boost: Float = Float 0.5000
   shader_parameter/is_locked: Float = Float 1.0000
   shader_parameter/is_worn: Float = Float 0.0000
 resource ShaderMaterial#80a35250cb398a09
@@ -39302,11 +39302,11 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 11
-  text = "CROWN SLOT (1/6 UNLOCKED)"
+  text = "CROWN SLOT (0/6 UNLOCKED)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~ GridContainer visible
   position = (0.0000, 114.0000)
-  size = (1022.0000, 241.0000)
-  minimum_size = (720.0000, 241.0000)
+  size = (1022.0000, 224.0000)
+  minimum_size = (685.0000, 224.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 10
@@ -39314,15 +39314,16 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   columns = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (506.0000, 85.0000)
-  minimum_size = (365.0000, 85.0000)
+  size = (506.0000, 68.0000)
+  minimum_size = (263.0000, 68.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#3dcd9310b262da34
+  theme_override_styles/panel = StyleBoxFlat#fcb39c2c6c1d3591
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
-  size = (504.0000, 83.0000)
-  minimum_size = (363.0000, 83.0000)
+  size = (504.0000, 66.0000)
+  minimum_size = (261.0000, 66.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -39331,32 +39332,32 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/margin_bottom = 9
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (10.0000, 9.0000)
-  size = (484.0000, 65.0000)
-  minimum_size = (343.0000, 65.0000)
+  size = (484.0000, 48.0000)
+  minimum_size = (241.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/separation = 10
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 13.0000)
+  position = (0.0000, 5.0000)
   size = (38.0000, 38.0000)
   minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#ae52f937cfed963a
+  material = ShaderMaterial#48e8e471da61de63
   custom_minimum_size = (38.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (48.0000, 0.0000)
-  size = (334.0000, 65.0000)
-  minimum_size = (193.0000, 65.0000)
+  size = (436.0000, 48.0000)
+  minimum_size = (193.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/separation = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (334.0000, 13.0000)
+  size = (436.0000, 13.0000)
   minimum_size = (83.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -39366,109 +39367,11 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size = (83.0000, 13.0000)
   minimum_size = (83.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3850, 0.6500, 0.5850, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "CHRONO STASIS"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
-  position = (0.0000, 15.0000)
-  size = (334.0000, 17.0000)
-  minimum_size = (193.0000, 17.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
-  theme_override_font_sizes/font_size = 13
-  text = "Void-Glass Tri-Spire · RARE"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
-  position = (0.0000, 34.0000)
-  size = (334.0000, 31.0000)
-  minimum_size = (1.0000, 31.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_fonts/font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/font_size = 11
-  text = "Three jagged spires of cooled rift slag fused into a floating circlet. Doesn't sharpen your aim, just looks sharp."
-  autowrap_mode = 3
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ Button visible
-  position = (392.0000, 16.0000)
-  size = (92.0000, 32.0000)
-  minimum_size = (92.0000, 32.0000)
-  custom_minimum_size = (92.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
-  theme_override_font_sizes/font_size = 10
-  theme_override_styles/normal = StyleBoxFlat#0db80561232e76d5
-  theme_override_styles/pressed = StyleBoxFlat#cc2899fb848cbbb1
-  theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = "EQUIP"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~ PanelContainer visible
-  position = (516.0000, 0.0000)
-  size = (506.0000, 85.0000)
-  minimum_size = (263.0000, 68.0000)
-  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#fcb39c2c6c1d3591
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (504.0000, 83.0000)
-  minimum_size = (261.0000, 66.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 10
-  theme_override_constants/margin_top = 9
-  theme_override_constants/margin_right = 10
-  theme_override_constants/margin_bottom = 9
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~ HBoxContainer visible
-  position = (10.0000, 9.0000)
-  size = (484.0000, 65.0000)
-  minimum_size = (241.0000, 48.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  mouse_filter = 2
-  theme_override_constants/separation = 10
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 13.0000)
-  size = (38.0000, 38.0000)
-  minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#48e8e471da61de63
-  custom_minimum_size = (38.0000, 38.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
-  position = (48.0000, 0.0000)
-  size = (436.0000, 65.0000)
-  minimum_size = (193.0000, 48.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  mouse_filter = 2
-  theme_override_constants/separation = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (436.0000, 13.0000)
-  minimum_size = (83.0000, 13.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 6
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (83.0000, 13.0000)
-  minimum_size = (83.0000, 13.0000)
-  layout_mode = 2
   theme_override_colors/font_color = rgba(1.0000, 0.8400, 0.3400, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "ABYSSAL PRISM"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (436.0000, 17.0000)
   minimum_size = (193.0000, 17.0000)
@@ -39477,7 +39380,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
   text = "Singularity Crown · MYTHIC"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 34.0000)
   size = (436.0000, 14.0000)
   minimum_size = (1.0000, 14.0000)
@@ -39487,15 +39390,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Clear Breach Depth 5+"
   autowrap_mode = 3
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~ PanelContainer visible
-  position = (0.0000, 95.0000)
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~ PanelContainer visible
+  position = (516.0000, 0.0000)
   size = (506.0000, 68.0000)
   minimum_size = (266.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#fcb39c2c6c1d3591
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~ MarginContainer visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (504.0000, 66.0000)
   minimum_size = (264.0000, 66.0000)
@@ -39505,7 +39408,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/margin_top = 9
   theme_override_constants/margin_right = 10
   theme_override_constants/margin_bottom = 9
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~ HBoxContainer visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (10.0000, 9.0000)
   size = (484.0000, 48.0000)
   minimum_size = (244.0000, 48.0000)
@@ -39513,7 +39416,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/separation = 10
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~ ColorRect visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 5.0000)
   size = (38.0000, 38.0000)
   minimum_size = (38.0000, 38.0000)
@@ -39522,7 +39425,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (48.0000, 0.0000)
   size = (436.0000, 48.0000)
   minimum_size = (196.0000, 48.0000)
@@ -39530,14 +39433,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/separation = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (436.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (89.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
@@ -39546,7 +39449,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "CRUCIBLE FORGE"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (436.0000, 17.0000)
   minimum_size = (196.0000, 17.0000)
@@ -39555,6 +39458,84 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
   text = "Starlight Anvil Crest · RARE"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (0.0000, 34.0000)
+  size = (436.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 11
+  text = "LOCKED — Apex Elite & Boss Trophy"
+  autowrap_mode = 3
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~ PanelContainer visible
+  position = (0.0000, 78.0000)
+  size = (506.0000, 68.0000)
+  minimum_size = (316.0000, 68.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#fcb39c2c6c1d3591
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (504.0000, 66.0000)
+  minimum_size = (314.0000, 66.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 9
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 9
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 9.0000)
+  size = (484.0000, 48.0000)
+  minimum_size = (294.0000, 48.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 10
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 5.0000)
+  size = (38.0000, 38.0000)
+  minimum_size = (38.0000, 38.0000)
+  material = ShaderMaterial#015581d73f826e37
+  custom_minimum_size = (38.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (48.0000, 0.0000)
+  size = (436.0000, 48.0000)
+  minimum_size = (246.0000, 48.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (436.0000, 13.0000)
+  minimum_size = (102.0000, 13.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (102.0000, 13.0000)
+  minimum_size = (102.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "ECLIPSE SOLSTICE"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 15.0000)
+  size = (436.0000, 17.0000)
+  minimum_size = (246.0000, 17.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 13
+  text = "Twin-Phase Crescent Horns · RARE"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 34.0000)
   size = (436.0000, 14.0000)
@@ -39566,9 +39547,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Apex Elite & Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~ PanelContainer visible
-  position = (516.0000, 95.0000)
+  position = (516.0000, 78.0000)
   size = (506.0000, 68.0000)
-  minimum_size = (316.0000, 68.0000)
+  minimum_size = (263.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -39576,7 +39557,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (504.0000, 66.0000)
-  minimum_size = (314.0000, 66.0000)
+  minimum_size = (261.0000, 66.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -39586,7 +39567,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (10.0000, 9.0000)
   size = (484.0000, 48.0000)
-  minimum_size = (294.0000, 48.0000)
+  minimum_size = (241.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -39595,7 +39576,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   position = (0.0000, 5.0000)
   size = (38.0000, 38.0000)
   minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#015581d73f826e37
+  material = ShaderMaterial#883859860a047175
   custom_minimum_size = (38.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -39603,7 +39584,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (48.0000, 0.0000)
   size = (436.0000, 48.0000)
-  minimum_size = (246.0000, 48.0000)
+  minimum_size = (193.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -39611,28 +39592,28 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (436.0000, 13.0000)
-  minimum_size = (102.0000, 13.0000)
+  minimum_size = (83.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (102.0000, 13.0000)
-  minimum_size = (102.0000, 13.0000)
+  size = (83.0000, 13.0000)
+  minimum_size = (83.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  theme_override_colors/font_color = rgba(0.3850, 0.6500, 0.5850, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ECLIPSE SOLSTICE"
+  text = "CHRONO STASIS"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (436.0000, 17.0000)
-  minimum_size = (246.0000, 17.0000)
+  minimum_size = (193.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
-  text = "Twin-Phase Crescent Horns · RARE"
+  text = "Void-Glass Tri-Spire · RARE"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[3]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 34.0000)
   size = (436.0000, 14.0000)
@@ -39641,10 +39622,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[4]~ PanelContainer visible
-  position = (0.0000, 173.0000)
+  position = (0.0000, 156.0000)
   size = (506.0000, 68.0000)
   minimum_size = (330.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
@@ -39722,7 +39703,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[5]~ PanelContainer visible
-  position = (516.0000, 173.0000)
+  position = (516.0000, 156.0000)
   size = (506.0000, 68.0000)
   minimum_size = (345.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
@@ -39800,7 +39781,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Clear Breach Depth 0+"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[3]~ Label visible
-  position = (0.0000, 371.0000)
+  position = (0.0000, 354.0000)
   size = (1022.0000, 16.0000)
   minimum_size = (205.0000, 16.0000)
   layout_mode = 2
@@ -39809,7 +39790,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/font_size = 11
   text = "AURA SLOT (1/6 UNLOCKED)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~ GridContainer visible
-  position = (0.0000, 403.0000)
+  position = (0.0000, 386.0000)
   size = (1022.0000, 241.0000)
   minimum_size = (733.0000, 241.0000)
   layout_mode = 2
@@ -40305,7 +40286,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[5]~ Label visible
-  position = (0.0000, 660.0000)
+  position = (0.0000, 643.0000)
   size = (1022.0000, 16.0000)
   minimum_size = (213.0000, 16.0000)
   layout_mode = 2
@@ -40314,7 +40295,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/font_size = 11
   text = "FRAME SLOT (2/6 UNLOCKED)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[6]~ GridContainer visible
-  position = (0.0000, 692.0000)
+  position = (0.0000, 675.0000)
   size = (1022.0000, 241.0000)
   minimum_size = (782.0000, 241.0000)
   layout_mode = 2
@@ -40829,18 +40810,18 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[7]~ Label visible
-  position = (0.0000, 949.0000)
+  position = (0.0000, 932.0000)
   size = (1022.0000, 16.0000)
   minimum_size = (222.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 11
-  text = "MANTLE SLOT (0/6 UNLOCKED)"
+  text = "MANTLE SLOT (1/6 UNLOCKED)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~ GridContainer visible
-  position = (0.0000, 981.0000)
-  size = (1022.0000, 224.0000)
-  minimum_size = (665.0000, 224.0000)
+  position = (0.0000, 964.0000)
+  size = (1022.0000, 241.0000)
+  minimum_size = (757.0000, 241.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 10
@@ -40848,16 +40829,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   columns = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (506.0000, 68.0000)
-  minimum_size = (328.0000, 68.0000)
-  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  size = (506.0000, 85.0000)
+  minimum_size = (419.0000, 85.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#fcb39c2c6c1d3591
+  theme_override_styles/panel = StyleBoxFlat#9cb25b9b4f49e8b3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
-  size = (504.0000, 66.0000)
-  minimum_size = (326.0000, 66.0000)
+  size = (504.0000, 83.0000)
+  minimum_size = (417.0000, 83.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -40866,76 +40846,96 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/margin_bottom = 9
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (10.0000, 9.0000)
-  size = (484.0000, 48.0000)
-  minimum_size = (306.0000, 48.0000)
+  size = (484.0000, 65.0000)
+  minimum_size = (397.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/separation = 10
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 5.0000)
+  position = (0.0000, 13.0000)
   size = (38.0000, 38.0000)
   minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#920101a912a3bb2c
+  material = ShaderMaterial#043187656e50fe91
   custom_minimum_size = (38.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (48.0000, 0.0000)
-  size = (436.0000, 48.0000)
-  minimum_size = (258.0000, 48.0000)
+  size = (334.0000, 65.0000)
+  minimum_size = (247.0000, 65.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/separation = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (436.0000, 13.0000)
-  minimum_size = (89.0000, 13.0000)
+  size = (334.0000, 13.0000)
+  minimum_size = (96.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (89.0000, 13.0000)
-  minimum_size = (89.0000, 13.0000)
+  size = (96.0000, 13.0000)
+  minimum_size = (96.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "CRUCIBLE FORGE"
+  text = "CITADEL COMMAND"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
-  size = (436.0000, 17.0000)
-  minimum_size = (258.0000, 17.0000)
+  size = (334.0000, 17.0000)
+  minimum_size = (247.0000, 17.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
-  text = "Starforged Anvil Pauldrons · MYTHIC"
+  text = "Hardlight Command Pinions · RARE"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 34.0000)
-  size = (436.0000, 14.0000)
-  minimum_size = (1.0000, 14.0000)
+  size = (334.0000, 31.0000)
+  minimum_size = (1.0000, 31.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Act Boss Trophy"
+  text = "Twin swept holographic wing blades fanned neatly behind the standee shoulders."
   autowrap_mode = 3
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[2]~ Button visible
+  position = (392.0000, 16.0000)
+  size = (92.0000, 32.0000)
+  minimum_size = (92.0000, 32.0000)
+  custom_minimum_size = (92.0000, 32.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 10
+  theme_override_styles/normal = StyleBoxFlat#0db80561232e76d5
+  theme_override_styles/pressed = StyleBoxFlat#cc2899fb848cbbb1
+  theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "EQUIP"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~ PanelContainer visible
   position = (516.0000, 0.0000)
-  size = (506.0000, 68.0000)
-  minimum_size = (327.0000, 68.0000)
+  size = (506.0000, 85.0000)
+  minimum_size = (328.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#fcb39c2c6c1d3591
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
-  size = (504.0000, 66.0000)
-  minimum_size = (325.0000, 66.0000)
+  size = (504.0000, 83.0000)
+  minimum_size = (326.0000, 66.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -40944,25 +40944,25 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/margin_bottom = 9
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (10.0000, 9.0000)
-  size = (484.0000, 48.0000)
-  minimum_size = (305.0000, 48.0000)
+  size = (484.0000, 65.0000)
+  minimum_size = (306.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
   theme_override_constants/separation = 10
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 5.0000)
+  position = (0.0000, 13.0000)
   size = (38.0000, 38.0000)
   minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#a223bc15eec21390
+  material = ShaderMaterial#920101a912a3bb2c
   custom_minimum_size = (38.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (48.0000, 0.0000)
-  size = (436.0000, 48.0000)
-  minimum_size = (257.0000, 48.0000)
+  size = (436.0000, 65.0000)
+  minimum_size = (258.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -40970,28 +40970,28 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (436.0000, 13.0000)
-  minimum_size = (102.0000, 13.0000)
+  minimum_size = (89.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (102.0000, 13.0000)
-  minimum_size = (102.0000, 13.0000)
+  size = (89.0000, 13.0000)
+  minimum_size = (89.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "ECLIPSE SOLSTICE"
+  text = "CRUCIBLE FORGE"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (436.0000, 17.0000)
-  minimum_size = (257.0000, 17.0000)
+  minimum_size = (258.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
-  text = "Twin-Moon Back Crescents · MYTHIC"
+  text = "Starforged Anvil Pauldrons · MYTHIC"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 34.0000)
   size = (436.0000, 14.0000)
@@ -41003,9 +41003,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Act Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~ PanelContainer visible
-  position = (0.0000, 78.0000)
+  position = (0.0000, 95.0000)
   size = (506.0000, 68.0000)
-  minimum_size = (317.0000, 68.0000)
+  minimum_size = (327.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -41013,7 +41013,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (504.0000, 66.0000)
-  minimum_size = (315.0000, 66.0000)
+  minimum_size = (325.0000, 66.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -41023,7 +41023,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (10.0000, 9.0000)
   size = (484.0000, 48.0000)
-  minimum_size = (295.0000, 48.0000)
+  minimum_size = (305.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -41032,7 +41032,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   position = (0.0000, 5.0000)
   size = (38.0000, 38.0000)
   minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#2ad8ada432ee32cf
+  material = ShaderMaterial#a223bc15eec21390
   custom_minimum_size = (38.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -41040,7 +41040,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (48.0000, 0.0000)
   size = (436.0000, 48.0000)
-  minimum_size = (247.0000, 48.0000)
+  minimum_size = (257.0000, 48.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -41048,28 +41048,28 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (436.0000, 13.0000)
-  minimum_size = (96.0000, 13.0000)
+  minimum_size = (102.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (96.0000, 13.0000)
-  minimum_size = (96.0000, 13.0000)
+  size = (102.0000, 13.0000)
+  minimum_size = (102.0000, 13.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "CITADEL COMMAND"
+  text = "ECLIPSE SOLSTICE"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 15.0000)
   size = (436.0000, 17.0000)
-  minimum_size = (247.0000, 17.0000)
+  minimum_size = (257.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
-  text = "Hardlight Command Pinions · RARE"
+  text = "Twin-Moon Back Crescents · MYTHIC"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[2]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 34.0000)
   size = (436.0000, 14.0000)
@@ -41078,10 +41078,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Act Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[3]~ PanelContainer visible
-  position = (516.0000, 78.0000)
+  position = (516.0000, 95.0000)
   size = (506.0000, 68.0000)
   minimum_size = (320.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
@@ -41159,7 +41159,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[4]~ PanelContainer visible
-  position = (0.0000, 156.0000)
+  position = (0.0000, 173.0000)
   size = (506.0000, 68.0000)
   minimum_size = (311.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
@@ -41237,7 +41237,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[5]~ PanelContainer visible
-  position = (516.0000, 156.0000)
+  position = (516.0000, 173.0000)
   size = (506.0000, 68.0000)
   minimum_size = (315.0000, 68.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
@@ -41569,353 +41569,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 93 at frame 94: #0da069d2e150c11c over 362 blocks
-event EquipCosmeticRequested(vaelis, Crown, cos_crown_void_glass_diadem)
-== checkpoint 94 at frame 95: the first trophy worn
-resource StandardMaterial3D#068144887c7f5b1c
-  albedo_color = rgba(0.5490, 0.4235, 1.0000, 1.0000)
-  metallic = 0.5500
-  roughness = 0.2400
-  emission_enabled = true
-  emission = rgba(0.5490, 0.4235, 1.0000, 1.0000)
-  emission_energy_multiplier = 1.7500
-resource TorusMesh#870a74d35c5b11dd
-  inner_radius = 0.1500
-  outer_radius = 0.1750
-  rings = 20
-  ring_segments = 6
-resource PrismMesh#6039f1bf526b711d
-  size = (0.0950, 0.2300, 0.0800)
-resource StandardMaterial3D#1fcf23c410b237a3
-  albedo_color = rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  metallic = 0.5500
-  roughness = 0.2400
-  emission_enabled = true
-  emission = rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  emission_energy_multiplier = 1.9500
-resource PrismMesh#043fc5e3408b4522
-  size = (0.1200, 0.3400, 0.0800)
-resource StyleBoxFlat#43b41aae1461663b
-  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
-  border_width_left = 1
-  border_width_top = 1
-  border_width_right = 1
-  border_width_bottom = 1
-  border_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
-  corner_detail = 4
-  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Shader#fef044482a3397bb
-  code = text[3710] #04054545d4a2e3f3
-resource ShaderMaterial#86f686652adb070b
-  shader = Shader#fef044482a3397bb
-  render_priority = 0
-  next_pass = null
-  shader_parameter/frame_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
-  shader_parameter/frame_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
-  shader_parameter/aura_primary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
-  shader_parameter/aura_secondary: Color = never set, shader default vec4(0.585, 0.495, 0.735, 1.0)
-  shader_parameter/crown_primary: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  shader_parameter/crown_secondary: Color = Color rgba(0.5490, 0.4235, 1.0000, 1.0000)
-  shader_parameter/has_frame: Float = Float 0.0000
-  shader_parameter/has_aura: Float = Float 0.0000
-  shader_parameter/has_crown: Float = Float 1.0000
-  shader_parameter/frame_style: Int = never set, shader default 0
-  shader_parameter/shimmer_strength: Float = Float 0.5000
-resource StyleBoxFlat#63ade980fbd8e64d
-  bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
-  border_width_left = 1
-  border_width_top = 1
-  border_width_right = 1
-  border_width_bottom = 1
-  border_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
-  corner_detail = 4
-  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
-  shadow_size = 10
-  shadow_offset = (0.0000, 3.0000)
-resource ShaderMaterial#a7f9b934af395b95
-  shader = Shader#aea99bc101079f1a
-  render_priority = 0
-  next_pass = null
-  shader_parameter/primary_color: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  shader_parameter/secondary_color: Color = Color rgba(0.5490, 0.4235, 1.0000, 1.0000)
-  shader_parameter/slot_kind: Int = Int 0
-  shader_parameter/style_variant: Int = Int 1
-  shader_parameter/rarity_boost: Float = Float 0.5000
-  shader_parameter/is_locked: Float = Float 0.0000
-  shader_parameter/is_worn: Float = Float 1.0000
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (1265.0000, 578.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  theme_override_constants/margin_left = 24
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_right = 24
-  theme_override_constants/margin_bottom = 12
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~ PanelContainer visible
-  position = (24.0000, 12.0000)
-  size = (1392.0000, 876.0000)
-  minimum_size = (1217.0000, 554.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_styles/panel = StyleBoxFlat#574cad5fc1c58a50
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (1.0000, 1.0000)
-  size = (1390.0000, 874.0000)
-  minimum_size = (1215.0000, 552.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/separation = 0
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
-  position = (0.0000, 2.0000)
-  size = (1390.0000, 872.0000)
-  minimum_size = (1215.0000, 550.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/margin_left = 28
-  theme_override_constants/margin_top = 20
-  theme_override_constants/margin_right = 28
-  theme_override_constants/margin_bottom = 20
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (28.0000, 20.0000)
-  size = (1334.0000, 832.0000)
-  minimum_size = (1159.0000, 510.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/separation = 14
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ HBoxContainer visible
-  position = (0.0000, 121.0000)
-  size = (1334.0000, 711.0000)
-  minimum_size = (1159.0000, 389.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/separation = 16
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
-  transform = [x:(0.9999, 0.0000, -0.0115) y:(0.0000, 1.0000, 0.0000) z:(0.0115, 0.0000, 0.9999) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
-  mesh = QuadMesh#1c05d6c1bb398aa1
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot Node3D visible
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot Node3D visible
-  transform = [x:(1.3500, 0.0000, 0.0000) y:(0.0000, 1.2134, 0.5918) z:(0.0000, -0.5918, 1.2134) o:(0.0000, 1.3120, -0.0200)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin Node3D visible
-  transform = [x:(0.9996, 0.0000, -0.0297) y:(0.0000, 1.0000, 0.0000) z:(0.0297, 0.0000, 0.9996) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[0]~ MeshInstance3D visible
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, -0.0400, 0.0000)]
-  material_override = StandardMaterial3D#068144887c7f5b1c
-  mesh = TorusMesh#870a74d35c5b11dd
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[1]~ MeshInstance3D visible
-  transform = [x:(0.9511, 0.3090, 0.0000) y:(-0.3090, 0.9511, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-0.1007, 0.0100, 0.0339)]
-  material_override = StandardMaterial3D#068144887c7f5b1c
-  mesh = PrismMesh#6039f1bf526b711d
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[2]~ MeshInstance3D visible
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0700, 0.0400)]
-  material_override = StandardMaterial3D#1fcf23c410b237a3
-  mesh = PrismMesh#043fc5e3408b4522
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[3]~ MeshInstance3D visible
-  transform = [x:(0.9511, -0.3090, 0.0000) y:(0.3090, 0.9511, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.1007, 0.0100, 0.0339)]
-  material_override = StandardMaterial3D#068144887c7f5b1c
-  mesh = PrismMesh#6039f1bf526b711d
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
-  position = (8.0000, 8.0000)
-  size = (227.0000, 21.0000)
-  minimum_size = (227.0000, 21.0000)
-  layout_mode = 0
-  offset_left = 8.0000
-  offset_top = 8.0000
-  offset_right = 8.0000
-  offset_bottom = 8.0000
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#43b41aae1461663b
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (225.0000, 19.0000)
-  minimum_size = (225.0000, 19.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 7
-  theme_override_constants/margin_top = 3
-  theme_override_constants/margin_right = 7
-  theme_override_constants/margin_bottom = 3
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
-  position = (7.0000, 3.0000)
-  size = (211.0000, 13.0000)
-  minimum_size = (211.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "PREVIEWING · VOID-GLASS TRI-SPIRE"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[1]~ ColorRect visible
-  position = (0.0000, 0.0000)
-  size = (64.0000, 64.0000)
-  minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#86f686652adb070b
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  mouse_filter = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
-  position = (306.0000, 0.0000)
-  size = (1028.0000, 711.0000)
-  minimum_size = (853.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  horizontal_scroll_mode = 0
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (1022.0000, 1205.0000)
-  minimum_size = (847.0000, 1205.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 16
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (1022.0000, 66.0000)
-  minimum_size = (847.0000, 66.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#96371ef7bbd98a1f
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (1020.0000, 64.0000)
-  minimum_size = (845.0000, 64.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_right = 16
-  theme_override_constants/margin_bottom = 12
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
-  position = (16.0000, 12.0000)
-  size = (988.0000, 40.0000)
-  minimum_size = (813.0000, 40.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 16
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (680.0000, 40.0000)
-  minimum_size = (505.0000, 40.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 4
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (680.0000, 21.0000)
-  minimum_size = (505.0000, 21.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 8
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (0.0000, 25.0000)
-  size = (680.0000, 15.0000)
-  minimum_size = (1.0000, 15.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_fonts/font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/font_size = 12
-  text = "Pure visual trophies earned from Battle Drops & Mastery. Zero combat stats — updates your 3D Commander standee live."
-  autowrap_mode = 3
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
-  position = (696.0000, 4.0000)
-  size = (145.0000, 31.0000)
-  minimum_size = (145.0000, 31.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 1
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (145.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "CROWN"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
-  position = (0.0000, 14.0000)
-  size = (145.0000, 17.0000)
-  minimum_size = (145.0000, 17.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 12
-  text = "Void-Glass Tri-Spire"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (506.0000, 85.0000)
-  minimum_size = (365.0000, 85.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#63ade980fbd8e64d
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 13.0000)
-  size = (38.0000, 38.0000)
-  minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#a7f9b934af395b95
-  custom_minimum_size = (38.0000, 38.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ Button visible
-  position = (392.0000, 16.0000)
-  size = (92.0000, 32.0000)
-  minimum_size = (92.0000, 32.0000)
-  custom_minimum_size = (92.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 10
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = "UNEQUIP"
-== checkpoint 95 at frame 96: the next trophy's button in view
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
-  transform = [x:(0.9999, 0.0000, -0.0154) y:(0.0000, 1.0000, 0.0000) z:(0.0154, 0.0000, 0.9999) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
-  mesh = QuadMesh#1c05d6c1bb398aa1
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin Node3D visible
-  transform = [x:(0.9992, 0.0000, -0.0396) y:(0.0000, 1.0000, 0.0000) z:(0.0396, 0.0000, 0.9992) o:(0.0000, 0.0000, 0.0000)]
--- checkpoint 96 at frame 97: #b0ca127cc55242d8 over 371 blocks
+-- checkpoint 93 at frame 94: #4e5e27bfca219146 over 364 blocks
 event EquipCosmeticRequested(vaelis, Aura, cos_aura_spore_orbit)
-== checkpoint 97 at frame 98: the second trophy worn
+== checkpoint 94 at frame 95: the first trophy worn
 resource StandardMaterial3D#24bc74710699b925
   albedo_color = rgba(0.4314, 1.0000, 0.4784, 1.0000)
   metallic = 0.5500
@@ -41992,7 +41648,22 @@ resource StandardMaterial3D#d4df0fdb243d6884
 resource QuadMesh#45cbc9421da45671
   material = StandardMaterial3D#d4df0fdb243d6884
   size = (0.0850, 0.0850)
-resource ShaderMaterial#1e189e1fd9ece51a
+resource StyleBoxFlat#43b41aae1461663b
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+resource Shader#fef044482a3397bb
+  code = text[3710] #04054545d4a2e3f3
+resource ShaderMaterial#c80cc3f14cee0fae
   shader = Shader#fef044482a3397bb
   render_priority = 0
   next_pass = null
@@ -42000,13 +41671,28 @@ resource ShaderMaterial#1e189e1fd9ece51a
   shader_parameter/frame_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
   shader_parameter/aura_primary: Color = Color rgba(0.4314, 1.0000, 0.4784, 1.0000)
   shader_parameter/aura_secondary: Color = Color rgba(0.8510, 0.3569, 1.0000, 1.0000)
-  shader_parameter/crown_primary: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  shader_parameter/crown_secondary: Color = Color rgba(0.5490, 0.4235, 1.0000, 1.0000)
+  shader_parameter/crown_primary: Color = never set, shader default vec4(0.950, 0.720, 0.220, 1.0)
+  shader_parameter/crown_secondary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
   shader_parameter/has_frame: Float = Float 0.0000
   shader_parameter/has_aura: Float = Float 1.0000
-  shader_parameter/has_crown: Float = Float 1.0000
+  shader_parameter/has_crown: Float = Float 0.0000
   shader_parameter/frame_style: Int = never set, shader default 0
-  shader_parameter/shimmer_strength: Float = Float 0.5000
+  shader_parameter/shimmer_strength: Float = Float 0.0000
+resource StyleBoxFlat#63ade980fbd8e64d
+  bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 10
+  shadow_offset = (0.0000, 3.0000)
 resource ShaderMaterial#03440c0843de677e
   shader = Shader#aea99bc101079f1a
   render_priority = 0
@@ -42018,408 +41704,6 @@ resource ShaderMaterial#03440c0843de677e
   shader_parameter/rarity_boost: Float = Float 0.5000
   shader_parameter/is_locked: Float = Float 0.0000
   shader_parameter/is_worn: Float = Float 1.0000
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (1417.0000, 578.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  theme_override_constants/margin_left = 24
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_right = 24
-  theme_override_constants/margin_bottom = 12
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~ PanelContainer visible
-  position = (24.0000, 12.0000)
-  size = (1392.0000, 876.0000)
-  minimum_size = (1369.0000, 554.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_styles/panel = StyleBoxFlat#574cad5fc1c58a50
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (1.0000, 1.0000)
-  size = (1390.0000, 874.0000)
-  minimum_size = (1367.0000, 552.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/separation = 0
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
-  position = (0.0000, 2.0000)
-  size = (1390.0000, 872.0000)
-  minimum_size = (1367.0000, 550.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/margin_left = 28
-  theme_override_constants/margin_top = 20
-  theme_override_constants/margin_right = 28
-  theme_override_constants/margin_bottom = 20
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (28.0000, 20.0000)
-  size = (1334.0000, 832.0000)
-  minimum_size = (1311.0000, 510.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/separation = 14
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ HBoxContainer visible
-  position = (0.0000, 121.0000)
-  size = (1334.0000, 711.0000)
-  minimum_size = (1311.0000, 389.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/separation = 16
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
-  transform = [x:(0.9997, 0.0000, -0.0230) y:(0.0000, 1.0000, 0.0000) z:(0.0230, 0.0000, 0.9997) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
-  mesh = QuadMesh#1c05d6c1bb398aa1
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot Node3D visible
-  transform = [x:(1.3500, 0.0000, 0.0000) y:(0.0000, 1.2134, 0.5918) z:(0.0000, -0.5918, 1.2134) o:(0.0000, 1.3118, -0.0200)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin Node3D visible
-  transform = [x:(0.9982, 0.0000, -0.0593) y:(0.0000, 1.0000, 0.0000) z:(0.0593, 0.0000, 0.9982) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0099, 0.0000, 0.0742) y:(0.0000, 1.0000, 0.0000) z:(-0.0742, 0.0000, 1.0099) o:(0.0000, 0.1200, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[0]~ MeshInstance3D visible
-  transform = [x:(0.9511, 0.2865, 0.1158) y:(-0.3090, 0.8818, 0.3563) z:(0.0000, -0.3746, 0.9272) o:(0.9000, 0.0600, 0.0000)]
-  material_override = StandardMaterial3D#24bc74710699b925
-  mesh = SphereMesh#690ce3b9335f12fe
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[1]~ MeshInstance3D visible
-  transform = [x:(0.5758, 0.2865, -0.7658) y:(0.1540, 0.8818, 0.4458) z:(0.8030, -0.3746, 0.4636) o:(0.4500, 0.1400, 0.7794)]
-  material_override = StandardMaterial3D#7eb345b30f4dc164
-  mesh = SphereMesh#690ce3b9335f12fe
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[2]~ MeshInstance3D visible
-  transform = [x:(-0.3753, 0.2865, -0.8815) y:(0.4630, 0.8818, 0.0895) z:(0.8030, -0.3746, -0.4636) o:(-0.4500, 0.0600, 0.7794)]
-  material_override = StandardMaterial3D#24bc74710699b925
-  mesh = SphereMesh#690ce3b9335f12fe
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[3]~ MeshInstance3D visible
-  transform = [x:(-0.9511, 0.2865, -0.1158) y:(0.3090, 0.8818, -0.3563) z:(0.0000, -0.3746, -0.9272) o:(-0.9000, 0.1400, 0.0000)]
-  material_override = StandardMaterial3D#7eb345b30f4dc164
-  mesh = SphereMesh#690ce3b9335f12fe
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[4]~ MeshInstance3D visible
-  transform = [x:(-0.5758, 0.2865, 0.7658) y:(-0.1540, 0.8818, -0.4458) z:(-0.8030, -0.3746, -0.4636) o:(-0.4500, 0.0600, -0.7794)]
-  material_override = StandardMaterial3D#24bc74710699b925
-  mesh = SphereMesh#690ce3b9335f12fe
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[5]~ MeshInstance3D visible
-  transform = [x:(0.3753, 0.2865, 0.8815) y:(-0.4630, 0.8818, -0.0895) z:(-0.8030, -0.3746, 0.4636) o:(0.4500, 0.1400, -0.7794)]
-  material_override = StandardMaterial3D#7eb345b30f4dc164
-  mesh = SphereMesh#690ce3b9335f12fe
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[2]CosmeticAuraSigil MeshInstance3D visible
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.0000, -1.0000) z:(0.0000, 1.0000, 0.0000) o:(0.0000, 0.0320, 0.0000)]
-  material_override = ShaderMaterial#0531ab271c469847
-  mesh = QuadMesh#796b64c7e71b4c66
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[3]CosmeticAuraParticles GPUParticles3D (GpuParticles3D) visible
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0500, 0.0000)]
-  amount = 18
-  lifetime = 2.4000
-  preprocess = 1.0000
-  process_material = ParticleProcessMaterial#6704e6b7cd4f0cd5
-  draw_pass_1 = QuadMesh#45cbc9421da45671
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
-  position = (8.0000, 8.0000)
-  size = (259.0000, 21.0000)
-  minimum_size = (259.0000, 21.0000)
-  layout_mode = 0
-  offset_left = 8.0000
-  offset_top = 8.0000
-  offset_right = 8.0000
-  offset_bottom = 8.0000
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#43b41aae1461663b
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (257.0000, 19.0000)
-  minimum_size = (257.0000, 19.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 7
-  theme_override_constants/margin_top = 3
-  theme_override_constants/margin_right = 7
-  theme_override_constants/margin_bottom = 3
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
-  position = (7.0000, 3.0000)
-  size = (243.0000, 13.0000)
-  minimum_size = (243.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "PREVIEWING · BIOLUMINESCENT SPORE WAKE"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[1]~ ColorRect visible
-  position = (0.0000, 0.0000)
-  size = (64.0000, 64.0000)
-  minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#1e189e1fd9ece51a
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  mouse_filter = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
-  position = (306.0000, 0.0000)
-  size = (1028.0000, 711.0000)
-  minimum_size = (1005.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  horizontal_scroll_mode = 0
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (1022.0000, 1223.0000)
-  minimum_size = (999.0000, 1223.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 16
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (1022.0000, 84.0000)
-  minimum_size = (999.0000, 84.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#96371ef7bbd98a1f
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (1020.0000, 82.0000)
-  minimum_size = (997.0000, 82.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_right = 16
-  theme_override_constants/margin_bottom = 12
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
-  position = (16.0000, 12.0000)
-  size = (988.0000, 58.0000)
-  minimum_size = (965.0000, 58.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 16
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (528.0000, 58.0000)
-  minimum_size = (505.0000, 58.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 4
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (528.0000, 21.0000)
-  minimum_size = (505.0000, 21.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 8
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (0.0000, 25.0000)
-  size = (528.0000, 33.0000)
-  minimum_size = (1.0000, 33.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_fonts/font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/font_size = 12
-  text = "Pure visual trophies earned from Battle Drops & Mastery. Zero combat stats — updates your 3D Commander standee live."
-  autowrap_mode = 3
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
-  position = (544.0000, 13.0000)
-  size = (145.0000, 31.0000)
-  minimum_size = (145.0000, 31.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 1
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer visible
-  position = (705.0000, 13.0000)
-  size = (181.0000, 31.0000)
-  minimum_size = (181.0000, 31.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 1
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (181.0000, 13.0000)
-  minimum_size = (25.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "AURA"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Label visible
-  position = (0.0000, 14.0000)
-  size = (181.0000, 17.0000)
-  minimum_size = (181.0000, 17.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 12
-  text = "Bioluminescent Spore Wake"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[3]~ VBoxContainer visible
-  position = (902.0000, 13.0000)
-  size = (32.0000, 31.0000)
-  minimum_size = (32.0000, 31.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 1
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[4]~ VBoxContainer visible
-  position = (950.0000, 13.0000)
-  size = (38.0000, 31.0000)
-  minimum_size = (38.0000, 31.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 1
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 100.0000)
-  size = (1022.0000, 16.0000)
-  minimum_size = (213.0000, 16.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 11
-  text = "CROWN SLOT (1/6 UNLOCKED)"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~ GridContainer visible
-  position = (0.0000, 132.0000)
-  size = (1022.0000, 241.0000)
-  minimum_size = (720.0000, 241.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/h_separation = 10
-  theme_override_constants/v_separation = 10
-  columns = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[3]~ Label visible
-  position = (0.0000, 389.0000)
-  size = (1022.0000, 16.0000)
-  minimum_size = (205.0000, 16.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 11
-  text = "AURA SLOT (1/6 UNLOCKED)"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~ GridContainer visible
-  position = (0.0000, 421.0000)
-  size = (1022.0000, 241.0000)
-  minimum_size = (733.0000, 241.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/h_separation = 10
-  theme_override_constants/v_separation = 10
-  columns = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (506.0000, 85.0000)
-  minimum_size = (420.0000, 85.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#63ade980fbd8e64d
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 13.0000)
-  size = (38.0000, 38.0000)
-  minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#03440c0843de677e
-  custom_minimum_size = (38.0000, 38.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[2]~ Button visible
-  position = (392.0000, 16.0000)
-  size = (92.0000, 32.0000)
-  minimum_size = (92.0000, 32.0000)
-  custom_minimum_size = (92.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 10
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = "UNEQUIP"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[5]~ Label visible
-  position = (0.0000, 678.0000)
-  size = (1022.0000, 16.0000)
-  minimum_size = (213.0000, 16.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 11
-  text = "FRAME SLOT (2/6 UNLOCKED)"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[6]~ GridContainer visible
-  position = (0.0000, 710.0000)
-  size = (1022.0000, 241.0000)
-  minimum_size = (782.0000, 241.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/h_separation = 10
-  theme_override_constants/v_separation = 10
-  columns = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[7]~ Label visible
-  position = (0.0000, 967.0000)
-  size = (1022.0000, 16.0000)
-  minimum_size = (222.0000, 16.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 11
-  text = "MANTLE SLOT (0/6 UNLOCKED)"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~ GridContainer visible
-  position = (0.0000, 999.0000)
-  size = (1022.0000, 224.0000)
-  minimum_size = (665.0000, 224.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/h_separation = 10
-  theme_override_constants/v_separation = 10
-  columns = 2
-== checkpoint 98 at frame 99: the first worn trophy's button in view
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
-  transform = [x:(0.9996, 0.0000, -0.0268) y:(0.0000, 1.0000, 0.0000) z:(0.0268, 0.0000, 0.9996) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
-  mesh = QuadMesh#1c05d6c1bb398aa1
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
-  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot Node3D visible
-  transform = [x:(1.3500, 0.0000, 0.0000) y:(0.0000, 1.2134, 0.5918) z:(0.0000, -0.5918, 1.2134) o:(0.0000, 1.3116, -0.0200)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin Node3D visible
-  transform = [x:(0.9976, 0.0000, -0.0692) y:(0.0000, 1.0000, 0.0000) z:(0.0692, 0.0000, 0.9976) o:(0.0000, 0.0000, 0.0000)]
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0109, 0.0000, 0.0867) y:(0.0000, 1.0000, 0.0000) z:(-0.0867, 0.0000, 1.0109) o:(0.0000, 0.1200, 0.0000)]
--- checkpoint 99 at frame 100: #3851f2556dbf8043 over 371 blocks
-event EquipCosmeticRequested(vaelis, Crown, null)
-== checkpoint 100 at frame 101: the first trophy taken off
-resource ShaderMaterial#ead696430132ceb1
-  shader = Shader#fef044482a3397bb
-  render_priority = 0
-  next_pass = null
-  shader_parameter/frame_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
-  shader_parameter/frame_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
-  shader_parameter/aura_primary: Color = Color rgba(0.4314, 1.0000, 0.4784, 1.0000)
-  shader_parameter/aura_secondary: Color = Color rgba(0.8510, 0.3569, 1.0000, 1.0000)
-  shader_parameter/crown_primary: Color = Color rgba(0.2941, 0.8863, 1.0000, 1.0000)
-  shader_parameter/crown_secondary: Color = Color rgba(0.5490, 0.4235, 1.0000, 1.0000)
-  shader_parameter/has_frame: Float = Float 0.0000
-  shader_parameter/has_aura: Float = Float 1.0000
-  shader_parameter/has_crown: Float = Float 0.0000
-  shader_parameter/frame_style: Int = never set, shader default 0
-  shader_parameter/shimmer_strength: Float = Float 0.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -42475,14 +41759,16 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
-  transform = [x:(0.9994, 0.0000, -0.0345) y:(0.0000, 1.0000, 0.0000) z:(0.0345, 0.0000, 0.9994) o:(0.0000, 0.0000, 0.0000)]
+  transform = [x:(0.9999, 0.0000, -0.0115) y:(0.0000, 1.0000, 0.0000) z:(0.0115, 0.0000, 0.9999) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9258, 0.0000)]
+  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot Node3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0123, 0.0000, 0.1118) y:(0.0000, 1.0000, 0.0000) z:(-0.1118, 0.0000, 1.0123) o:(0.0000, 0.1200, 0.0000)]
+  transform = [x:(1.0057, 0.0000, 0.0369) y:(0.0000, 1.0000, 0.0000) z:(-0.0369, 0.0000, 1.0057) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[0]~ MeshInstance3D visible
   transform = [x:(0.9511, 0.2865, 0.1158) y:(-0.3090, 0.8818, 0.3563) z:(0.0000, -0.3746, 0.9272) o:(0.9000, 0.0600, 0.0000)]
   material_override = StandardMaterial3D#24bc74710699b925
@@ -42527,8 +41813,8 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   draw_pass_1 = QuadMesh#45cbc9421da45671
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
   position = (8.0000, 8.0000)
-  size = (227.0000, 21.0000)
-  minimum_size = (227.0000, 21.0000)
+  size = (259.0000, 21.0000)
+  minimum_size = (259.0000, 21.0000)
   layout_mode = 0
   offset_left = 8.0000
   offset_top = 8.0000
@@ -42538,8 +41824,8 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/panel = StyleBoxFlat#43b41aae1461663b
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
-  size = (225.0000, 19.0000)
-  minimum_size = (225.0000, 19.0000)
+  size = (257.0000, 19.0000)
+  minimum_size = (257.0000, 19.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -42548,18 +41834,18 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/margin_bottom = 3
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 3.0000)
-  size = (211.0000, 13.0000)
-  minimum_size = (211.0000, 13.0000)
+  size = (243.0000, 13.0000)
+  minimum_size = (243.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "PREVIEWING · VOID-GLASS TRI-SPIRE"
+  text = "PREVIEWING · BIOLUMINESCENT SPORE WAKE"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[1]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (64.0000, 64.0000)
   minimum_size = (0.0000, 0.0000)
-  material = ShaderMaterial#ead696430132ceb1
+  material = ShaderMaterial#c80cc3f14cee0fae
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -42632,24 +41918,6 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_constants/separation = 1
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "CROWN"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
-  position = (0.0000, 14.0000)
-  size = (32.0000, 17.0000)
-  minimum_size = (29.0000, 17.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 12
-  text = "NONE"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer visible
   position = (705.0000, 4.0000)
   size = (181.0000, 31.0000)
@@ -42658,10 +41926,767 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_constants/separation = 1
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[3]~ VBoxContainer visible
-  position = (902.0000, 4.0000)
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (181.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "AURA"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (181.0000, 17.0000)
+  minimum_size = (181.0000, 17.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 12
+  text = "Bioluminescent Spore Wake"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (506.0000, 85.0000)
+  minimum_size = (420.0000, 85.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#63ade980fbd8e64d
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 13.0000)
+  size = (38.0000, 38.0000)
+  minimum_size = (38.0000, 38.0000)
+  material = ShaderMaterial#03440c0843de677e
+  custom_minimum_size = (38.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[2]~ Button visible
+  position = (392.0000, 16.0000)
+  size = (92.0000, 32.0000)
+  minimum_size = (92.0000, 32.0000)
+  custom_minimum_size = (92.0000, 32.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 10
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "UNEQUIP"
+-- checkpoint 95 at frame 96: #f3053a11eb772a23 over 364 blocks
+event unhandled input: WheelDown release at (873.0000, 511.5000)
+== checkpoint 96 at frame 97: the next trophy's button in view
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
+  transform = [x:(0.9998, 0.0000, -0.0192) y:(0.0000, 1.0000, 0.0000) z:(0.0192, 0.0000, 0.9998) o:(0.0000, 0.0000, 0.0000)]
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
+  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
+  material_override = ShaderMaterial#a0d8c4fe5b097802
+  mesh = QuadMesh#1c05d6c1bb398aa1
+  surface_material_override/0 = null
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
+  transform = [x:(1.0087, 0.0000, 0.0617) y:(0.0000, 1.0000, 0.0000) z:(-0.0617, 0.0000, 1.0087) o:(0.0000, 0.1200, 0.0000)]
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
+  position = (306.0000, 0.0000)
+  size = (1028.0000, 711.0000)
+  minimum_size = (892.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 88
+  horizontal_scroll_mode = 0
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
+  position = (0.0000, -88.0000)
+  size = (1022.0000, 1205.0000)
+  minimum_size = (886.0000, 1205.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 16
+-- checkpoint 97 at frame 98: #63c1e39db7188f02 over 364 blocks
+event EquipCosmeticRequested(vaelis, Frame, cos_frame_eclipse_silver)
+== checkpoint 98 at frame 99: the second trophy worn
+resource StandardMaterial3D#3ca7e60a79b23c83
+  albedo_color = rgba(0.4716, 0.3951, 0.6500, 1.0000)
+  roughness = 0.3000
+  emission_enabled = true
+  emission = rgba(0.7255, 0.6078, 1.0000, 1.0000)
+  emission_energy_multiplier = 1.8500
+resource ShaderMaterial#1a91b2b9dfc02421
+  shader = Shader#c069e128a38bd520
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#0f09f5d5957d7d09
+  shader_parameter/rim_color: Color = Color rgba(0.7255, 0.6078, 1.0000, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.7255, 0.6078, 1.0000, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.9000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 1.0000
+  shader_parameter/frame_style: Int = Int 4
+  shader_parameter/frame_primary: Color = Color rgba(0.7255, 0.6078, 1.0000, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.9529, 0.9098, 1.0000, 1.0000)
+  shader_parameter/set_resonance: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#093446c3b1b5cbbe
+  shader = Shader#fef044482a3397bb
+  render_priority = 0
+  next_pass = null
+  shader_parameter/frame_primary: Color = Color rgba(0.7255, 0.6078, 1.0000, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.9529, 0.9098, 1.0000, 1.0000)
+  shader_parameter/aura_primary: Color = Color rgba(0.4314, 1.0000, 0.4784, 1.0000)
+  shader_parameter/aura_secondary: Color = Color rgba(0.8510, 0.3569, 1.0000, 1.0000)
+  shader_parameter/crown_primary: Color = never set, shader default vec4(0.950, 0.720, 0.220, 1.0)
+  shader_parameter/crown_secondary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/has_frame: Float = Float 1.0000
+  shader_parameter/has_aura: Float = Float 1.0000
+  shader_parameter/has_crown: Float = Float 0.0000
+  shader_parameter/frame_style: Int = Int 3
+  shader_parameter/shimmer_strength: Float = Float 0.5000
+resource StyleBoxFlat#0268fe2b8e8fb33c
+  content_margin_left = 1.0000
+  content_margin_top = 1.0000
+  content_margin_right = 1.0000
+  content_margin_bottom = 1.0000
+  bg_color = rgba(0.0680, 0.0800, 0.1040, 0.9800)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.8051, 0.7135, 1.0000, 1.0000)
+  corner_radius_top_left = 4
+  corner_radius_top_right = 4
+  corner_radius_bottom_right = 4
+  corner_radius_bottom_left = 4
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 10
+  shadow_offset = (0.0000, 3.0000)
+resource ShaderMaterial#764010b77f498807
+  shader = Shader#034ec07f8c19c6d1
+  render_priority = 0
+  next_pass = null
+  shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
+  shader_parameter/accent_color: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/desaturate: Float = Float 0.0000
+  shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = Color rgba(0.7255, 0.6078, 1.0000, 1.0000)
+  shader_parameter/foil_secondary: Color = Color rgba(0.9529, 0.9098, 1.0000, 1.0000)
+  shader_parameter/foil_strength: Float = Float 0.6800
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
+resource ShaderMaterial#ffa3460e9b227853
+  shader = Shader#aea99bc101079f1a
+  render_priority = 0
+  next_pass = null
+  shader_parameter/primary_color: Color = Color rgba(0.7255, 0.6078, 1.0000, 1.0000)
+  shader_parameter/secondary_color: Color = Color rgba(0.9529, 0.9098, 1.0000, 1.0000)
+  shader_parameter/slot_kind: Int = Int 2
+  shader_parameter/style_variant: Int = Int 3
+  shader_parameter/rarity_boost: Float = Float 0.5000
+  shader_parameter/is_locked: Float = Float 0.0000
+  shader_parameter/is_worn: Float = Float 1.0000
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (1438.0000, 578.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  theme_override_constants/margin_left = 24
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 24
+  theme_override_constants/margin_bottom = 12
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~ PanelContainer visible
+  position = (24.0000, 12.0000)
+  size = (1392.0000, 876.0000)
+  minimum_size = (1390.0000, 554.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_styles/panel = StyleBoxFlat#574cad5fc1c58a50
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (1390.0000, 874.0000)
+  minimum_size = (1388.0000, 552.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (1390.0000, 872.0000)
+  minimum_size = (1388.0000, 550.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 28
+  theme_override_constants/margin_top = 20
+  theme_override_constants/margin_right = 28
+  theme_override_constants/margin_bottom = 20
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (28.0000, 20.0000)
+  size = (1334.0000, 832.0000)
+  minimum_size = (1332.0000, 510.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 14
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ HBoxContainer visible
+  position = (0.0000, 121.0000)
+  size = (1334.0000, 711.0000)
+  minimum_size = (1332.0000, 389.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 16
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
+  transform = [x:(0.9996, 0.0000, -0.0268) y:(0.0000, 1.0000, 0.0000) z:(0.0268, 0.0000, 0.9996) o:(0.0000, 0.0000, 0.0000)]
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[1]PedestalRim MeshInstance3D visible
+  transform = [x:(1.0219, 0.0000, -0.5900) y:(0.0000, 1.0000, 0.0000) z:(0.5900, 0.0000, 1.0219) o:(0.0000, 0.0200, 0.0000)]
+  material_override = StandardMaterial3D#3ca7e60a79b23c83
+  mesh = CylinderMesh#33339ca069ab1c0e
+  surface_material_override/0 = null
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
+  transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
+  mesh = QuadMesh#1c05d6c1bb398aa1
+  surface_material_override/0 = null
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[5]HeroAuraLight OmniLight3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
+  light_color = rgba(0.8051, 0.7135, 1.0000, 1.0000)
+  light_energy = 0.8500
+  omni_range = 3.2000
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
+  transform = [x:(1.0109, 0.0000, 0.0867) y:(0.0000, 1.0000, 0.0000) z:(-0.0867, 0.0000, 1.0109) o:(0.0000, 0.1200, 0.0000)]
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
+  position = (8.0000, 8.0000)
+  size = (246.0000, 21.0000)
+  minimum_size = (246.0000, 21.0000)
+  layout_mode = 0
+  offset_left = 8.0000
+  offset_top = 8.0000
+  offset_right = 8.0000
+  offset_bottom = 8.0000
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#43b41aae1461663b
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (244.0000, 19.0000)
+  minimum_size = (244.0000, 19.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 7
+  theme_override_constants/margin_top = 3
+  theme_override_constants/margin_right = 7
+  theme_override_constants/margin_bottom = 3
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
+  position = (7.0000, 3.0000)
+  size = (230.0000, 13.0000)
+  minimum_size = (230.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "PREVIEWING · MOON-SILVER INLAY FRAME"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[1]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (64.0000, 64.0000)
+  minimum_size = (0.0000, 0.0000)
+  material = ShaderMaterial#093446c3b1b5cbbe
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[1]~ PanelContainer visible
+  position = (74.0000, 0.0000)
+  size = (194.0000, 64.0000)
+  minimum_size = (180.0000, 64.0000)
+  clip_children = 2
+  custom_minimum_size = (180.0000, 64.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#0268fe2b8e8fb33c
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[1]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (192.0000, 2.0000)
+  minimum_size = (0.0000, 2.0000)
+  custom_minimum_size = (0.0000, 2.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  mouse_filter = 2
+  color = rgba(0.8051, 0.7135, 1.0000, 1.0000)
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[1]~ TextureRect visible
+  position = (0.0000, 14.0000)
+  size = (180.0000, 38.0000)
+  minimum_size = (0.0000, 38.0000)
+  material = ShaderMaterial#764010b77f498807
+  custom_minimum_size = (0.0000, 38.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  texture = ImageTexture#a330852cfd0ec762
+  expand_mode = 1
+  stretch_mode = 6
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
+  position = (306.0000, 0.0000)
+  size = (1028.0000, 711.0000)
+  minimum_size = (1026.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 88
+  horizontal_scroll_mode = 0
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
+  position = (0.0000, -88.0000)
+  size = (1022.0000, 1223.0000)
+  minimum_size = (1020.0000, 1223.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 16
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (1022.0000, 84.0000)
+  minimum_size = (1020.0000, 84.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#96371ef7bbd98a1f
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (1020.0000, 82.0000)
+  minimum_size = (1018.0000, 82.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 16
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 16
+  theme_override_constants/margin_bottom = 12
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (16.0000, 12.0000)
+  size = (988.0000, 58.0000)
+  minimum_size = (986.0000, 58.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (507.0000, 58.0000)
+  minimum_size = (505.0000, 58.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 4
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (507.0000, 21.0000)
+  minimum_size = (505.0000, 21.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 8
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 25.0000)
+  size = (507.0000, 33.0000)
+  minimum_size = (1.0000, 33.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 12
+  text = "Pure visual trophies earned from Battle Drops & Mastery. Zero combat stats — updates your 3D Commander standee live."
+  autowrap_mode = 3
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (523.0000, 13.0000)
   size = (32.0000, 31.0000)
   minimum_size = (32.0000, 31.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer visible
+  position = (571.0000, 13.0000)
+  size = (181.0000, 31.0000)
+  minimum_size = (181.0000, 31.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[3]~ VBoxContainer visible
+  position = (768.0000, 13.0000)
+  size = (166.0000, 31.0000)
+  minimum_size = (166.0000, 31.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[3]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (166.0000, 13.0000)
+  minimum_size = (32.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "FRAME"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[3]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (166.0000, 17.0000)
+  minimum_size = (166.0000, 17.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 12
+  text = "Moon-Silver Inlay Frame"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[4]~ VBoxContainer visible
+  position = (950.0000, 13.0000)
+  size = (38.0000, 31.0000)
+  minimum_size = (38.0000, 31.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 100.0000)
+  size = (1022.0000, 16.0000)
+  minimum_size = (213.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 11
+  text = "CROWN SLOT (0/6 UNLOCKED)"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~ GridContainer visible
+  position = (0.0000, 132.0000)
+  size = (1022.0000, 224.0000)
+  minimum_size = (685.0000, 224.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 10
+  theme_override_constants/v_separation = 10
+  columns = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[3]~ Label visible
+  position = (0.0000, 372.0000)
+  size = (1022.0000, 16.0000)
+  minimum_size = (205.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 11
+  text = "AURA SLOT (1/6 UNLOCKED)"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~ GridContainer visible
+  position = (0.0000, 404.0000)
+  size = (1022.0000, 241.0000)
+  minimum_size = (733.0000, 241.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 10
+  theme_override_constants/v_separation = 10
+  columns = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[5]~ Label visible
+  position = (0.0000, 661.0000)
+  size = (1022.0000, 16.0000)
+  minimum_size = (213.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 11
+  text = "FRAME SLOT (2/6 UNLOCKED)"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[6]~ GridContainer visible
+  position = (0.0000, 693.0000)
+  size = (1022.0000, 241.0000)
+  minimum_size = (782.0000, 241.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 10
+  theme_override_constants/v_separation = 10
+  columns = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[6]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (506.0000, 85.0000)
+  minimum_size = (394.0000, 68.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#63ade980fbd8e64d
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 13.0000)
+  size = (38.0000, 38.0000)
+  minimum_size = (38.0000, 38.0000)
+  material = ShaderMaterial#ffa3460e9b227853
+  custom_minimum_size = (38.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[2]~ Button visible
+  position = (392.0000, 16.0000)
+  size = (92.0000, 32.0000)
+  minimum_size = (92.0000, 32.0000)
+  custom_minimum_size = (92.0000, 32.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 10
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "UNEQUIP"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[7]~ Label visible
+  position = (0.0000, 950.0000)
+  size = (1022.0000, 16.0000)
+  minimum_size = (222.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 11
+  text = "MANTLE SLOT (1/6 UNLOCKED)"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~ GridContainer visible
+  position = (0.0000, 982.0000)
+  size = (1022.0000, 241.0000)
+  minimum_size = (757.0000, 241.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 10
+  theme_override_constants/v_separation = 10
+  columns = 2
+== checkpoint 99 at frame 100: the first worn trophy's button in view
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
+  transform = [x:(0.9995, 0.0000, -0.0307) y:(0.0000, 1.0000, 0.0000) z:(0.0307, 0.0000, 0.9995) o:(0.0000, 0.0000, 0.0000)]
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
+  transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
+  mesh = QuadMesh#1c05d6c1bb398aa1
+  surface_material_override/0 = null
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
+  transform = [x:(1.0117, 0.0000, 0.0992) y:(0.0000, 1.0000, 0.0000) z:(-0.0992, 0.0000, 1.0117) o:(0.0000, 0.1200, 0.0000)]
+-- checkpoint 100 at frame 101: #e13681956d01775a over 364 blocks
+event EquipCosmeticRequested(vaelis, Aura, null)
+== checkpoint 101 at frame 102: the first trophy taken off
+resource ShaderMaterial#2482534e9dfce9eb
+  shader = Shader#fef044482a3397bb
+  render_priority = 0
+  next_pass = null
+  shader_parameter/frame_primary: Color = Color rgba(0.7255, 0.6078, 1.0000, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.9529, 0.9098, 1.0000, 1.0000)
+  shader_parameter/aura_primary: Color = Color rgba(0.4314, 1.0000, 0.4784, 1.0000)
+  shader_parameter/aura_secondary: Color = Color rgba(0.8510, 0.3569, 1.0000, 1.0000)
+  shader_parameter/crown_primary: Color = never set, shader default vec4(0.950, 0.720, 0.220, 1.0)
+  shader_parameter/crown_secondary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/has_frame: Float = Float 1.0000
+  shader_parameter/has_aura: Float = Float 0.0000
+  shader_parameter/has_crown: Float = Float 0.0000
+  shader_parameter/frame_style: Int = Int 3
+  shader_parameter/shimmer_strength: Float = Float 0.5000
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (1286.0000, 578.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  theme_override_constants/margin_left = 24
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 24
+  theme_override_constants/margin_bottom = 12
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~ PanelContainer visible
+  position = (24.0000, 12.0000)
+  size = (1392.0000, 876.0000)
+  minimum_size = (1238.0000, 554.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_styles/panel = StyleBoxFlat#574cad5fc1c58a50
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (1390.0000, 874.0000)
+  minimum_size = (1236.0000, 552.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (1390.0000, 872.0000)
+  minimum_size = (1236.0000, 550.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 28
+  theme_override_constants/margin_top = 20
+  theme_override_constants/margin_right = 28
+  theme_override_constants/margin_bottom = 20
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (28.0000, 20.0000)
+  size = (1334.0000, 832.0000)
+  minimum_size = (1180.0000, 510.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 14
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ HBoxContainer visible
+  position = (0.0000, 121.0000)
+  size = (1334.0000, 711.0000)
+  minimum_size = (1180.0000, 389.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 16
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
+  transform = [x:(0.9993, 0.0000, -0.0383) y:(0.0000, 1.0000, 0.0000) z:(0.0383, 0.0000, 0.9993) o:(0.0000, 0.0000, 0.0000)]
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
+  transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9256, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
+  mesh = QuadMesh#1c05d6c1bb398aa1
+  surface_material_override/0 = null
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
+  position = (8.0000, 8.0000)
+  size = (259.0000, 21.0000)
+  minimum_size = (259.0000, 21.0000)
+  layout_mode = 0
+  offset_left = 8.0000
+  offset_top = 8.0000
+  offset_right = 8.0000
+  offset_bottom = 8.0000
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#43b41aae1461663b
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (257.0000, 19.0000)
+  minimum_size = (257.0000, 19.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 7
+  theme_override_constants/margin_top = 3
+  theme_override_constants/margin_right = 7
+  theme_override_constants/margin_bottom = 3
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
+  position = (7.0000, 3.0000)
+  size = (243.0000, 13.0000)
+  minimum_size = (243.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "PREVIEWING · BIOLUMINESCENT SPORE WAKE"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[1]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (64.0000, 64.0000)
+  minimum_size = (0.0000, 0.0000)
+  material = ShaderMaterial#2482534e9dfce9eb
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
+  position = (306.0000, 0.0000)
+  size = (1028.0000, 711.0000)
+  minimum_size = (874.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 88
+  horizontal_scroll_mode = 0
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
+  position = (0.0000, -88.0000)
+  size = (1022.0000, 1205.0000)
+  minimum_size = (868.0000, 1205.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 16
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (1022.0000, 66.0000)
+  minimum_size = (868.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#96371ef7bbd98a1f
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (1020.0000, 64.0000)
+  minimum_size = (866.0000, 64.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 16
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 16
+  theme_override_constants/margin_bottom = 12
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (16.0000, 12.0000)
+  size = (988.0000, 40.0000)
+  minimum_size = (834.0000, 40.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (659.0000, 40.0000)
+  minimum_size = (505.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 4
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (659.0000, 21.0000)
+  minimum_size = (505.0000, 21.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 8
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 25.0000)
+  size = (659.0000, 15.0000)
+  minimum_size = (1.0000, 15.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 12
+  text = "Pure visual trophies earned from Battle Drops & Mastery. Zero combat stats — updates your 3D Commander standee live."
+  autowrap_mode = 3
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (675.0000, 4.0000)
+  size = (32.0000, 31.0000)
+  minimum_size = (32.0000, 31.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer visible
+  position = (723.0000, 4.0000)
+  size = (29.0000, 31.0000)
+  minimum_size = (29.0000, 31.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (29.0000, 13.0000)
+  minimum_size = (25.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "AURA"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (29.0000, 17.0000)
+  minimum_size = (29.0000, 17.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 12
+  text = "NONE"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[0]~/[0]~/[3]~ VBoxContainer visible
+  position = (768.0000, 4.0000)
+  size = (166.0000, 31.0000)
+  minimum_size = (166.0000, 31.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
@@ -42682,33 +42707,51 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 11
-  text = "CROWN SLOT (1/6 UNLOCKED)"
+  text = "CROWN SLOT (0/6 UNLOCKED)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~ GridContainer visible
   position = (0.0000, 114.0000)
-  size = (1022.0000, 241.0000)
-  minimum_size = (720.0000, 241.0000)
+  size = (1022.0000, 224.0000)
+  minimum_size = (685.0000, 224.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 10
   theme_override_constants/v_separation = 10
   columns = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (506.0000, 85.0000)
-  minimum_size = (365.0000, 85.0000)
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[3]~ Label visible
+  position = (0.0000, 354.0000)
+  size = (1022.0000, 16.0000)
+  minimum_size = (205.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 11
+  text = "AURA SLOT (1/6 UNLOCKED)"
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~ GridContainer visible
+  position = (0.0000, 386.0000)
+  size = (1022.0000, 241.0000)
+  minimum_size = (733.0000, 241.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_styles/panel = StyleBoxFlat#3dcd9310b262da34
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  theme_override_constants/h_separation = 10
+  theme_override_constants/v_separation = 10
+  columns = 2
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (506.0000, 85.0000)
+  minimum_size = (420.0000, 85.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#153ee719d78d0c97
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 13.0000)
   size = (38.0000, 38.0000)
   minimum_size = (38.0000, 38.0000)
-  material = ShaderMaterial#ae52f937cfed963a
+  material = ShaderMaterial#41c0478792655f77
   custom_minimum_size = (38.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ Button visible
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[2]~ Button visible
   position = (392.0000, 16.0000)
   size = (92.0000, 32.0000)
   minimum_size = (92.0000, 32.0000)
@@ -42728,26 +42771,8 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[3]~ Label visible
-  position = (0.0000, 371.0000)
-  size = (1022.0000, 16.0000)
-  minimum_size = (205.0000, 16.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 11
-  text = "AURA SLOT (1/6 UNLOCKED)"
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~ GridContainer visible
-  position = (0.0000, 403.0000)
-  size = (1022.0000, 241.0000)
-  minimum_size = (733.0000, 241.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/h_separation = 10
-  theme_override_constants/v_separation = 10
-  columns = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[5]~ Label visible
-  position = (0.0000, 660.0000)
+  position = (0.0000, 643.0000)
   size = (1022.0000, 16.0000)
   minimum_size = (213.0000, 16.0000)
   layout_mode = 2
@@ -42756,7 +42781,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_font_sizes/font_size = 11
   text = "FRAME SLOT (2/6 UNLOCKED)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[6]~ GridContainer visible
-  position = (0.0000, 692.0000)
+  position = (0.0000, 675.0000)
   size = (1022.0000, 241.0000)
   minimum_size = (782.0000, 241.0000)
   layout_mode = 2
@@ -42765,41 +42790,34 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/v_separation = 10
   columns = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[7]~ Label visible
-  position = (0.0000, 949.0000)
+  position = (0.0000, 932.0000)
   size = (1022.0000, 16.0000)
   minimum_size = (222.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 11
-  text = "MANTLE SLOT (0/6 UNLOCKED)"
+  text = "MANTLE SLOT (1/6 UNLOCKED)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~ GridContainer visible
-  position = (0.0000, 981.0000)
-  size = (1022.0000, 224.0000)
-  minimum_size = (665.0000, 224.0000)
+  position = (0.0000, 964.0000)
+  size = (1022.0000, 241.0000)
+  minimum_size = (757.0000, 241.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 10
   theme_override_constants/v_separation = 10
   columns = 2
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[0]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[1]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[2]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount/[0]CosmeticCrownPivot/[0]CosmeticCrownSpin/[3]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[0]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[1]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[2]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[3]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[4]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraPivot/[5]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[2]CosmeticAuraSigil
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[3]CosmeticAuraParticles
--- checkpoint 101 at frame 102: #df669c121a2bceca over 364 blocks
-== checkpoint 102 at frame 103: the relics tab: the commander's relic and the elite's
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[0]~
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[1]~
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[2]~
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[3]~
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[4]~
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[5]~
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraSigil
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[2]CosmeticAuraParticles
+-- checkpoint 102 at frame 103: #27d459615b7fee0f over 355 blocks
+== checkpoint 103 at frame 104: the relics tab: the commander's relic and the elite's
 resource Shader#56964ebf58a895dd
   code = text[2938] #0c4903c4ed77023d
 resource ShaderMaterial#dc3ad6a8c55e718f
@@ -42948,14 +42966,12 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size = (268, 554)
   render_target_update_mode = 0
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
-  transform = [x:(0.9993, 0.0000, -0.0383) y:(0.0000, 1.0000, 0.0000) z:(0.0383, 0.0000, 0.9993) o:(0.0000, 0.0000, 0.0000)]
+  transform = [x:(0.9991, 0.0000, -0.0421) y:(0.0000, 1.0000, 0.0000) z:(0.0421, 0.0000, 0.9991) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9146, -0.4461) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9255, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9883, 0.0000, 0.0000) y:(0.0000, 0.9145, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9253, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0129, 0.0000, 0.1370) y:(0.0000, 1.0000, 0.0000) z:(-0.1370, 0.0000, 1.0129) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 711.0000)
@@ -43240,7 +43256,6 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[1]~/[2]~
-gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[0]~
@@ -43412,6 +43427,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~/[2]~
+gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[1]~/[0]~/[0]~
@@ -43457,26 +43473,10 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[5]~/[0]~/[0]~/[1]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[5]~/[0]~/[0]~/[1]~/[2]~
--- checkpoint 103 at frame 104: #b2f005b13d414e2c over 140 blocks
+-- checkpoint 104 at frame 105: #30398435539ddcfa over 131 blocks
 event CloseRequested()
-== checkpoint 104 at frame 105: closed by its button
+== checkpoint 105 at frame 106: closed by its button
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  z_index = 200
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9885, 0.0000, 0.0000) y:(0.0000, 0.9144, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9251, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
-  mesh = QuadMesh#1c05d6c1bb398aa1
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0127, 0.0000, 0.1622) y:(0.0000, 1.0000, 0.0000) z:(-0.1622, 0.0000, 1.0127) o:(0.0000, 0.1200, 0.0000)]
-== checkpoint 105 at frame 106: opened again, still on the relics tab
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
@@ -43486,15 +43486,27 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9886, 0.0000, 0.0000) y:(0.0000, 0.9142, -0.4459) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9248, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0122, 0.0000, 0.1748) y:(0.0000, 1.0000, 0.0000) z:(-0.1748, 0.0000, 1.0122) o:(0.0000, 0.1200, 0.0000)]
+== checkpoint 106 at frame 107: opened again, still on the relics tab
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  z_index = 200
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
+  transform = [x:(0.9887, 0.0000, 0.0000) y:(0.0000, 0.9140, -0.4458) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9246, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
+  mesh = QuadMesh#1c05d6c1bb398aa1
+  surface_material_override/0 = null
 event CloseRequested()
--- checkpoint 106 at frame 107: #db174257c2b1f30d over 140 blocks
+-- checkpoint 107 at frame 108: #abea11ab9d811515 over 131 blocks
 event unhandled input: "Escape"
-== checkpoint 107 at frame 108: closed by Escape, which the drawer handles
+== checkpoint 108 at frame 109: closed by Escape, which the drawer handles
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -43504,13 +43516,11 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9889, 0.0000, 0.0000) y:(0.0000, 0.9138, -0.4457) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9243, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9891, 0.0000, 0.0000) y:(0.0000, 0.9135, -0.4456) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9240, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0105, 0.0000, 0.2001) y:(0.0000, 1.0000, 0.0000) z:(-0.2001, 0.0000, 1.0105) o:(0.0000, 0.1200, 0.0000)]
-== checkpoint 108 at frame 109: made: an empty deck, on the relics tab
+== checkpoint 109 at frame 110: made: an empty deck, on the relics tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -43654,14 +43664,12 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   size_flags_horizontal = 3
   mouse_filter = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9891, 0.0000, 0.0000) y:(0.0000, 0.9135, -0.4456) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9240, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9892, 0.0000, 0.0000) y:(0.0000, 0.9133, -0.4454) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9236, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0093, 0.0000, 0.2127) y:(0.0000, 1.0000, 0.0000) z:(-0.2127, 0.0000, 1.0093) o:(0.0000, 0.1200, 0.0000)]
--- checkpoint 109 at frame 110: #d9367d0eb14c2b10 over 140 blocks
-== checkpoint 110 at frame 111: made: the empty deck's tab, where no card matches
+-- checkpoint 110 at frame 111: #ea0f50d4ffa93bf8 over 131 blocks
+== checkpoint 111 at frame 112: made: the empty deck's tab, where no card matches
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -43857,12 +43865,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9894, 0.0000, 0.0000) y:(0.0000, 0.9130, -0.4453) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9233, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9897, 0.0000, 0.0000) y:(0.0000, 0.9127, -0.4452) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9229, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0062, 0.0000, 0.2379) y:(0.0000, 1.0000, 0.0000) z:(-0.2379, 0.0000, 1.0062) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 711.0000)
@@ -43927,8 +43933,8 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~
--- checkpoint 111 at frame 112: #8dffe0a01ed6da73 over 125 blocks
-== checkpoint 112 at frame 113: made: the armory without a deployable
+-- checkpoint 112 at frame 113: #906f7dacd90d9445 over 116 blocks
+== checkpoint 113 at frame 114: made: the armory without a deployable
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -44039,12 +44045,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9899, 0.0000, 0.0000) y:(0.0000, 0.9124, -0.4450) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9225, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9901, 0.0000, 0.0000) y:(0.0000, 0.9121, -0.4449) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9221, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(1.0021, 0.0000, 0.2629) y:(0.0000, 1.0000, 0.0000) z:(-0.2629, 0.0000, 1.0021) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 711.0000)
@@ -44339,7 +44343,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[4]~
-== checkpoint 113 at frame 114: made: no relic, on the armory tab
+== checkpoint 114 at frame 115: made: no relic, on the armory tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (25.0000, 18.0000)
@@ -44484,12 +44488,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   size_flags_horizontal = 3
   mouse_filter = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9901, 0.0000, 0.0000) y:(0.0000, 0.9121, -0.4449) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9221, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9904, 0.0000, 0.0000) y:(0.0000, 0.9117, -0.4447) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9216, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9997, 0.0000, 0.2754) y:(0.0000, 1.0000, 0.0000) z:(-0.2754, 0.0000, 0.9997) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 636.0000)
@@ -45218,8 +45220,8 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "OPEN SLOTS"
--- checkpoint 114 at frame 115: #a257373c17157555 over 229 blocks
-== checkpoint 115 at frame 116: made: the empty relics tab
+-- checkpoint 115 at frame 116: #e8ff1c5d71614954 over 220 blocks
+== checkpoint 116 at frame 117: made: the empty relics tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -45309,12 +45311,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9907, 0.0000, 0.0000) y:(0.0000, 0.9114, -0.4445) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9212, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9909, 0.0000, 0.0000) y:(0.0000, 0.9110, -0.4443) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9207, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9940, 0.0000, 0.3001) y:(0.0000, 1.0000, 0.0000) z:(-0.3001, 0.0000, 0.9940) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 711.0000)
@@ -45468,7 +45468,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~/[0]~
-== checkpoint 116 at frame 117: made: the deck's second card enchanted, on the relics tab
+== checkpoint 117 at frame 118: made: the deck's second card enchanted, on the relics tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (38.0000, 18.0000)
@@ -45504,12 +45504,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9909, 0.0000, 0.0000) y:(0.0000, 0.9110, -0.4443) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9207, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9912, 0.0000, 0.0000) y:(0.0000, 0.9106, -0.4441) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9202, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9908, 0.0000, 0.3124) y:(0.0000, 1.0000, 0.0000) z:(-0.3124, 0.0000, 0.9908) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 711.0000)
@@ -45770,8 +45768,8 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 117 at frame 118: #57a49fd545a12056 over 140 blocks
-== checkpoint 118 at frame 119: made: the enchanted card's tile on the deck tab
+-- checkpoint 118 at frame 119: #50d34840be9ea363 over 131 blocks
+== checkpoint 119 at frame 120: made: the enchanted card's tile on the deck tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -45967,12 +45965,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9915, 0.0000, 0.0000) y:(0.0000, 0.9102, -0.4439) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9196, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9919, 0.0000, 0.0000) y:(0.0000, 0.9098, -0.4437) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9191, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9836, 0.0000, 0.3368) y:(0.0000, 1.0000, 0.0000) z:(-0.3368, 0.0000, 0.9836) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 711.0000)
@@ -48377,7 +48373,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "NO GEAR MOUNTED"
-== checkpoint 119 at frame 120: made: the stash holding its module twice
+== checkpoint 120 at frame 121: made: the stash holding its module twice
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (32.0000, 18.0000)
@@ -48405,12 +48401,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   text = "CYBERNETIC ARMORY (2)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9919, 0.0000, 0.0000) y:(0.0000, 0.9098, -0.4437) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9191, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9922, 0.0000, 0.0000) y:(0.0000, 0.9093, -0.4435) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9185, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9796, 0.0000, 0.3488) y:(0.0000, 1.0000, 0.0000) z:(-0.3488, 0.0000, 0.9796) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1328.0000, 738.0000)
@@ -48897,8 +48891,8 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[7]~
--- checkpoint 120 at frame 121: #bddd4cdebc8678f8 over 362 blocks
-== checkpoint 121 at frame 122: made: both copies on the armory tab
+-- checkpoint 121 at frame 122: #778343f6118657ef over 353 blocks
+== checkpoint 122 at frame 123: made: both copies on the armory tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -49009,12 +49003,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9925, 0.0000, 0.0000) y:(0.0000, 0.9089, -0.4433) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9180, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9929, 0.0000, 0.0000) y:(0.0000, 0.9084, -0.4431) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9174, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9709, 0.0000, 0.3727) y:(0.0000, 1.0000, 0.0000) z:(-0.3727, 0.0000, 0.9709) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 711.0000)
@@ -50389,8 +50381,8 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 122 at frame 123: #c488948d9d4767f2 over 240 blocks
-== checkpoint 123 at frame 124: made: the second copy armed
+-- checkpoint 123 at frame 124: #30609feab4631006 over 231 blocks
+== checkpoint 124 at frame 125: made: the second copy armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -50537,12 +50529,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9932, 0.0000, 0.0000) y:(0.0000, 0.9079, -0.4428) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9168, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9936, 0.0000, 0.0000) y:(0.0000, 0.9074, -0.4426) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9162, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9612, 0.0000, 0.3962) y:(0.0000, 1.0000, 0.0000) z:(-0.3962, 0.0000, 0.9612) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 651.0000)
@@ -51707,7 +51697,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
-== checkpoint 124 at frame 125: made: the first copy gone from the stash: the armed module is found at its new place
+== checkpoint 125 at frame 126: made: the first copy gone from the stash: the armed module is found at its new place
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (32.0000, 18.0000)
@@ -51735,12 +51725,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   text = "CYBERNETIC ARMORY (1)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9936, 0.0000, 0.0000) y:(0.0000, 0.9074, -0.4426) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9162, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9940, 0.0000, 0.0000) y:(0.0000, 0.9069, -0.4423) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9156, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9560, 0.0000, 0.4078) y:(0.0000, 1.0000, 0.0000) z:(-0.4078, 0.0000, 0.9560) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (932.0000, 16.0000)
@@ -51903,17 +51891,15 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[4]~
-== checkpoint 125 at frame 126: opened on the run again, still armed
+== checkpoint 126 at frame 127: opened on the run again, still armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9940, 0.0000, 0.0000) y:(0.0000, 0.9069, -0.4423) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9156, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9944, 0.0000, 0.0000) y:(0.0000, 0.9064, -0.4421) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9149, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9505, 0.0000, 0.4192) y:(0.0000, 1.0000, 0.0000) z:(-0.4192, 0.0000, 0.9505) o:(0.0000, 0.1200, 0.0000)]
--- checkpoint 126 at frame 127: #3af005614d989c8f over 234 blocks
+-- checkpoint 127 at frame 128: #ba9f9e17207b3b06 over 225 blocks
 event CloseRequested()
-== checkpoint 127 at frame 128: closed by its button
+== checkpoint 128 at frame 129: closed by its button
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -51923,21 +51909,17 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9948, 0.0000, 0.0000) y:(0.0000, 0.9059, -0.4418) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9143, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
-  mesh = QuadMesh#1c05d6c1bb398aa1
-  surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9388, 0.0000, 0.4418) y:(0.0000, 1.0000, 0.0000) z:(-0.4418, 0.0000, 0.9388) o:(0.0000, 0.1200, 0.0000)]
-== checkpoint 128 at frame 129: the run in its boss battle, the drawer closed
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9952, 0.0000, 0.0000) y:(0.0000, 0.9053, -0.4416) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9136, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9327, 0.0000, 0.4529) y:(0.0000, 1.0000, 0.0000) z:(-0.4529, 0.0000, 0.9327) o:(0.0000, 0.1200, 0.0000)]
-== checkpoint 129 at frame 130: opened in battle: the battle note shows
+== checkpoint 129 at frame 130: the run in its boss battle, the drawer closed
+node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
+  transform = [x:(0.9956, 0.0000, 0.0000) y:(0.0000, 0.9048, -0.4413) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9130, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
+  mesh = QuadMesh#1c05d6c1bb398aa1
+  surface_material_override/0 = null
+== checkpoint 130 at frame 131: opened in battle: the battle note shows
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -52057,12 +52039,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9956, 0.0000, 0.0000) y:(0.0000, 0.9048, -0.4413) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9130, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9960, 0.0000, 0.0000) y:(0.0000, 0.9042, -0.4410) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9123, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9263, 0.0000, 0.4638) y:(0.0000, 1.0000, 0.0000) z:(-0.4638, 0.0000, 0.9263) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 640.0000)
@@ -52071,9 +52051,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
--- checkpoint 130 at frame 131: #877708c165817ed2 over 234 blocks
+-- checkpoint 131 at frame 132: #e18c00d12828ca74 over 225 blocks
 event EquipItemOnCommanderRequested(item_bulwark_exoskeleton)
-== checkpoint 131 at frame 132: the armed module mounted on the commander in battle
+== checkpoint 132 at frame 133: the armed module mounted on the commander in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -52186,12 +52166,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_vertical = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9964, 0.0000, 0.0000) y:(0.0000, 0.9037, -0.4407) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9117, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9968, 0.0000, 0.0000) y:(0.0000, 0.9031, -0.4405) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9110, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.9128, 0.0000, 0.4854) y:(0.0000, 1.0000, 0.0000) z:(-0.4854, 0.0000, 0.9128) o:(0.0000, 0.1200, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1334.0000, 700.0000)
@@ -53061,9 +53039,9 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 event CloseRequested()
--- checkpoint 132 at frame 133: #3356a4b9fcd5badf over 220 blocks
+-- checkpoint 133 at frame 134: #feb18618bc15d7f4 over 211 blocks
 event unhandled input: "Escape"
-== checkpoint 133 at frame 134: closed by Escape in battle
+== checkpoint 134 at frame 135: closed by Escape in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -53073,9 +53051,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
-  transform = [x:(0.9972, 0.0000, 0.0000) y:(0.0000, 0.9025, -0.4402) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9103, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  transform = [x:(0.9977, 0.0000, 0.0000) y:(0.0000, 0.9019, -0.4399) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9097, 0.0000)]
+  material_override = ShaderMaterial#1a91b2b9dfc02421
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
-node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
-  transform = [x:(0.8985, 0.0000, 0.5063) y:(0.0000, 1.0000, 0.0000) z:(-0.5063, 0.0000, 0.8985) o:(0.0000, 0.1200, 0.0000)]
