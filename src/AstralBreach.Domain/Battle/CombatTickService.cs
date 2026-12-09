@@ -116,6 +116,9 @@ public sealed class CombatTickService : ICombatTickService
             return;
         }
 
+        List<PositionedUnit> allies = GetPositionedAliveUnits(battle, unit.Faction)
+            .Where(a => a.Unit.Id != unit.Id)
+            .ToList();
         var actor = new PositionedUnit(unit, unitPos.Value);
         if (_targeting.SelectTarget(new TargetingContext(actor, enemies, battle.Threat)) is not { } selection)
         {
@@ -125,11 +128,11 @@ public sealed class CombatTickService : ICombatTickService
         {
             battle.LockTarget(unit.Id, selection.Target.Unit.Id);
         }
-        if (TryExecuteAbility(battle, actor, selection, enemies))
+        if (TryExecuteAbility(battle, actor, selection, enemies, allies))
         {
             return;
         }
-        if (unit.MoveCooldownTicks <= 0 && TryMove(battle, actor, selection.Target, enemies))
+        if (unit.MoveCooldownTicks <= 0 && TryMove(battle, actor, selection.Target, enemies, allies))
         {
             return;
         }
@@ -147,16 +150,14 @@ public sealed class CombatTickService : ICombatTickService
         BattleAggregate battle,
         PositionedUnit actor,
         TargetSelection selection,
-        IReadOnlyList<PositionedUnit> enemies)
+        IReadOnlyList<PositionedUnit> enemies,
+        IReadOnlyList<PositionedUnit> allies)
     {
         if (!actor.Unit.CanCastAbility || actor.Unit.ActiveAbility is not { } ability)
         {
             return false;
         }
 
-        List<PositionedUnit> allies = GetPositionedAliveUnits(battle, actor.Unit.Faction)
-            .Where(a => a.Unit.Id != actor.Unit.Id)
-            .ToList();
         IReadOnlyList<PositionedUnit> aimPool = selection.Reason == TargetReason.Taunted
             ? [selection.Target]
             : CommanderScreening.Filter(actor.Unit, enemies);
@@ -193,9 +194,15 @@ public sealed class CombatTickService : ICombatTickService
     }
 
     /// <summary>Movement / Opening Blink / Skirmish Dash. Returns true when the unit moved, which ends its turn.</summary>
-    private bool TryMove(BattleAggregate battle, PositionedUnit actor, PositionedUnit target, IReadOnlyList<PositionedUnit> enemies)
+    private bool TryMove(
+        BattleAggregate battle,
+        PositionedUnit actor,
+        PositionedUnit target,
+        IReadOnlyList<PositionedUnit> enemies,
+        IReadOnlyList<PositionedUnit> allies)
     {
-        MovementDecision decision = _movement.DecideMove(MovementSituationFor(battle, actor, target, enemies));
+        MovementDecision decision = _movement.DecideMove(
+            new MovementSituation(actor, target, enemies, allies, battle.Grid));
         if (decision.Destination is not { } destination)
         {
             return false;
@@ -292,18 +299,6 @@ public sealed class CombatTickService : ICombatTickService
             dmg.FinalAmount,
             dmg.WasCritical));
     }
-
-    private static MovementSituation MovementSituationFor(
-        BattleAggregate battle,
-        PositionedUnit actor,
-        PositionedUnit target,
-        IReadOnlyList<PositionedUnit> enemies) =>
-        new(
-            actor,
-            target,
-            enemies,
-            GetPositionedAliveUnits(battle, actor.Unit.Faction).Where(a => a.Unit.Id != actor.Unit.Id).ToList(),
-            battle.Grid);
 
     private static List<PositionedUnit> GetPositionedAliveUnits(BattleAggregate battle, Faction faction) =>
         battle.GetAliveUnits(faction)
