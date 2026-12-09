@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- PixelForge: a pure, deterministic 3D-to-pixel-art renderer. No engine dependencies, no I/O: it returns pixels. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>PixelForge</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.IO" />
+    <Using Remove="System.Net.Http" />
+    <Using Remove="System.Net.Http.Json" />
+  </ItemGroup>
+
+</Project>
