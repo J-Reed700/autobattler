@@ -25,12 +25,25 @@ public sealed class FloorRoleConstraintRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        if (RunActs.IsMythicBreach(map.ActNumber))
+        ActMapShape shape = ActMapLayout.ForAct(map.ActNumber).Shape;
+        switch (shape)
         {
-            ValidateMythicBreach(map, violations);
-            return;
+            case ActMapShape.RolledStarChart:
+                ValidateStarChart(map, violations);
+                break;
+            case ActMapShape.MythicGauntlet:
+                ValidateMythicBreach(map, violations);
+                break;
+            case ActMapShape.VoidAscent:
+                ValidateVoidDimension(map, violations);
+                break;
+            default:
+                throw new InvalidOperationException($"Undefined act map shape {shape}.");
         }
+    }
 
+    private void ValidateStarChart(ActMap map, List<ActMapRuleViolation> violations)
+    {
         CheckNoBossBeforeItsFloor(map, ActMapLayout.BossFloor, violations);
         CheckStartFloor(map, violations);
         CheckSkirmishOrShrineFloor(map, violations);
@@ -70,6 +83,66 @@ public sealed class FloorRoleConstraintRule : IActMapRule
             violations.Add(new ActMapRuleViolation(
                 Name,
                 $"Floor {ActMapLayout.MythicVanguardFloor} of the Mythic Breach must hold a single Elite node."));
+        }
+    }
+
+    private void ValidateVoidDimension(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        CheckNoBossBeforeItsFloor(map, ActMapLayout.VoidBossFloor, violations);
+        CheckVoidPairFloor(map, ActMapLayout.VoidPrepFloor, MapNodeType.ForgeCamp, MapNodeType.VoidMarket, violations);
+        CheckVoidSkirmishFloor(map, violations);
+        CheckVoidRiftFloor(map, violations);
+        CheckVoidPairFloor(map, ActMapLayout.VoidVaultFloor, MapNodeType.TreasureVault, MapNodeType.ForgeCamp, violations);
+        CheckVoidVanguardFloor(map, violations);
+        CheckBossFloor(map, ActMapLayout.VoidBossFloor, violations);
+    }
+
+    private void CheckVoidPairFloor(ActMap map, int floor, MapNodeType first, MapNodeType second, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(floor);
+        bool hasFirst = nodes.Count(node => node.NodeType == first) == 1;
+        bool hasSecond = nodes.Count(node => node.NodeType == second) == 1;
+        if (nodes.Count != 2 || !hasFirst || !hasSecond)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {floor} of the Void Dimension must hold one {first} and one {second}."));
+        }
+    }
+
+    private void CheckVoidSkirmishFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(ActMapLayout.VoidSkirmishFloor);
+        if (nodes.Count != 2 || nodes.Any(static node => node.NodeType != MapNodeType.Skirmish))
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {ActMapLayout.VoidSkirmishFloor} of the Void Dimension must hold two Skirmish nodes."));
+        }
+    }
+
+    private void CheckVoidRiftFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(ActMapLayout.VoidRiftFloor);
+        bool hasSkirmish = nodes.Count(static node => node.NodeType == MapNodeType.Skirmish) == 1;
+        bool hasElite = nodes.Count(static node => node.NodeType == MapNodeType.Elite) == 1;
+        bool hasShrine = nodes.Count(static node => node.NodeType == MapNodeType.AnomalyShrine) == 1;
+        if (nodes.Count != 3 || !hasSkirmish || !hasElite || !hasShrine)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {ActMapLayout.VoidRiftFloor} of the Void Dimension must hold one Skirmish, one Elite, and one AnomalyShrine."));
+        }
+    }
+
+    private void CheckVoidVanguardFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> vanguard = map.GetFloorNodes(ActMapLayout.VoidVanguardFloor);
+        if (vanguard.Count != 1 || vanguard[0].NodeType != MapNodeType.Elite)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {ActMapLayout.VoidVanguardFloor} of the Void Dimension must hold a single Elite node."));
         }
     }
 

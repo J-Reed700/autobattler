@@ -12,9 +12,11 @@ public static class CardStartingTierOdds
     private const double Act2RewardChance = 0.12;
     private const double Act3RewardChance = 0.25;
     private const double Act4RewardChance = 0.45;
+    private const double Act5RewardChance = 0.65;
     private const double Act2ShopChance = 0.10;
     private const double Act3ShopChance = 0.20;
     private const double Act4ShopChance = 0.35;
+    private const double Act5ShopChance = 0.50;
 
     /// <summary>The chance a battle reward's Unit card arrives promoted in Act <paramref name="actNumber"/>.</summary>
     private static double ForReward(int actNumber) => actNumber switch
@@ -23,6 +25,7 @@ public static class CardStartingTierOdds
         2 => Act2RewardChance,
         3 => Act3RewardChance,
         4 => Act4RewardChance,
+        5 => Act5RewardChance,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no starting tier odds.")
     };
 
@@ -33,6 +36,7 @@ public static class CardStartingTierOdds
         2 => Act2ShopChance,
         3 => Act3ShopChance,
         4 => Act4ShopChance,
+        5 => Act5ShopChance,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no shop starting tier odds.")
     };
 

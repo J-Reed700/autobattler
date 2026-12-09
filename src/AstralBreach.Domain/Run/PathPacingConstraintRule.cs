@@ -18,9 +18,8 @@ public sealed class PathPacingConstraintRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        if (RunActs.IsMythicBreach(map.ActNumber))
+        if (!ActMapLayout.ForAct(map.ActNumber).RollsFloors)
         {
-            // Mythic Breach is a fixed 3-floor gauntlet whose floor roles are pinned by FloorRoleConstraintRule.
             return;
         }
 

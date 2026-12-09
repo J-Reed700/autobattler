@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.ActTransition;
@@ -9,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.ActTransition;
 /// <param name="Trophy">The cosmetic the boss dropped; null when it dropped none.</param>
 /// <param name="CommanderId">The commander the trophy would dress.</param>
 /// <param name="Readiness">The act readiness strip.</param>
-/// <param name="CanExtract">Whether the player may extract here for a standard campaign victory instead of descending into Act 4.</param>
+/// <param name="Threshold">Which threshold this transition opens, and whether it offers extraction.</param>
 internal sealed record ActTransitionModel(
     string BackdropKey,
     TransitionHeaderModel Header,
@@ -17,4 +18,4 @@ internal sealed record ActTransitionModel(
     CosmeticDefId? Trophy,
     CommanderDefId CommanderId,
     TransitionReadinessModel Readiness,
-    bool CanExtract);
+    ActTransitionThresholdSnapshot Threshold);

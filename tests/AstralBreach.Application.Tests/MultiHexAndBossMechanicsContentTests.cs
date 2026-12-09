@@ -40,6 +40,38 @@ public sealed class MultiHexAndBossMechanicsContentTests
     }
 
     [Fact]
+    public void BattleFactoryCreatesLeviathan11x8BoardAndSnapshotsExposeAllSevenOccupiedHexes()
+    {
+        BattleSession session = CreateLeviathanSession(new EncounterDefId("enc_act5_boss_ocularis"));
+
+        Assert.Equal(11, session.Board.Columns);
+        Assert.Equal(8, session.Board.Rows);
+        Assert.True(session.Board.IsInStartingZone(Faction.Player, HexCoord.FromOffset(4, 4)));
+        Assert.False(session.Board.IsInStartingZone(Faction.Player, HexCoord.FromOffset(5, 4)));
+        Assert.True(session.Board.IsInStartingZone(Faction.Enemy, HexCoord.FromOffset(6, 4)));
+
+        BattleSnapshot snapshot = session.GetSnapshot();
+        UnitSnapshot boss = Assert.Single(snapshot.Battlefield.Units, u => u.Profile.DefId == new UnitDefId("boss_ocularis_unseen"));
+        Assert.Equal(UnitFootprint.LeviathanRing, boss.Footprint);
+        Assert.Equal(7, boss.OccupiedHexes.Length);
+        foreach (HexCoord hex in boss.OccupiedHexes)
+        {
+            Assert.Equal(boss.Id, snapshot.Battlefield.UnitAt(hex)?.Id);
+        }
+    }
+
+    private static BattleSession CreateLeviathanSession(EncounterDefId encounterId)
+    {
+        JsonContentCatalog catalog = ShippedContent.Catalog;
+        CommanderDefinition cmd = catalog.Commanders.Values.First();
+        var setup = new BattleSetupConfig(
+            new BattleEncounterSetup(encounterId, ActNumber: 5, FloorIndex: 5, BreachDepth: 0, SectorModifier.None),
+            new BattleCommanderSetup(cmd.UnitDefId, CurrentHp: 120, RunMaxHp: 120, []),
+            [], [], BattleModeKind.TacticalClash, BattleAggregate.DefaultPulseDurationTicks, Seed: 77UL);
+        return new BattleFactory(catalog).CreateBattle(setup);
+    }
+
+    [Fact]
     public void JsonLoadParsesFootprintBoardLayoutTriggerCountdownAndNewBossActions()
     {
         string dataCopy = TestHelpers.CopyDataDirectory();
@@ -160,6 +192,8 @@ public sealed class MultiHexAndBossMechanicsContentTests
             spawns[0]!["row"] = 3;
             spawns[2]!["col"] = 8;
             spawns[2]!["row"] = 6;
+            spawns[5]!["col"] = 8;
+            spawns[5]!["row"] = 2;
         });
 
         string augmentsPath = Path.Combine(dataCopy, "augments.json");

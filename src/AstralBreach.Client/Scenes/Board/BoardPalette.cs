@@ -70,6 +70,16 @@ internal static class BoardPalette
     public static readonly Color MythicLeftRunes = new(1.0f, 0.70f, 0.22f, 1.0f);
     public static readonly Color MythicRightRunes = new(1.0f, 0.22f, 0.26f, 1.0f);
 
+    // Act 5: The Void Dimension
+    public static readonly Vector3 VoidSkyIndigo = new(0.03f, 0.01f, 0.09f);
+    public static readonly Vector3 VoidSkyViolet = new(0.36f, 0.04f, 0.58f);
+    public static readonly Vector3 VoidSkyMagenta = new(0.88f, 0.16f, 0.78f);
+    public static readonly Color VoidKey = new(0.86f, 0.78f, 1.0f, 1.0f);
+    public static readonly Color VoidPlayerRim = new(0.24f, 0.88f, 1.0f, 1.0f);
+    public static readonly Color VoidEnemyRim = new(0.94f, 0.22f, 0.82f, 1.0f);
+    public static readonly Color VoidLeftRunes = new(0.32f, 0.90f, 1.0f, 1.0f);
+    public static readonly Color VoidRightRunes = new(0.92f, 0.20f, 0.84f, 1.0f);
+
     // Effects
     public static readonly Color BioLime = new(0.55f, 1.0f, 0.35f, 1.0f);
     public static readonly Color PlasmaBurnBurst = new(1.0f, 0.45f, 0.12f, 1.0f);

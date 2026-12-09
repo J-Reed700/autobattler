@@ -23,6 +23,7 @@ internal static class ItemDropWeights
             2 => 5,
             3 => 7,
             4 => 10,
+            5 => 14,
             _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights.")
         },
         ItemRarity.Rare => actNumber switch
@@ -30,9 +31,10 @@ internal static class ItemDropWeights
             1 or 2 => 5,
             3 => 4,
             4 => 3,
+            5 => 2,
             _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights.")
         },
-        ItemRarity.Common => actNumber is 1 or 2 or 3 or 4
+        ItemRarity.Common => actNumber is 1 or 2 or 3 or 4 or 5
             ? 1
             : throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights."),
         _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown item rarity.")

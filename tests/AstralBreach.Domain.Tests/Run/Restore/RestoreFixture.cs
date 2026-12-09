@@ -103,16 +103,14 @@ internal static class RestoreFixture
         return player.Do(player.Run.ClaimActTransitionRelic(player.Run.PendingActTransition!.RelicChoices[0])).Memento();
     }
 
-    /// <summary>The Act 3 boss beaten, which opens the Breach Threshold transition to the last act (Act 4).</summary>
+    /// <summary>The Act 4 boss beaten, which opens the Void Portal transition to the last act (Act 5).</summary>
     public static (RunMemento Memento, ActMap Map) AtTransitionIntoLastAct()
     {
-        RunPlayer player = GearedOnTheBoss().WinBattle().AdvanceAct(Seed);
-        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
-        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle();
+        RunPlayer player = GearedOnTheBossOf(RunActs.MythicFinal).WinBattle();
         return (player.Memento(), player.Run.Map);
     }
 
-    /// <summary>In battle on the last act's boss (Act 4, the Mythic Breach).</summary>
+    /// <summary>In battle on the last act's boss (Act 5, the Void Dimension).</summary>
     public static (RunMemento Memento, ActMap Map) OnTheLastBoss()
     {
         RunPlayer player = GearedOnTheLastBoss();
@@ -147,12 +145,19 @@ internal static class RestoreFixture
 
     private static RunPlayer Start() => RunPlayer.Start(Seed, RestoreContent.CommanderUnit, breachDepth: 0);
 
-    private static RunPlayer GearedOnTheLastBoss()
+    private static RunPlayer GearedOnTheLastBoss() => GearedOnTheBossOf(RunActs.Total);
+
+    /// <summary>Geared on the Act 1 boss, then each act's boss beaten and the next act entered until in battle on <paramref name="actNumber"/>'s boss.</summary>
+    private static RunPlayer GearedOnTheBossOf(int actNumber)
     {
-        RunPlayer player = GearedOnTheBoss().WinBattle().AdvanceAct(Seed);
-        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
-        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
-        return player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId));
+        RunPlayer player = GearedOnTheBoss();
+        while (player.Run.ActNumber < actNumber)
+        {
+            player.WinBattle().AdvanceAct(Seed);
+            player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId));
+        }
+
+        return player;
     }
 
     private static MapNode NodeOf(ActMap map, MapNodeType type) =>

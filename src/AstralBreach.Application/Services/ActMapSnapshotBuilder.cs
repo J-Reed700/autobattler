@@ -25,8 +25,8 @@ internal static class ActMapSnapshotBuilder
             map.TotalFloors,
             map.LanesPerFloor,
             spec.BossFloor,
-            spec.MidActVaultFloor,
-            spec.PreBossForgeFloor,
+            spec.Milestones.MidActVaultFloor,
+            spec.Milestones.PreBossForgeFloor,
             [.. spec.SectorSpans.Select(static span => new MapSectorSpanSnapshot(span.StartFloor, span.EndFloor))]);
         return new ActMapSnapshot(
             map.ActNumber,

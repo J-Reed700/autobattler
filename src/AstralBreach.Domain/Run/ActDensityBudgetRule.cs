@@ -26,7 +26,7 @@ public sealed class ActDensityBudgetRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        if (RunActs.IsMythicBreach(map.ActNumber))
+        if (!ActMapLayout.ForAct(map.ActNumber).RollsFloors)
         {
             if (ApexEliteCount(map) < MinApexElites)
             {
@@ -56,7 +56,7 @@ public sealed class ActDensityBudgetRule : IActMapRule
     {
         ActMapSpec spec = ActMapLayout.ForAct(map.ActNumber);
         return map.Nodes.Where(node => node.Placement.Floor != spec.BossFloor
-            && !(node.NodeType == MapNodeType.ForgeCamp && node.Placement.Floor == spec.PreBossForgeFloor));
+            && !(node.NodeType == MapNodeType.ForgeCamp && node.Placement.Floor == spec.Milestones.PreBossForgeFloor));
     }
 
     private static int Count(ActMap map, MapNodeType type) => BudgetedNodes(map).Count(node => node.NodeType == type);

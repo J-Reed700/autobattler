@@ -18,10 +18,10 @@ internal static class BoardSceneBuilder
         BoardEnvironment.AddTo(viewport);
         BoardCamera camera = BoardCamera.AddTo(viewport);
         LightingRig lights = LightingRig.AddTo(viewport, theme);
-        SkyBackdrop sky = SkyBackdrop.AddTo(viewport);
+        SkyBackdrop sky = SkyBackdrop.AddTo(viewport, space);
 
         // Floating fractured obsidian monolith pillars around the arena perimeter
-        PerimeterMonoliths monoliths = PerimeterMonoliths.AddTo(viewport);
+        PerimeterMonoliths monoliths = PerimeterMonoliths.AddTo(viewport, space);
 
         // Rising astral dust embers
         AstralEmbers.AddTo(viewport);

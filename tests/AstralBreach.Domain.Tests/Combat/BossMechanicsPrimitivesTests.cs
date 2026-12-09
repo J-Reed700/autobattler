@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
@@ -12,17 +11,12 @@ using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
+using static AstralBreach.Domain.Tests.Combat.PrimitivesBattle;
 
 namespace AstralBreach.Domain.Tests.Combat;
 
 public sealed class BossMechanicsPrimitivesTests
 {
-    private static readonly UnitDefId CmdId = new("prim_cmd");
-    private static readonly UnitDefId TrooperId = new("prim_trooper");
-    private static readonly UnitDefId BroodlingId = new("prim_broodling");
-    private static readonly UnitDefId EggId = new("prim_egg");
-    private static readonly UnitDefId BossId = new("prim_boss");
-
     [Fact]
     public void DrainManaActionReducesTargetManaClampedAtZeroAndPublishesEvent()
     {
@@ -262,125 +256,4 @@ public sealed class BossMechanicsPrimitivesTests
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             new DomainTriggerListener(battle, new EffectExecutor(), invalid, null, Faction.Player));
     }
-
-    [Fact]
-    public void RelocateDensestEnemyRowMovesColossalBossAndDisplacesSingleHexOccupantsDeterministically()
-    {
-        HexCoord bossStart = HexCoord.FromOffset(6, 6);
-        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(BossId, 6, 6, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Colossal9x7, out RecordingEventListener events);
-        Unit boss = battle.GetAliveUnits(Faction.Enemy).Single();
-
-        // Cluster 3 player units on row 1 so the boss relocates to cover row 1 on the enemy half.
-        DeployPlayer(battle, TrooperId, HexCoord.FromOffset(1, 1));
-        DeployPlayer(battle, TrooperId, HexCoord.FromOffset(2, 1));
-        DeployPlayer(battle, TrooperId, HexCoord.FromOffset(3, 1));
-
-        // Put two single-hex enemy units across the top enemy rows where the boss may land.
-        Unit blockerA = battle.TrySummonUnitNear(TrooperId, Faction.Enemy, HexCoord.FromOffset(5, 1))!;
-        Unit blockerB = battle.TrySummonUnitNear(TrooperId, Faction.Enemy, HexCoord.FromOffset(6, 1))!;
-        ImmutableArray<HexCoord> oldBossHexes = battle.Grid.OccupiedHexesOf(boss.Id);
-
-        var executor = new EffectExecutor();
-        var ctx = new EffectContext(battle, boss, Faction.Enemy, boss, bossStart, bossStart, 0);
-        executor.Execute([new TargetedStep(new SelfSelector(), [new RelocateAction(RelocateStrategy.DensestEnemyRow)], [])], ctx);
-        battle.EventBus.Flush();
-
-        HexCoord newAnchor = battle.Grid.GetUnitPosition(boss.Id)!.Value;
-        Assert.NotEqual(bossStart, newAnchor);
-        ImmutableArray<HexCoord> newBossHexes = battle.Grid.OccupiedHexesOf(boss.Id);
-        Assert.Equal(4, newBossHexes.Length);
-        Assert.Contains(newBossHexes, h => h.ToOffset().Row == 1);
-
-        // Old hexes that are no longer part of the footprint are free of the boss.
-        foreach (HexCoord oldHex in oldBossHexes.Where(h => !newBossHexes.Contains(h)))
-        {
-            Assert.NotEqual(boss.Id, battle.Grid.GetOccupant(oldHex));
-        }
-
-        // Every displaced unit still stands on a valid, distinct open hex outside the boss's new footprint.
-        HexCoord posA = battle.Grid.GetUnitPosition(blockerA.Id)!.Value;
-        HexCoord posB = battle.Grid.GetUnitPosition(blockerB.Id)!.Value;
-        Assert.DoesNotContain(posA, newBossHexes);
-        Assert.DoesNotContain(posB, newBossHexes);
-        Assert.NotEqual(posA, posB);
-        Assert.Contains(events.Events.OfType<UnitBlinkedEvent>(), e => e.UnitId == boss.Id && e.From == bossStart && e.To == newAnchor);
-    }
-
-    [Fact]
-    public void RelocateDensestEnemyRowAvoidsImmovableUnitAndNeverOverlapsItsFootprint()
-    {
-        BattleAggregate battle = BuildBattle([new EnemySpawnSpec(BossId, 6, 6, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Colossal9x7, out _);
-        Unit boss = battle.GetAliveUnits(Faction.Enemy).Single();
-        DeployPlayer(battle, TrooperId, HexCoord.FromOffset(1, 1));
-        DeployPlayer(battle, TrooperId, HexCoord.FromOffset(2, 1));
-
-        // Second immovable boss occupies the top-left of the enemy zone around row 1.
-        Unit secondBoss = battle.TrySummonUnitNear(BossId, Faction.Enemy, HexCoord.FromOffset(5, 1))!;
-        ImmutableArray<HexCoord> secondBossHexes = battle.Grid.OccupiedHexesOf(secondBoss.Id);
-
-        Assert.True(battle.TryRelocateUnit(boss.Id, RelocateStrategy.DensestEnemyRow));
-        ImmutableArray<HexCoord> movedBossHexes = battle.Grid.OccupiedHexesOf(boss.Id);
-        Assert.Empty(movedBossHexes.Intersect(secondBossHexes));
-        Assert.Equal<HexCoord>(secondBossHexes, battle.Grid.OccupiedHexesOf(secondBoss.Id));
-    }
-
-    private static Unit DeployPlayer(BattleAggregate battle, UnitDefId defId, HexCoord hex) =>
-        battle.TryDeployUnitFromCard(defId, Faction.Player, hex, new CardInstanceId(50), DeployedCardLoadouts.Plain)
-        ?? throw new InvalidOperationException($"Could not deploy at {hex}.");
-
-    private static BattleAggregate BuildBattle(
-        IReadOnlyList<EnemySpawnSpec> spawns,
-        BattlefieldLayout layout,
-        out RecordingEventListener events,
-        TriggerDefinition? eggTrigger = null,
-        IReadOnlyList<RelicDefinition>? relics = null)
-    {
-        UnitDefinition cmd = PlainUnit(CmdId, UnitClass.Commander, maxHp: 300);
-        UnitDefinition trooper = PlainUnit(TrooperId, UnitClass.Champion, maxHp: 120);
-        UnitDefinition broodling = PlainUnit(BroodlingId, UnitClass.Champion, maxHp: 60);
-        UnitDefinition egg = PlainUnit(EggId, UnitClass.Champion, maxHp: 80, innate: eggTrigger is null ? [] : [eggTrigger]);
-        UnitDefinition boss = PlainUnit(BossId, UnitClass.Boss, maxHp: 500, footprint: UnitFootprint.ColossalDiamond);
-
-        var encounter = new EncounterDefinition(
-            new EncounterDefId("enc_prim"),
-            "Primitives Test",
-            spawns,
-            layout,
-            spawns.Any(s => s.UnitDefId == BossId) ? EncounterTier.Boss : EncounterTier.Skirmish);
-
-        var bus = new SynchronousDomainEventBus();
-        events = RecordingEventListener.AttachTo(bus);
-        var rng = new DeterministicRng(11);
-        return new BattleAggregate(
-            new BattleServices(new BattlefieldGrid(layout), new DeckAggregate([], rng), bus, rng, new EffectExecutor(), []),
-            new BattleSetup(
-                encounter,
-                new BattleSector(1, 0, 0, SectorModifier.None),
-                new BattleCommander(cmd, 300, 300, []),
-                relics ?? [],
-                new Dictionary<UnitDefId, UnitDefinition>
-                {
-                    [cmd.Id] = cmd,
-                    [trooper.Id] = trooper,
-                    [broodling.Id] = broodling,
-                    [egg.Id] = egg,
-                    [boss.Id] = boss
-                },
-                new Dictionary<AugmentDefId, TriggerDefinition>()));
-    }
-
-    private static UnitDefinition PlainUnit(
-        UnitDefId id,
-        UnitClass unitClass,
-        int maxHp,
-        UnitFootprint footprint = UnitFootprint.Single,
-        IReadOnlyList<TriggerDefinition>? innate = null,
-        ImmutableArray<UnitTrait> traits = default) =>
-        new(
-            id,
-            id.Value,
-            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, traits.IsDefault ? [] : traits, Footprint: footprint),
-            new UnitStats(maxHp, new UnitOffense(15, 10, 1.0, 0.0, 1.5), 0, new UnitMana(100, 0), 0.0, 1, 5),
-            Reforming: false,
-            new UnitKit(InnateTriggers: innate ?? []));
 }

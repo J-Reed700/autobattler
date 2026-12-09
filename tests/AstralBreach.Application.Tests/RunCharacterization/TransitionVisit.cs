@@ -27,13 +27,13 @@ internal sealed class TransitionVisit(ExplorationContext context)
             recorder.Refused($"claim act relic {relic} again", RunOperationError.RelicAlreadyClaimed, s => s.ClaimActTransitionRelic(relic));
         }
 
-        if (transition.CanExtract)
+        if (transition.Threshold.CanExtract)
         {
-            recorder.Do($"extract victory", s => s.ExtractFromBreachThreshold());
+            recorder.Do($"extract victory", s => s.ExtractForVictory());
             return;
         }
 
-        recorder.Refused($"extract victory (not allowed)", RunOperationError.ExtractionNotAllowed, s => s.ExtractFromBreachThreshold());
+        recorder.Refused($"extract victory (not allowed)", RunOperationError.ExtractionNotAllowed, s => s.ExtractForVictory());
         recorder.Do($"next act", s => s.ProceedToNextAct());
     }
 }

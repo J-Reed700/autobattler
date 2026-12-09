@@ -10,7 +10,7 @@ namespace AstralBreach.Domain.Tests.Run;
 
 /// <summary>
 /// Verifies Act 4 scaling, shop stock, reward card rarity/upgrade odds, and mythic-leaning item drops through the
-/// public Domain API, and confirms out-of-range acts (0 and 5) fail loudly.
+/// public Domain API, and confirms acts outside the run fail loudly.
 /// </summary>
 public sealed class ActFourTablesTests
 {
@@ -30,6 +30,14 @@ public sealed class ActFourTablesTests
         Assert.True(act4.EnemyStats.DamageMultiplier > act3.EnemyStats.DamageMultiplier);
         Assert.True(act4.EnemyStats.BonusArmor > act3.EnemyStats.BonusArmor);
         Assert.True(act4.EnemyStats.BonusHaste > act3.EnemyStats.BonusHaste);
+
+        SectorCombatScaling act5 = SectorScalingPolicy.Compute(5, 0, false, SectorModifier.None, 0);
+        Assert.Equal(1.74, act5.EnemyStats.HpMultiplier, precision: 4);
+        Assert.Equal(1.52, act5.EnemyStats.DamageMultiplier, precision: 4);
+        Assert.Equal(4, act5.EnemyStats.BonusArmor);
+        Assert.Equal(0.12, act5.EnemyStats.BonusHaste, precision: 4);
+        Assert.True(act5.EnemyStats.HpMultiplier > act4.EnemyStats.HpMultiplier);
+        Assert.True(act5.EnemyStats.DamageMultiplier > act4.EnemyStats.DamageMultiplier);
     }
 
     [Fact]
@@ -70,7 +78,7 @@ public sealed class ActFourTablesTests
 
     [Theory]
     [InlineData(0)]
-    [InlineData(5)]
+    [InlineData(6)]
     public void OutOfRangeActsFailLoudlyInScalingAndMapGeneration(int invalidAct)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => SectorScalingPolicy.Compute(invalidAct, 0, false, SectorModifier.None, 0));
@@ -80,5 +88,5 @@ public sealed class ActFourTablesTests
     }
 
     private static ActMap GenerateActFourMap(ulong seed) =>
-        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(RunActs.Total, seed, GeneratorTestContent.ActFourEncounters, []);
+        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(RunActs.MythicFinal, seed, GeneratorTestContent.ActFourEncounters, []);
 }

@@ -40,7 +40,7 @@ public enum RunOperationError
     /// <summary>There is no next act, or the supplied map is not for the act that follows.</summary>
     InvalidNextAct,
 
-    /// <summary>The current act transition is not the Breach Threshold, so the run cannot extract for victory here.</summary>
+    /// <summary>The current act transition offers no extraction, so the run cannot extract for victory here.</summary>
     ExtractionNotAllowed,
     NoActiveVault,
     VaultItemUnavailable,

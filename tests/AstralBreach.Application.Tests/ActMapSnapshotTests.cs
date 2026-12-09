@@ -18,20 +18,20 @@ public sealed class ActMapSnapshotTests(RealContentFixture content) : IClassFixt
         Assert.Equal(expected.TotalFloors, map.TotalFloors);
         Assert.Equal(expected.LanesPerFloor, map.LanesPerFloor);
         Assert.Equal(expected.BossFloor, map.BossFloor);
-        Assert.Equal(expected.MidActVaultFloor, map.VaultFloor);
-        Assert.Equal(expected.PreBossForgeFloor, map.ForgeFloor);
+        Assert.Equal(expected.Milestones.MidActVaultFloor, map.VaultFloor);
+        Assert.Equal(expected.Milestones.PreBossForgeFloor, map.ForgeFloor);
         Assert.Equal(expected.SectorSpans.Length, map.Layout.SectorSpans.Count);
     }
 
     [Fact]
     public void MythicActMapLayoutOmitsStandardMilestonesAndUsesMythicBossFloor()
     {
-        ActMapSpec mythic = ActMapLayout.ForAct(RunActs.Total);
+        ActMapSpec mythic = ActMapLayout.ForAct(RunActs.MythicFinal);
 
         Assert.Equal(ActMapLayout.MythicTotalFloors, mythic.TotalFloors);
         Assert.Equal(ActMapLayout.MythicBossFloor, mythic.BossFloor);
-        Assert.Null(mythic.MidActVaultFloor);
-        Assert.Null(mythic.PreBossForgeFloor);
+        Assert.Null(mythic.Milestones.MidActVaultFloor);
+        Assert.Null(mythic.Milestones.PreBossForgeFloor);
         Assert.Equal(3, mythic.SectorSpans.Length);
     }
 }

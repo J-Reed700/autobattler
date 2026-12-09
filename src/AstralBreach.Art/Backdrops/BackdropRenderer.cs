@@ -37,6 +37,7 @@ public static class BackdropRenderer
             ["bg_forge_camp"] = new(BackdropKind.ForgeCamp, UnitFaction.Forge, new(CelestialKind.BurningStar, 0.5f, 0.24f, 80), 41u),
             ["bg_act3_singularity"] = new(BackdropKind.Singularity, UnitFaction.Eclipse, new(CelestialKind.BlackHole, 0.5f, 0.3f, 150), 53u),
             ["bg_act4_mythic_breach"] = new(BackdropKind.Breach, UnitFaction.Ossuary, new(CelestialKind.Eclipse, 0.5f, 0.28f, 156), 79u),
+            ["bg_act5_void_dimension"] = new(BackdropKind.Singularity, UnitFaction.Void, new(CelestialKind.Rift, 0.5f, 0.30f, 162), 97u),
             ["bg_void_market"] = new(BackdropKind.Market, UnitFaction.Chrono, new(CelestialKind.TwinMoons, 0.5f, 0.24f, 84), 61u),
             ["bg_anomaly_shrine"] = new(BackdropKind.Shrine, UnitFaction.Ossuary, new(CelestialKind.Eclipse, 0.5f, 0.3f, 70), 67u),
         }.ToFrozenDictionary(StringComparer.Ordinal);

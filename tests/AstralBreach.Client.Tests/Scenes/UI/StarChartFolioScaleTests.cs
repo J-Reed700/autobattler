@@ -78,8 +78,8 @@ public sealed class StarChartFolioScaleTests
             spec.TotalFloors,
             spec.LanesPerFloor,
             spec.BossFloor,
-            spec.MidActVaultFloor,
-            spec.PreBossForgeFloor,
+            spec.Milestones.MidActVaultFloor,
+            spec.Milestones.PreBossForgeFloor,
             [.. spec.SectorSpans.Select(static s => new MapSectorSpanSnapshot(s.StartFloor, s.EndFloor))]);
     }
 }

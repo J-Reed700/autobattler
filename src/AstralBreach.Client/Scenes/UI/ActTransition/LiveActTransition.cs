@@ -15,6 +15,7 @@ internal sealed class LiveActTransition
     private readonly ActTransitionState _state;
     private readonly SwitchableBackdrop _backdrop;
     private readonly TransitionHeader _header;
+    private readonly VoidPortalRiftBanner _voidPortal;
     private readonly TransitionRelicVault _vault;
     private readonly CosmeticTrophyShowcase _cosmeticTrophy;
     private readonly ReadinessStrip _readiness;
@@ -37,6 +38,7 @@ internal sealed class LiveActTransition
 
         VBoxContainer rootCol = AddRootColumn(screen);
         _header = new TransitionHeader(rootCol);
+        _voidPortal = new VoidPortalRiftBanner(rootCol);
         _vault = new TransitionRelicVault(art, rootCol, signals.ClaimRelic);
 
         _cosmeticTrophy = new CosmeticTrophyShowcase(art, CosmeticText.ActBossDropHeader);
@@ -53,17 +55,11 @@ internal sealed class LiveActTransition
         ActTransitionModel transition = _state.Shown;
         _backdrop.Show(transition.BackdropKey);
         _header.Show(transition.Header);
+        _voidPortal.Show(transition.Threshold.Kind);
         _vault.Show(transition.Vault);
         _cosmeticTrophy.ShowTrophy(transition.Trophy, transition.CommanderId, _state.Catalog, _state.Cosmetics);
         _readiness.Show(transition.Readiness);
-        if (transition.CanExtract)
-        {
-            _proceed.ShowBreachThreshold();
-        }
-        else
-        {
-            _proceed.ShowAdvance();
-        }
+        _proceed.Show(transition.Threshold);
     }
 
     /// <summary>Redraws the boss trophy as the commander now wears <paramref name="cosmetics"/>.</summary>

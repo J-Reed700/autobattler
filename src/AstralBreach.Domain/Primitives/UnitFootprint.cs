@@ -9,5 +9,8 @@ public enum UnitFootprint
     Single = 0,
 
     /// <summary>Four contiguous hexes forming a compact diamond with ten surrounding neighbor hexes.</summary>
-    ColossalDiamond = 1
+    ColossalDiamond = 1,
+
+    /// <summary>Seven contiguous hexes: the anchor plus all six axial neighbors, surrounded by twelve outer hexes.</summary>
+    LeviathanRing = 2
 }

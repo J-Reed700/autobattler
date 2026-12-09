@@ -62,7 +62,9 @@ internal static class RunEndMapper
     {
         if (victory)
         {
-            return "bg_title_citadel";
+            return run.Progress.VictoryTier == RunVictoryTier.VoidAscendant
+                ? StarChartTheme.GetActBackdropKey(run.Progress.ActNumber)
+                : "bg_title_citadel";
         }
 
         // The first act's run end is the breach's own backdrop, where the act map's is the chart's.
@@ -74,26 +76,37 @@ internal static class RunEndMapper
         string eyebrow = string.Create(
             CultureInfo.InvariantCulture,
             $"{run.Commander.Definition.Name.ToUpperInvariant()}  ·  {BreachDepthText.Badge(run.Settings.BreachDepth)}  ·  {BattleModeText.NameCaps(run.Settings.Mode)}  ·  SEED {run.Settings.Seed}");
-        bool mythicVictory = run.Progress.IsMythicVictory;
-        string title = mythicVictory
-            ? "MYTHIC BREACH CONQUERED"
-            : victory
-                ? "BREACH CONQUERED"
-                : "EXPEDITION TERMINATED";
-        string subtitle = mythicVictory
-            ? string.Create(
-                CultureInfo.InvariantCulture,
-                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Mythic Colossal Sovereign lies shattered within the Breach.")
-            : victory
-                ? string.Create(
+        (string title, string subtitle) = victory
+            ? VictoryOutcomeText(run)
+            : (
+                "EXPEDITION TERMINATED",
+                string.Create(
                     CultureInfo.InvariantCulture,
-                    $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command.")
-                : string.Create(
-                    CultureInfo.InvariantCulture,
-                    $"Expedition signal lost in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}. Telemetry archive sealed.");
+                    $"Expedition signal lost in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}. Telemetry archive sealed."));
 
         return new RunEndOutcomeModel(accent, eyebrow, title, subtitle);
     }
+
+    private static (string Title, string Subtitle) VictoryOutcomeText(RunSnapshot run) => run.Progress.VictoryTier switch
+    {
+        RunVictoryTier.VoidAscendant => (
+            "VOID DIMENSION CONQUERED · VOID ASCENDANT",
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Void Leviathan lies shattered beyond the Astral Horizon.")),
+        RunVictoryTier.Mythic => (
+            "MYTHIC BREACH CONQUERED",
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Mythic Colossal Sovereign lies shattered within the Breach.")),
+        RunVictoryTier.Standard => (
+            "BREACH CONQUERED",
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command.")),
+        RunVictoryTier.None => throw new InvalidOperationException("A victory run snapshot must carry a non-None VictoryTier."),
+        _ => throw new ArgumentOutOfRangeException(nameof(run), run.Progress.VictoryTier, "Unknown run victory tier."),
+    };
 
     private static RunEndCommanderModel Commander(RunSnapshot run, BreachDepthModifiers depth)
     {

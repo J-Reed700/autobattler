@@ -1,10 +1,15 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.ActTransition;
 
-/// <summary>The primary call to action: ADVANCE TO NEXT ACT, or at the Act 3 Breach Threshold, EXTRACT or DESCEND.</summary>
+/// <summary>
+/// The primary call to action: ADVANCE TO NEXT ACT, the Act 3 Breach Threshold decision, or the Act 4 Void Portal
+/// decision (extract for Mythic Victory or enter the Void Dimension).
+/// </summary>
 internal sealed class ProceedButtonRow
 {
     private readonly Action _proceed;
@@ -30,30 +35,43 @@ internal sealed class ProceedButtonRow
         rootCol.AddChild(_host);
     }
 
-    /// <summary>Populates the CTA row for advancing to the next act.</summary>
-    public void ShowAdvance()
+    /// <summary>Populates the row for <paramref name="threshold"/>: an extract button when it offers extraction, then the way on.</summary>
+    public void Show(ActTransitionThresholdSnapshot threshold)
     {
+        ArgumentNullException.ThrowIfNull(threshold);
         NodeChildren.Clear(_host);
+        if (threshold.CanExtract)
+        {
+            (string label, float minWidth) = ExtractLabel(threshold.Kind);
+            AddButton(AstralUiKit.CreateSecondaryButton(label, minHeight: 48f, fontSize: 14), minWidth, _extract);
+        }
 
-        Button proceedBtn = AstralUiKit.CreatePrimaryButton("ADVANCE TO NEXT ACT", minHeight: 48f, fontSize: 15);
-        proceedBtn.CustomMinimumSize = new Vector2(340f, 48f);
-        proceedBtn.Pressed += _proceed;
-        _host.AddChild(proceedBtn);
+        (Button onward, float onwardWidth) = OnwardButton(threshold.Kind);
+        AddButton(onward, onwardWidth, _proceed);
     }
 
-    /// <summary>Populates the CTA row for the Act 3 Breach Threshold decision: extract for a standard victory or descend.</summary>
-    public void ShowBreachThreshold()
+    private static (string Label, float MinWidth) ExtractLabel(ActTransitionKind kind) => kind switch
     {
-        NodeChildren.Clear(_host);
+        ActTransitionKind.BreachThreshold => ("EXTRACT · CLAIM VICTORY", 280f),
+        ActTransitionKind.VoidPortal => ("EXTRACT · CLAIM MYTHIC VICTORY", 310f),
+        ActTransitionKind.Standard => throw new InvalidOperationException("A standard act transition has no extract button to label."),
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown act transition kind.")
+    };
 
-        Button extractBtn = AstralUiKit.CreateSecondaryButton("EXTRACT · CLAIM VICTORY", minHeight: 48f, fontSize: 14);
-        extractBtn.CustomMinimumSize = new Vector2(280f, 48f);
-        extractBtn.Pressed += _extract;
-        _host.AddChild(extractBtn);
+    private static (Button Button, float MinWidth) OnwardButton(ActTransitionKind kind) => kind switch
+    {
+        ActTransitionKind.Standard => (AstralUiKit.CreatePrimaryButton("ADVANCE TO NEXT ACT", minHeight: 48f, fontSize: 15), 340f),
+        ActTransitionKind.BreachThreshold => (AstralUiKit.CreatePrimaryButton("DESCEND INTO MYTHIC BREACH", minHeight: 48f, fontSize: 15), 320f),
+        ActTransitionKind.VoidPortal => (
+            AstralUiKit.CreateActionButton("ENTER THE VOID PORTAL", ActTransitionPalette.VoidPortalMagenta, minHeight: 48f, fontSize: 15, primary: true),
+            320f),
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown act transition kind.")
+    };
 
-        Button descendBtn = AstralUiKit.CreatePrimaryButton("DESCEND INTO MYTHIC BREACH", minHeight: 48f, fontSize: 15);
-        descendBtn.CustomMinimumSize = new Vector2(320f, 48f);
-        descendBtn.Pressed += _proceed;
-        _host.AddChild(descendBtn);
+    private void AddButton(Button button, float minWidth, Action onPressed)
+    {
+        button.CustomMinimumSize = new Vector2(minWidth, 48f);
+        button.Pressed += onPressed;
+        _host.AddChild(button);
     }
 }
