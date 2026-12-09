@@ -17,6 +17,9 @@ public sealed record ActTransitionState(
     RelicDefId? ClaimedRelicId,
     CosmeticDefId? CosmeticReward)
 {
-    /// <summary>Whether the player may extract here for a standard victory instead of descending into <see cref="NextActNumber"/>.</summary>
-    public bool CanExtract => RunActs.AllowsExtractionAfterBoss(CompletedActNumber);
+    /// <summary>Which threshold this transition represents (standard advance, Breach Threshold, or Void Portal).</summary>
+    public ActTransitionKind Kind => RunActs.TransitionKindAfter(CompletedActNumber);
+
+    /// <summary>Whether the player may extract here to claim victory instead of descending into <see cref="NextActNumber"/>.</summary>
+    public bool CanExtract => ActTransitionKinds.OffersExtraction(Kind);
 }

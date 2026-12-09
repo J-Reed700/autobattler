@@ -207,9 +207,9 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
             Offer($"claim act relic {relic}", () => session.ClaimActTransitionRelic(relic));
         }
 
-        if (transition.CanExtract)
+        if (transition.Threshold.CanExtract)
         {
-            OfferLeaving("extract victory", session.ExtractFromBreachThreshold, usuallyLast: 0.7);
+            OfferLeaving("extract victory", session.ExtractForVictory, usuallyLast: 0.7);
         }
         else
         {

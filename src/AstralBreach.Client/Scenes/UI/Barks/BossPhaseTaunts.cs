@@ -99,6 +99,36 @@ internal static class BossPhaseTaunts
             [
                 "ABYSSAL SUBMERGE! I RISE RIGHT BENEATH YOUR FORMATION!",
                 "The deep swallows your line whole — sink into the void!"
+            ],
+            [("boss_ocularis_unseen", 2)] =
+            [
+                "The outer lid parts! Watchers, burn through their minds!",
+                "Your sanity fractures — let the Eldritch Gaze widen!"
+            ],
+            [("boss_ocularis_unseen", 3)] =
+            [
+                "ALL-SEEING APOCALYPSE! STARE INTO THE BLIND STAR AND UNRAVEL!",
+                "No shadow hides you now — every soul on this plane shatters!"
+            ],
+            [("boss_yogg_vael", 2)] =
+            [
+                "The chasm widens! Hounds of the Void, tear into their flank!",
+                "Bleed for the Leviathan — my tendrils coil around every lane!"
+            ],
+            [("boss_yogg_vael", 3)] =
+            [
+                "DEVOURING RIFT! I DRAG MY MAW STRAIGHT THROUGH YOUR LINE!",
+                "THE CHASM CLOSES! NOTHING ESCAPES THE CRAWLING GULLET!"
+            ],
+            [("boss_khathun_architect", 2)] =
+            [
+                "Axiom rewritten! Monoliths, lock the planes and seal their casters!",
+                "Geometry bends to my decree — your formation no longer aligns!"
+            ],
+            [("boss_khathun_architect", 3)] =
+            [
+                "UNMAKING CONVERGENCE! EVERY HEX COLLAPSES INTO ZERO!",
+                "Reality unravels at my signal — watch your legion dissolve!"
             ]
         }.ToFrozenDictionary(new PhaseKeyComparer());
 

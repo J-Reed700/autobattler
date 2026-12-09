@@ -20,11 +20,23 @@ public static class UnitFootprints
         new(1, -1)
     ];
 
+    private static readonly ImmutableArray<HexCoord> LeviathanRingOffsets =
+    [
+        new(0, 0),
+        new(1, 0),
+        new(1, -1),
+        new(0, -1),
+        new(-1, 0),
+        new(-1, 1),
+        new(0, 1)
+    ];
+
     /// <summary>Axial offsets occupied by <paramref name="footprint"/> relative to its anchor hex.</summary>
     public static ImmutableArray<HexCoord> Offsets(UnitFootprint footprint) => footprint switch
     {
         UnitFootprint.Single => SingleOffsets,
         UnitFootprint.ColossalDiamond => ColossalDiamondOffsets,
+        UnitFootprint.LeviathanRing => LeviathanRingOffsets,
         _ => throw new ArgumentOutOfRangeException(nameof(footprint), footprint, "Unknown unit footprint.")
     };
 
@@ -54,6 +66,7 @@ public static class UnitFootprints
     {
         UnitFootprint.Single => false,
         UnitFootprint.ColossalDiamond => true,
+        UnitFootprint.LeviathanRing => true,
         _ => throw new ArgumentOutOfRangeException(nameof(footprint), footprint, "Unknown unit footprint.")
     };
 
@@ -61,12 +74,7 @@ public static class UnitFootprints
     public static int HexCount(UnitFootprint footprint) => Offsets(footprint).Length;
 
     /// <summary>Whether <paramref name="footprint"/> occupies more than one board hex.</summary>
-    public static bool IsMultiHex(UnitFootprint footprint) => footprint switch
-    {
-        UnitFootprint.Single => false,
-        UnitFootprint.ColossalDiamond => true,
-        _ => throw new ArgumentOutOfRangeException(nameof(footprint), footprint, "Unknown unit footprint.")
-    };
+    public static bool IsMultiHex(UnitFootprint footprint) => HexCount(footprint) > 1;
 
     /// <summary>Whether <paramref name="hex"/> is one of the hexes occupied by <paramref name="footprint"/> at <paramref name="anchor"/>.</summary>
     public static bool ContainsHex(UnitFootprint footprint, HexCoord anchor, HexCoord hex)

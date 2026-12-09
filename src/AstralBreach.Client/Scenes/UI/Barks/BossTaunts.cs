@@ -80,6 +80,24 @@ internal static class BossTaunts
             "The tide pulls inward. Nothing that sinks into the abyss climbs back.",
             "Feel the pressure? Your formation is already cracking beneath the trench.",
             "Swim against the undertow if you like. Every lane feeds the maw."
+        ],
+        ["boss_ocularis_unseen"] =
+        [
+            "A thousand dead stars open inside my iris. Look back and unravel.",
+            "Your minds are already leaking into the rift. Step forward and forget your names.",
+            "No shield blocks a gaze that sees through geometry itself."
+        ],
+        ["boss_yogg_vael"] =
+        [
+            "The chasm crawls upward to meet you. Feed the rings of teeth.",
+            "Every hex you stand on is already part of my gullet.",
+            "Brace your frontline. I will swallow the steel and the souls alike."
+        ],
+        ["boss_khathun_architect"] =
+        [
+            "Your angles are crude, Commander. Let me fold this grid inside out.",
+            "Every law of this arena was drafted by my hand — and I am erasing it.",
+            "Stand where you think you are safe. Distance means nothing in the Void."
         ]
     }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 

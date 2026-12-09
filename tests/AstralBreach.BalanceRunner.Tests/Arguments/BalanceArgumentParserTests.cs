@@ -79,7 +79,8 @@ public sealed class BalanceArgumentParserTests
     [InlineData("2", 2)]
     [InlineData("3", 3)]
     [InlineData("4", 4)]
-    public void ActsAreOneToFourOrAll(string text, int? expected)
+    [InlineData("5", 5)]
+    public void ActsAreOneToFiveOrAll(string text, int? expected)
     {
         Assert.Equal(expected, Options("--act", text).ActFilter);
         Assert.Equal(expected, Options($"--act={text}").ActFilter);
@@ -180,13 +181,13 @@ public sealed class BalanceArgumentParserTests
     }
 
     [Theory]
-    [InlineData("5")]
+    [InlineData("6")]
     [InlineData("0")]
     [InlineData("first")]
     [InlineData("")]
     public void AnUnknownActIsRejectedWithItsText(string text)
     {
-        Assert.Equal($"Invalid act '{text}'. Expected 1, 2, 3, 4, or all.", Error("--act", text));
+        Assert.Equal($"Invalid act '{text}'. Expected 1, 2, 3, 4, 5, or all.", Error("--act", text));
     }
 
     [Theory]
@@ -268,7 +269,7 @@ public sealed class BalanceArgumentParserTests
     public void TheUsageLineNamesEveryFlag()
     {
         Assert.Equal(
-            "Usage: AstralBreach.BalanceRunner [--suite encounters|units|cards|drafts|all] [--trials N] [--mode tactical|blitz|both] [--act 1|2|3|4|all] [--depth N]",
+            "Usage: AstralBreach.BalanceRunner [--suite encounters|units|cards|drafts|all] [--trials N] [--mode tactical|blitz|both] [--act 1|2|3|4|5|all] [--depth N]",
             UsageText.Line);
     }
 }

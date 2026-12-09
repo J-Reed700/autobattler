@@ -32,7 +32,7 @@ public sealed class BossPhaseContentTests
             .Where(u => u.Profile.UnitClass == UnitClass.Boss)
             .ToList();
 
-        Assert.Equal(12, bosses.Count);
+        Assert.Equal(15, bosses.Count);
         foreach (UnitDefinition boss in bosses)
         {
             Assert.NotEmpty(boss.Kit.Phases);
@@ -94,6 +94,35 @@ public sealed class BossPhaseContentTests
 
             EncounterDefinition encounter = _catalog.GetEncounter(new EncounterDefId(encounterId));
             Assert.Equal(BattlefieldLayout.Colossal9x7, encounter.BoardLayout);
+            Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 2);
+            Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 3);
+        }
+    }
+
+    [Fact]
+    public void Act5LeviathanBossesUseLeviathanRingOn11x8WithIndexedPhaseAbilitiesAndReinforcements()
+    {
+        (string BossId, string EncounterId)[] leviathanBosses =
+        [
+            ("boss_ocularis_unseen", "enc_act5_boss_ocularis"),
+            ("boss_yogg_vael", "enc_act5_boss_yogg_vael"),
+            ("boss_khathun_architect", "enc_act5_boss_khathun")
+        ];
+
+        foreach ((string bossId, string encounterId) in leviathanBosses)
+        {
+            UnitDefinition boss = _catalog.GetUnit(new UnitDefId(bossId));
+            Assert.Equal(UnitFootprint.LeviathanRing, boss.Profile.Footprint);
+            Assert.Equal(2, boss.Kit.Phases.Count);
+            foreach (BossPhaseDefinition phase in boss.Kit.Phases)
+            {
+                Assert.True(phase.Transition.SurgeNextWave);
+                AbilityDefinition ability = Assert.IsType<AbilityDefinition>(phase.PhaseAbility);
+                Assert.True(_catalog.Abilities.ContainsKey(ability.Id));
+            }
+
+            EncounterDefinition encounter = _catalog.GetEncounter(new EncounterDefId(encounterId));
+            Assert.Equal(BattlefieldLayout.Leviathan11x8, encounter.BoardLayout);
             Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 2);
             Assert.Contains(encounter.Spawns, s => s.SpawnPulse == 3);
         }

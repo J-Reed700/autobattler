@@ -27,7 +27,7 @@ public sealed partial class ActTransitionScreen : Control
 
     public event Action<RelicDefId>? RelicSelected;
     public event Action? ProceedToNextActRequested;
-    /// <summary>Asks to extract at the Act 3 Breach Threshold and claim a standard campaign victory.</summary>
+    /// <summary>Asks to extract at a threshold that offers it and claim the victory the run has earned there.</summary>
     public event Action? ExtractRequested;
     /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
@@ -83,6 +83,6 @@ public sealed partial class ActTransitionScreen : Control
     /// <summary>Presses the proceed-to-next-act button.</summary>
     internal void SmokeProceed() => ProceedToNextActRequested?.Invoke();
 
-    /// <summary>Presses the extract button at the Act 3 Breach Threshold.</summary>
+    /// <summary>Presses the extract button at a threshold that offers extraction.</summary>
     internal void SmokeExtract() => ExtractRequested?.Invoke();
 }

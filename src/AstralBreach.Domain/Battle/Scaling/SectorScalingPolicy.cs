@@ -17,7 +17,7 @@ public static class SectorScalingPolicy
 
     private const double FloorDamageStep = 0.012;
 
-    /// <exception cref="ArgumentOutOfRangeException">The act is outside Acts 1–4 or the floor is negative.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The act is outside Acts 1–5 or the floor is negative.</exception>
     public static SectorCombatScaling Compute(
         int actNumber,
         int floorIndex,
@@ -50,13 +50,14 @@ public static class SectorScalingPolicy
             OpeningFrontlineStasis: effect.OpeningStasis);
     }
 
-    // Act-level power jump calibrated for 3E/4E Champion pacing, Boss Relic power spikes, and Act 4 Mythic Breach endgame.
+    // Act-level power jump calibrated for 3E/4E Champion pacing, Boss Relic power spikes, Act 4 Mythic Breach, and Act 5 Void Dimension.
     private static ActScaling ScalingForAct(int actNumber) => actNumber switch
     {
         1 => new(1.00, 1.00, 0, 0.00),
         2 => new(1.18, 1.12, 1, 0.03),
         3 => new(1.36, 1.25, 2, 0.06),
         4 => new(1.54, 1.38, 3, 0.09),
+        5 => new(1.74, 1.52, 4, 0.12),
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no combat scaling.")
     };
 }

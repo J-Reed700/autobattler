@@ -23,9 +23,9 @@ internal static class BossVictory
         // A boss victory resets the rare-card pity timer.
         RunState paid = state.Earning(salvage) with { Offers = state.Offers.WithPityReset() };
         (RunState stepped, DeterministicRng rng) = paid.Step(TransitionSalt);
-        return RunActs.IsMythicBreach(actNumber)
-            ? stepped.In(new VictoryRoom(Trophy(stepped, content, rng, ownedCosmeticIds)))
-            : TowardsNextAct(stepped, content, rng, salvage, ownedCosmeticIds);
+        return RunActs.HasNext(actNumber)
+            ? TowardsNextAct(stepped, content, rng, salvage, ownedCosmeticIds)
+            : stepped.In(new VictoryRoom(Trophy(stepped, content, rng, ownedCosmeticIds)));
     }
 
     /// <summary>

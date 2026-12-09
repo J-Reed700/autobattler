@@ -21,8 +21,11 @@ internal sealed record StandeeSize(float PedestalScale, float CardSize, float Ca
 
     public static StandeeSize Colossal { get; } = new(1.85f, 3.30f, 1.50f, 2.95f, 1.85f);
 
+    public static StandeeSize Leviathan { get; } = new(2.40f, 4.35f, 1.95f, 3.80f, 2.40f);
+
     public static StandeeSize Of(StandeeRank rank) =>
-        rank.Colossal ? Colossal
+        rank.Leviathan ? Leviathan
+        : rank.Colossal ? Colossal
         : rank.Large ? Large
         : rank.Hero ? Hero
         : rank.Apex ? Apex

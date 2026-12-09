@@ -45,7 +45,7 @@ internal static class MapScenarios
         yield return Shape("no events", EveryAct(skirmishes: 2), []);
     }
 
-    // Standard acts stock skirmish/elite/boss; Act 4 (Mythic Breach) stocks elite/boss only.
+    // Each act stocks elites and a boss, and skirmishes only when its map has skirmish floors.
     private static IReadOnlyList<EncounterDefinition> EveryAct(int skirmishes) =>
     [
         .. Enumerable.Range(RunActs.First, RunActs.Total).SelectMany(act => ActEncounters(act, skirmishes))
@@ -53,7 +53,7 @@ internal static class MapScenarios
 
     private static IEnumerable<EncounterDefinition> ActEncounters(int act, int skirmishes)
     {
-        if (!RunActs.IsMythicBreach(act))
+        if (ActMapLayout.ForAct(act).RequiredEncounterTiers.Contains(EncounterTier.Skirmish))
         {
             foreach (int number in Enumerable.Range(1, skirmishes))
             {

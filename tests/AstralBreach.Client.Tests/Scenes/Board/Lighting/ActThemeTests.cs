@@ -9,7 +9,7 @@ public sealed class ActThemeTests
     public void EveryCampaignActHasATheme()
     {
         Assert.Equal(
-            [ActTheme.AstralPerimeter, ActTheme.SunkenForgeSpire, ActTheme.SingularitySanctum, ActTheme.MythicBreach],
+            [ActTheme.AstralPerimeter, ActTheme.SunkenForgeSpire, ActTheme.SingularitySanctum, ActTheme.MythicBreach, ActTheme.VoidDimension],
             Enumerable.Range(RunActs.First, RunActs.Total).Select(ActTheme.For));
     }
 

@@ -14750,5 +14750,1449 @@
     "innateTriggerIds": [
       "innate_null_inquisitor_edict"
     ]
+  },
+  {
+    "id": "nether_void_stalker",
+    "name": "Nether Stalker",
+    "unitClass": "Champion",
+    "movementArchetype": "PhaseStalker",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Reaper",
+      "Chrono"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 145,
+      "attack": 21,
+      "flux": 16,
+      "haste": 1.12,
+      "armor": 3,
+      "maxMana": 70,
+      "manaRegen": 8.0,
+      "critChance": 0.16,
+      "critMultiplier": 1.6,
+      "leech": 0.12,
+      "range": 1,
+      "moveTicks": 14
+    },
+    "activeAbility": {
+      "id": "ab_nether_void_stalker_phase_rend",
+      "name": "Phase-Rend",
+      "description": "Strikes the target for 20 (+40% Flux) Kinetic damage with 3 Rift Bleed and executes below 15% HP.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "execute",
+              "healthThreshold": 0.15
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "nether_eye_watcher",
+    "name": "Eldritch Gaze",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Eclipse",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 138,
+      "attack": 14,
+      "flux": 26,
+      "haste": 0.9,
+      "armor": 3,
+      "maxMana": 80,
+      "manaRegen": 9.0,
+      "critChance": 0.08,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_nether_eye_watcher_gaze",
+      "name": "Eldritch Gaze",
+      "description": "Projects a 5-hex psychic beam for 16 (+45% Flux) Flux damage, 2 Overload, and 15 mana drain.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies",
+            "reach": 5
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "drainMana",
+              "amount": 15
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "nether_maw_hound",
+    "name": "Chasm Hound",
+    "unitClass": "Champion",
+    "movementArchetype": "Swarm",
+    "targetingPriority": "LowestHp",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Swarm",
+      "Blight"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 155,
+      "attack": 20,
+      "flux": 14,
+      "haste": 1.1,
+      "armor": 3,
+      "maxMana": 75,
+      "manaRegen": 8.5,
+      "critChance": 0.12,
+      "critMultiplier": 1.55,
+      "leech": 0.18,
+      "range": 1,
+      "moveTicks": 13
+    },
+    "activeAbility": {
+      "id": "ab_nether_maw_hound_chasm_bite",
+      "name": "Chasm Bite",
+      "description": "Tears the target for 18 (+35% Flux) Kinetic damage, 3 Rift Bleed, and 2 Blight, healing self for 16 (+25% Flux).",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.35
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "nether_rift_acolyte",
+    "name": "Void Herald",
+    "unitClass": "Champion",
+    "movementArchetype": "Skirmisher",
+    "targetingPriority": "Furthest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Chrono",
+      "Eclipse"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 142,
+      "attack": 12,
+      "flux": 25,
+      "haste": 0.92,
+      "armor": 3,
+      "maxMana": 80,
+      "manaRegen": 9.5,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 16
+    },
+    "activeAbility": {
+      "id": "ab_nether_rift_acolyte_benediction",
+      "name": "Void Benediction",
+      "description": "Shields the most wounded ally for 22 (+40% Flux) and grants +0.12 Haste, while blasting the target for 12 (+35% Flux) Flux and 1 Overload.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealthRatio",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.4
+              }
+            },
+            {
+              "kind": "buff",
+              "modifier": {
+                "haste": 0.12
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.35
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "nether_shard_sentinel",
+    "name": "Monolith Husk",
+    "unitClass": "Champion",
+    "movementArchetype": "Bulwark",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Aegis",
+      "Kinetic"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 230,
+      "attack": 17,
+      "flux": 16,
+      "haste": 0.78,
+      "armor": 7,
+      "maxMana": 85,
+      "manaRegen": 8.0,
+      "critChance": 0.06,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_nether_shard_sentinel_monolith_pulse",
+      "name": "Monolith Shockwave",
+      "description": "Shields self for 26 (+35% Flux) and blasts enemies within 2 hexes for 15 (+30% Flux) Kinetic damage with knockback.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 26,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 15,
+                "fluxRatio": 0.3
+              }
+            },
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "distance": 1,
+              "collisionDamage": {
+                "kind": "flat",
+                "value": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "nether_abyssal_hulker",
+    "name": "Nether Behemoth",
+    "unitClass": "Champion",
+    "movementArchetype": "Vanguard",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "Single",
+    "traits": [
+      "Forge",
+      "Reaper"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 245,
+      "attack": 24,
+      "flux": 18,
+      "haste": 0.76,
+      "armor": 6,
+      "maxMana": 90,
+      "manaRegen": 8.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.55,
+      "leech": 0.08,
+      "range": 1,
+      "moveTicks": 18
+    },
+    "activeAbility": {
+      "id": "ab_nether_abyssal_hulker_void_slam",
+      "name": "Void-Slam",
+      "description": "Strips shields and cleaves all enemies within 2 hexes for 20 (+35% Flux) Kinetic damage, 2 Rift Bleed, and 2 Overload.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "stripShield"
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.35
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": []
+  },
+  {
+    "id": "boss_ocularis_unseen",
+    "name": "Ocularis, The Blind Star-Gazer",
+    "unitClass": "Boss",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "HighestMana",
+    "reforming": false,
+    "footprint": "LeviathanRing",
+    "traits": [
+      "Eclipse",
+      "Flux"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 1120,
+      "attack": 26,
+      "flux": 34,
+      "haste": 0.74,
+      "armor": 6,
+      "maxMana": 100,
+      "manaRegen": 9.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.55,
+      "leech": 0.0,
+      "range": 5,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_boss_ocularis_star_gaze",
+      "name": "Blind Star-Gaze",
+      "description": "Sweeps an 8-hex psychic beam for 18 (+45% Flux) Flux damage, 2 Overload, and 20 mana drain, searing the primary target for 10 (+25% Flux) Flux.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies",
+            "reach": 8
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "drainMana",
+              "amount": 20
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "bossPhases": [
+      {
+        "name": "Lid of the Unseen",
+        "hpThresholdPercent": 0.7,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "HighestMana",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusCaster",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "drainMana",
+                "amount": 25
+              },
+              {
+                "kind": "applyStatus",
+                "status": "Overload",
+                "stacks": 2
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_eye_watcher",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_rift_acolyte",
+            "count": 1,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_ocularis_psychic_lance",
+          "name": "Psychic Rift-Lance",
+          "description": "Pierces a 9-hex line for 22 (+50% Flux) Flux damage, 3 Overload, and 20 mana drain, blasting foes within 2 hexes of the target for 12 (+25% Flux) Flux.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "hexLine",
+                "side": "Enemies",
+                "reach": 9
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 22,
+                    "fluxRatio": 0.5
+                  }
+                },
+                {
+                  "kind": "drainMana",
+                  "amount": 20
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "Overload",
+                  "stacks": 3
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "withinRadius",
+                "side": "Enemies",
+                "center": {
+                  "firstOf": [
+                    "TargetHex",
+                    "SourceHex"
+                  ]
+                },
+                "radius": 2
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 12,
+                    "fluxRatio": 0.25
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "All-Seeing Apocalypse",
+        "hpThresholdPercent": 0.35,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.35
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "Overload",
+                "stacks": 2
+              },
+              {
+                "kind": "applyStatus",
+                "status": "Stasis",
+                "stacks": 1
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_eye_watcher",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_ocularis_eldritch_nova",
+          "name": "Eldritch Star-Nova",
+          "description": "Erupts across every enemy for 20 (+45% Flux) Flux damage, 2 Overload, and 15 mana drain, then sears a 9-hex line for 14 (+30% Flux) Flux.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 20,
+                    "fluxRatio": 0.45
+                  }
+                },
+                {
+                  "kind": "drainMana",
+                  "amount": 15
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "Overload",
+                  "stacks": 2
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "hexLine",
+                "side": "Enemies",
+                "reach": 9
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 14,
+                    "fluxRatio": 0.3
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_yogg_vael",
+    "name": "Yogg-Vael, The Crawling Chasm",
+    "unitClass": "Boss",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "footprint": "LeviathanRing",
+    "traits": [
+      "Swarm",
+      "Reaper"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 1220,
+      "attack": 32,
+      "flux": 26,
+      "haste": 0.76,
+      "armor": 7,
+      "maxMana": 100,
+      "manaRegen": 9.0,
+      "critChance": 0.1,
+      "critMultiplier": 1.55,
+      "leech": 0.08,
+      "range": 2,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_boss_yogg_vael_chasm_maw",
+      "name": "Devouring Maw",
+      "description": "Drags every enemy 1 hex inward and cleaves all foes within 2 hexes for 22 (+35% Flux) Kinetic damage, 3 Rift Bleed, and 2 Blight.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "pull",
+              "toward": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "distance": 1
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.35
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "bossPhases": [
+      {
+        "name": "Frenzy of the Chasm",
+        "hpThresholdPercent": 0.7,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "pull",
+                "toward": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "distance": 2
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_maw_hound",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_abyssal_hulker",
+            "count": 1,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_yogg_vael_tentacle_crush",
+          "name": "Tentacle Crush",
+          "description": "Drags all enemies 2 hexes inward, cleaves enemies within 2 hexes for 24 (+40% Flux) Kinetic damage, 3 Rift Bleed, and 2 Blight, and heals self for 30 (+30% Flux).",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "pull",
+                  "toward": {
+                    "firstOf": [
+                      "SourceHex"
+                    ]
+                  },
+                  "distance": 2
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "withinRadius",
+                "side": "Enemies",
+                "center": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "radius": 2
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Kinetic",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 24,
+                    "fluxRatio": 0.4
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "Blight",
+                  "stacks": 2
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "RiftBleed",
+                  "stacks": 3
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "self"
+              },
+              "actions": [
+                {
+                  "kind": "heal",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 30,
+                    "fluxRatio": 0.3
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Devouring Rift",
+        "hpThresholdPercent": 0.35,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "Nearest",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusAggressor",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "relocate",
+                "strategy": "DensestEnemyRow"
+              },
+              {
+                "kind": "buff",
+                "modifier": {
+                  "attack": 8,
+                  "haste": 0.18
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Kinetic",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 24,
+                  "fluxRatio": 0.4
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "RiftBleed",
+                "stacks": 3
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_maw_hound",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_yogg_vael_colossal_crush",
+          "name": "Colossal Chasm-Crush",
+          "description": "Relocates onto the densest enemy row, drags every foe 1 hex inward, and crushes enemies within 2 hexes for 26 (+45% Flux) Kinetic damage, 3 Rift Bleed, and 2 Blight.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "self"
+              },
+              "actions": [
+                {
+                  "kind": "relocate",
+                  "strategy": "DensestEnemyRow"
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "pull",
+                  "toward": {
+                    "firstOf": [
+                      "SourceHex"
+                    ]
+                  },
+                  "distance": 1
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "withinRadius",
+                "side": "Enemies",
+                "center": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "radius": 2
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Kinetic",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 26,
+                    "fluxRatio": 0.45
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "RiftBleed",
+                  "stacks": 3
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "Blight",
+                  "stacks": 2
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_khathun_architect",
+    "name": "Kha'thun, The Unraveler",
+    "unitClass": "Boss",
+    "movementArchetype": "Anchor",
+    "targetingPriority": "Furthest",
+    "reforming": false,
+    "footprint": "LeviathanRing",
+    "traits": [
+      "Chrono",
+      "Aegis"
+    ],
+    "isLegendaryHero": false,
+    "commandPhaseEnergyBonus": 0,
+    "baseStats": {
+      "maxHp": 1160,
+      "attack": 28,
+      "flux": 32,
+      "haste": 0.78,
+      "armor": 7,
+      "maxMana": 95,
+      "manaRegen": 9.5,
+      "critChance": 0.1,
+      "critMultiplier": 1.55,
+      "leech": 0.0,
+      "range": 4,
+      "moveTicks": 0
+    },
+    "activeAbility": {
+      "id": "ab_boss_khathun_axiom_fracture",
+      "name": "Axiom Fracture",
+      "description": "Shields self for 40 (+40% Flux) and detonates enemies within 2 hexes of the target for 18 (+45% Flux) Flux damage, 2 Overload, and 1 Stasis.",
+      "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 40,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.45
+              }
+            },
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 1
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
+        }
+      ]
+    },
+    "innateTriggerIds": [],
+    "bossPhases": [
+      {
+        "name": "Non-Euclidean Decree",
+        "hpThresholdPercent": 0.7,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "Furthest",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusCaster",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "relocate",
+                "strategy": "FurthestFromEnemies"
+              },
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 70,
+                  "fluxRatio": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_shard_sentinel",
+            "count": 1,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_rift_acolyte",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_khathun_planar_fold",
+          "name": "Planar Fold",
+          "description": "Shields self for 50 (+45% Flux), strips shields, and detonates enemies within 2 hexes of the target for 22 (+50% Flux) Flux damage and 2 Overload.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "self"
+              },
+              "actions": [
+                {
+                  "kind": "grantShield",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 50,
+                    "fluxRatio": 0.45
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "withinRadius",
+                "side": "Enemies",
+                "center": {
+                  "firstOf": [
+                    "TargetHex",
+                    "SourceHex"
+                  ]
+                },
+                "radius": 2
+              },
+              "actions": [
+                {
+                  "kind": "stripShield"
+                },
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 22,
+                    "fluxRatio": 0.5
+                  }
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "Overload",
+                  "stacks": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "Unmaking Convergence",
+        "hpThresholdPercent": 0.35,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "relocate",
+                "strategy": "FurthestFromEnemies"
+              },
+              {
+                "kind": "buff",
+                "modifier": {
+                  "flux": 10,
+                  "haste": 0.2
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.35
+                }
+              },
+              {
+                "kind": "applyStatus",
+                "status": "Overload",
+                "stacks": 2
+              }
+            ]
+          },
+          {
+            "kind": "summon",
+            "unit": "nether_void_stalker",
+            "count": 2,
+            "at": {
+              "firstOf": [
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            }
+          }
+        ],
+        "phaseAbility": {
+          "id": "ab_boss_khathun_void_detonation",
+          "name": "Geometric Void-Detonation",
+          "description": "Ruptures all enemies for 18 (+40% Flux) Flux damage and 2 Overload, then unmakes the primary target for 20 (+45% Flux) True damage and 2 Stasis.",
+          "effects": [
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "all",
+                "side": "Enemies"
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "Flux",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 18,
+                    "fluxRatio": 0.4
+                  }
+                }
+              ],
+              "riders": [
+                {
+                  "kind": "statusOnHit",
+                  "status": "Overload",
+                  "stacks": 2
+                }
+              ]
+            },
+            {
+              "kind": "targeted",
+              "targets": {
+                "kind": "primaryTarget"
+              },
+              "actions": [
+                {
+                  "kind": "damage",
+                  "damageType": "True",
+                  "amount": {
+                    "kind": "fluxScaled",
+                    "base": 20,
+                    "fluxRatio": 0.45
+                  }
+                },
+                {
+                  "kind": "applyStatus",
+                  "status": "Stasis",
+                  "stacks": 2
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
   }
 ]
