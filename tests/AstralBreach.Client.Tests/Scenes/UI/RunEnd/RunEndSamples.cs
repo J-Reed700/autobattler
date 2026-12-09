@@ -2,6 +2,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Tests.Scenes.UI.Armory;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
 
@@ -19,17 +20,18 @@ internal sealed class RunEndSamples
     public ArmorySamples Content => _samples;
 
     /// <summary>
-    /// A run of three acts ended in <paramref name="phase"/> during act <paramref name="actNumber"/>, having cleared 14
-    /// floors and won 7 battles and 2 elites.
+    /// A run ended in <paramref name="phase"/> during act <paramref name="actNumber"/>, having cleared 14 floors and won
+    /// 7 battles and 2 elites.
     /// </summary>
     public RunSnapshot Ended(RunPhase phase, int actNumber)
     {
         RunSnapshot run = _samples.Run(Inventory([]), armory: null);
+        RunVictoryTier tier = RunActs.VictoryTierOf(won: phase == RunPhase.Victory, actNumber);
         return run with
         {
             Phase = phase,
             Commander = run.Commander with { CurrentHp = phase == RunPhase.Victory ? run.Commander.CurrentHp : 0 },
-            Progress = run.Progress with { ActNumber = actNumber, FloorsCleared = 14, BattlesWon = 7, ElitesDefeated = 2 },
+            Progress = run.Progress with { ActNumber = actNumber, FloorsCleared = 14, BattlesWon = 7, ElitesDefeated = 2, VictoryTier = tier },
         };
     }
 

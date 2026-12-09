@@ -36,10 +36,10 @@ public sealed class ActThreePayoutTests
         Assert.Equal(4, _run.PendingActTransition.NextActNumber);
         Assert.True(_run.PendingActTransition.CanExtract);
 
-        Assert.Equal(RunOperationError.None, _run.ExtractFromBreachThreshold());
+        Assert.Equal(RunOperationError.None, _run.ExtractForVictory());
         Assert.Equal(RunPhase.Victory, _run.Phase);
         Assert.Null(_run.PendingActTransition);
-        Assert.False(_run.IsMythicVictory);
+        Assert.Equal(RunVictoryTier.Standard, _run.VictoryTier);
     }
 
     [Fact]

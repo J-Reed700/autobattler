@@ -842,7 +842,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[1]~/[1]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "1/4"
+  text = "1/5"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[2]~ ColorRect visible
   position = (1245.0000, 7.0000)
   size = (1.0000, 24.0000)
@@ -1576,7 +1576,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EXTRACT CACHE"
--- checkpoint 3 at frame 4: #590a7be7378446be over 93 blocks
+-- checkpoint 3 at frame 4: #29b5b29623095af3 over 93 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the dossier
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1618,7 +1618,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #8ef0f9747cdbd944 over 93 blocks
+-- checkpoint 5 at frame 6: #1dd2efdeb85a329e over 93 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the vault leaves alone
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1660,7 +1660,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #8eebf99d60b720bf over 93 blocks
+-- checkpoint 7 at frame 8: #b042bb4846648b0e over 93 blocks
 event ClaimItemRequested()
 == checkpoint 8 at frame 9: CLAIM GEAR: the gear claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1756,7 +1756,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #43389e3316da6a32 over 93 blocks
+-- checkpoint 10 at frame 11: #88313e6998a090e3 over 93 blocks
 event ClaimRelicRequested()
 == checkpoint 11 at frame 12: CLAIM RELIC: the relic claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1852,7 +1852,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 13 at frame 14: #350b1a0c9684633a over 93 blocks
+-- checkpoint 13 at frame 14: #5f3496766217d04e over 93 blocks
 event ClaimSalvageCacheRequested()
 == checkpoint 14 at frame 15: EXTRACT CACHE: the cache claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -2311,7 +2311,7 @@ gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[5]~
--- checkpoint 19 at frame 20: #4b34dc5918bb75db over 91 blocks
+-- checkpoint 19 at frame 20: #242b586452ea0757 over 91 blocks
 == checkpoint 20 at frame 21: the gear column's disabled button, which does nothing
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)

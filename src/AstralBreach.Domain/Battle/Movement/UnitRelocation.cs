@@ -32,6 +32,7 @@ internal sealed class UnitRelocation(
     private HexCoord? ChooseAnchor(Unit target, RelocateStrategy strategy) => strategy switch
     {
         RelocateStrategy.DensestEnemyRow => ChooseDensestEnemyRow(target),
+        RelocateStrategy.FurthestFromEnemies => ChooseFurthestFromEnemies(target),
         _ => throw new ArgumentOutOfRangeException(nameof(strategy), strategy, "Unknown relocate strategy.")
     };
 
@@ -44,6 +45,20 @@ internal sealed class UnitRelocation(
         return CandidateAnchorsOnOwnSide(target)
             .OrderByDescending(anchor => EnemyRowOverlapCount(footprint, anchor, enemies))
             .ThenBy(anchor => TotalDistanceToEnemies(footprint, anchor, enemies))
+            .ThenBy(anchor => anchor == current ? 1 : 0)
+            .ThenBy(anchor => anchor)
+            .Cast<HexCoord?>()
+            .FirstOrDefault();
+    }
+
+    private HexCoord? ChooseFurthestFromEnemies(Unit target)
+    {
+        List<PositionedUnit> enemies = LivingEnemiesOf(target);
+        HexCoord current = roster.PositionOfPlaced(target);
+        UnitFootprint footprint = target.Definition.Profile.Footprint;
+
+        return CandidateAnchorsOnOwnSide(target)
+            .OrderByDescending(anchor => DistanceToNearestEnemy(footprint, anchor, enemies))
             .ThenBy(anchor => anchor == current ? 1 : 0)
             .ThenBy(anchor => anchor)
             .Cast<HexCoord?>()
@@ -213,5 +228,17 @@ internal sealed class UnitRelocation(
         }
 
         return sum;
+    }
+
+    // With no living enemy every anchor is equally far from one, so the anchor order alone decides.
+    private static int DistanceToNearestEnemy(UnitFootprint footprint, HexCoord anchor, List<PositionedUnit> enemies)
+    {
+        int nearest = int.MaxValue;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            nearest = Math.Min(nearest, UnitFootprints.DistanceBetween(footprint, anchor, enemies[i].Footprint, enemies[i].Pos));
+        }
+
+        return nearest;
     }
 }

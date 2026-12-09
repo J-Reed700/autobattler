@@ -2955,7 +2955,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "[url=breach_depth][u][color=#dac08c]Breach Depth[/color][/u][/url] 0: Standard campaign rules across Acts 1–4."
+  text = "[url=breach_depth][u][color=#dac08c]Breach Depth[/color][/u][/url] 0: Standard campaign rules across Acts 1–5."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5530,7 +5530,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 event unhandled input: "Escape"
--- checkpoint 2 at frame 3: #2622057bac96bb19 over 490 blocks
+-- checkpoint 2 at frame 3: #5a3e35751115dc7b over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 3 at frame 4: Escape with nothing open, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -5577,7 +5577,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 4 at frame 5: #60abf467c44e933c over 490 blocks
+-- checkpoint 4 at frame 5: #2c941e1e61d22ef1 over 490 blocks
 event OpenLeaderboardRequested()
 == checkpoint 5 at frame 6: LEADERBOARD button pressed on empty profile
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -5624,7 +5624,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 6 at frame 7: #a8c1772b3592051f over 490 blocks
+-- checkpoint 6 at frame 7: #637ffb9a5e91656e over 490 blocks
 == checkpoint 7 at frame 8: WARDROBE: every trophy locked
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -7797,7 +7797,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 8 at frame 9: #2099a3e9dc59c107 over 490 blocks
+-- checkpoint 8 at frame 9: #ea110fb2aea2e628 over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 9 at frame 10: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -7857,7 +7857,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 10 at frame 11: #67833e90f9797751 over 490 blocks
+-- checkpoint 10 at frame 11: #4969f971a1bbe686 over 490 blocks
 == checkpoint 11 at frame 12: SELECT COMMANDER on Kaelen
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -8049,7 +8049,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 12 at frame 13: #edb9b4e649ddfff6 over 490 blocks
+-- checkpoint 12 at frame 13: #388e21b238be2079 over 490 blocks
 == checkpoint 13 at frame 14: SELECT COMMANDER on Vexia
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -8241,7 +8241,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 14 at frame 15: #2db930df3baf43eb over 490 blocks
+-- checkpoint 14 at frame 15: #b8cbbda876f1cf78 over 490 blocks
 == checkpoint 15 at frame 16: SELECT COMMANDER on Solarius
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9921, 0.0000)
@@ -8647,7 +8647,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 16 at frame 17: #e9814aa9030c6ead over 490 blocks
+-- checkpoint 16 at frame 17: #4d2e4c1740a5a239 over 490 blocks
 == checkpoint 17 at frame 18: SELECT COMMANDER on Selene
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9899, 0.0000)
@@ -8839,7 +8839,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 18 at frame 19: #d65ccc1edfef912f over 490 blocks
+-- checkpoint 18 at frame 19: #fa77ca056abd9052 over 490 blocks
 == checkpoint 19 at frame 20: SELECT COMMANDER on Varek
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9874, 0.0000)
@@ -9101,7 +9101,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 20 at frame 21: #a61f29dabcd83094 over 490 blocks
+-- checkpoint 20 at frame 21: #940f6dd0adea4974 over 490 blocks
 == checkpoint 21 at frame 22: SELECT COMMANDER on Vaelis again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9846, 0.0000)
@@ -9454,7 +9454,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 22 at frame 23: #a94f20dc5b16ddc1 over 490 blocks
+-- checkpoint 22 at frame 23: #624d18ece3455e37 over 490 blocks
 == checkpoint 23 at frame 24: Real-Time Blitz
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -9550,7 +9550,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 24 at frame 25: #7ecdd073e30776c1 over 490 blocks
+-- checkpoint 24 at frame 25: #128973834ebdab1b over 490 blocks
 == checkpoint 25 at frame 26: Tactical Clash again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9782, 0.0000)
@@ -9646,7 +9646,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 26 at frame 27: #fe2c5b53a4869b4b over 490 blocks
+-- checkpoint 26 at frame 27: #2e1c349ede47986c over 490 blocks
 == checkpoint 27 at frame 28: Real-Time Blitz for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -9742,7 +9742,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 28 at frame 29: #f45b3690a36ece0e over 490 blocks
+-- checkpoint 28 at frame 29: #0d9afbed4c19793e over 490 blocks
 == checkpoint 29 at frame 30: - at depth 0, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
@@ -9788,7 +9788,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 30 at frame 31: #95ed59c8ec080ede over 490 blocks
+-- checkpoint 30 at frame 31: #2b0171f86d7fe280 over 490 blocks
 == checkpoint 31 at frame 32: +: depth 1
 resource StyleBoxFlat#810949c4d6cf9859
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -22480,7 +22480,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[2]~
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "LEADERBOARD · 5,836"
+  text = "LEADERBOARD · 6,211"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9902, 0.0000, 0.0000) y:(0.0000, 0.9120, -0.4448) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9257, 0.0000)]
   material_override = ShaderMaterial#a0d8c4fe5b097802
@@ -24297,7 +24297,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 162 at frame 163: #79e5c59693012660 over 497 blocks
+-- checkpoint 162 at frame 163: #2472962b79cb5707 over 497 blocks
 event OpenLeaderboardRequested()
 == checkpoint 163 at frame 164: LEADERBOARD requested with victories
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -25934,7 +25934,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[2]~
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "LEADERBOARD · 5,836"
+  text = "LEADERBOARD · 6,211"
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[3]~ Button visible
   position = (827.0000, 0.0000)
   size = (174.0000, 46.0000)
@@ -25959,7 +25959,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 165 at frame 166: #6fe6afa3cfaf2cd4 over 497 blocks
+-- checkpoint 165 at frame 166: #6811034d5f392744 over 497 blocks
 == checkpoint 166 at frame 167: the seed field focused, for the seed 7
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0670, 0.0000)
@@ -26023,13 +26023,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 167 at frame 168: #8310ad7e837d45f4 over 497 blocks
+-- checkpoint 167 at frame 168: #33f18ce131385fbd over 497 blocks
 event unhandled input: "Backspace"
--- checkpoint 168 at frame 169: #8475c6ecc811b760 over 497 blocks
+-- checkpoint 168 at frame 169: #e0475dd4934cfa04 over 497 blocks
 event unhandled input: "Backspace"
--- checkpoint 169 at frame 170: #9bc6ba8deb9375da over 497 blocks
+-- checkpoint 169 at frame 170: #01505b007817c8ed over 497 blocks
 event unhandled input: "Backspace"
--- checkpoint 170 at frame 171: #31bc04018cf046d4 over 497 blocks
+-- checkpoint 170 at frame 171: #21fea7b6e21f92a9 over 497 blocks
 event unhandled input: "7"
 == checkpoint 171 at frame 172: the seed 7 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -26094,7 +26094,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 172 at frame 173: #4c8ca6f7edfe291f over 497 blocks
+-- checkpoint 172 at frame 173: #fb44b24a27de41ff over 497 blocks
 == checkpoint 173 at frame 174: WARDROBE, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9894, 0.0000)
@@ -28009,7 +28009,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 174 at frame 175: #7c0b0432dd90bbc3 over 497 blocks
+-- checkpoint 174 at frame 175: #ee9ac2505443c2a5 over 497 blocks
 event unhandled input: "Escape"
 == checkpoint 175 at frame 176: the wardrobe closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible

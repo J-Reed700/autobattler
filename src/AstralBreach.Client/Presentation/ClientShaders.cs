@@ -21,6 +21,7 @@ public static class ClientShaders
     private static readonly Lazy<Shader> CosmeticAuraSigilShader = Bundled("cosmetic_aura_sigil");
     private static readonly Lazy<Shader> CosmeticBadgeShader = Bundled("cosmetic_badge");
     private static readonly Lazy<Shader> CosmeticPortraitFrameShader = Bundled("cosmetic_portrait_frame");
+    private static readonly Lazy<Shader> VoidPortalShader = Bundled("void_portal");
 
     public static Shader CardArtBanner => CardArtBannerShader.Value;
     public static Shader MapMedallionClip => MapMedallionClipShader.Value;
@@ -35,6 +36,7 @@ public static class ClientShaders
     public static Shader CosmeticAuraSigil => CosmeticAuraSigilShader.Value;
     public static Shader CosmeticBadge => CosmeticBadgeShader.Value;
     public static Shader CosmeticPortraitFrame => CosmeticPortraitFrameShader.Value;
+    public static Shader VoidPortal => VoidPortalShader.Value;
 
     private static Lazy<Shader> Bundled(string name) =>
         new(() => BundledFiles.LoadShader($"res://Shaders/{name}.gdshader"));

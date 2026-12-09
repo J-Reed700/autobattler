@@ -78654,6 +78654,8 @@ resource ShaderMaterial#9d5ce5572e6aa512
   shader_parameter/palette_indigo: Color = Vector3 (0.1100, 0.0200, 0.0500)
   shader_parameter/palette_violet: Color = Vector3 (0.5600, 0.0800, 0.1600)
   shader_parameter/palette_cyan: Color = Vector3 (1.0000, 0.6400, 0.1800)
+resource PlaneMesh#0c583038627d6cb3
+  size = (69.4286, 51.4286)
 resource StandardMaterial3D#c3c6878b6cb38eb4
   albedo_color = rgba(0.7000, 0.4900, 0.1540, 1.0000)
   emission_enabled = true
@@ -78842,59 +78844,59 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[4]EnemyCr
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[5]AbyssalVoidPlane MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, -1.6000, -1.0000)]
   material_override = ShaderMaterial#9d5ce5572e6aa512
-  mesh = PlaneMesh#d5876088a30de5ff
+  mesh = PlaneMesh#0c583038627d6cb3
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.7243, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.7243, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#c3c6878b6cb38eb4
   mesh = BoxMesh#c2d8882806c9ac50
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.1884, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.1884, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#c3c6878b6cb38eb4
   mesh = BoxMesh#16ffc7cb20f7e380
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, 0.0341, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, 0.0341, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#c3c6878b6cb38eb4
   mesh = BoxMesh#540d69ecc1ed8dfd
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.3802, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.3802, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#edd358c3c837e0ff
   mesh = BoxMesh#cf3a4c8526a0579f
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.3139, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.3139, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#edd358c3c837e0ff
   mesh = BoxMesh#c2d8882806c9ac50
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, -0.2085, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, -0.2085, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#edd358c3c837e0ff
   mesh = BoxMesh#16ffc7cb20f7e380
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.6576, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.6576, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#c3c6878b6cb38eb4
   mesh = BoxMesh#540d69ecc1ed8dfd
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.3885, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.3885, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7/[1]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0800, 0.2800)]
   material_override = StandardMaterial3D#c3c6878b6cb38eb4
@@ -79720,21 +79722,21 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleC
   current = true
   fov = 38.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.7234, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.7234, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.1852, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.1852, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, 0.0299, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, 0.0299, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.3791, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.3791, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.3180, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.3180, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, -0.2063, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, -0.2063, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.6603, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.6603, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.3850, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.3850, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[8]HexBoardSlabs/[1]Hex_1_0 MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.0000, -4.1400)]
   material_override = ShaderMaterial#81ef8acf89d213f6
@@ -80042,21 +80044,21 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleC
   current = true
   fov = 38.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.7224, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.7224, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.1821, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.1821, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, 0.0257, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, 0.0257, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.3781, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.3781, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.3220, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.3220, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, -0.2039, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, -0.2039, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.6630, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.6630, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.3814, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.3814, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[8]HexBoardSlabs/[0]Hex_0_0 MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-6.7723, 0.0000, -4.1400)]
   material_override = ShaderMaterial#86b99b459931725e
@@ -80494,28 +80496,28 @@ overlay draw calls of Board: 242
   polyline [(468.0000, 802.0000), (455.8488, 769.1606), (443.6975, 736.7726), (431.5463, 704.8361), (419.3951, 673.3508), (407.2438, 642.3171), (395.0926, 611.7346), (382.9413, 581.6036), (370.7900, 551.9239), (358.6389, 522.6957), (346.4876, 493.9189), (334.3363, 465.5933), (322.1851, 437.7192), (310.0339, 410.2965), (297.8826, 383.3253), (285.7314, 356.8053), (273.5801, 330.7367), (261.4289, 305.1196), (249.2777, 279.9539), (237.1264, 255.2395), (224.9752, 230.9765), (212.8240, 207.1649), (200.6727, 183.8047), (188.5215, 160.8959), (176.3702, 138.4385)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (176.3702, 138.4385) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event HexClicked((0,0))
--- checkpoint 836 at frame 2231: #720182ef15a7c4ff over 177 blocks
+-- checkpoint 836 at frame 2231: #b01eda3b4a09da50 over 177 blocks
 == checkpoint 837 at frame 2232: card_aegis_bulwark played on (0,0)
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0043) y:(0.0033, 0.6483, -0.7614) z:(-0.0028, 0.7614, 0.6483) o:(-0.0468, 12.4602, 11.2143)]
   current = true
   fov = 38.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.7203, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.7203, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.1761, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.1761, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, 0.0172, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, 0.0172, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.3761, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.3761, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.3300, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.3300, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, -0.1989, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, -0.1989, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.6683, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.6683, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.3741, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.3741, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[8]HexBoardSlabs/[0]Hex_0_0 MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-6.7723, 0.0000, -4.1400)]
   material_override = ShaderMaterial#dd6fc148b0e42dad
@@ -80994,41 +80996,41 @@ overlay draw calls of Board: 252
   rect rect((124.0326, 107.7238) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
   rect rect((124.0326, 107.7238) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (124.0326, 121.7238) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
--- checkpoint 838 at frame 2237: #65a28e7348e8f899 over 177 blocks
--- checkpoint 839 at frame 2242: #0e75b5fd71f400f3 over 177 blocks
--- checkpoint 840 at frame 2247: #96e1fc1267707783 over 177 blocks
--- checkpoint 841 at frame 2252: #31af745d15f2d9f0 over 176 blocks
--- checkpoint 842 at frame 2257: #41f5e81f55e9953f over 176 blocks
--- checkpoint 843 at frame 2262: #5a743b79ae3e57f8 over 176 blocks
--- checkpoint 844 at frame 2267: #7242c7765a56ff05 over 176 blocks
--- checkpoint 845 at frame 2272: #869ed4783bf0dbd7 over 176 blocks
--- checkpoint 846 at frame 2277: #c62214a28bb448b5 over 176 blocks
--- checkpoint 847 at frame 2282: #8bfba047f5028a7d over 176 blocks
--- checkpoint 848 at frame 2287: #a8702f94d2e51559 over 176 blocks
--- checkpoint 849 at frame 2292: #b4977935dee2578b over 176 blocks
--- checkpoint 850 at frame 2297: #7757fb8f03b94f98 over 176 blocks
--- checkpoint 851 at frame 2300: #ad05c2f4ce8e5924 over 176 blocks
+-- checkpoint 838 at frame 2237: #0b20540eb3021df8 over 177 blocks
+-- checkpoint 839 at frame 2242: #b82ed05180b01475 over 177 blocks
+-- checkpoint 840 at frame 2247: #800310fb14c8d7ec over 177 blocks
+-- checkpoint 841 at frame 2252: #539c5460f2e9e675 over 176 blocks
+-- checkpoint 842 at frame 2257: #0cc43b68c6a01b15 over 176 blocks
+-- checkpoint 843 at frame 2262: #c511ef33af2fbdac over 176 blocks
+-- checkpoint 844 at frame 2267: #8f3eb221b9de4bc3 over 176 blocks
+-- checkpoint 845 at frame 2272: #b686c12122e56ff6 over 176 blocks
+-- checkpoint 846 at frame 2277: #6b162e4a4b091c39 over 176 blocks
+-- checkpoint 847 at frame 2282: #c0a967d386273650 over 176 blocks
+-- checkpoint 848 at frame 2287: #a23096a3549a7b72 over 176 blocks
+-- checkpoint 849 at frame 2292: #d178e81e59c68375 over 176 blocks
+-- checkpoint 850 at frame 2297: #8a606d23f53b6e2f over 176 blocks
+-- checkpoint 851 at frame 2300: #d8a4a50e048496af over 176 blocks
 == checkpoint 852 at frame 2301: card_aegis_bulwark played on (0,0), frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0051) y:(0.0039, 0.6485, -0.7612) z:(-0.0033, 0.7612, 0.6485) o:(-0.0550, 12.4518, 11.2143)]
   current = true
   fov = 38.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.5354, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.5354, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.1672, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.1672, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, -0.2274, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, -0.2274, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.4621, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.4621, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.4780, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.4780, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, 0.0802, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, 0.0802, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.7106, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.7106, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1373, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.1373, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0087, 0.0000, 0.0000) y:(0.0000, 0.8871, -0.4327) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9143, 0.0000)]
   material_override = ShaderMaterial#6aa6a138656f8cd6
@@ -81343,7 +81345,7 @@ overlay draw calls of Board: 252
   rect rect((123.7422, 107.8564) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (123.7422, 121.8564) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
--- checkpoint 853 at frame 2302: #2207ca3a2a823b25 over 176 blocks
+-- checkpoint 853 at frame 2302: #2b2523a1d33fc15e over 176 blocks
 event HexHovered((1,0))
 event UnitPickupChanged(Unit#7)
 == checkpoint 854 at frame 2303: dragging the unit deployed on the Colossal board over (1,0)
@@ -81352,21 +81354,21 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleC
   current = true
   fov = 38.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.5285, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.5285, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.1728, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.1728, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, -0.2287, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, -0.2287, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.4682, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.4682, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.4766, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.4766, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, 0.0864, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, 0.0864, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.7073, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.7073, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1340, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.1340, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[8]HexBoardSlabs/[0]Hex_0_0 MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-6.7723, 0.0000, -4.1400)]
   material_override = ShaderMaterial#81ef8acf89d213f6
@@ -81841,21 +81843,21 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleC
   current = true
   fov = 38.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.5251, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.5251, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.1757, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.1757, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, -0.2292, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, -0.2292, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.4713, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.4713, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.4758, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.4758, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, 0.0894, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, 0.0894, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.7056, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.7056, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1325, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.1325, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[8]HexBoardSlabs/[1]Hex_1_0 MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.0000, -4.1400)]
   material_override = ShaderMaterial#dd6fc148b0e42dad
@@ -82299,33 +82301,33 @@ overlay draw calls of Board: 252
   rect rect((196.5611, 107.6251) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
   rect rect((196.5611, 107.6251) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (196.5611, 121.6251) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
--- checkpoint 856 at frame 2309: #a8360f08ee1dbb88 over 176 blocks
--- checkpoint 857 at frame 2314: #dd8c91fa3a89177c over 176 blocks
--- checkpoint 858 at frame 2319: #dd689c1512ce7b57 over 176 blocks
--- checkpoint 859 at frame 2324: #4f1fbbcf4b34f02c over 176 blocks
--- checkpoint 860 at frame 2329: #be6cecc74c29e351 over 176 blocks
--- checkpoint 861 at frame 2332: #37b6f27b774ed9d1 over 176 blocks
+-- checkpoint 856 at frame 2309: #d4b7eac86014ec84 over 176 blocks
+-- checkpoint 857 at frame 2314: #a6ff51d56bfcbbc2 over 176 blocks
+-- checkpoint 858 at frame 2319: #c1bad603acd34e4e over 176 blocks
+-- checkpoint 859 at frame 2324: #29fe216f14ae74fa over 176 blocks
+-- checkpoint 860 at frame 2329: #46a4a620f717014f over 176 blocks
+-- checkpoint 861 at frame 2332: #e7e558a388dff9c1 over 176 blocks
 == checkpoint 862 at frame 2333: dragging the unit deployed on the Colossal board over (1,0), dropped, frame 30
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0050) y:(0.0038, 0.6487, -0.7610) z:(-0.0032, 0.7611, 0.6487) o:(-0.0539, 12.4466, 11.2143)]
   current = true
   fov = 38.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
-  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-7.3411, -0.4348, -2.3667)]
+  transform = [x:(0.4151, -0.0782, -0.9064) y:(0.1119, 0.9931, -0.0344) z:(0.9029, -0.0872, 0.4210) o:(-9.4385, -0.4348, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
-  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-4.6460, -0.2802, -4.5873)]
+  transform = [x:(0.8192, 0.0000, -0.5736) y:(-0.0400, 0.9976, -0.0571) z:(0.5722, 0.0698, 0.8172) o:(-5.9734, -0.2802, -5.3518)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[2]Monolith_2 Node3D visible
-  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.7060, -0.1927, -5.5787)]
+  transform = [x:(0.9937, 0.0782, -0.0801) y:(-0.0706, 0.9931, 0.0934) z:(0.0868, -0.0872, 0.9924) o:(-0.9077, -0.1927, -6.5085)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[3]Monolith_3 Node3D visible
-  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(3.4232, -0.5685, -5.0753)]
+  transform = [x:(0.9012, -0.0783, 0.4263) y:(0.1005, 0.9945, -0.0299) z:(-0.4216, 0.0698, 0.9041) o:(4.4013, -0.5685, -5.9212)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[4]Monolith_4 Node3D visible
-  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(7.3411, -0.4162, -2.3667)]
+  transform = [x:(0.4226, 0.0000, 0.9063) y:(-0.0790, 0.9962, 0.0368) z:(-0.9029, -0.0872, 0.4210) o:(9.4385, -0.4162, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[5]Monolith_5 Node3D visible
-  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(7.9230, 0.1296, 1.1643)]
+  transform = [x:(-0.2019, 0.0783, 0.9763) y:(0.0843, 0.9945, -0.0623) z:(-0.9758, 0.0698, -0.2074) o:(10.1867, 0.1296, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[6]Monolith_6 Node3D visible
-  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-7.9230, -0.6345, 1.1643)]
+  transform = [x:(-0.2140, -0.0782, -0.9737) y:(0.0687, 0.9931, -0.0948) z:(0.9744, -0.0872, -0.2071) o:(-10.1867, -0.6345, 1.3584)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[7]Monolith_7 Node3D visible
-  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1269, -2.3667)]
+  transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-9.4385, -0.1269, -2.7611)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0110, 0.0000, 0.0000) y:(0.0000, 0.8839, -0.4311) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8960, 0.0000)]
   material_override = ShaderMaterial#6aa6a138656f8cd6

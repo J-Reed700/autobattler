@@ -50,7 +50,7 @@ public sealed class RunAggregate
     public RoomOutcome? LastOutcome => _state.Position.LastOutcome;
     public ActTransitionState? PendingActTransition => _state.Position.PendingActTransition;
     public CosmeticDefId? VictoryCosmeticReward => _state.Position.VictoryCosmeticReward;
-    public bool IsMythicVictory => _state.Position.IsMythicVictory;
+    public RunVictoryTier VictoryTier => _state.Position.VictoryTier;
     public CosmeticDefId? CosmeticDrop => _state.Position.CosmeticDrop;
     public int BattlesWon => _state.Progress.BattlesWon;
     public int ElitesDefeated => _state.Progress.ElitesDefeated;
@@ -166,8 +166,8 @@ public sealed class RunAggregate
         return Apply(ActTransitions.Advance(_state, nextActMap));
     }
 
-    /// <summary>Extracts at the post-Act 3 Breach Threshold to finish the run with a standard victory.</summary>
-    public RunOperationError ExtractFromBreachThreshold() => Apply(ActTransitions.Extract(_state));
+    /// <summary>Extracts at a threshold that offers extraction, winning the run with the tier the act it follows earns.</summary>
+    public RunOperationError ExtractForVictory() => Apply(ActTransitions.Extract(_state));
 
     public RunOperationError ClaimVaultItem() => Apply(VaultClaims.ClaimItem(_state));
 

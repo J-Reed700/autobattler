@@ -54,9 +54,27 @@ internal static class GeneratorTestContent
     /// <summary>Two elites and two bosses for the Mythic Breach, which has no skirmishes.</summary>
     public static IReadOnlyList<EncounterDefinition> ActFourEncounters { get; } =
     [
-        new EncounterDefinition(new EncounterDefId("enc_a4_elite_a"), "Vanguard A", [], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: RunActs.Total),
-        new EncounterDefinition(new EncounterDefId("enc_a4_elite_b"), "Vanguard B", [], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: RunActs.Total),
-        new EncounterDefinition(new EncounterDefId("enc_a4_boss_a"), "Mythic Boss A", [], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: RunActs.Total),
-        new EncounterDefinition(new EncounterDefId("enc_a4_boss_b"), "Mythic Boss B", [], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: RunActs.Total)
+        new EncounterDefinition(new EncounterDefId("enc_a4_elite_a"), "Vanguard A", [], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: RunActs.MythicFinal),
+        new EncounterDefinition(new EncounterDefId("enc_a4_elite_b"), "Vanguard B", [], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: RunActs.MythicFinal),
+        new EncounterDefinition(new EncounterDefId("enc_a4_boss_a"), "Mythic Boss A", [], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: RunActs.MythicFinal),
+        new EncounterDefinition(new EncounterDefId("enc_a4_boss_b"), "Mythic Boss B", [], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: RunActs.MythicFinal)
+    ];
+
+    /// <summary>Three skirmishes, two elites and two bosses for the Void Dimension.</summary>
+    public static IReadOnlyList<EncounterDefinition> ActFiveEncounters { get; } =
+    [
+        new EncounterDefinition(new EncounterDefId("enc_a5_skirmish_a"), "Nether Skirmish A", [], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish, ActNumber: RunActs.Total),
+        new EncounterDefinition(new EncounterDefId("enc_a5_skirmish_b"), "Nether Skirmish B", [], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish, ActNumber: RunActs.Total),
+        new EncounterDefinition(new EncounterDefId("enc_a5_skirmish_c"), "Nether Skirmish C", [], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish, ActNumber: RunActs.Total),
+        new EncounterDefinition(new EncounterDefId("enc_a5_elite_a"), "Void Elite A", [], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: RunActs.Total),
+        new EncounterDefinition(new EncounterDefId("enc_a5_elite_b"), "Void Elite B", [], BattlefieldLayout.Standard7x6, EncounterTier.Elite, ActNumber: RunActs.Total),
+        new EncounterDefinition(new EncounterDefId("enc_a5_boss_a"), "Leviathan A", [], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: RunActs.Total),
+        new EncounterDefinition(new EncounterDefId("enc_a5_boss_b"), "Leviathan B", [], BattlefieldLayout.Standard7x6, EncounterTier.Boss, ActNumber: RunActs.Total)
+    ];
+
+    /// <summary>The one anomaly event the Void Dimension's rift floor draws.</summary>
+    public static IReadOnlyList<AnomalyEventDefinition> VoidEvents { get; } =
+    [
+        new AnomalyEventDefinition(new AnomalyEventDefId("evt_void_rift"), "Void Rift", "A tear in space.", [])
     ];
 }

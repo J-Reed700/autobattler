@@ -9,20 +9,24 @@ namespace AstralBreach.BalanceRunner.Progression;
 /// <summary>Builds the deck, relics, Max HP and items a commander is assumed to have reached by a given act.</summary>
 internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, ProgressionScenario scenario, StarterKit starterKit)
 {
+    // The acts from which a commander is assumed to carry its scenario's Act 2 and Act 3 additions.
     private const int SecondAct = 2;
     private const int ThirdAct = 3;
-    private const int FourthAct = 4;
     private const int UpgradedCardsInSecondAct = 3;
     private const int UpgradedCardsInThirdAct = 6;
     private const int UpgradedCardsInFourthAct = 8;
+    private const int UpgradedCardsInFifthAct = 10;
     private const int VeteranUnitsInSecondAct = 2;
     private const int ApexUnitsInThirdAct = 1;
     private const int VeteranUnitsInThirdAct = 2;
     private const int ApexUnitsInFourthAct = 3;
     private const int VeteranUnitsInFourthAct = 3;
+    private const int ApexUnitsInFifthAct = 4;
+    private const int VeteranUnitsInFifthAct = 3;
     private const int MaxHpBonusInSecondAct = 10;
     private const int MaxHpBonusInThirdAct = 20;
     private const int MaxHpBonusInFourthAct = 30;
+    private const int MaxHpBonusInFifthAct = 40;
 
     /// <summary>The commander's profile when it enters <paramref name="actNumber"/>.</summary>
     public ProgressionProfile Build(CommanderDefinition commander, int actNumber)
@@ -40,18 +44,20 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
     private static int MaxHpBonus(int actNumber) => actNumber switch
     {
         1 => 0,
-        SecondAct => MaxHpBonusInSecondAct,
-        ThirdAct => MaxHpBonusInThirdAct,
-        FourthAct => MaxHpBonusInFourthAct,
+        2 => MaxHpBonusInSecondAct,
+        3 => MaxHpBonusInThirdAct,
+        4 => MaxHpBonusInFourthAct,
+        5 => MaxHpBonusInFifthAct,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no progression profile.")
     };
 
     private static int UpgradedCardCount(int actNumber) => actNumber switch
     {
         1 => 0,
-        SecondAct => UpgradedCardsInSecondAct,
-        ThirdAct => UpgradedCardsInThirdAct,
-        FourthAct => UpgradedCardsInFourthAct,
+        2 => UpgradedCardsInSecondAct,
+        3 => UpgradedCardsInThirdAct,
+        4 => UpgradedCardsInFourthAct,
+        5 => UpgradedCardsInFifthAct,
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no progression profile.")
     };
 
@@ -99,9 +105,10 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
     private static (int Apex, int Veteran) AscendedUnitCounts(int actNumber) => actNumber switch
     {
         1 => (0, 0),
-        SecondAct => (0, VeteranUnitsInSecondAct),
-        ThirdAct => (ApexUnitsInThirdAct, VeteranUnitsInThirdAct),
-        FourthAct => (ApexUnitsInFourthAct, VeteranUnitsInFourthAct),
+        2 => (0, VeteranUnitsInSecondAct),
+        3 => (ApexUnitsInThirdAct, VeteranUnitsInThirdAct),
+        4 => (ApexUnitsInFourthAct, VeteranUnitsInFourthAct),
+        5 => (ApexUnitsInFifthAct, VeteranUnitsInFifthAct),
         _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no ascension profile.")
     };
 

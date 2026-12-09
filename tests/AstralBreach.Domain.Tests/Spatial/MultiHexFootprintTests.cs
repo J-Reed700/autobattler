@@ -15,8 +15,10 @@ public sealed class MultiHexFootprintTests
     {
         Assert.Equal(1, UnitFootprints.HexCount(UnitFootprint.Single));
         Assert.Equal(4, UnitFootprints.HexCount(UnitFootprint.ColossalDiamond));
+        Assert.Equal(7, UnitFootprints.HexCount(UnitFootprint.LeviathanRing));
         Assert.False(UnitFootprints.IsImmovable(UnitFootprint.Single));
         Assert.True(UnitFootprints.IsImmovable(UnitFootprint.ColossalDiamond));
+        Assert.True(UnitFootprints.IsImmovable(UnitFootprint.LeviathanRing));
 
         HexCoord anchor = HexCoord.FromOffset(6, 3);
         ImmutableArray<HexCoord> occupied = UnitFootprints.OccupiedHexes(UnitFootprint.ColossalDiamond, anchor);
@@ -24,12 +26,22 @@ public sealed class MultiHexFootprintTests
             [anchor, anchor.Add(new(1, 0)), anchor.Add(new(0, -1)), anchor.Add(new(1, -1))],
             occupied);
 
+        HexCoord leviathanAnchor = HexCoord.FromOffset(8, 4);
+        ImmutableArray<HexCoord> ring = UnitFootprints.OccupiedHexes(UnitFootprint.LeviathanRing, leviathanAnchor);
+        Assert.Equal(7, ring.Length);
+        Assert.Equal(leviathanAnchor, ring[0]);
+        Assert.Equal(7, ring.Distinct().Count());
+        foreach (HexCoord dir in HexCoord.Directions)
+        {
+            Assert.Contains(leviathanAnchor.Add(dir), ring);
+        }
+
         Assert.Throws<ArgumentOutOfRangeException>(() => UnitFootprints.Offsets((UnitFootprint)99));
         Assert.Throws<ArgumentOutOfRangeException>(() => UnitFootprints.IsImmovable((UnitFootprint)99));
     }
 
     [Fact]
-    public void BattlefieldLayoutsExposeStandardAndColossalDimensionsAndDeployZones()
+    public void BattlefieldLayoutsExposeStandardColossalAndLeviathanDimensionsAndDeployZones()
     {
         Assert.Equal(7, BattlefieldLayouts.Columns(BattlefieldLayout.Standard7x6));
         Assert.Equal(6, BattlefieldLayouts.Rows(BattlefieldLayout.Standard7x6));
@@ -38,16 +50,54 @@ public sealed class MultiHexFootprintTests
         Assert.Equal(9, BattlefieldLayouts.Columns(BattlefieldLayout.Colossal9x7));
         Assert.Equal(7, BattlefieldLayouts.Rows(BattlefieldLayout.Colossal9x7));
         Assert.Equal(4, BattlefieldLayouts.PlayerDeployColumns(BattlefieldLayout.Colossal9x7));
+
+        Assert.Equal(11, BattlefieldLayouts.Columns(BattlefieldLayout.Leviathan11x8));
+        Assert.Equal(8, BattlefieldLayouts.Rows(BattlefieldLayout.Leviathan11x8));
+        Assert.Equal(5, BattlefieldLayouts.PlayerDeployColumns(BattlefieldLayout.Leviathan11x8));
+        Assert.Equal(6, BattlefieldLayouts.EnemyMinColumn(BattlefieldLayout.Leviathan11x8));
         Assert.Throws<ArgumentOutOfRangeException>(() => BattlefieldLayouts.Columns((BattlefieldLayout)99));
 
-        var grid = new BattlefieldGrid(BattlefieldLayout.Colossal9x7);
-        Assert.Equal(9, grid.Columns);
-        Assert.Equal(7, grid.Rows);
-        Assert.Equal(63, grid.AllHexes.Count);
-        Assert.True(grid.IsInStartingZone(Faction.Player, HexCoord.FromOffset(3, 3)));
-        Assert.False(grid.IsInStartingZone(Faction.Player, HexCoord.FromOffset(4, 3)));
-        Assert.False(grid.IsInStartingZone(Faction.Enemy, HexCoord.FromOffset(4, 3)));
-        Assert.True(grid.IsInStartingZone(Faction.Enemy, HexCoord.FromOffset(5, 3)));
+        var colossalGrid = new BattlefieldGrid(BattlefieldLayout.Colossal9x7);
+        Assert.Equal(9, colossalGrid.Columns);
+        Assert.Equal(7, colossalGrid.Rows);
+        Assert.Equal(63, colossalGrid.AllHexes.Count);
+        Assert.True(colossalGrid.IsInStartingZone(Faction.Player, HexCoord.FromOffset(3, 3)));
+        Assert.False(colossalGrid.IsInStartingZone(Faction.Player, HexCoord.FromOffset(4, 3)));
+        Assert.False(colossalGrid.IsInStartingZone(Faction.Enemy, HexCoord.FromOffset(4, 3)));
+        Assert.True(colossalGrid.IsInStartingZone(Faction.Enemy, HexCoord.FromOffset(5, 3)));
+
+        var leviathanGrid = new BattlefieldGrid(BattlefieldLayout.Leviathan11x8);
+        Assert.Equal(11, leviathanGrid.Columns);
+        Assert.Equal(8, leviathanGrid.Rows);
+        Assert.Equal(88, leviathanGrid.AllHexes.Count);
+        Assert.True(leviathanGrid.IsInStartingZone(Faction.Player, HexCoord.FromOffset(4, 4)));
+        Assert.False(leviathanGrid.IsInStartingZone(Faction.Player, HexCoord.FromOffset(5, 4)));
+        Assert.False(leviathanGrid.IsInStartingZone(Faction.Enemy, HexCoord.FromOffset(5, 4)));
+        Assert.True(leviathanGrid.IsInStartingZone(Faction.Enemy, HexCoord.FromOffset(6, 4)));
+    }
+
+    [Fact]
+    public void LeviathanRingOccupiesSevenHexesAndHasExactTwelveSurroundingNeighborsOn11x8()
+    {
+        var grid = new BattlefieldGrid(BattlefieldLayout.Leviathan11x8);
+        HexCoord anchor = HexCoord.FromOffset(8, 4);
+
+        grid.PlaceUnit(BossId, anchor, UnitFootprint.LeviathanRing);
+
+        ImmutableArray<HexCoord> occupied = grid.OccupiedHexesOf(BossId);
+        Assert.Equal(7, occupied.Length);
+        Assert.All(occupied, hex => Assert.True(grid.IsInStartingZone(Faction.Enemy, hex)));
+
+        IReadOnlyList<HexCoord> surround = grid.NeighborsOf(BossId);
+        Assert.Equal(12, surround.Count);
+        foreach (HexCoord hex in surround)
+        {
+            Assert.DoesNotContain(hex, occupied);
+            Assert.Equal(1, grid.DistanceFromHexToUnit(hex, BossId));
+        }
+
+        Assert.True(grid.Remove(BossId));
+        Assert.All(occupied, hex => Assert.False(grid.IsOccupied(hex)));
     }
 
     [Fact]

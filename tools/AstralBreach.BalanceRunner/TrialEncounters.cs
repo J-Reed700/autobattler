@@ -24,11 +24,31 @@ internal static class TrialEncounters
         return BattleEncounterSetup.AtFloor(encounter, TierFloor(encounter.ActNumber, encounter.Tier), breachDepth);
     }
 
-    private static int TierFloor(int actNumber, EncounterTier tier) => tier switch
+    private static int TierFloor(int actNumber, EncounterTier tier)
     {
-        EncounterTier.Boss => ActMapLayout.ForAct(actNumber).BossFloor,
-        EncounterTier.Elite => RunActs.IsMythicBreach(actNumber) ? ActMapLayout.MythicVanguardFloor : EliteFloor,
-        EncounterTier.Skirmish => SkirmishFloor,
-        _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Unknown encounter tier.")
+        ActMapSpec spec = ActMapLayout.ForAct(actNumber);
+        return tier switch
+        {
+            EncounterTier.Boss => spec.BossFloor,
+            EncounterTier.Elite => EliteFloorOn(spec.Shape),
+            EncounterTier.Skirmish => SkirmishFloorOn(spec.Shape),
+            _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Unknown encounter tier.")
+        };
+    }
+
+    private static int EliteFloorOn(ActMapShape shape) => shape switch
+    {
+        ActMapShape.RolledStarChart => EliteFloor,
+        ActMapShape.MythicGauntlet => ActMapLayout.MythicVanguardFloor,
+        ActMapShape.VoidAscent => ActMapLayout.VoidVanguardFloor,
+        _ => throw new ArgumentOutOfRangeException(nameof(shape), shape, "Unknown act map shape.")
+    };
+
+    private static int SkirmishFloorOn(ActMapShape shape) => shape switch
+    {
+        ActMapShape.RolledStarChart => SkirmishFloor,
+        ActMapShape.MythicGauntlet => throw new ArgumentOutOfRangeException(nameof(shape), shape, "The Mythic Breach has no Skirmish floor."),
+        ActMapShape.VoidAscent => ActMapLayout.VoidSkirmishFloor,
+        _ => throw new ArgumentOutOfRangeException(nameof(shape), shape, "Unknown act map shape.")
     };
 }

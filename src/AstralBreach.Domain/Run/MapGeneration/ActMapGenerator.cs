@@ -72,11 +72,22 @@ public sealed class ActMapGenerator : IActMapGenerator
         IReadOnlyList<AnomalyEventDefinition> events,
         DeterministicRng rng)
     {
-        if (RunActs.IsMythicBreach(actNumber))
+        ActMapShape shape = ActMapLayout.ForAct(actNumber).Shape;
+        return shape switch
         {
-            return MythicBreachMapBuilder.Build(actNumber, pools, rng);
-        }
+            ActMapShape.RolledStarChart => RollStarChart(actNumber, pools, events, rng),
+            ActMapShape.MythicGauntlet => MythicBreachMapBuilder.Build(actNumber, pools, rng),
+            ActMapShape.VoidAscent => VoidDimensionMapBuilder.Build(actNumber, pools, events, rng),
+            _ => throw new InvalidOperationException($"Undefined act map shape {shape}.")
+        };
+    }
 
+    private static ActMap RollStarChart(
+        int actNumber,
+        EncounterPools pools,
+        IReadOnlyList<AnomalyEventDefinition> events,
+        DeterministicRng rng)
+    {
         MapDraft draft = DraftPlacement.Place(RandomWalkCarver.Carve(rng), rng);
         NodeTypeAssigner.Assign(draft, rng);
         SectorModifierAssigner.Assign(actNumber, draft, rng);

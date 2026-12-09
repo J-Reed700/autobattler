@@ -4526,17 +4526,17 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Half sun, half razor. Pick whichever side kills you slower.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: KINETIC DREADNOUGHT says "All batteries loaded. Brace for a full broadside."
-== checkpoint 251 at frame 712: boss_kinetic_dreadnought's entrance taunt as its battle opens
-resource Image#060a6d49c5c14f24
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #33fa79f3122f91aa}
-resource Image#0cb4c5f54884a53e
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b6edd9e9914b3e58}
-resource ImageTexture#402aa5ac15fcfd06
-  image = Image#0cb4c5f54884a53e
-resource ImageTexture#c29809b3ae5eec38
-  image = Image#060a6d49c5c14f24
-  metadata/pixelforge_strip = ImageTexture#402aa5ac15fcfd06
+event bark shown in the boss slot: KHA'THUN, THE UNRAVELER says "Your angles are crude, Commander. Let me fold this grid inside out."
+== checkpoint 251 at frame 712: boss_khathun_architect's entrance taunt as its battle opens
+resource Image#f3f4a355f06155f0
+  data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #a20f6418d9f209bc}
+resource Image#cc41ce920412dd60
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #5b7c0ea828eb2fde}
+resource ImageTexture#78ffa7322466b0ed
+  image = Image#cc41ce920412dd60
+resource ImageTexture#2bb009cf41ec851e
+  image = Image#f3f4a355f06155f0
+  metadata/pixelforge_strip = ImageTexture#78ffa7322466b0ed
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -4574,6 +4574,174 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
   position = (28.0000, 0.0000)
   size = (377.0000, 81.0000)
+  minimum_size = (265.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -320.0000
+  offset_right = 57.0000
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (265.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 0
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (374.0000, 81.0000)
+  minimum_size = (262.0000, 64.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/margin_left = 9
+  theme_override_constants/margin_top = 7
+  theme_override_constants/margin_right = 11
+  theme_override_constants/margin_bottom = 7
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (9.0000, 7.0000)
+  size = (354.0000, 67.0000)
+  minimum_size = (242.0000, 50.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 10
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 9.0000)
+  size = (294.0000, 49.0000)
+  minimum_size = (182.0000, 49.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (294.0000, 14.0000)
+  minimum_size = (182.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8102, 0.4352, 0.4798, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "KHA'THUN, THE UNRAVELER"
+  horizontal_alignment = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 33.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Your angles are crude, Commander. Let me fold this grid inside out.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#2bb009cf41ec851e
+  expand_mode = 1
+  stretch_mode = 5
+event bark shown in the boss slot: KHA'THUN, THE UNRAVELER says "Every law of this arena was drafted by my hand — and I am erasing it."
+== checkpoint 252 at frame 713: boss_khathun_architect's entrance taunt as it arrives
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (263.0000, 64.0000)
+  minimum_size = (263.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  offset_right = 263.0000
+  offset_bottom = 64.0000
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#33f67d65853296d0
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 33.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Every law of this arena was drafted by my hand — and I am erasing it.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+event bark shown in the boss slot: KHA'THUN, THE UNRAVELER says "Stand where you think you are safe. Distance means nothing in the Void."
+== checkpoint 253 at frame 714: boss_khathun_architect's entrance taunt with no delay
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.1942)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (22.5624, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (265.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -325.4376
+  offset_right = 51.5624
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 33.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Stand where you think you are safe. Distance means nothing in the Void.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+event bark shown in the boss slot: KINETIC DREADNOUGHT says "Hold your formation if you want. My shells will scatter it."
+== checkpoint 254 at frame 715: boss_kinetic_dreadnought's entrance taunt as its battle opens
+resource Image#060a6d49c5c14f24
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #33fa79f3122f91aa}
+resource Image#0cb4c5f54884a53e
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #b6edd9e9914b3e58}
+resource ImageTexture#402aa5ac15fcfd06
+  image = Image#0cb4c5f54884a53e
+resource ImageTexture#c29809b3ae5eec38
+  image = Image#060a6d49c5c14f24
+  metadata/pixelforge_strip = ImageTexture#402aa5ac15fcfd06
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (28.0000, 0.0000)
+  size = (377.0000, 81.0000)
   minimum_size = (263.0000, 64.0000)
   custom_minimum_size = (260.0000, 62.0000)
   layout_mode = 0
@@ -4585,10 +4753,35 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (263.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 0
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (374.0000, 81.0000)
+  minimum_size = (260.0000, 64.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/margin_left = 9
+  theme_override_constants/margin_top = 7
+  theme_override_constants/margin_right = 11
+  theme_override_constants/margin_bottom = 7
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (9.0000, 7.0000)
+  size = (354.0000, 67.0000)
+  minimum_size = (240.0000, 50.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 10
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 9.0000)
   size = (294.0000, 49.0000)
-  minimum_size = (180.0000, 31.0000)
+  minimum_size = (180.0000, 49.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 4
@@ -4607,13 +4800,13 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 33.0000)
-  minimum_size = (180.0000, 15.0000)
+  minimum_size = (180.0000, 33.0000)
   custom_minimum_size = (180.0000, 0.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"All batteries loaded. Brace for a full broadside.\""
+  text = "\"Hold your formation if you want. My shells will scatter it.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
@@ -4625,27 +4818,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#c29809b3ae5eec38
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: KINETIC DREADNOUGHT says "Hold your formation if you want. My shells will scatter it."
-== checkpoint 252 at frame 713: boss_kinetic_dreadnought's entrance taunt as it arrives
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (263.0000, 64.0000)
-  minimum_size = (263.0000, 64.0000)
-  custom_minimum_size = (260.0000, 62.0000)
-  layout_mode = 0
-  offset_right = 263.0000
-  offset_bottom = 64.0000
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#33f67d65853296d0
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, 9.0000)
-  size = (294.0000, 49.0000)
-  minimum_size = (180.0000, 49.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 2
+event bark shown in the boss slot: KINETIC DREADNOUGHT says "Siege locks engaged. Nowhere on this deck is out of range."
+== checkpoint 255 at frame 716: boss_kinetic_dreadnought's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 33.0000)
@@ -4655,11 +4829,11 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Hold your formation if you want. My shells will scatter it.\""
+  text = "\"Siege locks engaged. Nowhere on this deck is out of range.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: KINETIC DREADNOUGHT says "Siege locks engaged. Nowhere on this deck is out of range."
-== checkpoint 253 at frame 714: boss_kinetic_dreadnought's entrance taunt with no delay
+event bark shown in the boss slot: KINETIC DREADNOUGHT says "All batteries loaded. Brace for a full broadside."
+== checkpoint 256 at frame 717: boss_kinetic_dreadnought's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -4687,20 +4861,29 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 18.0000)
+  size = (294.0000, 31.0000)
+  minimum_size = (180.0000, 31.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
-  size = (294.0000, 33.0000)
-  minimum_size = (180.0000, 33.0000)
+  size = (294.0000, 15.0000)
+  minimum_size = (180.0000, 15.0000)
   custom_minimum_size = (180.0000, 0.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Siege locks engaged. Nowhere on this deck is out of range.\""
+  text = "\"All batteries loaded. Brace for a full broadside.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: MALAKOR, THE OSSUARY ARCH-LICH says "Flesh is an insult to bone. Let the Ossuary correct you."
-== checkpoint 254 at frame 715: boss_malakor's entrance taunt as its battle opens
+event bark shown in the boss slot: MALAKOR, THE OSSUARY ARCH-LICH says "Every fallen champion becomes another servant at my altar."
+== checkpoint 257 at frame 718: boss_malakor's entrance taunt as its battle opens
 resource Image#166e299412db7705
   data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #2e10163ba46e7a25}
 resource Image#3aeccc4ef5f59259
@@ -4763,9 +4946,9 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ 
   mouse_filter = 2
   theme_override_constants/separation = 10
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, 9.0000)
-  size = (294.0000, 49.0000)
-  minimum_size = (238.0000, 31.0000)
+  position = (0.0000, 18.0000)
+  size = (294.0000, 31.0000)
+  minimum_size = (238.0000, 49.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 4
@@ -4784,13 +4967,13 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 33.0000)
-  minimum_size = (180.0000, 15.0000)
+  minimum_size = (180.0000, 33.0000)
   custom_minimum_size = (180.0000, 0.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Flesh is an insult to bone. Let the Ossuary correct you.\""
+  text = "\"Every fallen champion becomes another servant at my altar.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
@@ -4802,17 +4985,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#1c1159aeaa8956e9
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: MALAKOR, THE OSSUARY ARCH-LICH says "Every fallen champion becomes another servant at my altar."
-== checkpoint 255 at frame 716: boss_malakor's entrance taunt as it arrives
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, 9.0000)
-  size = (294.0000, 49.0000)
-  minimum_size = (238.0000, 49.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 2
+event bark shown in the boss slot: MALAKOR, THE OSSUARY ARCH-LICH says "Your dead already answer to my bell. Stand still while I claim the rest."
+== checkpoint 258 at frame 719: boss_malakor's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 33.0000)
@@ -4822,11 +4996,11 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Every fallen champion becomes another servant at my altar.\""
+  text = "\"Your dead already answer to my bell. Stand still while I claim the rest.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: MALAKOR, THE OSSUARY ARCH-LICH says "Your dead already answer to my bell. Stand still while I claim the rest."
-== checkpoint 256 at frame 717: boss_malakor's entrance taunt with no delay
+event bark shown in the boss slot: MALAKOR, THE OSSUARY ARCH-LICH says "Flesh is an insult to bone. Let the Ossuary correct you."
+== checkpoint 259 at frame 720: boss_malakor's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -4854,6 +5028,84 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 18.0000)
+  size = (294.0000, 31.0000)
+  minimum_size = (238.0000, 31.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 15.0000)
+  minimum_size = (180.0000, 15.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Flesh is an insult to bone. Let the Ossuary correct you.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+event bark shown in the boss slot: OCULARIS, THE BLIND STAR-GAZER says "A thousand dead stars open inside my iris. Look back and unravel."
+== checkpoint 260 at frame 721: boss_ocularis_unseen's entrance taunt as its battle opens
+resource Image#d19e7674658ed45e
+  data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #16a3cc6f66e3f29e}
+resource Image#d2fe6959382a5546
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #41dcd4e63b06bb09}
+resource ImageTexture#187975685019e0af
+  image = Image#d2fe6959382a5546
+resource ImageTexture#3992f27c0dc17dd2
+  image = Image#d19e7674658ed45e
+  metadata/pixelforge_strip = ImageTexture#187975685019e0af
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (28.0000, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (321.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -320.0000
+  offset_right = 57.0000
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 18.0000)
+  size = (294.0000, 31.0000)
+  minimum_size = (238.0000, 49.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (294.0000, 14.0000)
+  minimum_size = (238.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8102, 0.4352, 0.4798, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "OCULARIS, THE BLIND STAR-GAZER"
+  horizontal_alignment = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 33.0000)
@@ -4863,11 +5115,84 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Your dead already answer to my bell. Stand still while I claim the rest.\""
+  text = "\"A thousand dead stars open inside my iris. Look back and unravel.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#3992f27c0dc17dd2
+  expand_mode = 1
+  stretch_mode = 5
+event bark shown in the boss slot: OCULARIS, THE BLIND STAR-GAZER says "Your minds are already leaking into the rift. Step forward and forget your names."
+== checkpoint 261 at frame 722: boss_ocularis_unseen's entrance taunt as it arrives
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 33.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Your minds are already leaking into the rift. Step forward and forget your names.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+event bark shown in the boss slot: OCULARIS, THE BLIND STAR-GAZER says "No shield blocks a gaze that sees through geometry itself."
+== checkpoint 262 at frame 723: boss_ocularis_unseen's entrance taunt with no delay
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.1942)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (22.5624, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (321.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -325.4376
+  offset_right = 51.5624
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 9.0000)
+  size = (294.0000, 49.0000)
+  minimum_size = (238.0000, 49.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 33.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"No shield blocks a gaze that sees through geometry itself.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "Welcome to the crusher pit. Wipe your boots on the turrets."
-== checkpoint 257 at frame 718: boss_scrapyard_sovereign's entrance taunt as its battle opens
+== checkpoint 263 at frame 724: boss_scrapyard_sovereign's entrance taunt as its battle opens
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -4961,7 +5286,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   expand_mode = 1
   stretch_mode = 5
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "That hull armor you're wearing? Looks like scrap metal to me."
-== checkpoint 258 at frame 719: boss_scrapyard_sovereign's entrance taunt as it arrives
+== checkpoint 264 at frame 725: boss_scrapyard_sovereign's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 33.0000)
@@ -4975,7 +5300,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "Drop chutes hot. Let's see how you dance around live rotary fire."
-== checkpoint 259 at frame 720: boss_scrapyard_sovereign's entrance taunt with no delay
+== checkpoint 265 at frame 726: boss_scrapyard_sovereign's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -5015,8 +5340,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Drop chutes hot. Let's see how you dance around live rotary fire.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: SOL-MAW, THE ASTRAL DREADWYRM says "You descended into the Breach to warm my clutch. Kneel and burn."
-== checkpoint 260 at frame 721: boss_sol_maw's entrance taunt as its battle opens
+event bark shown in the boss slot: SOL-MAW, THE ASTRAL DREADWYRM says "My scales remember the first furnace. Your armor will melt in seconds."
+== checkpoint 266 at frame 727: boss_sol_maw's entrance taunt as its battle opens
 resource Image#a0088529462e259a
   data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #cd86a9151d8c56a1}
 resource Image#35953c055eff538c
@@ -5106,7 +5431,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"You descended into the Breach to warm my clutch. Kneel and burn.\""
+  text = "\"My scales remember the first furnace. Your armor will melt in seconds.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
@@ -5118,8 +5443,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#a4d6912011b2c0ae
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: SOL-MAW, THE ASTRAL DREADWYRM says "A star died to kindle my throat. Step closer and turn to ash."
-== checkpoint 261 at frame 722: boss_sol_maw's entrance taunt as it arrives
+event bark shown in the boss slot: SOL-MAW, THE ASTRAL DREADWYRM says "You descended into the Breach to warm my clutch. Kneel and burn."
+== checkpoint 267 at frame 728: boss_sol_maw's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 33.0000)
@@ -5129,11 +5454,11 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"A star died to kindle my throat. Step closer and turn to ash.\""
+  text = "\"You descended into the Breach to warm my clutch. Kneel and burn.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: SOL-MAW, THE ASTRAL DREADWYRM says "My scales remember the first furnace. Your armor will melt in seconds."
-== checkpoint 262 at frame 723: boss_sol_maw's entrance taunt with no delay
+event bark shown in the boss slot: SOL-MAW, THE ASTRAL DREADWYRM says "A star died to kindle my throat. Step closer and turn to ash."
+== checkpoint 268 at frame 729: boss_sol_maw's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -5170,11 +5495,11 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"My scales remember the first furnace. Your armor will melt in seconds.\""
+  text = "\"A star died to kindle my throat. Step closer and turn to ash.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: VOID HARVESTER says "Step back all you like. The sweep brings you to me."
-== checkpoint 263 at frame 724: boss_void_harvester's entrance taunt as its battle opens
+== checkpoint 269 at frame 730: boss_void_harvester's entrance taunt as its battle opens
 resource Image#f9b06b82eeb9b5cd
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0fe9d93e38b9d75f}
 resource Image#bd4d230ddef8348b
@@ -5277,7 +5602,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   expand_mode = 1
   stretch_mode = 5
 event bark shown in the boss slot: VOID HARVESTER says "Every blade-mark bleeds the rift. Nothing leaves whole."
-== checkpoint 264 at frame 725: boss_void_harvester's entrance taunt as it arrives
+== checkpoint 270 at frame 731: boss_void_harvester's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 9.0000)
   size = (294.0000, 49.0000)
@@ -5300,7 +5625,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: VOID HARVESTER says "Friend or foe, every soul that falls feeds the harvest."
-== checkpoint 265 at frame 726: boss_void_harvester's entrance taunt with no delay
+== checkpoint 271 at frame 732: boss_void_harvester's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -5349,8 +5674,184 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Friend or foe, every soul that falls feeds the harvest.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: FORGE COLOSSUS says "Small hammers. Loud mouths. Feed the slag pit."
-== checkpoint 266 at frame 727: forge_colossus's entrance taunt as its battle opens
+event bark shown in the boss slot: YOGG-VAEL, THE CRAWLING CHASM says "The chasm crawls upward to meet you. Feed the rings of teeth."
+== checkpoint 272 at frame 733: boss_yogg_vael's entrance taunt as its battle opens
+resource Image#ef62b7034b9b50ba
+  data = {"width": 512, "height": 512, "format": "RGBA8", "mipmaps": true, "data": bytes[1398100] #ff1db0b41a47f526}
+resource Image#84c68b330eeb88a0
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #e0b8f24fe10a1662}
+resource ImageTexture#824b7a81adb9265f
+  image = Image#84c68b330eeb88a0
+resource ImageTexture#152bc70a6c252f83
+  image = Image#ef62b7034b9b50ba
+  metadata/pixelforge_strip = ImageTexture#824b7a81adb9265f
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (28.0000, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (313.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -320.0000
+  offset_right = 57.0000
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (313.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 0
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (374.0000, 81.0000)
+  minimum_size = (310.0000, 64.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/margin_left = 9
+  theme_override_constants/margin_top = 7
+  theme_override_constants/margin_right = 11
+  theme_override_constants/margin_bottom = 7
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (9.0000, 7.0000)
+  size = (354.0000, 67.0000)
+  minimum_size = (290.0000, 50.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 10
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 18.0000)
+  size = (294.0000, 31.0000)
+  minimum_size = (230.0000, 49.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (294.0000, 14.0000)
+  minimum_size = (230.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8102, 0.4352, 0.4798, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "YOGG-VAEL, THE CRAWLING CHASM"
+  horizontal_alignment = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 33.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"The chasm crawls upward to meet you. Feed the rings of teeth.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#152bc70a6c252f83
+  expand_mode = 1
+  stretch_mode = 5
+event bark shown in the boss slot: YOGG-VAEL, THE CRAWLING CHASM says "Every hex you stand on is already part of my gullet."
+== checkpoint 273 at frame 734: boss_yogg_vael's entrance taunt as it arrives
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 18.0000)
+  size = (294.0000, 31.0000)
+  minimum_size = (230.0000, 31.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 15.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Every hex you stand on is already part of my gullet.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+event bark shown in the boss slot: YOGG-VAEL, THE CRAWLING CHASM says "Brace your frontline. I will swallow the steel and the souls alike."
+== checkpoint 274 at frame 735: boss_yogg_vael's entrance taunt with no delay
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.1942)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (22.5624, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (313.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -325.4376
+  offset_right = 51.5624
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 9.0000)
+  size = (294.0000, 49.0000)
+  minimum_size = (230.0000, 49.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 33.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Brace your frontline. I will swallow the steel and the souls alike.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+event bark shown in the boss slot: FORGE COLOSSUS says "FURNACE OPEN. STEP INTO THE CRUCIBLE."
+== checkpoint 275 at frame 736: forge_colossus's entrance taunt as its battle opens
 resource Image#b78eed2985ccf638
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ef5ad7cc29773456}
 resource Image#8c10bfa4dfc3de11
@@ -5387,6 +5888,40 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (263.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 0
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (374.0000, 81.0000)
+  minimum_size = (260.0000, 64.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/margin_left = 9
+  theme_override_constants/margin_top = 7
+  theme_override_constants/margin_right = 11
+  theme_override_constants/margin_bottom = 7
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (9.0000, 7.0000)
+  size = (354.0000, 67.0000)
+  minimum_size = (240.0000, 50.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 10
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 9.0000)
+  size = (294.0000, 49.0000)
+  minimum_size = (180.0000, 31.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (294.0000, 14.0000)
@@ -5399,14 +5934,14 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   horizontal_alignment = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
-  size = (294.0000, 15.0000)
+  size = (294.0000, 33.0000)
   minimum_size = (180.0000, 15.0000)
   custom_minimum_size = (180.0000, 0.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Small hammers. Loud mouths. Feed the slag pit.\""
+  text = "\"FURNACE OPEN. STEP INTO THE CRUCIBLE.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
@@ -5418,11 +5953,52 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#346f78002e44c585
   expand_mode = 1
   stretch_mode = 5
+event bark shown in the boss slot: FORGE COLOSSUS says "Small hammers. Loud mouths. Feed the slag pit."
+== checkpoint 276 at frame 737: forge_colossus's entrance taunt as it arrives
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 15.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Small hammers. Loud mouths. Feed the slag pit.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
 event bark shown in the boss slot: FORGE COLOSSUS says "My pistons were built to flatten better crews than yours."
-== checkpoint 267 at frame 728: forge_colossus's entrance taunt as it arrives
+== checkpoint 277 at frame 738: forge_colossus's entrance taunt with no delay
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.1942)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (22.5624, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (263.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -325.4376
+  offset_right = 51.5624
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, 18.0000)
-  size = (294.0000, 31.0000)
+  position = (0.0000, 9.0000)
+  size = (294.0000, 49.0000)
   minimum_size = (180.0000, 49.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -5431,7 +6007,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_constants/separation = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
-  size = (294.0000, 15.0000)
+  size = (294.0000, 33.0000)
   minimum_size = (180.0000, 33.0000)
   custom_minimum_size = (180.0000, 0.0000)
   layout_mode = 2
@@ -5441,8 +6017,100 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"My pistons were built to flatten better crews than yours.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: FORGE COLOSSUS says "FURNACE OPEN. STEP INTO THE CRUCIBLE."
-== checkpoint 268 at frame 729: forge_colossus's entrance taunt with no delay
+event bark shown in the boss slot: OBSIDIAN WARDEN says "You crossed the gate. You do not cross back."
+== checkpoint 278 at frame 739: obsidian_warden's entrance taunt as its battle opens
+resource Image#a0ab537b1dcd73d7
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8a5c9f6457926d8d}
+resource Image#1d1b217ec3bc4f28
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a477e65790c1e585}
+resource ImageTexture#c78086ab43170887
+  image = Image#1d1b217ec3bc4f28
+resource ImageTexture#a4ab873535ab2d36
+  image = Image#a0ab537b1dcd73d7
+  metadata/pixelforge_strip = ImageTexture#c78086ab43170887
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
+  position = (772.0000, 64.0000)
+  size = (348.0000, 74.0000)
+  minimum_size = (0.0000, 0.0000)
+  modulate = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -668.0000
+  offset_top = 64.0000
+  offset_right = -320.0000
+  offset_bottom = 138.0000
+  mouse_filter = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (28.0000, 0.0000)
+  size = (377.0000, 81.0000)
+  minimum_size = (263.0000, 64.0000)
+  custom_minimum_size = (260.0000, 62.0000)
+  layout_mode = 0
+  anchor_left = 1.0000
+  anchor_right = 1.0000
+  offset_left = -320.0000
+  offset_right = 57.0000
+  offset_bottom = 81.0000
+  grow_horizontal = 0
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 9.0000)
+  size = (294.0000, 49.0000)
+  minimum_size = (180.0000, 31.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (294.0000, 14.0000)
+  minimum_size = (118.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8102, 0.4352, 0.4798, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "OBSIDIAN WARDEN"
+  horizontal_alignment = 2
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 15.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"You crossed the gate. You do not cross back.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (48.0000, 48.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#a4ab873535ab2d36
+  expand_mode = 1
+  stretch_mode = 5
+event bark shown in the boss slot: OBSIDIAN WARDEN says "Armor locked. Come break yourselves on the hull."
+== checkpoint 279 at frame 740: obsidian_warden's entrance taunt as it arrives
+node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 16.0000)
+  size = (294.0000, 33.0000)
+  minimum_size = (180.0000, 15.0000)
+  custom_minimum_size = (180.0000, 0.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 12
+  text = "\"Armor locked. Come break yourselves on the hull.\""
+  horizontal_alignment = 2
+  autowrap_mode = 3
+event bark shown in the boss slot: OBSIDIAN WARDEN says "Perimeter sealed. Trespassers get ground to dust."
+== checkpoint 280 at frame 741: obsidian_warden's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -5488,135 +6156,11 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"FURNACE OPEN. STEP INTO THE CRUCIBLE.\""
-  horizontal_alignment = 2
-  autowrap_mode = 3
-event bark shown in the boss slot: OBSIDIAN WARDEN says "Perimeter sealed. Trespassers get ground to dust."
-== checkpoint 269 at frame 730: obsidian_warden's entrance taunt as its battle opens
-resource Image#a0ab537b1dcd73d7
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8a5c9f6457926d8d}
-resource Image#1d1b217ec3bc4f28
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a477e65790c1e585}
-resource ImageTexture#c78086ab43170887
-  image = Image#1d1b217ec3bc4f28
-resource ImageTexture#a4ab873535ab2d36
-  image = Image#a0ab537b1dcd73d7
-  metadata/pixelforge_strip = ImageTexture#c78086ab43170887
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
-  position = (772.0000, 64.0000)
-  size = (348.0000, 74.0000)
-  minimum_size = (0.0000, 0.0000)
-  modulate = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-  layout_mode = 0
-  anchor_left = 1.0000
-  anchor_right = 1.0000
-  offset_left = -668.0000
-  offset_top = 64.0000
-  offset_right = -320.0000
-  offset_bottom = 138.0000
-  mouse_filter = 2
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
-  position = (28.0000, 0.0000)
-  size = (377.0000, 81.0000)
-  minimum_size = (263.0000, 64.0000)
-  custom_minimum_size = (260.0000, 62.0000)
-  layout_mode = 0
-  anchor_left = 1.0000
-  anchor_right = 1.0000
-  offset_left = -320.0000
-  offset_right = 57.0000
-  offset_bottom = 81.0000
-  grow_horizontal = 0
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (294.0000, 14.0000)
-  minimum_size = (118.0000, 14.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8102, 0.4352, 0.4798, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 10
-  text = "OBSIDIAN WARDEN"
-  horizontal_alignment = 2
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (0.0000, 16.0000)
-  size = (294.0000, 15.0000)
-  minimum_size = (180.0000, 15.0000)
-  custom_minimum_size = (180.0000, 0.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontFile#3482bda287f5251f
-  theme_override_font_sizes/font_size = 12
   text = "\"Perimeter sealed. Trespassers get ground to dust.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
-  position = (1.0000, 1.0000)
-  size = (48.0000, 48.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#a4ab873535ab2d36
-  expand_mode = 1
-  stretch_mode = 5
-event bark shown in the boss slot: OBSIDIAN WARDEN says "You crossed the gate. You do not cross back."
-== checkpoint 270 at frame 731: obsidian_warden's entrance taunt as it arrives
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (0.0000, 16.0000)
-  size = (294.0000, 15.0000)
-  minimum_size = (180.0000, 15.0000)
-  custom_minimum_size = (180.0000, 0.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontFile#3482bda287f5251f
-  theme_override_font_sizes/font_size = 12
-  text = "\"You crossed the gate. You do not cross back.\""
-  horizontal_alignment = 2
-  autowrap_mode = 3
-event bark shown in the boss slot: OBSIDIAN WARDEN says "Armor locked. Come break yourselves on the hull."
-== checkpoint 271 at frame 732: obsidian_warden's entrance taunt with no delay
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
-  position = (772.0000, 64.0000)
-  size = (348.0000, 74.0000)
-  minimum_size = (0.0000, 0.0000)
-  modulate = rgba(1.0000, 1.0000, 1.0000, 0.1942)
-  layout_mode = 0
-  anchor_left = 1.0000
-  anchor_right = 1.0000
-  offset_left = -668.0000
-  offset_top = 64.0000
-  offset_right = -320.0000
-  offset_bottom = 138.0000
-  mouse_filter = 2
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer visible
-  position = (22.5624, 0.0000)
-  size = (377.0000, 81.0000)
-  minimum_size = (263.0000, 64.0000)
-  custom_minimum_size = (260.0000, 62.0000)
-  layout_mode = 0
-  anchor_left = 1.0000
-  anchor_right = 1.0000
-  offset_left = -325.4376
-  offset_right = 51.5624
-  offset_bottom = 81.0000
-  grow_horizontal = 0
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
-node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (0.0000, 16.0000)
-  size = (294.0000, 15.0000)
-  minimum_size = (180.0000, 15.0000)
-  custom_minimum_size = (180.0000, 0.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontFile#3482bda287f5251f
-  theme_override_font_sizes/font_size = 12
-  text = "\"Armor locked. Come break yourselves on the hull.\""
-  horizontal_alignment = 2
-  autowrap_mode = 3
-event bark shown in the boss slot: SINGULARITY CORE says "Gravity bends inward. So will your line."
-== checkpoint 272 at frame 733: singularity_core's entrance taunt as its battle opens
+event bark shown in the boss slot: SINGULARITY CORE says "Come closer. There is no escape velocity here."
+== checkpoint 281 at frame 742: singularity_core's entrance taunt as its battle opens
 resource Image#da0c162c4df6ca90
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #5c4cabee61becdb0}
 resource Image#1f4fe9843835c807
@@ -5672,7 +6216,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Gravity bends inward. So will your line.\""
+  text = "\"Come closer. There is no escape velocity here.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
@@ -5684,8 +6228,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#5e9eb08b41cfcf99
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: SINGULARITY CORE says "Every fleet ends at the event horizon."
-== checkpoint 273 at frame 734: singularity_core's entrance taunt as it arrives
+event bark shown in the boss slot: SINGULARITY CORE says "Gravity bends inward. So will your line."
+== checkpoint 282 at frame 743: singularity_core's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (294.0000, 15.0000)
@@ -5695,11 +6239,11 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Every fleet ends at the event horizon.\""
+  text = "\"Gravity bends inward. So will your line.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: SINGULARITY CORE says "Come closer. There is no escape velocity here."
-== checkpoint 274 at frame 735: singularity_core's entrance taunt with no delay
+event bark shown in the boss slot: SINGULARITY CORE says "Every fleet ends at the event horizon."
+== checkpoint 283 at frame 744: singularity_core's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -5736,11 +6280,11 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Come closer. There is no escape velocity here.\""
+  text = "\"Every fleet ends at the event horizon.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: VOID HARVESTER says "Step back all you like. The sweep brings you to me."
-== checkpoint 275 at frame 736: synthesized: a taunt with a padded name: trimmed
+== checkpoint 284 at frame 745: synthesized: a taunt with a padded name: trimmed
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (294.0000, 14.0000)
@@ -5773,7 +6317,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   expand_mode = 1
   stretch_mode = 5
 event bark shown in the boss slot: APEX LEVIATHAN says "Nothing on this grid survives a full-burn hull ram."
-== checkpoint 276 at frame 737: synthesized: a taunt for a boss id in upper case: its lines found
+== checkpoint 285 at frame 746: synthesized: a taunt for a boss id in upper case: its lines found
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (294.0000, 14.0000)
@@ -5806,7 +6350,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   expand_mode = 1
   stretch_mode = 5
 event bark shown in the commander slot: VAELIS says "Sector clear. Sweep the scrap before we move."
-== checkpoint 277 at frame 738: synthesized: a forced bark for a commander id in mixed case: its lines found
+== checkpoint 286 at frame 747: synthesized: a forced bark for a commander id in mixed case: its lines found
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -5915,7 +6459,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
 event ask refused: ArgumentException
-== checkpoint 278 at frame 739: synthesized: a taunt with a blank name: refused
+== checkpoint 287 at frame 748: synthesized: a taunt with a blank name: refused
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -5966,7 +6510,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
 event ask refused: ArgumentException
-== checkpoint 279 at frame 740: synthesized: a forced bark with a blank faction tag: refused
+== checkpoint 288 at frame 749: synthesized: a forced bark with a blank faction tag: refused
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -6017,7 +6561,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
 event ask refused: KeyNotFoundException
-== checkpoint 280 at frame 741: synthesized: a forced bark for a commander the overlay has no lines for: refused
+== checkpoint 289 at frame 750: synthesized: a forced bark for a commander the overlay has no lines for: refused
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -6069,8 +6613,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
 event bark shown in the commander slot: VAELIS says "Check your firing arcs. I will not repeat the briefing."
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "Welcome to the crusher pit. Wipe your boots on the turrets."
--- checkpoint 281 at frame 770: #da3a7cac139c3743 over 31 blocks
-== checkpoint 282 at frame 771: both barks holding
+-- checkpoint 290 at frame 779: #da3a7cac139c3743 over 31 blocks
+== checkpoint 291 at frame 780: both barks holding
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -6168,7 +6712,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#2dfd67a6dea1f7fc
   expand_mode = 1
   stretch_mode = 5
-== checkpoint 283 at frame 772: reset for the next battle: both slots hidden
+== checkpoint 292 at frame 781: reset for the next battle: both slots hidden
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control hidden
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -6194,7 +6738,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control hidden
   offset_bottom = 138.0000
   mouse_filter = 2
 event bark shown in the commander slot: VAELIS says "That is what calibrated optics buy you."
-== checkpoint 284 at frame 773: a big hit after the reset: no cooldown, Vaelis barks
+== checkpoint 293 at frame 782: a big hit after the reset: no cooldown, Vaelis barks
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -6229,9 +6773,9 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/
   text = "\"That is what calibrated optics buy you.\""
   autowrap_mode = 3
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "That hull armor you're wearing? Looks like scrap metal to me."
--- checkpoint 285 at frame 783: #c9f3517acac85da5 over 31 blocks
--- checkpoint 286 at frame 813: #f9be49233fa9171c over 31 blocks
-== checkpoint 287 at frame 814: a taunt reset during its delay: it never shows
+-- checkpoint 294 at frame 792: #c9f3517acac85da5 over 31 blocks
+-- checkpoint 295 at frame 822: #f9be49233fa9171c over 31 blocks
+== checkpoint 296 at frame 823: a taunt reset during its delay: it never shows
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control hidden
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -6281,7 +6825,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the commander slot: VAELIS says "Formation tight. Do not scratch the paint."
-== checkpoint 288 at frame 815: synthesized: a fresh overlay asked for a bark before it joined the screen: it fills the screen
+== checkpoint 297 at frame 824: synthesized: a fresh overlay asked for a bark before it joined the screen: it fills the screen
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)
@@ -6427,8 +6971,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[1]~ Color
   mouse_filter = 2
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "That hull armor you're wearing? Looks like scrap metal to me."
--- checkpoint 289 at frame 834: #b9ae343c4827c095 over 31 blocks
-== checkpoint 290 at frame 835: synthesized: its boss taunt holding, on the screen's right
+-- checkpoint 298 at frame 843: #b9ae343c4827c095 over 31 blocks
+== checkpoint 299 at frame 844: synthesized: its boss taunt holding, on the screen's right
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)

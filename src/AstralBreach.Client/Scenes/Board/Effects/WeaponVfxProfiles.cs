@@ -222,7 +222,10 @@ internal static class WeaponVfxProfiles
             "mythic_deep_caller",
             "enemy_null_warden",
             "enemy_null_siphon",
-            "enemy_null_inquisitor"
+            "enemy_null_inquisitor",
+            "nether_eye_watcher",
+            "nether_rift_acolyte",
+            "nether_shard_sentinel"
         ]),
         (WeaponVfxProfile.EnemyNeedle,
         [
@@ -235,14 +238,20 @@ internal static class WeaponVfxProfiles
             "mythic_abyssal_tendril",
             "mythic_tide_spawn",
             "enemy_null_zealot",
-            "enemy_null_reaver"
+            "enemy_null_reaver",
+            "nether_void_stalker",
+            "nether_maw_hound",
+            "nether_abyssal_hulker"
         ]),
         (WeaponVfxProfile.BossBeam,
         [
             "obsidian_warden",
             "singularity_core",
             "boss_void_harvester",
-            "boss_charybdis"
+            "boss_charybdis",
+            "boss_ocularis_unseen",
+            "boss_yogg_vael",
+            "boss_khathun_architect"
         ])
     );
 
