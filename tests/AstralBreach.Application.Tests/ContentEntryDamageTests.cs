@@ -219,10 +219,10 @@ public sealed class ContentEntryDamageTests
     /// the first's beside it.
     /// </summary>
     [Theory]
-    [InlineData(Hook + " remove /id", "cards.json at $[131], line 1: ")]
-    [InlineData(Hook + " set /id \"\"", "cards.json at $[131].")]
-    [InlineData(Hook + " set /id null", "cards.json at $[131].")]
-    [InlineData(Railgunner + " set /id \"card_gravity_hook\"", "cards.json at $[131]; the entry at $[2] has it too.")]
+    [InlineData(Hook + " remove /id", "cards.json at $[130], line 1: ")]
+    [InlineData(Hook + " set /id \"\"", "cards.json at $[130].")]
+    [InlineData(Hook + " set /id null", "cards.json at $[130].")]
+    [InlineData(Railgunner + " set /id \"card_gravity_hook\"", "cards.json at $[130]; the entry at $[2] has it too.")]
     [InlineData(Railgunner + " set /energyCost \"two\"", "cards.json at $[2].energyCost, line 1: ")]
     [InlineData(Railgunner + " set /cardType \"Unitt\"", "cards.json at $[2].cardType, line 1: ")]
     public void AnEntryThatCannotBeReadStopsTheLoadNamingTheFileAndThePath(string edit, string where)

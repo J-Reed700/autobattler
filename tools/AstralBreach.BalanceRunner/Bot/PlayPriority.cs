@@ -51,9 +51,8 @@ internal sealed class PlayPriority(IContentCatalog catalog)
             return PlayTier.Immediate;
         }
 
-        if (CardEffects.Has<ForgeConstructStep>(order))
+        if (order.Play.ForgedConstructs().Cast<UnitDefId?>().FirstOrDefault() is { } construct)
         {
-            UnitDefId construct = CardEffects.First<ForgeConstructStep>(order).Construct;
             bool hasConstruct = view.Allies.Any(u => u.Profile.DefId == construct);
             return !hasConstruct && card.Cost.StarCost == 0 ? PlayTier.Immediate : PlayTier.Setup;
         }

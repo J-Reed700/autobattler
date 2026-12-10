@@ -3181,7 +3181,7 @@
   {
     "id": "aug_arm_forge_beacon_core",
     "name": "Starforge Relay Core",
-    "description": "Module: +10 Max HP, +8 Flux. Whenever this unit casts its ability, Temper your Sovereign Colossus (+4 Attack, +10 Max HP, +10 Shield).",
+    "description": "Module: +12 Max HP, +8 Flux. Whenever this unit casts its ability, Temper your Sovereign Colossus (+3 Attack, +7 Max HP, +8 Shield).",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -3190,12 +3190,12 @@
       {
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
-        "attackBonus": 4,
-        "maxHpBonus": 10,
-        "shieldBonus": 10
+        "attackBonus": 3,
+        "maxHpBonus": 7,
+        "shieldBonus": 8
       }
     ],
-    "bonusMaxHp": 10,
+    "bonusMaxHp": 12,
     "bonusFlux": 8
   },
   {
@@ -3617,7 +3617,7 @@
   {
     "id": "innate_banner_forge_beacon",
     "name": "Starlight Beacon",
-    "description": "Each Clash Pulse, grants all allies 6 (+2 per Temper stack) Shield.",
+    "description": "Each Clash Pulse, grants all allies 8 (+3 per Temper stack) Shield and +1 Attack.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3636,10 +3636,16 @@
               "kind": "plusPerForge",
               "base": {
                 "kind": "fluxScaled",
-                "base": 6,
+                "base": 8,
                 "fluxRatio": 0.0
               },
-              "bonusPerForge": 2
+              "bonusPerForge": 3
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
             }
           }
         ]
@@ -4078,7 +4084,7 @@
   {
     "id": "relic_molten_tongs",
     "name": "Molten Tongs",
-    "description": "Each Clash Pulse, Temper your Sovereign Colossus (+4 Attack, +12 Max HP, +12 Shield).",
+    "description": "Each Clash Pulse, Temper your Sovereign Colossus (+3 Attack, +8 Max HP, +10 Shield).",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -4087,9 +4093,9 @@
       {
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
-        "attackBonus": 4,
-        "maxHpBonus": 12,
-        "shieldBonus": 12
+        "attackBonus": 3,
+        "maxHpBonus": 8,
+        "shieldBonus": 10
       }
     ]
   },

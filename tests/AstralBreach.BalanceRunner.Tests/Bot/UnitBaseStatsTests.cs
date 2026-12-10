@@ -29,4 +29,19 @@ public sealed class UnitBaseStatsTests
     [Fact]
     public void AUnitNoCardDeploysHasNoCardCost() =>
         Assert.Throws<InvalidOperationException>(() => BaseStats.CardEnergyCost(new UnitDefId("breach_trooper")));
+
+    [Fact]
+    public void ATemperedConstructWithoutAUnitCardUsesItsCheapestConstructOrderCost()
+    {
+        var construct = new UnitDefId("forge_colossus_construct");
+        int cheapestOrder = ShippedContent.Catalog.Cards.Values
+            .Where(card => card.Play.ForgedConstructs().Contains(construct))
+            .Min(static card => card.Cost.Energy);
+
+        Assert.Equal(cheapestOrder, BaseStats.PromotionEnergyCost(construct));
+    }
+
+    [Fact]
+    public void AnUnproducibleUnitHasNoPromotionEnergyCost() =>
+        Assert.Throws<InvalidOperationException>(() => BaseStats.PromotionEnergyCost(new UnitDefId("breach_trooper")));
 }
