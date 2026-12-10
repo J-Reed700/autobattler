@@ -995,7 +995,7 @@ play:unit:enemy_brood_mantis | 6+58,17+63,9+38,7+34,9+28,10+77,11+97,19+83,13+10
 play:unit:enemy_brood_matron | 11+92,18+82,11+64,7+48,7+56,14+106,10+130,23+101,13+134 | 2fad28f51996ea9c
 play:unit:enemy_brood_overmind | 39+77,47+0,18+70,9+48,16+54,29+96,34+0,48+108,40+112 | 7dd0e5bdbba9fde5
 play:unit:enemy_brood_spark | 8+66,14+54,9+34,7+26,9+30,12+87,8+92,20+80,13+112 | c019f06fc192602a
-play:unit:enemy_chrono_slip_stalker | 7+68,14+60,7+38,7+37,7+45,8+98,7+97,18+83,9+127 | fa103df7061dd4a8
+play:unit:enemy_chrono_slip_stalker | 7+74,14+70,7+42,7+37,7+38,8+89,7+93,18+86,9+116 | 544676d96fb3762b
 play:unit:enemy_chrono_stasis_weaver | 7+59,14+61,7+36,7+28,7+26,8+77,8+82,19+80,9+102 | ba0da23719bff6dc
 play:unit:enemy_chrono_temporal_acolyte | 6+63,12+61,6+43,5+28,5+26,6+81,7+99,18+78,8+112 | 38b94a6cd0f1f042
 play:unit:enemy_eclipse_dawn_oracle | 6+65,19+64,5+44,3+7,8+26,7+81,14+82,18+80,8+112 | aac76430d9d7eee7
@@ -1018,7 +1018,7 @@ play:unit:enemy_null_siphon | 8+67,15+63,7+38,7+30,7+32,9+78,9+86,20+80,10+110 |
 play:unit:enemy_null_warden | 5+66,12+54,5+34,5+26,5+28,6+78,6+92,17+77,7+110 | df0eb1c7b3f80a8b
 play:unit:enemy_null_zealot | 5+66,12+61,6+34,6+26,6+28,7+78,7+92,17+80,8+110 | d1a71bcb48fb1f8d
 play:unit:enemy_plague_reaper | 14+66,20+64,9+38,7+30,9+32,8+78,10+86,23+80,13+110 | 910b4618b439f8bb
-play:unit:enemy_rift_phantom | 7+68,14+60,7+38,7+37,7+45,8+98,9+0,19+87,9+127 | 8b4bfb46001ae24c
+play:unit:enemy_rift_phantom | 7+74,14+70,7+42,7+37,7+38,8+89,9+0,19+94,9+116 | 76ef8d3361b131ee
 play:unit:enemy_rift_ravager | 5+66,12+54,6+34,6+26,6+34,7+80,7+92,17+80,8+112 | e3a2417f39fe02df
 play:unit:enemy_scrap_golem | 7+61,14+56,8+40,8+33,8+32,8+78,9+102,20+80,10+108 | 68d1b0f35a02ceaa
 play:unit:enemy_scrap_mender_drone | 5+67,10+60,5+44,3+9,3+20,6+84,6+102,17+80,7+112 | b18bc942ce52575f
@@ -1094,11 +1094,11 @@ play:unit:plague_harvester | 5+65,12+66,5+34,4+0,4+0,6+87,6+88,17+84,7+100 | 5c1
 play:unit:plasma_marksman | 6+69,13+62,7+38,7+30,7+28,8+83,8+92,18+79,9+114 | 0438ede774cea9c1
 play:unit:railgunner | 17+55,20+70,6+34,4+0,4+0,11+70,7+86,21+76,11+92 | 9506485330f5e661
 play:unit:seraphina_solar_vanguard | 16+63,23+62,10+38,6+0,7+0,13+87,17+88,30+86,14+100 | 8a89e27906af26bf
-play:unit:singularity_core | 11+73,18+61,12+52,9+33,12+42,11+88,13+94,27+82,13+107 | 22f3be2aaef3183d
+play:unit:singularity_core | 11+70,18+62,12+46,9+33,12+38,11+81,13+92,27+75,13+95 | 707c0706941735e3
 play:unit:slag_juggernaut | 5+66,12+54,5+34,5+26,5+28,6+78,6+92,17+77,7+110 | 23795e5bfac8d6ab
 play:unit:temporal_executioner | 6+62,14+55,6+38,4+0,4+0,8+82,7+90,18+81,9+105 | 1f754f8135fdaba5
 play:unit:vex9_rift_phantom | 10+62,15+71,8+48,4+0,4+0,9+94,9+92,20+89,10+125 | 2e05e89b646533fb
-play:unit:void_assassin | 7+68,14+60,7+38,7+37,7+45,8+96,7+97,18+81,9+127 | 000d64b400c3c386
+play:unit:void_assassin | 7+74,14+70,7+42,7+37,7+38,8+89,7+93,18+86,9+116 | b1e5338364d253d4
 play:unit:void_inquisitor | 22+58,20+67,9+36,7+28,9+26,12+91,8+90,25+79,13+114 | 70c94ea2aff6bbb9
 play:unit:void_leech | 7+56,15+64,7+36,4+0,4+0,9+83,8+88,19+83,10+107 | 8114dfa378f74c75
 play:card:card_abyssal_bloom | 24+37,16+41,9+11,2+0,2+0,20+53,12+63,17+64,25+65 | 8ef3f59f9ffd6e88

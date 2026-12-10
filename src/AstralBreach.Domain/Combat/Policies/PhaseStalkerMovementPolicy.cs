@@ -6,8 +6,9 @@ using AstralBreach.Domain.Spatial;
 namespace AstralBreach.Domain.Combat.Policies;
 
 /// <summary>
-/// Phase-Stalkers teleport behind high-value backliners on their opening pulse, with CommanderHunters diving the
-/// Commander while avoiding Bulwark-guarded flanks when an unguarded side exists.
+/// Phase-Stalkers teleport behind high-value backliners on their opening pulse, avoiding Bulwark-guarded flanks when
+/// an unguarded side exists. While non-Commander defenders survive, even CommanderHunters blink behind the defender
+/// standing closest to the Commander rather than directly onto the Commander.
 /// </summary>
 public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMovementPolicy
 {
@@ -28,17 +29,17 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
 
     private static PositionedUnit ChooseAnchor(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
     {
+        IReadOnlyList<PositionedUnit> pool = CommanderScreening.FilterNonCommanders(enemies);
         TargetingPriority priority = actor.Unit.TargetingPriority;
-        if (priority == TargetingPriority.CommanderHunter)
+        if (priority == TargetingPriority.CommanderHunter &&
+            CommanderScreening.FindCommander(enemies) is { } commander)
         {
-            PositionedUnit? commander = enemies.Where(e => e.Unit.IsCommander).OrderBy(e => e.Unit.Id).Cast<PositionedUnit?>().FirstOrDefault();
-            if (commander.HasValue)
-            {
-                return commander.Value;
-            }
+            return pool
+                .OrderBy(e => e.DistanceTo(commander))
+                .ThenBy(e => e.Unit.Id)
+                .First();
         }
 
-        IReadOnlyList<PositionedUnit> pool = CommanderScreening.Filter(actor.Unit, enemies);
         return priority == TargetingPriority.LowestHp
             ? pool.OrderBy(e => e.Unit.CurrentHp + e.Unit.Shield).ThenBy(e => e.Unit.Id).First()
             : pool.OrderByDescending(e => actor.DistanceTo(e)).ThenBy(e => e.Unit.Id).First();

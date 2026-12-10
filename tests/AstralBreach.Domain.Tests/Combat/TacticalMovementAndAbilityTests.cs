@@ -52,42 +52,48 @@ public sealed class TacticalMovementAndAbilityTests
     }
 
     [Fact]
-    public void PhaseStalkerCommanderHunterEvadesFrontlineBulwarkTauntAndBodyguardCounters()
+    public void PhaseStalkerCommanderHunterBlinksBehindUnitClosestToCommanderNotCommanderDirectly()
     {
         var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
         var policy = new PhaseStalkerMovementPolicy(new ApproachTargetMovementPolicy(new AStarHexPathfinder()));
         Unit hunter = NewUnit(1, Faction.Enemy).Moving(MovementArchetype.PhaseStalker).Targeting(TargetingPriority.CommanderHunter).Build();
         Unit cmd = NewUnit(2, Faction.Player).OfClass(UnitClass.Commander).Build();
-        Unit frontBulwark = NewUnit(3, Faction.Player).Moving(MovementArchetype.Bulwark).Build();
+        Unit innerGuard = NewUnit(3, Faction.Player).Build();
+        Unit frontBulwark = NewUnit(4, Faction.Player).Moving(MovementArchetype.Bulwark).Build();
 
-        HexCoord cmdPos = HexCoord.FromOffset(2, 2);
+        HexCoord cmdPos = HexCoord.FromOffset(0, 2);
+        HexCoord innerPos = HexCoord.FromOffset(2, 2);
         HexCoord frontBulPos = HexCoord.FromOffset(4, 2);
         grid.TryPlace(hunter.Id, HexCoord.FromOffset(6, 2), UnitFootprint.Single);
         grid.TryPlace(cmd.Id, cmdPos, UnitFootprint.Single);
+        grid.TryPlace(innerGuard.Id, innerPos, UnitFootprint.Single);
         grid.TryPlace(frontBulwark.Id, frontBulPos, UnitFootprint.Single);
 
         MovementDecision blink = policy.DecideMove(new MovementSituation(
             new PositionedUnit(hunter, HexCoord.FromOffset(6, 2)),
             new PositionedUnit(cmd, cmdPos),
-            [new PositionedUnit(cmd, cmdPos), new PositionedUnit(frontBulwark, frontBulPos)],
+            [new PositionedUnit(cmd, cmdPos), new PositionedUnit(innerGuard, innerPos), new PositionedUnit(frontBulwark, frontBulPos)],
             [],
             grid,
             EmptyThreatTable.Instance));
 
         Assert.Equal(MovementActionType.Blink, blink.Action);
-        Assert.True(blink.Destination!.Value.DistanceTo(frontBulPos) > ThreatTuning.BulwarkTauntRadius);
+        // Anchors on innerGuard (closest non-Commander to Commander), landing behind it and outside Bulwark taunt.
+        Assert.Equal(1, innerPos.DistanceTo(blink.Destination!.Value));
+        Assert.True(blink.Destination.Value.ToOffset().Col < innerPos.ToOffset().Col);
+        Assert.True(blink.Destination.Value.DistanceTo(frontBulPos) > ThreatTuning.BulwarkTauntRadius);
 
         TargetSelection? huntsPastFrontline = new TargetingPolicyResolver().SelectTarget(TargetingContext.WithoutThreat(
             new PositionedUnit(hunter, blink.Destination.Value),
-            [new PositionedUnit(cmd, cmdPos), new PositionedUnit(frontBulwark, frontBulPos)]));
+            [new PositionedUnit(cmd, cmdPos), new PositionedUnit(innerGuard, innerPos), new PositionedUnit(frontBulwark, frontBulPos)]));
         Assert.Equal(cmd.Id, huntsPastFrontline?.Target.Unit.Id);
         Assert.Equal(TargetReason.CommanderHunt, huntsPastFrontline?.Reason);
 
-        TargetSelection? bodyguarded = new TargetingPolicyResolver().SelectTarget(TargetingContext.WithoutThreat(
+        TargetSelection? tauntedByNearbyBulwark = new TargetingPolicyResolver().SelectTarget(TargetingContext.WithoutThreat(
             new PositionedUnit(hunter, blink.Destination.Value),
-            [new PositionedUnit(cmd, cmdPos), new PositionedUnit(frontBulwark, HexCoord.FromOffset(3, 2))]));
-        Assert.Equal(frontBulwark.Id, bodyguarded?.Target.Unit.Id);
-        Assert.Equal(TargetReason.Taunted, bodyguarded?.Reason);
+            [new PositionedUnit(cmd, cmdPos), new PositionedUnit(frontBulwark, HexCoord.FromOffset(2, 2))]));
+        Assert.Equal(frontBulwark.Id, tauntedByNearbyBulwark?.Target.Unit.Id);
+        Assert.Equal(TargetReason.Taunted, tauntedByNearbyBulwark?.Reason);
     }
 
     [Fact]
