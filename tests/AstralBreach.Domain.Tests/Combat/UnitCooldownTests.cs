@@ -14,12 +14,14 @@ public sealed class UnitCooldownTests
         unit.StartAttackCooldown(2.5);
         unit.StartMoveCooldown(2);
         unit.StartDashCooldown(1);
+        unit.StartBlinkRecovery(1);
 
         unit.CountCooldownsDown();
 
         Assert.Equal(1.5, unit.AttackCooldownTicks, precision: 9);
         Assert.Equal(1, unit.MoveCooldownTicks);
         Assert.Equal(0, unit.SkirmishDashCooldownTicks);
+        Assert.Equal(0, unit.BlinkRecoveryTicks);
 
         unit.CountCooldownsDown();
         unit.CountCooldownsDown();
@@ -27,6 +29,7 @@ public sealed class UnitCooldownTests
         Assert.Equal(0.0, unit.AttackCooldownTicks);
         Assert.Equal(0, unit.MoveCooldownTicks);
         Assert.Equal(0, unit.SkirmishDashCooldownTicks);
+        Assert.Equal(0, unit.BlinkRecoveryTicks);
     }
 
     [Fact]
@@ -48,6 +51,7 @@ public sealed class UnitCooldownTests
         Assert.Throws<ArgumentOutOfRangeException>(() => unit.StartAttackCooldown(-0.5));
         Assert.Throws<ArgumentOutOfRangeException>(() => unit.StartMoveCooldown(-1));
         Assert.Throws<ArgumentOutOfRangeException>(() => unit.StartDashCooldown(-1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => unit.StartBlinkRecovery(-1));
     }
 
     [Fact]

@@ -1,13 +1,19 @@
+using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Threat;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Tests.Combat;
 
 /// <summary>
-/// Mutant-killing tests for PhaseStalker defender-screened opening blink.
+/// Mutant-killing tests for PhaseStalker defender-screened opening blink and post-blink recovery.
 /// </summary>
 public sealed class PhaseStalkerBlinkTests
 {
@@ -94,5 +100,85 @@ public sealed class PhaseStalkerBlinkTests
             [],
             grid,
             EmptyThreatTable.Instance)));
+    }
+
+    [Fact]
+    public void BlinkRecoveryDisablesCanCastAbilityUntilRecoveryExpires()
+    {
+        var ability = new AbilityDefinition(new AbilityDefId("ab_strike"), "Strike", "d", []);
+        UnitDefinition def = new UnitDefinitionBuilder()
+            .Named(new UnitDefId("stk_cast"), "Stalker")
+            .Moving(MovementArchetype.PhaseStalker)
+            .WithMaxHp(100)
+            .WithMaxMana(20)
+            .WithAbility(ability)
+            .Build();
+        var unit = new Unit(new UnitId(1), def, Faction.Enemy);
+        unit.AddMana(20);
+        Assert.True(unit.CanCastAbility);
+
+        unit.StartBlinkRecovery(2);
+        Assert.False(unit.CanCastAbility);
+
+        unit.CountCooldownsDown();
+        Assert.False(unit.CanCastAbility);
+
+        unit.CountCooldownsDown();
+        Assert.True(unit.CanCastAbility);
+    }
+
+    [Fact]
+    public void PhaseStalkerRecoversAfterOpeningBlinkBeforeAttackingOrMoving()
+    {
+        BattleAggregate battle = BuildStalkerRecoveryBattle(out Unit guard, out Unit stalker);
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
+        var tickService = new CombatTickService(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), new EffectExecutor());
+
+        while (!stalker.HasPerformedOpeningBlink)
+        {
+            tickService.StepTick(battle);
+        }
+
+        Assert.Equal(PhaseStalkerMovementPolicy.BlinkRecoveryTicks, stalker.BlinkRecoveryTicks);
+        Assert.True(stalker.IsRecoveringFromBlink);
+        HexCoord landedPos = battle.Grid.GetUnitPosition(stalker.Id)!.Value;
+        Assert.Equal(1, landedPos.DistanceTo(HexCoord.FromOffset(2, 2)));
+
+        int cmdHp = battle.PlayerCommander.CurrentHp;
+        int guardHp = guard.CurrentHp;
+        for (int i = 0; i < PhaseStalkerMovementPolicy.BlinkRecoveryTicks - 1; i++)
+        {
+            tickService.StepTick(battle);
+            Assert.Equal(landedPos, battle.Grid.GetUnitPosition(stalker.Id));
+            Assert.Equal(cmdHp, battle.PlayerCommander.CurrentHp);
+            Assert.Equal(guardHp, guard.CurrentHp);
+        }
+
+        tickService.StepTick(battle);
+        Assert.False(stalker.IsRecoveringFromBlink);
+        Assert.True(battle.PlayerCommander.CurrentHp < cmdHp || guard.CurrentHp < guardHp || battle.Grid.GetUnitPosition(stalker.Id) != landedPos);
+    }
+
+    private static BattleAggregate BuildStalkerRecoveryBattle(out Unit guard, out Unit stalker)
+    {
+        UnitDefinition cmdDef = new UnitDefinitionBuilder().Named(new UnitDefId("cmd"), "Cmd").OfClass(UnitClass.Commander).WithMaxHp(200).WithAttack(0).WithMaxMana(0).Build();
+        UnitDefinition guardDef = new UnitDefinitionBuilder().Named(new UnitDefId("grd"), "Guard").OfClass(UnitClass.Champion).Moving(MovementArchetype.Anchor).WithMaxHp(200).WithAttack(0).WithMaxMana(0).Build();
+        UnitDefinition stalkerDef = new UnitDefinitionBuilder().Named(new UnitDefId("stk"), "Stalker").Moving(MovementArchetype.PhaseStalker).Targeting(TargetingPriority.CommanderHunter).WithMaxHp(100).WithAttack(15).WithRange(1).WithMaxMana(0).Build();
+
+        var rng = new DeterministicRng(42UL);
+        var units = new Dictionary<UnitDefId, UnitDefinition> { [cmdDef.Id] = cmdDef, [guardDef.Id] = guardDef, [stalkerDef.Id] = stalkerDef };
+        var battle = new BattleAggregate(
+            new BattleServices(new BattlefieldGrid(BattlefieldLayout.Standard7x6), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleSetup(
+                new EncounterDefinition(new EncounterDefId("e_stk"), "Stalker", [new EnemySpawnSpec(stalkerDef.Id, 6, 2, StartingTier: PromotionTiers.Base)], BattlefieldLayout.Standard7x6, EncounterTier.Skirmish),
+                new BattleSector(1, 0, 0, SectorModifier.None),
+                new BattleCommander(cmdDef, 200, 200, []),
+                [],
+                units,
+                new Dictionary<AugmentDefId, TriggerDefinition>()));
+
+        guard = battle.TryDeployUnitFromCard(guardDef.Id, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(1), DeployedCardLoadouts.Plain)!;
+        stalker = battle.GetAliveUnits(Faction.Enemy).Single();
+        return battle;
     }
 }

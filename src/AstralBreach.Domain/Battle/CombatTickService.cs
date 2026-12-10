@@ -98,7 +98,7 @@ public sealed class CombatTickService : ICombatTickService
     /// <summary>Step 2: one unit's turn: pick a target, then cast, else move, else basic attack.</summary>
     private void ActUnit(BattleAggregate battle, Unit unit)
     {
-        if (!unit.IsAlive || unit.Statuses.IsFrozen)
+        if (!unit.IsAlive || unit.Statuses.IsFrozen || unit.IsRecoveringFromBlink)
         {
             return;
         }
@@ -224,6 +224,7 @@ public sealed class CombatTickService : ICombatTickService
         if (decision.Action == MovementActionType.Blink)
         {
             unit.MarkOpeningBlink();
+            unit.StartBlinkRecovery(PhaseStalkerMovementPolicy.BlinkRecoveryTicks);
         }
 
         if (decision.Action == MovementActionType.Retreat)

@@ -9325,17 +9325,17 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Eclipse"
--- checkpoint 370 at frame 2993: #e3d86e55f33d61cb over 36 blocks
--- checkpoint 371 at frame 2994: #e54a00b5b0a51ccf over 36 blocks
--- checkpoint 372 at frame 2996: #f1f504e059f5458f over 36 blocks
--- checkpoint 373 at frame 3000: #0bdbd411a248e383 over 36 blocks
--- checkpoint 374 at frame 3008: #0bdbd411a248e383 over 36 blocks
--- checkpoint 375 at frame 3024: #0bdbd411a248e383 over 36 blocks
--- checkpoint 376 at frame 3056: #0bdbd411a248e383 over 36 blocks
+-- checkpoint 370 at frame 2993: #28e58efb30d377ba over 36 blocks
+-- checkpoint 371 at frame 2994: #483f744c10f5b361 over 36 blocks
+-- checkpoint 372 at frame 2996: #3d39d8d94fb8f079 over 36 blocks
+-- checkpoint 373 at frame 3000: #704502581cb710c8 over 36 blocks
+-- checkpoint 374 at frame 3008: #704502581cb710c8 over 36 blocks
+-- checkpoint 375 at frame 3024: #704502581cb710c8 over 36 blocks
+-- checkpoint 376 at frame 3056: #704502581cb710c8 over 36 blocks
 == checkpoint 377 at frame 3057: phase_stalker opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
-  position = (500.0000, 320.5000)
-  size = (440.0000, 259.0000)
+  position = (500.0000, 312.5000)
+  size = (440.0000, 275.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_left = 0.5000
@@ -9343,13 +9343,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   anchor_right = 0.5000
   anchor_bottom = 0.5000
   offset_left = -220.0000
-  offset_top = -129.5000
+  offset_top = -137.5000
   offset_right = 220.0000
-  offset_bottom = 129.5000
+  offset_bottom = 137.5000
   mouse_filter = 1
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
   position = (0.0000, 0.0000)
-  size = (440.0000, 259.0000)
+  size = (440.0000, 275.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
@@ -9357,21 +9357,21 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
   mouse_filter = 1
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (440.0000, 259.0000)
-  minimum_size = (440.0000, 259.0000)
+  size = (440.0000, 275.0000)
+  minimum_size = (440.0000, 275.0000)
   custom_minimum_size = (440.0000, 0.0000)
   clip_contents = true
   layout_mode = 0
   offset_right = 440.0000
-  offset_bottom = 259.0000
-  pivot_offset = (220.0000, 129.5000)
+  offset_bottom = 275.0000
+  pivot_offset = (220.0000, 137.5000)
   size_flags_vertical = 0
   theme_override_styles/panel = StyleBoxFlat#9c2e7838b86611a8
   metadata/depth_from_top = 0
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (438.0000, 257.0000)
-  minimum_size = (436.0000, 257.0000)
+  size = (438.0000, 273.0000)
+  minimum_size = (436.0000, 273.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -9426,8 +9426,8 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "Phase Stalker"
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
   position = (0.0000, 71.0000)
-  size = (438.0000, 186.0000)
-  minimum_size = (436.0000, 186.0000)
+  size = (438.0000, 202.0000)
+  minimum_size = (436.0000, 202.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -9437,8 +9437,8 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ Marg
   theme_override_constants/margin_bottom = 16
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~ VBoxContainer visible
   position = (18.0000, 12.0000)
-  size = (402.0000, 158.0000)
-  minimum_size = (400.0000, 158.0000)
+  size = (402.0000, 174.0000)
+  minimum_size = (400.0000, 174.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -9457,9 +9457,9 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   autowrap_mode = 3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[2]GlossaryBodyRichText RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 35.0000)
-  size = (402.0000, 54.0000)
-  minimum_size = (400.0000, 54.0000)
-  custom_minimum_size = (400.0000, 54.0000)
+  size = (402.0000, 70.0000)
+  minimum_size = (400.0000, 70.0000)
+  custom_minimum_size = (400.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -9474,12 +9474,12 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[260] #7d51e65b6b71874e
+  text = text[298] #89d3329df2fdd04d
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[3]~ ColorRect visible
-  position = (0.0000, 99.0000)
+  position = (0.0000, 115.0000)
   size = (402.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -9487,7 +9487,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   mouse_filter = 2
   color = rgba(0.1850, 0.2180, 0.2780, 0.3500)
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[4]~ Label visible
-  position = (0.0000, 110.0000)
+  position = (0.0000, 126.0000)
   size = (402.0000, 14.0000)
   minimum_size = (45.0000, 14.0000)
   layout_mode = 2
@@ -9495,7 +9495,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/font_size = 10
   text = "SEE ALSO"
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~ HFlowContainer visible
-  position = (0.0000, 134.0000)
+  position = (0.0000, 150.0000)
   size = (402.0000, 24.0000)
   minimum_size = (400.0000, 24.0000)
   custom_minimum_size = (400.0000, 0.0000)

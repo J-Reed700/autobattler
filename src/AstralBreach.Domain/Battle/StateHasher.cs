@@ -61,6 +61,7 @@ public static class StateHasher
         Mix(ref hash, (ulong)Math.Round(unit.AttackCooldownTicks * 100.0));
         Mix(ref hash, (ulong)unit.MoveCooldownTicks);
         Mix(ref hash, (ulong)unit.SkirmishDashCooldownTicks);
+        Mix(ref hash, (ulong)unit.BlinkRecoveryTicks);
         Mix(ref hash, (ulong)Math.Round(unit.EscalationMultiplier * 1000.0));
         Mix(ref hash, (ulong)unit.AttachedAugments.Count);
         Mix(ref hash, (ulong)unit.EquippedItems.Count);
