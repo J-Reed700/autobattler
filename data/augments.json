@@ -2681,8 +2681,8 @@
           "side": "Enemies",
           "center": {
             "firstOf": [
-              "SourceHex",
-              "TargetHex"
+              "TargetHex",
+              "PrimaryTarget"
             ]
           },
           "radius": 1
@@ -3081,7 +3081,7 @@
           "side": "Enemies",
           "center": {
             "firstOf": [
-              "SourceHex",
+              "PrimaryTarget",
               "TargetHex"
             ]
           },
@@ -3406,14 +3406,7 @@
       {
         "kind": "targeted",
         "targets": {
-          "kind": "adjacent",
-          "side": "Allies",
-          "center": {
-            "firstOf": [
-              "SourceHex",
-              "TargetHex"
-            ]
-          }
+          "kind": "self"
         },
         "actions": [
           {
@@ -4202,8 +4195,7 @@
           "side": "Allies",
           "center": {
             "firstOf": [
-              "TargetHex",
-              "PrimaryTarget"
+              "FrontlineAlly"
             ]
           },
           "radius": 1
@@ -4280,7 +4272,7 @@
           "side": "Enemies",
           "center": {
             "firstOf": [
-              "SourceHex",
+              "PrimaryTarget",
               "TargetHex"
             ]
           },
@@ -6167,8 +6159,7 @@
           "center": {
             "firstOf": [
               "TargetHex",
-              "PrimaryTarget",
-              "SourceHex"
+              "PrimaryTarget"
             ]
           },
           "radius": 1

@@ -70,7 +70,7 @@ public sealed class UntargetedOrderTests
         _ => false,
     };
 
-    // A hex an untargeted order always has comes from the source or the commander, or else from a fixed fallback.
+    // A hex an untargeted order always has comes from the source, the commander or the frontline ally, or else a fixed fallback.
     private static bool IsAimed(HexPoint point) =>
-        point.Fallback is null && !point.FirstOf.Any(anchor => anchor is HexAnchor.SourceHex or HexAnchor.Commander);
+        point.Fallback is null && !point.FirstOf.Any(anchor => anchor is HexAnchor.SourceHex or HexAnchor.Commander or HexAnchor.FrontlineAlly);
 }

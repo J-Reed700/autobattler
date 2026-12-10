@@ -48,7 +48,7 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
             .Where(h => !grid.IsOccupied(h))
             .Select(h => (Hex: h, MinDist: situation.Enemies.Min(e => e.DistanceTo(h))))
             .OrderByDescending(candidate => candidate.MinDist)
-            .ThenByDescending(candidate => actor.Unit.Faction == Faction.Player ? -candidate.Hex.ToOffset().Col : candidate.Hex.ToOffset().Col)
+            .ThenBy(candidate => actor.Unit.Faction.ForwardColumn(candidate.Hex))
             .ThenBy(candidate => candidate.Hex)
             .ToList();
 

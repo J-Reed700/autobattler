@@ -13,7 +13,7 @@ internal sealed class BannerPlacement(IPlayerDeployZone zone, DeployHexChoice de
         HexCoord? besideCommander = view.Commander.Position
             .GetNeighbors()
             .Where(h => view.Grid.IsInBounds(h) && zone.IsOpen(h))
-            .OrderByDescending(h => h.ToOffset().Col)
+            .OrderByDescending(h => Faction.Player.ForwardColumn(h))
             .ThenBy(h => deployHexes.MiddleFirstRows.IndexOf(h.ToOffset().Row))
             .Select(static h => (HexCoord?)h)
             .FirstOrDefault();

@@ -37,7 +37,7 @@ internal sealed class CommanderSwap : IOrderTactic
         UnitSnapshot partner = IsCommanderHurtAndPressured(view)
             ? partners
                 .OrderByDescending(u => view.Enemies.Min(e => u.Position.DistanceTo(e.Position)))
-                .ThenBy(u => u.Position.ToOffset().Col)
+                .ThenBy(u => Faction.Player.ForwardColumn(u.Position))
                 .ThenBy(u => u.Id.Value)
                 .First()
             : partners

@@ -200,5 +200,17 @@ public enum ContentProblemKind
     /// An encounter below the boss tier spawns a unit of the boss class, which only a boss fight features; it lies at the
     /// spawn, and the value is the unit's ID.
     /// </summary>
-    BossOutsideBossFight = 43
+    BossOutsideBossFight = 43,
+
+    /// <summary>
+    /// A commander's starter deck holds a card whose faction tag is neither the commander's faction nor neutral; it lies
+    /// at the starter deck slot, and the value names the card and its faction tag.
+    /// </summary>
+    StarterDeckFactionMismatch = 44,
+
+    /// <summary>
+    /// A commander's starter deck holds a Unit, Banner or Augment card whose rarity is not <see cref="Domain.Primitives.CardRarity.Starter"/>;
+    /// it lies at the starter deck slot, and the value names the card and its rarity.
+    /// </summary>
+    StarterDeckCardNotStarter = 45
 }

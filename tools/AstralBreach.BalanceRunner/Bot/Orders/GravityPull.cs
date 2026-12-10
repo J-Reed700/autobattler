@@ -2,6 +2,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Targeting;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Bot.Orders;
 
@@ -16,7 +17,7 @@ internal sealed class GravityPull(UnitBaseStats baseStats) : IOrderTactic
     public TargetChoice Choose(OrderPlay play)
     {
         UnitSnapshot target = play.View.Enemies
-            .OrderByDescending(e => e.Position.ToOffset().Col)
+            .OrderBy(e => Faction.Enemy.ForwardColumn(e.Position))
             .ThenByDescending(e => baseStats.Range(e.Profile.DefId))
             .ThenBy(e => e.Condition.CurrentHp + e.Condition.Shield)
             .ThenBy(e => e.Id.Value)

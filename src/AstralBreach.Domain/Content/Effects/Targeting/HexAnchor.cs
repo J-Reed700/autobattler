@@ -15,5 +15,11 @@ public enum HexAnchor
     PrimaryTarget,
 
     /// <summary>The acting faction's commander's hex.</summary>
-    Commander
+    Commander,
+
+    /// <summary>
+    /// The hex of the acting faction's forward-most living ally (by <see cref="Primitives.FactionSides.ForwardColumn"/>);
+    /// column ties prefer the ally with the most adjacent living allies, then the lowest unit ID.
+    /// </summary>
+    FrontlineAlly
 }

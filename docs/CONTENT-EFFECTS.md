@@ -93,7 +93,7 @@ lists the problems of the rest of an entry, and what else stops the load.
 | damage type | `Kinetic`, `Flux`, `True` |
 | status | `PlasmaBurn`, `RiftBleed`, `Stasis`, `Overload`, `Blight` |
 | stat | `Attack`, `Flux`, `Armor` |
-| anchor | `TargetHex` is the hex the card or ability was aimed at. `SourceHex` is the hex the effect comes from (the caller's, else the source unit's). `PrimaryTarget` is the primary target's hex. `Commander` is the acting faction's commander's hex. |
+| anchor | `TargetHex` is the hex the card or ability was aimed at. `SourceHex` is the hex the effect comes from (the caller's, else the source unit's). `PrimaryTarget` is the primary target's hex. `Commander` is the acting faction's commander's hex. `FrontlineAlly` is the hex of the acting faction's forward-most living ally (column ties prefer the ally with the most adjacent living allies, then the lowest unit ID). |
 | relocate strategy | `DensestEnemyRow` chooses the anchor on the unit's own side whose rows hold the most living enemies. `FurthestFromEnemies` chooses the anchor on the unit's own side farthest from its nearest living enemy. |
 
 ### Hex point

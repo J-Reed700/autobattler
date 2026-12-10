@@ -52,6 +52,7 @@ public readonly record struct EffectContext(
         HexAnchor.SourceHex => SourceHex ?? PositionOf(SourceUnit),
         HexAnchor.PrimaryTarget => PositionOf(PrimaryTarget),
         HexAnchor.Commander => PositionOf(Battle.GetCommander(SourceFaction)),
+        HexAnchor.FrontlineAlly => UnitQueries.FrontlinePosition(Battle, SourceFaction),
         _ => throw new ArgumentOutOfRangeException(nameof(anchor), anchor, "Unknown hex anchor."),
     };
 }

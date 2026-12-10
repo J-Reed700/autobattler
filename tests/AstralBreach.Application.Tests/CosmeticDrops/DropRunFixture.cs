@@ -14,7 +14,7 @@ namespace AstralBreach.Application.Tests.CosmeticDrops;
 public sealed class DropRunFixture
 {
     /// <summary>Wins all three acts, and every kind of fight on the way.</summary>
-    internal static readonly DropRun CampaignVictory = new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED1005UL, RotationOffset: 2);
+    internal static readonly DropRun CampaignVictory = new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED102EUL, RotationOffset: 2);
 
     /// <summary>
     /// Campaign victory covering every fight kind plus runs by different commanders on different seeds and in both

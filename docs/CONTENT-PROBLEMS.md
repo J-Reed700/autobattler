@@ -40,6 +40,8 @@ everything else in an entry.
 | `EmptyCosmeticDropPool` | A battle trophy tier (`EliteAndBoss`, `ApexOrBoss` or `ActBoss`, the unlock kinds `EliteAndBossDrop`, `ApexOrBossDrop` and `ActBossDrop`) has no cosmetic in the catalog (`cosmetics.json: Cosmetics`). | the trophy tier |
 | `MisplacedUnlockRequirement` | A cosmetic's `unlock` states a requirement its `kind` does not use: `requiredBreachDepth` unless the kind is `BreachDepthVictory`, or `requiredGrade` unless it is `RunGradeAchieved`; it lies at the requirement. | the unlock kind |
 | `BossOutsideBossFight` | An encounter whose `tier` is not `Boss` spawns a unit whose `unitClass` is `Boss`, which only a boss fight features; it lies at the spawn. | the unit's ID |
+| `StarterDeckFactionMismatch` | A commander's `starterDeckCardIds` includes a card whose `factionTag` is neither that commander's faction nor `neutral`; it lies at the starter deck slot. | the card's ID and faction tag |
+| `StarterDeckCardNotStarter` | A commander's `starterDeckCardIds` includes a Unit, Banner or Augment card whose `rarity` is not `Starter`; it lies at the starter deck slot. | the card's ID and rarity |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an

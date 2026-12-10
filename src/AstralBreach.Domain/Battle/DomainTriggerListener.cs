@@ -82,17 +82,25 @@ public sealed class DomainTriggerListener : IDomainEventListener
             ? died.LastPosition
             : source is not null ? _battle.Grid.GetUnitPosition(source.Id) : null;
 
+        Unit? primaryTarget = TargetOf(domainEvent);
         var context = new EffectContext(
             Battle: _battle,
             SourceUnit: source,
             SourceFaction: _ownerFaction,
-            PrimaryTarget: TargetOf(domainEvent),
-            TargetHex: sourceHex,
+            PrimaryTarget: primaryTarget,
+            TargetHex: TargetHexOf(domainEvent, primaryTarget, sourceHex),
             SourceHex: sourceHex,
             XValue: 0);
 
         _effects.Execute(_reaction.Effects, context);
     }
+
+    private HexCoord? TargetHexOf(IDomainEvent domainEvent, Unit? primaryTarget, HexCoord? sourceHex) =>
+        domainEvent is UnitShiftedEvent shifted
+            ? shifted.To
+            : primaryTarget is not null
+                ? _battle.Grid.GetUnitPosition(primaryTarget.Id)
+                : sourceHex;
 
     private bool TryConsumeActivation(IDomainEvent domainEvent)
     {

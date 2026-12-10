@@ -238,6 +238,8 @@ internal sealed class ContentValidationRun
             {
                 _references.Reference($"{at}.StarterDeckCardIds[{i}]", commander.StartingKit.DeckCardIds[i], _catalog.Cards);
             }
+
+            _playability.StarterDeckMatchesFactionAndRarity(commander, at);
         }
     }
 
