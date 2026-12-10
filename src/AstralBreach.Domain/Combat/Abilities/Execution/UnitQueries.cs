@@ -44,4 +44,18 @@ internal static class UnitQueries
             .OrderBy(unit => unit.CurrentHp / (double)unit.Stats.MaxHp)
             .ThenBy(unit => unit.Id)
             .FirstOrDefault();
+
+    /// <summary>
+    /// The hex of the faction's forward-most living unit on the board (by <see cref="FactionSides.ForwardColumn"/>),
+    /// breaking column ties by most adjacent living allies and then lowest unit ID.
+    /// </summary>
+    public static HexCoord? FrontlinePosition(IBattleCombatContext battle, Faction faction) =>
+        battle.GetAliveUnits(faction)
+            .Select(unit => (Unit: unit, Pos: battle.Grid.GetUnitPosition(unit.Id)))
+            .Where(pair => pair.Pos.HasValue)
+            .OrderByDescending(pair => faction.ForwardColumn(pair.Pos!.Value))
+            .ThenByDescending(pair => battle.LivingNeighbours(pair.Pos!.Value, faction).Count)
+            .ThenBy(pair => pair.Unit.Id)
+            .Select(pair => pair.Pos)
+            .FirstOrDefault();
 }

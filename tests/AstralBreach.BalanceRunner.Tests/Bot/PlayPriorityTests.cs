@@ -71,10 +71,10 @@ public sealed class PlayPriorityTests
     public void UnitsPlayRarestFirstWhateverTheyCost()
     {
         // Starter at one energy, Rare at two, Common at three and a Heroic legendary hero at three.
-        StagedBattle battle = StagedBattle.With("card_bone_drone", "card_aegis_arc_dragoon", "card_chrono_warden", "card_chrono_chronarch_weaver");
+        StagedBattle battle = StagedBattle.With("card_bone_drone", "card_aegis_arc_dragoon", "card_chrono_vanguard", "card_chrono_chronarch_weaver");
 
         Assert.Equal(
-            ["card_chrono_chronarch_weaver", "card_aegis_arc_dragoon", "card_chrono_warden", "card_bone_drone"],
+            ["card_chrono_chronarch_weaver", "card_aegis_arc_dragoon", "card_chrono_vanguard", "card_bone_drone"],
             Ordered(battle));
     }
 

@@ -48,7 +48,7 @@
     "deployUnitDefId": "phase_stalker",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
+    "factionTag": "chrono",
     "rarity": "Starter"
   },
   {
@@ -456,7 +456,7 @@
     "augmentDefId": null,
     "orderEffects": null,
     "factionTag": "ossuary",
-    "rarity": "Common"
+    "rarity": "Starter"
   },
   {
     "id": "card_sanguine_harvest",
@@ -645,8 +645,8 @@
     "deployUnitDefId": "chrono_warden",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "chrono",
+    "rarity": "Starter"
   },
   {
     "id": "card_arc_sentinel",
@@ -804,7 +804,7 @@
     "deployUnitDefId": "chronos4_temporal_archon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
+    "factionTag": "chrono",
     "rarity": "Heroic"
   },
   {
@@ -1174,7 +1174,7 @@
     "augmentDefId": null,
     "orderEffects": null,
     "factionTag": "chrono",
-    "rarity": "Common"
+    "rarity": "Starter"
   },
   {
     "id": "card_chrono_lancer",
@@ -1187,7 +1187,7 @@
     "augmentDefId": null,
     "orderEffects": null,
     "factionTag": "chrono",
-    "rarity": "Common"
+    "rarity": "Starter"
   },
   {
     "id": "card_rift_obelisk",
@@ -1200,7 +1200,7 @@
     "augmentDefId": null,
     "orderEffects": null,
     "factionTag": "chrono",
-    "rarity": "Common"
+    "rarity": "Starter"
   },
   {
     "id": "card_chrono_reaper_edge",
@@ -1213,7 +1213,7 @@
     "augmentDefId": "aug_chrono_reaper_edge",
     "orderEffects": null,
     "factionTag": "chrono",
-    "rarity": "Common"
+    "rarity": "Starter"
   },
   {
     "id": "card_reapers_toll",
@@ -1736,7 +1736,7 @@
         ]
       }
     ],
-    "factionTag": "aegis",
+    "factionTag": "neutral",
     "rarity": "Rare",
     "exhaustsOnPlay": true
   },
@@ -4281,7 +4281,7 @@
     "augmentDefId": null,
     "orderEffects": null,
     "factionTag": "kinetic",
-    "rarity": "Common"
+    "rarity": "Starter"
   },
   {
     "id": "card_kinetic_slipstream_beacon",
@@ -5187,14 +5187,7 @@
       {
         "kind": "targeted",
         "targets": {
-          "kind": "adjacent",
-          "side": "Allies",
-          "center": {
-            "firstOf": [
-              "SourceHex",
-              "TargetHex"
-            ]
-          }
+          "kind": "primaryTarget"
         },
         "actions": [
           {

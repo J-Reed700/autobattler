@@ -57,7 +57,7 @@ internal sealed class AugmentTargeting(IContentCatalog catalog, UnitBaseStats ba
                 : u.Profile.MovementArchetype == MovementArchetype.Vanguard ? 2
                 : u.Profile.UnitClass == UnitClass.Commander ? 1
                 : 0)
-            .ThenByDescending(u => u.Position.ToOffset().Col)
+            .ThenByDescending(u => Faction.Player.ForwardColumn(u.Position))
             .ThenByDescending(u => u.Stats.MaxHp)
             .ThenBy(u => u.Id.Value)
             .First();

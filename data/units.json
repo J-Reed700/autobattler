@@ -2640,7 +2640,8 @@
         {
           "kind": "targeted",
           "targets": {
-            "kind": "primaryTarget"
+            "kind": "lowestHealth",
+            "side": "Enemies"
           },
           "actions": [
             {
@@ -6322,15 +6323,14 @@
         {
           "kind": "targeted",
           "targets": {
-            "kind": "withinRadius",
+            "kind": "adjacent",
             "side": "Enemies",
             "center": {
               "firstOf": [
-                "SourceHex",
-                "TargetHex"
+                "TargetHex",
+                "PrimaryTarget"
               ]
-            },
-            "radius": 1
+            }
           },
           "actions": [
             {
