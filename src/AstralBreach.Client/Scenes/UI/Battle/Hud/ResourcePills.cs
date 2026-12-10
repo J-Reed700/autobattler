@@ -1,17 +1,18 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 
 /// <summary>
-/// The top bar's conditional tactical resource pills, Stars for Forge and Polarity and Conduit for Eclipse, behind a
+/// The top bar's conditional tactical resource pills, Ember for Forge and Polarity and Conduit for Eclipse, behind a
 /// vertical rule. The rule and the pills' row show only while a pill does.
 /// </summary>
 internal sealed class ResourcePills
 {
     private readonly ColorRect _rule;
     private readonly HBoxContainer _row;
-    private readonly ResourcePill _stars;
+    private readonly ResourcePill _embers;
     private readonly ResourcePill _polarity;
 
     /// <summary>Builds the hidden pills at the end of <paramref name="topRow"/>.</summary>
@@ -30,8 +31,8 @@ internal sealed class ResourcePills
         _row.AddThemeConstantOverride("separation", 6);
         topRow.AddChild(_row);
 
-        _stars = new ResourcePill("★ 0 STARS", AstralPalette.ForgeMoltenGold, "stars", state);
-        _row.AddChild(_stars.Panel);
+        _embers = new ResourcePill(EmberText.Pill(0), AstralPalette.ForgeMoltenGold, DossierGlossaryIds.Ember, state);
+        _row.AddChild(_embers.Panel);
 
         _polarity = new ResourcePill("☀ SOLAR · CONDUIT +0", AstralPalette.SolarAmber, "polarity", state);
         _row.AddChild(_polarity.Panel);
@@ -39,7 +40,7 @@ internal sealed class ResourcePills
 
     public void Show(ResourceReadings readings)
     {
-        _stars.Show(readings.Stars);
+        _embers.Show(readings.Stars);
         _polarity.Show(readings.Polarity);
         _rule.Visible = readings.AnyShown;
         _row.Visible = readings.AnyShown;

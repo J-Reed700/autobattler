@@ -41,7 +41,7 @@
   },
   {
     "id": "blood_furnace",
-    "name": "Nectar Conduit",
+    "name": "Nectar Siphon",
     "description": "Whenever any unit dies, heal your Commander for 2 HP.",
     "triggerId": "relic_blood_furnace",
     "rarity": "Common",
@@ -187,7 +187,7 @@
   {
     "id": "singularity_prism",
     "name": "Singularity Prism",
-    "description": "Unspent Energy carries over between Command Phases, your first Augment each battle refunds its Energy, and your first kill each Pulse banks +1 Energy.",
+    "description": "Unspent Energy carries over between Command Phases, your first Augment each battle refunds 1 Energy and draws 1 card, and your first kill each Clash Pulse banks +1 Energy.",
     "triggerId": null,
     "rarity": "Boss",
     "factionTag": "neutral",
@@ -220,7 +220,7 @@
   {
     "id": "starlight_anvil",
     "name": "Starlight Anvil",
-    "description": "Start battle with 1 Star. Whenever you attach an Armament or Augment, gain 1 Star and grant that unit 6 Shield.",
+    "description": "Start battle with 1 Ember. Whenever you attach an Armament or Augment, gain 1 Ember and grant that unit 6 Shield.",
     "triggerId": "relic_starlight_anvil",
     "rarity": "Starter",
     "factionTag": "forge",
@@ -231,7 +231,7 @@
   {
     "id": "celestial_crucible",
     "name": "Celestial Crucible",
-    "description": "Begin each battle with 3 Stars. Whenever an allied unit is promoted, gain 2 Stars and grant it 20 Shield.",
+    "description": "Begin each battle with 2 Embers. Whenever an allied unit is promoted, gain 2 Embers and grant it 20 Shield.",
     "triggerId": "relic_celestial_crucible",
     "rarity": "Rare",
     "factionTag": "forge",
@@ -266,7 +266,7 @@
   {
     "id": "vector_thrusters",
     "name": "Vector Thrusters",
-    "description": "Whenever an allied unit shifts hexes, it gains 4 Shield.",
+    "description": "Whenever an allied unit Hex-Shifts, it gains 4 Shield.",
     "triggerId": "relic_vector_thrusters",
     "rarity": "Starter",
     "factionTag": "kinetic"
@@ -274,7 +274,7 @@
   {
     "id": "seismic_gyroscope",
     "name": "Seismic Gyroscope",
-    "description": "Whenever an allied unit shifts hexes, deal 12 Kinetic damage to adjacent enemies.",
+    "description": "Whenever an allied unit Hex-Shifts, deal 12 Kinetic damage to adjacent enemies.",
     "triggerId": "relic_seismic_gyroscope",
     "rarity": "Rare",
     "factionTag": "kinetic"
@@ -314,15 +314,15 @@
   {
     "id": "molten_tongs",
     "name": "Molten Tongs",
-    "description": "Each Clash Pulse, Forge your Starforged Colossus (+4 ATK / +12 HP / +12 Shield).",
+    "description": "Each Clash Pulse, Temper your Sovereign Colossus (+4 Attack, +12 Max HP, +12 Shield).",
     "triggerId": "relic_molten_tongs",
     "rarity": "Common",
     "factionTag": "forge"
   },
   {
     "id": "astral_forge_cell",
-    "name": "Solar Crucible Cell",
-    "description": "Start every battle with +2 \u2605 Stars and +1 Energy on Turn 1.",
+    "name": "Ember Crucible Cell",
+    "description": "Start every battle with +2 \u2739 Embers and +10 Commander Shield.",
     "rarity": "Rare",
     "factionTag": "forge",
     "modifiers": {
@@ -353,7 +353,7 @@
   {
     "id": "thruster_manifold",
     "name": "Thruster Manifold",
-    "description": "Whenever an ally shifts hexes, grant it +6 Shield and +1 Attack.",
+    "description": "Whenever an ally Hex-Shifts, grant it +6 Shield and +1 Attack.",
     "triggerId": "relic_thruster_manifold",
     "rarity": "Common",
     "factionTag": "kinetic"
@@ -361,7 +361,7 @@
   {
     "id": "vector_stabilizer",
     "name": "Vector Stabilizer",
-    "description": "The first Augment played each battle refunds its Energy, plus +12 Starting Commander Shield.",
+    "description": "The first Augment played each battle refunds 1 Energy and draws 1 card, plus +12 Starting Commander Shield.",
     "rarity": "Common",
     "factionTag": "kinetic",
     "modifiers": {
@@ -399,7 +399,7 @@
   {
     "id": "salvager_manifest",
     "name": "Salvager's Ledger",
-    "description": "15% Void Market discount and auto-upgrades newly drafted Unit cards.",
+    "description": "15% Void Market discount and all newly drafted Unit and Banner cards enter your deck Upgraded (+1).",
     "rarity": "Rare",
     "factionTag": "neutral",
     "modifiers": {
@@ -421,7 +421,7 @@
   {
     "id": "sovereign_uplink",
     "name": "Sovereign Command Uplink",
-    "description": "+1 Card Draw every Command Phase and preserves unspent Energy between turns.",
+    "description": "+1 Card Draw every Command Phase and preserves unspent Energy between Command Phases.",
     "rarity": "Boss",
     "factionTag": "neutral",
     "modifiers": {
@@ -432,7 +432,7 @@
   {
     "id": "astral_chronometer",
     "name": "Astral Chronometer",
-    "description": "+1 Energy/Phase, +2 \u2605 Starting Stars, and +2 Starting Conduit.",
+    "description": "+1 Energy/Phase, +2 \u2739 Starting Embers, and +2 Starting Conduit.",
     "rarity": "Boss",
     "factionTag": "neutral",
     "modifiers": {

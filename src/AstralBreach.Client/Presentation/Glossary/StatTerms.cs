@@ -13,7 +13,7 @@ internal static class StatTerms
             kind: GlossaryKind.Stat,
             badge: new GlossaryBadge("STAT & DAMAGE TYPE • ARMOR-PIERCING", AstralPalette.FluxViolet),
             pattern: @"Flux",
-            body: "Arcane power stat and energy damage type. Flux damage bypasses Kinetic Armor completely and scales abilities as well as Overload detonations.",
+            body: "Arcane power stat and energy damage type. Flux damage bypasses Armor completely and scales Flux-scaled abilities.",
             relatedIds: ["armor", "overload", "kinetic", "trait_flux"]),
 
         GlossaryTerm.Of(
@@ -38,10 +38,10 @@ internal static class StatTerms
             id: "armor",
             title: "Armor",
             kind: GlossaryKind.Stat,
-            badge: new GlossaryBadge("DEFENSIVE STAT & ARMAMENT SLOT", AstralPalette.ArmamentArmor),
+            badge: new GlossaryBadge("DEFENSIVE STAT • KINETIC MITIGATION", AstralPalette.ArmamentArmor),
             pattern: @"Armor(?:ed)?",
-            body: "Flatly reduces incoming Kinetic damage by the Armor value (minimum 1); does not mitigate Flux or True Damage. Also denotes defensive Armor Armaments granting HP, Armor, Shield, or Thorns.",
-            relatedIds: ["kinetic", "flux", "true_damage", "bulwark", "armament"]),
+            body: "Flatly reduces incoming Kinetic damage by the Armor value (minimum 1); does not mitigate Flux or True Damage.",
+            relatedIds: ["kinetic", "flux", "true_damage", "bulwark", "plating"]),
 
         GlossaryTerm.Of(
             id: "haste",
@@ -49,7 +49,7 @@ internal static class StatTerms
             kind: GlossaryKind.Stat,
             badge: new GlossaryBadge("OFFENSIVE STAT • ATTACK CADENCE", AstralPalette.PlayerAccent),
             pattern: @"Haste",
-            body: "Controls basic attack rate (attacks per second). Amplified by Chrono synergies and reduced by Stasis stacks.",
+            body: "Controls basic attack rate (attacks per second). Flat bonuses such as +0.10 Haste add +0.10 attacks/sec, while Chrono Trait and Promote scale Haste by percentage. Reduced by Stasis stacks.",
             relatedIds: ["stasis", "freeze", "mana", "trait_chrono"]),
 
         GlossaryTerm.Of(
@@ -76,7 +76,7 @@ internal static class StatTerms
             kind: GlossaryKind.Stat,
             badge: new GlossaryBadge("OFFENSIVE STAT • CRITICAL MULTIPLIER", AstralPalette.EnemyAccent),
             pattern: @"Crit(?:ical|s|ical\s+Strike)?",
-            body: "Chance for basic attacks and crit-enabled hits to deal multiplied damage. Further empowered by Reaper trait thresholds.",
+            body: "Chance for basic attacks to deal multiplied damage. Further empowered by Reaper Trait thresholds.",
             relatedIds: ["trait_reaper", "execute", "kinetic"]),
     ];
 }

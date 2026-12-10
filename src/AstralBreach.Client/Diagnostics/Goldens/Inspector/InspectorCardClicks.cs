@@ -10,7 +10,7 @@ internal static class InspectorCardClicks
     public static IReadOnlyList<string> For(string label) => label switch
     {
         "card_arm_starforged_glaive, opening" => ["WEAPON"],
-        "card_stoke_the_forge, opening" => ["+★1 STARS", "PROMOTE"],
+        "card_stoke_the_forge, opening" => ["+✹1 EMBER", "PROMOTE"],
         "card_seraphina_solar_vanguard, opening" => ["HERO · ONCE", "AEGIS"],
         "card_hardlight_link, opening" => ["AUGMENT"],
         "synthesized: the banner fractured" => ["FRACTURED"],

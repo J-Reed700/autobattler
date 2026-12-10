@@ -85,9 +85,9 @@ internal sealed class InspectorBattles
         fight.Play("card_hive_surge");
         fight.PlayOn("card_arm_gilded_plate", 5);
         fight.PlayOn("card_arm_solar_aura_core", 1);
-        yield return fight.Unit(5, "a bone drone in gilded plate: thorns and a shield from its armor slot", "THORNS 3", "[ARMOR]");
+        yield return fight.Unit(5, "a bone drone in gilded plate: thorns and a shield from its plating slot", "THORNS 3", "[PLATING]");
         yield return fight.Unit(6, "a bone drone the hive surge raised");
-        yield return fight.Unit(1, "the commander, Kaelen, with a solar aura core", "[AURA]", "BLIGHT");
+        yield return fight.Unit(1, "the commander, Kaelen, with a solar aura core", "[MODULE]", "BLIGHT");
         fight.Clash(25);
         yield return fight.Unit(2, "the act 1 boss 25 ticks in: shielded and blighted", "BULWARK", "FORGE", "BLG 2");
         yield return fight.Unit(3, "a scrap turret: a Swarm unit that anchors, shielded and blighted", "ANCHOR");

@@ -4,6 +4,7 @@ namespace AstralBreach.Application.Rules;
 public sealed record StatusFigures(
     PlasmaBurnFigures PlasmaBurn,
     int RiftBleedDamagePerStack,
+    int RiftBleedStacksShedPerTrigger,
     StasisFigures Stasis,
     OverloadFigures Overload,
     BlightFigures Blight);

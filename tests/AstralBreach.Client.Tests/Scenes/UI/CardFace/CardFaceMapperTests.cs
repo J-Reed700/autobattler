@@ -92,13 +92,13 @@ public sealed class CardFaceMapperTests
     public void ACardThatCostsNoStarsHasNoStarPill() => Assert.Null(Look(Order).Header.StarCost);
 
     [Fact]
-    public void AStarCostThePlayerCanPayIsGold() => Assert.Equal(
-        new CardStarCost("★2", AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill),
+    public void AnEmberCostThePlayerCanPayIsGold() => Assert.Equal(
+        new CardStarCost("✹2", AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill),
         Look(Order.CostingStars(2, hasEnough: true)).Header.StarCost);
 
     [Fact]
-    public void AStarCostThePlayerCantPayYetIsRed() => Assert.Equal(
-        new CardStarCost("★3", AstralPalette.EnemyAccent, CardFacePalette.StarCostShortFill),
+    public void AnEmberCostThePlayerCantPayYetIsRed() => Assert.Equal(
+        new CardStarCost("✹3", AstralPalette.EnemyAccent, CardFacePalette.StarCostShortFill),
         Look(Order.CostingStars(3, hasEnough: false)).Header.StarCost);
 
     [Fact]
@@ -129,7 +129,7 @@ public sealed class CardFaceMapperTests
         Color brass = AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f);
 
         Assert.Equal(new CardLine("UNIT · HERO", brass), Look(Unit.AsHero()).Header.TypeTag);
-        Assert.Equal(new CardLine("AURA · HERO", brass), Look(Augment.InSlot(ArmamentSlot.Aura).AsHero()).Header.TypeTag);
+        Assert.Equal(new CardLine("MODULE · HERO", brass), Look(Augment.InSlot(ArmamentSlot.Aura).AsHero()).Header.TypeTag);
     }
 
     [Fact]
@@ -213,8 +213,8 @@ public sealed class CardFaceMapperTests
         Cue(Order.ShortOfEnergy().CostingStars(1, hasEnough: false)));
 
     [Fact]
-    public void ACardThePlayerLacksOnlyTheStarsForAsksForThem() => Assert.Equal(
-        new CardLine("NEED ★", AstralPalette.EnemyAccent),
+    public void ACardThePlayerLacksOnlyTheEmberForAsksForIt() => Assert.Equal(
+        new CardLine("NEED ✹", AstralPalette.EnemyAccent),
         Cue(Order.CostingStars(2, hasEnough: false)));
 
     [Fact]
@@ -243,8 +243,8 @@ public sealed class CardFaceMapperTests
         Cue(Order.Reforming()));
 
     [Fact]
-    public void ACardThatGrantsStarsTagsThem() =>
-        Assert.Equal("+★2", Look(Order.GrantingStars(2)).Footer.StarsGranted);
+    public void ACardThatGrantsEmberTagsIt() =>
+        Assert.Equal("+✹2", Look(Order.GrantingStars(2)).Footer.StarsGranted);
 
     [Fact]
     public void ACardThatGrantsNoStarsHasNoTag() => Assert.Null(Look(Order).Footer.StarsGranted);

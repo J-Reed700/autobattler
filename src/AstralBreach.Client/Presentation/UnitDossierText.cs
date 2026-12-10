@@ -66,17 +66,17 @@ public static class UnitDossierText
     /// <summary>The heading over a unit's attached augments.</summary>
     public const string ArmamentsHeader = "ARMAMENTS & AUGMENTS";
 
-    /// <summary>The title of an Apex unit's ascension card.</summary>
-    public static string ApexAscension { get; } = $"{ApexTier} ASCENSION";
+    /// <summary>The title of an Apex unit's tier card.</summary>
+    public static string ApexAscension { get; } = $"{ApexTier} TIER";
 
-    /// <summary>The title of a Veteran unit's ascension card.</summary>
-    public static string VeteranAscension { get; } = $"{VeteranTier} ASCENSION";
+    /// <summary>The title of a Veteran unit's tier card.</summary>
+    public static string VeteranAscension { get; } = $"{VeteranTier} TIER";
 
     /// <summary>The title of a Veteran unit's card naming what Apex adds, when nothing names what its own tier added.</summary>
-    public static string NextAscension { get; } = $"NEXT ASCENSION · {ApexTier}";
+    public static string NextAscension { get; } = $"NEXT TIER · {ApexTier}";
 
-    /// <summary>The title of the card previewing a tier-1 unit's tiers.</summary>
-    public const string AscensionPreview = "ASCENSION PREVIEW";
+    /// <summary>The title of the card previewing a tier-1 unit's promotion tiers.</summary>
+    public const string AscensionPreview = "PROMOTION PREVIEW";
 
     /// <summary>The eyebrow over a unit's name: its side, tier and movement archetype, e.g. "ALLY · T2 · SKIRMISHER".</summary>
     public static string Eyebrow(string side, int tier, MovementArchetype archetype) =>

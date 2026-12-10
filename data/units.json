@@ -135,7 +135,7 @@
     "activeAbility": {
       "id": "ab_aegis_bastion",
       "name": "Hardlight Bastion",
-      "description": "Fortify self with 24 Shield and discharge a 14 Flux shockwave at adjacent enemies.",
+      "description": "Fortify self with 24 (+50% Flux) Shield and discharge a 14 (+30% Flux) Flux shockwave at adjacent enemies.",
       "effects": [
         {
           "kind": "targeted",
@@ -210,7 +210,7 @@
     "activeAbility": {
       "id": "ab_flux_discharge",
       "name": "Capacitor Surge",
-      "description": "Recharge adjacent allies with 20 Mana and shock the target for 6 Flux damage with Overload.",
+      "description": "Recharge adjacent allies with 20 Mana and shock the target for 6 (+30% Flux) Flux damage with 1 Overload.",
       "effects": [
         {
           "kind": "targeted",
@@ -287,7 +287,7 @@
     "activeAbility": {
       "id": "ab_rail_pierce",
       "name": "Hypervelocity Lance",
-      "description": "Fire a piercing 26 Flux beam along a hex line, inflicting 2 Plasma Burn.",
+      "description": "Fire a piercing 26 (+80% Flux) Flux beam along a hex line, inflicting 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -346,7 +346,7 @@
     "activeAbility": {
       "id": "ab_phase_rend",
       "name": "Rift Eviscerate",
-      "description": "Strike the target with Kinetic blades and inflict 3 stacks of Rift Bleed.",
+      "description": "Strike the target for 20 (+50% Flux) Kinetic damage and inflict 3 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -489,7 +489,7 @@
     "activeAbility": {
       "id": "ab_breach_cleave",
       "name": "Kinetic Slam",
-      "description": "Deliver a heavy Kinetic strike to the primary target.",
+      "description": "Deliver a heavy 18 Kinetic strike to the primary target.",
       "effects": [
         {
           "kind": "targeted",
@@ -539,7 +539,7 @@
     "activeAbility": {
       "id": "ab_plasma_shot",
       "name": "Superheated Bolt",
-      "description": "Fire a superheated Flux bolt that inflicts 2 stacks of Plasma Burn.",
+      "description": "Fire a superheated 18 (+40% Flux) Flux bolt that inflicts 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -596,7 +596,7 @@
     "activeAbility": {
       "id": "ab_void_strike",
       "name": "Executioner's Cut",
-      "description": "Ambushes high-value targets with Kinetic blades and Rift Bleed.",
+      "description": "Strike the target for 16 Kinetic damage and inflict 2 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -654,7 +654,7 @@
     "activeAbility": {
       "id": "ab_obsidian_edict",
       "name": "Breach Edict",
-      "description": "Unleash a Flux beam that inflicts Overload and summon a Breach Trooper reinforcement.",
+      "description": "Unleash a piercing 22 (+60% Flux) Flux beam that inflicts 1 Overload and summon a Breach Trooper reinforcement.",
       "effects": [
         {
           "kind": "targeted",
@@ -753,7 +753,7 @@
     "activeAbility": {
       "id": "ab_kaelen_blight_detonate",
       "name": "Spore Cascade",
-      "description": "Blast adjacent enemies with Flux damage and 2 Blight, then detonate Blight across all living enemies.",
+      "description": "Blast adjacent enemies for 10 (+45% Flux) Flux damage and 2 Blight, then burst Blight across all living enemies for 3 Flux damage per stack (consuming half, rounded up).",
       "effects": [
         {
           "kind": "targeted",
@@ -895,7 +895,7 @@
     "activeAbility": {
       "id": "ab_plague_harvest",
       "name": "Spore Harvest",
-      "description": "Blast adjacent enemies for 12 Flux damage and 2 Blight, and fortify self with 28 Shield.",
+      "description": "Blast adjacent enemies for 12 (+35% Flux) Flux damage and 2 Blight, and fortify self with 28 (+45% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -977,7 +977,7 @@
     "activeAbility": {
       "id": "ab_blight_volley",
       "name": "Toxin Volley",
-      "description": "Hurl a corrosive Flux bolt dealing 11 damage and applying 3 Blight.",
+      "description": "Hurl a corrosive Flux bolt dealing 11 (+40% Flux) Flux damage and applying 3 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -1035,7 +1035,7 @@
     "activeAbility": {
       "id": "ab_behemoth_rupture",
       "name": "Reef Rupture",
-      "description": "Smash adjacent enemies for 18 Flux damage and 2 Blight, detonate Blight on the primary target, and gain 30 Shield.",
+      "description": "Smash adjacent enemies for 18 (+45% Flux) Flux damage and 2 Blight, detonate all Blight on the primary target for 6 Flux damage per stack (splashing half within radius 1), and gain 30 (+40% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -1131,7 +1131,7 @@
     "activeAbility": {
       "id": "ab_nanite_swarm",
       "name": "Luminous Bloom",
-      "description": "Inflict 2 Blight on the target and deal 5 Flux damage.",
+      "description": "Inflict 2 Blight on the target and deal 5 (+30% Flux) Flux damage.",
       "effects": [
         {
           "kind": "targeted",
@@ -1225,7 +1225,7 @@
     "activeAbility": {
       "id": "ab_chrono_lock",
       "name": "Temporal Bulwark",
-      "description": "Blast adjacent enemies for 12 Flux damage and 6 Stasis while granting self 16 Shield.",
+      "description": "Blast adjacent enemies for 12 (+40% Flux) Flux damage and 6 Stasis while granting self 16 (+40% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -1307,7 +1307,7 @@
     "activeAbility": {
       "id": "ab_arc_overload",
       "name": "Arc Discharge",
-      "description": "Deal 18 Flux damage and 2 Overload to the target, then grant 20 Mana to adjacent allies.",
+      "description": "Deal 18 (+50% Flux) Flux damage and 2 Overload to the target, then grant 20 Mana to adjacent allies.",
       "effects": [
         {
           "kind": "targeted",
@@ -1439,7 +1439,7 @@
     "activeAbility": {
       "id": "ab_corruptor_aegis",
       "name": "Blighted Bastion",
-      "description": "Grant self 24 Shield and afflict adjacent enemies with 3 Blight.",
+      "description": "Grant self 24 (+40% Flux) Shield and afflict adjacent enemies with 3 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -1510,7 +1510,7 @@
     "activeAbility": {
       "id": "ab_inquisitor_lance",
       "name": "Null Judgment",
-      "description": "Fire a piercing Flux beam along a hex line dealing 20 damage and applying 2 Overload.",
+      "description": "Fire a piercing Flux beam along a hex line dealing 20 (+50% Flux) Flux damage and applying 2 Overload.",
       "effects": [
         {
           "kind": "targeted",
@@ -1569,7 +1569,7 @@
     "activeAbility": {
       "id": "ab_singularity_collapse",
       "name": "Event Horizon",
-      "description": "Blast the lowest-HP enemy with 26 Flux damage and 2 Overload, inflict 4 Stasis on all enemies, and summon a Rift Hound.",
+      "description": "Blast the lowest-HP enemy with 26 (+50% Flux) Flux damage and 2 Overload, inflict 4 Stasis on all enemies, and summon a Rift Hound.",
       "effects": [
         {
           "kind": "targeted",
@@ -1747,7 +1747,7 @@
     "activeAbility": {
       "id": "ab_seraphina_solar_aegis",
       "name": "Solar Aegis",
-      "description": "Grant 18 Shield to allies within radius 2 and sear adjacent enemies for 15 Flux damage and 2 Plasma Burn.",
+      "description": "Grant 18 (+40% Flux) Shield to allies within radius 2 and sear adjacent enemies for 15 (+50% Flux) Flux damage and 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -1915,7 +1915,7 @@
     "activeAbility": {
       "id": "ab_morthos_cataclysm_of_bone",
       "name": "Abyssal Tide",
-      "description": "Detonate Blight on all living enemies for 5 Flux damage per stack and summon 2 Spore Skitterers.",
+      "description": "Burst Blight on all living enemies for 5 Flux damage per stack (consuming half, rounded up) and summon 2 Spore Skitterers.",
       "effects": [
         {
           "kind": "targeted",
@@ -1978,7 +1978,7 @@
     "activeAbility": {
       "id": "ab_chronos4_chrono_collapse",
       "name": "Chrono Collapse",
-      "description": "Inflict 2 Stasis on all enemies, blast enemies within radius 2 for 12 Flux damage, and bank 1 Energy.",
+      "description": "Inflict 2 Stasis on all enemies, blast enemies within radius 2 for 12 (+40% Flux) Flux damage, and bank 1 Energy.",
       "effects": [
         {
           "kind": "targeted",
@@ -2091,7 +2091,7 @@
     "activeAbility": {
       "id": "ab_flux_siphon_overload",
       "name": "Siphon Overload",
-      "description": "Deal 14 Flux damage with 1 Overload to the target and grant 20 Mana to adjacent allies.",
+      "description": "Deal 14 (+40% Flux) Flux damage with 1 Overload to the target and grant 20 Mana to adjacent allies.",
       "effects": [
         {
           "kind": "targeted",
@@ -2172,7 +2172,7 @@
     "activeAbility": {
       "id": "ab_void_leech_soul_drain",
       "name": "Bio-Drain",
-      "description": "Drain the target for 20 Flux damage and inflict 3 Blight.",
+      "description": "Drain the target for 20 (+50% Flux) Flux damage and inflict 3 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -2231,7 +2231,7 @@
     "activeAbility": {
       "id": "ab_slag_eruption",
       "name": "Crucible Slam",
-      "description": "Blast adjacent enemies for 18 Flux damage with 3 Plasma Burn and fortify self with 22 Shield.",
+      "description": "Blast adjacent enemies for 18 (+40% Flux) Flux damage with 3 Plasma Burn and fortify self with 22 (+40% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -2312,7 +2312,7 @@
     "activeAbility": {
       "id": "ab_arc_cascade",
       "name": "Voltaic Cascade",
-      "description": "Strike the target for 22 Flux damage and 3 Overload, then surge 1 Overload across all enemies.",
+      "description": "Strike the target for 22 (+50% Flux) Flux damage and 3 Overload, then surge 1 Overload across all enemies.",
       "effects": [
         {
           "kind": "targeted",
@@ -2358,7 +2358,7 @@
   },
   {
     "id": "forge_colossus",
-    "name": "Forge Colossus",
+    "name": "Crucible Colossus",
     "unitClass": "Boss",
     "movementArchetype": "Bulwark",
     "targetingPriority": "Nearest",
@@ -2383,7 +2383,7 @@
     "activeAbility": {
       "id": "ab_forge_cataclysm",
       "name": "Molten Overdrive",
-      "description": "Erupt with molten Flux within radius 2 for 14 damage and 2 Plasma Burn, gain 20 Shield, and summon a Breach Trooper.",
+      "description": "Erupt with molten Flux within radius 2 for 14 (+40% Flux) Flux damage and 2 Plasma Burn, gain 20 (+30% Flux) Shield, and summon a Breach Trooper.",
       "effects": [
         {
           "kind": "targeted",
@@ -2536,7 +2536,7 @@
     "activeAbility": {
       "id": "ab_horizon_rend",
       "name": "Event Rend",
-      "description": "Slice the target for 24 True damage and 4 Rift Bleed while shrouding self with 18 Shield.",
+      "description": "Slice the target for 24 (+40% Flux) True damage and 4 Rift Bleed while shrouding self with 18 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -2610,7 +2610,7 @@
     "activeAbility": {
       "id": "ab_vexia_temporal_reap",
       "name": "Temporal Reap",
-      "description": "Strike the lowest-HP enemy with Flux damage and 2 Rift Bleed, then execute targets below 30% HP.",
+      "description": "Strike the lowest-HP enemy for 16 (+50% Flux) Flux damage and 2 Rift Bleed, then execute targets below 30% HP.",
       "effects": [
         {
           "kind": "targeted",
@@ -2761,7 +2761,7 @@
     "activeAbility": {
       "id": "ab_chrono_pierce",
       "name": "Chrono Lance",
-      "description": "Fire a piercing Flux beam along a hex line for 14 Flux damage and apply 2 Stasis to the target.",
+      "description": "Fire a piercing Flux beam along a hex line for 14 (+50% Flux) Flux damage and apply 2 Stasis to the target.",
       "effects": [
         {
           "kind": "targeted",
@@ -3654,7 +3654,7 @@
     "activeAbility": {
       "id": "ab_solarius_sovereign_decree",
       "name": "Sovereign Decree",
-      "description": "Forge Sovereign Colossus (+2 Attack, +4 HP, 10 Shield), gain 1 Star, and grant 10 (+35% Flux) Shield to adjacent allies.",
+      "description": "Temper your Sovereign Colossus (+2 Attack, +4 Max HP, +10 Shield), gain 1 Ember, and grant 10 (+35% Flux) Shield to adjacent allies.",
       "effects": [
         {
           "kind": "forgeConstruct",
@@ -3724,7 +3724,7 @@
     "activeAbility": {
       "id": "ab_forge_sovereign_nova",
       "name": "Sovereign Nova",
-      "description": "Blast adjacent enemies for 16 (+45% Flux) Flux damage and fortify self with 28 (+40% Flux) Shield.",
+      "description": "Blast adjacent enemies for 11 (+30% Flux) Flux damage and fortify self with 14 (+30% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -3798,8 +3798,8 @@
     },
     "activeAbility": {
       "id": "ab_forge_starlight_temper",
-      "name": "Starlight Temper",
-      "description": "Gain 1 Star and grant adjacent allies 16 (+35% Flux) Shield and +2 Attack.",
+      "name": "Starlight Blessing",
+      "description": "Gain 1 Ember and grant adjacent allies 10 (+35% Flux) Shield and +1 Attack.",
       "effects": [
         {
           "kind": "gainStars",
@@ -3911,7 +3911,7 @@
     "activeAbility": {
       "id": "ab_forge_starlight_bulwark",
       "name": "Starlight Bulwark",
-      "description": "Gain 22 Shield (+6 per Star) and blast adjacent enemies for 12 (+35% Flux) Flux damage.",
+      "description": "Gain 14 Shield (+4 per Ember) and blast adjacent enemies for 9 (+35% Flux) Flux damage.",
       "effects": [
         {
           "kind": "targeted",
@@ -3990,7 +3990,7 @@
     "activeAbility": {
       "id": "ab_forge_starlight_beam",
       "name": "Starlight Beam",
-      "description": "Fire a piercing 16 (+40% Flux) Flux beam along a hex line and gain 1 Star.",
+      "description": "Fire a piercing 16 (+40% Flux) Flux beam along a hex line and gain 1 Ember.",
       "effects": [
         {
           "kind": "targeted",
@@ -4020,7 +4020,7 @@
   },
   {
     "id": "forge_world_anvil",
-    "name": "Astral Foundry",
+    "name": "Starforged Anvil",
     "unitClass": "Banner",
     "movementArchetype": "Anchor",
     "targetingPriority": "Nearest",
@@ -4077,7 +4077,7 @@
     "activeAbility": {
       "id": "ab_forge_starforge_zenith",
       "name": "Starforge Zenith",
-      "description": "Deal 12 (+4 per Star) Flux damage to ALL enemies without consuming Stars, gain 32 Shield, and gain 1 Star.",
+      "description": "Deal 8 (+3 per Ember) Flux damage to ALL enemies without consuming Embers, gain 22 Shield, and gain 1 Ember.",
       "effects": [
         {
           "kind": "targeted",
@@ -4478,7 +4478,7 @@
     "activeAbility": {
       "id": "ab_eclipse_corona_detonation",
       "name": "Corona Detonation",
-      "description": "Detonate Plasma Burn on the target for 6 (+50% Conduit) Flux damage per stack with radius 1 splash, then apply 2 Plasma Burn.",
+      "description": "Detonate Plasma Burn on the target for 4 (+50% Conduit) Flux damage per stack with radius 1 splash, then apply 1 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -4573,7 +4573,7 @@
     "activeAbility": {
       "id": "ab_eclipse_twin_syzygy",
       "name": "Twin Syzygy",
-      "description": "Unleash an Eclipse Nova (16 + Conduit), Shift Polarity (+3 Conduit), and unleash a second Eclipse Nova (12 + Conduit) to trigger both Solar and Umbral effects.",
+      "description": "Unleash an Eclipse Nova (9 + Conduit: Solar blasts all enemies + 2 Plasma Burn; Umbral shields all allies + 16 Mana), Shift Polarity (+1 Conduit), and unleash a second Eclipse Nova (7 + Conduit; Umbral + 14 Mana).",
       "effects": [
         {
           "kind": "polarity",
@@ -5215,7 +5215,7 @@
     "activeAbility": {
       "id": "ab_enemy_breacher_ram",
       "name": "Breacher Ram",
-      "description": "Dash toward the nearest foe, slam for 16 Kinetic damage, and gain 14 Shield.",
+      "description": "Dash 2 hexes toward the nearest foe, cleave within radius 1 for 16 Kinetic damage with 1-hex knockback, and gain 14 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -5287,7 +5287,7 @@
     "activeAbility": {
       "id": "ab_enemy_praetorian_aegis",
       "name": "Solar Shieldwall",
-      "description": "Slams with shield force for 16 Kinetic damage and grants 18 Shield to self.",
+      "description": "Slam the target with a shield bash for 12 (+45% Shield) Kinetic damage and grant 18 Shield to self.",
       "effects": [
         {
           "kind": "targeted",
@@ -5589,7 +5589,7 @@
     "activeAbility": {
       "id": "ab_boss_leviathan_crash",
       "name": "Hull-Splitter Crash",
-      "description": "Cleave adjacent enemies for 24 Kinetic + 2 Rift Bleed, slam them back, and gain 34 Shield.",
+      "description": "Slam adjacent enemies 1 hex back for 12 Kinetic damage (24 collision damage + 2 Rift Bleed on collision) and gain 34 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -5790,7 +5790,7 @@
     "activeAbility": {
       "id": "ab_forge_sunblade_lunge",
       "name": "Starlight Lunge",
-      "description": "Cleave for 14 Kinetic + Flux damage, generate +1 \u2605 Star, and gain 12 Shield.",
+      "description": "Strike the target for 14 (+50% Flux) Kinetic damage, gain +1 \u2739 Ember, and gain 12 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -5865,7 +5865,7 @@
     "activeAbility": {
       "id": "ab_forge_cinder_triage",
       "name": "Meltdown Salvo",
-      "description": "Blast lowest HP enemy for 16 Flux + 2 Plasma Burn and Forge (+3/+8/+8).",
+      "description": "Blast the lowest-HP enemy for 16 (+65% Flux) Flux damage + 2 Plasma Burn and Temper your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
       "effects": [
         {
           "kind": "targeted",
@@ -5935,7 +5935,7 @@
     "activeAbility": {
       "id": "ab_forge_rivet_shield",
       "name": "Anvil Wall",
-      "description": "Shield all allies scaled by total Forges (8 + 3 per Forge) and Forge (+2/+10/+10).",
+      "description": "Grant all allies 8 (+3 per Temper stack) Shield and Temper your Sovereign Colossus (+2 Attack, +10 Max HP, +10 Shield).",
       "effects": [
         {
           "kind": "targeted",
@@ -6001,7 +6001,7 @@
     "activeAbility": {
       "id": "ab_forge_hyperion_verdict",
       "name": "Solar Anvil Verdict",
-      "description": "Meteor-blast enemies for 12 + 4/Star Flux, Forge (+6/+16/+16), and shield self 28.",
+      "description": "Meteor-blast all enemies for 12 (+50% Flux, +4 per \u2739 Ember) Flux damage without consuming Embers, Temper your Sovereign Colossus (+6 Attack, +16 Max HP, +16 Shield), and gain 28 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -6087,7 +6087,7 @@
   },
   {
     "id": "forge_starlight_beacon",
-    "name": "Starlight Conduit",
+    "name": "Starlight Beacon",
     "unitClass": "Banner",
     "movementArchetype": "Anchor",
     "targetingPriority": "Nearest",
@@ -6147,7 +6147,7 @@
     "activeAbility": {
       "id": "ab_eclipse_penumbra_cut",
       "name": "Dusk Backstab",
-      "description": "Eclipse Polarity Strike (16 dmg + phase bonus) and apply 2 Rift Bleed.",
+      "description": "Solar: Strike the target or lowest-HP enemy for 16 (+60% Flux, +1 per Conduit) Flux damage and 2 Rift Bleed. Umbral: Grant the lowest-HP ally 16 (+60% Flux, +1 per Conduit) Shield.",
       "effects": [
         {
           "kind": "polarity",
@@ -6376,7 +6376,7 @@
     "activeAbility": {
       "id": "ab_eclipse_aphelion_judgement",
       "name": "Twin-Moon Apocalypse",
-      "description": "Unleash a Conduit Surge across all enemies (14 + 3/Conduit), ignite 2 Plasma Burn, and shift Polarity.",
+      "description": "Unleash a Conduit Surge across all enemies for 14 (+75% Flux, +3 per Conduit) Flux damage, ignite 2 Plasma Burn, and shift Polarity.",
       "effects": [
         {
           "kind": "targeted",
@@ -6509,7 +6509,7 @@
     "activeAbility": {
       "id": "ab_kinetic_vector_dive",
       "name": "Sonic Dive",
-      "description": "Dash 2 hexes toward nearest foe, cleave for 16 Kinetic, and shield self 12.",
+      "description": "Dash 2 hexes toward nearest foe, cleave for 12 Kinetic with knockback, and shield self for 8.",
       "effects": [
         {
           "kind": "targeted",
@@ -6583,7 +6583,7 @@
     "activeAbility": {
       "id": "ab_kinetic_vortex_pull",
       "name": "Magnetic Drag",
-      "description": "Drag all enemies 1 hex inward for 11 Kinetic damage + 1 Stasis and gain 18 Shield.",
+      "description": "Drag all enemies 1 hex inward for 8 Kinetic damage and gain 12 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -6687,7 +6687,7 @@
     "activeAbility": {
       "id": "ab_kinetic_slug_blast",
       "name": "Concussion Slug",
-      "description": "Slam target backward for 18 collision damage + 1 Overload.",
+      "description": "Slam target 2 hexes backward for 6 Kinetic damage plus 12 collision damage and 1 Overload on collision.",
       "effects": [
         {
           "kind": "targeted",
@@ -6955,7 +6955,7 @@
     "activeAbility": {
       "id": "ab_chrono_double_cut",
       "name": "Twin-Tick Cut",
-      "description": "Slice target for 16 Kinetic + 1 Stasis and grant adjacent allies 12 Mana.",
+      "description": "Slice target for 16 (+45% Flux) Kinetic damage + 1 Stasis and grant adjacent allies 12 Mana.",
       "effects": [
         {
           "kind": "targeted",
@@ -7036,7 +7036,7 @@
     "activeAbility": {
       "id": "ab_chrono_overclock_protocol",
       "name": "Timestream Rewrite",
-      "description": "Blast all enemies for 14 Flux + 1 Stasis and accelerate all allies (+0.12 Haste & +20 Mana).",
+      "description": "Blast all enemies for 14 (+65% Flux) Flux damage + 1 Stasis and accelerate all allies (+0.12 Haste & +20 Mana).",
       "effects": [
         {
           "kind": "targeted",
@@ -7149,7 +7149,7 @@
     "activeAbility": {
       "id": "ab_ossuary_spore_pop",
       "name": "Venom Burst",
-      "description": "Splash adjacent enemies for 10 Flux + 2 Blight.",
+      "description": "Splash adjacent enemies for 10 (+45% Flux) Flux damage + 2 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -7219,7 +7219,7 @@
     "activeAbility": {
       "id": "ab_ossuary_blight_reap",
       "name": "Acidic Rend",
-      "description": "Cleave all enemies scaled by Blight stacks (8 + 2 per Blight) and heal self 14.",
+      "description": "Cleave all enemies for 8 (+35% Flux, +2 per Blight) Flux damage and heal self 14.",
       "effects": [
         {
           "kind": "targeted",
@@ -7395,7 +7395,7 @@
     "activeAbility": {
       "id": "ab_aegis_arc_lance",
       "name": "Overcharge Thrust",
-      "description": "Fire a 2-hex Flux line for 16 damage + 2 Overload and shield self 16.",
+      "description": "Fire a 2-hex Flux line for 16 (+55% Flux) Flux damage + 2 Overload and shield self 16.",
       "effects": [
         {
           "kind": "targeted",
@@ -7576,7 +7576,7 @@
     "activeAbility": {
       "id": "ab_neutral_patch_pulse",
       "name": "Emergency Patch",
-      "description": "Shield adjacent allies for 14 and zap lowest HP foe for 12 Flux.",
+      "description": "Shield adjacent allies for 14 and zap lowest HP foe for 12 (+50% Flux) Flux damage.",
       "effects": [
         {
           "kind": "targeted",
@@ -8529,7 +8529,7 @@
     "activeAbility": {
       "id": "ab_enemy_oracle_dawn",
       "name": "Twilight Verdict",
-      "description": "In Solar polarity, heal every ally within 2 hexes, the Oracle included, for 18 (+50% Flux). In Umbral polarity, hit every enemy within 2 hexes for 14 (+50% Flux) Flux damage.",
+      "description": "In Solar polarity, heal every ally within 2 hexes, the Oracle included, for 18 (+50% Flux). In Umbral polarity, hit every enemy within 2 hexes of the target for 14 (+50% Flux) Flux damage.",
       "effects": [
         {
           "kind": "polarity",
@@ -9785,7 +9785,7 @@
         "phaseAbility": {
           "id": "ab_boss_sol_maw_magma_wingstorm",
           "name": "Magma Wing-Storm",
-          "description": "Sweeps a 6-hex solar beam for 14 (+45% Flux) Flux damage and 3 Plasma Burn, then hurls enemies within 2 hexes back 1 hex for 10 collision damage and 2 Plasma Burn.",
+          "description": "Sweeps a 6-hex solar beam for 14 (+45% Flux) Flux damage and 3 Plasma Burn, then hurls enemies within 2 hexes back 1 hex (10 collision damage) and applies 2 Plasma Burn to each.",
           "effects": [
             {
               "kind": "targeted",
@@ -10012,7 +10012,7 @@
     "activeAbility": {
       "id": "ab_boss_malakor_soul_harvest",
       "name": "Soul Harvest",
-      "description": "Shatters the lowest-health enemy's Shield, strikes them for 16 (+50% Flux) Flux damage and 2 Blight, lashes the most Blighted foe for 10 (+35% Flux) Flux damage and 1 Blight, and heals Malakor for 18 (+40% Flux).",
+      "description": "Shatters the lowest-health enemy's Shield, strikes them for 16 (+50% Flux) Flux damage and 2 Blight, lashes the target (or most Blighted foe) for 10 (+35% Flux) Flux damage and 1 Blight, and heals Malakor for 18 (+40% Flux).",
       "effects": [
         {
           "kind": "targeted",
@@ -10134,7 +10134,7 @@
         "phaseAbility": {
           "id": "ab_boss_malakor_necrotic_tithe",
           "name": "Necrotic Tithe",
-          "description": "Reaps the lowest-health enemy for 18 (+50% Flux) Flux damage and 2 Blight, drains 25 Mana and deals 12 (+40% Flux) Flux damage to the most Blighted foe, and grants Malakor 40 Shield.",
+          "description": "Reaps the lowest-health enemy for 18 (+50% Flux) Flux damage and 2 Blight, drains 25 Mana and deals 12 (+40% Flux) Flux damage to the target (or most Blighted foe), and grants Malakor 40 Shield.",
           "effects": [
             {
               "kind": "targeted",
@@ -10341,7 +10341,7 @@
     "activeAbility": {
       "id": "ab_boss_charybdis_crushing_maelstrom",
       "name": "Crushing Maelstrom",
-      "description": "Drags the furthest enemy 2 hexes, shatters their Shield, pulls all foes 1 hex toward Charybdis, then cleaves every enemy within 2 hexes for 18 (+35% Flux) Kinetic damage and 2 Rift Bleed.",
+      "description": "Drags its target 2 hexes, shatters their Shield, pulls all foes 1 hex toward Charybdis, then cleaves every enemy within 2 hexes for 18 (+35% Flux) Kinetic damage and 2 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -10716,7 +10716,7 @@
   },
   {
     "id": "mythic_ember_whelp",
-    "name": "Ember Whelp",
+    "name": "Cinder Whelp",
     "unitClass": "Swarm",
     "movementArchetype": "PhaseStalker",
     "targetingPriority": "LowestHp",
@@ -10984,7 +10984,7 @@
     "activeAbility": {
       "id": "ab_mythic_ritual_acolyte_ward_channel",
       "name": "Phylactery Channel",
-      "description": "Channels 30 Shield and 15 Mana to the enemy leader.",
+      "description": "Channels 30 Shield and 15 Mana to the Boss.",
       "effects": [
         {
           "kind": "targeted",
@@ -11244,7 +11244,7 @@
     "activeAbility": {
       "id": "ab_mythic_deep_caller_undertow",
       "name": "Siren Undertow",
-      "description": "Drags the furthest enemy 2 hexes toward the enemy leader and deals 12 (+45% Flux) Flux damage.",
+      "description": "Drags the furthest enemy 2 hexes toward the Boss and deals 12 (+45% Flux) Flux damage.",
       "effects": [
         {
           "kind": "targeted",
@@ -11463,7 +11463,7 @@
     "activeAbility": {
       "id": "ab_neutral_shred_sapper",
       "name": "Breach Charge",
-      "description": "Deal 16 (+45% Flux) True damage to target, inflict 2 Plasma Burn and 1 Overload, and knock it back 1 hex.",
+      "description": "Deal 16 (+45% Flux) True damage to target, inflict 2 Plasma Burn and 1 Overload, and knock it back 1 hex (8 collision damage).",
       "effects": [
         {
           "kind": "targeted",
@@ -12166,7 +12166,7 @@
     "activeAbility": {
       "id": "ab_ossuary_plague_tyrant",
       "name": "Pestilent Decree",
-      "description": "Deal 12 (+30% Flux) Flux damage and inflict 3 Blight to enemies within radius 2, heal self for 24 (+45% Flux), then burst half of target's Blight for 6 Flux damage per stack.",
+      "description": "Deal 12 (+30% Flux) Flux damage and inflict 3 Blight to enemies within radius 2, heal self for 24 (+45% Flux), then burst Blight on target for 6 Flux damage per stack (consuming half, rounded up).",
       "effects": [
         {
           "kind": "targeted",
@@ -12437,8 +12437,8 @@
     },
     "activeAbility": {
       "id": "ab_forge_slag_artificer",
-      "name": "Crucible Temper",
-      "description": "Gain 1 Star, deal 16 (+45% Flux) Flux damage with 3 Plasma Burn and 1 Overload, and shield self for 22 (+40% Flux).",
+      "name": "Crucible Blast",
+      "description": "Gain 1 Ember, deal 16 (+45% Flux) Flux damage with 3 Plasma Burn and 1 Overload, and shield self for 22 (+40% Flux).",
       "effects": [
         {
           "kind": "gainStars",
@@ -12523,7 +12523,7 @@
     "activeAbility": {
       "id": "ab_forge_starfire_behemoth",
       "name": "Starfire Crucible",
-      "description": "Gain 1 Star, deal 18 (+45% Flux, +4 per Star) Flux damage and 3 Plasma Burn to enemies within radius 1 of target, and gain 22 (+40% Flux) Shield and +1 Armor.",
+      "description": "Gain 1 Ember, deal 18 (+45% Flux, +4 per Ember) Flux damage and 3 Plasma Burn to enemies within radius 1 of target, and gain 22 (+40% Flux) Shield and +1 Armor.",
       "effects": [
         {
           "kind": "gainStars",
@@ -13165,7 +13165,7 @@
     "activeAbility": {
       "id": "ab_enemy_ironclad_ram",
       "name": "Battering Ram",
-      "description": "Gain 20 Shield, shield-bash target for 10 + 55% Shield Kinetic damage, and knock it back 1 hex.",
+      "description": "Gain 20 Shield, shield-bash target for 10 (+55% Shield) Kinetic damage, and knock it back 1 hex (10 collision damage).",
       "effects": [
         {
           "kind": "targeted",
@@ -13577,7 +13577,7 @@
     "activeAbility": {
       "id": "ab_enemy_blight_harbinger",
       "name": "Blight Eclipse",
-      "description": "Deal 14 (+45% Flux) Flux damage and inflict 2 Blight in radius 1 of target, then burst target's Blight for 5 Flux damage per stack.",
+      "description": "Deal 14 (+45% Flux) Flux damage and inflict 2 Blight in radius 1 of target, then burst Blight on target for 5 Flux damage per stack (consuming half, rounded up).",
       "effects": [
         {
           "kind": "targeted",
@@ -13657,7 +13657,7 @@
     "activeAbility": {
       "id": "ab_enemy_blight_archon",
       "name": "Penumbra Rot",
-      "description": "Inflict 3 Blight on enemies within radius 2 of target, heal self 22 (+40% Flux), and burst target's Blight for 6 Flux damage per stack.",
+      "description": "Inflict 3 Blight on enemies within radius 2 of target, heal self 22 (+40% Flux), and burst Blight on target for 6 Flux damage per stack (consuming half, rounded up).",
       "effects": [
         {
           "kind": "targeted",
@@ -14104,7 +14104,7 @@
   },
   {
     "id": "enemy_brood_conduit",
-    "name": "Brood Conduit",
+    "name": "Brood Channeler",
     "unitClass": "Champion",
     "movementArchetype": "Skirmisher",
     "targetingPriority": "Nearest",
@@ -15080,7 +15080,7 @@
     "activeAbility": {
       "id": "ab_nether_shard_sentinel_monolith_pulse",
       "name": "Monolith Shockwave",
-      "description": "Shields self for 26 (+35% Flux) and blasts enemies within 2 hexes for 15 (+30% Flux) Kinetic damage with knockback.",
+      "description": "Shields self for 26 (+35% Flux) and blasts enemies within 2 hexes for 15 (+30% Flux) Kinetic damage with 1-hex knockback (8 collision damage).",
       "effects": [
         {
           "kind": "targeted",

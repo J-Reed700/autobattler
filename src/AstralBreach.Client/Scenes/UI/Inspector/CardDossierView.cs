@@ -42,7 +42,7 @@ internal static class CardDossierView
         AddKeywords(content, dossier.Keywords);
     }
 
-    // Header: Cost square + optional ★ Star cost + Mono eyebrow + Chakra Petch name
+    // Header: Cost square + optional ✹ Ember cost + Mono eyebrow + Chakra Petch name
     private static void AddHeader(VBoxContainer content, CardDossierHeaderModel header)
     {
         HBoxContainer titleRow = DossierTitle.Row(6);

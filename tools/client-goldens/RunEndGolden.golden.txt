@@ -5624,7 +5624,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~ HBoxContainer visible
   position = (0.0000, 58.0000)
   size = (524.0000, 19.0000)
-  minimum_size = (363.0000, 19.0000)
+  minimum_size = (408.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[0]~ PanelContainer visible
@@ -5658,13 +5658,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~/[0]~/[1]~/[0]~/[2]~/[3]~/[1]~ Label visible
   position = (210.0000, 3.0000)
-  size = (153.0000, 13.0000)
-  minimum_size = (153.0000, 13.0000)
+  size = (198.0000, 13.0000)
+  minimum_size = (198.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
   theme_override_font_sizes/font_size = 9
-  text = "APEX ELITE & BOSS TROPHY"
+  text = "OVERCLOCKED ELITE & BOSS TROPHY"
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
   position = (648.0000, 20.0000)
@@ -5809,7 +5809,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 24 at frame 25: #f8d103875816b605 over 166 blocks
+-- checkpoint 24 at frame 25: #c04150bf3286fff8 over 166 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1042.0000, 674.0000)
 == checkpoint 25 at frame 26: EQUIP ON HERO: the trophy worn
@@ -6153,7 +6153,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1
   layout_mode = 2
   theme_override_constants/separation = 14
   alignment = 1
--- checkpoint 26 at frame 27: #f811c2588e5ba7d1 over 172 blocks
+-- checkpoint 26 at frame 27: #4e75ca42be4ee16a over 172 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1042.0000, 681.0000)
 == checkpoint 27 at frame 28: EQUIPPED: the trophy taken off

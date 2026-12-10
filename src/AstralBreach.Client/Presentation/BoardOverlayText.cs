@@ -12,8 +12,8 @@ public static class BoardOverlayText
     /// <summary>The badge of a strike that deals <paramref name="damage"/>, e.g. "12 DMG".</summary>
     public static string ForStrike(int damage) => string.Create(CultureInfo.InvariantCulture, $"{damage} DMG");
 
-    /// <summary>The badge of an ability that deals <paramref name="damage"/>, e.g. "★ 12".</summary>
-    public static string ForAbility(int damage) => string.Create(CultureInfo.InvariantCulture, $"★ {damage}");
+    /// <summary>The badge of an ability that deals <paramref name="damage"/>, e.g. "CAST 12".</summary>
+    public static string ForAbility(int damage) => string.Create(CultureInfo.InvariantCulture, $"CAST {damage}");
 
     /// <summary>The badge of an enemy intent with <paramref name="reason"/> dealing <paramref name="damage"/>.</summary>
     public static string ForIntent(TargetReason reason, int damage, bool willCastAbilitySoon)
@@ -32,7 +32,7 @@ public static class BoardOverlayText
             TargetReason.CommanderDefense => string.Create(CultureInfo.InvariantCulture, $"DEFEND {damage}"),
             _ => throw new ArgumentOutOfRangeException(nameof(reason), reason, "Unhandled target reason."),
         };
-        return willCastAbilitySoon ? $"★ {core}" : core;
+        return willCastAbilitySoon ? $"CAST · {core}" : core;
     }
 
     /// <summary>The badge of a breach that opens at pulse <paramref name="spawnPulse"/>, e.g. "BREACH P2".</summary>

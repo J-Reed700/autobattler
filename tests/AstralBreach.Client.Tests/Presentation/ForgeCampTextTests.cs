@@ -29,7 +29,7 @@ public sealed class ForgeCampTextTests
         var commander = new RunCommanderSnapshot(Commander(), CurrentHp: 50, MaxHp: 100, EquippedItemIds: [], QuarterRest);
 
         Assert.Equal(
-            "Forge drones mend your Commander's hull for +25% Max HP (+25 HP).\nProjected Hull: 50 → 75 / 100 (+25 HP)",
+            "Foundry drones mend your Commander's hull for +25% Max HP (+25 HP).\nProjected Hull: 50 → 75 / 100 (+25 HP)",
             ForgeCampText.RestDetail(commander));
     }
 
@@ -39,7 +39,7 @@ public sealed class ForgeCampTextTests
         var commander = new RunCommanderSnapshot(Commander(), CurrentHp: 70, MaxHp: 80, EquippedItemIds: [], CappedQuarterRest);
 
         Assert.Equal(
-            "Forge drones mend your Commander's hull for +25% Max HP (+20 HP).\nProjected Hull: 70 → 80 / 80 (+10 HP)",
+            "Foundry drones mend your Commander's hull for +25% Max HP (+20 HP).\nProjected Hull: 70 → 80 / 80 (+10 HP)",
             ForgeCampText.RestDetail(commander));
     }
 

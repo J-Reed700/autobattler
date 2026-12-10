@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 
 namespace AstralBreach.Client.Scenes.UI.CardFace;
 
@@ -11,8 +12,8 @@ internal static class CardFaceText
     /// <summary>The cue of a card the player lacks the Energy for.</summary>
     public const string NoEnergy = "NO ENERGY";
 
-    /// <summary>The cue of a card the player has the Energy but not the Stars for.</summary>
-    public const string NeedStars = "NEED ★";
+    /// <summary>The cue of a card the player has the Energy but not the Ember for.</summary>
+    public const string NeedEmber = EmberText.Need;
 
     /// <summary>The cue of a legendary hero's card, played once.</summary>
     public const string HeroOnce = "HERO · ONCE";
@@ -34,14 +35,14 @@ internal static class CardFaceText
     {
         ArgumentNullException.ThrowIfNull(card);
         string tag = card.Profile.IsHero ? HeroTag(baseTag) : baseTag;
-        return Presentation.CardStartingTierText.WithBadge(tag, card.Loadout.StartingTier);
+        return CardStartingTierText.WithBadge(tag, card.Loadout.StartingTier);
     }
 
-    /// <summary>A Star cost of <paramref name="stars"/>.</summary>
-    public static string StarCost(int stars) => $"★{stars}";
+    /// <summary>An Ember cost of <paramref name="embers"/>.</summary>
+    public static string EmberCost(int embers) => EmberText.Cost(embers);
 
-    /// <summary>A grant of <paramref name="stars"/> Stars.</summary>
-    public static string StarsGranted(int stars) => $"+★{stars}";
+    /// <summary>A grant of <paramref name="embers"/> Ember.</summary>
+    public static string EmbersGranted(int embers) => EmberText.Granted(embers);
 
     /// <summary>The loadout line of a card carrying <paramref name="gearCount"/> items and no enchantment.</summary>
     public static string Gear(int gearCount) => $"GEAR ×{gearCount}";

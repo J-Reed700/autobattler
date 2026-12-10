@@ -4,12 +4,12 @@ using AstralBreach.Application.Snapshots;
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
-/// The forge camp worded from the run snapshot: the rest's repair from the forge-rest data the commander carries, so
+/// The Astral Foundry worded from the run snapshot: the rest's repair from the forge-rest data the commander carries, so
 /// retuning the rest changes every line, and the upgrade offered only while a deck card can still take one.
 /// </summary>
 public static class ForgeCampText
 {
-    /// <summary>The rest's tooltip on the forge's tab, e.g. "Restore +N% Max HP".</summary>
+    /// <summary>The rest's tooltip on the foundry's tab, e.g. "Restore +N% Max HP".</summary>
     public static string RestTooltip(ForgeRestSnapshot rest) => $"Restore {Repair(rest)}";
 
     /// <summary>What the rest repairs and the hull it would leave the commander with.</summary>
@@ -20,7 +20,7 @@ public static class ForgeCampText
         int gain = Math.Max(0, rest.HpAfter - commander.CurrentHp);
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"Forge drones mend your Commander's hull for {Repair(rest)} (+{rest.Heal} HP).\n" +
+            $"Foundry drones mend your Commander's hull for {Repair(rest)} (+{rest.Heal} HP).\n" +
             $"Projected Hull: {commander.CurrentHp} → {rest.HpAfter} / {commander.MaxHp} (+{gain} HP)");
     }
 

@@ -786,13 +786,13 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[0]~ ColorRect vis
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1382.0000, 89.0000)
-  minimum_size = (478.0000, 89.0000)
+  minimum_size = (443.0000, 89.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1334.0000, 61.0000)
-  minimum_size = (430.0000, 61.0000)
+  minimum_size = (395.0000, 61.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
@@ -810,14 +810,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ Tex
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (56.0000, 0.0000)
   size = (1125.0000, 61.0000)
-  minimum_size = (221.0000, 61.0000)
+  minimum_size = (186.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1125.0000, 43.0000)
-  minimum_size = (221.0000, 43.0000)
+  minimum_size = (186.0000, 43.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 2
@@ -833,12 +833,12 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (1125.0000, 27.0000)
-  minimum_size = (221.0000, 27.0000)
+  minimum_size = (186.0000, 27.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 20
-  text = "ASTRAL FORGE CAMP"
+  text = "ASTRAL FOUNDRY"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 46.0000)
   size = (1125.0000, 15.0000)
@@ -847,7 +847,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Choose one forge operation before charting your next sector jump."
+  text = "Choose one foundry operation before charting your next sector jump."
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ VBoxContainer visible
   position = (1195.0000, 10.0000)
@@ -997,7 +997,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[2]
   custom_minimum_size = (0.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Bind a Forge Enchantment to a Unit/Banner"
+  tooltip_text = "Bind a Foundry Enchantment to a Unit/Banner"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -1016,7 +1016,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[3]
   custom_minimum_size = (0.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Permanently promote a Unit card's deployment tier by picking 1 of 3 Forge tributes"
+  tooltip_text = "Permanently ascend a Unit card's deployment tier by picking 1 of 3 Foundry tributes"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -1150,7 +1150,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 15
-  text = text[102] #94edf05b3ae8f632
+  text = text[104] #59eb3b13c7a472ce
   horizontal_alignment = 1
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~ Button visible
@@ -4530,13 +4530,13 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/separation = 8
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (254.0000, 14.0000)
-  minimum_size = (254.0000, 14.0000)
+  size = (270.0000, 14.0000)
+  minimum_size = (270.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 10
-  text = "STEP 2: PICK A FORGE ENCHANTMENT"
+  text = "STEP 2: PICK A FOUNDRY ENCHANTMENT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (321.0000, 0.0000)
@@ -4547,8 +4547,8 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   horizontal_scroll_mode = 0
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (315.0000, 8141.0000)
-  minimum_size = (315.0000, 8141.0000)
+  size = (315.0000, 8156.0000)
+  minimum_size = (315.0000, 8156.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -4791,15 +4791,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (315.0000, 1050.0000)
-  minimum_size = (315.0000, 1050.0000)
+  size = (268.0000, 853.0000)
+  minimum_size = (268.0000, 853.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (313.0000, 1048.0000)
-  minimum_size = (313.0000, 1048.0000)
+  size = (266.0000, 851.0000)
+  minimum_size = (266.0000, 851.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -4807,30 +4807,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (289.0000, 1028.0000)
-  minimum_size = (289.0000, 1028.0000)
+  size = (242.0000, 831.0000)
+  minimum_size = (242.0000, 831.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (165.0000, 1028.0000)
-  minimum_size = (165.0000, 1028.0000)
+  size = (118.0000, 831.0000)
+  minimum_size = (118.0000, 831.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (165.0000, 19.0000)
-  minimum_size = (165.0000, 19.0000)
+  size = (118.0000, 19.0000)
+  minimum_size = (118.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Hardlight Capacitor"
+  text = "✦ Ember-Bound"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1005.0000)
-  minimum_size = (1.0000, 1005.0000)
+  size = (1.0000, 808.0000)
+  minimum_size = (1.0000, 808.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -4844,7 +4844,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[171] #05a76834828994f5
+  text = text[165] #ec305fc6fdc6424f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4870,15 +4870,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (274.0000, 360.0000)
-  minimum_size = (274.0000, 360.0000)
+  size = (315.0000, 1050.0000)
+  minimum_size = (315.0000, 1050.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (272.0000, 358.0000)
-  minimum_size = (272.0000, 358.0000)
+  size = (313.0000, 1048.0000)
+  minimum_size = (313.0000, 1048.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -4886,30 +4886,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (248.0000, 338.0000)
-  minimum_size = (248.0000, 338.0000)
+  size = (289.0000, 1028.0000)
+  minimum_size = (289.0000, 1028.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (124.0000, 338.0000)
-  minimum_size = (124.0000, 338.0000)
+  size = (165.0000, 1028.0000)
+  minimum_size = (165.0000, 1028.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (124.0000, 19.0000)
-  minimum_size = (124.0000, 19.0000)
+  size = (165.0000, 19.0000)
+  minimum_size = (165.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Kinetic-Coiled"
+  text = "✦ Hardlight Capacitor"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 315.0000)
-  minimum_size = (1.0000, 315.0000)
+  size = (1.0000, 1005.0000)
+  minimum_size = (1.0000, 1005.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -4923,7 +4923,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
+  text = text[171] #05a76834828994f5
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4949,15 +4949,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 360.0000)
-  minimum_size = (292.0000, 360.0000)
+  size = (274.0000, 360.0000)
+  minimum_size = (274.0000, 360.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (290.0000, 358.0000)
-  minimum_size = (290.0000, 358.0000)
+  size = (272.0000, 358.0000)
+  minimum_size = (272.0000, 358.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -4965,26 +4965,26 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (266.0000, 338.0000)
-  minimum_size = (266.0000, 338.0000)
+  size = (248.0000, 338.0000)
+  minimum_size = (248.0000, 338.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (142.0000, 338.0000)
-  minimum_size = (142.0000, 338.0000)
+  size = (124.0000, 338.0000)
+  minimum_size = (124.0000, 338.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (142.0000, 19.0000)
-  minimum_size = (142.0000, 19.0000)
+  size = (124.0000, 19.0000)
+  minimum_size = (124.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Overclocked Coil"
+  text = "✦ Kinetic-Coiled"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
   size = (1.0000, 315.0000)
@@ -5002,7 +5002,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
+  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5028,15 +5028,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (281.0000, 585.0000)
-  minimum_size = (281.0000, 585.0000)
+  size = (292.0000, 360.0000)
+  minimum_size = (292.0000, 360.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (279.0000, 583.0000)
-  minimum_size = (279.0000, 583.0000)
+  size = (290.0000, 358.0000)
+  minimum_size = (290.0000, 358.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -5044,30 +5044,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (255.0000, 563.0000)
-  minimum_size = (255.0000, 563.0000)
+  size = (266.0000, 338.0000)
+  minimum_size = (266.0000, 338.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (131.0000, 563.0000)
-  minimum_size = (131.0000, 563.0000)
+  size = (142.0000, 338.0000)
+  minimum_size = (142.0000, 338.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (131.0000, 19.0000)
-  minimum_size = (131.0000, 19.0000)
+  size = (142.0000, 19.0000)
+  minimum_size = (142.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Reactor-Plated"
+  text = "✦ Overclocked Coil"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 540.0000)
-  minimum_size = (1.0000, 540.0000)
+  size = (1.0000, 315.0000)
+  minimum_size = (1.0000, 315.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -5081,7 +5081,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5107,15 +5107,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (270.0000, 450.0000)
-  minimum_size = (270.0000, 450.0000)
+  size = (281.0000, 585.0000)
+  minimum_size = (281.0000, 585.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (268.0000, 448.0000)
-  minimum_size = (268.0000, 448.0000)
+  size = (279.0000, 583.0000)
+  minimum_size = (279.0000, 583.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -5123,30 +5123,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 428.0000)
-  minimum_size = (244.0000, 428.0000)
+  size = (255.0000, 563.0000)
+  minimum_size = (255.0000, 563.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 428.0000)
-  minimum_size = (120.0000, 428.0000)
+  size = (131.0000, 563.0000)
+  minimum_size = (131.0000, 563.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 19.0000)
-  minimum_size = (120.0000, 19.0000)
+  size = (131.0000, 19.0000)
+  minimum_size = (131.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Siphon Matrix"
+  text = "✦ Reactor-Plated"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 405.0000)
-  minimum_size = (1.0000, 405.0000)
+  size = (1.0000, 540.0000)
+  minimum_size = (1.0000, 540.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -5160,7 +5160,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[137] #1e993b5f60dc596d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5186,15 +5186,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (259.0000, 450.0000)
-  minimum_size = (259.0000, 450.0000)
+  size = (270.0000, 450.0000)
+  minimum_size = (270.0000, 450.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (257.0000, 448.0000)
-  minimum_size = (257.0000, 448.0000)
+  size = (268.0000, 448.0000)
+  minimum_size = (268.0000, 448.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -5202,26 +5202,26 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (233.0000, 428.0000)
-  minimum_size = (233.0000, 428.0000)
+  size = (244.0000, 428.0000)
+  minimum_size = (244.0000, 428.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 428.0000)
-  minimum_size = (109.0000, 428.0000)
+  size = (120.0000, 428.0000)
+  minimum_size = (120.0000, 428.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (120.0000, 19.0000)
+  minimum_size = (120.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Solar-Edged"
+  text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
   size = (1.0000, 405.0000)
@@ -5239,7 +5239,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[124] #11c3ac0d4cb8268d
+  text = text[125] #8a6841fe920611bd
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5265,15 +5265,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (277.0000, 838.0000)
-  minimum_size = (277.0000, 838.0000)
+  size = (259.0000, 450.0000)
+  minimum_size = (259.0000, 450.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (275.0000, 836.0000)
-  minimum_size = (275.0000, 836.0000)
+  size = (257.0000, 448.0000)
+  minimum_size = (257.0000, 448.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -5281,30 +5281,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (251.0000, 816.0000)
-  minimum_size = (251.0000, 816.0000)
+  size = (233.0000, 428.0000)
+  minimum_size = (233.0000, 428.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (127.0000, 816.0000)
-  minimum_size = (127.0000, 816.0000)
+  size = (109.0000, 428.0000)
+  minimum_size = (109.0000, 428.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (127.0000, 19.0000)
-  minimum_size = (127.0000, 19.0000)
+  size = (109.0000, 19.0000)
+  minimum_size = (109.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Star-Tempered"
+  text = "✦ Solar-Edged"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 793.0000)
-  minimum_size = (1.0000, 793.0000)
+  size = (1.0000, 405.0000)
+  minimum_size = (1.0000, 405.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -5318,7 +5318,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[164] #6206a74a882206fa
+  text = text[124] #11c3ac0d4cb8268d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5502,20 +5502,20 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (575.0000, 44.0000)
-  minimum_size = (575.0000, 44.0000)
+  size = (589.0000, 44.0000)
+  minimum_size = (589.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (323.0000, 16.0000)
-  minimum_size = (323.0000, 16.0000)
+  size = (337.0000, 16.0000)
+  minimum_size = (337.0000, 16.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = "Select both a Unit/Banner card and a Forge Enchantment."
+  text = "Select both a Unit/Banner card and a Foundry Enchantment."
   vertical_alignment = 1
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[1]~ Button visible
   position = (0.0000, 0.0000)
@@ -5554,13 +5554,13 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/separation = 6
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (326.0000, 14.0000)
-  minimum_size = (326.0000, 14.0000)
+  size = (342.0000, 14.0000)
+  minimum_size = (342.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 10
-  text = "STEP 1: PICK 1 OF 3 FORGE TRIBUTE OPTIONS"
+  text = "STEP 1: PICK 1 OF 3 FOUNDRY TRIBUTE OPTIONS"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[1]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (632.0000, 1973.0000)
@@ -6757,7 +6757,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   disabled = true
   text = "ASCEND UNIT"
 node /ForgeCampGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #b842717859934f00 over 600 blocks
+-- checkpoint 2 at frame 3: #1ea32a1b84207759 over 600 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -6799,7 +6799,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #f7016e87a95b81c7 over 600 blocks
+-- checkpoint 4 at frame 5: #b9b3d09b116dd583 over 600 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the forge leaves alone
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -6841,7 +6841,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #5cd719c6b7ad248c over 600 blocks
+-- checkpoint 6 at frame 7: #cfd9b8579175ea5f over 600 blocks
 == checkpoint 7 at frame 8: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -9156,7 +9156,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 8 at frame 9: #2fa158a21c1c4e57 over 600 blocks
+-- checkpoint 8 at frame 9: #f4989f214d90c005 over 600 blocks
 == checkpoint 9 at frame 10: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -9223,7 +9223,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[2]
   custom_minimum_size = (0.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Bind a Forge Enchantment to a Unit/Banner"
+  tooltip_text = "Bind a Foundry Enchantment to a Unit/Banner"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -10254,12 +10254,12 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (644.0000, 14.0000)
-  minimum_size = (254.0000, 14.0000)
+  minimum_size = (270.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 10
-  text = "STEP 2: PICK A FORGE ENCHANTMENT"
+  text = "STEP 2: PICK A FOUNDRY ENCHANTMENT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~ ScrollContainer visible
   position = (0.0000, 22.0000)
   size = (644.0000, 581.0000)
@@ -10515,14 +10515,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 234.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (315.0000, 70.0000)
+  minimum_size = (268.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (313.0000, 58.0000)
+  minimum_size = (266.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -10531,25 +10531,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (289.0000, 38.0000)
+  minimum_size = (242.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (165.0000, 38.0000)
+  minimum_size = (118.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (165.0000, 19.0000)
+  minimum_size = (118.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Hardlight Capacitor"
+  text = "✦ Ember-Bound"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -10567,7 +10567,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[171] #05a76834828994f5
+  text = text[165] #ec305fc6fdc6424f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10594,14 +10594,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~ PanelContainer visible
   position = (0.0000, 312.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (274.0000, 70.0000)
+  minimum_size = (315.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (272.0000, 58.0000)
+  minimum_size = (313.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -10610,25 +10610,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (248.0000, 38.0000)
+  minimum_size = (289.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (124.0000, 38.0000)
+  minimum_size = (165.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (124.0000, 19.0000)
+  minimum_size = (165.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Kinetic-Coiled"
+  text = "✦ Hardlight Capacitor"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -10646,7 +10646,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
+  text = text[171] #05a76834828994f5
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10673,14 +10673,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 390.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (292.0000, 70.0000)
+  minimum_size = (274.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (290.0000, 58.0000)
+  minimum_size = (272.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -10689,25 +10689,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (266.0000, 38.0000)
+  minimum_size = (248.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (142.0000, 38.0000)
+  minimum_size = (124.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (142.0000, 19.0000)
+  minimum_size = (124.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Overclocked Coil"
+  text = "✦ Kinetic-Coiled"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -10725,7 +10725,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
+  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10752,14 +10752,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~ PanelContainer visible
   position = (0.0000, 468.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (281.0000, 70.0000)
+  minimum_size = (292.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (279.0000, 58.0000)
+  minimum_size = (290.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -10768,25 +10768,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (255.0000, 38.0000)
+  minimum_size = (266.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (131.0000, 38.0000)
+  minimum_size = (142.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (131.0000, 19.0000)
+  minimum_size = (142.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Reactor-Plated"
+  text = "✦ Overclocked Coil"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -10804,7 +10804,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10831,14 +10831,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 546.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (270.0000, 70.0000)
+  minimum_size = (281.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (268.0000, 58.0000)
+  minimum_size = (279.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -10847,25 +10847,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (244.0000, 38.0000)
+  minimum_size = (255.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (120.0000, 38.0000)
+  minimum_size = (131.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (120.0000, 19.0000)
+  minimum_size = (131.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Siphon Matrix"
+  text = "✦ Reactor-Plated"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -10883,7 +10883,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[137] #1e993b5f60dc596d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10910,14 +10910,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 624.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (259.0000, 70.0000)
+  minimum_size = (270.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (257.0000, 58.0000)
+  minimum_size = (268.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -10926,25 +10926,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (233.0000, 38.0000)
+  minimum_size = (244.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (109.0000, 38.0000)
+  minimum_size = (120.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (120.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Solar-Edged"
+  text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -10962,7 +10962,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[124] #11c3ac0d4cb8268d
+  text = text[125] #8a6841fe920611bd
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10989,14 +10989,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 702.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (277.0000, 70.0000)
+  minimum_size = (259.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (275.0000, 58.0000)
+  minimum_size = (257.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -11005,25 +11005,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (251.0000, 38.0000)
+  minimum_size = (233.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (127.0000, 38.0000)
+  minimum_size = (109.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (127.0000, 19.0000)
+  minimum_size = (109.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Star-Tempered"
+  text = "✦ Solar-Edged"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -11041,7 +11041,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[164] #6206a74a882206fa
+  text = text[124] #11c3ac0d4cb8268d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11226,19 +11226,19 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ HBoxContainer visible
   position = (0.0000, 615.0000)
   size = (1308.0000, 44.0000)
-  minimum_size = (575.0000, 44.0000)
+  minimum_size = (589.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ Label visible
   position = (0.0000, 14.0000)
   size = (1056.0000, 16.0000)
-  minimum_size = (323.0000, 16.0000)
+  minimum_size = (337.0000, 16.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = "Select both a Unit/Banner card and a Forge Enchantment."
+  text = "Select both a Unit/Banner card and a Foundry Enchantment."
   vertical_alignment = 1
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[1]~ Button visible
   position = (1072.0000, 0.0000)
@@ -11260,7 +11260,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "APPLY ENCHANTMENT"
--- checkpoint 10 at frame 11: #57ff0cc099807217 over 600 blocks
+-- checkpoint 10 at frame 11: #8528328ad4e5e4d6 over 600 blocks
 == checkpoint 11 at frame 12: back to the rest tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -11327,7 +11327,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[2]
   custom_minimum_size = (0.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Bind a Forge Enchantment to a Unit/Banner"
+  tooltip_text = "Bind a Foundry Enchantment to a Unit/Banner"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -11354,7 +11354,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   theme_override_constants/separation = 12
--- checkpoint 12 at frame 13: #1ec39c060aa1af3b over 600 blocks
+-- checkpoint 12 at frame 13: #e5efa1fa21536e43 over 600 blocks
 event RestRequested()
 == checkpoint 13 at frame 14: REPAIR HULL: rested and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -14579,7 +14579,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (638.0000, 928.0000)
-  minimum_size = (315.0000, 8141.0000)
+  minimum_size = (315.0000, 8156.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -14822,15 +14822,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (315.0000, 1050.0000)
-  minimum_size = (315.0000, 1050.0000)
+  size = (268.0000, 853.0000)
+  minimum_size = (268.0000, 853.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (313.0000, 1048.0000)
-  minimum_size = (313.0000, 1048.0000)
+  size = (266.0000, 851.0000)
+  minimum_size = (266.0000, 851.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -14838,30 +14838,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (289.0000, 1028.0000)
-  minimum_size = (289.0000, 1028.0000)
+  size = (242.0000, 831.0000)
+  minimum_size = (242.0000, 831.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (165.0000, 1028.0000)
-  minimum_size = (165.0000, 1028.0000)
+  size = (118.0000, 831.0000)
+  minimum_size = (118.0000, 831.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (165.0000, 19.0000)
-  minimum_size = (165.0000, 19.0000)
+  size = (118.0000, 19.0000)
+  minimum_size = (118.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Hardlight Capacitor"
+  text = "✦ Ember-Bound"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1005.0000)
-  minimum_size = (1.0000, 1005.0000)
+  size = (1.0000, 808.0000)
+  minimum_size = (1.0000, 808.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -14875,7 +14875,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[171] #05a76834828994f5
+  text = text[165] #ec305fc6fdc6424f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -14901,15 +14901,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (274.0000, 360.0000)
-  minimum_size = (274.0000, 360.0000)
+  size = (315.0000, 1050.0000)
+  minimum_size = (315.0000, 1050.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (272.0000, 358.0000)
-  minimum_size = (272.0000, 358.0000)
+  size = (313.0000, 1048.0000)
+  minimum_size = (313.0000, 1048.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -14917,30 +14917,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (248.0000, 338.0000)
-  minimum_size = (248.0000, 338.0000)
+  size = (289.0000, 1028.0000)
+  minimum_size = (289.0000, 1028.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (124.0000, 338.0000)
-  minimum_size = (124.0000, 338.0000)
+  size = (165.0000, 1028.0000)
+  minimum_size = (165.0000, 1028.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (124.0000, 19.0000)
-  minimum_size = (124.0000, 19.0000)
+  size = (165.0000, 19.0000)
+  minimum_size = (165.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Kinetic-Coiled"
+  text = "✦ Hardlight Capacitor"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 315.0000)
-  minimum_size = (1.0000, 315.0000)
+  size = (1.0000, 1005.0000)
+  minimum_size = (1.0000, 1005.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -14954,7 +14954,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
+  text = text[171] #05a76834828994f5
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -14980,15 +14980,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 360.0000)
-  minimum_size = (292.0000, 360.0000)
+  size = (274.0000, 360.0000)
+  minimum_size = (274.0000, 360.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (290.0000, 358.0000)
-  minimum_size = (290.0000, 358.0000)
+  size = (272.0000, 358.0000)
+  minimum_size = (272.0000, 358.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -14996,26 +14996,26 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (266.0000, 338.0000)
-  minimum_size = (266.0000, 338.0000)
+  size = (248.0000, 338.0000)
+  minimum_size = (248.0000, 338.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (142.0000, 338.0000)
-  minimum_size = (142.0000, 338.0000)
+  size = (124.0000, 338.0000)
+  minimum_size = (124.0000, 338.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (142.0000, 19.0000)
-  minimum_size = (142.0000, 19.0000)
+  size = (124.0000, 19.0000)
+  minimum_size = (124.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Overclocked Coil"
+  text = "✦ Kinetic-Coiled"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
   size = (1.0000, 315.0000)
@@ -15033,7 +15033,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
+  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15059,15 +15059,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (281.0000, 585.0000)
-  minimum_size = (281.0000, 585.0000)
+  size = (292.0000, 360.0000)
+  minimum_size = (292.0000, 360.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (279.0000, 583.0000)
-  minimum_size = (279.0000, 583.0000)
+  size = (290.0000, 358.0000)
+  minimum_size = (290.0000, 358.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -15075,30 +15075,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (255.0000, 563.0000)
-  minimum_size = (255.0000, 563.0000)
+  size = (266.0000, 338.0000)
+  minimum_size = (266.0000, 338.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (131.0000, 563.0000)
-  minimum_size = (131.0000, 563.0000)
+  size = (142.0000, 338.0000)
+  minimum_size = (142.0000, 338.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (131.0000, 19.0000)
-  minimum_size = (131.0000, 19.0000)
+  size = (142.0000, 19.0000)
+  minimum_size = (142.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Reactor-Plated"
+  text = "✦ Overclocked Coil"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 540.0000)
-  minimum_size = (1.0000, 540.0000)
+  size = (1.0000, 315.0000)
+  minimum_size = (1.0000, 315.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -15112,7 +15112,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15138,15 +15138,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (270.0000, 450.0000)
-  minimum_size = (270.0000, 450.0000)
+  size = (281.0000, 585.0000)
+  minimum_size = (281.0000, 585.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (268.0000, 448.0000)
-  minimum_size = (268.0000, 448.0000)
+  size = (279.0000, 583.0000)
+  minimum_size = (279.0000, 583.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -15154,30 +15154,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 428.0000)
-  minimum_size = (244.0000, 428.0000)
+  size = (255.0000, 563.0000)
+  minimum_size = (255.0000, 563.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 428.0000)
-  minimum_size = (120.0000, 428.0000)
+  size = (131.0000, 563.0000)
+  minimum_size = (131.0000, 563.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 19.0000)
-  minimum_size = (120.0000, 19.0000)
+  size = (131.0000, 19.0000)
+  minimum_size = (131.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Siphon Matrix"
+  text = "✦ Reactor-Plated"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 405.0000)
-  minimum_size = (1.0000, 405.0000)
+  size = (1.0000, 540.0000)
+  minimum_size = (1.0000, 540.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -15191,7 +15191,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[137] #1e993b5f60dc596d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15217,15 +15217,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (259.0000, 450.0000)
-  minimum_size = (259.0000, 450.0000)
+  size = (270.0000, 450.0000)
+  minimum_size = (270.0000, 450.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (257.0000, 448.0000)
-  minimum_size = (257.0000, 448.0000)
+  size = (268.0000, 448.0000)
+  minimum_size = (268.0000, 448.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -15233,26 +15233,26 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (233.0000, 428.0000)
-  minimum_size = (233.0000, 428.0000)
+  size = (244.0000, 428.0000)
+  minimum_size = (244.0000, 428.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 428.0000)
-  minimum_size = (109.0000, 428.0000)
+  size = (120.0000, 428.0000)
+  minimum_size = (120.0000, 428.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (120.0000, 19.0000)
+  minimum_size = (120.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Solar-Edged"
+  text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
   size = (1.0000, 405.0000)
@@ -15270,7 +15270,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[124] #11c3ac0d4cb8268d
+  text = text[125] #8a6841fe920611bd
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15296,15 +15296,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (277.0000, 838.0000)
-  minimum_size = (277.0000, 838.0000)
+  size = (259.0000, 450.0000)
+  minimum_size = (259.0000, 450.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (275.0000, 836.0000)
-  minimum_size = (275.0000, 836.0000)
+  size = (257.0000, 448.0000)
+  minimum_size = (257.0000, 448.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -15312,30 +15312,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (251.0000, 816.0000)
-  minimum_size = (251.0000, 816.0000)
+  size = (233.0000, 428.0000)
+  minimum_size = (233.0000, 428.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (127.0000, 816.0000)
-  minimum_size = (127.0000, 816.0000)
+  size = (109.0000, 428.0000)
+  minimum_size = (109.0000, 428.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (127.0000, 19.0000)
-  minimum_size = (127.0000, 19.0000)
+  size = (109.0000, 19.0000)
+  minimum_size = (109.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Star-Tempered"
+  text = "✦ Solar-Edged"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 793.0000)
-  minimum_size = (1.0000, 793.0000)
+  size = (1.0000, 405.0000)
+  minimum_size = (1.0000, 405.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -15349,7 +15349,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[164] #6206a74a882206fa
+  text = text[124] #11c3ac0d4cb8268d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15547,7 +15547,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_top = 12
   theme_override_constants/margin_right = 14
   theme_override_constants/margin_bottom = 12
--- checkpoint 15 at frame 16: #2a96f00f350398bf over 600 blocks
+-- checkpoint 15 at frame 16: #76a30cec736eda0e over 600 blocks
 == checkpoint 16 at frame 17: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -17808,7 +17808,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 17 at frame 18: #a697d45a81a25416 over 600 blocks
+-- checkpoint 17 at frame 18: #c93a9a40e945213b over 600 blocks
 == checkpoint 18 at frame 19: UPGRADE SCHEMATIC with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -17849,7 +17849,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #9394e73fb9b3391b over 600 blocks
+-- checkpoint 19 at frame 20: #a0635a0ea7e8fdd0 over 600 blocks
 == checkpoint 20 at frame 21: the second card selected
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -18001,7 +18001,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UPGRADE SCHEMATIC"
--- checkpoint 21 at frame 22: #29e9cb53cb1fe1e3 over 600 blocks
+-- checkpoint 21 at frame 22: #f8f469a013e32b74 over 600 blocks
 == checkpoint 22 at frame 23: the fourth card selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -18458,7 +18458,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Flux Battery] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 23 at frame 24: #f22e58cf0e7c6c80 over 600 blocks
+-- checkpoint 23 at frame 24: #aabde6ce59085a69 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 == checkpoint 24 at frame 25: the schematics a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -18518,25 +18518,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 10
   theme_override_constants/v_separation = 10
   columns = 5
--- checkpoint 25 at frame 26: #cb724f8864dd77e1 over 600 blocks
+-- checkpoint 25 at frame 26: #b63fc4c75d23aa51 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 26 at frame 27: #d3240e529a236235 over 600 blocks
+-- checkpoint 26 at frame 27: #554f027d7b7e8c5d over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 27 at frame 28: #9f89dca2c18026ee over 600 blocks
+-- checkpoint 27 at frame 28: #b193f2f260281e93 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 28 at frame 29: #ab21a7b50af34576 over 600 blocks
+-- checkpoint 28 at frame 29: #3a493d3633dde4a6 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 29 at frame 30: #d4bcc67165d8dc92 over 600 blocks
+-- checkpoint 29 at frame 30: #1e9db3cfbe8c0f92 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 30 at frame 31: #d6420bd09221208e over 600 blocks
+-- checkpoint 30 at frame 31: #d78044323218dbe5 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 31 at frame 32: #e9a890a3b50bbd72 over 600 blocks
+-- checkpoint 31 at frame 32: #f50c29cbf8cc803c over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 == checkpoint 32 at frame 33: the schematics a row down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -18596,7 +18596,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 10
   theme_override_constants/v_separation = 10
   columns = 5
--- checkpoint 33 at frame 34: #903a957aabaeefca over 600 blocks
+-- checkpoint 33 at frame 34: #bd848e3e2d27de98 over 600 blocks
 == checkpoint 34 at frame 35: the sixth card selected
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9596, 0.0000)
@@ -19129,7 +19129,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Bulkhead Drop] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 35 at frame 36: #90cc189802ee5a81 over 600 blocks
+-- checkpoint 35 at frame 36: #cc947528baff197c over 600 blocks
 event UpgradeCardRequested(6)
 == checkpoint 36 at frame 37: UPGRADE SCHEMATIC: upgraded and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -19337,7 +19337,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 38 at frame 39: #d8a95b530010bf74 over 600 blocks
+-- checkpoint 38 at frame 39: #1dbaf7e53a25d448 over 600 blocks
 == checkpoint 39 at frame 40: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9469, 0.0000)
@@ -19404,7 +19404,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[2]
   custom_minimum_size = (0.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Bind a Forge Enchantment to a Unit/Banner"
+  tooltip_text = "Bind a Foundry Enchantment to a Unit/Banner"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -20638,14 +20638,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 234.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (315.0000, 70.0000)
+  minimum_size = (268.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (313.0000, 58.0000)
+  minimum_size = (266.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -20654,25 +20654,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (289.0000, 38.0000)
+  minimum_size = (242.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (165.0000, 38.0000)
+  minimum_size = (118.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (165.0000, 19.0000)
+  minimum_size = (118.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Hardlight Capacitor"
+  text = "✦ Ember-Bound"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -20690,7 +20690,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[171] #05a76834828994f5
+  text = text[165] #ec305fc6fdc6424f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20717,14 +20717,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~ PanelContainer visible
   position = (0.0000, 312.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (274.0000, 70.0000)
+  minimum_size = (315.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (272.0000, 58.0000)
+  minimum_size = (313.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -20733,25 +20733,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (248.0000, 38.0000)
+  minimum_size = (289.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (124.0000, 38.0000)
+  minimum_size = (165.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (124.0000, 19.0000)
+  minimum_size = (165.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Kinetic-Coiled"
+  text = "✦ Hardlight Capacitor"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -20769,7 +20769,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
+  text = text[171] #05a76834828994f5
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20796,14 +20796,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 390.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (292.0000, 70.0000)
+  minimum_size = (274.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (290.0000, 58.0000)
+  minimum_size = (272.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -20812,25 +20812,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (266.0000, 38.0000)
+  minimum_size = (248.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (142.0000, 38.0000)
+  minimum_size = (124.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (142.0000, 19.0000)
+  minimum_size = (124.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Overclocked Coil"
+  text = "✦ Kinetic-Coiled"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -20848,7 +20848,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
+  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20875,14 +20875,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~ PanelContainer visible
   position = (0.0000, 468.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (281.0000, 70.0000)
+  minimum_size = (292.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (279.0000, 58.0000)
+  minimum_size = (290.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -20891,25 +20891,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (255.0000, 38.0000)
+  minimum_size = (266.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (131.0000, 38.0000)
+  minimum_size = (142.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (131.0000, 19.0000)
+  minimum_size = (142.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Reactor-Plated"
+  text = "✦ Overclocked Coil"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -20927,7 +20927,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20954,14 +20954,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 546.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (270.0000, 70.0000)
+  minimum_size = (281.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (268.0000, 58.0000)
+  minimum_size = (279.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -20970,25 +20970,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (244.0000, 38.0000)
+  minimum_size = (255.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (120.0000, 38.0000)
+  minimum_size = (131.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (120.0000, 19.0000)
+  minimum_size = (131.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Siphon Matrix"
+  text = "✦ Reactor-Plated"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -21006,7 +21006,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[137] #1e993b5f60dc596d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21033,14 +21033,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 624.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (259.0000, 70.0000)
+  minimum_size = (270.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (257.0000, 58.0000)
+  minimum_size = (268.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -21049,25 +21049,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (233.0000, 38.0000)
+  minimum_size = (244.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (109.0000, 38.0000)
+  minimum_size = (120.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (120.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Solar-Edged"
+  text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -21085,7 +21085,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[124] #11c3ac0d4cb8268d
+  text = text[125] #8a6841fe920611bd
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21112,14 +21112,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 702.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (277.0000, 70.0000)
+  minimum_size = (259.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (275.0000, 58.0000)
+  minimum_size = (257.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -21128,25 +21128,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (251.0000, 38.0000)
+  minimum_size = (233.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (127.0000, 38.0000)
+  minimum_size = (109.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (127.0000, 19.0000)
+  minimum_size = (109.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Star-Tempered"
+  text = "✦ Solar-Edged"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -21164,7 +21164,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[164] #6206a74a882206fa
+  text = text[124] #11c3ac0d4cb8268d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21346,7 +21346,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 40 at frame 41: #136c66cbb28fb588 over 600 blocks
+-- checkpoint 40 at frame 41: #a4f7b2d7ef71a0a7 over 600 blocks
 == checkpoint 41 at frame 42: APPLY ENCHANTMENT with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9413, 0.0000)
@@ -21387,7 +21387,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 42 at frame 43: #8873fe992ea4acf3 over 600 blocks
+-- checkpoint 42 at frame 43: #dc59ccc08af7c048 over 600 blocks
 == checkpoint 43 at frame 44: the first unit selected, no enchantment yet
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -21513,7 +21513,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   custom_minimum_size = (0.0000, 76.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
--- checkpoint 44 at frame 45: #888aa2eeba276a46 over 600 blocks
+-- checkpoint 44 at frame 45: #cbba4af747657419 over 600 blocks
 == checkpoint 45 at frame 46: the second enchantment selected: ready
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
@@ -21639,7 +21639,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "APPLY ENCHANTMENT"
--- checkpoint 46 at frame 47: #e33f71a2d2584181 over 600 blocks
+-- checkpoint 46 at frame 47: #815c7a78dabeeb89 over 600 blocks
 event unhandled input: WheelDown release at (1052.0000, 503.5000)
 == checkpoint 47 at frame 48: the enchantments a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -21697,7 +21697,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
--- checkpoint 48 at frame 49: #e79f9e8d92cd58ea over 600 blocks
+-- checkpoint 48 at frame 49: #13f4c577b6196b22 over 600 blocks
 == checkpoint 49 at frame 50: the fourth enchantment selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9163, 0.0000)
@@ -21790,14 +21790,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 234.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (315.0000, 70.0000)
+  minimum_size = (268.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#b706a2f3ebd3a039
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (1.0000, 2.0000)
   size = (636.0000, 67.0000)
-  minimum_size = (313.0000, 58.0000)
+  minimum_size = (266.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -21806,13 +21806,13 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 47.0000)
-  minimum_size = (289.0000, 38.0000)
+  minimum_size = (242.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 47.0000)
-  minimum_size = (165.0000, 38.0000)
+  minimum_size = (118.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
@@ -21839,21 +21839,21 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ HBoxContainer visible
   position = (0.0000, 615.0000)
   size = (1308.0000, 44.0000)
-  minimum_size = (564.0000, 44.0000)
+  minimum_size = (534.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ Label visible
   position = (0.0000, 14.0000)
   size = (1056.0000, 16.0000)
-  minimum_size = (312.0000, 16.0000)
+  minimum_size = (282.0000, 16.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = "Ready: Bind [Hardlight Capacitor] onto [Aegis Bulwark]."
+  text = "Ready: Bind [Ember-Bound] onto [Aegis Bulwark]."
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #9286c49395fd1739 over 600 blocks
+-- checkpoint 50 at frame 51: #beaf02d4a5a57949 over 600 blocks
 == checkpoint 51 at frame 52: the second unit selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9093, 0.0000)
@@ -21966,8 +21966,8 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED ✓"
--- checkpoint 52 at frame 53: #0d3a76d7826aa249 over 600 blocks
-event EnchantCardRequested(2, ench_capacitor)
+-- checkpoint 52 at frame 53: #d004908aa4105e31 over 600 blocks
+event EnchantCardRequested(2, ench_star_tempered)
 == checkpoint 53 at frame 54: APPLY ENCHANTMENT: enchanted and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
   position = (0.0000, 0.0000)
@@ -24310,14 +24310,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 234.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (315.0000, 70.0000)
+  minimum_size = (268.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (313.0000, 58.0000)
+  minimum_size = (266.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -24326,13 +24326,13 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (289.0000, 38.0000)
+  minimum_size = (242.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (165.0000, 38.0000)
+  minimum_size = (118.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
@@ -24359,19 +24359,19 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ HBoxContainer visible
   position = (0.0000, 615.0000)
   size = (1308.0000, 44.0000)
-  minimum_size = (575.0000, 44.0000)
+  minimum_size = (589.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ Label visible
   position = (0.0000, 14.0000)
   size = (1056.0000, 16.0000)
-  minimum_size = (323.0000, 16.0000)
+  minimum_size = (337.0000, 16.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = "Select both a Unit/Banner card and a Forge Enchantment."
+  text = "Select both a Unit/Banner card and a Foundry Enchantment."
   vertical_alignment = 1
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[1]~ Button visible
   position = (1072.0000, 0.0000)
@@ -24627,7 +24627,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   minimum_size = (126.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Applying a new Forge Enchantment will overwrite the current enchantment."
+  tooltip_text = "Applying a new Foundry Enchantment will overwrite the current enchantment."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#fdb76d6f4110636d
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~ MarginContainer visible
@@ -24651,7 +24651,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "✦ BASTION PLATING"
   horizontal_alignment = 1
   vertical_alignment = 1
--- checkpoint 56 at frame 57: #1b6cae61e4fc703e over 606 blocks
+-- checkpoint 56 at frame 57: #f946a2f963248ed7 over 606 blocks
 == checkpoint 57 at frame 58: the upgrade tab, showing the enchantment
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8868, 0.0000)
@@ -24718,7 +24718,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[2]
   custom_minimum_size = (0.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Bind a Forge Enchantment to a Unit/Banner"
+  tooltip_text = "Bind a Foundry Enchantment to a Unit/Banner"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -28011,7 +28011,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, -72.0000)
   size = (638.0000, 928.0000)
-  minimum_size = (315.0000, 8141.0000)
+  minimum_size = (315.0000, 8156.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -28254,15 +28254,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (315.0000, 1050.0000)
-  minimum_size = (315.0000, 1050.0000)
+  size = (268.0000, 853.0000)
+  minimum_size = (268.0000, 853.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (313.0000, 1048.0000)
-  minimum_size = (313.0000, 1048.0000)
+  size = (266.0000, 851.0000)
+  minimum_size = (266.0000, 851.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28270,30 +28270,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (289.0000, 1028.0000)
-  minimum_size = (289.0000, 1028.0000)
+  size = (242.0000, 831.0000)
+  minimum_size = (242.0000, 831.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (165.0000, 1028.0000)
-  minimum_size = (165.0000, 1028.0000)
+  size = (118.0000, 831.0000)
+  minimum_size = (118.0000, 831.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (165.0000, 19.0000)
-  minimum_size = (165.0000, 19.0000)
+  size = (118.0000, 19.0000)
+  minimum_size = (118.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Hardlight Capacitor"
+  text = "✦ Ember-Bound"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1005.0000)
-  minimum_size = (1.0000, 1005.0000)
+  size = (1.0000, 808.0000)
+  minimum_size = (1.0000, 808.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -28307,7 +28307,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[171] #05a76834828994f5
+  text = text[165] #ec305fc6fdc6424f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28333,15 +28333,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (274.0000, 360.0000)
-  minimum_size = (274.0000, 360.0000)
+  size = (315.0000, 1050.0000)
+  minimum_size = (315.0000, 1050.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (272.0000, 358.0000)
-  minimum_size = (272.0000, 358.0000)
+  size = (313.0000, 1048.0000)
+  minimum_size = (313.0000, 1048.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28349,30 +28349,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (248.0000, 338.0000)
-  minimum_size = (248.0000, 338.0000)
+  size = (289.0000, 1028.0000)
+  minimum_size = (289.0000, 1028.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (124.0000, 338.0000)
-  minimum_size = (124.0000, 338.0000)
+  size = (165.0000, 1028.0000)
+  minimum_size = (165.0000, 1028.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (124.0000, 19.0000)
-  minimum_size = (124.0000, 19.0000)
+  size = (165.0000, 19.0000)
+  minimum_size = (165.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Kinetic-Coiled"
+  text = "✦ Hardlight Capacitor"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 315.0000)
-  minimum_size = (1.0000, 315.0000)
+  size = (1.0000, 1005.0000)
+  minimum_size = (1.0000, 1005.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -28386,7 +28386,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
+  text = text[171] #05a76834828994f5
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28412,15 +28412,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (292.0000, 360.0000)
-  minimum_size = (292.0000, 360.0000)
+  size = (274.0000, 360.0000)
+  minimum_size = (274.0000, 360.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (290.0000, 358.0000)
-  minimum_size = (290.0000, 358.0000)
+  size = (272.0000, 358.0000)
+  minimum_size = (272.0000, 358.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28428,26 +28428,26 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (266.0000, 338.0000)
-  minimum_size = (266.0000, 338.0000)
+  size = (248.0000, 338.0000)
+  minimum_size = (248.0000, 338.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (142.0000, 338.0000)
-  minimum_size = (142.0000, 338.0000)
+  size = (124.0000, 338.0000)
+  minimum_size = (124.0000, 338.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (142.0000, 19.0000)
-  minimum_size = (142.0000, 19.0000)
+  size = (124.0000, 19.0000)
+  minimum_size = (124.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Overclocked Coil"
+  text = "✦ Kinetic-Coiled"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
   size = (1.0000, 315.0000)
@@ -28465,7 +28465,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
+  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28491,15 +28491,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (281.0000, 585.0000)
-  minimum_size = (281.0000, 585.0000)
+  size = (292.0000, 360.0000)
+  minimum_size = (292.0000, 360.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (279.0000, 583.0000)
-  minimum_size = (279.0000, 583.0000)
+  size = (290.0000, 358.0000)
+  minimum_size = (290.0000, 358.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28507,30 +28507,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (255.0000, 563.0000)
-  minimum_size = (255.0000, 563.0000)
+  size = (266.0000, 338.0000)
+  minimum_size = (266.0000, 338.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (131.0000, 563.0000)
-  minimum_size = (131.0000, 563.0000)
+  size = (142.0000, 338.0000)
+  minimum_size = (142.0000, 338.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (131.0000, 19.0000)
-  minimum_size = (131.0000, 19.0000)
+  size = (142.0000, 19.0000)
+  minimum_size = (142.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Reactor-Plated"
+  text = "✦ Overclocked Coil"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 540.0000)
-  minimum_size = (1.0000, 540.0000)
+  size = (1.0000, 315.0000)
+  minimum_size = (1.0000, 315.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -28544,7 +28544,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28570,15 +28570,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (270.0000, 450.0000)
-  minimum_size = (270.0000, 450.0000)
+  size = (281.0000, 585.0000)
+  minimum_size = (281.0000, 585.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (268.0000, 448.0000)
-  minimum_size = (268.0000, 448.0000)
+  size = (279.0000, 583.0000)
+  minimum_size = (279.0000, 583.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28586,30 +28586,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 428.0000)
-  minimum_size = (244.0000, 428.0000)
+  size = (255.0000, 563.0000)
+  minimum_size = (255.0000, 563.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 428.0000)
-  minimum_size = (120.0000, 428.0000)
+  size = (131.0000, 563.0000)
+  minimum_size = (131.0000, 563.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 19.0000)
-  minimum_size = (120.0000, 19.0000)
+  size = (131.0000, 19.0000)
+  minimum_size = (131.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Siphon Matrix"
+  text = "✦ Reactor-Plated"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 405.0000)
-  minimum_size = (1.0000, 405.0000)
+  size = (1.0000, 540.0000)
+  minimum_size = (1.0000, 540.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -28623,7 +28623,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[137] #1e993b5f60dc596d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28649,15 +28649,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (259.0000, 450.0000)
-  minimum_size = (259.0000, 450.0000)
+  size = (270.0000, 450.0000)
+  minimum_size = (270.0000, 450.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (257.0000, 448.0000)
-  minimum_size = (257.0000, 448.0000)
+  size = (268.0000, 448.0000)
+  minimum_size = (268.0000, 448.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28665,26 +28665,26 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (233.0000, 428.0000)
-  minimum_size = (233.0000, 428.0000)
+  size = (244.0000, 428.0000)
+  minimum_size = (244.0000, 428.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 428.0000)
-  minimum_size = (109.0000, 428.0000)
+  size = (120.0000, 428.0000)
+  minimum_size = (120.0000, 428.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (109.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  size = (120.0000, 19.0000)
+  minimum_size = (120.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Solar-Edged"
+  text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
   size = (1.0000, 405.0000)
@@ -28702,7 +28702,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[124] #11c3ac0d4cb8268d
+  text = text[125] #8a6841fe920611bd
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28728,15 +28728,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (277.0000, 838.0000)
-  minimum_size = (277.0000, 838.0000)
+  size = (259.0000, 450.0000)
+  minimum_size = (259.0000, 450.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (275.0000, 836.0000)
-  minimum_size = (275.0000, 836.0000)
+  size = (257.0000, 448.0000)
+  minimum_size = (257.0000, 448.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28744,30 +28744,30 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (251.0000, 816.0000)
-  minimum_size = (251.0000, 816.0000)
+  size = (233.0000, 428.0000)
+  minimum_size = (233.0000, 428.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (127.0000, 816.0000)
-  minimum_size = (127.0000, 816.0000)
+  size = (109.0000, 428.0000)
+  minimum_size = (109.0000, 428.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (127.0000, 19.0000)
-  minimum_size = (127.0000, 19.0000)
+  size = (109.0000, 19.0000)
+  minimum_size = (109.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Star-Tempered"
+  text = "✦ Solar-Edged"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 793.0000)
-  minimum_size = (1.0000, 793.0000)
+  size = (1.0000, 405.0000)
+  minimum_size = (1.0000, 405.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -28781,7 +28781,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[164] #6206a74a882206fa
+  text = text[124] #11c3ac0d4cb8268d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -29191,7 +29191,7 @@ gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~
--- checkpoint 59 at frame 60: #e708e8db0edf73c1 over 378 blocks
+-- checkpoint 59 at frame 60: #f83b7d9fafcd6577 over 378 blocks
 == checkpoint 60 at frame 61: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8746, 0.0000)
@@ -29258,7 +29258,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[2]
   custom_minimum_size = (0.0000, 42.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Bind a Forge Enchantment to a Unit/Banner"
+  tooltip_text = "Bind a Foundry Enchantment to a Unit/Banner"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -30492,14 +30492,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 234.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (315.0000, 70.0000)
+  minimum_size = (268.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (313.0000, 58.0000)
+  minimum_size = (266.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -30508,25 +30508,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (289.0000, 38.0000)
+  minimum_size = (242.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (165.0000, 38.0000)
+  minimum_size = (118.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (165.0000, 19.0000)
+  minimum_size = (118.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Hardlight Capacitor"
+  text = "✦ Ember-Bound"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -30544,7 +30544,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[171] #05a76834828994f5
+  text = text[165] #ec305fc6fdc6424f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30571,14 +30571,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~ PanelContainer visible
   position = (0.0000, 312.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (274.0000, 70.0000)
+  minimum_size = (315.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (272.0000, 58.0000)
+  minimum_size = (313.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -30587,25 +30587,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (248.0000, 38.0000)
+  minimum_size = (289.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (124.0000, 38.0000)
+  minimum_size = (165.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (124.0000, 19.0000)
+  minimum_size = (165.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Kinetic-Coiled"
+  text = "✦ Hardlight Capacitor"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -30623,7 +30623,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
+  text = text[171] #05a76834828994f5
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30650,14 +30650,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 390.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (292.0000, 70.0000)
+  minimum_size = (274.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (290.0000, 58.0000)
+  minimum_size = (272.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -30666,25 +30666,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (266.0000, 38.0000)
+  minimum_size = (248.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (142.0000, 38.0000)
+  minimum_size = (124.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (142.0000, 19.0000)
+  minimum_size = (124.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Overclocked Coil"
+  text = "✦ Kinetic-Coiled"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -30702,7 +30702,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
+  text = "+5 Attack, +0.30 [url=haste][u][color=#dac08c]Haste[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30729,14 +30729,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~ PanelContainer visible
   position = (0.0000, 468.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (281.0000, 70.0000)
+  minimum_size = (292.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (279.0000, 58.0000)
+  minimum_size = (290.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -30745,25 +30745,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (255.0000, 38.0000)
+  minimum_size = (266.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (131.0000, 38.0000)
+  minimum_size = (142.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (131.0000, 19.0000)
+  minimum_size = (142.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Reactor-Plated"
+  text = "✦ Overclocked Coil"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[6]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -30781,7 +30781,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = "+0.25 [url=haste][u][color=#dac08c]Haste[/color][/u][/url] and +6 [url=flux][u][color=#dac08c]Flux[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30808,14 +30808,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 546.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (270.0000, 70.0000)
+  minimum_size = (281.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (268.0000, 58.0000)
+  minimum_size = (279.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -30824,25 +30824,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (244.0000, 38.0000)
+  minimum_size = (255.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (120.0000, 38.0000)
+  minimum_size = (131.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (120.0000, 19.0000)
+  minimum_size = (131.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Siphon Matrix"
+  text = "✦ Reactor-Plated"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -30860,7 +30860,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[137] #1e993b5f60dc596d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30887,14 +30887,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 624.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (259.0000, 70.0000)
+  minimum_size = (270.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (257.0000, 58.0000)
+  minimum_size = (268.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -30903,25 +30903,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (233.0000, 38.0000)
+  minimum_size = (244.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (109.0000, 38.0000)
+  minimum_size = (120.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (109.0000, 19.0000)
+  minimum_size = (120.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Solar-Edged"
+  text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -30939,7 +30939,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[124] #11c3ac0d4cb8268d
+  text = text[125] #8a6841fe920611bd
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30966,14 +30966,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 702.0000)
   size = (638.0000, 70.0000)
-  minimum_size = (277.0000, 70.0000)
+  minimum_size = (259.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (636.0000, 68.0000)
-  minimum_size = (275.0000, 58.0000)
+  minimum_size = (257.0000, 58.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -30982,25 +30982,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~ HBoxContainer visible
   position = (12.0000, 10.0000)
   size = (612.0000, 48.0000)
-  minimum_size = (251.0000, 38.0000)
+  minimum_size = (233.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (488.0000, 48.0000)
-  minimum_size = (127.0000, 38.0000)
+  minimum_size = (109.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (488.0000, 19.0000)
-  minimum_size = (127.0000, 19.0000)
+  minimum_size = (109.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "✦ Star-Tempered"
+  text = "✦ Solar-Edged"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[9]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 23.0000)
   size = (488.0000, 15.0000)
@@ -31018,7 +31018,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[164] #6206a74a882206fa
+  text = text[124] #11c3ac0d4cb8268d
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -36508,6 +36508,6 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 15
-  text = text[103] #a5fa008bda68403c
+  text = text[105] #7c6a59b20b966c9f
   horizontal_alignment = 1
   autowrap_mode = 3

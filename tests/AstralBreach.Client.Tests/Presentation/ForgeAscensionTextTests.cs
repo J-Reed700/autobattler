@@ -100,9 +100,9 @@ public sealed class ForgeAscensionTextTests
     [Fact]
     public void ThePageNamesHowManyTributesTheForgeOffers()
     {
-        Assert.Equal("Permanently promote a Unit card's deployment tier by picking 1 of 2 Forge tributes", ForgeAscensionText.AscendTabTooltip(2));
-        Assert.Equal("STEP 1: PICK 1 OF 2 FORGE TRIBUTE OPTIONS", ForgeAscensionText.TributeStepHeader(2));
-        Assert.Equal("Choose 1 of the 2 Forge tribute options above.", ForgeAscensionText.ChooseTribute(2));
+        Assert.Equal("Permanently ascend a Unit card's deployment tier by picking 1 of 2 Foundry tributes", ForgeAscensionText.AscendTabTooltip(2));
+        Assert.Equal("STEP 1: PICK 1 OF 2 FOUNDRY TRIBUTE OPTIONS", ForgeAscensionText.TributeStepHeader(2));
+        Assert.Equal("Choose 1 of the 2 Foundry tribute options above.", ForgeAscensionText.ChooseTribute(2));
         Assert.Equal("OPTION 2", ForgeAscensionText.OptionEyebrow(2));
     }
 

@@ -74,6 +74,10 @@ public sealed class StarChartThemeTests
         Assert.Equal(StarChartTheme.GetNodeIconKey(MapNodeType.Elite), StarChartTheme.GetNodeIconKey(MapNodeType.Boss));
 
     [Fact]
+    public void AForgeCampNodeReadsAsFoundry() =>
+        Assert.Equal("FOUNDRY", StarChartTheme.FormatNodeType(MapNodeType.ForgeCamp));
+
+    [Fact]
     public void ANodeTypeThatIsNoneOfThemIsRefused()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetNodeIconKey((MapNodeType)99));

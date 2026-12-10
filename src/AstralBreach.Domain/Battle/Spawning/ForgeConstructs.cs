@@ -21,8 +21,6 @@ internal sealed class ForgeConstructs(
     BattleSynergies synergies,
     UnitPromotions promotions)
 {
-    public const int ReforgesPerPromotion = 2;
-
     /// <summary>
     /// Builds or reforges a construct of <paramref name="constructDefId"/>, shielding it by <paramref name="shieldBonus"/>
     /// and the Forge synergy's armament in <paramref name="commanderId"/>'s name. With the board full there is no room to
@@ -44,7 +42,7 @@ internal sealed class ForgeConstructs(
         effects.BuffStats(existing.Id, new StatModifier { Attack = attackBonus, MaxHp = hpBonus });
         effects.GrantShield(commanderId, existing.Id, shield);
         existing.RecordForge();
-        if (existing.ForgeCount % ReforgesPerPromotion == 0)
+        if (existing.ForgeCount % ForgeConstructTuning.TempersPerPromotion == 0)
         {
             promotions.TryPromote(existing.Id);
         }

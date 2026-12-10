@@ -79,8 +79,8 @@
   },
   {
     "id": "ench_star_tempered",
-    "name": "Star-Tempered",
-    "description": "+15 Max HP, +4 Attack, and generates +1 \u2605 Star each Clash Pulse.",
+    "name": "Ember-Bound",
+    "description": "+15 Max HP, +4 Attack, and generates +1 \u2739 Ember each Clash Pulse.",
     "bonusMaxHp": 15,
     "bonusAttack": 4,
     "grantedAugmentId": "ench_trig_star_tempered"

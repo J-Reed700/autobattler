@@ -37,7 +37,7 @@ public static class CosmeticText
     private static string TrophyLabel(TrophyTier tier) => tier switch
     {
         TrophyTier.EliteAndBoss => "Elite & Boss Trophy",
-        TrophyTier.ApexOrBoss => "Apex Elite & Boss Trophy",
+        TrophyTier.ApexOrBoss => "Overclocked Elite & Boss Trophy",
         TrophyTier.ActBoss => "Act Boss Trophy",
         _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Unknown trophy tier.")
     };
