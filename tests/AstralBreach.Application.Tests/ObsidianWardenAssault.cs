@@ -6,10 +6,10 @@ namespace AstralBreach.Application.Tests;
 
 /// <summary>
 /// A scripted player that fights the Obsidian Warden: Bulwarks guard Vaelis, a support unit stands beside him, and
-/// every Command phase ends with Orbital Lance or Stasis Bolt aimed at the boss. It asserts only that the script
-/// can be followed (each clash pulse it starts does start, every tick it advances succeeds, the player has exactly
-/// one commander); the test judges the outcome. Cards that cannot be afforded or have no open hex are skipped, as a
-/// hurried player would.
+/// every Command phase ends by firing every affordable Orbital Lance at the boss (or Stasis Bolt when no Lance can
+/// be played). It asserts only that the script can be followed (each clash pulse it starts does start, every tick
+/// it advances succeeds, the player has exactly one commander); the test judges the outcome. Cards that cannot be
+/// afforded or have no open hex are skipped, as a hurried player would.
 /// </summary>
 internal sealed class ObsidianWardenAssault
 {
@@ -142,21 +142,35 @@ internal sealed class ObsidianWardenAssault
         }
     }
 
-    /// <summary>Fires Orbital Lance at the boss, or Stasis Bolt when no Lance can be played.</summary>
+    /// <summary>Fires every affordable Orbital Lance at the boss, or Stasis Bolt when no Lance can be played.</summary>
     private void FireAtBoss()
     {
-        BattleSnapshot snapshot = _battle.Snapshot();
-        UnitSnapshot? boss = Boss(snapshot);
-        if (boss is null)
+        bool firedLance = false;
+        while (!IsDecided())
+        {
+            BattleSnapshot snapshot = _battle.Snapshot();
+            UnitSnapshot? boss = Boss(snapshot);
+            CardSnapshot? lance = boss is not null ? AffordableCard(snapshot, c => c.DefId == _lanceDefId) : null;
+            if (boss is null || lance is null)
+            {
+                break;
+            }
+
+            _battle.Play(lance, boss.Position);
+            firedLance = true;
+        }
+
+        if (firedLance || IsDecided())
         {
             return;
         }
 
-        CardSnapshot? shot = AffordableCard(snapshot, c => c.DefId == _lanceDefId)
-            ?? AffordableCard(snapshot, c => c.DefId == _stasisDefId);
-        if (shot is not null)
+        BattleSnapshot fallbackSnapshot = _battle.Snapshot();
+        UnitSnapshot? targetBoss = Boss(fallbackSnapshot);
+        CardSnapshot? stasis = targetBoss is not null ? AffordableCard(fallbackSnapshot, c => c.DefId == _stasisDefId) : null;
+        if (targetBoss is not null && stasis is not null)
         {
-            _battle.Play(shot, boss.Position);
+            _battle.Play(stasis, targetBoss.Position);
         }
     }
 
