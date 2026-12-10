@@ -271,6 +271,25 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     public bool TryPromoteUnit(UnitId unitId) => _a.Promotions.TryPromote(unitId);
 
+    /// <summary>
+    /// Promotes a living unit using a unit card's starting tier, upgrades, enchantment and items; false when the unit
+    /// is dead or off the board.
+    /// </summary>
+    public bool TryPromoteUnitFromCard(UnitId unitId, DeployedCardLoadout loadout)
+    {
+        ArgumentNullException.ThrowIfNull(loadout);
+        if (!_a.Promotions.TryPromoteFromCard(unitId, loadout.StartingTier))
+        {
+            return false;
+        }
+
+        Unit unit = _a.Roster.Get(unitId);
+        _a.Loadouts.ApplyCard(unit, loadout.UpgradeLevel, loadout.Enchantment);
+        _a.Loadouts.ApplyItems(unit, loadout.EquippedItems);
+        EventBus.Flush();
+        return true;
+    }
+
     public void AdvanceTickCounters()
     {
         _a.Timeline.AdvanceTick();

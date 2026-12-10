@@ -55,6 +55,33 @@ public static class PromotionTiers
         return tier + 1;
     }
 
+    /// <summary>
+    /// The tier a unit at <paramref name="currentTier"/> reaches when promoted by a unit card whose starting tier is
+    /// <paramref name="cardStartingTier"/>: at least one tier higher, and at least the combined tiers up to
+    /// <see cref="Apex"/> so a Veteran or Apex card is never wasted on a lower-tier copy.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="currentTier"/> is below <see cref="Base"/>, or <paramref name="cardStartingTier"/> is not a
+    /// valid starting tier.
+    /// </exception>
+    public static int TierAfterCardPromotion(int currentTier, int cardStartingTier)
+    {
+        if (currentTier < Base)
+        {
+            throw new ArgumentOutOfRangeException(nameof(currentTier), currentTier, "A unit's tier starts at 1.");
+        }
+
+        if (!IsStartingTier(cardStartingTier))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(cardStartingTier),
+                cardStartingTier,
+                $"A card's starting tier is {Base} to {Apex}.");
+        }
+
+        return Math.Max(currentTier + 1, Math.Min(Apex, currentTier + cardStartingTier));
+    }
+
     /// <summary>The stage a unit of <paramref name="tier"/> stands at.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is below the base tier.</exception>
     public static PromotionStage StageOf(int tier) => tier switch

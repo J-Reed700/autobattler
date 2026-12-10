@@ -1,5 +1,6 @@
 using System.Globalization;
 using AstralBreach.Application.Rules;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Combat;
@@ -59,6 +60,18 @@ public sealed class GlossaryFiguresTests
             $"+{Over(UnitStats.PromotionMaxHpMultiplier)}% Max HP, +{Over(UnitStats.PromotionOffenseMultiplier)}% ATK & Flux, +{UnitStats.PromotionArmor} Armor, +{Over(UnitStats.PromotionHasteMultiplier)}% Haste",
             BodyOf("promote"),
             StringComparison.Ordinal);
+
+    [Fact]
+    public void PromoteExplainsMultiTierMergesAndLoadoutTransfer()
+    {
+        string body = BodyOf("promote");
+        string veteranStars = PromotionStageText.Stars(PromotionTiers.Veteran);
+        string apexStars = PromotionStageText.Stars(PromotionTiers.Apex);
+
+        Assert.Contains("transfers its upgrades, Enchantment, and equipped gear", body, StringComparison.Ordinal);
+        Assert.Contains($"{veteranStars} Veteran or {apexStars} Apex", body, StringComparison.Ordinal);
+        Assert.Contains($"up to {apexStars} Apex", body, StringComparison.Ordinal);
+    }
 
     [Fact]
     public void TauntAndBulwarkStateTheTauntRadius()

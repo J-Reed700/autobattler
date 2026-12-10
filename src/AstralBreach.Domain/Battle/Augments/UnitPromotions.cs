@@ -20,11 +20,25 @@ internal sealed class UnitPromotions(
     IDomainEventBus bus)
 {
     /// <summary>
-    /// Promotes a living unit on the board and reports it, queued with the events of the command it happens in and
-    /// delivered with them.
+    /// Promotes a living unit on the board by one tier and reports it, queued with the events of the command it happens
+    /// in and delivered with them.
     /// </summary>
-    public bool TryPromote(UnitId unitId)
+    public bool TryPromote(UnitId unitId) => TryPromoteFromCard(unitId, PromotionTiers.Base);
+
+    /// <summary>
+    /// Promotes a living unit on the board using a unit card's starting tier, fitting every tier unlock passed along
+    /// the way and reporting the resulting tier once.
+    /// </summary>
+    public bool TryPromoteFromCard(UnitId unitId, int cardStartingTier)
     {
+        if (!PromotionTiers.IsStartingTier(cardStartingTier))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(cardStartingTier),
+                cardStartingTier,
+                $"A card's starting tier is {PromotionTiers.Base} to {PromotionTiers.Apex}.");
+        }
+
         Unit? unit = roster.FindLiving(unitId);
         HexCoord? hex = roster.PositionOf(unitId);
         if (unit is null || !hex.HasValue)
@@ -32,8 +46,13 @@ internal sealed class UnitPromotions(
             return false;
         }
 
-        unit.Promote();
-        FitUnlockOfCurrentTier(unit);
+        int targetTier = PromotionTiers.TierAfterCardPromotion(unit.Tier, cardStartingTier);
+        while (unit.Tier < targetTier)
+        {
+            unit.Promote();
+            FitUnlockOfCurrentTier(unit);
+        }
+
         bus.Publish(new UnitPromotedEvent(timeline.CurrentTick, unit.Id, unit.Tier, hex.Value));
         return true;
     }

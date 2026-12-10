@@ -55,8 +55,8 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("IN-BATTLE UPGRADE • TIER MERGE", AstralPalette.Gold),
             pattern: @"Promote(?:d|s|ing)?",
-            body: $"In-battle tier upgrade: play a Unit card onto an identical allied unit—or trigger a Promote or Temper milestone—to Promote it (+1 Tier, +{PercentOver(Promotion.MaxHpMultiplier)}% Max HP, +{PercentOver(Promotion.OffenseMultiplier)}% ATK & Flux, +{Amount(Promotion.Armor)} Armor, +{PercentOver(Promotion.HasteMultiplier)}% Haste), unlocking {VeteranStars} Veteran and {ApexStars} Apex passives, and Exhaust the played card.",
-            relatedIds: ["ascension", "temper", "deploy", "legendary_hero", "armor", "haste"]),
+            body: $"In-battle tier upgrade: play a Unit card onto an identical allied unit—or trigger a Promote or Temper milestone—to raise its Tier (+{PercentOver(Promotion.MaxHpMultiplier)}% Max HP, +{PercentOver(Promotion.OffenseMultiplier)}% ATK & Flux, +{Amount(Promotion.Armor)} Armor, +{PercentOver(Promotion.HasteMultiplier)}% Haste per tier), unlocking {VeteranStars} Veteran and {ApexStars} Apex passives, and Exhaust the played card. Playing a duplicate Unit card also transfers its upgrades, Enchantment, and equipped gear, and a promoted {VeteranStars} Veteran or {ApexStars} Apex copy combines tiers up to {ApexStars} Apex (always at least +1 Tier).",
+            relatedIds: ["ascension", "temper", "deploy", "legendary_hero", "enchantment", "armor", "haste"]),
 
         GlossaryTerm.Of(
             id: "temper",
