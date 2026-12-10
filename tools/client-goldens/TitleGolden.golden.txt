@@ -2065,7 +2065,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#ee16cecf9f0ac78e
   theme_override_font_sizes/font_size = 12
-  text = "Persistent Stars & Forged Constructs"
+  text = "Persistent Embers & Tempered Constructs"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~ HBoxContainer visible
   position = (0.0000, 57.0000)
@@ -2100,7 +2100,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[279] #8e0f2cca2c52538e
+  text = text[275] #33111b6dabfdda16
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2162,7 +2162,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[352] #45671e377b238f3f
+  text = text[354] #252bc6bcf621fbac
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2338,7 +2338,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[412] #1a4f8597f56a88cc
+  text = text[365] #79168afe24f12007
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2400,7 +2400,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[349] #89bfe27d2bf39f0c
+  text = text[308] #b85a8d9d26fbd6d9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2638,7 +2638,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[151] #85dfc45522f2bd16
+  text = text[153] #2c8b181f523e11aa
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3581,7 +3581,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (683.0000, 6055.0000)
+  minimum_size = (683.0000, 6650.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
@@ -3597,7 +3597,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (683.0000, 1563.0000)
+  minimum_size = (683.0000, 1801.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -3684,7 +3684,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (266.0000, 527.0000)
+  minimum_size = (266.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3692,7 +3692,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (264.0000, 525.0000)
+  minimum_size = (264.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -3702,7 +3702,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (244.0000, 507.0000)
+  minimum_size = (244.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -3719,7 +3719,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (196.0000, 507.0000)
+  minimum_size = (196.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -3751,18 +3751,18 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Starlight Anvil Crest · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (316.0000, 527.0000)
+  minimum_size = (316.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3770,7 +3770,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (314.0000, 525.0000)
+  minimum_size = (314.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -3780,7 +3780,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (294.0000, 507.0000)
+  minimum_size = (294.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -3797,7 +3797,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (246.0000, 507.0000)
+  minimum_size = (246.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -3829,13 +3829,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Twin-Phase Crescent Horns · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -4569,7 +4569,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (667.0000, 1529.0000)
+  minimum_size = (667.0000, 1767.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -4656,7 +4656,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (300.0000, 527.0000)
+  minimum_size = (300.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4664,7 +4664,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (298.0000, 525.0000)
+  minimum_size = (298.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -4674,7 +4674,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (278.0000, 507.0000)
+  minimum_size = (278.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -4691,7 +4691,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (230.0000, 507.0000)
+  minimum_size = (230.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -4723,13 +4723,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Chronometer Jade Frame · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -4812,7 +4812,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (276.0000, 527.0000)
+  minimum_size = (276.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4820,7 +4820,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (274.0000, 525.0000)
+  minimum_size = (274.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -4830,7 +4830,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (254.0000, 507.0000)
+  minimum_size = (254.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -4847,7 +4847,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (206.0000, 507.0000)
+  minimum_size = (206.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -4879,13 +4879,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Slag-Gold Heat Frame · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[4]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -5055,7 +5055,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (663.0000, 1410.0000)
+  minimum_size = (663.0000, 1529.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -5220,7 +5220,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (317.0000, 527.0000)
+  minimum_size = (317.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -5228,7 +5228,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (315.0000, 525.0000)
+  minimum_size = (315.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -5238,7 +5238,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (295.0000, 507.0000)
+  minimum_size = (295.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -5255,7 +5255,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (247.0000, 507.0000)
+  minimum_size = (247.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -5287,13 +5287,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Hardlight Command Pinions · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -5530,7 +5530,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 event unhandled input: "Escape"
--- checkpoint 2 at frame 3: #5a3e35751115dc7b over 490 blocks
+-- checkpoint 2 at frame 3: #a9e945da67eef33a over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 3 at frame 4: Escape with nothing open, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -5577,7 +5577,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 4 at frame 5: #2c941e1e61d22ef1 over 490 blocks
+-- checkpoint 4 at frame 5: #e7229f7096144d82 over 490 blocks
 event OpenLeaderboardRequested()
 == checkpoint 5 at frame 6: LEADERBOARD button pressed on empty profile
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -5624,7 +5624,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 6 at frame 7: #637ffb9a5e91656e over 490 blocks
+-- checkpoint 6 at frame 7: #b38e867688f02366 over 490 blocks
 == checkpoint 7 at frame 8: WARDROBE: every trophy locked
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -6223,7 +6223,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 76.0000)
@@ -6292,7 +6292,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[3]~ PanelContainer visible
   position = (364.0000, 76.0000)
@@ -7087,7 +7087,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
   position = (0.0000, 76.0000)
@@ -7225,7 +7225,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[4]~ PanelContainer visible
   position = (0.0000, 152.0000)
@@ -7588,7 +7588,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[3]~ PanelContainer visible
   position = (364.0000, 76.0000)
@@ -7797,7 +7797,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 8 at frame 9: #ea110fb2aea2e628 over 490 blocks
+-- checkpoint 8 at frame 9: #c008da0a7c7692ae over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 9 at frame 10: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -7857,7 +7857,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 10 at frame 11: #4969f971a1bbe686 over 490 blocks
+-- checkpoint 10 at frame 11: #ce14859d5ace5df2 over 490 blocks
 == checkpoint 11 at frame 12: SELECT COMMANDER on Kaelen
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -8049,7 +8049,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 12 at frame 13: #388e21b238be2079 over 490 blocks
+-- checkpoint 12 at frame 13: #836086e2d5b3c13c over 490 blocks
 == checkpoint 13 at frame 14: SELECT COMMANDER on Vexia
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -8241,7 +8241,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 14 at frame 15: #b8cbbda876f1cf78 over 490 blocks
+-- checkpoint 14 at frame 15: #04a3e4764e076a35 over 490 blocks
 == checkpoint 15 at frame 16: SELECT COMMANDER on Solarius
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9921, 0.0000)
@@ -8647,7 +8647,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 16 at frame 17: #4d2e4c1740a5a239 over 490 blocks
+-- checkpoint 16 at frame 17: #dce1f4b399b9c48d over 490 blocks
 == checkpoint 17 at frame 18: SELECT COMMANDER on Selene
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9899, 0.0000)
@@ -8839,7 +8839,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 18 at frame 19: #fa77ca056abd9052 over 490 blocks
+-- checkpoint 18 at frame 19: #27b1bee7cf378825 over 490 blocks
 == checkpoint 19 at frame 20: SELECT COMMANDER on Varek
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9874, 0.0000)
@@ -9101,7 +9101,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 20 at frame 21: #940f6dd0adea4974 over 490 blocks
+-- checkpoint 20 at frame 21: #ac27a8a2a4a6e5e7 over 490 blocks
 == checkpoint 21 at frame 22: SELECT COMMANDER on Vaelis again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9846, 0.0000)
@@ -9454,7 +9454,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 22 at frame 23: #624d18ece3455e37 over 490 blocks
+-- checkpoint 22 at frame 23: #c753aa58e19bce5b over 490 blocks
 == checkpoint 23 at frame 24: Real-Time Blitz
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -9550,7 +9550,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 24 at frame 25: #128973834ebdab1b over 490 blocks
+-- checkpoint 24 at frame 25: #ce016728adb1d674 over 490 blocks
 == checkpoint 25 at frame 26: Tactical Clash again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9782, 0.0000)
@@ -9646,7 +9646,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 26 at frame 27: #2e1c349ede47986c over 490 blocks
+-- checkpoint 26 at frame 27: #0e6115521b751289 over 490 blocks
 == checkpoint 27 at frame 28: Real-Time Blitz for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -9742,7 +9742,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 28 at frame 29: #0d9afbed4c19793e over 490 blocks
+-- checkpoint 28 at frame 29: #36f82f05cc1d2732 over 490 blocks
 == checkpoint 29 at frame 30: - at depth 0, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
@@ -9788,7 +9788,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 30 at frame 31: #2b0171f86d7fe280 over 490 blocks
+-- checkpoint 30 at frame 31: #d170a78894757fc5 over 490 blocks
 == checkpoint 31 at frame 32: +: depth 1
 resource StyleBoxFlat#810949c4d6cf9859
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -9958,7 +9958,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 32 at frame 33: #bd642b82b1bcfc0e over 490 blocks
+-- checkpoint 32 at frame 33: #afb26e4badeb6005 over 490 blocks
 == checkpoint 33 at frame 34: +: depth 2
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9620, 0.0000)
@@ -10096,7 +10096,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 34 at frame 35: #3d0215959a48b06a over 490 blocks
+-- checkpoint 34 at frame 35: #d728fc404fd73108 over 490 blocks
 == checkpoint 35 at frame 36: +: depth 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9572, 0.0000)
@@ -10234,7 +10234,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 36 at frame 37: #f759c35e8cf1381d over 490 blocks
+-- checkpoint 36 at frame 37: #e221d8dae77ec636 over 490 blocks
 == checkpoint 37 at frame 38: +: depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9522, 0.0000)
@@ -10995,7 +10995,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#ee16cecf9f0ac78e
   theme_override_font_sizes/font_size = 12
-  text = "Persistent Stars & Forged Constructs"
+  text = "Persistent Embers & Tempered Constructs"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~ HBoxContainer visible
   position = (0.0000, 57.0000)
@@ -11021,7 +11021,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[279] #8e0f2cca2c52538e
+  text = text[275] #33111b6dabfdda16
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11083,7 +11083,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[352] #45671e377b238f3f
+  text = text[354] #252bc6bcf621fbac
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11215,7 +11215,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[412] #1a4f8597f56a88cc
+  text = text[365] #79168afe24f12007
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11277,7 +11277,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[349] #89bfe27d2bf39f0c
+  text = text[308] #b85a8d9d26fbd6d9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11471,7 +11471,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[151] #85dfc45522f2bd16
+  text = text[153] #2c8b181f523e11aa
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11850,7 +11850,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 38 at frame 39: #8ba371bdc2a2f40a over 490 blocks
+-- checkpoint 38 at frame 39: #fe8adbb65a812d61 over 490 blocks
 == checkpoint 39 at frame 40: +: depth 5, the deepest
 resource StyleBoxFlat#9050db4470fff907
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -12089,7 +12089,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 40 at frame 41: #82620c9af9fa9029 over 490 blocks
+-- checkpoint 40 at frame 41: #e9dd4e81a9036051 over 490 blocks
 == checkpoint 41 at frame 42: + at depth 5, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9413, 0.0000)
@@ -12135,7 +12135,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 42 at frame 43: #2ccc24ed1f7443c2 over 490 blocks
+-- checkpoint 42 at frame 43: #8d1575ed57eb4528 over 490 blocks
 == checkpoint 43 at frame 44: -: back to depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -12360,7 +12360,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 44 at frame 45: #a00b113ff07708de over 490 blocks
+-- checkpoint 44 at frame 45: #6429682efce0481f over 490 blocks
 == checkpoint 45 at frame 46: Kaelen for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
@@ -12552,7 +12552,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 46 at frame 47: #3d72a43ba72682f5 over 490 blocks
+-- checkpoint 46 at frame 47: #a8f516bde28e4451 over 490 blocks
 == checkpoint 47 at frame 48: the seed field focused, for the numeric seed 424242
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9230, 0.0000)
@@ -12616,33 +12616,33 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 48 at frame 49: #14acf63cc2eb01ce over 490 blocks
+-- checkpoint 48 at frame 49: #f40f3b755b011d8b over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 49 at frame 50: #2368ea463270e28d over 490 blocks
+-- checkpoint 49 at frame 50: #c82af870f05909fd over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 50 at frame 51: #7f2c3ff9379c80b4 over 490 blocks
+-- checkpoint 50 at frame 51: #908b07b3398a7b61 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 51 at frame 52: #71c12a83ebdbd0af over 490 blocks
+-- checkpoint 51 at frame 52: #7cbb3bffd79fb525 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 52 at frame 53: #96c3908aabbbff91 over 490 blocks
+-- checkpoint 52 at frame 53: #63447d1e9ca612fa over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 53 at frame 54: #f7f80d429a9eccbd over 490 blocks
+-- checkpoint 53 at frame 54: #9cc91f4007ef748d over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 54 at frame 55: #f0ec25f8c5c75aff over 490 blocks
+-- checkpoint 54 at frame 55: #bac5606d57d43f28 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 55 at frame 56: #09805103ea9a26b3 over 490 blocks
+-- checkpoint 55 at frame 56: #29759ed3871ef31d over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 56 at frame 57: #33a709d5249588ef over 490 blocks
+-- checkpoint 56 at frame 57: #4591a86bf807fb37 over 490 blocks
 event unhandled input: "4"
--- checkpoint 57 at frame 58: #bcdbb2752d8344fb over 490 blocks
+-- checkpoint 57 at frame 58: #7e70daa09ea966a4 over 490 blocks
 event unhandled input: "2"
--- checkpoint 58 at frame 59: #e88f73cadfc5705f over 490 blocks
+-- checkpoint 58 at frame 59: #0059e8370ac7aeff over 490 blocks
 event unhandled input: "4"
--- checkpoint 59 at frame 60: #464d5cf9fe4f887e over 490 blocks
+-- checkpoint 59 at frame 60: #210e19b4165e2642 over 490 blocks
 event unhandled input: "2"
--- checkpoint 60 at frame 61: #fcdad8c3e01f1c14 over 490 blocks
+-- checkpoint 60 at frame 61: #0b6f9094fe49474c over 490 blocks
 event unhandled input: "4"
--- checkpoint 61 at frame 62: #8117907d26e15faa over 490 blocks
+-- checkpoint 61 at frame 62: #9214cf2a7ed6f299 over 490 blocks
 event unhandled input: "2"
 == checkpoint 62 at frame 63: the numeric seed 424242 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -12707,7 +12707,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 63 at frame 64: #0592f83f3da80bd2 over 490 blocks
+-- checkpoint 63 at frame 64: #c21e0e35ea4f4cd8 over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 64 at frame 65: Escape with the seed field focused and no modal open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -12754,7 +12754,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 65 at frame 66: #8af436e1e9a04da5 over 490 blocks
+-- checkpoint 65 at frame 66: #9f132d8f91b29f68 over 490 blocks
 event StartRunRequested(kaelen, RealtimeBlitz, 424242, 4)
 == checkpoint 66 at frame 67: EMBARK with the numeric seed 424242: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -13065,7 +13065,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (720.0000, 1006.0000)
-  minimum_size = (683.0000, 6055.0000)
+  minimum_size = (683.0000, 6650.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
@@ -13081,7 +13081,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (683.0000, 1563.0000)
+  minimum_size = (683.0000, 1801.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -13159,7 +13159,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (266.0000, 527.0000)
+  minimum_size = (266.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -13167,7 +13167,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (264.0000, 525.0000)
+  minimum_size = (264.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -13177,7 +13177,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (244.0000, 507.0000)
+  minimum_size = (244.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -13194,7 +13194,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (196.0000, 507.0000)
+  minimum_size = (196.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -13217,18 +13217,18 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Starlight Anvil Crest · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (316.0000, 527.0000)
+  minimum_size = (316.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -13236,7 +13236,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (314.0000, 525.0000)
+  minimum_size = (314.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -13246,7 +13246,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (294.0000, 507.0000)
+  minimum_size = (294.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -13263,7 +13263,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (246.0000, 507.0000)
+  minimum_size = (246.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -13286,13 +13286,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Twin-Phase Crescent Horns · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -13945,7 +13945,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (667.0000, 1529.0000)
+  minimum_size = (667.0000, 1767.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -14023,7 +14023,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (300.0000, 527.0000)
+  minimum_size = (300.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -14031,7 +14031,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (298.0000, 525.0000)
+  minimum_size = (298.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -14041,7 +14041,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (278.0000, 507.0000)
+  minimum_size = (278.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -14058,7 +14058,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (230.0000, 507.0000)
+  minimum_size = (230.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -14081,13 +14081,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Chronometer Jade Frame · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -14161,7 +14161,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (276.0000, 527.0000)
+  minimum_size = (276.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -14169,7 +14169,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (274.0000, 525.0000)
+  minimum_size = (274.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -14179,7 +14179,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (254.0000, 507.0000)
+  minimum_size = (254.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -14196,7 +14196,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (206.0000, 507.0000)
+  minimum_size = (206.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -14219,13 +14219,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Slag-Gold Heat Frame · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[4]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -14377,7 +14377,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (663.0000, 1410.0000)
+  minimum_size = (663.0000, 1529.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -14524,7 +14524,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (317.0000, 527.0000)
+  minimum_size = (317.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -14532,7 +14532,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (315.0000, 525.0000)
+  minimum_size = (315.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -14542,7 +14542,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (295.0000, 507.0000)
+  minimum_size = (295.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -14559,7 +14559,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (247.0000, 507.0000)
+  minimum_size = (247.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -14582,13 +14582,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Hardlight Command Pinions · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[7]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -14797,7 +14797,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 68 at frame 69: #21937b91e44059da over 490 blocks
+-- checkpoint 68 at frame 69: #5b3695bcffb2d102 over 490 blocks
 == checkpoint 69 at frame 70: Tactical Clash for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8344, 0.0000)
@@ -14893,7 +14893,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e9714b92d1222a31
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 70 at frame 71: #1d939d34cd69349d over 490 blocks
+-- checkpoint 70 at frame 71: #8c7c3c08a74ab703 over 490 blocks
 == checkpoint 71 at frame 72: the seed field focused, for the text seed 'astral tide ', hashed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8248, 0.0000)
@@ -14939,41 +14939,41 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e9714b92d1222a31
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 72 at frame 73: #52781d07cf70c2db over 490 blocks
+-- checkpoint 72 at frame 73: #33ea1359c5d4f02b over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 73 at frame 74: #90926561c896998a over 490 blocks
+-- checkpoint 73 at frame 74: #8965de90183f4486 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 74 at frame 75: #74f591eb7e862dea over 490 blocks
+-- checkpoint 74 at frame 75: #dfbd980807ea2ab4 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 75 at frame 76: #fffcb665e0edf9da over 490 blocks
+-- checkpoint 75 at frame 76: #7da633e83ee1ca2c over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 76 at frame 77: #0d590ea11caeaba1 over 490 blocks
+-- checkpoint 76 at frame 77: #c8fdecc9bd21975b over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 77 at frame 78: #876339de86acf8ea over 490 blocks
+-- checkpoint 77 at frame 78: #378b39ce48265e8f over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 78 at frame 79: #07751535792a19df over 490 blocks
+-- checkpoint 78 at frame 79: #a057ff32fc7fd8f0 over 490 blocks
 event unhandled input: "A"
--- checkpoint 79 at frame 80: #7d79e31c2af41852 over 490 blocks
+-- checkpoint 79 at frame 80: #d7b90cb471937f97 over 490 blocks
 event unhandled input: "S"
--- checkpoint 80 at frame 81: #37518e3f54fd8e99 over 490 blocks
+-- checkpoint 80 at frame 81: #6206d31df493ffd9 over 490 blocks
 event unhandled input: "T"
--- checkpoint 81 at frame 82: #ac1bcb6ee205f8c7 over 490 blocks
+-- checkpoint 81 at frame 82: #4c3f7cfee49bf290 over 490 blocks
 event unhandled input: "R"
--- checkpoint 82 at frame 83: #f0ea07b3bf24e2b5 over 490 blocks
+-- checkpoint 82 at frame 83: #941b29750390991f over 490 blocks
 event unhandled input: "A"
--- checkpoint 83 at frame 84: #6a4d6175f8292016 over 490 blocks
+-- checkpoint 83 at frame 84: #e58e55981d416fbd over 490 blocks
 event unhandled input: "L"
--- checkpoint 84 at frame 85: #1f3c994b044f7654 over 490 blocks
+-- checkpoint 84 at frame 85: #8e4054028b8c3f8b over 490 blocks
 event unhandled input: "Space"
--- checkpoint 85 at frame 86: #86bc05a521e5388b over 490 blocks
+-- checkpoint 85 at frame 86: #029f8c268f9a4eb9 over 490 blocks
 event unhandled input: "T"
--- checkpoint 86 at frame 87: #dd7ea06eaf1cef74 over 490 blocks
+-- checkpoint 86 at frame 87: #f2588c125c34208a over 490 blocks
 event unhandled input: "I"
--- checkpoint 87 at frame 88: #a676180c4bb12f94 over 490 blocks
+-- checkpoint 87 at frame 88: #316470795eae8e73 over 490 blocks
 event unhandled input: "D"
--- checkpoint 88 at frame 89: #62b70824c8acaaa1 over 490 blocks
+-- checkpoint 88 at frame 89: #b6dff3e34b09b3b3 over 490 blocks
 event unhandled input: "E"
--- checkpoint 89 at frame 90: #01edc473b36ea410 over 490 blocks
+-- checkpoint 89 at frame 90: #1f2ad89437e0b153 over 490 blocks
 event unhandled input: "Space"
 == checkpoint 90 at frame 91: the text seed 'astral tide ', hashed typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15038,7 +15038,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e9714b92d1222a31
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 91 at frame 92: #5402d05373c214da over 490 blocks
+-- checkpoint 91 at frame 92: #c6db15d63cfb3e71 over 490 blocks
 event StartRunRequested(kaelen, TacticalClash, 17379597925801703454, 4)
 == checkpoint 92 at frame 93: EMBARK with the text seed 'astral tide ', hashed: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -15144,7 +15144,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e9714b92d1222a31
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 94 at frame 95: #2f352719552e24b1 over 490 blocks
+-- checkpoint 94 at frame 95: #5e45855f8c161c1b over 490 blocks
 == checkpoint 95 at frame 96: Selene for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6877, 0.0000)
@@ -15550,7 +15550,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e9714b92d1222a31
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 96 at frame 97: #8e8b61274514022c over 490 blocks
+-- checkpoint 96 at frame 97: #346283ad0732a3c2 over 490 blocks
 == checkpoint 97 at frame 98: the seed field focused, for an empty seed, which falls back to the title's own
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6746, 0.0000)
@@ -15596,29 +15596,29 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e9714b92d1222a31
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 98 at frame 99: #1be4e704f53a65ad over 490 blocks
+-- checkpoint 98 at frame 99: #495c441d3c5e637d over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 99 at frame 100: #56e33752cc44e1b0 over 490 blocks
+-- checkpoint 99 at frame 100: #eea66f8860de2323 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 100 at frame 101: #db3c288a7f841a74 over 490 blocks
+-- checkpoint 100 at frame 101: #419e51fe78ce6f7f over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 101 at frame 102: #3c874ee75af4bac0 over 490 blocks
+-- checkpoint 101 at frame 102: #edb4a5804d676101 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 102 at frame 103: #fee654f4a5f1abb7 over 490 blocks
+-- checkpoint 102 at frame 103: #e77cb6993d67803c over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 103 at frame 104: #4687aaa6ae2644a5 over 490 blocks
+-- checkpoint 103 at frame 104: #af662861feb1f360 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 104 at frame 105: #28e9b3af4ca47312 over 490 blocks
+-- checkpoint 104 at frame 105: #3385086efe29dca0 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 105 at frame 106: #a1c0b5fbd5954ffe over 490 blocks
+-- checkpoint 105 at frame 106: #02a790c73d58e9af over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 106 at frame 107: #8e064d6becac337d over 490 blocks
+-- checkpoint 106 at frame 107: #e09bea10d18620bc over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 107 at frame 108: #c7f788f02abf4064 over 490 blocks
+-- checkpoint 107 at frame 108: #f5c0d41802e2a283 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 108 at frame 109: #782a535b962f5ea1 over 490 blocks
+-- checkpoint 108 at frame 109: #d19867361685b44a over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 109 at frame 110: #4716fc3941508058 over 490 blocks
+-- checkpoint 109 at frame 110: #0e1381d427c78780 over 490 blocks
 event unhandled input: "Backspace"
 == checkpoint 110 at frame 111: an empty seed, which falls back to the title's own typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15681,7 +15681,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e9714b92d1222a31
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 111 at frame 112: #751e9a5c298d4341 over 490 blocks
+-- checkpoint 111 at frame 112: #42ca86db20916680 over 490 blocks
 event StartRunRequested(selene, TacticalClash, 20261128, 4)
 == checkpoint 112 at frame 113: EMBARK with an empty seed, which falls back to the title's own: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -15856,7 +15856,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   texture = ImageTexture#d1d440961c33c37a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 114 at frame 115: #9fbff78cfd5c92dd over 490 blocks
+-- checkpoint 114 at frame 115: #6f2755daf9df13d3 over 490 blocks
 == checkpoint 115 at frame 116: the seed field focused, for the seed 0, hashed as text
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5446, 0.0000)
@@ -15902,7 +15902,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#f0a2d1ddde6d1099
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 116 at frame 117: #8e9544e1ccb45d34 over 490 blocks
+-- checkpoint 116 at frame 117: #533dfa7eaf476d89 over 490 blocks
 event unhandled input: "0"
 == checkpoint 117 at frame 118: the seed 0, hashed as text typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15967,7 +15967,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#f0a2d1ddde6d1099
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 118 at frame 119: #4f922b0f4b616d9b over 490 blocks
+-- checkpoint 118 at frame 119: #5c449c44ee2e57f4 over 490 blocks
 event StartRunRequested(selene, TacticalClash, 12638135523509116079, 4)
 == checkpoint 119 at frame 120: EMBARK with the seed 0, hashed as text: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -16073,7 +16073,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#f0a2d1ddde6d1099
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 121 at frame 122: #336798b5ab84de35 over 490 blocks
+-- checkpoint 121 at frame 122: #fcd702ae27dffb0b over 490 blocks
 event ContinueRunRequested()
 == checkpoint 122 at frame 123: CONTINUE SAVED RUN: the saved run resumes and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -16765,7 +16765,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (720.0000, 1006.0000)
-  minimum_size = (780.0000, 8095.0000)
+  minimum_size = (780.0000, 8452.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
@@ -16993,7 +16993,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (780.0000, 2158.0000)
+  minimum_size = (780.0000, 2277.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -17274,7 +17274,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (300.0000, 527.0000)
+  minimum_size = (300.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -17282,7 +17282,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (298.0000, 525.0000)
+  minimum_size = (298.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -17292,7 +17292,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (278.0000, 507.0000)
+  minimum_size = (278.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -17309,7 +17309,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (230.0000, 507.0000)
+  minimum_size = (230.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -17591,7 +17591,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Act Boss Trophy"
   autowrap_mode = 3
--- checkpoint 129 at frame 130: #c31f4dfe780781e3 over 494 blocks
+-- checkpoint 129 at frame 130: #8902a6a938bb433c over 494 blocks
 event OpenLeaderboardRequested()
 == checkpoint 130 at frame 131: LEADERBOARD requested with two lost expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -17638,7 +17638,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#f0a2d1ddde6d1099
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 131 at frame 132: #19cca599cf00e4bc over 494 blocks
+-- checkpoint 131 at frame 132: #f7da98cef13855a1 over 494 blocks
 == checkpoint 132 at frame 133: Kaelen selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4030, 0.0000)
@@ -18044,7 +18044,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#f0a2d1ddde6d1099
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 133 at frame 134: #806344c85d341acc over 494 blocks
+-- checkpoint 133 at frame 134: #5dc78a406a8277e2 over 494 blocks
 == checkpoint 134 at frame 135: WARDROBE for Kaelen: three trophies to wear
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3851, 0.0000)
@@ -18455,7 +18455,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 76.0000)
@@ -18524,7 +18524,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[3]~ PanelContainer visible
   position = (394.0000, 76.0000)
@@ -19514,7 +19514,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[4]~ PanelContainer visible
   position = (0.0000, 169.0000)
@@ -20105,7 +20105,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 135 at frame 136: #070317c8960fd455 over 504 blocks
+-- checkpoint 135 at frame 136: #ff9276083e5409c5 over 504 blocks
 event EquipCosmeticRequested(kaelen, Aura, cos_aura_spore_orbit)
 event unhandled input: Left release at (842.0000, 587.0000)
 == checkpoint 136 at frame 137: EQUIP the crown: Kaelen wears it
@@ -20430,11 +20430,11 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 137 at frame 138: #b01bca5f362aaa0d over 504 blocks
+-- checkpoint 137 at frame 138: #ee4028dbf85d7ae3 over 504 blocks
 event unhandled input: WheelDown release at (872.0000, 498.0000)
--- checkpoint 138 at frame 139: #6825305d28cf4f87 over 504 blocks
+-- checkpoint 138 at frame 139: #479ccc5cebd436ae over 504 blocks
 event unhandled input: WheelDown release at (872.0000, 498.0000)
--- checkpoint 139 at frame 140: #bf152b9c1e57991f over 504 blocks
+-- checkpoint 139 at frame 140: #fd8e7813c7255cea over 504 blocks
 event unhandled input: WheelDown release at (872.0000, 498.0000)
 == checkpoint 140 at frame 141: scrolled into view for: EQUIP the aura
 resource StandardMaterial3D#e721fbe37986a4f1
@@ -20658,7 +20658,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
--- checkpoint 141 at frame 142: #fdf6310bd7ee50cf over 504 blocks
+-- checkpoint 141 at frame 142: #6cff83aa5a9ef72b over 504 blocks
 event EquipCosmeticRequested(kaelen, Frame, cos_frame_eclipse_silver)
 event unhandled input: Left release at (816.0000, 685.0000)
 == checkpoint 142 at frame 143: EQUIP the aura
@@ -20974,7 +20974,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[6]~
--- checkpoint 143 at frame 144: #2a15cd99d294cbee over 504 blocks
+-- checkpoint 143 at frame 144: #5c41549783b89ddf over 504 blocks
 event EquipCosmeticRequested(kaelen, Aura, null)
 event unhandled input: Left release at (842.0000, 414.0000)
 == checkpoint 144 at frame 145: UNEQUIP the crown
@@ -21141,7 +21141,7 @@ gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[5]~
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraSigil
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[2]CosmeticAuraParticles
--- checkpoint 145 at frame 146: #485f5896566f707a over 495 blocks
+-- checkpoint 145 at frame 146: #4cead65ed2fb7a73 over 495 blocks
 event EquipCosmeticRequested(kaelen, Frame, cos_frame_slag_gold)
 event unhandled input: Left release at (1202.0000, 685.0000)
 == checkpoint 146 at frame 147: EQUIP the mantle
@@ -21439,7 +21439,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 147 at frame 148: #a92ff70bf2fa04d9 over 495 blocks
+-- checkpoint 147 at frame 148: #69c0f682f3766203 over 495 blocks
 == checkpoint 148 at frame 149: a click on the wardrobe's backdrop, which leaves the wardrobe open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2534, 0.0000)
@@ -21487,7 +21487,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e1f6c5480c2762ee
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 149 at frame 150: #5b5405b6eeba8e74 over 495 blocks
+-- checkpoint 149 at frame 150: #db3a157b1f92bc92 over 495 blocks
 == checkpoint 150 at frame 151: the wardrobe closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2336, 0.0000)
@@ -21548,7 +21548,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e1f6c5480c2762ee
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 151 at frame 152: #e8802ae5e3fa489b over 495 blocks
+-- checkpoint 151 at frame 152: #944d2a197bde01e8 over 495 blocks
 == checkpoint 152 at frame 153: Vaelis selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2136, 0.0000)
@@ -21786,7 +21786,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#e1f6c5480c2762ee
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 154 at frame 155: #7b61e7e8e1d4b333 over 495 blocks
+-- checkpoint 154 at frame 155: #f2b2922a49d271c4 over 495 blocks
 == checkpoint 155 at frame 156: WARDROBE for Vaelis, who wears nothing, opened with Escape still held
 resource ShaderMaterial#f569f6846390c9bc
   shader = Shader#034ec07f8c19c6d1
@@ -22074,7 +22074,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 158 at frame 159: #cfff224bc6f16036 over 495 blocks
+-- checkpoint 158 at frame 159: #4eec54fc526a39cc over 495 blocks
 event unhandled input: "Escape"
 == checkpoint 159 at frame 160: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -22386,7 +22386,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, -173.0000)
   size = (780.0000, 1057.0000)
-  minimum_size = (780.0000, 8095.0000)
+  minimum_size = (780.0000, 8452.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
@@ -22402,7 +22402,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (683.0000, 1563.0000)
+  minimum_size = (683.0000, 1801.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -22480,7 +22480,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (266.0000, 527.0000)
+  minimum_size = (266.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -22488,7 +22488,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (264.0000, 525.0000)
+  minimum_size = (264.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -22498,7 +22498,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (244.0000, 507.0000)
+  minimum_size = (244.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -22515,7 +22515,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (196.0000, 507.0000)
+  minimum_size = (196.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -22538,18 +22538,18 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Starlight Anvil Crest · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (316.0000, 527.0000)
+  minimum_size = (316.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -22557,7 +22557,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (314.0000, 525.0000)
+  minimum_size = (314.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -22567,7 +22567,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (294.0000, 507.0000)
+  minimum_size = (294.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -22584,7 +22584,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (246.0000, 507.0000)
+  minimum_size = (246.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -22607,13 +22607,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Twin-Phase Crescent Horns · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -23285,7 +23285,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (780.0000, 2158.0000)
+  minimum_size = (780.0000, 2277.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -23539,7 +23539,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (2.0000, 2.0000)
-  minimum_size = (300.0000, 527.0000)
+  minimum_size = (300.0000, 646.0000)
   modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -23547,7 +23547,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (20.0000, 18.0000)
-  minimum_size = (298.0000, 525.0000)
+  minimum_size = (298.0000, 644.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 10
@@ -23557,7 +23557,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (278.0000, 507.0000)
+  minimum_size = (278.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -23574,7 +23574,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (230.0000, 507.0000)
+  minimum_size = (230.0000, 626.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -23597,13 +23597,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Chronometer Jade Frame · RARE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 473.0000)
-  minimum_size = (1.0000, 473.0000)
+  size = (1.0000, 592.0000)
+  minimum_size = (1.0000, 592.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[4]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -24194,7 +24194,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 161 at frame 162: #ddc6b7b748eea09b over 497 blocks
+-- checkpoint 161 at frame 162: #3f78357c1a19cd7e over 497 blocks
 event OpenLeaderboardRequested()
 == checkpoint 162 at frame 163: LEADERBOARD requested with victories
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -25001,7 +25001,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#ee16cecf9f0ac78e
   theme_override_font_sizes/font_size = 12
-  text = "Persistent Stars & Forged Constructs"
+  text = "Persistent Embers & Tempered Constructs"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~ HBoxContainer visible
   position = (0.0000, 57.0000)
@@ -25027,7 +25027,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[279] #8e0f2cca2c52538e
+  text = text[275] #33111b6dabfdda16
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -25089,7 +25089,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[352] #45671e377b238f3f
+  text = text[354] #252bc6bcf621fbac
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -25221,7 +25221,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[412] #1a4f8597f56a88cc
+  text = text[365] #79168afe24f12007
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -25283,7 +25283,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[349] #89bfe27d2bf39f0c
+  text = text[308] #b85a8d9d26fbd6d9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -25477,7 +25477,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[151] #85dfc45522f2bd16
+  text = text[153] #2c8b181f523e11aa
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -25856,7 +25856,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 164 at frame 165: #e967af2811c44ffe over 497 blocks
+-- checkpoint 164 at frame 165: #55c08c37e9b60700 over 497 blocks
 == checkpoint 165 at frame 166: the seed field focused, for the seed 7
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0778, 0.0000)
@@ -25920,13 +25920,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 166 at frame 167: #5be81fd25779b393 over 497 blocks
+-- checkpoint 166 at frame 167: #e2423cf0a648db7e over 497 blocks
 event unhandled input: "Backspace"
--- checkpoint 167 at frame 168: #269b4707ef665217 over 497 blocks
+-- checkpoint 167 at frame 168: #605320fbbf0d18ed over 497 blocks
 event unhandled input: "Backspace"
--- checkpoint 168 at frame 169: #b2ddbf0858b50904 over 497 blocks
+-- checkpoint 168 at frame 169: #a5805c1a6f2c41e1 over 497 blocks
 event unhandled input: "Backspace"
--- checkpoint 169 at frame 170: #83ee5ae1834e989b over 497 blocks
+-- checkpoint 169 at frame 170: #79536f1e034f21af over 497 blocks
 event unhandled input: "7"
 == checkpoint 170 at frame 171: the seed 7 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -25991,7 +25991,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#a0d8c4fe5b097802
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 171 at frame 172: #4487b466fffc1cf1 over 497 blocks
+-- checkpoint 171 at frame 172: #49bd29fbe28e7e3d over 497 blocks
 == checkpoint 172 at frame 173: WARDROBE, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0007, 0.0000)
@@ -26256,7 +26256,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 76.0000)
@@ -26325,7 +26325,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[1]~/[3]~ PanelContainer visible
   position = (394.0000, 76.0000)
@@ -27315,7 +27315,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "LOCKED — Apex Elite & Boss Trophy"
+  text = "LOCKED — Overclocked Elite & Boss Trophy"
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~/[5]~/[4]~ PanelContainer visible
   position = (0.0000, 169.0000)
@@ -27906,7 +27906,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 173 at frame 174: #8ff111678417b02c over 497 blocks
+-- checkpoint 173 at frame 174: #38c82c8e4ae47635 over 497 blocks
 event unhandled input: "Escape"
 == checkpoint 174 at frame 175: the wardrobe closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible

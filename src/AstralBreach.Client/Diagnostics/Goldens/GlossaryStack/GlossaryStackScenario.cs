@@ -154,7 +154,7 @@ internal sealed class GlossaryStackScenario
         _overlay.CloseAll();
         _text.SetGlossaryText(
             "Frozen units take Plasma Burn, Plasma-Burn and Plasma   Burn while Overloaded, with a Rift Bleed, stasis, "
-            + "Taunt, crit, Armor & <Shield> and [b]stars[/b] besides, then [tail] text.");
+            + "Taunt, crit, Armor & <Shield> and [b]Embers[/b] besides, then [tail] text.");
         yield return GoldenCue.Checkpoint("a text of keywords linked");
         _text.SetGlossaryText("Armor and Shield and armor again", excludeKeywordId: "armor");
         yield return GoldenCue.Checkpoint("the same keyword left unlinked in its own entry");

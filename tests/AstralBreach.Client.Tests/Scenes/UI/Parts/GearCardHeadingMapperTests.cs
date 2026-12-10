@@ -14,7 +14,7 @@ public sealed class GearCardHeadingMapperTests
     public void AModuleIsHeadedByItsRarityItsBadgeItsNameAndItsStats()
     {
         Assert.Equal(
-            new GearCardHeadingModel(ItemRarity.Common, "COMMON", "Vampiric Fang", "+5 ATK · +25% LCH"),
+            new GearCardHeadingModel(ItemRarity.Common, "COMMON", "Vampiric Fang", "+5 ATK · +25% LEECH"),
             GearCardHeadingMapper.For(_samples.Fang));
     }
 

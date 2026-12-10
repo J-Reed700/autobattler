@@ -1,14 +1,26 @@
 using System.Globalization;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Presentation;
 
-/// <summary>What a card's or an offer's badge prints for its type, rarity or upgrade level.</summary>
+/// <summary>What a card's or an offer's badge prints for its type, rarity, armament slot, or upgrade level.</summary>
 public static class BadgeText
 {
     /// <summary>The badge for <paramref name="value"/>: its name in capitals, e.g. "UNIT" or "RARE".</summary>
     public static string For<TValue>(TValue value)
         where TValue : struct, Enum => value.ToString().ToUpperInvariant();
+
+    /// <summary>The player-facing badge for an armament <paramref name="slot"/>: Weapon, Plating, Module, or Augment.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="slot"/> is not a defined armament slot.</exception>
+    public static string ForArmamentSlot(ArmamentSlot slot) => slot switch
+    {
+        ArmamentSlot.Augment => "AUGMENT",
+        ArmamentSlot.Weapon => "WEAPON",
+        ArmamentSlot.Armor => "PLATING",
+        ArmamentSlot.Aura => "MODULE",
+        _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, "Not an armament slot.")
+    };
 
     /// <summary>The badge for a card's rarity, e.g. "RARE"; null for a Starter card, which shows none.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="rarity"/> is not a defined rarity.</exception>

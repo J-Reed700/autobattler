@@ -9,21 +9,21 @@ public sealed class BoardOverlayTextTests
     public void AStrikeBadgeNamesItsDamage() => Assert.Equal("12 DMG", BoardOverlayText.ForStrike(12));
 
     [Fact]
-    public void AnAbilityBadgeLeadsWithAStarAndItsDamage() => Assert.Equal("★ 12", BoardOverlayText.ForAbility(12));
+    public void AnAbilityBadgeLeadsWithCastAndItsDamage() => Assert.Equal("CAST 12", BoardOverlayText.ForAbility(12));
 
     [Theory]
     [InlineData(TargetReason.Role, false, 12, "12 DMG")]
-    [InlineData(TargetReason.Role, true, 12, "★ 12")]
+    [InlineData(TargetReason.Role, true, 12, "CAST 12")]
     [InlineData(TargetReason.Guarded, false, 12, "GUARD 12")]
-    [InlineData(TargetReason.Guarded, true, 12, "★ GUARD 12")]
+    [InlineData(TargetReason.Guarded, true, 12, "CAST · GUARD 12")]
     [InlineData(TargetReason.Taunted, false, 12, "TAUNT 12")]
-    [InlineData(TargetReason.Taunted, true, 12, "★ TAUNT 12")]
+    [InlineData(TargetReason.Taunted, true, 12, "CAST · TAUNT 12")]
     [InlineData(TargetReason.Threat, false, 12, "AGGRO 12")]
-    [InlineData(TargetReason.Threat, true, 12, "★ AGGRO 12")]
+    [InlineData(TargetReason.Threat, true, 12, "CAST · AGGRO 12")]
     [InlineData(TargetReason.CommanderHunt, false, 12, "HUNT 12")]
-    [InlineData(TargetReason.CommanderHunt, true, 12, "★ HUNT 12")]
+    [InlineData(TargetReason.CommanderHunt, true, 12, "CAST · HUNT 12")]
     [InlineData(TargetReason.CommanderDefense, false, 12, "DEFEND 12")]
-    [InlineData(TargetReason.CommanderDefense, true, 12, "★ DEFEND 12")]
+    [InlineData(TargetReason.CommanderDefense, true, 12, "CAST · DEFEND 12")]
     public void AnIntentBadgeFormatsEveryTargetReason(
         TargetReason reason,
         bool willCastAbilitySoon,

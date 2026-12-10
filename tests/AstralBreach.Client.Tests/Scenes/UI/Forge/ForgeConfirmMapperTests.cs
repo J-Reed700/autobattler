@@ -30,7 +30,7 @@ public sealed class ForgeConfirmMapperTests
     [Fact]
     public void TheEnchantmentWaitsForACardAndAnEnchantment()
     {
-        var waiting = new ForgeConfirmModel(false, "Select both a Unit/Banner card and a Forge Enchantment.");
+        var waiting = new ForgeConfirmModel(false, "Select both a Unit/Banner card and a Foundry Enchantment.");
         Assert.Equal(waiting, ForgeConfirmMapper.Enchant(Forge(), _selection));
 
         _selection.PickEnchantCard(new RunCardId(7));

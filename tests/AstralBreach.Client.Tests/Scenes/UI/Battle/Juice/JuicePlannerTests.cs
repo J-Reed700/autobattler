@@ -98,7 +98,7 @@ public sealed class JuicePlannerTests
         _batch.Promoted(PromotionStage.Veteran);
         KillThree();
 
-        Assert.Equal(new MomentCue("★★ VETERAN ASCENSION", BattleTone.ForgeMoltenGold), JuicePlanner.PlanFor(_batch).Callout);
+        Assert.Equal(new MomentCue("★★ VETERAN TIER", BattleTone.ForgeMoltenGold), JuicePlanner.PlanFor(_batch).Callout);
     }
 
     [Fact]
@@ -112,8 +112,8 @@ public sealed class JuicePlannerTests
     }
 
     [Theory]
-    [InlineData(BattlePolarity.Solar, "☀ SOLAR PHASE")]
-    [InlineData(BattlePolarity.Umbral, "☾ UMBRAL PHASE")]
+    [InlineData(BattlePolarity.Solar, "☀ SOLAR POLARITY")]
+    [InlineData(BattlePolarity.Umbral, "☾ UMBRAL POLARITY")]
     public void APolarityShiftIsCalledOutInItsColor(BattlePolarity polarity, string headline)
     {
         _batch.PolarityShifted(polarity);

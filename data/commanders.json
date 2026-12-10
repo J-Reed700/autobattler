@@ -76,9 +76,9 @@
     "rosterOrder": 3,
     "unitDefId": "commander_solarius",
     "name": "Solarius, The Astral Forgemaster",
-    "title": "Persistent Stars & Forged Constructs",
+    "title": "Persistent Embers & Tempered Constructs",
     "factionTag": "forge",
-    "description": "Commands Astral Forge artificers, persistent Star economies, armaments, and a relentlessly upgraded Sovereign Colossus construct.",
+    "description": "Commands Astral Forge artificers, persistent Ember economies, armaments, and a relentlessly Tempered Sovereign Colossus construct.",
     "startingRelicId": "starlight_anvil",
     "starterDeckCardIds": [
       "card_forge_colossus_construct",

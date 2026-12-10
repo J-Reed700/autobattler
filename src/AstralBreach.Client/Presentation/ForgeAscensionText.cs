@@ -5,7 +5,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
-/// All player-facing wording for the Astral Forge Camp's permanent Unit Ascension tributes, built directly from the
+/// All player-facing wording for the Astral Foundry's permanent Unit Ascension tributes, built directly from the
 /// Domain snapshot's prices and offer count so numbers never drift.
 /// </summary>
 public static class ForgeAscensionText
@@ -24,18 +24,18 @@ public static class ForgeAscensionText
     private const string StashGearLocation = "STASH";
     private const string CommanderGearLocation = "COMMANDER";
 
-    /// <summary>The tab's tooltip, for a forge that offers <paramref name="offerCount"/> tributes.</summary>
+    /// <summary>The tab's tooltip, for a foundry that offers <paramref name="offerCount"/> tributes.</summary>
     public static string AscendTabTooltip(int offerCount) => string.Create(
         CultureInfo.InvariantCulture,
-        $"Permanently promote a Unit card's deployment tier by picking 1 of {offerCount} Forge tributes");
+        $"Permanently ascend a Unit card's deployment tier by picking 1 of {offerCount} Foundry tributes");
 
-    /// <summary>The header over the tribute cards, for a forge that offers <paramref name="offerCount"/> tributes.</summary>
+    /// <summary>The header over the tribute cards, for a foundry that offers <paramref name="offerCount"/> tributes.</summary>
     public static string TributeStepHeader(int offerCount) => string.Create(
-        CultureInfo.InvariantCulture, $"STEP 1: PICK 1 OF {offerCount} FORGE TRIBUTE OPTIONS");
+        CultureInfo.InvariantCulture, $"STEP 1: PICK 1 OF {offerCount} FOUNDRY TRIBUTE OPTIONS");
 
-    /// <summary>What the confirm bar asks before a tribute is picked, for a forge that offers <paramref name="offerCount"/> tributes.</summary>
+    /// <summary>What the confirm bar asks before a tribute is picked, for a foundry that offers <paramref name="offerCount"/> tributes.</summary>
     public static string ChooseTribute(int offerCount) => string.Create(
-        CultureInfo.InvariantCulture, $"Choose 1 of the {offerCount} Forge tribute options above.");
+        CultureInfo.InvariantCulture, $"Choose 1 of the {offerCount} Foundry tribute options above.");
 
     public static string OptionEyebrow(int optionNumber) => string.Create(CultureInfo.InvariantCulture, $"OPTION {optionNumber}");
 

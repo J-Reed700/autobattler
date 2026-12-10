@@ -31,9 +31,9 @@ internal static class TraitTerms
         Term(UnitTrait.Blight, "Blight Trait", @"Blight\s+Trait", ["blight", "flux", "plasma_burn"]),
         Term(UnitTrait.Chrono, "Chrono Trait", @"Chrono(?:\s+Trait)?", ["haste", "stasis", "clash_pulse", "freeze"]),
         Term(UnitTrait.Reaper, "Reaper Trait", @"Reaper(?:\s+Trait)?", ["crit", "execute", "rift_bleed"]),
-        Term(UnitTrait.Forge, "Forge", @"Forge(?:\s+Trait)?(?!\s+Camp)", ["stars", "armament", "ascension", "shield"]),
-        Term(UnitTrait.Eclipse, "Eclipse", @"Eclipse(?:\s+Trait)?", ["polarity", "solar", "umbral", "conduit", "shift"]),
-        Term(UnitTrait.Kinetic, "Kinetic Trait", @"Kinetic\s+Trait", ["shift", "knockback", "kinetic", "shield"]),
+        Term(UnitTrait.Forge, "Forge Trait", @"Forge\s+Trait", ["ember", "temper", "armament", "shield"]),
+        Term(UnitTrait.Eclipse, "Eclipse Trait", @"Eclipse(?:\s+Trait)?", ["polarity", "solar", "umbral", "conduit", "polarity_shift"]),
+        Term(UnitTrait.Kinetic, "Kinetic Trait", @"Kinetic\s+Trait", ["hex_shift", "knockback", "kinetic", "shield"]),
     ];
 
     private static GlossaryTerm Term(UnitTrait trait, string title, string pattern, ImmutableArray<string> relatedIds) =>

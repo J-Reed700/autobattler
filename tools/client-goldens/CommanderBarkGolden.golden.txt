@@ -5850,7 +5850,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Brace your frontline. I will swallow the steel and the souls alike.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: FORGE COLOSSUS says "FURNACE OPEN. STEP INTO THE CRUCIBLE."
+event bark shown in the boss slot: CRUCIBLE COLOSSUS says "FURNACE OPEN. STEP INTO THE CRUCIBLE."
 == checkpoint 275 at frame 736: forge_colossus's entrance taunt as its battle opens
 resource Image#b78eed2985ccf638
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ef5ad7cc29773456}
@@ -5925,12 +5925,12 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (294.0000, 14.0000)
-  minimum_size = (110.0000, 14.0000)
+  minimum_size = (134.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8102, 0.4352, 0.4798, 1.0000)
   theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
   theme_override_font_sizes/font_size = 10
-  text = "FORGE COLOSSUS"
+  text = "CRUCIBLE COLOSSUS"
   horizontal_alignment = 2
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
@@ -5953,7 +5953,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#346f78002e44c585
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: FORGE COLOSSUS says "Small hammers. Loud mouths. Feed the slag pit."
+event bark shown in the boss slot: CRUCIBLE COLOSSUS says "Small hammers. Loud mouths. Feed the slag pit."
 == checkpoint 276 at frame 737: forge_colossus's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
@@ -5967,7 +5967,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Small hammers. Loud mouths. Feed the slag pit.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: FORGE COLOSSUS says "My pistons were built to flatten better crews than yours."
+event bark shown in the boss slot: CRUCIBLE COLOSSUS says "My pistons were built to flatten better crews than yours."
 == checkpoint 277 at frame 738: forge_colossus's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)

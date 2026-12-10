@@ -21,8 +21,8 @@ internal static class EncounterBadges
     }
 
     /// <summary>
-    /// The sector tag: the modifier's short tag, with the enemies' extra hull when they are scaled up, or just THREAT
-    /// and the extra hull without a modifier. Null when the sector has neither. The apex modifier is tagged in the enemy's color.
+    /// The sector tag: the modifier's short tag, with the enemies' extra hull when they are scaled up, or just DANGER
+    /// and the extra hull without a modifier. Null when the sector has neither. The overclocked modifier is tagged in the enemy's color.
     /// </summary>
     public static EncounterBadge? SectorOf(EncounterSnapshot encounter)
     {
@@ -39,7 +39,7 @@ internal static class EncounterBadges
         string threatPart = hasThreatScale ? $"+{encounter.EnemyScaling.HpBonusPercent}% HP" : string.Empty;
         string text = hasSectorMod
             ? (string.IsNullOrEmpty(threatPart) ? modInfo.ShortTag : $"{modInfo.ShortTag} · {threatPart}")
-            : $"THREAT {threatPart}";
+            : $"DANGER {threatPart}";
         string scaling = $"+{encounter.EnemyScaling.HpBonusPercent}% HP, +{encounter.EnemyScaling.DamageBonusPercent}% ATK";
         // Beating an awakened boss pays its bounty, not the spoils its sector pays any other fight.
         string reward = encounter.BossFight is { AwakenedBy: { } pact } ? BossAwakeningText.AwakenedReward(pact) : modInfo.RewardBonus;

@@ -27,7 +27,7 @@ public sealed record SectorModifierInfo(
     private static (string Title, string ShortTag) Names(SectorModifier modifier) => modifier switch
     {
         SectorModifier.None => ("STANDARD SECTOR", string.Empty),
-        SectorModifier.Overclocked => ("APEX OVERCLOCKED", "APEX"),
+        SectorModifier.Overclocked => ("OVERCLOCKED SECTOR", "OVR"),
         SectorModifier.IonStorm => ("ION STORM", "ION"),
         SectorModifier.ReinforcedPerimeter => ("FORTIFIED SECTOR", "SHIELD"),
         SectorModifier.FluxSurge => ("FLUX SURGE", "SURGE"),

@@ -37,7 +37,7 @@ public sealed class SectorPreviewMapperTests
         SectorPreview preview = Preview(Fighting(encounter, Threat(waves: 3)));
 
         Assert.Equal($"{encounter.Name} • 3 Waves", preview.Headline);
-        Assert.Equal($"{encounter.Spawns.Count} Hostiles • Threat +0% HP / +0% ATK.", preview.Detail);
+        Assert.Equal($"{encounter.Spawns.Count} Hostiles • Danger +0% HP / +0% ATK.", preview.Detail);
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public sealed class SectorPreviewMapperTests
         SectorPreview preview = SectorPreviewMapper.Battle(Threat(), encounter);
 
         Assert.Equal("Lone Drone • 1 Wave", preview.Headline);
-        Assert.Equal("1 Hostile • Threat +0% HP / +0% ATK.", preview.Detail);
+        Assert.Equal("1 Hostile • Danger +0% HP / +0% ATK.", preview.Detail);
     }
 
     [Fact]
@@ -79,11 +79,11 @@ public sealed class SectorPreviewMapperTests
     }
 
     [Theory]
-    [InlineData(1.25, 0.9, "Threat +25% HP / -10% ATK.")]
-    [InlineData(0.8, 1.2, "Threat -20% HP / +20% ATK.")]
-    [InlineData(1.0, 1.0, "Threat +0% HP / +0% ATK.")]
-    [InlineData(1.004, 0.996, "Threat +0% HP / +0% ATK.")]
-    public void TheThreatIsTheSectorsScalingOfTheEnemiesAsSignedPercentages(double hp, double attack, string expected)
+    [InlineData(1.25, 0.9, "Danger +25% HP / -10% ATK.")]
+    [InlineData(0.8, 1.2, "Danger -20% HP / +20% ATK.")]
+    [InlineData(1.0, 1.0, "Danger +0% HP / +0% ATK.")]
+    [InlineData(1.004, 0.996, "Danger +0% HP / +0% ATK.")]
+    public void TheDangerIsTheSectorsScalingOfTheEnemiesAsSignedPercentages(double hp, double attack, string expected)
     {
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
 
@@ -93,14 +93,14 @@ public sealed class SectorPreviewMapperTests
     }
 
     [Fact]
-    public void ASectorModifierAddsItsRuleAndRewardToTheThreat()
+    public void ASectorModifierAddsItsRuleAndRewardToTheDanger()
     {
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
         SectorModifierInfo info = SectorModifierInfo.For(SectorModifierRules.For(SectorModifier.IonStorm));
 
         SectorPreview preview = Preview(Fighting(encounter, Threat(SectorModifier.IonStorm)));
 
-        Assert.EndsWith($"Threat +0% HP / +0% ATK — {info.Title}: {info.CombatRule} Reward: {info.RewardBonus}", preview.Detail);
+        Assert.EndsWith($"Danger +0% HP / +0% ATK — {info.Title}: {info.CombatRule} Reward: {info.RewardBonus}", preview.Detail);
     }
 
     [Fact]
@@ -177,7 +177,7 @@ public sealed class SectorPreviewMapperTests
         RunSnapshot run = _samples.Run;
 
         Assert.Equal(
-            new SectorPreview("Astral Forge Camp", ForgeCampText.MapPreview(run.Commander.ForgeRest, run.Inventory.Deck)),
+            new SectorPreview("Astral Foundry", ForgeCampText.MapPreview(run.Commander.ForgeRest, run.Inventory.Deck)),
             Preview(Node(1, 0, MapNodeType.ForgeCamp)));
         Assert.Equal("Reliquary Vault", Preview(Node(1, 0, MapNodeType.TreasureVault)).Headline);
         Assert.Contains(SalvageCacheText.MapPreviewName(run.Inventory.Deck), Preview(Node(1, 0, MapNodeType.TreasureVault)).Detail);

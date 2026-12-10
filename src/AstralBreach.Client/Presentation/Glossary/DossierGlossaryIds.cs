@@ -21,8 +21,8 @@ internal static class DossierGlossaryIds
     /// <summary>The entry on freezing.</summary>
     public const string Freeze = "freeze";
 
-    /// <summary>The entry on Stars.</summary>
-    public const string Stars = "stars";
+    /// <summary>The entry on Ember.</summary>
+    public const string Ember = "ember";
 
     /// <summary>The entry on fractured cards.</summary>
     public const string Fracture = "fracture";
@@ -32,8 +32,8 @@ internal static class DossierGlossaryIds
     {
         ArmamentSlot.Augment => "augment",
         ArmamentSlot.Weapon => "weapon",
-        ArmamentSlot.Armor => "armor",
-        ArmamentSlot.Aura => "aura",
+        ArmamentSlot.Armor => "plating",
+        ArmamentSlot.Aura => "module",
         _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, "The slot has no glossary entry.")
     };
 

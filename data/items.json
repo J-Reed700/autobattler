@@ -230,7 +230,7 @@
   {
     "id": "item_starlight_cell",
     "name": "Starlight Power Cell",
-    "description": "+15 Max HP, +5 Attack. Generates +1 \u2605 Star each Clash Pulse.",
+    "description": "+15 Max HP, +5 Attack. Generates +1 \u2739 Ember each Clash Pulse.",
     "rarity": "Common",
     "bonusMaxHp": 15,
     "bonusAttack": 5,

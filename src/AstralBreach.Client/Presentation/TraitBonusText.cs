@@ -68,8 +68,8 @@ public static class TraitBonusText
         $"+{Amount(aegis.PulseTeamShield.Tier2)} Team Shield at the start of every Clash Pulse.";
 
     private static string GlossaryFlux(FluxBonuses flux, string t1, string t2) =>
-        $"({t1}) +{PercentOver(flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier1)}% Flux Power, " +
-        $"({t2}) +{PercentOver(flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier2)}% Flux damage across your squad.";
+        $"({t1}) +{PercentOver(flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier1)}% ability Flux damage, " +
+        $"({t2}) +{PercentOver(flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier2)}% ability Flux damage across your squad.";
 
     private static string GlossarySwarm(SwarmBonuses swarm, TraitSynergyFigures figures, string t1, string t2) =>
         $"({t1}) +{Amount(swarm.Attack.Tier1)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier1)} {Plural(figures.SwarmSummonName, swarm.DeathSummonsPerPulse.Tier1)}/pulse, " +
@@ -91,17 +91,17 @@ public static class TraitBonusText
         $"({t2}) +{Percent(reaper.CritChance.Tier2)}% Crit Chance & +{Percent(reaper.CritMultiplier.Tier2)}% Crit Damage to pair lethally with Execute.";
 
     private static string GlossaryForge(ForgeBonuses forge, string t1, string t2) =>
-        $"({t1}) +{Amount(forge.ArmamentShield.Tier1)} Shield on attaching an Armament & +{Amount(forge.PulseGiftAmount.Tier1)} Star per Clash Pulse, " +
-        $"({t2}) +{Amount(forge.ArmamentShield.Tier2)} Forge Shield, +{Amount(forge.PulseGiftAmount.Tier2)} Stars per Pulse & " +
-        $"+{PercentOver(forge.Offense.Tier2)}% ATK/Flux for Tier {Amount(forge.OffenseFromUnitTier)}+ ascended allies.";
+        $"({t1}) +{Amount(forge.ArmamentShield.Tier1)} Shield on attaching an Armament or Tempering & +{Amount(forge.PulseGiftAmount.Tier1)} {EmberText.Unit(forge.PulseGiftAmount.Tier1)} per Clash Pulse, " +
+        $"({t2}) +{Amount(forge.ArmamentShield.Tier2)} Forge Shield, +{Amount(forge.PulseGiftAmount.Tier2)} {EmberText.Unit(forge.PulseGiftAmount.Tier2)} per Clash Pulse & " +
+        $"+{PercentOver(forge.Offense.Tier2)}% ATK/Flux for Tier {Amount(forge.OffenseFromUnitTier)}+ allies.";
 
     private static string GlossaryEclipse(EclipseBonuses eclipse, string t1, string t2) =>
-        $"({t1}) Gain +{Amount(eclipse.ShiftConduit.Tier1)} Conduit on Polarity Shift, ({t2}) Gain +{Amount(eclipse.ShiftConduit.Tier2)} Conduit on Shift " +
+        $"({t1}) Gain +{Amount(eclipse.ShiftConduit.Tier1)} Conduit on Polarity Shift, ({t2}) Gain +{Amount(eclipse.ShiftConduit.Tier2)} Conduit on Polarity Shift " +
         $"plus +{Amount(eclipse.SolarBurn.Tier2)} Solar Plasma Burn or +{Amount(eclipse.UmbralShield.Tier2)} Umbral Shield.";
 
     private static string GlossaryKinetic(KineticBonuses kinetic, string t1, string t2) =>
-        $"({t1}) +{Amount(kinetic.ShiftShield.Tier1)} Shield & +{Amount(kinetic.ShiftAttack.Tier1)} ATK whenever an ally Shifts, " +
-        $"({t2}) +{Amount(kinetic.ShiftShield.Tier2)} Shield & +{Amount(kinetic.ShiftAttack.Tier2)} ATK on Shift plus +{PercentOver(kinetic.CollisionDamage.Tier2)}% Knockback collision damage.";
+        $"({t1}) +{Amount(kinetic.ShiftShield.Tier1)} Shield & +{Amount(kinetic.ShiftAttack.Tier1)} ATK whenever an ally Hex-Shifts, " +
+        $"({t2}) +{Amount(kinetic.ShiftShield.Tier2)} Shield & +{Amount(kinetic.ShiftAttack.Tier2)} ATK on Hex-Shift plus +{PercentOver(kinetic.CollisionDamage.Tier2)}% Knockback collision damage.";
 
     /// <summary>The text for a trait below its first tier: what each tier grants, after the unit count that reaches it.</summary>
     private static string Preview(TraitSynergyFigures figures, string tier1, string tier2) =>
@@ -118,10 +118,10 @@ public static class TraitBonusText
     private static TieredBonus<string> Flux(FluxBonuses flux, TraitSynergyFigures figures) => new(
         Inactive: Preview(
             figures,
-            $"+{PercentOver(flux.ManaRegen.Tier1)}% Mana/+{PercentOver(flux.FluxPower.Tier1)}% Flux",
+            $"+{PercentOver(flux.ManaRegen.Tier1)}% Mana/+{PercentOver(flux.FluxPower.Tier1)}% Flux DMG",
             $"+{PercentOver(flux.ManaRegen.Tier2)}%/+{PercentOver(flux.FluxPower.Tier2)}%"),
-        Tier1: $"+{PercentOver(flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier1)}% Flux Power",
-        Tier2: $"+{PercentOver(flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier2)}% Flux Power");
+        Tier1: $"+{PercentOver(flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier1)}% Flux DMG",
+        Tier2: $"+{PercentOver(flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier2)}% Flux DMG");
 
     private static TieredBonus<string> Swarm(SwarmBonuses swarm, TraitSynergyFigures figures) => new(
         Inactive: Preview(
@@ -175,10 +175,10 @@ public static class TraitBonusText
         ForgePulseGift.Stars => new(
             Inactive: Preview(
                 figures,
-                $"+{Amount(forge.ArmamentShield.Tier1)} Forge Shield/+{Amount(forge.PulseGiftAmount.Tier1)} Star",
-                $"+{Amount(forge.PulseGiftAmount.Tier2)} Stars & {ForgeOffense(forge)}"),
-            Tier1: $"+{Amount(forge.ArmamentShield.Tier1)} Shield on Armament/Forge & +{Amount(forge.PulseGiftAmount.Tier1)} Star/Pulse",
-            Tier2: $"+{Amount(forge.ArmamentShield.Tier2)} Forge Shield, +{Amount(forge.PulseGiftAmount.Tier2)} Stars/Pulse & {ForgeOffense(forge)}"),
+                $"+{Amount(forge.ArmamentShield.Tier1)} Forge Shield/+{Amount(forge.PulseGiftAmount.Tier1)} {EmberText.Unit(forge.PulseGiftAmount.Tier1)}",
+                $"+{Amount(forge.PulseGiftAmount.Tier2)} {EmberText.Unit(forge.PulseGiftAmount.Tier2)} & {ForgeOffense(forge)}"),
+            Tier1: $"+{Amount(forge.ArmamentShield.Tier1)} Shield on Armament/Temper & +{Amount(forge.PulseGiftAmount.Tier1)} {EmberText.Unit(forge.PulseGiftAmount.Tier1)}/Pulse",
+            Tier2: $"+{Amount(forge.ArmamentShield.Tier2)} Forge Shield, +{Amount(forge.PulseGiftAmount.Tier2)} {EmberText.Unit(forge.PulseGiftAmount.Tier2)}/Pulse & {ForgeOffense(forge)}"),
         ForgePulseGift.ForgeUnitShield => new(
             Inactive: Preview(
                 figures,
@@ -203,7 +203,7 @@ public static class TraitBonusText
 
     private static string EclipsePreview(int conduit, int burn, int shield) => (conduit > 0, burn > 0 || shield > 0) switch
     {
-        (true, false) => $"+{Amount(conduit)} Conduit/Shift",
+        (true, false) => $"+{Amount(conduit)} Conduit/Polarity Shift",
         (true, true) => $"+{Amount(conduit)} Conduit & +{Amount(burn)} Burn / +{Amount(shield)} Shield",
         (false, _) => $"+{Amount(burn)} Burn / +{Amount(shield)} Shield",
     };
@@ -211,8 +211,8 @@ public static class TraitBonusText
     private static string EclipseTier(int conduit, int burn, int shield) => (conduit > 0, burn > 0 || shield > 0) switch
     {
         (true, false) => $"+{Amount(conduit)} Conduit on Polarity Shift",
-        (true, true) => $"+{Amount(conduit)} Conduit on Shift & {EclipseTide(burn, shield)}",
-        (false, _) => $"{EclipseTide(burn, shield)} on Shift",
+        (true, true) => $"+{Amount(conduit)} Conduit on Polarity Shift & {EclipseTide(burn, shield)}",
+        (false, _) => $"{EclipseTide(burn, shield)} on Polarity Shift",
     };
 
     private static string EclipseTide(int burn, int shield) => $"+{Amount(burn)} Solar Burn / +{Amount(shield)} Umbral Shield";
@@ -220,9 +220,9 @@ public static class TraitBonusText
     private static TieredBonus<string> Kinetic(KineticBonuses kinetic, TraitSynergyFigures figures) => new(
         Inactive: Preview(
             figures,
-            $"+{Amount(kinetic.ShiftShield.Tier1)} Shield/+{Amount(kinetic.ShiftAttack.Tier1)} ATK on Shift",
+            $"+{Amount(kinetic.ShiftShield.Tier1)} Shield/+{Amount(kinetic.ShiftAttack.Tier1)} ATK on Hex-Shift",
             $"+{Amount(kinetic.ShiftShield.Tier2)}/+{Amount(kinetic.ShiftAttack.Tier2)} & +{PercentOver(kinetic.CollisionDamage.Tier2)}% Collision DMG"),
-        Tier1: $"+{Amount(kinetic.ShiftShield.Tier1)} Shield & +{Amount(kinetic.ShiftAttack.Tier1)} ATK on Shift",
-        Tier2: $"+{Amount(kinetic.ShiftShield.Tier2)} Shield & +{Amount(kinetic.ShiftAttack.Tier2)} ATK on Shift, " +
+        Tier1: $"+{Amount(kinetic.ShiftShield.Tier1)} Shield & +{Amount(kinetic.ShiftAttack.Tier1)} ATK on Hex-Shift",
+        Tier2: $"+{Amount(kinetic.ShiftShield.Tier2)} Shield & +{Amount(kinetic.ShiftAttack.Tier2)} ATK on Hex-Shift, " +
                $"+{PercentOver(kinetic.CollisionDamage.Tier2)}% Collision DMG");
 }

@@ -41,10 +41,10 @@ public sealed class EncounterBadgesTests
     }
 
     [Fact]
-    public void AScaledSectorWithoutAModifierReadsAsAThreat()
+    public void AScaledSectorWithoutAModifierReadsAsDanger()
     {
         Assert.Equal(
-            new EncounterBadge("THREAT +20% HP", BattleTone.TextSecondary, 0.13f, "Sector Hostile Scaling: +20% HP, +10% ATK"),
+            new EncounterBadge("DANGER +20% HP", BattleTone.TextSecondary, 0.13f, "Sector Hostile Scaling: +20% HP, +10% ATK"),
             EncounterBadges.SectorOf(_encounter with { EnemyScaling = new EnemyScalingSnapshot(HpBonusPercent: 20, DamageBonusPercent: 10) }));
     }
 

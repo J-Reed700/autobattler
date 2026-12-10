@@ -70,7 +70,7 @@ internal static class SectorPreviewMapper
 
     private static SectorPreview Room(MapNodeType nodeType, RunSnapshot run) => nodeType switch
     {
-        MapNodeType.ForgeCamp => new("Astral Forge Camp", ForgeCampText.MapPreview(run.Commander.ForgeRest, run.Inventory.Deck)),
+        MapNodeType.ForgeCamp => new("Astral Foundry", ForgeCampText.MapPreview(run.Commander.ForgeRest, run.Inventory.Deck)),
         MapNodeType.VoidMarket => new("Void Market Outpost", "Spend Salvage on Cards, Relics, or Card Purging."),
         MapNodeType.TreasureVault => new(
             "Reliquary Vault",
@@ -87,7 +87,7 @@ internal static class SectorPreviewMapper
     {
         int hpPct = (int)Math.Round((threat.EnemyHpMultiplier - 1.0) * 100.0);
         int atkPct = (int)Math.Round((threat.EnemyDamageMultiplier - 1.0) * 100.0);
-        return $"Threat {(hpPct >= 0 ? "+" : string.Empty)}{hpPct}% HP / {(atkPct >= 0 ? "+" : string.Empty)}{atkPct}% ATK";
+        return $"Danger {(hpPct >= 0 ? "+" : string.Empty)}{hpPct}% HP / {(atkPct >= 0 ? "+" : string.Empty)}{atkPct}% ATK";
     }
 
     private static string ModifierSuffix(SectorModifierRule sector, string reward)

@@ -3,17 +3,17 @@ using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.CardFace;
 
-/// <summary>The card's footer row: the cue saying what playing it does, and the Stars it grants when it grants any.</summary>
+/// <summary>The card's footer row: the cue saying what playing it does, and the Ember it grants when it grants any.</summary>
 internal sealed class CardFooterRow
 {
     private readonly Label _footerLabel;
     private readonly PanelContainer _starsGrantedBadge;
     private readonly Label _starsGrantedLabel;
 
-    /// <summary>Builds the row at the end of <paramref name="parent"/>, with the Stars granted tag hidden.</summary>
+    /// <summary>Builds the row at the end of <paramref name="parent"/>, with the Ember granted tag hidden.</summary>
     public CardFooterRow(Container parent)
     {
-        // Subtle mono footer cue + optional compact +★N Stars Granted tag
+        // Subtle mono footer cue + optional compact +✹N Ember Granted tag
         var footerRow = new HBoxContainer
         {
             MouseFilter = Control.MouseFilterEnum.Ignore

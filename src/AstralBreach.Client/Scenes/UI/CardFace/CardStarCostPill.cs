@@ -3,7 +3,7 @@ using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.CardFace;
 
-/// <summary>The golden ★N pill of a card that costs Stars, on the hand card and in the unit inspector alike.</summary>
+/// <summary>The golden ✹N pill of a card that costs Ember, on the hand card and in the unit inspector alike.</summary>
 internal static class CardStarCostPill
 {
     /// <summary>Styles <paramref name="pill"/> and its <paramref name="label"/> to show <paramref name="starCost"/>.</summary>
