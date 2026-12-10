@@ -3,7 +3,6 @@ using System.Collections.Immutable;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Bot;
@@ -22,8 +21,7 @@ internal sealed class UnitPlacement(IContentCatalog catalog, DeployHexChoice dep
     public const int FrontlinerRangeLimit = 3;
 
     private readonly FrozenSet<UnitDefId> _forgedConstructs = catalog.Cards.Values
-        .SelectMany(c => c.Play.OrderEffectParts().OfType<ForgeConstructStep>())
-        .Select(s => s.Construct)
+        .SelectMany(static c => c.Play.ForgedConstructs())
         .ToFrozenSet();
 
     /// <exception cref="InvalidOperationException">The card deploys no unit.</exception>

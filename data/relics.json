@@ -314,16 +314,16 @@
   {
     "id": "molten_tongs",
     "name": "Molten Tongs",
-    "description": "Each Clash Pulse, Temper your Sovereign Colossus (+4 Attack, +12 Max HP, +12 Shield).",
+    "description": "Each Clash Pulse, Temper your Sovereign Colossus (+3 Attack, +8 Max HP, +10 Shield).",
     "triggerId": "relic_molten_tongs",
-    "rarity": "Common",
+    "rarity": "Rare",
     "factionTag": "forge"
   },
   {
     "id": "astral_forge_cell",
     "name": "Ember Crucible Cell",
     "description": "Start every battle with +2 \u2739 Embers and +10 Commander Shield.",
-    "rarity": "Rare",
+    "rarity": "Common",
     "factionTag": "forge",
     "modifiers": {
       "startingStars": 2,

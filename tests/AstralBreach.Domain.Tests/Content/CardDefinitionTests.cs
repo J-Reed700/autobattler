@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
@@ -65,6 +66,26 @@ public sealed class CardDefinitionTests
     public void ACardThatCannotAscendCannotBeBuiltPromoted() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new CardInstance(
             new CardInstanceId(1), Order(CardRarity.Common), upgradeLevel: 0, enchantment: null, equippedItems: [], PromotionTiers.Veteran));
+
+    [Fact]
+    public void ForgedConstructsFindsTopLevelAndNestedConstructStepsAndReturnsEmptyForOtherCards()
+    {
+        var primary = new UnitDefId("construct_primary");
+        var secondary = new UnitDefId("construct_secondary");
+        var topLevel = new CardPlay(
+            CardType.Order,
+            CardTargetRule.None,
+            OrderEffects: [new ForgeConstructStep(primary, 1, 2, 3)]);
+        var nested = new CardPlay(
+            CardType.Order,
+            CardTargetRule.None,
+            OrderEffects: [new PolarityStep(new ForgeConstructStep(primary, 1, 2, 3), new ForgeConstructStep(secondary, 1, 2, 3))]);
+
+        Assert.Equal([primary], topLevel.ForgedConstructs());
+        Assert.Equal([primary, secondary], nested.ForgedConstructs());
+        Assert.Empty(Order(CardRarity.Common).Play.ForgedConstructs());
+        Assert.Empty(Deploying(Trooper.Id, CardRarity.Common).Play.ForgedConstructs());
+    }
 
     private static CardDefinition Order(CardRarity rarity) => new(
         new CardDefId("card_order"),

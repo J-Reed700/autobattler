@@ -81,7 +81,7 @@
     "description": "Commands Astral Forge artificers, persistent Ember economies, armaments, and a relentlessly Tempered Sovereign Colossus construct.",
     "startingRelicId": "starlight_anvil",
     "starterDeckCardIds": [
-      "card_forge_colossus_construct",
+      "card_forge_sunblade_duelist",
       "card_forge_anvil_smith",
       "card_forge_anvil_smith",
       "card_forge_ember_drone",

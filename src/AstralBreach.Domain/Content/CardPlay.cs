@@ -25,6 +25,10 @@ public sealed record CardPlay(
     /// <summary>Every part of the card's order effects, nested parts included, depth first; none without them.</summary>
     public IEnumerable<EffectPart> OrderEffectParts() => (OrderEffects ?? []).SelectMany(step => step.Flatten());
 
+    /// <summary>The construct units the card's order effects can forge or summon, in order of appearance; none for other cards.</summary>
+    public IEnumerable<UnitDefId> ForgedConstructs() =>
+        OrderEffectParts().OfType<ForgeConstructStep>().Select(static step => step.Construct);
+
     /// <summary>What the battle reads of the card to judge where it may be played.</summary>
     public CardTargeting Targeting() => new(
         CardType,

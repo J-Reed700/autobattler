@@ -84,8 +84,12 @@ public sealed class EnemyVarietyFloorTests
     public void EveryEnemyOnlyUnitAppearsInAnEncounterOrIsSummoned()
     {
         JsonContentCatalog catalog = ShippedContent.Catalog;
-        HashSet<UnitDefId> playable = [.. catalog.Cards.Values.Select(card => card.Play.DeployUnitDefId).OfType<UnitDefId>(),
-            .. catalog.Commanders.Values.Select(commander => commander.UnitDefId)];
+        HashSet<UnitDefId> playable =
+        [
+            .. catalog.Cards.Values.Select(card => card.Play.DeployUnitDefId).OfType<UnitDefId>(),
+            .. catalog.Cards.Values.SelectMany(static card => card.Play.ForgedConstructs()),
+            .. catalog.Commanders.Values.Select(commander => commander.UnitDefId)
+        ];
         HashSet<UnitDefId> reached =
         [
             .. catalog.Encounters.Values.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId),

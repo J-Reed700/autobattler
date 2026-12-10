@@ -46,6 +46,14 @@ internal static class ArenaUnits
             Add(catalog, adherent, UnitClass.Champion, MovementArchetype.Vanguard, new UnitStats(50, new UnitOffense(7, 6, 1.0, 0.0, 1.5), 1, new UnitMana(0, 0.0), 0.0, 1, 10), Enum.GetValues<UnitTrait>());
         }
 
+        // Pin the arena construct's base stats (preserving its real ability kit) so tuning forge_colossus_construct in
+        // data/units.json does not re-hash unrelated effects across the Contest, Vigil, and Brink layouts.
+        UnitDefinition realConstruct = catalog.GetUnit(Construct);
+        catalog.PutUnderKey(Construct, realConstruct with
+        {
+            BaseStats = new UnitStats(114, new UnitOffense(10, 12, 0.78, 0.05, 1.5), 4, new UnitMana(85, 5.0), 0.0, 1, 20)
+        });
+
         catalog.Put(new EncounterDefinition(EncounterId, "Effect arena", [], BattlefieldLayout.Standard7x6));
     }
 

@@ -21,7 +21,7 @@ internal sealed class ChampionPromotion(UnitBaseStats baseStats) : IOrderTactic
         play.View.Allies
             .Where(u => u.Profile.UnitClass != UnitClass.Banner)
             .OrderByDescending(Rank)
-            .ThenByDescending(u => u.Profile.UnitClass == UnitClass.Commander ? 0 : baseStats.CardEnergyCost(u.Profile.DefId))
+            .ThenByDescending(u => u.Profile.UnitClass == UnitClass.Commander ? 0 : baseStats.PromotionEnergyCost(u.Profile.DefId))
             .ThenByDescending(u => u.Stats.MaxHp + (u.Stats.Attack * AttackWeight))
             .ThenBy(u => u.Id.Value)
             .FirstOrDefault() is { } target
