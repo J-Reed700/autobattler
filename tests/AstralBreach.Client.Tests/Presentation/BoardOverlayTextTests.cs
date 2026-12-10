@@ -22,6 +22,8 @@ public sealed class BoardOverlayTextTests
     [InlineData(TargetReason.Threat, true, 12, "★ AGGRO 12")]
     [InlineData(TargetReason.CommanderHunt, false, 12, "HUNT 12")]
     [InlineData(TargetReason.CommanderHunt, true, 12, "★ HUNT 12")]
+    [InlineData(TargetReason.CommanderDefense, false, 12, "DEFEND 12")]
+    [InlineData(TargetReason.CommanderDefense, true, 12, "★ DEFEND 12")]
     public void AnIntentBadgeFormatsEveryTargetReason(
         TargetReason reason,
         bool willCastAbilitySoon,

@@ -152,17 +152,17 @@ public sealed class TacticalAiTests
         var resolver = new TargetingPolicyResolver();
 
         threat.RecordDamage(bulwark, shooter, 10);
-        TargetSelection? pulled = resolver.SelectTarget(new TargetingContext(actor, enemies, threat));
+        TargetSelection? pulled = resolver.SelectTarget(new TargetingContext(actor, enemies, [], threat));
         Assert.Equal(bulwark.Id, pulled?.Target.Unit.Id);
         Assert.Equal(TargetReason.Threat, pulled?.Reason);
         threat.LockTarget(shooter.Id, bulwark.Id);
 
         int belowFlip = (int)Math.Floor(10 * ThreatTuning.BulwarkThreatMultiplier * ThreatTuning.RangedPullMultiplier);
         threat.RecordDamage(carry, shooter, belowFlip);
-        Assert.Equal(bulwark.Id, resolver.SelectTarget(new TargetingContext(actor, enemies, threat))?.Target.Unit.Id);
+        Assert.Equal(bulwark.Id, resolver.SelectTarget(new TargetingContext(actor, enemies, [], threat))?.Target.Unit.Id);
 
         threat.RecordStatus(carry, shooter, 1);
-        Assert.Equal(carry.Id, resolver.SelectTarget(new TargetingContext(actor, enemies, threat))?.Target.Unit.Id);
+        Assert.Equal(carry.Id, resolver.SelectTarget(new TargetingContext(actor, enemies, [], threat))?.Target.Unit.Id);
     }
 
     [Fact]
@@ -187,7 +187,7 @@ public sealed class TacticalAiTests
 
         // Clears MeleePullMultiplier even while below RangedPullMultiplier.
         Assert.True(exactMeleeFlip < 100 * ThreatTuning.RangedPullMultiplier);
-        Assert.Equal(offTank.Id, resolver.SelectTarget(new TargetingContext(actor, enemies, threat))?.Target.Unit.Id);
+        Assert.Equal(offTank.Id, resolver.SelectTarget(new TargetingContext(actor, enemies, [], threat))?.Target.Unit.Id);
     }
 
     [Fact]
@@ -210,17 +210,17 @@ public sealed class TacticalAiTests
             new PositionedUnit(midRange, HexCoord.FromOffset(2, 2)),
             new PositionedUnit(farRange, HexCoord.FromOffset(0, 2))
         ];
-        TargetSelection? picked = resolver.SelectTarget(new TargetingContext(actor, foes, threat));
+        TargetSelection? picked = resolver.SelectTarget(new TargetingContext(actor, foes, [], threat));
         Assert.Equal(midRange.Id, picked?.Target.Unit.Id);
         Assert.Equal(TargetReason.Threat, picked?.Reason);
 
         // Exact threshold pulls; one unit drops it below threshold when decayed slightly.
         var exactThreat = new ThreatTable();
         exactThreat.RecordDamage(midRange, shooter, (int)ThreatTuning.MinThreatToPull);
-        Assert.Equal(TargetReason.Role, resolver.SelectTarget(new TargetingContext(actor, foes, exactThreat))?.Reason);
+        Assert.Equal(TargetReason.Role, resolver.SelectTarget(new TargetingContext(actor, foes, [], exactThreat))?.Reason);
 
         exactThreat.RecordDamage(inRange, shooter, (int)ThreatTuning.MinThreatToPull);
-        Assert.Equal(TargetReason.Threat, resolver.SelectTarget(new TargetingContext(actor, foes, exactThreat))?.Reason);
+        Assert.Equal(TargetReason.Threat, resolver.SelectTarget(new TargetingContext(actor, foes, [], exactThreat))?.Reason);
     }
 
     [Fact]
@@ -245,7 +245,7 @@ public sealed class TacticalAiTests
             new PositionedUnit(equalFarther, HexCoord.FromOffset(4, 2))
         ];
         TargetSelection? selection = new TargetingPolicyResolver().SelectTarget(
-            new TargetingContext(new PositionedUnit(shooter, HexCoord.FromOffset(6, 2)), enemies, threat));
+            new TargetingContext(new PositionedUnit(shooter, HexCoord.FromOffset(6, 2)), enemies, [], threat));
 
         Assert.Equal(equalCloser.Id, selection?.Target.Unit.Id);
         Assert.Equal(TargetReason.Threat, selection?.Reason);
@@ -326,6 +326,7 @@ public sealed class TacticalAiTests
         TargetSelection? hunt = new TargetingPolicyResolver().SelectTarget(new TargetingContext(
             new PositionedUnit(hunter, HexCoord.FromOffset(5, 2)),
             [new PositionedUnit(commander, HexCoord.FromOffset(0, 2)), new PositionedUnit(carriesThreat, HexCoord.FromOffset(4, 2))],
+            [],
             threat));
         Assert.Equal(TargetReason.CommanderHunt, hunt?.Reason);
 
@@ -335,6 +336,7 @@ public sealed class TacticalAiTests
         TargetSelection? holdsFurthest = new TargetingPolicyResolver().SelectTarget(new TargetingContext(
             new PositionedUnit(sniper, HexCoord.FromOffset(5, 2)),
             [new PositionedUnit(commander, HexCoord.FromOffset(0, 2)), new PositionedUnit(carriesThreat, HexCoord.FromOffset(4, 2)), new PositionedUnit(bulwark, HexCoord.FromOffset(1, 2))],
+            [],
             threat));
         Assert.Equal(bulwark.Id, holdsFurthest?.Target.Unit.Id);
         Assert.Equal(TargetReason.Role, holdsFurthest?.Reason);
@@ -344,6 +346,7 @@ public sealed class TacticalAiTests
         TargetSelection? taunted = new TargetingPolicyResolver().SelectTarget(new TargetingContext(
             new PositionedUnit(sniper, HexCoord.FromOffset(2, 2)),
             [new PositionedUnit(carriesThreat, HexCoord.FromOffset(3, 2)), new PositionedUnit(bulwark, HexCoord.FromOffset(1, 2))],
+            [],
             threat));
         Assert.Equal(bulwark.Id, taunted?.Target.Unit.Id);
         Assert.Equal(TargetReason.Taunted, taunted?.Reason);
@@ -380,6 +383,7 @@ public sealed class TacticalAiTests
         TargetSelection? sticky = resolver.SelectTarget(new TargetingContext(
             new PositionedUnit(attacker, HexCoord.FromOffset(2, 2)),
             [new PositionedUnit(lowerId, HexCoord.FromOffset(1, 2)), new PositionedUnit(lockedHigherId, HexCoord.FromOffset(3, 2))],
+            [],
             threat));
         Assert.Equal(lockedHigherId.Id, sticky?.Target.Unit.Id);
     }

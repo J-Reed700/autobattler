@@ -7,5 +7,6 @@ public enum TargetReason
     Taunted = 1,
     Guarded = 2,
     Threat = 3,
-    CommanderHunt = 4
+    CommanderHunt = 4,
+    CommanderDefense = 5
 }

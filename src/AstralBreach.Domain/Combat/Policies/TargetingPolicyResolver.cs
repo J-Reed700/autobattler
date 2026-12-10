@@ -4,8 +4,9 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Combat.Policies;
 
 /// <summary>
-/// Five-layer tactical targeting AI: direct Bulwark Taunt, Commander screening behind surviving allies, dynamic
-/// WoW-style threat with hysteresis, role/lethal utility scoring, and adjacent Bulwark Bodyguard interception.
+/// Tactical targeting AI: direct Bulwark Taunt, Commander screening behind surviving allies, Bulwark leader-defense
+/// peel, dynamic combat threat with hysteresis, role/lethal utility scoring, and adjacent Bulwark Bodyguard
+/// interception.
 /// </summary>
 public sealed class TargetingPolicyResolver : ITargetingPolicy
 {
@@ -29,9 +30,10 @@ public sealed class TargetingPolicyResolver : ITargetingPolicy
         }
 
         IReadOnlyList<PositionedUnit> eligible = CommanderScreening.Filter(context.Actor.Unit, context.Enemies);
-        TargetSelection? picked = ThreatTargetEvaluator.TrySelectByThreat(context, eligible)
+        TargetSelection? picked = BulwarkCommanderDefense.TrySelectTarget(context.Actor, eligible, context.Allies, context.Threat)
+            ?? ThreatTargetEvaluator.TrySelectByThreat(context, eligible)
             ?? PolicyFor(context.Actor.Unit.TargetingPriority)
-                .SelectTarget(new TargetingContext(context.Actor, eligible, context.Threat));
+                .SelectTarget(new TargetingContext(context.Actor, eligible, context.Allies, context.Threat));
 
         return picked.HasValue
             ? BulwarkInterception.GuardIfProtected(context.Actor, picked.Value, context.Enemies)

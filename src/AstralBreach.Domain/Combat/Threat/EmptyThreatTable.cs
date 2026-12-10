@@ -15,7 +15,11 @@ public sealed class EmptyThreatTable : IReadOnlyThreatTable
 
     public UnitId? LockedTargetOf(UnitId actorId) => null;
 
+    public double CommanderThreatOf(Faction commanderFaction, UnitId attackerId) => 0.0;
+
     public IReadOnlyList<(UnitId ActorId, UnitId OpponentId, double Threat)> OrderedEntries() => [];
 
     public IReadOnlyList<(UnitId ActorId, UnitId TargetId)> OrderedLocks() => [];
+
+    public IReadOnlyList<(Faction CommanderFaction, UnitId AttackerId, double Threat)> OrderedCommanderThreats() => [];
 }
