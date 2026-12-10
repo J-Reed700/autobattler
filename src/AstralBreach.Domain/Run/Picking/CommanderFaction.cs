@@ -12,7 +12,7 @@ internal sealed record CommanderFaction(string FactionTag)
     private const int NeutralWeight = 2;
     private const int OtherFactionWeight = 1;
 
-    public bool Fits(string factionTag) => IsOwn(factionTag) || FactionTags.IsNeutral(factionTag);
+    public bool Fits(string factionTag) => FactionTags.FitsCommander(factionTag, FactionTag);
 
     public int OfferWeight(string factionTag) => IsOwn(factionTag)
         ? OwnFactionWeight

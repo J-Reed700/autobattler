@@ -11,4 +11,12 @@ public static class FactionTags
 
     /// <summary>Whether <paramref name="factionTag"/> is the neutral tag, in any letter case.</summary>
     public static bool IsNeutral(string factionTag) => string.Equals(factionTag, Neutral, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether content tagged <paramref name="contentFactionTag"/> fits a commander of
+    /// <paramref name="commanderFactionTag"/>: matching faction (in any letter case) or neutral.
+    /// </summary>
+    public static bool FitsCommander(string contentFactionTag, string commanderFactionTag) =>
+        string.Equals(contentFactionTag, commanderFactionTag, StringComparison.OrdinalIgnoreCase)
+        || IsNeutral(contentFactionTag);
 }

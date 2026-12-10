@@ -81,6 +81,41 @@ internal sealed class RunPlayabilityChecks
         }
     }
 
+    /// <summary>
+    /// Every card in a commander's starter deck belongs to that commander's faction or is neutral, and every starter
+    /// Unit, Banner or Augment card carries <see cref="CardRarity.Starter"/> so starter chassis never dilute reward
+    /// or shop pools. A missing card or a field the load already rejected is reported once there.
+    /// </summary>
+    public void StarterDeckMatchesFactionAndRarity(CommanderDefinition commander, string at)
+    {
+        bool checkFaction = !_log.LoaderReportedAt($"{at}.FactionTag");
+        for (int i = 0; i < commander.StartingKit.DeckCardIds.Count; i++)
+        {
+            CardDefId cardId = commander.StartingKit.DeckCardIds[i];
+            if (!_catalog.Cards.TryGetValue(cardId, out CardDefinition? card))
+            {
+                continue;
+            }
+
+            string cardOwner = _log.Owner(nameof(IContentCatalog.Cards), cardId.Value);
+            string slotAt = $"{at}.StarterDeckCardIds[{i}]";
+            if (checkFaction
+                && !_log.LoaderReportedAt($"{cardOwner}.FactionTag")
+                && !FactionTags.FitsCommander(card.FactionTag, commander.FactionTag))
+            {
+                _log.Report(ContentProblemKind.StarterDeckFactionMismatch, slotAt, $"{cardId.Value} ({card.FactionTag})");
+            }
+
+            if (card.Play.CardType is CardType.Unit or CardType.Banner or CardType.Augment
+                && !card.IsStarter
+                && !_log.LoaderReportedAt($"{cardOwner}.Rarity")
+                && !_log.LoaderReportedAt($"{cardOwner}.CardType"))
+            {
+                _log.Report(ContentProblemKind.StarterDeckCardNotStarter, slotAt, $"{cardId.Value} ({card.Rarity})");
+            }
+        }
+    }
+
     /// <summary>The card pool stocks every shelf of the Void Market for the faction of each commander.</summary>
     public void ShopShelvesFilled()
     {

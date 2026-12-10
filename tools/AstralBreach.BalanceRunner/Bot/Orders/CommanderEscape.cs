@@ -22,7 +22,7 @@ internal sealed class CommanderEscape : IOrderTactic
         HexCoord? escape = view.Grid.Hexes
             .Where(h => !view.IsOccupied(h) && view.Grid.IsInStartingZone(Faction.Player, h))
             .OrderByDescending(h => view.Enemies.Min(e => h.DistanceTo(e.Position)))
-            .ThenBy(h => h.ToOffset().Col)
+            .ThenBy(h => Faction.Player.ForwardColumn(h))
             .Select(static h => (HexCoord?)h)
             .FirstOrDefault();
 

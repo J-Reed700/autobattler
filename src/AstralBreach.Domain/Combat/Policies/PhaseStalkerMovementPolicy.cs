@@ -66,7 +66,7 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
             .Where(h => !grid.IsOccupied(h))
             .OrderByDescending(h => IsOutsideBulwarkTaunt(h, bulwarks) ? 1 : 0)
             .ThenByDescending(h => MinBulwarkDistance(h, bulwarks))
-            .ThenByDescending(h => actor.Unit.Faction == Faction.Player ? h.ToOffset().Col : -h.ToOffset().Col)
+            .ThenByDescending(h => actor.Unit.Faction.ForwardColumn(h))
             .ThenBy(h => h)
             .Cast<HexCoord?>()
             .FirstOrDefault();

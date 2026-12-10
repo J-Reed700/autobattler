@@ -186,6 +186,93 @@ public sealed class RunPlayabilityChecksTests
             Problems(catalog, ContentProblemKind.ThinShopShelf));
     }
 
+    [Fact]
+    public void AStarterDeckCardOfAnotherFactionIsReportedAtItsSlot()
+    {
+        SyntheticContentCatalog catalog = Real();
+        CommanderDefinition commander = catalog.Commanders.Values.First();
+        CardDefinition foreign = catalog.Cards.Values.First(c => !FactionTags.FitsCommander(c.FactionTag, commander.FactionTag));
+        int slot = commander.StartingKit.DeckCardIds.Count;
+        catalog.Put(commander with
+        {
+            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds, foreign.Id] }
+        });
+
+        Assert.Equal(
+            [new ContentProblem(
+                ContentProblemKind.StarterDeckFactionMismatch,
+                $"{CommandersSection}[{commander.Id.Value}].StarterDeckCardIds[{slot}]",
+                $"{foreign.Id.Value} ({foreign.FactionTag})")],
+            Problems(catalog, ContentProblemKind.StarterDeckFactionMismatch));
+    }
+
+    [Fact]
+    public void ShippedStarterDecksMatchTheirCommandersFactionOrNeutralAndCarryStarterChassis()
+    {
+        SyntheticContentCatalog catalog = Real();
+        CommanderDefinition commander = catalog.Commanders.Values.First();
+        CardDefinition neutralOrder = catalog.Cards.Values.First(c => FactionTags.IsNeutral(c.FactionTag) && c.Play.CardType == CardType.Order && !c.IsStarter);
+        CardDefinition upper = catalog.Cards.Values.First(c => c.IsStarter && string.Equals(c.FactionTag, commander.FactionTag, StringComparison.OrdinalIgnoreCase))
+            with { Id = new CardDefId("zz_upper_faction_starter"), FactionTag = commander.FactionTag.ToUpperInvariant() };
+        catalog.Put(upper);
+        catalog.Put(commander with
+        {
+            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds, neutralOrder.Id, upper.Id] }
+        });
+
+        Assert.Empty(Problems(catalog, ContentProblemKind.StarterDeckFactionMismatch, ContentProblemKind.StarterDeckCardNotStarter));
+    }
+
+    [Theory]
+    [InlineData(CardType.Unit)]
+    [InlineData(CardType.Banner)]
+    [InlineData(CardType.Augment)]
+    public void ANonStarterUnitBannerOrAugmentInAStarterDeckIsReportedAtItsSlot(CardType cardType)
+    {
+        SyntheticContentCatalog catalog = Real();
+        CommanderDefinition commander = catalog.Commanders.Values.First();
+        CardDefinition nonStarter = catalog.Cards.Values.First(c =>
+            c.Play.CardType == cardType
+            && !c.IsStarter
+            && FactionTags.FitsCommander(c.FactionTag, commander.FactionTag));
+        int slot = commander.StartingKit.DeckCardIds.Count;
+        catalog.Put(commander with
+        {
+            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds, nonStarter.Id] }
+        });
+
+        Assert.Equal(
+            [new ContentProblem(
+                ContentProblemKind.StarterDeckCardNotStarter,
+                $"{CommandersSection}[{commander.Id.Value}].StarterDeckCardIds[{slot}]",
+                $"{nonStarter.Id.Value} ({nonStarter.Rarity})")],
+            Problems(catalog, ContentProblemKind.StarterDeckCardNotStarter));
+    }
+
+    [Fact]
+    public void AMissingStarterDeckCardIsNotAlsoReportedAsAFactionOrRarityProblem()
+    {
+        SyntheticContentCatalog catalog = Real();
+        CommanderDefinition commander = catalog.Commanders.Values.First();
+        var missing = new CardDefId("zz_missing_starter_card");
+        int slot = commander.StartingKit.DeckCardIds.Count;
+        catalog.Put(commander with
+        {
+            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds, missing] }
+        });
+
+        Assert.Equal(
+            [new ContentProblem(
+                ContentProblemKind.DanglingReference,
+                $"{CommandersSection}[{commander.Id.Value}].StarterDeckCardIds[{slot}]",
+                missing.Value)],
+            Problems(
+                catalog,
+                ContentProblemKind.DanglingReference,
+                ContentProblemKind.StarterDeckFactionMismatch,
+                ContentProblemKind.StarterDeckCardNotStarter));
+    }
+
     // The real catalog with its non-starter cards replaced by the given number of units, orders and banners of each
     // faction a commander is of, so every shelf's count is the test's to set.
     private static SyntheticContentCatalog Stocked(
