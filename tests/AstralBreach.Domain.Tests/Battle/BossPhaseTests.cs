@@ -81,6 +81,7 @@ public sealed class BossPhaseTests
         }
 
         Assert.True(boss.HasPerformedOpeningBlink);
+        Assert.True(boss.IsRecoveringFromBlink);
         HexCoord bossPos = battle.Grid.GetUnitPosition(boss.Id)!.Value;
         HexCoord tankPos = battle.Grid.GetUnitPosition(tank.Id)!.Value;
         Assert.Equal(1, bossPos.DistanceTo(tankPos));

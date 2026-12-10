@@ -12,6 +12,9 @@ namespace AstralBreach.Domain.Combat.Policies;
 /// </summary>
 public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMovementPolicy
 {
+    /// <summary>How long a Phase-Stalker stabilizes after its opening blink before moving, attacking, or casting.</summary>
+    public static readonly int BlinkRecoveryTicks = BattleTempo.Ticks(1.5);
+
     public MovementDecision DecideMove(MovementSituation situation)
     {
         PositionedUnit actor = situation.Actor;
