@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Combat.Policies;
@@ -16,7 +17,8 @@ public sealed record MovementSituation(
     PositionedUnit Target,
     IReadOnlyList<PositionedUnit> Enemies,
     IReadOnlyList<PositionedUnit> Allies,
-    IHexGridReadOnly Grid)
+    IHexGridReadOnly Grid,
+    IReadOnlyThreatTable Threat)
 {
     public PositionedUnit Actor { get; } = Actor;
 
@@ -31,4 +33,6 @@ public sealed record MovementSituation(
         : [.. Allies ?? throw new ArgumentNullException(nameof(Allies))];
 
     public IHexGridReadOnly Grid { get; } = Grid ?? throw new ArgumentNullException(nameof(Grid));
+
+    public IReadOnlyThreatTable Threat { get; } = Threat ?? throw new ArgumentNullException(nameof(Threat));
 }

@@ -14,6 +14,7 @@ public sealed class EnemyIntentLayerTests
     [InlineData(TargetReason.Guarded, true, 12, "★ GUARD 12")]
     [InlineData(TargetReason.Threat, true, 12, "★ AGGRO 12")]
     [InlineData(TargetReason.CommanderHunt, true, 12, "★ HUNT 12")]
+    [InlineData(TargetReason.CommanderDefense, true, 12, "★ DEFEND 12")]
     public void BadgeTextPreservesImminentAbilityStarAcrossEveryTargetReason(
         TargetReason reason,
         bool willCastSoon,

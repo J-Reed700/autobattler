@@ -71,7 +71,8 @@ public sealed class TacticalMovementAndAbilityTests
             new PositionedUnit(cmd, cmdPos),
             [new PositionedUnit(cmd, cmdPos), new PositionedUnit(frontBulwark, frontBulPos)],
             [],
-            grid));
+            grid,
+            EmptyThreatTable.Instance));
 
         Assert.Equal(MovementActionType.Blink, blink.Action);
         Assert.True(blink.Destination!.Value.DistanceTo(frontBulPos) > ThreatTuning.BulwarkTauntRadius);
@@ -111,7 +112,8 @@ public sealed class TacticalMovementAndAbilityTests
             new PositionedUnit(woundedAlly, allyPos),
             [new PositionedUnit(cmd, HexCoord.FromOffset(0, 2)), new PositionedUnit(woundedAlly, allyPos), new PositionedUnit(distantBulwark, bulPos)],
             [],
-            grid));
+            grid,
+            EmptyThreatTable.Instance));
 
         Assert.Equal(MovementActionType.Blink, blink.Action);
         Assert.Equal(1, allyPos.DistanceTo(blink.Destination!.Value));
@@ -137,7 +139,8 @@ public sealed class TacticalMovementAndAbilityTests
             new PositionedUnit(threatB, HexCoord.FromOffset(3, 2)),
             [new PositionedUnit(threatA, HexCoord.FromOffset(1, 1)), new PositionedUnit(threatB, HexCoord.FromOffset(3, 2))],
             [],
-            grid));
+            grid,
+            EmptyThreatTable.Instance));
 
         Assert.Equal(MovementActionType.Retreat, retreat.Action);
         Assert.True(retreat.Destination!.Value.DistanceTo(HexCoord.FromOffset(1, 1)) > 1);
@@ -169,7 +172,8 @@ public sealed class TacticalMovementAndAbilityTests
             new PositionedUnit(assassin, foePos),
             [new PositionedUnit(assassin, foePos)],
             [new PositionedUnit(cmd, cmdPos)],
-            grid));
+            grid,
+            EmptyThreatTable.Instance));
         Assert.Equal(MovementActionType.Step, intercept.Action);
         Assert.True(intercept.Destination!.Value.DistanceTo(cmdPos) < farBulPos.DistanceTo(cmdPos));
     }
@@ -198,7 +202,8 @@ public sealed class TacticalMovementAndAbilityTests
             new PositionedUnit(assassin, foePos),
             [new PositionedUnit(assassin, foePos)],
             [new PositionedUnit(cmd, cmdPos)],
-            grid));
+            grid,
+            EmptyThreatTable.Instance));
         Assert.Equal(MovementActionType.Step, engage.Action);
         Assert.Equal(1, engage.Destination!.Value.DistanceTo(foePos));
     }

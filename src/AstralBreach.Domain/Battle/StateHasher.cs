@@ -95,6 +95,13 @@ public static class StateHasher
             Mix(ref hash, (ulong)opponentId.Value);
             Mix(ref hash, (ulong)Math.Round(value * 100.0));
         }
+
+        foreach ((Faction commanderFaction, UnitId attackerId, double value) in battle.Threat.OrderedCommanderThreats())
+        {
+            Mix(ref hash, (ulong)commanderFaction);
+            Mix(ref hash, (ulong)attackerId.Value);
+            Mix(ref hash, (ulong)Math.Round(value * 100.0));
+        }
     }
 
     private static void Mix(ref ulong hash, ulong value)

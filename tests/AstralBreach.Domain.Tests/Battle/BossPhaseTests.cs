@@ -267,7 +267,7 @@ public sealed class BossPhaseTests
             .Select(u => new PositionedUnit(u, battle.Grid.GetUnitPosition(u.Id)!.Value))
             .ToList();
         TargetSelection? selection = resolver.SelectTarget(
-            new TargetingContext(new PositionedUnit(boss, battle.Grid.GetUnitPosition(boss.Id)!.Value), foes, battle.Threat));
+            new TargetingContext(new PositionedUnit(boss, battle.Grid.GetUnitPosition(boss.Id)!.Value), foes, [], battle.Threat));
 
         Assert.Equal(TargetReason.Taunted, selection?.Reason);
         Assert.Equal(bulwark.Id, selection?.Target.Unit.Id);

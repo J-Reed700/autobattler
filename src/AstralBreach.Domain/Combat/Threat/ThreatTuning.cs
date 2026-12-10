@@ -56,6 +56,9 @@ public static class ThreatTuning
     /// <summary>Per-tick retention factor applied to accumulated threat.</summary>
     public const double ThreatRetentionPerTick = 0.992;
 
+    /// <summary>Faster per-tick retention for recent Commander attackers so Bulwark peel stays responsive to active threats.</summary>
+    public const double CommanderThreatRetentionPerTick = 0.965;
+
     /// <summary>Decayed threat entries below this floor are pruned.</summary>
     public const double PruneThreshold = 0.5;
 

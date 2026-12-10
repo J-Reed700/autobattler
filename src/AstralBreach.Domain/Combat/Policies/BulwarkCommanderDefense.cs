@@ -1,0 +1,75 @@
+using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Combat.Threat;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Combat.Policies;
+
+/// <summary>
+/// Owns when a Bulwark peels to defend its allied leader (Commander or Boss) from recent attackers: close attackers
+/// (within <see cref="BulwarkMovementPolicy.VipThreatRadius"/> of the leader) always pull the Bulwark off its current
+/// fight, while distant attackers pull the Bulwark only when it is not already engaged.
+/// </summary>
+internal static class BulwarkCommanderDefense
+{
+    public static bool IsEngaged(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies) =>
+        enemies.Any(e => actor.DistanceTo(e) <= actor.Unit.Stats.Range);
+
+    public static bool IsCloseAttacker(
+        PositionedUnit leader,
+        PositionedUnit candidate,
+        IReadOnlyThreatTable threat) =>
+        threat.CommanderThreatOf(leader.Unit.Faction, candidate.Unit.Id) > 0.0 &&
+        leader.DistanceTo(candidate) <= BulwarkMovementPolicy.VipThreatRadius;
+
+    public static TargetSelection? TrySelectTarget(
+        PositionedUnit actor,
+        IReadOnlyList<PositionedUnit> enemies,
+        IReadOnlyList<PositionedUnit> allies,
+        IReadOnlyThreatTable threat)
+    {
+        if (actor.Unit.MovementArchetype != MovementArchetype.Bulwark ||
+            FindLeader(allies) is not { } leader)
+        {
+            return null;
+        }
+
+        IEnumerable<PositionedUnit> close = enemies.Where(e => IsCloseAttacker(leader, e, threat));
+        if (PickTopAttacker(close, actor, leader, threat) is { } closeAttacker)
+        {
+            return new TargetSelection(closeAttacker, TargetReason.CommanderDefense);
+        }
+
+        if (IsEngaged(actor, enemies))
+        {
+            return null;
+        }
+
+        return PickTopAttacker(enemies, actor, leader, threat) is { } distantAttacker
+            ? new TargetSelection(distantAttacker, TargetReason.CommanderDefense)
+            : null;
+    }
+
+    public static PositionedUnit? FindCloseDefendedCommander(
+        PositionedUnit target,
+        IReadOnlyList<PositionedUnit> allies,
+        IReadOnlyThreatTable threat) =>
+        FindLeader(allies) is { } leader && IsCloseAttacker(leader, target, threat)
+            ? leader
+            : null;
+
+    private static PositionedUnit? FindLeader(IReadOnlyList<PositionedUnit> allies) =>
+        allies.Where(a => a.Unit.IsLeader).Cast<PositionedUnit?>().SingleOrDefault();
+
+    private static PositionedUnit? PickTopAttacker(
+        IEnumerable<PositionedUnit> candidates,
+        PositionedUnit actor,
+        PositionedUnit leader,
+        IReadOnlyThreatTable threat)
+    {
+        Faction faction = leader.Unit.Faction;
+        return ThreatRanking.SelectTop(
+            candidates,
+            candidate => threat.CommanderThreatOf(faction, candidate.Unit.Id),
+            candidate => (leader.DistanceTo(candidate), actor.DistanceTo(candidate), candidate.Unit.Id))?.Item;
+    }
+}
