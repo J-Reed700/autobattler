@@ -38,6 +38,7 @@ internal static class MapScenarios
             "game content",
             ContentOrder.ById(catalog.Encounters.Values, static encounter => encounter.Id.Value),
             ContentOrder.ById(catalog.AnomalyEvents.Values, static anomalyEvent => anomalyEvent.Id.Value),
+            catalog.Units,
             [.. Enumerable.Range(RunActs.First, RunActs.Total)],
             [.. RunSeeds, .. Seeds(GameContentSeeds), .. RareBranchSeeds]);
 
@@ -69,7 +70,7 @@ internal static class MapScenarios
         string name,
         IReadOnlyList<EncounterDefinition> encounters,
         IReadOnlyList<AnomalyEventDefinition> events) =>
-        new(name, encounters, events, [.. Enumerable.Range(RunActs.First, RunActs.Total)], Seeds(ShapeSeeds));
+        new(name, encounters, events, ImmutableDictionary<UnitDefId, UnitDefinition>.Empty, [.. Enumerable.Range(RunActs.First, RunActs.Total)], Seeds(ShapeSeeds));
 
     private static ImmutableArray<ulong> Seeds(int count) => [.. Enumerable.Range(1, count).Select(static seed => (ulong)seed)];
 

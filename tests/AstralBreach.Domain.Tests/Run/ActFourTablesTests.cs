@@ -84,9 +84,10 @@ public sealed class ActFourTablesTests
         Assert.Throws<ArgumentOutOfRangeException>(() => SectorScalingPolicy.Compute(invalidAct, 0, false, SectorModifier.None, 0));
 
         var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
-        Assert.Throws<ArgumentOutOfRangeException>(() => generator.Generate(invalidAct, 1UL, [], []));
+        Assert.Throws<ArgumentOutOfRangeException>(() => generator.Generate(invalidAct, 1UL, [], [], GeneratorTestContent.EmptyUnits));
     }
 
     private static ActMap GenerateActFourMap(ulong seed) =>
-        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(RunActs.MythicFinal, seed, GeneratorTestContent.ActFourEncounters, []);
+        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(
+            RunActs.MythicFinal, seed, GeneratorTestContent.ActFourEncounters, [], GeneratorTestContent.EmptyUnits);
 }

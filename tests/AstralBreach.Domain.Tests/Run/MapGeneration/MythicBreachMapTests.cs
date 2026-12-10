@@ -25,7 +25,7 @@ public sealed class MythicBreachMapTests
     [Fact]
     public void ActFourGeneratesThreeFloorPrepForkVanguardBossLayoutWithoutSkirmishesOrEvents()
     {
-        ActMap map = _generator.Generate(RunActs.MythicFinal, 12345UL, GeneratorTestContent.ActFourEncounters, []);
+        ActMap map = _generator.Generate(RunActs.MythicFinal, 12345UL, GeneratorTestContent.ActFourEncounters, [], GeneratorTestContent.EmptyUnits);
 
         Assert.Equal(RunActs.MythicFinal, map.ActNumber);
         Assert.Equal(ActMapLayout.MythicTotalFloors, map.TotalFloors);
@@ -56,8 +56,8 @@ public sealed class MythicBreachMapTests
     [Fact]
     public void ActFourGenerationIsDeterministicForSameSeed()
     {
-        ActMap first = _generator.Generate(RunActs.MythicFinal, 0xABCD1234UL, GeneratorTestContent.ActFourEncounters, []);
-        ActMap second = _generator.Generate(RunActs.MythicFinal, 0xABCD1234UL, GeneratorTestContent.ActFourEncounters, []);
+        ActMap first = _generator.Generate(RunActs.MythicFinal, 0xABCD1234UL, GeneratorTestContent.ActFourEncounters, [], GeneratorTestContent.EmptyUnits);
+        ActMap second = _generator.Generate(RunActs.MythicFinal, 0xABCD1234UL, GeneratorTestContent.ActFourEncounters, [], GeneratorTestContent.EmptyUnits);
 
         Assert.Equal(first.Nodes.Count, second.Nodes.Count);
         for (int i = 0; i < first.Nodes.Count; i++)
@@ -79,7 +79,7 @@ public sealed class MythicBreachMapTests
         EncounterDefinition[] incomplete = [.. GeneratorTestContent.ActFourEncounters.Where(e => e.Tier != missing)];
 
         InvalidOperationException failure = Assert.Throws<InvalidOperationException>(
-            () => _generator.Generate(RunActs.MythicFinal, 1UL, incomplete, []));
+            () => _generator.Generate(RunActs.MythicFinal, 1UL, incomplete, [], GeneratorTestContent.EmptyUnits));
 
         Assert.Contains($"Act 4 has no {missing}", failure.Message, StringComparison.Ordinal);
     }
@@ -174,7 +174,8 @@ public sealed class MythicBreachMapTests
             RuleViolations.Of(new FloorRoleConstraintRule(), Replaced(map, boss with { NodeType = MapNodeType.Elite })));
     }
 
-    private ActMap Generated() => _generator.Generate(RunActs.MythicFinal, 77UL, GeneratorTestContent.ActFourEncounters, []);
+    private ActMap Generated() => _generator.Generate(
+        RunActs.MythicFinal, 77UL, GeneratorTestContent.ActFourEncounters, [], GeneratorTestContent.EmptyUnits);
 
     private static MapNode Vanguard(ActMap map) => Assert.Single(map.GetFloorNodes(ActMapLayout.MythicVanguardFloor));
 

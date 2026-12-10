@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
@@ -18,7 +19,8 @@ internal sealed class RunPlayer
 
     /// <summary>The map the game generates for <paramref name="actNumber"/> of the run with <paramref name="seed"/>.</summary>
     public static ActMap MapFor(int actNumber, ulong seed) =>
-        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(actNumber, seed, RestoreContent.Encounters, RestoreContent.Events);
+        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(
+            actNumber, seed, RestoreContent.Encounters, RestoreContent.Events, ImmutableDictionary<UnitDefId, UnitDefinition>.Empty);
 
     /// <summary>Plays on from <paramref name="run"/>, a run started or restored elsewhere.</summary>
     public static RunPlayer Playing(RunAggregate run) => new(run);

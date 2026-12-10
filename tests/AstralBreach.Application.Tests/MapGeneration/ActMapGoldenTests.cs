@@ -40,7 +40,7 @@ public sealed class ActMapGoldenTests
         var lines = new List<string>();
         try
         {
-            ActMap map = generator.Generate(act, seed, scenario.Encounters, scenario.Events);
+            ActMap map = generator.Generate(act, seed, scenario.Encounters, scenario.Events, scenario.Units);
             Assert.Same(map, recorder.Candidates[^1].Map);
         }
         catch (InvalidOperationException failure)

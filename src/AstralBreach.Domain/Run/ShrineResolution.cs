@@ -44,6 +44,11 @@ internal static class ShrineResolution
             return RunChange.Refused(RunOperationError.InsufficientSalvage);
         }
 
+        if (ShrineUpgradeOutcome.IsPureUpgradeBlocked(state.Deck, choice))
+        {
+            return RunChange.Refused(RunOperationError.CardAlreadyUpgraded);
+        }
+
         (RunState stepped, DeterministicRng rng) = state.Step(ShrineSalt);
         RunState resolved = Outcomes.Aggregate(stepped, (current, outcome) => outcome.Apply(current, choice, content, rng));
         return RunChange.To(resolved.Resources.CurrentHp <= 0

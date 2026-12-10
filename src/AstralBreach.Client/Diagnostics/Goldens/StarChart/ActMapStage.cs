@@ -18,7 +18,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.StarChart;
 internal sealed class ActMapStage
 {
     // The seed whose walk beats the first two acts' bosses as the room goldens fight, so the golden reaches act 3.
-    private const ulong Seed = 15;
+    private const ulong Seed = 109;
 
     // The golden's walk rests a hurt commander at a forge instead of upgrading a card; no rule of the game owns the
     // line, which is only high enough that an upgrade is not bought with a commander one hit from death.

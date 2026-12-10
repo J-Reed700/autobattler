@@ -194,13 +194,13 @@
       "Chrono"
     ],
     "baseStats": {
-      "maxHp": 55,
-      "attack": 7,
+      "maxHp": 74,
+      "attack": 9,
       "flux": 18,
       "haste": 0.9,
-      "armor": 1,
-      "maxMana": 65,
-      "manaRegen": 6.0,
+      "armor": 2,
+      "maxMana": 60,
+      "manaRegen": 7.0,
       "critChance": 0.05,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -271,13 +271,13 @@
       "Reaper"
     ],
     "baseStats": {
-      "maxHp": 64,
+      "maxHp": 92,
       "attack": 18,
       "flux": 20,
-      "haste": 0.7,
-      "armor": 1,
-      "maxMana": 75,
-      "manaRegen": 6.0,
+      "haste": 0.8,
+      "armor": 2,
+      "maxMana": 70,
+      "manaRegen": 7.0,
       "critChance": 0.15,
       "critMultiplier": 1.6,
       "leech": 0.0,
@@ -330,12 +330,12 @@
       "Chrono"
     ],
     "baseStats": {
-      "maxHp": 62,
-      "attack": 15,
+      "maxHp": 80,
+      "attack": 14,
       "flux": 12,
       "haste": 1.2,
-      "armor": 1,
-      "maxMana": 70,
+      "armor": 3,
+      "maxMana": 75,
       "manaRegen": 6.0,
       "critChance": 0.25,
       "critMultiplier": 1.6,
@@ -961,13 +961,13 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 54,
-      "attack": 9,
+      "maxHp": 74,
+      "attack": 11,
       "flux": 15,
       "haste": 0.95,
-      "armor": 0,
+      "armor": 2,
       "maxMana": 65,
-      "manaRegen": 5.5,
+      "manaRegen": 7.0,
       "critChance": 0.1,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -1115,13 +1115,13 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 26,
-      "attack": 6,
+      "maxHp": 44,
+      "attack": 8,
       "flux": 10,
       "haste": 1.25,
-      "armor": 0,
-      "maxMana": 65,
-      "manaRegen": 5.5,
+      "armor": 1,
+      "maxMana": 60,
+      "manaRegen": 6.5,
       "critChance": 0.05,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -1291,13 +1291,13 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 58,
-      "attack": 13,
+      "maxHp": 96,
+      "attack": 15,
       "flux": 20,
       "haste": 0.9,
-      "armor": 1,
-      "maxMana": 75,
-      "manaRegen": 6.0,
+      "armor": 3,
+      "maxMana": 70,
+      "manaRegen": 7.5,
       "critChance": 0.1,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -1731,13 +1731,13 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 155,
-      "attack": 14,
+      "maxHp": 184,
+      "attack": 16,
       "flux": 18,
       "haste": 0.85,
       "armor": 6,
-      "maxMana": 80,
-      "manaRegen": 6.0,
+      "maxMana": 75,
+      "manaRegen": 7.5,
       "critChance": 0.1,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -1825,13 +1825,13 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 95,
+      "maxHp": 136,
       "attack": 20,
       "flux": 16,
       "haste": 1.35,
-      "armor": 2,
+      "armor": 4,
       "maxMana": 65,
-      "manaRegen": 7.0,
+      "manaRegen": 7.5,
       "critChance": 0.35,
       "critMultiplier": 1.75,
       "leech": 0.2,
@@ -1899,13 +1899,13 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 126,
-      "attack": 14,
+      "maxHp": 164,
+      "attack": 16,
       "flux": 22,
       "haste": 0.9,
-      "armor": 3,
-      "maxMana": 80,
-      "manaRegen": 7.0,
+      "armor": 5,
+      "maxMana": 75,
+      "manaRegen": 8.0,
       "critChance": 0.1,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -1962,13 +1962,13 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 105,
-      "attack": 13,
+      "maxHp": 140,
+      "attack": 15,
       "flux": 22,
       "haste": 1.0,
-      "armor": 2,
+      "armor": 4,
       "maxMana": 75,
-      "manaRegen": 6.5,
+      "manaRegen": 7.5,
       "critChance": 0.1,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -2075,11 +2075,11 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 72,
-      "attack": 10,
+      "maxHp": 96,
+      "attack": 12,
       "flux": 16,
       "haste": 0.95,
-      "armor": 1,
+      "armor": 2,
       "maxMana": 60,
       "manaRegen": 9.0,
       "critChance": 0.08,
@@ -2599,9 +2599,9 @@
       "flux": 18,
       "haste": 1.0,
       "armor": 3,
-      "maxMana": 70,
-      "manaRegen": 6.0,
-      "critChance": 0.2,
+      "maxMana": 85,
+      "manaRegen": 5.5,
+      "critChance": 0.15,
       "critMultiplier": 1.65,
       "leech": 0.0,
       "range": 3,
@@ -2610,7 +2610,7 @@
     "activeAbility": {
       "id": "ab_vexia_temporal_reap",
       "name": "Temporal Reap",
-      "description": "Strike the lowest-HP enemy for 16 (+50% Flux) Flux damage and 2 Rift Bleed, then execute targets below 30% HP.",
+      "description": "Strike the lowest-HP enemy for 14 (+40% Flux) Flux damage and 2 Rift Bleed, then execute targets below 25% HP.",
       "effects": [
         {
           "kind": "targeted",
@@ -2624,8 +2624,8 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 16,
-                "fluxRatio": 0.5
+                "base": 14,
+                "fluxRatio": 0.4
               }
             }
           ],
@@ -2646,7 +2646,7 @@
           "actions": [
             {
               "kind": "execute",
-              "healthThreshold": 0.3
+              "healthThreshold": 0.25
             }
           ]
         }
@@ -2670,12 +2670,12 @@
       "Chrono"
     ],
     "baseStats": {
-      "maxHp": 50,
-      "attack": 13,
+      "maxHp": 62,
+      "attack": 11,
       "flux": 10,
       "haste": 1.05,
       "armor": 2,
-      "maxMana": 70,
+      "maxMana": 75,
       "manaRegen": 5.5,
       "critChance": 0.25,
       "critMultiplier": 1.7,
@@ -2746,13 +2746,13 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 40,
+      "maxHp": 54,
       "attack": 10,
       "flux": 18,
       "haste": 1.11,
-      "armor": 1,
-      "maxMana": 60,
-      "manaRegen": 4.5,
+      "armor": 2,
+      "maxMana": 75,
+      "manaRegen": 5.5,
       "critChance": 0.1,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -2907,13 +2907,13 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 145,
-      "attack": 13,
+      "maxHp": 176,
+      "attack": 16,
       "flux": 16,
       "haste": 0.75,
       "armor": 7,
-      "maxMana": 80,
-      "manaRegen": 4.0,
+      "maxMana": 75,
+      "manaRegen": 6.5,
       "critChance": 0.05,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -2997,7 +2997,7 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 80,
+      "maxHp": 104,
       "attack": 0,
       "flux": 0,
       "haste": 0.0,
@@ -3693,7 +3693,9 @@
         }
       ]
     },
-    "innateTriggerIds": [],
+    "innateTriggerIds": [
+      "solarius_pulse_forge"
+    ],
     "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
     "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
@@ -4145,7 +4147,7 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 76,
+      "maxHp": 82,
       "attack": 9,
       "flux": 15,
       "haste": 0.85,
@@ -4226,7 +4228,9 @@
         }
       ]
     },
-    "innateTriggerIds": [],
+    "innateTriggerIds": [
+      "selene_pulse_conduit"
+    ],
     "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
     "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
@@ -4333,7 +4337,7 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 120,
+      "maxHp": 132,
       "attack": 9,
       "flux": 16,
       "haste": 0.78,
@@ -4717,13 +4721,13 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 82,
-      "attack": 11,
+      "maxHp": 104,
+      "attack": 13,
       "flux": 12,
       "haste": 0.9,
-      "armor": 3,
-      "maxMana": 90,
-      "manaRegen": 5.5,
+      "armor": 6,
+      "maxMana": 80,
+      "manaRegen": 6.5,
       "critChance": 0.12,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -4733,7 +4737,7 @@
     "activeAbility": {
       "id": "ab_varek_seismic_ram",
       "name": "Seismic Ram",
-      "description": "Dash up to 2 hexes toward the nearest enemy, cleave adjacent foes for 12 Kinetic damage with knockback, and gain 15 Shield.",
+      "description": "Dash up to 2 hexes toward the nearest enemy, cleave adjacent foes for 16 (+45% Flux) Kinetic damage with knockback, and gain 22 (+35% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -4748,8 +4752,8 @@
               "damageType": "Kinetic",
               "damage": {
                 "kind": "fluxScaled",
-                "base": 12,
-                "fluxRatio": 0.0
+                "base": 16,
+                "fluxRatio": 0.45
               },
               "knockbackDistance": 1
             }
@@ -4765,15 +4769,17 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 15,
-                "fluxRatio": 0.0
+                "base": 22,
+                "fluxRatio": 0.35
               }
             }
           ]
         }
       ]
     },
-    "innateTriggerIds": [],
+    "innateTriggerIds": [
+      "varek_pulse_momentum"
+    ],
     "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
     "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
@@ -4789,11 +4795,11 @@
       "Reaper"
     ],
     "baseStats": {
-      "maxHp": 82,
-      "attack": 10,
+      "maxHp": 94,
+      "attack": 12,
       "flux": 10,
       "haste": 0.92,
-      "armor": 2,
+      "armor": 3,
       "maxMana": 75,
       "manaRegen": 6.0,
       "critChance": 0.1,
@@ -4805,7 +4811,7 @@
     "activeAbility": {
       "id": "ab_kinetic_vector_charge",
       "name": "Vector Charge",
-      "description": "Dash up to 2 hexes into combat, cleave adjacent enemies for 9 Kinetic damage with knockback, and gain 9 Shield.",
+      "description": "Dash up to 2 hexes into combat, cleave adjacent enemies for 13 Kinetic damage with knockback, and gain 14 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -4820,7 +4826,7 @@
               "damageType": "Kinetic",
               "damage": {
                 "kind": "fluxScaled",
-                "base": 9,
+                "base": 13,
                 "fluxRatio": 0.0
               },
               "knockbackDistance": 1
@@ -4837,7 +4843,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 9,
+                "base": 14,
                 "fluxRatio": 0.0
               }
             }
@@ -4859,11 +4865,11 @@
       "Chrono"
     ],
     "baseStats": {
-      "maxHp": 74,
-      "attack": 9,
+      "maxHp": 84,
+      "attack": 12,
       "flux": 12,
       "haste": 0.95,
-      "armor": 2,
+      "armor": 3,
       "maxMana": 75,
       "manaRegen": 6.5,
       "critChance": 0.12,
@@ -4875,7 +4881,7 @@
     "activeAbility": {
       "id": "ab_kinetic_grav_harpoon",
       "name": "Grav-Harpoon",
-      "description": "Pull the target enemy 2 hexes closer, deal 10 Kinetic damage, and inflict 1 Overload.",
+      "description": "Pull the target enemy 2 hexes closer, deal 14 Kinetic damage, and inflict 2 Overload.",
       "effects": [
         {
           "kind": "targeted",
@@ -4902,7 +4908,7 @@
               "damageType": "Kinetic",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 10,
+                "base": 14,
                 "fluxRatio": 0.0
               }
             }
@@ -4911,7 +4917,7 @@
             {
               "kind": "statusOnHit",
               "status": "Overload",
-              "stacks": 1
+              "stacks": 2
             }
           ]
         }
@@ -4931,11 +4937,11 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 142,
-      "attack": 12,
+      "maxHp": 156,
+      "attack": 14,
       "flux": 12,
       "haste": 0.78,
-      "armor": 5,
+      "armor": 6,
       "maxMana": 85,
       "manaRegen": 5.0,
       "critChance": 0.05,
@@ -4947,7 +4953,7 @@
     "activeAbility": {
       "id": "ab_kinetic_seismic_shockwave",
       "name": "Seismic Shockwave",
-      "description": "Knock back adjacent enemies for 14 collision damage and 1 Stasis, and fortify self with 22 Shield.",
+      "description": "Knock back adjacent enemies for 18 collision damage and 1 Stasis, and fortify self with 28 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -4974,7 +4980,7 @@
               "distance": 1,
               "collisionDamage": {
                 "kind": "fluxScaled",
-                "base": 14,
+                "base": 18,
                 "fluxRatio": 0.0
               },
               "collisionStatus": {
@@ -4989,7 +4995,7 @@
                 "kind": "half",
                 "of": {
                   "kind": "fluxScaled",
-                  "base": 14,
+                  "base": 18,
                   "fluxRatio": 0.0
                 },
                 "atLeast": 6
@@ -5007,7 +5013,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 22,
+                "base": 28,
                 "fluxRatio": 0.0
               }
             }
@@ -5347,11 +5353,11 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 275,
-      "attack": 14,
+      "maxHp": 335,
+      "attack": 16,
       "flux": 15,
       "haste": 0.72,
-      "armor": 4,
+      "armor": 6,
       "maxMana": 100,
       "manaRegen": 7.5,
       "critChance": 0.08,
@@ -6367,13 +6373,13 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 1,
     "baseStats": {
-      "maxHp": 156,
+      "maxHp": 124,
       "attack": 13,
-      "flux": 24,
+      "flux": 18,
       "haste": 1.02,
       "armor": 4,
-      "maxMana": 85,
-      "manaRegen": 9.0,
+      "maxMana": 95,
+      "manaRegen": 6.5,
       "critChance": 0.16,
       "critMultiplier": 1.65,
       "leech": 0.08,
@@ -6383,7 +6389,7 @@
     "activeAbility": {
       "id": "ab_eclipse_aphelion_judgement",
       "name": "Twin-Moon Apocalypse",
-      "description": "Unleash a Conduit Surge across all enemies for 14 (+75% Flux, +3 per Conduit) Flux damage, ignite 2 Plasma Burn, and shift Polarity.",
+      "description": "Unleash a Conduit Surge across all enemies for 10 (+40% Flux, +2 per Conduit) Flux damage, ignite 2 Plasma Burn, and shift Polarity.",
       "effects": [
         {
           "kind": "targeted",
@@ -6399,10 +6405,10 @@
                 "kind": "plusPerConduit",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 14,
-                  "fluxRatio": 0.75
+                  "base": 10,
+                  "fluxRatio": 0.4
                 },
-                "bonusPerConduit": 3
+                "bonusPerConduit": 2
               }
             }
           ],
@@ -6760,11 +6766,11 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 1,
     "baseStats": {
-      "maxHp": 174,
-      "attack": 17,
+      "maxHp": 152,
+      "attack": 15,
       "flux": 14,
       "haste": 0.98,
-      "armor": 5,
+      "armor": 4,
       "maxMana": 85,
       "manaRegen": 8.0,
       "critChance": 0.16,
@@ -6776,7 +6782,7 @@
     "activeAbility": {
       "id": "ab_kinetic_mach9_crush",
       "name": "Tectonic Pile-Driver",
-      "description": "Dash 3 hexes, cleave for 22 Kinetic, launch adjacent enemies with 20 collision dmg + 2 Stasis, and gain 24 Shield.",
+      "description": "Dash 3 hexes, cleave for 18 Kinetic, launch adjacent enemies with 16 collision dmg + 2 Stasis, and gain 18 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -6791,7 +6797,7 @@
               "damageType": "Kinetic",
               "damage": {
                 "kind": "fluxScaled",
-                "base": 22,
+                "base": 18,
                 "fluxRatio": 0.0
               },
               "knockbackDistance": 1
@@ -6823,7 +6829,7 @@
               "distance": 1,
               "collisionDamage": {
                 "kind": "fluxScaled",
-                "base": 20,
+                "base": 16,
                 "fluxRatio": 0.0
               },
               "collisionStatus": {
@@ -6838,7 +6844,7 @@
                 "kind": "half",
                 "of": {
                   "kind": "fluxScaled",
-                  "base": 20,
+                  "base": 16,
                   "fluxRatio": 0.0
                 },
                 "atLeast": 6
@@ -6856,7 +6862,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 24,
+                "base": 18,
                 "fluxRatio": 0.0
               }
             }
@@ -6946,13 +6952,13 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 96,
-      "attack": 14,
+      "maxHp": 84,
+      "attack": 13,
       "flux": 14,
-      "haste": 1.18,
+      "haste": 1.1,
       "armor": 2,
-      "maxMana": 70,
-      "manaRegen": 9.0,
+      "maxMana": 75,
+      "manaRegen": 7.5,
       "critChance": 0.2,
       "critMultiplier": 1.7,
       "leech": 0.08,
@@ -6962,7 +6968,7 @@
     "activeAbility": {
       "id": "ab_chrono_double_cut",
       "name": "Twin-Tick Cut",
-      "description": "Slice target for 16 (+45% Flux) Kinetic damage + 1 Stasis and grant adjacent allies 12 Mana.",
+      "description": "Slice target for 14 (+40% Flux) Kinetic damage + 1 Stasis and grant adjacent allies 12 Mana.",
       "effects": [
         {
           "kind": "targeted",
@@ -6975,8 +6981,8 @@
               "damageType": "Kinetic",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 16,
-                "fluxRatio": 0.45
+                "base": 14,
+                "fluxRatio": 0.4
               }
             }
           ],
@@ -7027,13 +7033,13 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 1,
     "baseStats": {
-      "maxHp": 162,
+      "maxHp": 140,
       "attack": 13,
-      "flux": 22,
+      "flux": 18,
       "haste": 1.12,
       "armor": 3,
-      "maxMana": 85,
-      "manaRegen": 10.0,
+      "maxMana": 90,
+      "manaRegen": 8.0,
       "critChance": 0.16,
       "critMultiplier": 1.65,
       "leech": 0.06,
@@ -7043,7 +7049,7 @@
     "activeAbility": {
       "id": "ab_chrono_overclock_protocol",
       "name": "Timestream Rewrite",
-      "description": "Blast all enemies for 14 (+65% Flux) Flux damage + 1 Stasis and accelerate all allies (+0.12 Haste & +20 Mana).",
+      "description": "Blast all enemies for 12 (+50% Flux) Flux damage + 1 Stasis and accelerate all allies (+0.10 Haste & +16 Mana).",
       "effects": [
         {
           "kind": "targeted",
@@ -7057,8 +7063,8 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 14,
-                "fluxRatio": 0.65
+                "base": 12,
+                "fluxRatio": 0.5
               }
             }
           ],
@@ -7080,12 +7086,12 @@
             {
               "kind": "buff",
               "modifier": {
-                "haste": 0.12
+                "haste": 0.1
               }
             },
             {
               "kind": "grantMana",
-              "mana": 20
+              "mana": 16
             }
           ]
         }
@@ -7140,13 +7146,13 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 74,
-      "attack": 9,
+      "maxHp": 58,
+      "attack": 8,
       "flux": 12,
       "haste": 1.04,
       "armor": 1,
-      "maxMana": 70,
-      "manaRegen": 8.0,
+      "maxMana": 75,
+      "manaRegen": 7.0,
       "critChance": 0.08,
       "critMultiplier": 1.5,
       "leech": 0.1,
@@ -7156,7 +7162,7 @@
     "activeAbility": {
       "id": "ab_ossuary_spore_pop",
       "name": "Venom Burst",
-      "description": "Splash adjacent enemies for 10 (+45% Flux) Flux damage + 2 Blight.",
+      "description": "Splash adjacent enemies for 8 (+40% Flux) Flux damage + 2 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -7177,8 +7183,8 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 10,
-                "fluxRatio": 0.45
+                "base": 8,
+                "fluxRatio": 0.4
               }
             }
           ],
@@ -11671,12 +11677,12 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 110,
-      "attack": 17,
+      "maxHp": 140,
+      "attack": 21,
       "flux": 12,
-      "haste": 0.72,
+      "haste": 0.88,
       "armor": 3,
-      "maxMana": 85,
+      "maxMana": 70,
       "manaRegen": 7.5,
       "critChance": 0.14,
       "critMultiplier": 1.65,
@@ -11687,7 +11693,7 @@
     "activeAbility": {
       "id": "ab_neutral_siege_ballista",
       "name": "Armor-Piercing Bolt",
-      "description": "Fire a 4-hex piercing bolt dealing 22 (+45% Flux) True damage and applying 2 Overload to every enemy struck.",
+      "description": "Fire a 4-hex piercing bolt dealing 28 (+55% Flux) True damage and applying 3 Overload to every enemy struck.",
       "effects": [
         {
           "kind": "targeted",
@@ -11702,8 +11708,8 @@
               "damageType": "True",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 22,
-                "fluxRatio": 0.45
+                "base": 28,
+                "fluxRatio": 0.55
               }
             }
           ],
@@ -11711,7 +11717,7 @@
             {
               "kind": "statusOnHit",
               "status": "Overload",
-              "stacks": 2
+              "stacks": 3
             }
           ]
         }
@@ -11800,9 +11806,9 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 196,
-      "attack": 19,
-      "flux": 21,
+      "maxHp": 180,
+      "attack": 17,
+      "flux": 18,
       "haste": 1.05,
       "armor": 6,
       "maxMana": 80,
@@ -11816,7 +11822,7 @@
     "activeAbility": {
       "id": "ab_neutral_astral_paragon",
       "name": "Astral Reckoning",
-      "description": "Strip target's Shield, deal 22 (+45% Flux) Kinetic and 18 (+55% Flux) Flux damage with 2 Overload, then grant self and adjacent allies 24 (+45% Flux) Shield.",
+      "description": "Strip target's Shield, deal 18 (+45% Flux) Kinetic and 14 (+50% Flux) Flux damage with 2 Overload, then grant self and adjacent allies 20 (+40% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -11832,7 +11838,7 @@
               "damageType": "Kinetic",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 22,
+                "base": 18,
                 "fluxRatio": 0.45
               }
             },
@@ -11841,8 +11847,8 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 18,
-                "fluxRatio": 0.55
+                "base": 14,
+                "fluxRatio": 0.5
               }
             }
           ],
@@ -11872,8 +11878,8 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 24,
-                "fluxRatio": 0.45
+                "base": 20,
+                "fluxRatio": 0.4
               }
             }
           ]
@@ -11982,11 +11988,11 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 220,
+      "maxHp": 196,
       "attack": 18,
       "flux": 22,
       "haste": 0.85,
-      "armor": 8,
+      "armor": 7,
       "maxMana": 85,
       "manaRegen": 8.0,
       "critChance": 0.08,
@@ -11998,7 +12004,7 @@
     "activeAbility": {
       "id": "ab_aegis_solaris_colossus",
       "name": "Solar Aegis Slam",
-      "description": "Gain 34 (+65% Flux) Shield, then slam target for 14 + 55% of Shield as Flux damage and inflict 2 Plasma Burn.",
+      "description": "Gain 26 (+50% Flux) Shield, then slam target for 12 + 45% of Shield as Flux damage and inflict 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -12010,8 +12016,8 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 34,
-                "fluxRatio": 0.65
+                "base": 26,
+                "fluxRatio": 0.5
               }
             }
           ]
@@ -12024,8 +12030,8 @@
           "actions": [
             {
               "kind": "shieldBash",
-              "baseDamage": 14,
-              "shieldRatio": 0.55,
+              "baseDamage": 12,
+              "shieldRatio": 0.45,
               "damageType": "Flux"
             }
           ],
@@ -12723,13 +12729,13 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 195,
-      "attack": 18,
-      "flux": 25,
+      "maxHp": 158,
+      "attack": 15,
+      "flux": 19,
       "haste": 1.05,
-      "armor": 5,
-      "maxMana": 80,
-      "manaRegen": 8.5,
+      "armor": 4,
+      "maxMana": 95,
+      "manaRegen": 6.5,
       "critChance": 0.12,
       "critMultiplier": 1.6,
       "leech": 0.08,
@@ -12739,7 +12745,7 @@
     "activeAbility": {
       "id": "ab_eclipse_celestial_seraph",
       "name": "Equinox Choir",
-      "description": "Solar: grant allies within radius 2 16 (+45% Flux, +3 per Conduit) Shield and burn enemies near target for 14 (+40% Flux) Flux + 3 Plasma Burn. Umbral: strike target for 24 (+60% Flux, +4 per Conduit) Flux damage and grant adjacent allies 16 Mana. Then shift Polarity (+1 Conduit).",
+      "description": "Solar: grant allies within radius 2 10 (+30% Flux, +1 per Conduit) Shield and burn enemies near target for 10 (+30% Flux) Flux + 2 Plasma Burn. Umbral: strike target for 15 (+40% Flux, +2 per Conduit) Flux damage and grant adjacent allies 12 Mana. Then shift Polarity (+1 Conduit).",
       "effects": [
         {
           "kind": "polarity",
@@ -12763,10 +12769,10 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 16,
-                    "fluxRatio": 0.45
+                    "base": 10,
+                    "fluxRatio": 0.3
                   },
-                  "bonusPerConduit": 3
+                  "bonusPerConduit": 1
                 }
               }
             ]
@@ -12784,10 +12790,10 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 24,
-                    "fluxRatio": 0.6
+                    "base": 15,
+                    "fluxRatio": 0.4
                   },
-                  "bonusPerConduit": 4
+                  "bonusPerConduit": 2
                 }
               }
             ]
@@ -12815,14 +12821,14 @@
                 "damageType": "Flux",
                 "amount": {
                   "kind": "fluxScaled",
-                  "base": 14,
-                  "fluxRatio": 0.4
+                  "base": 10,
+                  "fluxRatio": 0.3
                 }
               },
               {
                 "kind": "applyStatus",
                 "status": "PlasmaBurn",
-                "stacks": 3
+                "stacks": 2
               }
             ]
           },
@@ -12841,7 +12847,7 @@
             "actions": [
               {
                 "kind": "grantMana",
-                "mana": 16
+                "mana": 12
               }
             ]
           }
@@ -12943,8 +12949,8 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 200,
-      "attack": 20,
+      "maxHp": 182,
+      "attack": 18,
       "flux": 17,
       "haste": 1.12,
       "armor": 6,
@@ -12959,7 +12965,7 @@
     "activeAbility": {
       "id": "ab_kinetic_orbital_vanguard",
       "name": "Orbital Breach",
-      "description": "Strip Shield and apply 2 Overload to target, dash and cleave for 22 (+45% Flux) Kinetic damage with 3 Rift Bleed collision, and gain +2 Attack and +0.06 Haste.",
+      "description": "Strip Shield and apply 2 Overload to target, dash and cleave for 18 (+40% Flux) Kinetic damage with 3 Rift Bleed collision, and gain +2 Attack and +0.06 Haste.",
       "effects": [
         {
           "kind": "targeted",
@@ -12991,8 +12997,8 @@
               "damageType": "Kinetic",
               "damage": {
                 "kind": "fluxScaled",
-                "base": 22,
-                "fluxRatio": 0.45
+                "base": 18,
+                "fluxRatio": 0.4
               },
               "collisionStatus": {
                 "status": "RiftBleed",

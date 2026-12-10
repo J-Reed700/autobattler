@@ -91,8 +91,8 @@ public sealed class FloorRoleConstraintRule : IActMapRule
         CheckNoBossBeforeItsFloor(map, ActMapLayout.VoidBossFloor, violations);
         CheckVoidPairFloor(map, ActMapLayout.VoidPrepFloor, MapNodeType.ForgeCamp, MapNodeType.VoidMarket, violations);
         CheckVoidSkirmishFloor(map, violations);
-        CheckVoidRiftFloor(map, violations);
-        CheckVoidPairFloor(map, ActMapLayout.VoidVaultFloor, MapNodeType.TreasureVault, MapNodeType.ForgeCamp, violations);
+        CheckVoidTripleFloor(map, ActMapLayout.VoidRiftFloor, MapNodeType.Skirmish, MapNodeType.Elite, MapNodeType.AnomalyShrine, violations);
+        CheckVoidTripleFloor(map, ActMapLayout.VoidVaultFloor, MapNodeType.TreasureVault, MapNodeType.VoidMarket, MapNodeType.ForgeCamp, violations);
         CheckVoidVanguardFloor(map, violations);
         CheckBossFloor(map, ActMapLayout.VoidBossFloor, violations);
     }
@@ -121,17 +121,23 @@ public sealed class FloorRoleConstraintRule : IActMapRule
         }
     }
 
-    private void CheckVoidRiftFloor(ActMap map, List<ActMapRuleViolation> violations)
+    private void CheckVoidTripleFloor(
+        ActMap map,
+        int floor,
+        MapNodeType first,
+        MapNodeType second,
+        MapNodeType third,
+        List<ActMapRuleViolation> violations)
     {
-        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(ActMapLayout.VoidRiftFloor);
-        bool hasSkirmish = nodes.Count(static node => node.NodeType == MapNodeType.Skirmish) == 1;
-        bool hasElite = nodes.Count(static node => node.NodeType == MapNodeType.Elite) == 1;
-        bool hasShrine = nodes.Count(static node => node.NodeType == MapNodeType.AnomalyShrine) == 1;
-        if (nodes.Count != 3 || !hasSkirmish || !hasElite || !hasShrine)
+        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(floor);
+        bool hasFirst = nodes.Count(node => node.NodeType == first) == 1;
+        bool hasSecond = nodes.Count(node => node.NodeType == second) == 1;
+        bool hasThird = nodes.Count(node => node.NodeType == third) == 1;
+        if (nodes.Count != 3 || !hasFirst || !hasSecond || !hasThird)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Floor {ActMapLayout.VoidRiftFloor} of the Void Dimension must hold one Skirmish, one Elite, and one AnomalyShrine."));
+                $"Floor {floor} of the Void Dimension must hold one {first}, one {second}, and one {third}."));
         }
     }
 

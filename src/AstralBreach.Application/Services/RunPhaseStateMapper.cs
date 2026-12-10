@@ -43,7 +43,7 @@ internal static class RunPhaseStateMapper
 
     public static ArmoryRelaySnapshot ToSnapshot(ArmoryRelayState armory, IContentCatalog catalog) => new(
         [.. armory.GearChoices],
-        [.. armory.RequisitionCards.Select(cardId => Offer(cardId, armory.RequisitionUpgradeLevel, ArmoryRelayState.RequisitionStartingTier, catalog))]);
+        [.. armory.RequisitionCards.Select((cardId, index) => Offer(cardId, armory.RequisitionUpgradeLevel, armory.StartingTier(index), catalog))]);
 
     public static ActTransitionSnapshot ToSnapshot(ActTransitionState transition) => new(
         transition.CompletedActNumber,

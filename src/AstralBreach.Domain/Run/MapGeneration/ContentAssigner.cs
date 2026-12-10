@@ -10,7 +10,11 @@ namespace AstralBreach.Domain.Run.MapGeneration;
 /// </summary>
 internal sealed class ContentAssigner
 {
+    /// <summary>Opening floors that draw from the early skirmish pool when the act splits one out.</summary>
+    internal const int EarlySkirmishLastFloor = FloorRoleConstraintRule.FirstEliteFloor - 1;
+
     private readonly ShuffledBag<EncounterDefId> _skirmishes;
+    private readonly ShuffledBag<EncounterDefId>? _earlySkirmishes;
     private readonly ShuffledBag<EncounterDefId> _elites;
     private readonly ShuffledBag<AnomalyEventDefId> _events;
     private readonly ImmutableArray<EncounterDefId> _bosses;
@@ -21,6 +25,7 @@ internal sealed class ContentAssigner
         _skirmishes = new ShuffledBag<EncounterDefId>(pools.Skirmishes, rng);
         _elites = new ShuffledBag<EncounterDefId>(pools.Elites, rng);
         _events = new ShuffledBag<AnomalyEventDefId>(events.Select(static anomaly => anomaly.Id), rng);
+        _earlySkirmishes = pools.EarlySkirmishes.IsEmpty ? null : new ShuffledBag<EncounterDefId>(pools.EarlySkirmishes, rng);
         _bosses = pools.Bosses;
         _rng = rng;
     }
@@ -40,7 +45,10 @@ internal sealed class ContentAssigner
         switch (node.AssignedType)
         {
             case MapNodeType.Skirmish:
-                node.AssignEncounter(PickAvoidingParents(node, _skirmishes));
+                ShuffledBag<EncounterDefId> bag = _earlySkirmishes is not null && node.Floor <= EarlySkirmishLastFloor
+                    ? _earlySkirmishes
+                    : _skirmishes;
+                node.AssignEncounter(PickAvoidingParents(node, bag));
                 break;
             case MapNodeType.Elite:
                 node.AssignEncounter(PickAvoidingParents(node, _elites));

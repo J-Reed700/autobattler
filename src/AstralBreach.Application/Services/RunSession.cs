@@ -324,6 +324,7 @@ public sealed class RunSession
             actNumber,
             seed,
             ContentOrder.ById(catalog.Encounters.Values, static encounter => encounter.Id.Value),
-            ContentOrder.ById(catalog.AnomalyEvents.Values, static anomalyEvent => anomalyEvent.Id.Value));
+            ContentOrder.ById(catalog.AnomalyEvents.Values, static anomalyEvent => anomalyEvent.Id.Value),
+            catalog.Units);
     }
 }

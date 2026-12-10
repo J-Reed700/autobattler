@@ -12,7 +12,7 @@ public sealed class DossierGearMapperTests
 
     [Fact]
     public void AnItemsCardNamesItAndItsRarityInTheRaritysColor() => Assert.Equal(
-        new DossierSubCardModel("VAMPIRIC FANG · COMMON", "+5 Attack and +25% Leech.", AstralUiKit.ForItemRarity(ItemRarity.Common)),
+        new DossierSubCardModel("VAMPIRIC FANG · COMMON", "+8 Attack and +28% Leech.", AstralUiKit.ForItemRarity(ItemRarity.Common)),
         Assert.Single(Map("item_vampiric_fang")));
 
     [Fact]

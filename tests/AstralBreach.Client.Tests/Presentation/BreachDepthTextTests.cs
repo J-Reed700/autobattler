@@ -44,7 +44,7 @@ public sealed class BreachDepthTextTests
         Assert.Equal("Enemies gain +12% Max HP.", BreachDepthText.Rules(BreachDepthModifiers.ForDepth(1)));
         Assert.Equal(
             "Enemies gain +12% Max HP. Enemies gain +12% Attack & Flux. Void Market prices +15%; start with -15 Salvage. "
-            + "Reinforcement waves (Pulse 3+) arrive 1 Pulse sooner. "
+            + "Reinforcement waves (Pulse 2+) arrive 1 Pulse sooner. "
             + "Elites & Bosses gain +15% HP & 15% shorter attack cooldowns; Commander -10 Max HP.",
             BreachDepthText.Rules(BreachDepthModifiers.ForDepth(5)));
     }

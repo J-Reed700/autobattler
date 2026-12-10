@@ -19,12 +19,13 @@ public sealed class VoidDimensionMapTests
     [Fact]
     public void ActFiveGeneratesSixFloorVoidDimensionLayoutPassingAllPlayableRules()
     {
-        ActMap map = _generator.Generate(RunActs.Total, 54321UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents);
+        ActMap map = _generator.Generate(
+            RunActs.Total, 54321UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits);
 
         Assert.Equal(RunActs.Total, map.ActNumber);
         Assert.Equal(ActMapLayout.VoidTotalFloors, map.TotalFloors);
         Assert.Equal(ActMapLayout.LanesPerFloor, map.LanesPerFloor);
-        Assert.Equal(11, map.Nodes.Count);
+        Assert.Equal(12, map.Nodes.Count);
         Assert.True(_validator.Validate(map).IsValid);
 
         IReadOnlyList<MapNode> prep = map.GetFloorNodes(ActMapLayout.VoidPrepFloor);
@@ -39,16 +40,16 @@ public sealed class VoidDimensionMapTests
 
         IReadOnlyList<MapNode> rift = map.GetFloorNodes(ActMapLayout.VoidRiftFloor);
         Assert.Equal(3, rift.Count);
-        Assert.Contains(rift, static n => n.NodeType == MapNodeType.Skirmish);
+        Assert.Single(rift, static n => n.NodeType == MapNodeType.Skirmish);
         MapNode riftElite = Assert.Single(rift, static n => n.NodeType == MapNodeType.Elite);
         Assert.Equal(SectorModifier.Overclocked, riftElite.Modifier);
-        MapNode shrine = Assert.Single(rift, static n => n.NodeType == MapNodeType.AnomalyShrine);
-        Assert.Equal(GeneratorTestContent.VoidEvents[0].Id, shrine.EventId);
+        Assert.Equal(GeneratorTestContent.VoidEvents[0].Id, Assert.Single(rift, static n => n.NodeType == MapNodeType.AnomalyShrine).EventId);
 
         IReadOnlyList<MapNode> sanctum = map.GetFloorNodes(ActMapLayout.VoidVaultFloor);
-        Assert.Equal(2, sanctum.Count);
-        Assert.Contains(sanctum, static n => n.NodeType == MapNodeType.TreasureVault);
-        Assert.Contains(sanctum, static n => n.NodeType == MapNodeType.ForgeCamp);
+        Assert.Equal(3, sanctum.Count);
+        Assert.Single(sanctum, static n => n.NodeType == MapNodeType.TreasureVault);
+        Assert.Single(sanctum, static n => n.NodeType == MapNodeType.VoidMarket);
+        Assert.Single(sanctum, static n => n.NodeType == MapNodeType.ForgeCamp);
 
         MapNode vanguard = Assert.Single(map.GetFloorNodes(ActMapLayout.VoidVanguardFloor));
         Assert.Equal(MapNodeType.Elite, vanguard.NodeType);
@@ -61,10 +62,30 @@ public sealed class VoidDimensionMapTests
     }
 
     [Fact]
+    public void ActFiveFloorThreeMarketIsReachableFromBothFloorTwoCombatNodes()
+    {
+        ActMap map = _generator.Generate(
+            RunActs.Total, 54321UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits);
+
+        IReadOnlyList<MapNode> rift = map.GetFloorNodes(ActMapLayout.VoidRiftFloor);
+        MapNode riftSkirmish = Assert.Single(rift, static n => n.NodeType == MapNodeType.Skirmish);
+        MapNode riftElite = Assert.Single(rift, static n => n.NodeType == MapNodeType.Elite);
+        IReadOnlyList<MapNode> sanctum = map.GetFloorNodes(ActMapLayout.VoidVaultFloor);
+        MapNode sanctumVault = Assert.Single(sanctum, static n => n.NodeType == MapNodeType.TreasureVault);
+        MapNode sanctumMarket = Assert.Single(sanctum, static n => n.NodeType == MapNodeType.VoidMarket);
+        MapNode sanctumForge = Assert.Single(sanctum, static n => n.NodeType == MapNodeType.ForgeCamp);
+
+        Assert.Equal([sanctumVault.Id, sanctumMarket.Id], riftSkirmish.NextNodeIds);
+        Assert.Equal([sanctumMarket.Id, sanctumForge.Id], riftElite.NextNodeIds);
+    }
+
+    [Fact]
     public void ActFiveGenerationIsDeterministicForSameSeed()
     {
-        ActMap first = _generator.Generate(RunActs.Total, 0xCAFE5555UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents);
-        ActMap second = _generator.Generate(RunActs.Total, 0xCAFE5555UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents);
+        ActMap first = _generator.Generate(
+            RunActs.Total, 0xCAFE5555UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits);
+        ActMap second = _generator.Generate(
+            RunActs.Total, 0xCAFE5555UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits);
 
         Assert.Equal(first.Nodes.Count, second.Nodes.Count);
         for (int i = 0; i < first.Nodes.Count; i++)
@@ -85,7 +106,7 @@ public sealed class VoidDimensionMapTests
         EncounterDefinition[] incomplete = [.. GeneratorTestContent.ActFiveEncounters.Where(e => e.Tier != missing)];
 
         InvalidOperationException failure = Assert.Throws<InvalidOperationException>(
-            () => _generator.Generate(RunActs.Total, 1UL, incomplete, GeneratorTestContent.VoidEvents));
+            () => _generator.Generate(RunActs.Total, 1UL, incomplete, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits));
 
         Assert.Contains($"Act 5 has no {missing}", failure.Message, StringComparison.Ordinal);
     }
@@ -93,7 +114,8 @@ public sealed class VoidDimensionMapTests
     [Fact]
     public void TamperedActFiveMapsAreRejectedByPlayableMapRules()
     {
-        ActMap valid = _generator.Generate(RunActs.Total, 88UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents);
+        ActMap valid = _generator.Generate(
+            RunActs.Total, 88UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits);
         MapNode vanguard = Assert.Single(valid.GetFloorNodes(ActMapLayout.VoidVanguardFloor));
         MapNode riftElite = valid.GetFloorNodes(ActMapLayout.VoidRiftFloor).Single(static n => n.NodeType == MapNodeType.Elite);
 
@@ -129,11 +151,15 @@ public sealed class VoidDimensionMapTests
         },
         {
             ActMapLayout.VoidVaultFloor, MapNodeType.TreasureVault, MapNodeType.ForgeCamp,
-            $"Floor {ActMapLayout.VoidVaultFloor} of the Void Dimension must hold one TreasureVault and one ForgeCamp."
+            $"Floor {ActMapLayout.VoidVaultFloor} of the Void Dimension must hold one TreasureVault, one VoidMarket, and one ForgeCamp."
+        },
+        {
+            ActMapLayout.VoidVaultFloor, MapNodeType.VoidMarket, MapNodeType.ArmoryRelay,
+            $"Floor {ActMapLayout.VoidVaultFloor} of the Void Dimension must hold one TreasureVault, one VoidMarket, and one ForgeCamp."
         },
         {
             ActMapLayout.VoidVaultFloor, MapNodeType.ForgeCamp, MapNodeType.VoidMarket,
-            $"Floor {ActMapLayout.VoidVaultFloor} of the Void Dimension must hold one TreasureVault and one ForgeCamp."
+            $"Floor {ActMapLayout.VoidVaultFloor} of the Void Dimension must hold one TreasureVault, one VoidMarket, and one ForgeCamp."
         },
         {
             ActMapLayout.VoidVanguardFloor, MapNodeType.Elite, MapNodeType.ForgeCamp,
@@ -146,7 +172,8 @@ public sealed class VoidDimensionMapTests
     public void FloorRolesNameTheVoidFloorThatLeavesItsLayout(int floor, MapNodeType from, MapNodeType to, string message)
     {
         var rule = new FloorRoleConstraintRule();
-        ActMap valid = _generator.Generate(RunActs.Total, 88UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents);
+        ActMap valid = _generator.Generate(
+            RunActs.Total, 88UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits);
         MapNode target = valid.GetFloorNodes(floor).First(n => n.NodeType == from);
 
         ActMap broken = ReplaceNode(valid, target.Id, n => n with { NodeType = to });
