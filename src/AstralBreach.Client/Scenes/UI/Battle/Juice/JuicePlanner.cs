@@ -55,8 +55,8 @@ internal static class JuicePlanner
         }
 
         return polarity == BattlePolarity.Solar
-            ? new MomentCue("☀ SOLAR PHASE", BattleTone.SolarAmber)
-            : new MomentCue("☾ UMBRAL PHASE", BattleTone.UmbralViolet);
+            ? new MomentCue("☀ SOLAR POLARITY", BattleTone.SolarAmber)
+            : new MomentCue("☾ UMBRAL POLARITY", BattleTone.UmbralViolet);
     }
 
     // Commander personality barks (cooldown-gated by CommanderBarkOverlay): the commander's own wounds first, then a

@@ -19,10 +19,10 @@ public static class ItemStatSummaryText
         StatModifierText.AddInt(parts, item.Opening.StartingShield, "SHD");
         if (bonuses.Haste > 0.0) StatModifierText.AddDecimal(parts, bonuses.Haste, "HST");
         if (bonuses.CritChance > 0.0) StatModifierText.AddPercent(parts, bonuses.CritChance, "CRIT");
-        if (bonuses.Leech > 0.0) StatModifierText.AddPercent(parts, bonuses.Leech, "LCH");
-        if (bonuses.ManaRegen > 0.0) StatModifierText.AddDecimal(parts, bonuses.ManaRegen, "MP/s");
-        if (item.Opening.StartingManaPercent > 0.0) StatModifierText.AddPercent(parts, item.Opening.StartingManaPercent, "START MP");
-        StatModifierText.AddInt(parts, item.Passives.ThornsDamage, "THRN");
+        if (bonuses.Leech > 0.0) StatModifierText.AddPercent(parts, bonuses.Leech, "LEECH");
+        if (bonuses.ManaRegen > 0.0) StatModifierText.AddDecimal(parts, bonuses.ManaRegen, "MANA/s");
+        if (item.Opening.StartingManaPercent > 0.0) StatModifierText.AddPercent(parts, item.Opening.StartingManaPercent, "START MANA");
+        StatModifierText.AddInt(parts, item.Passives.ThornsDamage, "THORNS");
         if (item.Passives.ExecuteThresholdPercent > 0.0) StatModifierText.AddPercent(parts, item.Passives.ExecuteThresholdPercent, "EXEC", signed: false);
         return string.Join(" · ", parts);
     }

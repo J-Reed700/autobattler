@@ -14,7 +14,7 @@ public sealed class AscensionCardMapperTests
 
     [Fact]
     public void ATierOneUnitPreviewsBothTiers() => Assert.Equal(
-        new DossierSubCardModel("ASCENSION PREVIEW", "★★ Veteran: +1 Range\n★★★ Apex: +2 Range", AstralPalette.TextSecondary),
+        new DossierSubCardModel("PROMOTION PREVIEW", "★★ Veteran: +1 Range\n★★★ Apex: +2 Range", AstralPalette.TextSecondary),
         Map(tier: 1, unlocked: UnlockedTierBonuses.None, BothTiers));
 
     [Fact]
@@ -26,12 +26,12 @@ public sealed class AscensionCardMapperTests
 
     [Fact]
     public void AVeteranShowsWhatItsTierUnlockedAndWhatApexAddsNext() => Assert.Equal(
-        new DossierSubCardModel("★★ VETERAN ASCENSION", "Gained Overwatch\nNext (★★★ Apex): +2 Range", AstralPalette.ForgeMoltenGold),
+        new DossierSubCardModel("★★ VETERAN TIER", "Gained Overwatch\nNext (★★★ Apex): +2 Range", AstralPalette.ForgeMoltenGold),
         Map(tier: 2, unlocked: VeteranOnly, BothTiers with { Tier2BonusSummary = "Gained Overwatch" }));
 
     [Fact]
     public void AnApexUnitShowsWhatItsTierUnlocked() => Assert.Equal(
-        new DossierSubCardModel("★★★ APEX ASCENSION", "Gained Overdrive | " + TierBonusText.Apex(ApexBonus.Standard), AstralPalette.TierApexGold),
+        new DossierSubCardModel("★★★ APEX TIER", "Gained Overdrive | " + TierBonusText.Apex(ApexBonus.Standard), AstralPalette.TierApexGold),
         Map(tier: 3, unlocked: Both, new UnitPromotionPath(Tier2BonusSummary: "Gained Overdrive")));
 
     [Theory]
@@ -46,8 +46,8 @@ public sealed class AscensionCardMapperTests
         Assert.Equal("Gained Overwatch", Map(tier: 2, unlocked: VeteranOnly, new UnitPromotionPath(Tier2BonusSummary: "Gained Overwatch"))?.Body);
 
     [Fact]
-    public void AUnitPastApexShowsWhatItsPromotionsUnlockedAsApexAscension() =>
-        Assert.Equal("★★★ APEX ASCENSION", Map(tier: 5, unlocked: Both, BothTiers)?.Title);
+    public void AUnitPastApexShowsWhatItsPromotionsUnlockedAsApexTier() =>
+        Assert.Equal("★★★ APEX TIER", Map(tier: 5, unlocked: Both, BothTiers)?.Title);
 
     private static DossierSubCardModel? Map(int tier, UnlockedTierBonuses unlocked, UnitPromotionPath promotion) =>
         AscensionCardMapper.Map(DossierUnits.Ally.Loadout with { Tier = tier, UnlockedTierBonuses = unlocked }, promotion);

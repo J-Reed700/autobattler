@@ -9,7 +9,7 @@ public sealed class SectorModifierInfoTests
 {
     [Theory]
     [InlineData(SectorModifier.None, "STANDARD SECTOR", "No environmental anomalies detected.", "Standard sector salvage and draft rewards.")]
-    [InlineData(SectorModifier.Overclocked, "APEX OVERCLOCKED", "Hostiles gain +20% HP, +15% Attack, and start with bonus Shield.", "+50% Salvage, guaranteed Heroic card draft & boosted Mythic gear/Relic spoils.")]
+    [InlineData(SectorModifier.Overclocked, "OVERCLOCKED SECTOR", "Hostiles gain +20% HP, +15% Attack, and start with bonus Shield.", "+50% Salvage, guaranteed Heroic card draft & boosted Mythic gear/Relic spoils.")]
     [InlineData(SectorModifier.IonStorm, "ION STORM", "All units gain +20 Mana at the start of every Clash Pulse.", "+15% Bonus Salvage on victory.")]
     [InlineData(SectorModifier.ReinforcedPerimeter, "FORTIFIED SECTOR", "Hostiles open battle with +18% Max HP as Shield.", "+25% Bonus Salvage on victory.")]
     [InlineData(SectorModifier.FluxSurge, "FLUX SURGE", "High-lethality sector: all units deal +15% Attack & Flux damage.", "All drafted reward cards drop pre-upgraded (+1).")]

@@ -19,7 +19,7 @@ internal static class ArmamentCardMapper
         TriggerAttachment attachment = augment.Attachment;
         Color accent = AstralPalette.ForArmamentSlot(attachment.Slot);
         return new ArmamentCardModel(
-            DossierBadges.Badge(DossierText.SlotBadge(BadgeText.For(attachment.Slot)), accent, DossierGlossaryIds.Slot(attachment.Slot)),
+            DossierBadges.Badge(DossierText.SlotBadge(BadgeText.ForArmamentSlot(attachment.Slot)), accent, DossierGlossaryIds.Slot(attachment.Slot)),
             augment.Name.ToUpperInvariant(),
             AttachmentBonusText.For(attachment),
             string.IsNullOrWhiteSpace(augment.Description) ? null : augment.Description,

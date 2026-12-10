@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Presentation;
@@ -12,6 +13,18 @@ public sealed class BadgeTextTests
         Assert.Equal("STARTER", BadgeText.For(CardRarity.Starter));
         Assert.Equal("MYTHIC", BadgeText.For(ItemRarity.Mythic));
     }
+
+    [Theory]
+    [InlineData(ArmamentSlot.Augment, "AUGMENT")]
+    [InlineData(ArmamentSlot.Weapon, "WEAPON")]
+    [InlineData(ArmamentSlot.Armor, "PLATING")]
+    [InlineData(ArmamentSlot.Aura, "MODULE")]
+    public void AnArmamentSlotUsesItsPlayerFacingBadge(ArmamentSlot slot, string badge) =>
+        Assert.Equal(badge, BadgeText.ForArmamentSlot(slot));
+
+    [Fact]
+    public void AnUnknownArmamentSlotIsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => BadgeText.ForArmamentSlot((ArmamentSlot)99));
 
     [Theory]
     [InlineData(CardRarity.Common, "COMMON")]

@@ -645,7 +645,7 @@
   },
   {
     "id": "enc_act2_boss_forge_colossus",
-    "name": "Crucible of the Forge Colossus",
+    "name": "Furnace of the Crucible Colossus",
     "actNumber": 2,
     "doctrineId": "doctrine_last_stand",
     "tier": "Boss",

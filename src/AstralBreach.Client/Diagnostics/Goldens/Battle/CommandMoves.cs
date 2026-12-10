@@ -76,7 +76,7 @@ internal sealed class CommandMoves
         return In.PanelHolding($"the {trait} trait row", text => text == trait);
     }
 
-    private PanelContainer StarsPill() => In.PanelHolding("the stars pill", text => text.EndsWith(" STARS", StringComparison.Ordinal));
+    private PanelContainer StarsPill() => In.PanelHolding("the ember pill", text => text.EndsWith(" EMBER", StringComparison.Ordinal) || text.EndsWith(" EMBERS", StringComparison.Ordinal));
 
     private UnitSnapshot Commander() => BoardHexes.Commander(_stage.Snapshot);
 

@@ -55,15 +55,15 @@ internal static class CardFaceMapper
 
     private static CardStarCost? StarCost(CardCostSnapshot cost) => cost.StarCost > 0
         ? new CardStarCost(
-            CardFaceText.StarCost(cost.StarCost),
+            CardFaceText.EmberCost(cost.StarCost),
             cost.HasEnoughStars ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent,
             cost.HasEnoughStars ? CardFacePalette.StarCostFill : CardFacePalette.StarCostShortFill)
         : null;
 
-    // An augment's slot (AUGMENT/WEAPON/ARMOR/AURA) tags it in place of its type; no other card has one.
+    // An augment's slot (AUGMENT/WEAPON/PLATING/MODULE) tags it in place of its type; no other card has one.
     private static CardLine TypeTag(CardSnapshot card, ArmamentSlot? armamentSlot, Color typeColor)
     {
-        string baseTag = armamentSlot is { } slot ? BadgeText.For(slot) : BadgeText.For(card.Profile.CardType);
+        string baseTag = armamentSlot is { } slot ? BadgeText.ForArmamentSlot(slot) : BadgeText.For(card.Profile.CardType);
         Color tagColor = card.Profile.IsHero
             ? AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f)
             : armamentSlot is not null
@@ -98,7 +98,7 @@ internal static class CardFaceMapper
 
         if (!card.Cost.IsAffordable)
         {
-            return new CardLine(card.Cost.HasEnoughEnergy ? CardFaceText.NeedStars : CardFaceText.NoEnergy, AstralPalette.EnemyAccent);
+            return new CardLine(card.Cost.HasEnoughEnergy ? CardFaceText.NeedEmber : CardFaceText.NoEnergy, AstralPalette.EnemyAccent);
         }
 
         if (card.Payload.IsLegendaryHero)
@@ -116,5 +116,5 @@ internal static class CardFaceMapper
     }
 
     private static string? StarsGranted(CardPayloadSnapshot payload) =>
-        payload.StarsGranted > 0 ? CardFaceText.StarsGranted(payload.StarsGranted) : null;
+        payload.StarsGranted > 0 ? CardFaceText.EmbersGranted(payload.StarsGranted) : null;
 }

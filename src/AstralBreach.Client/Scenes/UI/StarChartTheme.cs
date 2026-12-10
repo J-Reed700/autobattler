@@ -57,7 +57,7 @@ internal static class StarChartTheme
                 new Color(0.67f, 0.57f, 0.41f, 1.0f),
                 new Color(0.16f, 0.14f, 0.12f, 1.0f),
                 new Color(0.18f, 0.14f, 0.11f, 1.0f)),
-            ["PERIMETER", "OUTER BREACH", "VAULT", "CITADEL APPROACH", "FORGE", "SANCTUM"]),
+            ["PERIMETER", "OUTER BREACH", "VAULT", "CITADEL APPROACH", "FOUNDRY", "SANCTUM"]),
         new StarChartAct(
             "THE SUNKEN FORGE-SPIRE",
             "Molten Obsidian Reactor",
@@ -68,7 +68,7 @@ internal static class StarChartTheme
                 new Color(0.59f, 0.45f, 0.30f, 1.0f),
                 new Color(0.19f, 0.11f, 0.08f, 1.0f),
                 new Color(0.22f, 0.13f, 0.09f, 1.0f)),
-            ["SLAG INTAKE", "CONDUIT RING", "VAULT", "REACTOR CORE", "FORGE", "CRUCIBLE"]),
+            ["SLAG INTAKE", "CONDUIT RING", "VAULT", "REACTOR CORE", "FOUNDRY", "CRUCIBLE"]),
         new StarChartAct(
             "THE SINGULARITY SANCTUM",
             "Event Horizon Throne",
@@ -79,7 +79,7 @@ internal static class StarChartTheme
                 new Color(0.55f, 0.50f, 0.62f, 1.0f),
                 new Color(0.14f, 0.10f, 0.20f, 1.0f),
                 new Color(0.16f, 0.12f, 0.22f, 1.0f)),
-            ["HORIZON EDGE", "RIFT DRIFT", "VAULT", "COLLAPSE FRONT", "FORGE", "SINGULARITY"]),
+            ["HORIZON EDGE", "RIFT DRIFT", "VAULT", "COLLAPSE FRONT", "FOUNDRY", "SINGULARITY"]),
         new StarChartAct(
             "THE MYTHIC BREACH",
             "Colossal Rift Lair",
@@ -151,7 +151,7 @@ internal static class StarChartTheme
     {
         MapNodeType.Skirmish => "SKIRMISH",
         MapNodeType.Elite => "ELITE",
-        MapNodeType.ForgeCamp => "FORGE",
+        MapNodeType.ForgeCamp => "FOUNDRY",
         MapNodeType.VoidMarket => "MARKET",
         MapNodeType.AnomalyShrine => "SHRINE",
         MapNodeType.TreasureVault => "VAULT",

@@ -10,7 +10,7 @@ public static class ForgeSelectionText
     public const string UpgradeWaiting = "Select an unupgraded schematic to upgrade.";
 
     /// <summary>What the enchant tab's confirm bar says until a card and an enchantment are both picked.</summary>
-    public const string EnchantWaiting = "Select both a Unit/Banner card and a Forge Enchantment.";
+    public const string EnchantWaiting = "Select both a Unit/Banner card and a Foundry Enchantment.";
 
     /// <summary>A choice's SELECT button, which reads selected while its choice is the one picked.</summary>
     public static string Pick(bool picked) => picked ? "SELECTED ✓" : "SELECT";

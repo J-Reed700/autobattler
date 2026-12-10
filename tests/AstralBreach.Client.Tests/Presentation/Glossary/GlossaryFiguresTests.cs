@@ -1,6 +1,7 @@
 using System.Globalization;
 using AstralBreach.Application.Rules;
 using AstralBreach.Client.Presentation.Glossary;
+using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
@@ -32,13 +33,16 @@ public sealed class GlossaryFiguresTests
             StringComparison.Ordinal);
 
     [Fact]
-    public void RiftBleedStatesWhatItDeals() =>
-        Assert.Contains($"Deals {RiftBleedHandler.DamagePerStack} True Damage per stack", BodyOf("rift_bleed"), StringComparison.Ordinal);
+    public void RiftBleedStatesWhatItDealsAndSheds() =>
+        Assert.Contains(
+            $"Deals {RiftBleedHandler.DamagePerStack} True Damage per stack whenever the afflicted unit moves or attacks, then sheds {RiftBleedHandler.StacksShedPerTrigger} stack",
+            BodyOf("rift_bleed"),
+            StringComparison.Ordinal);
 
     [Fact]
     public void OverloadStatesItsAmplificationAndItsArc() =>
         Assert.Contains(
-            $"taken by {Over(Unit.OverloadDamageMultiplier)}%. The next ability hit consumes all stacks to arc {OverloadHandler.ArcDamagePerStack} Flux damage per stack to up to {OverloadHandler.MaxArcTargets} enemies",
+            $"taken by {Over(Unit.OverloadDamageMultiplier)}%. The next ability hit consumes all stacks to arc {OverloadHandler.ArcDamagePerStack} Flux damage per stack to up to {OverloadHandler.MaxArcTargets} adjacent units on the target's side",
             BodyOf("overload"),
             StringComparison.Ordinal);
 
@@ -186,6 +190,17 @@ public sealed class GlossaryFiguresTests
     [Fact]
     public void TheSkirmisherStatesItsDashFromTheMovementPolicy() =>
         Assert.Contains($"dashes {SkirmisherMovementPolicy.DashHexes} hex away", BodyOf("skirmisher"), StringComparison.Ordinal);
+
+    [Fact]
+    public void TemperStatesItsPromotionCadenceFromForgeConstructTuning() =>
+        Assert.Contains($"every {ForgeConstructTuning.TempersPerPromotion} Tempers", BodyOf("temper"), StringComparison.Ordinal);
+
+    [Fact]
+    public void GuardStatesItsRadiusFromThreatTuning()
+    {
+        Assert.Contains($"within {ThreatTuning.BulwarkGuardRadius} ", BodyOf("guard"), StringComparison.Ordinal);
+        Assert.Contains($"{ThreatTuning.BulwarkGuardRadius}-HEX INTERCEPT", MetaOf("guard"), StringComparison.Ordinal);
+    }
 
     private static string MetaOf(string id) => GlossaryCatalog.Entries.Single(entry => entry.Id == id).Meta;
 }

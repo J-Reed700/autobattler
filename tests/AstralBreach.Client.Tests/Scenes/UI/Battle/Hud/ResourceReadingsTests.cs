@@ -21,28 +21,28 @@ public sealed class ResourceReadingsTests
     }
 
     [Fact]
-    public void BankedStarsShowTheStarsPill()
+    public void BankedEmbersShowTheEmberPill()
     {
         BattleSnapshot battle = TestBattle.With();
         battle = battle with { Resources = battle.Resources with { Stars = 2 } };
 
         Assert.Equal(
             new PillReading(
-                "★ 2 STARS",
+                "✹ 2 EMBERS",
                 BattleTone.ForgeMoltenGold,
-                "Persistent Stars: 2\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions.\n\nClick to open Codex"),
+                "Persistent Embers: 2\nCarries across Clash Pulses without decaying to pay Ember (✹) costs on Forge cards.\n\nClick to open Codex"),
             ResourceReadings.For(battle).Stars);
     }
 
     [Fact]
-    public void AHandCardThatSpendsOrGrantsStarsShowsThePill()
+    public void AHandCardThatSpendsOrGrantsEmberShowsThePill()
     {
         CardSnapshot card = TestBattle.Card(CardType.Order, CardTargetRule.None);
         CardSnapshot spends = card with { Cost = card.Cost with { StarCost = 1 } };
         CardSnapshot grants = card with { Payload = card.Payload with { StarsGranted = 1 } };
 
-        Assert.Equal("★ 0 STARS", ResourceReadings.For(Holding(spends)).Stars?.Text);
-        Assert.Equal("★ 0 STARS", ResourceReadings.For(Holding(grants)).Stars?.Text);
+        Assert.Equal("✹ 0 EMBERS", ResourceReadings.For(Holding(spends)).Stars?.Text);
+        Assert.Equal("✹ 0 EMBERS", ResourceReadings.For(Holding(grants)).Stars?.Text);
     }
 
     [Fact]

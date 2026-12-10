@@ -61281,21 +61281,21 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 -- checkpoint 726 at frame 1953: #1b23e355cb85cdaa over 310 blocks
 -- checkpoint 727 at frame 1954: #659dd04f8fd5d0fb over 319 blocks
 event HitstopRequested(0.0550)
--- checkpoint 728 at frame 1955: #20aa5d959dda2e16 over 311 blocks
--- checkpoint 729 at frame 1956: #da1457e5ff6eea14 over 314 blocks
--- checkpoint 730 at frame 1957: #bc6e6018007b0c6e over 312 blocks
--- checkpoint 731 at frame 1958: #1b1eecfe05668005 over 312 blocks
--- checkpoint 732 at frame 1959: #2557ad656e6dcee7 over 305 blocks
--- checkpoint 733 at frame 1960: #9b09cf9b23c8096c over 303 blocks
--- checkpoint 734 at frame 1961: #12d22b0b5c1c381f over 279 blocks
--- checkpoint 735 at frame 1962: #03ec22bb3e93054b over 266 blocks
--- checkpoint 736 at frame 1963: #d94ba920bcad6310 over 274 blocks
--- checkpoint 737 at frame 1964: #57a9a13e6338d476 over 264 blocks
--- checkpoint 738 at frame 1965: #9e84856bcfe72dee over 258 blocks
--- checkpoint 739 at frame 1966: #c2456e6bd8c8abe2 over 267 blocks
--- checkpoint 740 at frame 1967: #390da8eada294125 over 268 blocks
--- checkpoint 741 at frame 1968: #fcc9a96ee84a202d over 269 blocks
--- checkpoint 742 at frame 1969: #aa7b4cdacba196e4 over 279 blocks
+-- checkpoint 728 at frame 1955: #50679f223d7e3b71 over 311 blocks
+-- checkpoint 729 at frame 1956: #77255adaeb422b17 over 314 blocks
+-- checkpoint 730 at frame 1957: #7ab9a6969229bf2f over 312 blocks
+-- checkpoint 731 at frame 1958: #70265c9c910bbfed over 312 blocks
+-- checkpoint 732 at frame 1959: #6e9d58c5d4b47759 over 305 blocks
+-- checkpoint 733 at frame 1960: #4af0a7294e28a46d over 303 blocks
+-- checkpoint 734 at frame 1961: #f79038a488096c86 over 279 blocks
+-- checkpoint 735 at frame 1962: #09a58ffd2028e3ce over 266 blocks
+-- checkpoint 736 at frame 1963: #0e344f235b910556 over 274 blocks
+-- checkpoint 737 at frame 1964: #2db3ab0bb467a463 over 264 blocks
+-- checkpoint 738 at frame 1965: #277b5aadbca1efe2 over 258 blocks
+-- checkpoint 739 at frame 1966: #3f5e981e4c9285c8 over 267 blocks
+-- checkpoint 740 at frame 1967: #11da8a5f4f7702ae over 268 blocks
+-- checkpoint 741 at frame 1968: #c515f4a46366666b over 269 blocks
+-- checkpoint 742 at frame 1969: #893f83d03dfb5e4d over 279 blocks
 event HitstopRequested(0.0650)
 -- checkpoint 743 at frame 1970: #afdbf474697a7133 over 283 blocks
 -- checkpoint 744 at frame 1971: #e569b7bf87faf015 over 279 blocks
@@ -64603,17 +64603,17 @@ overlay draw calls of Board: 398
   string FontFile "" (109.1000, 67.7007) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
 -- checkpoint 774 at frame 2001: #252ea2a037b6f93e over 296 blocks
 event HitstopRequested(0.0550)
--- checkpoint 775 at frame 2002: #1ffcb5ad7dbcbcc2 over 304 blocks
--- checkpoint 776 at frame 2003: #99dd6fa657a64847 over 302 blocks
--- checkpoint 777 at frame 2004: #209b5943cb9e849f over 300 blocks
--- checkpoint 778 at frame 2005: #3cf56ca3c6720538 over 309 blocks
--- checkpoint 779 at frame 2006: #536a15aa6535bc17 over 308 blocks
--- checkpoint 780 at frame 2007: #c3396e0cb4e4b3e6 over 307 blocks
--- checkpoint 781 at frame 2008: #ea20cce249e5a98e over 315 blocks
--- checkpoint 782 at frame 2009: #c8d6ce359b650693 over 310 blocks
--- checkpoint 783 at frame 2010: #794ff4c819bf109e over 318 blocks
+-- checkpoint 775 at frame 2002: #11fa899878b6aeab over 304 blocks
+-- checkpoint 776 at frame 2003: #6ed1adb45925267f over 302 blocks
+-- checkpoint 777 at frame 2004: #162d3cafe8e90123 over 300 blocks
+-- checkpoint 778 at frame 2005: #f20cd7d2dc014e3f over 309 blocks
+-- checkpoint 779 at frame 2006: #32bc5ae925457f95 over 308 blocks
+-- checkpoint 780 at frame 2007: #1ca8f61cc0cb849e over 307 blocks
+-- checkpoint 781 at frame 2008: #67247cbbda0ee743 over 315 blocks
+-- checkpoint 782 at frame 2009: #e4eb793f7c34daf7 over 310 blocks
+-- checkpoint 783 at frame 2010: #c699b448d1aeb916 over 318 blocks
 event HitstopRequested(0.0750)
--- checkpoint 784 at frame 2011: #7de050b93fdebffd over 321 blocks
+-- checkpoint 784 at frame 2011: #c8910d3e59bfadc5 over 321 blocks
 == checkpoint 785 at frame 2012: pulse 6 over after 11 steps, Ended
 resource ShaderMaterial#4607e90c698b10d9
   shader = Shader#c069e128a38bd520
@@ -66100,7 +66100,7 @@ overlay draw calls of Board: 375
   polygon [(464.8651, 110.4684), (473.9955, 106.2394), (473.7266, 115.2354)] rgba(0.2400, 0.8600, 0.9800, 0.8800)
   rect rect((466.1080, 120.2253) (76.0000, 18.0000)) rgba(0.1000, 0.0400, 0.0600, 0.8640)
   rect rect((466.1080, 120.2253) (76.0000, 18.0000)) rgba(0.2400, 0.8600, 0.9800, 0.9600) filled=False width=1.2000
-  string FontFile "" (466.1080, 133.2253) "★ TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
+  string FontFile "" (466.1080, 133.2253) "CAST · TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
   line (575.6573, 137.2817) (571.9323, 134.0902) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (569.2349, 131.8786) (565.5099, 128.9618) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (562.8125, 126.9491) (559.0874, 124.3070) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
@@ -67671,7 +67671,7 @@ overlay draw calls of Board: 375
   polygon [(463.8529, 110.7240), (472.9539, 106.4320), (472.7471, 115.4296)] rgba(0.2400, 0.8600, 0.9800, 0.8800)
   rect rect((465.3955, 120.2209) (76.0000, 18.0000)) rgba(0.1000, 0.0400, 0.0600, 0.8640)
   rect rect((465.3955, 120.2209) (76.0000, 18.0000)) rgba(0.2400, 0.8600, 0.9800, 0.9600) filled=False width=1.2000
-  string FontFile "" (465.3955, 133.2209) "★ TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
+  string FontFile "" (465.3955, 133.2209) "CAST · TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
   line (574.6300, 136.8182) (570.8965, 133.6535) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (568.1929, 131.4614) (564.4594, 128.5716) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (561.7559, 126.5785) (558.0223, 123.9636) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
@@ -67988,20 +67988,20 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[118]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[119]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[120]~
--- checkpoint 787 at frame 2018: #8924be1431a2462a over 285 blocks
--- checkpoint 788 at frame 2023: #70c98858eded2f7a over 234 blocks
--- checkpoint 789 at frame 2028: #0817d24613f3eeb6 over 212 blocks
--- checkpoint 790 at frame 2033: #ed91de74fc67d393 over 204 blocks
--- checkpoint 791 at frame 2038: #9c558ece59720c8c over 197 blocks
--- checkpoint 792 at frame 2043: #11fffcfe6f9d84d3 over 197 blocks
--- checkpoint 793 at frame 2048: #847676ae10f935d8 over 197 blocks
--- checkpoint 794 at frame 2053: #13a2f3bfd23e4e8f over 197 blocks
--- checkpoint 795 at frame 2058: #5add971dcc04e014 over 197 blocks
--- checkpoint 796 at frame 2063: #bab21f03594b1809 over 197 blocks
--- checkpoint 797 at frame 2068: #140a0e34e40ecc53 over 197 blocks
--- checkpoint 798 at frame 2073: #b2d0654f12432d35 over 197 blocks
--- checkpoint 799 at frame 2078: #8de33ff458e54f50 over 197 blocks
--- checkpoint 800 at frame 2081: #50448642864f3539 over 197 blocks
+-- checkpoint 787 at frame 2018: #ad2315919d0258ed over 285 blocks
+-- checkpoint 788 at frame 2023: #2e3353611aef17b3 over 234 blocks
+-- checkpoint 789 at frame 2028: #5cc146dce07aae5c over 212 blocks
+-- checkpoint 790 at frame 2033: #0e68f7cdebcf16b1 over 204 blocks
+-- checkpoint 791 at frame 2038: #9abf4a86419b614e over 197 blocks
+-- checkpoint 792 at frame 2043: #95676756fad96490 over 197 blocks
+-- checkpoint 793 at frame 2048: #af83be73e2c74e4b over 197 blocks
+-- checkpoint 794 at frame 2053: #4da8aa884cc5df9f over 197 blocks
+-- checkpoint 795 at frame 2058: #22fcfcbeeebf6c75 over 197 blocks
+-- checkpoint 796 at frame 2063: #b9901148a1705780 over 197 blocks
+-- checkpoint 797 at frame 2068: #67ffb4320bd94089 over 197 blocks
+-- checkpoint 798 at frame 2073: #a2a933381f3375c6 over 197 blocks
+-- checkpoint 799 at frame 2078: #1f49afb8a5e91092 over 197 blocks
+-- checkpoint 800 at frame 2081: #9846a024f409bec8 over 197 blocks
 == checkpoint 801 at frame 2082: the battle ended in Victory, frame 70
 resource ShaderMaterial#759a7745f689828c
   shader = Shader#c069e128a38bd520
@@ -68221,7 +68221,7 @@ overlay draw calls of Board: 251
   polygon [(461.8029, 111.4702), (470.8774, 107.1224), (470.7258, 116.1211)] rgba(0.2400, 0.8600, 0.9800, 0.8800)
   rect rect((463.6753, 120.7404) (76.0000, 18.0000)) rgba(0.1000, 0.0400, 0.0600, 0.8640)
   rect rect((463.6753, 120.7404) (76.0000, 18.0000)) rgba(0.2400, 0.8600, 0.9800, 0.9600) filled=False width=1.2000
-  string FontFile "" (463.6753, 133.7404) "★ TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
+  string FontFile "" (463.6753, 133.7404) "CAST · TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
   line (573.1461, 137.6606) (569.4207, 134.4848) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (566.7228, 132.2844) (562.9973, 129.3831) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (560.2995, 127.3816) (556.5740, 124.7548) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
@@ -69049,7 +69049,7 @@ overlay draw calls of Board: 251
   polygon [(461.7951, 111.4708), (470.8695, 107.1227), (470.7182, 116.1215)] rgba(0.2400, 0.8600, 0.9800, 0.8800)
   rect rect((463.6696, 120.7400) (76.0000, 18.0000)) rgba(0.1000, 0.0400, 0.0600, 0.8640)
   rect rect((463.6696, 120.7400) (76.0000, 18.0000)) rgba(0.2400, 0.8600, 0.9800, 0.9600) filled=False width=1.2000
-  string FontFile "" (463.6696, 133.7400) "★ TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
+  string FontFile "" (463.6696, 133.7400) "CAST · TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
   line (572.8721, 137.4251) (569.1465, 134.2608) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (566.4488, 132.0688) (562.7231, 129.1790) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (560.0253, 127.1858) (556.2998, 124.5705) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
@@ -69391,7 +69391,7 @@ overlay draw calls of Board: 251
   polygon [(461.7874, 111.4715), (470.8616, 107.1231), (470.7106, 116.1219)] rgba(0.2400, 0.8600, 0.9800, 0.8800)
   rect rect((463.6639, 120.7396) (76.0000, 18.0000)) rgba(0.1000, 0.0400, 0.0600, 0.8640)
   rect rect((463.6639, 120.7396) (76.0000, 18.0000)) rgba(0.2400, 0.8600, 0.9800, 0.9600) filled=False width=1.2000
-  string FontFile "" (463.6639, 133.7396) "★ TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
+  string FontFile "" (463.6639, 133.7396) "CAST · TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
   line (572.5981, 137.1906) (568.8725, 134.0378) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (566.1747, 131.8542) (562.4490, 128.9759) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (559.7512, 126.9910) (556.0256, 124.3872) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
@@ -70070,7 +70070,7 @@ overlay draw calls of Board: 257
   polygon [(461.7719, 111.4727), (470.8459, 107.1238), (470.6953, 116.1225)] rgba(0.2400, 0.8600, 0.9800, 0.8800)
   rect rect((463.6524, 120.7388) (76.0000, 18.0000)) rgba(0.1000, 0.0400, 0.0600, 0.8640)
   rect rect((463.6524, 120.7388) (76.0000, 18.0000)) rgba(0.2400, 0.8600, 0.9800, 0.9600) filled=False width=1.2000
-  string FontFile "" (463.6524, 133.7388) "★ TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
+  string FontFile "" (463.6524, 133.7388) "CAST · TAUNT 14" Center width=76.0000 size=11 rgba(1.0000, 1.0000, 1.0000, 0.9600)
   line (572.0502, 136.7239) (568.3245, 133.5942) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (565.6265, 131.4272) (561.9008, 128.5720) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True
   line (559.2029, 126.6038) (555.4772, 124.0231) rgba(0.2400, 0.8600, 0.9800, 0.8800) width=2.6000 antialiased=True

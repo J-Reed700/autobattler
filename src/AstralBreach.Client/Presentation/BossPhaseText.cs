@@ -43,15 +43,15 @@ internal static class BossPhaseText
             clauses.Add($"Ability: {ability.Name} — {ability.Description}");
         }
 
-        return string.Join(". ", clauses) + ".";
+        return string.Join(". ", clauses.Select(static c => c.TrimEnd('.'))) + ".";
     }
 
     private static string? OrderClause(BossSquadOrder order) => order switch
     {
         BossSquadOrder.None => null,
         BossSquadOrder.FocusAggressor => "Squad order: Focus top aggressor",
-        BossSquadOrder.FocusWeakest => "Squad order: Focus weakest enemy",
-        BossSquadOrder.FocusCaster => "Squad order: Focus enemy caster",
+        BossSquadOrder.FocusWeakest => "Squad order: Focus your weakest unit",
+        BossSquadOrder.FocusCaster => "Squad order: Focus your highest-Mana unit",
         _ => throw new ArgumentOutOfRangeException(nameof(order), order, "Unhandled boss squad order.")
     };
 }

@@ -29,7 +29,7 @@ public sealed class ItemStatSummaryTextTests
             Passives: new ItemPassives(ThornsDamage: 5, ExecuteThresholdPercent: 0.15));
 
         Assert.Equal(
-            "+10 HP · +2 ATK · +3 FLX · +1 ARM · +4 SHD · +1 HST · +10% CRIT · +5% LCH · +2 MP/s · +20% START MP · +5 THRN · 15% EXEC",
+            "+10 HP · +2 ATK · +3 FLX · +1 ARM · +4 SHD · +1 HST · +10% CRIT · +5% LEECH · +2 MANA/s · +20% START MANA · +5 THORNS · 15% EXEC",
             ItemStatSummaryText.For(item));
     }
 
@@ -38,7 +38,7 @@ public sealed class ItemStatSummaryTextTests
     {
         var item = new ItemDefinition(new ItemDefId("item_test_thorns"), "Test Gear", "A test item.", StatBonuses: new StatModifier { Attack = 2 }, Passives: new ItemPassives(ThornsDamage: 3));
 
-        Assert.Equal("+2 ATK · +3 THRN", ItemStatSummaryText.For(item));
+        Assert.Equal("+2 ATK · +3 THORNS", ItemStatSummaryText.For(item));
     }
 
     [Fact]

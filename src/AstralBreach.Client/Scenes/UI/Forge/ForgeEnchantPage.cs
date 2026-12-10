@@ -57,7 +57,7 @@ internal sealed class ForgeEnchantPage
         _cards = AddList(splitRow, "STEP 1: PICK A UNIT OR BANNER CARD");
 
         // Step 2: Pick Enchantment
-        _enchantments = AddList(splitRow, "STEP 2: PICK A FORGE ENCHANTMENT");
+        _enchantments = AddList(splitRow, "STEP 2: PICK A FOUNDRY ENCHANTMENT");
 
         _confirm = new ForgeConfirmBar(col, ForgeSelectionText.EnchantWaiting, "APPLY ENCHANTMENT", apply);
     }

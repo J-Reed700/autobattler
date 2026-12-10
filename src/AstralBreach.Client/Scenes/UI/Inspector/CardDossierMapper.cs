@@ -35,14 +35,14 @@ internal static class CardDossierMapper
     private static CardDossierHeaderModel Header(CardSnapshot card, ArmamentSlot? armamentSlot, Color typeColor)
     {
         string typeTag = armamentSlot is { } slot
-            ? CardDossierText.ArmamentEyebrow(BadgeText.For(slot))
+            ? CardDossierText.ArmamentEyebrow(BadgeText.ForArmamentSlot(slot))
             : BadgeText.For(card.Profile.CardType);
         int starCost = card.Cost.StarCost;
         return new CardDossierHeaderModel(
             typeColor,
             card.Cost.Energy,
             starCost > 0
-                ? new CardStarCost(CardFaceText.StarCost(starCost), AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill)
+                ? new CardStarCost(CardFaceText.EmberCost(starCost), AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill)
                 : null,
             CardFaceText.TypeTag(card, typeTag),
             typeColor.Lerp(AstralPalette.TextSecondary, 0.25f),
@@ -60,16 +60,16 @@ internal static class CardDossierMapper
 
         if (armamentSlot is { } slot)
         {
-            leading.Add(DossierBadges.Badge(BadgeText.For(slot), typeColor, DossierGlossaryIds.Slot(slot)));
+            leading.Add(DossierBadges.Badge(BadgeText.ForArmamentSlot(slot), typeColor, DossierGlossaryIds.Slot(slot)));
         }
 
         int starsGranted = card.Payload.StarsGranted;
         if (starsGranted > 0)
         {
             leading.Add(DossierBadges.Badge(
-                CardDossierText.StarsBadge(CardFaceText.StarsGranted(starsGranted)),
+                CardDossierText.EmberBadge(starsGranted),
                 AstralPalette.ForgeMoltenGold,
-                DossierGlossaryIds.Stars));
+                DossierGlossaryIds.Ember));
         }
 
         List<DossierBadgeModel> trailing = [];

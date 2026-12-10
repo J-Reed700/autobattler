@@ -31,7 +31,7 @@ public sealed class BattleCommandErrorTextTests
     [InlineData(BattleCommandError.CardNotInHand, "Card Card#12 is not in hand.")]
     [InlineData(BattleCommandError.XCostNeedsEnergy, "X-Cost card requires at least 1 Energy.")]
     [InlineData(BattleCommandError.NotEnoughEnergy, "Not enough Energy (need 3, have 1.5).")]
-    [InlineData(BattleCommandError.NotEnoughStars, "Not enough Stars (need 2, have 1).")]
+    [InlineData(BattleCommandError.NotEnoughStars, "Not enough Ember (need 2, have 1).")]
     [InlineData(BattleCommandError.CommanderHpTooLow, "Commander HP too low to pay self-damage cost.")]
     [InlineData(BattleCommandError.UnitCardNeedsTargetHex, "Unit card requires a target hex and unit definition.")]
     [InlineData(BattleCommandError.HexHeldByOtherUnit, "Target hex is occupied by a non-matching unit.")]
@@ -70,7 +70,7 @@ public sealed class BattleCommandErrorTextTests
     [Fact]
     public void WordsARejectedReposition() =>
         Assert.Equal(
-            "Unit can only be moved to an open deploy hex or swapped with another unit placed this round.",
+            "Unit can only be moved to an open deploy hex or swapped with another unit placed this Command Phase.",
             BattleCommandErrorText.ForReposition(BattleCommandError.RepositionNotAllowed));
 
     [Theory]

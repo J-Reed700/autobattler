@@ -5,7 +5,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 
 /// <summary>
-/// The conditional tactical resource pills: Stars for Forge, Polarity and Conduit for Eclipse. Each is null while the
+/// The conditional tactical resource pills: Ember for Forge, Polarity and Conduit for Eclipse. Each is null while the
 /// battle gives it nothing to show.
 /// </summary>
 internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarity)
@@ -14,20 +14,20 @@ internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarit
 
     public static ResourceReadings For(BattleSnapshot battle) => new(StarsOf(battle), PolarityOf(battle));
 
-    /// <summary>The Stars pill, shown once the player has stars, a hand card spends or grants them, or a Forge unit fields.</summary>
+    /// <summary>The Ember pill, shown once the player has Ember, a hand card spends or grants it, or a Forge unit fields.</summary>
     private static PillReading? StarsOf(BattleSnapshot battle)
     {
-        int stars = battle.Resources.Stars;
-        bool handUsesStars = battle.Deck.Hand.Any(card => card.Cost.StarCost > 0 || card.Payload.StarsGranted > 0);
-        if (stars <= 0 && !handUsesStars && !HasPlayerTrait(battle, UnitTrait.Forge))
+        int embers = battle.Resources.Stars;
+        bool handUsesEmber = battle.Deck.Hand.Any(card => card.Cost.StarCost > 0 || card.Payload.StarsGranted > 0);
+        if (embers <= 0 && !handUsesEmber && !HasPlayerTrait(battle, UnitTrait.Forge))
         {
             return null;
         }
 
         return new PillReading(
-            $"★ {stars} STARS",
+            EmberText.Pill(embers),
             BattleTone.ForgeMoltenGold,
-            CodexHint.AfterReading($"Persistent Stars: {stars}\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions."));
+            CodexHint.AfterReading($"Persistent {EmberText.Unit(embers)}: {embers}\nCarries across Clash Pulses without decaying to pay Ember ({EmberText.Glyph}) costs on Forge cards."));
     }
 
     /// <summary>The Polarity pill, shown once the player has conduit or an Eclipse unit fields.</summary>

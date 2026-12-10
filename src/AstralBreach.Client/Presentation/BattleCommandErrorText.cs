@@ -12,7 +12,7 @@ public static class BattleCommandErrorText
 {
     /// <summary>
     /// Why the play of <paramref name="card"/> on <paramref name="targetHex"/> was rejected. <paramref name="cost"/> is the played card's cost as the hand
-    /// shows it, and <paramref name="resources"/> what the player holds after the rejection: the Energy and Star
+    /// shows it, and <paramref name="resources"/> what the player holds after the rejection: the Energy and Ember
     /// checks reject a play before anything is spent.
     /// </summary>
     public static string ForCardPlay(
@@ -27,7 +27,7 @@ public static class BattleCommandErrorText
         BattleCommandError.CardNotInHand => $"Card {card} is not in hand.",
         BattleCommandError.XCostNeedsEnergy => "X-Cost card requires at least 1 Energy.",
         BattleCommandError.NotEnoughEnergy => $"Not enough Energy (need {cost.Energy.EffectiveCost}, have {resources.ShownEnergy:F1}).",
-        BattleCommandError.NotEnoughStars => $"Not enough Stars (need {cost.StarCost}, have {resources.Stars}).",
+        BattleCommandError.NotEnoughStars => $"Not enough Ember (need {cost.StarCost}, have {resources.Stars}).",
         BattleCommandError.CommanderHpTooLow => "Commander HP too low to pay self-damage cost.",
         _ => PlacementText(error, card, targetHex),
     };
@@ -44,7 +44,7 @@ public static class BattleCommandErrorText
     public static string ForReposition(BattleCommandError error) => error switch
     {
         BattleCommandError.RepositionNotAllowed =>
-            "Unit can only be moved to an open deploy hex or swapped with another unit placed this round.",
+            "Unit can only be moved to an open deploy hex or swapped with another unit placed this Command Phase.",
         _ => throw Unworded(error, "a unit reposition"),
     };
 

@@ -23,7 +23,7 @@ public sealed class CosmeticTextTests
     public void UnlockRulesFormatEveryKindCleanly()
     {
         Assert.Equal("Elite & Boss Trophy", CosmeticText.UnlockRule(new BattleTrophyUnlock(TrophyTier.EliteAndBoss)));
-        Assert.Equal("Apex Elite & Boss Trophy", CosmeticText.UnlockRule(new BattleTrophyUnlock(TrophyTier.ApexOrBoss)));
+        Assert.Equal("Overclocked Elite & Boss Trophy", CosmeticText.UnlockRule(new BattleTrophyUnlock(TrophyTier.ApexOrBoss)));
         Assert.Equal("Act Boss Trophy", CosmeticText.UnlockRule(new BattleTrophyUnlock(TrophyTier.ActBoss)));
         Assert.Equal("Clear Breach Depth 3+", CosmeticText.UnlockRule(new BreachDepthVictoryUnlock(3)));
         Assert.Equal("Achieve Grade S+ Run", CosmeticText.UnlockRule(new RunGradeUnlock(RunGrade.SPlus)));

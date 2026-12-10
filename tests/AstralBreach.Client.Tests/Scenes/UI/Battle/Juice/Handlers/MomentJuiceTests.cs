@@ -25,7 +25,7 @@ public sealed class MomentJuiceTests
 
         Assert.Equal<SfxCueId>([SfxCueId.Promote], plan.Sounds);
         Assert.Equal(BarkTrigger.UnitPromoted, plan.Bark);
-        Assert.Equal("★★ VETERAN ASCENSION", plan.Callout?.Headline);
+        Assert.Equal("★★ VETERAN TIER", plan.Callout?.Headline);
     }
 
     [Fact]
@@ -41,7 +41,7 @@ public sealed class MomentJuiceTests
     {
         JuicePlan plan = _juices.Plan(_battle, new PolarityShiftedEvent(9, BattlePolarity.Solar, 1), new PolarityShiftedEvent(12, BattlePolarity.Umbral, 2));
 
-        Assert.Equal("☾ UMBRAL PHASE", plan.Callout?.Headline);
+        Assert.Equal("☾ UMBRAL POLARITY", plan.Callout?.Headline);
         Assert.Equal<SfxCueId>([SfxCueId.PolarityShift], plan.Sounds);
     }
 

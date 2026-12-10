@@ -8,14 +8,14 @@ public sealed class EnemyIntentLayerTests
 {
     [Theory]
     [InlineData(TargetReason.Role, false, 12, "12 DMG")]
-    [InlineData(TargetReason.Role, true, 12, "★ 12")]
+    [InlineData(TargetReason.Role, true, 12, "CAST 12")]
     [InlineData(TargetReason.Taunted, false, 12, "TAUNT 12")]
-    [InlineData(TargetReason.Taunted, true, 12, "★ TAUNT 12")]
-    [InlineData(TargetReason.Guarded, true, 12, "★ GUARD 12")]
-    [InlineData(TargetReason.Threat, true, 12, "★ AGGRO 12")]
-    [InlineData(TargetReason.CommanderHunt, true, 12, "★ HUNT 12")]
-    [InlineData(TargetReason.CommanderDefense, true, 12, "★ DEFEND 12")]
-    public void BadgeTextPreservesImminentAbilityStarAcrossEveryTargetReason(
+    [InlineData(TargetReason.Taunted, true, 12, "CAST · TAUNT 12")]
+    [InlineData(TargetReason.Guarded, true, 12, "CAST · GUARD 12")]
+    [InlineData(TargetReason.Threat, true, 12, "CAST · AGGRO 12")]
+    [InlineData(TargetReason.CommanderHunt, true, 12, "CAST · HUNT 12")]
+    [InlineData(TargetReason.CommanderDefense, true, 12, "CAST · DEFEND 12")]
+    public void BadgeTextPreservesImminentAbilityCastAcrossEveryTargetReason(
         TargetReason reason,
         bool willCastSoon,
         int damage,

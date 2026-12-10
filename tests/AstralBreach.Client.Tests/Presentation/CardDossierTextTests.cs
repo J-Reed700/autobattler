@@ -7,8 +7,11 @@ public sealed class CardDossierTextTests
     [Fact]
     public void AnArmamentsEyebrowNamesItsSlot() => Assert.Equal("ARMAMENT · WEAPON", CardDossierText.ArmamentEyebrow("WEAPON"));
 
-    [Fact]
-    public void TheStarsBadgeFollowsTheGrant() => Assert.Equal("+★2 STARS", CardDossierText.StarsBadge("+★2"));
+    [Theory]
+    [InlineData(1, "+✹1 EMBER")]
+    [InlineData(2, "+✹2 EMBERS")]
+    public void TheEmberBadgeFormatsSingularAndPluralGrants(int embers, string expected) =>
+        Assert.Equal(expected, CardDossierText.EmberBadge(embers));
 
     [Fact]
     public void TheEnchantmentCardNamesTheEnchantment() =>

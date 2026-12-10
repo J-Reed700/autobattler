@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
@@ -35,6 +36,7 @@ public sealed record RuleFigures(
         new StatusFigures(
             PlasmaBurn: new PlasmaBurnFigures(PlasmaBurnHandler.DamagePerStack, Seconds(PlasmaBurnHandler.TickInterval), PlasmaBurnHandler.StacksShedPerTick),
             RiftBleedDamagePerStack: RiftBleedHandler.DamagePerStack,
+            RiftBleedStacksShedPerTrigger: RiftBleedHandler.StacksShedPerTrigger,
             Stasis: new StasisFigures(
                 StatusContainer.StasisSlowPerStack,
                 StatusContainer.StasisDeepestSlow,
@@ -61,7 +63,8 @@ public sealed record RuleFigures(
                 ThreatTuning.BulwarkGuardRadius,
                 ThreatTuning.BulwarkThreatMultiplier,
                 ThreatTuning.MeleePullMultiplier,
-                ThreatTuning.RangedPullMultiplier)),
+                ThreatTuning.RangedPullMultiplier),
+            ForgeConstructTuning.TempersPerPromotion),
         new RunFigures(RunActs.First, RunActs.Total, BreachFiguresNow()),
         ScoreFiguresNow());
 

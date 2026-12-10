@@ -57,7 +57,7 @@ public sealed class CardClickTests
         battle = battle with { Resources = battle.Resources with { Stars = 1 } };
 
         Assert.Equal(
-            new CardClick(CardClickKind.Refused, card, "Not enough Stars (need 2, have 1)."),
+            new CardClick(CardClickKind.Refused, card, "Not enough Ember (need 2, have 1)."),
             CardClick.For(battle, card, _selection));
     }
 

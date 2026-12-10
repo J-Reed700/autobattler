@@ -47,7 +47,7 @@ internal sealed class CardHeaderRow
         headerRow.AddChild(_typeTagLabel);
     }
 
-    /// <summary>Shows <paramref name="header"/>. A card that costs no Stars hides the pill and leaves it as it was.</summary>
+    /// <summary>Shows <paramref name="header"/>. A card that costs no Ember hides the pill and leaves it as it was.</summary>
     public void Show(CardHeaderLook header)
     {
         // Circular beveled Energy Gem (28x28)
@@ -57,14 +57,14 @@ internal sealed class CardHeaderRow
         AstralUiKit.StyleMonoLabel(_costLabel, cost.FontSize, cost.Ink, bold: true);
         _costLabel.Text = cost.Text;
 
-        // Optional golden ★N Star Cost pill right next to the Energy badge
+        // Optional golden ✹N Ember Cost pill right next to the Energy badge
         _starCostBadge.Visible = header.StarCost.HasValue;
         if (header.StarCost is CardStarCost starCost)
         {
             CardStarCostPill.Show(_starCostBadge, _starCostLabel, starCost);
         }
 
-        // Compact uppercase mono type tag (Armament category WEAPON/ARMOR/AURA with distinct tint)
+        // Compact uppercase mono type tag (Armament category WEAPON/PLATING/MODULE with distinct tint)
         _typeTagLabel.Text = header.TypeTag.Text;
         AstralUiKit.StyleMonoLabel(_typeTagLabel, 9, header.TypeTag.Ink, bold: true, letterSpacing: 1);
     }

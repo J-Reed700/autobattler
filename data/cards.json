@@ -876,7 +876,7 @@
   {
     "id": "card_recycle_protocol",
     "name": "Recycle Protocol",
-    "description": "Sacrifice an ally to deal 10 Flux damage, gain 1 Energy, and draw 1 card. Exhaust.",
+    "description": "Sacrifice an ally to deal 10 Flux damage, heal your Commander for 4 HP, gain 1 Energy, and draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 0,
     "exhaustsOnPlay": true,
@@ -1081,7 +1081,7 @@
   {
     "id": "card_scavengers_mark",
     "name": "Scavenger's Mark",
-    "description": "Attach to an ally: Attacks grant +8 Mana to adjacent allies and apply Overload.",
+    "description": "Attach to an ally: Attacks grant +8 Mana to adjacent allies and apply 1 Overload.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1205,7 +1205,7 @@
   {
     "id": "card_chrono_reaper_edge",
     "name": "Chrono-Reaper Edge",
-    "description": "Attach to an ally: whenever it executes an attack, apply 2 Rift Bleed and 1 Stasis to the target.",
+    "description": "Attach to an ally: whenever it attacks, apply 2 Rift Bleed and 1 Stasis to the target.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1710,7 +1710,7 @@
   {
     "id": "card_field_promotion",
     "name": "Field Promotion",
-    "description": "Promote the target allied unit to the next rank and grant it 20 Shield. Exhaust.",
+    "description": "Promote the target allied unit to the next Tier and grant it 20 Shield. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -1988,7 +1988,7 @@
   {
     "id": "card_abyssal_bloom",
     "name": "Abyssal Cataclysm",
-    "description": "Apply 4 Blight to all living enemies, detonate half the Blight on every enemy for 6 Flux damage per stack, and heal your Commander for 8 HP.",
+    "description": "Apply 4 Blight to all living enemies, burst Blight on every enemy for 6 Flux damage per stack (consuming half, rounded up), and heal your Commander for 8 HP.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2367,7 +2367,7 @@
   {
     "id": "card_forge_colossus_construct",
     "name": "Sovereign Colossus",
-    "description": "Deploy an armored Forge Bulwark that blasts adjacent enemies and scales permanently with every Forge effect.",
+    "description": "Deploy an armored Forge Bulwark that blasts adjacent enemies and scales permanently with every Temper effect.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -2380,7 +2380,7 @@
   {
     "id": "card_forge_anvil_smith",
     "name": "Starlight Artificer",
-    "description": "Deploy a ranged Forge Skirmisher that generates Stars while shielding and empowering adjacent allies.",
+    "description": "Deploy a ranged Forge Skirmisher that generates Embers while shielding and empowering adjacent allies.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -2393,7 +2393,7 @@
   {
     "id": "card_forge_ember_drone",
     "name": "Crucible Drone",
-    "description": "Deploy a reforming Forge Swarm that grants 1 Star and scorches adjacent enemies on death.",
+    "description": "Deploy a reforming Forge Swarm that grants 1 Ember and deals 6 Flux damage to adjacent enemies on death.",
     "cardType": "Unit",
     "energyCost": 1,
     "targetRule": "DeployOrPromoteHex",
@@ -2406,7 +2406,7 @@
   {
     "id": "card_forge_bastion_knight",
     "name": "Gilded Paragon",
-    "description": "Deploy a heavy Forge Bulwark whose Starlight Bulwark shield scales with your persistent Stars.",
+    "description": "Deploy a heavy Forge Bulwark whose Starlight Bulwark shield scales with your persistent Embers.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -2419,7 +2419,7 @@
   {
     "id": "card_forge_star_cannon",
     "name": "Helios Star-Lance",
-    "description": "Deploy a long-range Forge Skirmisher that fires piercing Flux beams and generates 1 Star per cast.",
+    "description": "Deploy a long-range Forge Skirmisher that fires piercing Flux beams and generates 1 Ember per cast.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -2431,8 +2431,8 @@
   },
   {
     "id": "card_forge_world_anvil",
-    "name": "Astral Foundry",
-    "description": "Deploy an immobile Forge Banner that generates 1 Star and grants adjacent allies 14 Shield and +2 Attack each Clash Pulse.",
+    "name": "Starforged Anvil",
+    "description": "Deploy an immobile Forge Banner that generates 1 Ember and grants adjacent allies 8 Shield and +1 Attack each Clash Pulse.",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
@@ -2445,7 +2445,7 @@
   {
     "id": "card_forge_solar_titan",
     "name": "Aurelion, The Starforged",
-    "description": "Deploy a Heroic Legendary Forge Vanguard (+1 Command Phase Energy while alive) whose Zenith scales with every Star without spending them.",
+    "description": "Deploy a Heroic Legendary Forge Vanguard (+1 Command Phase Energy while alive) whose Zenith scales with every Ember without spending them.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -2471,7 +2471,7 @@
   {
     "id": "card_arm_gilded_plate",
     "name": "Gilded Plate",
-    "description": "Armor: +18 Max HP, +2 Armor, +3 Thorns, and 8 Shield on equip.",
+    "description": "Plating: +18 Max HP, +2 Armor, +3 Thorns, and 8 Shield on equip.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -2484,7 +2484,7 @@
   {
     "id": "card_arm_solar_aura_core",
     "name": "Solar Aura Core",
-    "description": "Equip Aura: +22 Max HP, +6 Flux. Each Clash Pulse, grant adjacent allies 14 Shield and +3 Attack.",
+    "description": "Equip Module: +22 Max HP, +6 Flux. Each Clash Pulse, grant adjacent allies 14 Shield and +3 Attack.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -2497,7 +2497,7 @@
   {
     "id": "card_stoke_the_forge",
     "name": "Stoke the Forge",
-    "description": "Gain 1 Star. Forge your Sovereign Colossus (+2 Attack, +4 Max HP, +8 Shield; promotes every 2nd Forge).",
+    "description": "Gain 1 Ember. Temper your Sovereign Colossus (+2 Attack, +4 Max HP, +8 Shield; promotes every 2nd Temper).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -2519,7 +2519,7 @@
   {
     "id": "card_celestial_hoard",
     "name": "Celestial Hoard",
-    "description": "Gain 2 Stars and draw 1 card. Exhausts on play.",
+    "description": "Gain 2 Embers and draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 0,
     "targetRule": "None",
@@ -2539,7 +2539,7 @@
   {
     "id": "card_hammer_of_dawn",
     "name": "Hammer of Dawn",
-    "description": "Spend 1 Star. Deal 15 Flux damage to an enemy and Forge your Sovereign Colossus (+2 Attack, +4 Max HP, +8 Shield).",
+    "description": "Spend 1 Ember. Deal 15 Flux damage to an enemy and Temper your Sovereign Colossus (+2 Attack, +4 Max HP, +8 Shield).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -2578,7 +2578,7 @@
   {
     "id": "card_astral_ascension",
     "name": "Astral Ascension",
-    "description": "Costs 2 Stars. Promote an allied unit to the next Tier, grant it 24 Shield, and draw 1 card. Exhaust.",
+    "description": "Costs 2 Embers. Promote an allied unit to the next Tier, grant it 24 Shield, and draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -2617,7 +2617,7 @@
   {
     "id": "card_starfall_barrage",
     "name": "Starfall Barrage",
-    "description": "Spend 2 Stars and consume all remaining Stars to deal 10 (+4 per Star) Flux damage to all enemies.",
+    "description": "Spend 2 Embers and consume all remaining Embers to deal 10 (+4 per Ember) Flux damage to all enemies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2685,7 +2685,7 @@
   {
     "id": "card_eclipse_star_moth",
     "name": "Corona Wisp",
-    "description": "Deploy a reforming ranged Eclipse Swarm that inflicts Plasma Burn and grants +2 Conduit on death.",
+    "description": "Deploy a reforming ranged Eclipse Swarm that inflicts 1 Plasma Burn and grants +1 Conduit on death.",
     "cardType": "Unit",
     "energyCost": 1,
     "targetRule": "DeployOrPromoteHex",
@@ -2711,7 +2711,7 @@
   {
     "id": "card_eclipse_lunar_obelisk",
     "name": "Eclipse Sundial",
-    "description": "Deploy an immobile Eclipse Banner that grants +3 Conduit and 16 Mana to adjacent allies each Clash Pulse.",
+    "description": "Deploy an immobile Eclipse Banner that grants +1 Conduit and 10 Mana to adjacent allies each Clash Pulse.",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
@@ -2737,7 +2737,7 @@
   {
     "id": "card_arm_lunar_mantle",
     "name": "Lunar Mantle",
-    "description": "Armor: +16 Max HP, +3 Flux, +2 Armor, +10 Shield. Gain 8 Shield whenever Polarity shifts.",
+    "description": "Plating: +16 Max HP, +3 Flux, +2 Armor, +10 Shield. Gain 8 Shield whenever Polarity shifts.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3105,7 +3105,7 @@
   {
     "id": "card_arm_piston_gauntlets",
     "name": "Piston Gauntlets",
-    "description": "Weapon: +4 Attack, +1 Armor. Whenever this unit shifts hexes, deal 5 Kinetic damage to adjacent enemies.",
+    "description": "Weapon: +4 Attack, +1 Armor. Whenever this unit Hex-Shifts, deal 5 Kinetic damage to adjacent enemies.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3118,7 +3118,7 @@
   {
     "id": "card_arm_inertial_plating",
     "name": "Inertial Plating",
-    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +22 Shield. Gain 12 Shield whenever this unit shifts hexes.",
+    "description": "Plating: +24 Max HP, +3 Armor, +3 Thorns, +22 Shield. Gain 12 Shield whenever this unit Hex-Shifts.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3475,7 +3475,7 @@
   {
     "id": "card_arm_aegis_carapace",
     "name": "Aegis Carapace",
-    "description": "Equip Armor: +38 Max HP, +4 Armor, +6 Thorns, and grant 20 Shield immediately.",
+    "description": "Equip Plating: +38 Max HP, +4 Armor, +6 Thorns, and grant 20 Shield immediately.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3488,7 +3488,7 @@
   {
     "id": "card_arm_war_banner_aura",
     "name": "War Banner Aura",
-    "description": "Equip Aura: +24 Max HP, +2 Armor. Each Clash Pulse, grant adjacent allies +3 Attack and 12 Shield.",
+    "description": "Equip Module: +24 Max HP, +2 Armor. Each Clash Pulse, grant adjacent allies +3 Attack and 12 Shield.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3514,7 +3514,7 @@
   {
     "id": "card_arm_flux_reactor",
     "name": "Flux Reactor",
-    "description": "Equip Aura: +10 Flux. Whenever the equipped unit casts its ability, grant 14 Mana to adjacent allies.",
+    "description": "Equip Module: +10 Flux. Whenever the equipped unit casts its ability, grant 14 Mana to adjacent allies.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3527,7 +3527,7 @@
   {
     "id": "card_forge_sunblade_duelist",
     "name": "Deploy Sunblade Duelist",
-    "description": "Deploy Sunblade Duelist (104 HP, 12 ATK). Lunge builds +1 \u2605 Star and 12 Shield.",
+    "description": "Deploy Sunblade Duelist (104 HP, 12 ATK) and gain +1 \u2739 Ember. Lunge strikes a single target, builds +1 \u2739 Ember, and grants 12 Shield.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -3541,7 +3541,7 @@
   {
     "id": "card_forge_cinder_artificer",
     "name": "Deploy Cinder Artificer",
-    "description": "Deploy Cinder Artificer (86 HP, Range 3). Blasts foes with Burn and Forges your Colossus.",
+    "description": "Deploy Cinder Artificer (86 HP, Range 3). Blasts foes with Burn and Tempers your Sovereign Colossus.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -3554,7 +3554,7 @@
   {
     "id": "card_forge_crucible_engineer",
     "name": "Deploy Crucible Engineer",
-    "description": "Deploy Crucible Engineer (126 HP, 4 Armor). Shields your whole squad scaled by Forges.",
+    "description": "Deploy Crucible Engineer (126 HP, 4 Armor). Shields your whole squad scaled by Temper stacks and Tempers your Sovereign Colossus.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -3567,7 +3567,7 @@
   {
     "id": "card_forge_hyperion_dreadnought",
     "name": "Summon Hyperion, Star-Titan",
-    "description": "Heroic Champion (184 HP, +1 Energy/Phase). Spends \u2605 Stars to meteor-blast all enemies and Forge.",
+    "description": "Costs 2 \u2739 Embers. Heroic Champion (184 HP, +1 Energy/Phase). Meteor-blasts all enemies scaled by \u2739 Embers without spending them and Tempers your Sovereign Colossus.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -3581,7 +3581,7 @@
   {
     "id": "card_forge_anvil_foundry_banner",
     "name": "Plant Foundry Bellows",
-    "description": "Banner: Each Clash Pulse generates +1 \u2605 Star and Forges (+3 ATK / +8 HP / +8 Shield).",
+    "description": "Banner: Each Clash Pulse generates +1 \u2739 Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
     "cardType": "Banner",
     "energyCost": 1,
     "targetRule": "EmptyDeployHex",
@@ -3593,8 +3593,8 @@
   },
   {
     "id": "card_forge_starlight_beacon",
-    "name": "Plant Starlight Conduit",
-    "description": "Banner: Each Clash Pulse grants all allies Shield scaled by total Forge count.",
+    "name": "Plant Starlight Beacon",
+    "description": "Banner: Each Clash Pulse grants all allies 6 (+2 per Temper stack) Shield.",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
@@ -3607,7 +3607,7 @@
   {
     "id": "card_forge_arm_crucible_sledge",
     "name": "Crucible Sledge",
-    "description": "Equip Weapon: +8 Attack, +15 Max HP. Generates +1 \u2605 Star each Clash Pulse.",
+    "description": "Equip Weapon: +8 Attack, +15 Max HP. Generates +1 \u2739 Ember each Clash Pulse.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3620,7 +3620,7 @@
   {
     "id": "card_forge_arm_bastion_rivets",
     "name": "Slag-Iron Rivets",
-    "description": "Equip Armor: +28 Max HP, +3 Armor, +6 Thorns, and +16 instant Shield.",
+    "description": "Equip Plating: +28 Max HP, +3 Armor, +6 Thorns, and +16 instant Shield.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3633,7 +3633,7 @@
   {
     "id": "card_forge_arm_forge_beacon_core",
     "name": "Starforge Relay Core",
-    "description": "Equip Aura: +10 Max HP, +8 Flux. Forges (+4/+10/+10) whenever this unit casts.",
+    "description": "Equip Module: +10 Max HP, +8 Flux. Tempers your Sovereign Colossus (+4 Attack, +10 Max HP, +10 Shield) whenever this unit casts.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3646,7 +3646,7 @@
   {
     "id": "card_forge_slag_shielding",
     "name": "Slag-Tempered Wall",
-    "description": "Grant all allies 10 Shield + 3 per Forge stack. Gain +1 \u2605 Star.",
+    "description": "Grant all allies 10 Shield + 3 per Temper stack. Gain +1 \u2739 Ember.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -3682,7 +3682,7 @@
   {
     "id": "card_forge_star_barrage",
     "name": "Starfall Anvil",
-    "description": "Spend 2 \u2605 Stars: Deal 14 + 5 per \u2605 Star Flux damage to all enemies.",
+    "description": "Spend 2 \u2739 Embers: Deal 14 + 5 per \u2739 Ember Flux damage to all enemies.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -3718,8 +3718,8 @@
   },
   {
     "id": "card_forge_masterwork_temper",
-    "name": "Masterwork Temper",
-    "description": "Promote target ally (+1 Tier) and grant +30 Shield. Draw 1 card. Exhaust.",
+    "name": "Masterwork Promotion",
+    "description": "Costs 1 \u2739 Ember. Promote target ally (+1 Tier) and grant +30 Shield. Draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3758,7 +3758,7 @@
   {
     "id": "card_forge_stoke_bellows",
     "name": "Stoke the Bellows",
-    "description": "Gain +2 \u2605 Stars and bank +1 Energy for next Command Phase. Exhausts.",
+    "description": "Gain +2 \u2739 Embers and bank +1 Energy for next Command Phase. Exhaust.",
     "cardType": "Order",
     "energyCost": 0,
     "targetRule": "None",
@@ -3778,7 +3778,7 @@
   {
     "id": "card_forge_molten_quench",
     "name": "Molten Quench",
-    "description": "Forge (+5 ATK / +14 HP / +18 Shield) and grant +2 Armor to all allies.",
+    "description": "Temper your Sovereign Colossus (+5 Attack, +14 Max HP, +18 Shield) and grant +2 Armor to all allies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -3817,7 +3817,7 @@
   {
     "id": "card_eclipse_penumbra_stalker",
     "name": "Deploy Penumbra Stalker",
-    "description": "Deploy Penumbra Stalker (90 HP, Assassin). Backstabs scale with Polarity & inflict Rift Bleed.",
+    "description": "Deploy Penumbra Stalker (90 HP, Assassin). Solar strikes with Rift Bleed; Umbral shields the lowest-HP ally.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -3882,7 +3882,7 @@
   {
     "id": "card_eclipse_helios_prism",
     "name": "Plant Solstice Prism",
-    "description": "Banner: Fires a Polarity-scaled bolt at the weakest enemy each Clash Pulse.",
+    "description": "Banner: Each Clash Pulse, Solar blasts the lowest-HP enemy and Umbral shields the lowest-HP ally, scaled by Conduit.",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
@@ -3908,7 +3908,7 @@
   {
     "id": "card_eclipse_arm_umbral_shroud",
     "name": "Umbral Shroud",
-    "description": "Equip Armor: +20 Max HP, +2 Armor. Gains 14 Shield on Polarity Shift.",
+    "description": "Equip Plating: +20 Max HP, +2 Armor. Gains 14 Shield on Polarity Shift.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3921,7 +3921,7 @@
   {
     "id": "card_eclipse_arm_conduit_crown",
     "name": "Astral Conduit Band",
-    "description": "Equip Aura: +10 Flux, +0.10 Haste. Gains +1 Conduit whenever Polarity shifts.",
+    "description": "Equip Module: +10 Flux, +0.10 Haste. Gains +1 Conduit whenever Polarity shifts.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -4194,7 +4194,7 @@
   {
     "id": "card_eclipse_solstice_vow",
     "name": "Solstice Alignment",
-    "description": "Shift Polarity twice (+3 Conduit total) and draw 1 card. Exhausts.",
+    "description": "Shift Polarity twice (+3 Conduit total) and draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 0,
     "targetRule": "None",
@@ -4221,7 +4221,7 @@
   {
     "id": "card_kinetic_vector_interceptor",
     "name": "Deploy Vector Interceptor",
-    "description": "Deploy Vector Interceptor (88 HP, High Haste). Dashes in, cleaves 16 Kinetic, shields self.",
+    "description": "Deploy Vector Interceptor (74 HP, High Haste). Dashes in, cleaves 12 Kinetic, shields self for 8.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -4234,7 +4234,7 @@
   {
     "id": "card_kinetic_gravity_anchor",
     "name": "Deploy Gravity Mag-Lancer",
-    "description": "Deploy Gravity Mag-Lancer (132 HP, 4 Armor). Drags all foes inward + applies Stasis.",
+    "description": "Deploy Gravity Mag-Lancer (116 HP, 4 Armor). Drags all foes inward for 8 Kinetic and shields self for 12.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -4247,7 +4247,7 @@
   {
     "id": "card_kinetic_recoil_gunner",
     "name": "Deploy Recoil Gunner",
-    "description": "Deploy Recoil Gunner (86 HP, Range 3). Blasts targets 2 hexes back with Overload.",
+    "description": "Deploy Recoil Gunner (76 HP, Range 3). Blasts targets 2 hexes back with Overload on collision.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -4273,7 +4273,7 @@
   {
     "id": "card_kinetic_repulsor_pylon",
     "name": "Plant Repulsor Pylon",
-    "description": "Banner: Grants +8 Shield whenever any ally shifts hexes.",
+    "description": "Banner: Grants +6 Shield whenever any ally Hex-Shifts.",
     "cardType": "Banner",
     "energyCost": 1,
     "targetRule": "EmptyDeployHex",
@@ -4299,7 +4299,7 @@
   {
     "id": "card_kinetic_arm_pile_driver",
     "name": "Hydraulic Piledriver",
-    "description": "Equip Weapon: +6 Attack, +10 Max HP. Gains 7 Shield whenever shifted.",
+    "description": "Equip Weapon: +6 Attack, +10 Max HP. Gains 7 Shield whenever it Hex-Shifts.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -4312,7 +4312,7 @@
   {
     "id": "card_kinetic_arm_vector_thrusters",
     "name": "Mach-6 Jet Harness",
-    "description": "Equip Armor: +16 Max HP, +0.12 Haste. Gains +1 Attack whenever shifted.",
+    "description": "Equip Plating: +16 Max HP, +0.12 Haste. Gains +1 Attack whenever it Hex-Shifts.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -4325,7 +4325,7 @@
   {
     "id": "card_kinetic_arm_shockwave_gyro",
     "name": "Shockwave Gyro",
-    "description": "Equip Aura: +14 Max HP, +2 Armor. Shifts shock adjacent enemies for 7 Kinetic.",
+    "description": "Equip Module: +14 Max HP, +2 Armor. Hex-Shifts shock adjacent enemies for 7 Kinetic.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -4686,7 +4686,7 @@
   {
     "id": "card_chrono_arm_dilation_plate",
     "name": "Dilation Carapace",
-    "description": "Equip Armor: +22 Max HP, +2 Armor, +0.10 Haste. Grants +10 Mana each Pulse.",
+    "description": "Equip Plating: +22 Max HP, +2 Armor, +0.10 Haste. Grants +10 Mana each Pulse.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -4699,7 +4699,7 @@
   {
     "id": "card_chrono_time_bank",
     "name": "Borrow Tomorrow",
-    "description": "Gain +1 Energy now and bank +1 Energy for next Command Phase. Exhausts.",
+    "description": "Gain +1 Energy now and bank +1 Energy for next Command Phase. Exhaust.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -4831,7 +4831,7 @@
   {
     "id": "card_ossuary_brood_hive",
     "name": "Plant Abyssal Brood Hive",
-    "description": "Banner: Spawns a Bone Drone and spreads 1 Blight to all enemies every Clash Pulse.",
+    "description": "Banner: Spawns a Spore Skitterer and spreads 1 Blight to all enemies every Clash Pulse.",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
@@ -4857,7 +4857,7 @@
   {
     "id": "card_ossuary_arm_spore_carapace",
     "name": "Spore-Vented Carapace",
-    "description": "Equip Armor: +26 Max HP, +2 Armor, +4 Thorns. Inflicts 3 Blight on all foes when killed.",
+    "description": "Equip Plating: +26 Max HP, +2 Armor, +4 Thorns. Inflicts 3 Blight on all foes when killed.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -5042,7 +5042,7 @@
   {
     "id": "card_aegis_arm_reactive_shield",
     "name": "Reactive Capacitor",
-    "description": "Equip Armor: +22 Max HP, +3 Armor. Shocks adjacent enemies when gaining Shield.",
+    "description": "Equip Plating: +22 Max HP, +3 Armor. Deals 5 Flux damage to adjacent enemies when gaining Shield.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -5288,7 +5288,7 @@
   {
     "id": "card_arm_titan_plating",
     "name": "Titan Blast-Plating",
-    "description": "Equip Armor: +42 Max HP, +4 Armor, +5 Thorns.",
+    "description": "Equip Plating: +42 Max HP, +4 Armor, +5 Thorns.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5301,7 +5301,7 @@
   {
     "id": "card_arm_command_standard",
     "name": "Officer's Commission",
-    "description": "Equip Aura: +16 HP, +5 ATK/Flux, +18 Shield & instantly PROMOTES target 1 Tier!",
+    "description": "Equip Module: +16 HP, +5 ATK/Flux, +18 Shield & instantly PROMOTES target 1 Tier!",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5314,7 +5314,7 @@
   {
     "id": "card_arm_surge_halo",
     "name": "Overclocked Halo",
-    "description": "Equip Aura: +8 Flux, +0.15 Haste. Feeds +12 Mana to adjacent allies each Pulse.",
+    "description": "Equip Module: +8 Flux, +0.15 Haste. Feeds +12 Mana to adjacent allies each Pulse.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -5699,7 +5699,7 @@
   },
   {
     "id": "card_neutral_blood_oath_rank",
-    "name": "Blood-Oath Rank",
+    "name": "Blood-Oath Promotion",
     "description": "Lose 4 Commander HP. Promote target ally to the next Tier, heal it for 24 HP, and grant it 25 Mana. Exhaust.",
     "cardType": "Order",
     "energyCost": 1,
@@ -5815,7 +5815,7 @@
   {
     "id": "card_neutral_aug_chevron_plate",
     "name": "Chevron Plate",
-    "description": "Equip Armor: +14 Max HP, +2 Armor, and promotes target ally 1 Tier on attach.",
+    "description": "Equip Plating: +14 Max HP, +2 Armor, and promotes target ally 1 Tier on attach.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5854,7 +5854,7 @@
   {
     "id": "card_neutral_aug_drill_banner",
     "name": "Drill Banner",
-    "description": "Equip Aura: +12 Max HP, +3 Attack, promotes target 1 Tier on attach, and grants allies within radius 1 10 Shield whenever it casts.",
+    "description": "Equip Module: +12 Max HP, +3 Attack, promotes target 1 Tier on attach, and grants allies within radius 1 10 Shield whenever it casts.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5867,7 +5867,7 @@
   {
     "id": "card_neutral_aug_warlord_crest",
     "name": "Warlord Crest",
-    "description": "Equip Armor: +24 Max HP, +3 Armor, +6 Thorns, +20 Shield on attach, and promotes target ally 1 Tier.",
+    "description": "Equip Plating: +24 Max HP, +3 Armor, +6 Thorns, +20 Shield on attach, and promotes target ally 1 Tier.",
     "cardType": "Augment",
     "energyCost": 3,
     "targetRule": "AnyAlly",
@@ -5932,7 +5932,7 @@
   {
     "id": "card_aegis_radiant_investiture",
     "name": "Radiant Investiture",
-    "description": "Equip Armor: +18 Max HP, +3 Armor, +24 Shield on attach, and promotes target ally 1 Tier.",
+    "description": "Equip Plating: +18 Max HP, +3 Armor, +24 Shield on attach, and promotes target ally 1 Tier.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6005,7 +6005,7 @@
   {
     "id": "card_ossuary_blight_apotheosis",
     "name": "Blight Apotheosis",
-    "description": "Promote target ally to the next Tier, heal it for 22 HP and grant 16 Shield, then inflict 2 Blight and burst half the Blight on enemies within radius 2 of it for 6 Flux damage per stack. Exhaust.",
+    "description": "Promote target ally to the next Tier, heal it for 22 HP and grant 16 Shield, then inflict 2 Blight and burst Blight on enemies within radius 2 of it for 6 Flux damage per stack (consuming half, rounded up). Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6164,8 +6164,8 @@
   },
   {
     "id": "card_forge_anvil_tempering",
-    "name": "Anvil Tempering",
-    "description": "Gain 1 Star. Promote target ally to the next Tier, permanently grant it +2 Armor, and grant it 14 Shield. Exhaust.",
+    "name": "Anvil Promotion",
+    "description": "Gain 1 Ember. Promote target ally to the next Tier, permanently grant it +2 Armor, and grant it 14 Shield. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6205,7 +6205,7 @@
   {
     "id": "card_forge_starforged_crest",
     "name": "Starforged Crest",
-    "description": "Costs 1 Star. Equip Armor: +22 Max HP, +4 Attack, +3 Armor, +22 Shield on attach, and promotes target ally 1 Tier.",
+    "description": "Costs 1 Ember. Equip Plating: +22 Max HP, +4 Attack, +3 Armor, +22 Shield on attach, and promotes target ally 1 Tier.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6291,7 +6291,7 @@
   {
     "id": "card_eclipse_syzygy_mantle",
     "name": "Syzygy Mantle",
-    "description": "Equip Aura: +14 Max HP, +5 Flux, +16 Shield on attach, and promotes target ally 1 Tier.",
+    "description": "Equip Module: +14 Max HP, +5 Flux, +16 Shield on attach, and promotes target ally 1 Tier.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6387,7 +6387,7 @@
   {
     "id": "card_forge_slag_cinder_burst",
     "name": "Slag Cinder Burst",
-    "description": "Gain 1 Star. Deal 12 (+4 per Forge stack) Flux damage and inflict 2 Plasma Burn on enemies within radius 1 of the target enemy.",
+    "description": "Gain 1 Ember. Deal 12 (+4 per Temper stack) Flux damage and inflict 2 Plasma Burn on enemies within radius 1 of the target enemy.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -6437,7 +6437,7 @@
   {
     "id": "card_forge_tempering_hammer",
     "name": "Tempering Hammer",
-    "description": "Forge your Sovereign Colossus (+2 Attack, +6 Max HP, +10 Shield), grant target ally +3 Attack and 18 Shield.",
+    "description": "Temper your Sovereign Colossus (+2 Attack, +6 Max HP, +10 Shield), grant target ally +3 Attack and 18 Shield.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -6479,7 +6479,7 @@
   {
     "id": "card_forge_aug_slag_furnace_coil",
     "name": "Slag-Furnace Coil",
-    "description": "Equip Aura: +12 Max HP, +2 Armor. Whenever this unit attacks, inflict 2 Plasma Burn on its target and gain 6 Shield.",
+    "description": "Equip Module: +12 Max HP, +2 Armor. Whenever this unit attacks, inflict 2 Plasma Burn on its target and gain 6 Shield.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -6492,7 +6492,7 @@
   {
     "id": "card_forge_solar_crucible",
     "name": "Solar Crucible",
-    "description": "Costs 1 Star. Forge your Sovereign Colossus (+6 Attack, +18 Max HP, +24 Shield), deal 22 (+60% Flux + 5 per Forge stack) Flux damage and 3 Plasma Burn to ALL enemies, and grant all allies 20 Shield, +2 Armor, and +3 Attack. Exhaust.",
+    "description": "Costs 1 Ember. Temper your Sovereign Colossus (+6 Attack, +18 Max HP, +24 Shield), deal 22 (+60% Flux + 5 per Temper stack) Flux damage and 3 Plasma Burn to ALL enemies, and grant all allies 20 Shield, +2 Armor, and +3 Attack. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -6653,7 +6653,7 @@
   {
     "id": "card_eclipse_aug_twilight_prism",
     "name": "Twilight Prism",
-    "description": "Equip Aura: +10 Max HP, +5 Flux. Whenever this unit casts its ability, gain 1 Conduit and grant adjacent allies 12 Mana.",
+    "description": "Equip Module: +10 Max HP, +5 Flux. Whenever this unit casts its ability, gain 1 Conduit and grant adjacent allies 12 Mana.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -6838,7 +6838,7 @@
   {
     "id": "card_kinetic_aug_momentum_coil",
     "name": "Momentum Coil",
-    "description": "Equip Aura: +12 Max HP, +0.10 Haste. Whenever this unit shifts hexes, grant it 15 Mana and +0.06 Haste.",
+    "description": "Equip Module: +12 Max HP, +0.10 Haste. Whenever this unit Hex-Shifts, grant it 15 Mana and +0.06 Haste.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -7005,7 +7005,7 @@
   {
     "id": "card_neutral_astral_paragon",
     "name": "Deploy Astral Paragon",
-    "description": "Deploy Astral Paragon (196 HP, 6 Armor, 10% Leech). Mythic-contender Vanguard that strips Shield, ramps every Pulse, and shields allies.",
+    "description": "Deploy Astral Paragon (196 HP, 6 Armor, 10% Leech). Heroic Vanguard that strips Shield, ramps every Pulse, and shields allies.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -7031,7 +7031,7 @@
   {
     "id": "card_aegis_solaris_colossus",
     "name": "Deploy Solaris Colossus",
-    "description": "Deploy Solaris Colossus (220 HP, 8 Armor). Mythic-contender Bulwark that stacks Armor and Shield, retaliates with Solar Flux, and shield-bashes bosses.",
+    "description": "Deploy Solaris Colossus (220 HP, 8 Armor). Heroic Bulwark that stacks Armor and Shield, retaliates with Solar Flux, and shield-bashes foes.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -7057,7 +7057,7 @@
   {
     "id": "card_ossuary_plague_tyrant",
     "name": "Deploy Plague Tyrant",
-    "description": "Deploy Plague Tyrant (210 HP, 6 Armor, 16% Leech). Mythic-contender Bulwark that saturates bosses with Blight, grows Max HP, and bursts Blight sustainably.",
+    "description": "Deploy Plague Tyrant (210 HP, 6 Armor, 16% Leech). Heroic Bulwark that saturates foes with Blight, grows Max HP, and bursts Blight sustainably.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -7083,7 +7083,7 @@
   {
     "id": "card_chrono_aeon_sentinel",
     "name": "Deploy Aeon Sentinel",
-    "description": "Deploy Aeon Sentinel (192 HP, 24 Flux, 1.20 Haste). Mythic-contender Vanguard that stacks Rift Bleed, siphons boss Mana, and accelerates allied Haste and Mana.",
+    "description": "Deploy Aeon Sentinel (192 HP, 24 Flux, 1.20 Haste). Heroic Vanguard that stacks Rift Bleed, siphons Mana, and accelerates allied Haste and Mana.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -7096,7 +7096,7 @@
   {
     "id": "card_forge_slag_artificer",
     "name": "Deploy Slag Artificer",
-    "description": "Deploy Slag Artificer (130 HP, 4 Armor). Gains Stars, inflicts Plasma Burn and Overload, and shields itself.",
+    "description": "Deploy Slag Artificer (130 HP, 4 Armor). Gains Embers, inflicts Plasma Burn and Overload, and shields itself.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -7109,7 +7109,7 @@
   {
     "id": "card_forge_starfire_behemoth",
     "name": "Deploy Starfire Behemoth",
-    "description": "Deploy Starfire Behemoth (225 HP, 7 Armor). Mythic-contender Bulwark that generates Stars, scales damage per Star with Plasma Burn, and fortifies Armor.",
+    "description": "Deploy Starfire Behemoth (210 HP, 7 Armor). Heroic Bulwark that generates Embers, scales damage per Ember with Plasma Burn, and fortifies Armor.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -7135,7 +7135,7 @@
   {
     "id": "card_eclipse_celestial_seraph",
     "name": "Deploy Celestial Seraph",
-    "description": "Deploy Celestial Seraph (195 HP, 25 Flux, 5 Armor). Mythic-contender Skirmisher scaling with Conduit across Solar shields/burn and Umbral Flux/Mana surges.",
+    "description": "Deploy Celestial Seraph (195 HP, 25 Flux, 5 Armor). Heroic Skirmisher scaling with Conduit across Solar shields/burn and Umbral Flux/Mana surges.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -7148,7 +7148,7 @@
   {
     "id": "card_kinetic_shock_lancer",
     "name": "Deploy Shock Lancer",
-    "description": "Deploy Shock Lancer (128 HP, 16 ATK, Range 2). Dashes and cleaves with Overload and Rift Bleed, gaining Shield whenever it shifts.",
+    "description": "Deploy Shock Lancer (128 HP, 16 ATK, Range 2). Dashes and cleaves with Overload and Rift Bleed, gaining Shield whenever it Hex-Shifts.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -7161,7 +7161,7 @@
   {
     "id": "card_kinetic_orbital_vanguard",
     "name": "Deploy Orbital Vanguard",
-    "description": "Deploy Orbital Vanguard (215 HP, 23 ATK, 6 Armor). Mythic-contender Vanguard that strips Shield, dashes and cleaves, and ramps Attack and Haste every cast.",
+    "description": "Deploy Orbital Vanguard (200 HP, 20 ATK, 6 Armor). Heroic Vanguard that strips Shield, dashes and cleaves, and ramps Attack and Haste every cast.",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",

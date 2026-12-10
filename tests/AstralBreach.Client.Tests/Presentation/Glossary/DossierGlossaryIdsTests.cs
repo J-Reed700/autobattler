@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -13,7 +14,7 @@ public sealed class DossierGlossaryIdsTests
         IEnumerable<string> ids =
         [
             DossierGlossaryIds.LegendaryHero, DossierGlossaryIds.Ascension, DossierGlossaryIds.Reforming, DossierGlossaryIds.Thorns,
-            DossierGlossaryIds.Freeze, DossierGlossaryIds.Stars, DossierGlossaryIds.Fracture,
+            DossierGlossaryIds.Freeze, DossierGlossaryIds.Ember, DossierGlossaryIds.Fracture,
             .. Enum.GetValues<ArmamentSlot>().Select(DossierGlossaryIds.Slot),
             .. Enum.GetValues<UnitTrait>().Select(DossierGlossaryIds.Trait),
             .. Enum.GetValues<StatusType>().Select(DossierGlossaryIds.Status),
@@ -27,8 +28,8 @@ public sealed class DossierGlossaryIdsTests
 
     [Theory]
     [MemberData(nameof(Slots))]
-    public void ASlotOpensTheEntryTitledForIt(ArmamentSlot slot) =>
-        Assert.Equal(slot.ToString(), GlossaryLookup.Get(DossierGlossaryIds.Slot(slot)).Title);
+    public void ASlotOpensTheEntryTitledForItsPlayerFacingBadge(ArmamentSlot slot) =>
+        Assert.Equal(BadgeText.ForArmamentSlot(slot), GlossaryLookup.Get(DossierGlossaryIds.Slot(slot)).Title.ToUpperInvariant());
 
     [Fact]
     public void ATraitOpensItsTraitEntry() => Assert.Equal("trait_eclipse", DossierGlossaryIds.Trait(UnitTrait.Eclipse));

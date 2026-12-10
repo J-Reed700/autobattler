@@ -1067,8 +1067,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[3]~ Control (StarChartSket
   mouse_filter = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~ MarginContainer visible
   position = (0.0000, -62.0000)
-  size = (902.0000, 62.0000)
-  minimum_size = (902.0000, 62.0000)
+  size = (914.0000, 62.0000)
+  minimum_size = (914.0000, 62.0000)
   layout_mode = 0
   anchor_top = 1.0000
   anchor_bottom = 1.0000
@@ -1078,14 +1078,14 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~ MarginContainer visibl
   theme_override_constants/margin_bottom = 22
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~ PanelContainer (StarChartLegendBar) visible
   position = (0.0000, 0.0000)
-  size = (874.0000, 40.0000)
-  minimum_size = (874.0000, 40.0000)
+  size = (886.0000, 40.0000)
+  minimum_size = (886.0000, 40.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#7f65700c307f345c
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (872.0000, 38.0000)
-  minimum_size = (872.0000, 38.0000)
+  size = (884.0000, 38.0000)
+  minimum_size = (884.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -1093,8 +1093,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~ MarginContai
   theme_override_constants/margin_bottom = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (856.0000, 28.0000)
-  minimum_size = (856.0000, 28.0000)
+  size = (868.0000, 28.0000)
+  minimum_size = (868.0000, 28.0000)
   layout_mode = 2
   theme_override_constants/separation = 4
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -1189,16 +1189,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (62.0000, 20.0000)
-  minimum_size = (62.0000, 20.0000)
+  size = (74.0000, 20.0000)
+  minimum_size = (74.0000, 20.0000)
   layout_mode = 2
-  tooltip_text = "Hover or click to highlight Forge Campfires."
+  tooltip_text = "Hover or click to highlight Astral Foundries."
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#7a2f86604c2914a8
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (60.0000, 18.0000)
-  minimum_size = (60.0000, 18.0000)
+  size = (72.0000, 18.0000)
+  minimum_size = (72.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 5
@@ -1207,8 +1207,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (50.0000, 14.0000)
-  minimum_size = (50.0000, 14.0000)
+  size = (62.0000, 14.0000)
+  minimum_size = (62.0000, 14.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
@@ -1224,13 +1224,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 0.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (44.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
   theme_override_font_sizes/font_size = 9
-  text = "FORGE"
+  text = "FOUNDRY"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -3499,8 +3499,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[0]~ TextureRect
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~ PanelContainer visible
   position = (11.0000, -15.0000)
-  size = (44.0000, 20.0000)
-  minimum_size = (44.0000, 20.0000)
+  size = (37.0000, 20.0000)
+  minimum_size = (37.0000, 20.0000)
   layout_mode = 0
   offset_left = 11.0000
   offset_top = -15.0000
@@ -3511,8 +3511,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~ PanelContai
   theme_override_styles/panel = StyleBoxFlat#61729211d71f2be3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (41.0000, 18.0000)
-  minimum_size = (41.0000, 18.0000)
+  size = (34.0000, 18.0000)
+  minimum_size = (34.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -3521,13 +3521,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~/[0]~ Margin
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (27.0000, 14.0000)
-  minimum_size = (27.0000, 14.0000)
+  size = (20.0000, 14.0000)
+  minimum_size = (20.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8480, 0.6004, 0.6369, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "APEX"
+  text = "OVR"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[2]~ PanelContainer visible
@@ -3907,8 +3907,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[3]~ Control (StarChartSket
   mouse_filter = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~ MarginContainer visible
   position = (0.0000, 776.0000)
-  size = (902.0000, 62.0000)
-  minimum_size = (902.0000, 62.0000)
+  size = (914.0000, 62.0000)
+  minimum_size = (914.0000, 62.0000)
   layout_mode = 0
   anchor_top = 1.0000
   anchor_bottom = 1.0000
@@ -3918,14 +3918,14 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~ MarginContainer visibl
   theme_override_constants/margin_bottom = 22
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~ PanelContainer (StarChartLegendBar) visible
   position = (28.0000, 0.0000)
-  size = (874.0000, 40.0000)
-  minimum_size = (874.0000, 40.0000)
+  size = (886.0000, 40.0000)
+  minimum_size = (886.0000, 40.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#7f65700c307f345c
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
-  size = (872.0000, 38.0000)
-  minimum_size = (872.0000, 38.0000)
+  size = (884.0000, 38.0000)
+  minimum_size = (884.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -3933,8 +3933,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~ MarginContai
   theme_override_constants/margin_bottom = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (856.0000, 28.0000)
-  minimum_size = (856.0000, 28.0000)
+  size = (868.0000, 28.0000)
+  minimum_size = (868.0000, 28.0000)
   layout_mode = 2
   theme_override_constants/separation = 4
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -4029,16 +4029,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~ PanelContainer visible
   position = (151.0000, 0.0000)
-  size = (62.0000, 28.0000)
-  minimum_size = (62.0000, 20.0000)
+  size = (74.0000, 28.0000)
+  minimum_size = (74.0000, 20.0000)
   layout_mode = 2
-  tooltip_text = "Hover or click to highlight Forge Campfires."
+  tooltip_text = "Hover or click to highlight Astral Foundries."
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#7a2f86604c2914a8
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
-  size = (60.0000, 26.0000)
-  minimum_size = (60.0000, 18.0000)
+  size = (72.0000, 26.0000)
+  minimum_size = (72.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 5
@@ -4047,8 +4047,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (5.0000, 2.0000)
-  size = (50.0000, 22.0000)
-  minimum_size = (50.0000, 14.0000)
+  size = (62.0000, 22.0000)
+  minimum_size = (62.0000, 14.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
@@ -4064,16 +4064,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ Label visible
   position = (18.0000, 4.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (44.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
   theme_override_font_sizes/font_size = 9
-  text = "FORGE"
+  text = "FOUNDRY"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (217.0000, 0.0000)
+  position = (229.0000, 0.0000)
   size = (68.0000, 28.0000)
   minimum_size = (68.0000, 20.0000)
   layout_mode = 2
@@ -4118,7 +4118,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[3]~/[0
   text = "MARKET"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[4]~ PanelContainer visible
-  position = (289.0000, 0.0000)
+  position = (301.0000, 0.0000)
   size = (68.0000, 28.0000)
   minimum_size = (68.0000, 20.0000)
   layout_mode = 2
@@ -4163,7 +4163,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[4]~/[0
   text = "SHRINE"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[5]~ PanelContainer visible
-  position = (361.0000, 0.0000)
+  position = (373.0000, 0.0000)
   size = (62.0000, 28.0000)
   minimum_size = (62.0000, 20.0000)
   layout_mode = 2
@@ -4208,7 +4208,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[5]~/[0
   text = "VAULT"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[6]~ PanelContainer visible
-  position = (427.0000, 0.0000)
+  position = (439.0000, 0.0000)
   size = (68.0000, 28.0000)
   minimum_size = (68.0000, 20.0000)
   layout_mode = 2
@@ -4253,7 +4253,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[6]~/[0
   text = "ARMORY"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[7]~ PanelContainer visible
-  position = (499.0000, 0.0000)
+  position = (511.0000, 0.0000)
   size = (55.0000, 28.0000)
   minimum_size = (55.0000, 20.0000)
   layout_mode = 2
@@ -4298,7 +4298,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[7]~/[0
   text = "BOSS"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (558.0000, 0.0000)
+  position = (570.0000, 0.0000)
   size = (64.0000, 28.0000)
   minimum_size = (64.0000, 19.0000)
   layout_mode = 2
@@ -4333,7 +4333,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[8]~/[0
   text = "◆ HAZARD"
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[9]~ ColorRect visible
-  position = (626.0000, 5.0000)
+  position = (638.0000, 5.0000)
   size = (1.0000, 18.0000)
   minimum_size = (1.0000, 18.0000)
   custom_minimum_size = (1.0000, 18.0000)
@@ -4342,7 +4342,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[9]~ Co
   mouse_filter = 2
   color = rgba(0.2450, 0.2880, 0.3650, 1.0000)
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[10]~ Button visible
-  position = (631.0000, 0.0000)
+  position = (643.0000, 0.0000)
   size = (80.0000, 28.0000)
   minimum_size = (80.0000, 25.0000)
   custom_minimum_size = (0.0000, 24.0000)
@@ -4362,7 +4362,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[10]~ B
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "✎ SKETCH"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[11]~ Button visible
-  position = (715.0000, 5.0000)
+  position = (727.0000, 5.0000)
   size = (18.0000, 18.0000)
   minimum_size = (18.0000, 18.0000)
   custom_minimum_size = (18.0000, 18.0000)
@@ -4375,7 +4375,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[11]~ B
   theme_override_styles/pressed = StyleBoxFlat#9376177852523967
   theme_override_styles/hover = StyleBoxFlat#9376177852523967
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[12]~ Button visible
-  position = (737.0000, 5.0000)
+  position = (749.0000, 5.0000)
   size = (18.0000, 18.0000)
   minimum_size = (18.0000, 18.0000)
   custom_minimum_size = (18.0000, 18.0000)
@@ -4388,7 +4388,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[12]~ B
   theme_override_styles/pressed = StyleBoxFlat#7a71a80ab714fc7a
   theme_override_styles/hover = StyleBoxFlat#7a71a80ab714fc7a
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[13]~ Button visible
-  position = (759.0000, 5.0000)
+  position = (771.0000, 5.0000)
   size = (18.0000, 18.0000)
   minimum_size = (18.0000, 18.0000)
   custom_minimum_size = (18.0000, 18.0000)
@@ -4401,7 +4401,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[13]~ B
   theme_override_styles/pressed = StyleBoxFlat#87959974d5467523
   theme_override_styles/hover = StyleBoxFlat#87959974d5467523
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ Button visible
-  position = (781.0000, 0.0000)
+  position = (793.0000, 0.0000)
   size = (35.0000, 28.0000)
   minimum_size = (35.0000, 28.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -4422,7 +4422,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ B
   disabled = true
   text = "↶"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[15]~ Button visible
-  position = (820.0000, 0.0000)
+  position = (832.0000, 0.0000)
   size = (36.0000, 28.0000)
   minimum_size = (36.0000, 26.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -4601,7 +4601,7 @@ draws of StarChartFolioSurface, call 103: string FontFile "" (138.8243, 43.0000)
 draws of StarChartFolioSurface, call 104: string FontFile "" (438.0558, 43.0000) "OUTER BREACH" Center width=227.4876 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 105: string FontFile "" (712.2874, 43.0000) "VAULT" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 106: string FontFile "" (837.0311, 43.0000) "CITADEL APPROACH" Center width=227.4877 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
-draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FORGE" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
+draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FOUNDRY" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 108: string FontFile "" (1211.0065, 43.0000) "SANCTUM" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 109: line (751.2874, 64.0000) (751.2874, 798.0000) rgba(0.1800, 0.1400, 0.1100, 0.1300) width=1.0000 antialiased=True
 draws of StarChartFolioSurface, call 110: line (1150.2627, 64.0000) (1150.2627, 798.0000) rgba(0.1800, 0.1400, 0.1100, 0.1300) width=1.0000 antialiased=True
@@ -7461,7 +7461,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "4 Hostiles • Threat +0% HP / +0% ATK."
+  text = "4 Hostiles • Danger +0% HP / +0% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -9166,7 +9166,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[241] #12bae0014e0bb52a
+  text = text[241] #93650cb2340cd57f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11163,7 +11163,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[243] #145b258cff340af0
+  text = text[243] #79654da91b26a9b9
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -12948,7 +12948,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[297] #74ec9c1e1c3186d3
+  text = text[297] #c5400710c7905950
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -14398,7 +14398,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (321.0000, 20.0000)
-  minimum_size = (262.0000, 20.0000)
+  minimum_size = (276.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
@@ -14433,16 +14433,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (134.0000, 0.0000)
-  size = (128.0000, 20.0000)
-  minimum_size = (128.0000, 20.0000)
+  size = (142.0000, 20.0000)
+  minimum_size = (142.0000, 20.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#61729211d71f2be3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (125.0000, 18.0000)
-  minimum_size = (125.0000, 18.0000)
+  size = (139.0000, 18.0000)
+  minimum_size = (139.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -14451,13 +14451,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (111.0000, 14.0000)
-  minimum_size = (111.0000, 14.0000)
+  size = (125.0000, 14.0000)
+  minimum_size = (125.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8480, 0.6004, 0.6369, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "APEX OVERCLOCKED"
+  text = "OVERCLOCKED SECTOR"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -14530,7 +14530,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[307] #5df3c86978390499
+  text = text[309] #089087b69aec9175
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15442,7 +15442,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "6 Hostiles • Threat +17% HP / +13% ATK."
+  text = "6 Hostiles • Danger +17% HP / +13% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -16591,22 +16591,22 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (321.0000, 20.0000)
-  minimum_size = (128.0000, 20.0000)
+  minimum_size = (142.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (128.0000, 20.0000)
-  minimum_size = (128.0000, 20.0000)
+  size = (142.0000, 20.0000)
+  minimum_size = (142.0000, 20.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#87a5808abbfb7ff6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (125.0000, 18.0000)
-  minimum_size = (125.0000, 18.0000)
+  size = (139.0000, 18.0000)
+  minimum_size = (139.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -16615,24 +16615,24 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (111.0000, 14.0000)
-  minimum_size = (111.0000, 14.0000)
+  size = (125.0000, 14.0000)
+  minimum_size = (125.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9388, 0.7297, 0.5626, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "FLOOR 04 • FORGE"
+  text = "FLOOR 04 • FOUNDRY"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 25.0000)
   size = (321.0000, 19.0000)
-  minimum_size = (139.0000, 19.0000)
+  minimum_size = (112.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "Astral Forge Camp"
+  text = "Astral Foundry"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ HBoxContainer hidden
   position = (0.0000, 49.0000)
   size = (324.0000, 34.0000)
@@ -27732,7 +27732,7 @@ draws of StarChartLanesCanvas, call 1340: arc (930.0294, 432.4321) radius=45.000
 draws of StarChartLanesCanvas, call 1341: arc (967.2256, 722.0340) radius=40.4587 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.7795) width=2.1000 antialiased=True
 draws of StarChartLanesCanvas, call 1342: arc (967.2256, 722.0340) radius=41.5000 from=0.0000 to=6.2832 points=40 rgba(0.9200, 0.6800, 0.1800, 0.6429) width=2.4000 antialiased=True
 draws of StarChartLanesCanvas, call 1343: arc (967.2256, 722.0340) radius=45.0000 from=0.0000 to=6.2832 points=40 rgba(0.7400, 0.2200, 0.1400, 0.4822) width=1.6000 antialiased=True
--- checkpoint 16 at frame 17: #0369712b3bcfdc21 over 1755 blocks
+-- checkpoint 16 at frame 17: #290a453131fe1429 over 1755 blocks
 == checkpoint 17 at frame 18: the elite pill clicked: the spotlight pinned
 resource ShaderMaterial#4bef8c7b1d6c3673
   shader = Shader#56964ebf58a895dd
@@ -29367,7 +29367,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (321.0000, 20.0000)
-  minimum_size = (262.0000, 20.0000)
+  minimum_size = (276.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 6
@@ -29402,16 +29402,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (134.0000, 0.0000)
-  size = (128.0000, 20.0000)
-  minimum_size = (128.0000, 20.0000)
+  size = (142.0000, 20.0000)
+  minimum_size = (142.0000, 20.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#61729211d71f2be3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (125.0000, 18.0000)
-  minimum_size = (125.0000, 18.0000)
+  size = (139.0000, 18.0000)
+  minimum_size = (139.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -29420,13 +29420,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (111.0000, 14.0000)
-  minimum_size = (111.0000, 14.0000)
+  size = (125.0000, 14.0000)
+  minimum_size = (125.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8480, 0.6004, 0.6369, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "APEX OVERCLOCKED"
+  text = "OVERCLOCKED SECTOR"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -29546,7 +29546,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[307] #5df3c86978390499
+  text = text[309] #089087b69aec9175
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -31536,7 +31536,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[50]~/[0]~ TextureRect
   expand_mode = 1
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (558.0000, 0.0000)
+  position = (570.0000, 0.0000)
   size = (64.0000, 28.0000)
   minimum_size = (64.0000, 19.0000)
   layout_mode = 2
@@ -32917,7 +32917,7 @@ draws of StarChartLanesCanvas, call 1354: arc (1051.8564, 315.6827) radius=36.50
 draws of StarChartLanesCanvas, call 1355: arc (1051.8564, 315.6827) radius=40.0000 from=0.0000 to=6.2832 points=40 rgba(0.7400, 0.2200, 0.1400, 0.5235) width=1.6000 antialiased=True
 draws of StarChartLanesCanvas, call 1356: arc (1036.1610, 559.6223) radius=36.5000 from=0.0000 to=6.2832 points=40 rgba(0.9200, 0.6800, 0.1800, 0.6980) width=2.4000 antialiased=True
 draws of StarChartLanesCanvas, call 1357: arc (1036.1610, 559.6223) radius=40.0000 from=0.0000 to=6.2832 points=40 rgba(0.7400, 0.2200, 0.1400, 0.5235) width=1.6000 antialiased=True
--- checkpoint 21 at frame 22: #8d6e9dcafaa27484 over 1774 blocks
+-- checkpoint 21 at frame 22: #8649117b6b4b9f78 over 1774 blocks
 == checkpoint 22 at frame 23: the hazard pill clicked: the hazards pinned instead
 resource ShaderMaterial#63c7beb53ee293d2
   shader = Shader#56964ebf58a895dd
@@ -33374,7 +33374,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[1]~ Pa
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#7a2f86604c2914a8
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (558.0000, 0.0000)
+  position = (570.0000, 0.0000)
   size = (64.0000, 28.0000)
   minimum_size = (64.0000, 19.0000)
   layout_mode = 2
@@ -33453,7 +33453,7 @@ gone draws of StarChartLanesCanvas, call 1354
 gone draws of StarChartLanesCanvas, call 1355
 gone draws of StarChartLanesCanvas, call 1356
 gone draws of StarChartLanesCanvas, call 1357
--- checkpoint 23 at frame 24: #0a8948e8ef397971 over 1774 blocks
+-- checkpoint 23 at frame 24: #ff896f0ec3a66df2 over 1774 blocks
 == checkpoint 24 at frame 25: clicked again: unpinned, the hazards still lit under the pointer
 resource ShaderMaterial#db5e256a96a0bf32
   shader = Shader#56964ebf58a895dd
@@ -33810,7 +33810,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[50]~/[0]~ TextureRect
   expand_mode = 1
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (558.0000, 0.0000)
+  position = (570.0000, 0.0000)
   size = (64.0000, 28.0000)
   minimum_size = (64.0000, 19.0000)
   layout_mode = 2
@@ -35128,7 +35128,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[50]~/[0]~ TextureRect
   expand_mode = 1
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (558.0000, 0.0000)
+  position = (570.0000, 0.0000)
   size = (64.0000, 28.0000)
   minimum_size = (64.0000, 19.0000)
   layout_mode = 2
@@ -35199,13 +35199,13 @@ gone draws of StarChartLanesCanvas, call 1346
 gone draws of StarChartLanesCanvas, call 1347
 gone draws of StarChartLanesCanvas, call 1348
 gone draws of StarChartLanesCanvas, call 1349
--- checkpoint 26 at frame 27: #ca6cd00e3fdcdef7 over 1760 blocks
--- checkpoint 27 at frame 28: #47177b5bf6a13b5f over 1762 blocks
--- checkpoint 28 at frame 29: #62de24e9489bb20a over 1762 blocks
--- checkpoint 29 at frame 30: #a2b9e26511c0560a over 1762 blocks
--- checkpoint 30 at frame 31: #d95b63a0ea9c6db3 over 1762 blocks
--- checkpoint 31 at frame 32: #12ee7e85fe910754 over 1762 blocks
--- checkpoint 32 at frame 33: #ac792701b0edf322 over 1762 blocks
+-- checkpoint 26 at frame 27: #ab357e6edb4c766e over 1760 blocks
+-- checkpoint 27 at frame 28: #e35734cb90644232 over 1762 blocks
+-- checkpoint 28 at frame 29: #ceb2e4ffbdde428e over 1762 blocks
+-- checkpoint 29 at frame 30: #d791421afe772c3c over 1762 blocks
+-- checkpoint 30 at frame 31: #b82bd0b916351d30 over 1762 blocks
+-- checkpoint 31 at frame 32: #1a08251ca29f1136 over 1762 blocks
+-- checkpoint 32 at frame 33: #296881581cbaa7f4 over 1762 blocks
 == checkpoint 33 at frame 34: a right-drag inks a stroke, the pen off: undo and clear wake
 resource ShaderMaterial#620b60f6c6e1757d
   shader = Shader#56964ebf58a895dd
@@ -35635,7 +35635,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[50]~/[0]~ TextureRect
   expand_mode = 1
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ Button visible
-  position = (781.0000, 0.0000)
+  position = (793.0000, 0.0000)
   size = (35.0000, 28.0000)
   minimum_size = (35.0000, 28.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -35655,7 +35655,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ B
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "↶"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[15]~ Button visible
-  position = (820.0000, 0.0000)
+  position = (832.0000, 0.0000)
   size = (36.0000, 28.0000)
   minimum_size = (36.0000, 26.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -35727,7 +35727,7 @@ draws of StarChartSketchCanvas, call 1: polyline [(238.1760, 36.0000), (272.5920
 draws of StarChartSketchCanvas, call 2: polyline [(238.1760, 36.0000), (272.5920, 36.0000), (307.0080, 36.0000), (341.4240, 36.0000), (375.8400, 36.0000), (410.2560, 36.0000), (444.6720, 36.0000)] rgba(0.7200, 0.1600, 0.1600, 0.8800) width=3.0000 antialiased=True
 draws of StarChartSketchCanvas, call 3: circle (238.1760, 36.0000) radius=1.6000 rgba(0.7200, 0.1600, 0.1600, 0.8800) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 4: circle (444.6720, 36.0000) radius=1.6000 rgba(0.7200, 0.1600, 0.1600, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 34 at frame 35: #97547e6b85a13fe0 over 1762 blocks
+-- checkpoint 34 at frame 35: #3e4718d4f8676836 over 1762 blocks
 == checkpoint 35 at frame 36: the sketch pen on: the chart takes left-drags
 resource ShaderMaterial#9714ff05f993f3b5
   shader = Shader#56964ebf58a895dd
@@ -36052,7 +36052,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[3]~ Control (StarChartSket
   anchor_bottom = 1.0000
   mouse_default_cursor_shape = 3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[10]~ Button visible
-  position = (631.0000, 0.0000)
+  position = (643.0000, 0.0000)
   size = (80.0000, 28.0000)
   minimum_size = (80.0000, 25.0000)
   custom_minimum_size = (0.0000, 24.0000)
@@ -36119,7 +36119,7 @@ draws of StarChartLanesCanvas, call 1330: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.5000 from=5.3340 to=5.8424 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=38.9991 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.3401) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=40.9732 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.8275) width=2.1000 antialiased=True
--- checkpoint 36 at frame 37: #999d020391958306 over 1762 blocks
+-- checkpoint 36 at frame 37: #3dfc05c0a073915d over 1762 blocks
 == checkpoint 37 at frame 38: the third ink chosen
 resource ShaderMaterial#86a4512a9bdba786
   shader = Shader#56964ebf58a895dd
@@ -36420,7 +36420,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[50]~/[0]~ TextureRect
   expand_mode = 1
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[11]~ Button visible
-  position = (715.0000, 5.0000)
+  position = (727.0000, 5.0000)
   size = (18.0000, 18.0000)
   minimum_size = (18.0000, 18.0000)
   custom_minimum_size = (18.0000, 18.0000)
@@ -36433,7 +36433,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[11]~ B
   theme_override_styles/pressed = StyleBoxFlat#3d39f11e57c6c578
   theme_override_styles/hover = StyleBoxFlat#3d39f11e57c6c578
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[13]~ Button visible
-  position = (759.0000, 5.0000)
+  position = (771.0000, 5.0000)
   size = (18.0000, 18.0000)
   minimum_size = (18.0000, 18.0000)
   custom_minimum_size = (18.0000, 18.0000)
@@ -36493,13 +36493,13 @@ draws of StarChartLanesCanvas, call 1330: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.5000 from=5.3490 to=5.8574 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=38.9961 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.3404) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=40.9348 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.8239) width=2.1000 antialiased=True
--- checkpoint 38 at frame 39: #6ef3f3c360f45c3d over 1764 blocks
--- checkpoint 39 at frame 40: #4131df4aa0a58101 over 1766 blocks
--- checkpoint 40 at frame 41: #110de5e2e205cfc6 over 1766 blocks
--- checkpoint 41 at frame 42: #3c88b7195c61f878 over 1766 blocks
--- checkpoint 42 at frame 43: #4a754a20fcbfdbc8 over 1766 blocks
--- checkpoint 43 at frame 44: #3a9e60b715d13684 over 1766 blocks
--- checkpoint 44 at frame 45: #7b892daaa201f012 over 1766 blocks
+-- checkpoint 38 at frame 39: #54dbc0922dd9bf54 over 1764 blocks
+-- checkpoint 39 at frame 40: #246f48f8977e1692 over 1766 blocks
+-- checkpoint 40 at frame 41: #3629891a44b38305 over 1766 blocks
+-- checkpoint 41 at frame 42: #2b1b9a8820ec21c9 over 1766 blocks
+-- checkpoint 42 at frame 43: #60fd2bb2efb67bbf over 1766 blocks
+-- checkpoint 43 at frame 44: #be831a62c351311c over 1766 blocks
+-- checkpoint 44 at frame 45: #cf8d67ed258273e2 over 1766 blocks
 == checkpoint 45 at frame 46: a left-drag inks a stroke in the third ink
 resource ShaderMaterial#d3ad0e916a8ca4b7
   shader = Shader#56964ebf58a895dd
@@ -36723,13 +36723,13 @@ draws of StarChartSketchCanvas, call 5: polyline [(885.1968, 36.0000), (921.9072
 draws of StarChartSketchCanvas, call 6: polyline [(885.1968, 36.0000), (921.9072, 36.0000), (958.6176, 36.0000), (995.3280, 36.0000), (1032.0383, 36.0000), (1068.7489, 36.0000), (1105.4592, 36.0000)] rgba(0.1400, 0.2800, 0.4800, 0.8800) width=3.0000 antialiased=True
 draws of StarChartSketchCanvas, call 7: circle (885.1968, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 8: circle (1105.4592, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 46 at frame 47: #81b02ce00da9a236 over 1770 blocks
--- checkpoint 47 at frame 48: #852fea985c4df8e2 over 1772 blocks
--- checkpoint 48 at frame 49: #c6e37cbb437981ec over 1772 blocks
--- checkpoint 49 at frame 50: #44c09c11af81b105 over 1772 blocks
--- checkpoint 50 at frame 51: #a5ff97aee3d49b27 over 1772 blocks
--- checkpoint 51 at frame 52: #3b05965755750c3c over 1772 blocks
--- checkpoint 52 at frame 53: #579047d6b7d349ef over 1772 blocks
+-- checkpoint 46 at frame 47: #fe894effc1a20f3f over 1770 blocks
+-- checkpoint 47 at frame 48: #56090792855c8758 over 1772 blocks
+-- checkpoint 48 at frame 49: #4b2478a871e7785d over 1772 blocks
+-- checkpoint 49 at frame 50: #237bd44f178eedca over 1772 blocks
+-- checkpoint 50 at frame 51: #9c29f216b771d2c1 over 1772 blocks
+-- checkpoint 51 at frame 52: #1fc3df89407329ee over 1772 blocks
+-- checkpoint 52 at frame 53: #d6d5fcd14b3f4476 over 1772 blocks
 == checkpoint 53 at frame 54: a right-drag with the pen on: a dot, and the stroke after it
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9021, 0.0000)
@@ -36848,7 +36848,7 @@ draws of StarChartSketchCanvas, call 11: polyline [(1132.9921, 36.0000), (1160.5
 draws of StarChartSketchCanvas, call 12: polyline [(1132.9921, 36.0000), (1160.5249, 36.0000), (1188.0577, 36.0000), (1215.5905, 36.0000), (1243.1233, 36.0000), (1270.6561, 36.0000), (1298.1888, 36.0000)] rgba(0.1400, 0.2800, 0.4800, 0.8800) width=3.0000 antialiased=True
 draws of StarChartSketchCanvas, call 13: circle (1132.9921, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 14: circle (1298.1888, 36.0000) radius=1.6000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 54 at frame 55: #b1575bd968789585 over 1772 blocks
+-- checkpoint 54 at frame 55: #67b9d441d3d77185 over 1772 blocks
 == checkpoint 55 at frame 56: undo takes back the last stroke
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8946, 0.0000)
@@ -36953,7 +36953,7 @@ gone draws of StarChartSketchCanvas, call 11
 gone draws of StarChartSketchCanvas, call 12
 gone draws of StarChartSketchCanvas, call 13
 gone draws of StarChartSketchCanvas, call 14
--- checkpoint 56 at frame 57: #748c42e3d3b5af98 over 1768 blocks
+-- checkpoint 56 at frame 57: #6421c9ced8ab3d58 over 1768 blocks
 == checkpoint 57 at frame 58: clear wipes the rest: undo and clear sleep
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8868, 0.0000)
@@ -37006,7 +37006,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChar
   offset_bottom = 403.0720
   mouse_filter = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ Button visible
-  position = (781.0000, 0.0000)
+  position = (793.0000, 0.0000)
   size = (35.0000, 28.0000)
   minimum_size = (35.0000, 28.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -37027,7 +37027,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ B
   disabled = true
   text = "↶"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[15]~ Button visible
-  position = (820.0000, 0.0000)
+  position = (832.0000, 0.0000)
   size = (36.0000, 28.0000)
   minimum_size = (36.0000, 26.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -37106,7 +37106,7 @@ gone draws of StarChartSketchCanvas, call 7
 gone draws of StarChartSketchCanvas, call 8
 gone draws of StarChartSketchCanvas, call 9
 gone draws of StarChartSketchCanvas, call 10
--- checkpoint 58 at frame 59: #758bbfbc18b9aa8b over 1758 blocks
+-- checkpoint 58 at frame 59: #c33873d27e4526a6 over 1758 blocks
 == checkpoint 59 at frame 60: the sketch pen off
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8788, 0.0000)
@@ -37167,7 +37167,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[3]~ Control (StarChartSket
   anchor_bottom = 1.0000
   mouse_filter = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[10]~ Button visible
-  position = (631.0000, 0.0000)
+  position = (643.0000, 0.0000)
   size = (80.0000, 28.0000)
   minimum_size = (80.0000, 25.0000)
   custom_minimum_size = (0.0000, 24.0000)
@@ -37234,7 +37234,7 @@ draws of StarChartLanesCanvas, call 1330: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.5000 from=5.5140 to=6.0224 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=37.9264 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.4366) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.6521 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.7042) width=2.1000 antialiased=True
--- checkpoint 60 at frame 61: #b47faa8c84037487 over 1760 blocks
+-- checkpoint 60 at frame 61: #530095477e3a4c1e over 1760 blocks
 == checkpoint 61 at frame 62: a right-click without a drag inks a dot
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8704, 0.0000)
@@ -37287,7 +37287,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChar
   offset_bottom = 402.4516
   mouse_filter = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ Button visible
-  position = (781.0000, 0.0000)
+  position = (793.0000, 0.0000)
   size = (35.0000, 28.0000)
   minimum_size = (35.0000, 28.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -37307,7 +37307,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ B
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "↶"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[15]~ Button visible
-  position = (820.0000, 0.0000)
+  position = (832.0000, 0.0000)
   size = (36.0000, 28.0000)
   minimum_size = (36.0000, 26.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -37377,7 +37377,7 @@ draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.492
 draws of StarChartSketchCanvas: 25 draws, the latest with 2 calls
 draws of StarChartSketchCanvas, call 1: circle (375.8400, 36.0000) radius=3.4000 rgba(0.1400, 0.2800, 0.4800, 0.2000) filled=True width=-1.0000 antialiased=True
 draws of StarChartSketchCanvas, call 2: circle (375.8400, 36.0000) radius=1.8000 rgba(0.1400, 0.2800, 0.4800, 0.8800) filled=True width=-1.0000 antialiased=True
--- checkpoint 62 at frame 63: #7425d2e31d7dd7ce over 1760 blocks
+-- checkpoint 62 at frame 63: #0e6058ed3e0d2365 over 1760 blocks
 event ToggleModeRequested()
 == checkpoint 63 at frame 64: the mode pill: the run switches to blitz, and the map is synced
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -38100,7 +38100,7 @@ draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=37.5813 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.4677) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.3327 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.6744) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 26 draws, the latest with 2 calls
--- checkpoint 64 at frame 65: #8a4208266b36f091 over 1760 blocks
+-- checkpoint 64 at frame 65: #071d943f97f4505a over 1760 blocks
 event ToggleModeRequested()
 == checkpoint 65 at frame 66: and back to clash
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -38223,7 +38223,7 @@ draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=37.4005 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.4840) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.1750 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.6597) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 27 draws, the latest with 2 calls
--- checkpoint 66 at frame 67: #0bb39039d6a027cf over 1760 blocks
+-- checkpoint 66 at frame 67: #a339a8954885bc26 over 1760 blocks
 event ViewDeckRequested()
 == checkpoint 67 at frame 68: the deck button: GameApp opens the deck viewer over the map, which stays as it was
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -38324,7 +38324,7 @@ draws of StarChartLanesCanvas, call 1330: arc (146.8243, 594.7338) radius=33.500
 draws of StarChartLanesCanvas, call 1331: arc (146.8243, 594.7338) radius=33.5000 from=5.5740 to=6.0824 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 1332: arc (146.8243, 594.7338) radius=37.2161 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.5006) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 1333: arc (967.2256, 722.0340) radius=39.0209 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.6453) width=2.1000 antialiased=True
--- checkpoint 68 at frame 69: #1151630135531616 over 1527 blocks
+-- checkpoint 68 at frame 69: #609e35d571b4acd8 over 1527 blocks
 == checkpoint 69 at frame 70: a click on a sector out of reach: nothing
 resource ShaderMaterial#eb0e79977b833d7f
   shader = Shader#56964ebf58a895dd
@@ -39532,6 +39532,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#d2a1dbef7bf1f6b8
+node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
+  position = (2.0000, 1.0000)
+  size = (125.0000, 18.0000)
+  minimum_size = (125.0000, 18.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 7
+  theme_override_constants/margin_top = 2
+  theme_override_constants/margin_right = 7
+  theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
   size = (111.0000, 14.0000)
@@ -39611,7 +39621,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[241] #12bae0014e0bb52a
+  text = text[241] #93650cb2340cd57f
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -40954,7 +40964,7 @@ gone draws of StarChartLanesCanvas, call 1331
 gone draws of StarChartLanesCanvas, call 1332
 gone draws of StarChartLanesCanvas, call 1333
 event NodeSelected(Node#1)
--- checkpoint 70 at frame 71: #cf06b426a200d76b over 1522 blocks
+-- checkpoint 70 at frame 71: #0a28d122821b19a4 over 1522 blocks
 event unhandled input: Left release at (150.3185, 163.3173)
 == checkpoint 71 at frame 72: a skirmish in reach picked: the run enters its battle, and GameApp hides the map
 node /ActMapGolden/[1]Main/[0]ActMapScreen Control (ActMapScreen) hidden
@@ -42033,7 +42043,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "4 Hostiles • Threat +0% HP / +0% ATK."
+  text = "4 Hostiles • Danger +0% HP / +0% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -45927,7 +45937,7 @@ gone draws of StarChartLanesCanvas, call 443
 gone draws of StarChartLanesCanvas, call 444
 gone draws of StarChartLanesCanvas, call 445
 event NodeSelected(Node#4)
--- checkpoint 74 at frame 75: #732b0603db9e5def over 626 blocks
+-- checkpoint 74 at frame 75: #a82b98c13140739d over 626 blocks
 event unhandled input: Left release at (242.8159, 153.9824)
 == checkpoint 75 at frame 76: that anomaly shrine picked: the map hidden again
 resource ShaderMaterial#e4e9ae0ca6e4fbf5
@@ -49515,7 +49525,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "4 Hostiles • Threat +0% HP / +0% ATK."
+  text = "4 Hostiles • Danger +0% HP / +0% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -50442,7 +50452,7 @@ gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 gone draws of StarChartLanesCanvas, call 217
 gone draws of StarChartLanesCanvas, call 218
 gone draws of StarChartLanesCanvas, call 219
--- checkpoint 79 at frame 80: #86982d7c5a4e5178 over 848 blocks
+-- checkpoint 79 at frame 80: #2cfb13118e363774 over 848 blocks
 == checkpoint 80 at frame 81: the toast dismissed
 resource ShaderMaterial#392e80c15f83b69c
   shader = Shader#56964ebf58a895dd
@@ -51819,7 +51829,7 @@ draws of StarChartLanesCanvas, call 431: arc (333.7690, 87.5756) radius=33.5000 
 draws of StarChartLanesCanvas, call 432: arc (333.7690, 87.5756) radius=33.5000 from=5.6415 to=6.1499 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 433: arc (333.7690, 87.5756) radius=36.3866 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.5752) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 434: arc (967.2256, 722.0340) radius=38.4187 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5891) width=2.1000 antialiased=True
--- checkpoint 81 at frame 82: #d4d3df2398855d4f over 848 blocks
+-- checkpoint 81 at frame 82: #dc76cd90c48004c2 over 848 blocks
 event ToggleModeRequested()
 == checkpoint 82 at frame 83: the map synced on the same news: the toast stays dismissed
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -52538,7 +52548,7 @@ draws of StarChartLanesCanvas, call 432: arc (333.7690, 87.5756) radius=33.5000 
 draws of StarChartLanesCanvas, call 433: arc (333.7690, 87.5756) radius=36.2118 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.5909) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 434: arc (967.2256, 722.0340) radius=38.3141 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5793) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 30 draws, the latest with 2 calls
--- checkpoint 83 at frame 84: #0737df7463f6ce4e over 848 blocks
+-- checkpoint 83 at frame 84: #8feb419e3711b2a6 over 848 blocks
 event ToggleModeRequested()
 == checkpoint 84 at frame 85: and back to clash
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -54065,13 +54075,13 @@ gone draws of StarChartLanesCanvas, call 366
 gone draws of StarChartLanesCanvas, call 367
 gone draws of StarChartLanesCanvas, call 368
 gone draws of StarChartLanesCanvas, call 369
--- checkpoint 87 at frame 88: #0377354280e9ffc6 over 780 blocks
--- checkpoint 88 at frame 89: #3285e1f376b475d0 over 782 blocks
--- checkpoint 89 at frame 90: #3f6e3cf27e5c207c over 782 blocks
--- checkpoint 90 at frame 91: #f0f181faee9040f3 over 782 blocks
--- checkpoint 91 at frame 92: #ab6d447fb901babc over 782 blocks
--- checkpoint 92 at frame 93: #45e1b5d33f133466 over 782 blocks
--- checkpoint 93 at frame 94: #3d88f452eb529980 over 782 blocks
+-- checkpoint 87 at frame 88: #4a3ec40598ad8ec6 over 780 blocks
+-- checkpoint 88 at frame 89: #57d5ae79c38371f5 over 782 blocks
+-- checkpoint 89 at frame 90: #709dc6aa50eaf10a over 782 blocks
+-- checkpoint 90 at frame 91: #fe15d8638327532c over 782 blocks
+-- checkpoint 91 at frame 92: #1a2ef8f5df35349d over 782 blocks
+-- checkpoint 92 at frame 93: #6cdc840f3c251269 over 782 blocks
+-- checkpoint 93 at frame 94: #50f7bba7259f542e over 782 blocks
 == checkpoint 94 at frame 95: a stroke inked before the boss
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6942, 0.0000)
@@ -54847,7 +54857,7 @@ gone draws of StarChartLanesCanvas, call 349
 gone draws of StarChartLanesCanvas, call 350
 gone draws of StarChartLanesCanvas, call 351
 event NodeSelected(Node#50)
--- checkpoint 96 at frame 97: #7894ea6f7a89817c over 674 blocks
+-- checkpoint 96 at frame 97: #920d2297258a60d9 over 674 blocks
 event unhandled input: Left release at (1250.0065, 472.0000)
 == checkpoint 97 at frame 98: the boss picked: the map hidden for its battle
 resource ShaderMaterial#dd09e21db20ed8fc
@@ -55790,7 +55800,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "6 Hostiles • Threat +17% HP / +13% ATK."
+  text = "6 Hostiles • Danger +17% HP / +13% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -56947,8 +56957,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[31]~/[0]~ TextureRect
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[31]~/[1]~ PanelContainer visible
   position = (11.0000, -15.0000)
-  size = (44.0000, 20.0000)
-  minimum_size = (44.0000, 20.0000)
+  size = (37.0000, 20.0000)
+  minimum_size = (37.0000, 20.0000)
   layout_mode = 0
   offset_left = 11.0000
   offset_top = -15.0000
@@ -56959,8 +56969,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[31]~/[1]~ PanelContai
   theme_override_styles/panel = StyleBoxFlat#61729211d71f2be3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[31]~/[1]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (41.0000, 18.0000)
-  minimum_size = (41.0000, 18.0000)
+  size = (34.0000, 18.0000)
+  minimum_size = (34.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -56969,13 +56979,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[31]~/[1]~/[0]~ Margin
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[31]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (27.0000, 14.0000)
-  minimum_size = (27.0000, 14.0000)
+  size = (20.0000, 14.0000)
+  minimum_size = (20.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8480, 0.6004, 0.6369, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "APEX"
+  text = "OVR"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[31]~/[2]~ PanelContainer visible
@@ -57411,7 +57421,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[45]~/[1]~/[0]~/[0]~/[
   text = "TWIN-PHASE ARCHON"
   horizontal_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ Button visible
-  position = (781.0000, 0.0000)
+  position = (793.0000, 0.0000)
   size = (35.0000, 28.0000)
   minimum_size = (35.0000, 28.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -57432,7 +57442,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[14]~ B
   disabled = true
   text = "↶"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~/[0]~/[0]~/[0]~/[15]~ Button visible
-  position = (820.0000, 0.0000)
+  position = (832.0000, 0.0000)
   size = (36.0000, 28.0000)
   minimum_size = (36.0000, 26.0000)
   custom_minimum_size = (24.0000, 24.0000)
@@ -57555,7 +57565,7 @@ draws of StarChartFolioSurface, call 103: string FontFile "" (138.8243, 43.0000)
 draws of StarChartFolioSurface, call 104: string FontFile "" (438.0558, 43.0000) "CONDUIT RING" Center width=227.4876 size=10 rgba(0.2200, 0.1300, 0.0900, 0.6800)
 draws of StarChartFolioSurface, call 105: string FontFile "" (712.2874, 43.0000) "VAULT" Center width=78.0000 size=10 rgba(0.2200, 0.1300, 0.0900, 0.6800)
 draws of StarChartFolioSurface, call 106: string FontFile "" (837.0311, 43.0000) "REACTOR CORE" Center width=227.4877 size=10 rgba(0.2200, 0.1300, 0.0900, 0.6800)
-draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FORGE" Center width=78.0000 size=10 rgba(0.2200, 0.1300, 0.0900, 0.6800)
+draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FOUNDRY" Center width=78.0000 size=10 rgba(0.2200, 0.1300, 0.0900, 0.6800)
 draws of StarChartFolioSurface, call 108: string FontFile "" (1211.0065, 43.0000) "CRUCIBLE" Center width=78.0000 size=10 rgba(0.2200, 0.1300, 0.0900, 0.6800)
 draws of StarChartFolioSurface, call 109: line (751.2874, 64.0000) (751.2874, 798.0000) rgba(0.2200, 0.1300, 0.0900, 0.1300) width=1.0000 antialiased=True
 draws of StarChartFolioSurface, call 110: line (1150.2627, 64.0000) (1150.2627, 798.0000) rgba(0.2200, 0.1300, 0.0900, 0.1300) width=1.0000 antialiased=True
@@ -60328,7 +60338,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "8 Hostiles • Threat +37% HP / +27% ATK."
+  text = "8 Hostiles • Danger +37% HP / +27% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -61994,7 +62004,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   minimum_size = (121.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[93] #d3675b341efaa471
+  tooltip_text = text[124] #91e44cbb90954a1b
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[6]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -66010,8 +66020,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[30]~/[0]~ TextureRect
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[30]~/[1]~ PanelContainer visible
   position = (11.0000, -15.0000)
-  size = (44.0000, 20.0000)
-  minimum_size = (44.0000, 20.0000)
+  size = (37.0000, 20.0000)
+  minimum_size = (37.0000, 20.0000)
   layout_mode = 0
   offset_left = 11.0000
   offset_top = -15.0000
@@ -66022,8 +66032,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[30]~/[1]~ PanelContai
   theme_override_styles/panel = StyleBoxFlat#61729211d71f2be3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[30]~/[1]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (41.0000, 18.0000)
-  minimum_size = (41.0000, 18.0000)
+  size = (34.0000, 18.0000)
+  minimum_size = (34.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -66032,13 +66042,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[30]~/[1]~/[0]~ Margin
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[30]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (27.0000, 14.0000)
-  minimum_size = (27.0000, 14.0000)
+  size = (20.0000, 14.0000)
+  minimum_size = (20.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8480, 0.6004, 0.6369, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "APEX"
+  text = "OVR"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[30]~/[2]~ PanelContainer visible
@@ -66110,8 +66120,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[32]~/[0]~ TextureRect
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[32]~/[1]~ PanelContainer visible
   position = (11.0000, -15.0000)
-  size = (44.0000, 20.0000)
-  minimum_size = (44.0000, 20.0000)
+  size = (37.0000, 20.0000)
+  minimum_size = (37.0000, 20.0000)
   layout_mode = 0
   offset_left = 11.0000
   offset_top = -15.0000
@@ -66122,8 +66132,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[32]~/[1]~ PanelContai
   theme_override_styles/panel = StyleBoxFlat#61729211d71f2be3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[32]~/[1]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (41.0000, 18.0000)
-  minimum_size = (41.0000, 18.0000)
+  size = (34.0000, 18.0000)
+  minimum_size = (34.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -66132,13 +66142,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[32]~/[1]~/[0]~ Margin
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[32]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (27.0000, 14.0000)
-  minimum_size = (27.0000, 14.0000)
+  size = (20.0000, 14.0000)
+  minimum_size = (20.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8480, 0.6004, 0.6369, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "APEX"
+  text = "OVR"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[32]~/[2]~ PanelContainer visible
@@ -66566,7 +66576,7 @@ draws of StarChartFolioSurface, call 103: string FontFile "" (138.8243, 43.0000)
 draws of StarChartFolioSurface, call 104: string FontFile "" (438.0558, 43.0000) "RIFT DRIFT" Center width=227.4876 size=10 rgba(0.1600, 0.1200, 0.2200, 0.6800)
 draws of StarChartFolioSurface, call 105: string FontFile "" (712.2874, 43.0000) "VAULT" Center width=78.0000 size=10 rgba(0.1600, 0.1200, 0.2200, 0.6800)
 draws of StarChartFolioSurface, call 106: string FontFile "" (837.0311, 43.0000) "COLLAPSE FRONT" Center width=227.4877 size=10 rgba(0.1600, 0.1200, 0.2200, 0.6800)
-draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FORGE" Center width=78.0000 size=10 rgba(0.1600, 0.1200, 0.2200, 0.6800)
+draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FOUNDRY" Center width=78.0000 size=10 rgba(0.1600, 0.1200, 0.2200, 0.6800)
 draws of StarChartFolioSurface, call 108: string FontFile "" (1211.0065, 43.0000) "SINGULARITY" Center width=78.0000 size=10 rgba(0.1600, 0.1200, 0.2200, 0.6800)
 draws of StarChartFolioSurface, call 109: line (751.2874, 64.0000) (751.2874, 798.0000) rgba(0.1600, 0.1200, 0.2200, 0.1300) width=1.0000 antialiased=True
 draws of StarChartFolioSurface, call 110: line (1150.2627, 64.0000) (1150.2627, 798.0000) rgba(0.1600, 0.1200, 0.2200, 0.1300) width=1.0000 antialiased=True
@@ -69064,7 +69074,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "8 Hostiles • Threat +58% HP / +42% ATK."
+  text = "8 Hostiles • Danger +58% HP / +42% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -71242,7 +71252,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[207] #7c3bec34414c799a
+  text = text[207] #957422d647cde3b3
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -74907,7 +74917,7 @@ draws of StarChartLanesCanvas, call 1305: arc (146.8243, 596.7614) radius=35.002
 draws of StarChartLanesCanvas, call 1306: arc (964.7489, 86.0000) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartLanesCanvas, call 1307: arc (943.5324, 323.8639) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 47 draws, the latest with 0 calls
--- checkpoint 111 at frame 112: #53444685204944a3 over 1756 blocks
+-- checkpoint 111 at frame 112: #f8f42570b9427969 over 1756 blocks
 event SaveAndReturnToTitleRequested()
 == checkpoint 112 at frame 113: the menu: the run saved, and the title hides the map
 node /ActMapGolden/[1]Main/[0]ActMapScreen Control (ActMapScreen) hidden
@@ -75918,7 +75928,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[
   minimum_size = (121.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[93] #d3675b341efaa471
+  tooltip_text = text[124] #91e44cbb90954a1b
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~/[0]~/[6]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -76827,9 +76837,9 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[41]~/[0]~ TextureRect
   expand_mode = 1
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~ MarginContainer visible
-  position = (940.0000, 659.0000)
-  size = (500.0000, 179.0000)
-  minimum_size = (500.0000, 179.0000)
+  position = (940.0000, 644.0000)
+  size = (500.0000, 194.0000)
+  minimum_size = (500.0000, 194.0000)
   layout_mode = 0
   anchor_left = 1.0000
   anchor_top = 1.0000
@@ -76842,8 +76852,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~ MarginContainer visibl
   theme_override_constants/margin_bottom = 22
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~ PanelContainer (StarChartDossierPanel) visible
   position = (0.0000, 0.0000)
-  size = (470.0000, 157.0000)
-  minimum_size = (470.0000, 157.0000)
+  size = (470.0000, 172.0000)
+  minimum_size = (470.0000, 172.0000)
   custom_minimum_size = (410.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 8
@@ -76851,8 +76861,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~ PanelContainer (S
   theme_override_styles/panel = StyleBoxFlat#24c5385fe98c7330
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (468.0000, 155.0000)
-  minimum_size = (468.0000, 155.0000)
+  size = (468.0000, 170.0000)
+  minimum_size = (468.0000, 170.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 0
@@ -76868,8 +76878,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[0]~ ColorRe
   color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (468.0000, 153.0000)
-  minimum_size = (468.0000, 153.0000)
+  size = (468.0000, 168.0000)
+  minimum_size = (468.0000, 168.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 14
@@ -76878,15 +76888,15 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~ MarginC
   theme_override_constants/margin_bottom = 10
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (14.0000, 10.0000)
-  size = (440.0000, 133.0000)
-  minimum_size = (440.0000, 133.0000)
+  size = (440.0000, 148.0000)
+  minimum_size = (440.0000, 148.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 14
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (320.0000, 133.0000)
-  minimum_size = (320.0000, 133.0000)
+  size = (320.0000, 148.0000)
+  minimum_size = (320.0000, 148.0000)
   custom_minimum_size = (320.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -77002,8 +77012,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 88.0000)
-  size = (320.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (320.0000, 60.0000)
+  minimum_size = (1.0000, 60.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
@@ -77016,12 +77026,12 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[266] #1891c27de44dbd68
+  text = text[266] #07e4b2e0db077e67
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
-  position = (334.0000, 58.0000)
+  position = (334.0000, 66.0000)
   size = (106.0000, 16.0000)
   minimum_size = (106.0000, 16.0000)
   layout_mode = 2
@@ -79680,8 +79690,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[0]~ TextureRect
   stretch_mode = 6
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~ PanelContainer visible
   position = (11.0000, -15.0000)
-  size = (44.0000, 20.0000)
-  minimum_size = (44.0000, 20.0000)
+  size = (37.0000, 20.0000)
+  minimum_size = (37.0000, 20.0000)
   layout_mode = 0
   offset_left = 11.0000
   offset_top = -15.0000
@@ -79692,8 +79702,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~ PanelContai
   theme_override_styles/panel = StyleBoxFlat#61729211d71f2be3
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (41.0000, 18.0000)
-  minimum_size = (41.0000, 18.0000)
+  size = (34.0000, 18.0000)
+  minimum_size = (34.0000, 18.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -79702,13 +79712,13 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~/[0]~ Margin
   theme_override_constants/margin_bottom = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[1]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (27.0000, 14.0000)
-  minimum_size = (27.0000, 14.0000)
+  size = (20.0000, 14.0000)
+  minimum_size = (20.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8480, 0.6004, 0.6369, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "APEX"
+  text = "OVR"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[40]~/[2]~ PanelContainer visible
@@ -80094,8 +80104,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~ MarginContainer visibl
   theme_override_constants/margin_bottom = 22
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~ PanelContainer (StarChartDossierPanel) hidden
   position = (0.0000, 0.0000)
-  size = (470.0000, 157.0000)
-  minimum_size = (470.0000, 157.0000)
+  size = (470.0000, 172.0000)
+  minimum_size = (470.0000, 172.0000)
   custom_minimum_size = (410.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 8
@@ -80204,7 +80214,7 @@ draws of StarChartFolioSurface, call 103: string FontFile "" (138.8243, 43.0000)
 draws of StarChartFolioSurface, call 104: string FontFile "" (438.0558, 43.0000) "OUTER BREACH" Center width=227.4876 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 105: string FontFile "" (712.2874, 43.0000) "VAULT" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 106: string FontFile "" (837.0311, 43.0000) "CITADEL APPROACH" Center width=227.4877 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
-draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FORGE" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
+draws of StarChartFolioSurface, call 107: string FontFile "" (1111.2627, 43.0000) "FOUNDRY" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 108: string FontFile "" (1211.0065, 43.0000) "SANCTUM" Center width=78.0000 size=10 rgba(0.1800, 0.1400, 0.1100, 0.6800)
 draws of StarChartFolioSurface, call 109: line (751.2874, 64.0000) (751.2874, 798.0000) rgba(0.1800, 0.1400, 0.1100, 0.1300) width=1.0000 antialiased=True
 draws of StarChartFolioSurface, call 110: line (1150.2627, 64.0000) (1150.2627, 798.0000) rgba(0.1800, 0.1400, 0.1100, 0.1300) width=1.0000 antialiased=True
@@ -83183,7 +83193,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "8 Hostiles • Threat +37% HP / +17% ATK."
+  text = "8 Hostiles • Danger +37% HP / +17% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -87712,8 +87722,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[3]~ Control (StarChartSket
   mouse_filter = 2
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[4]~ MarginContainer visible
   position = (0.0000, 875.0000)
-  size = (902.0000, 62.0000)
-  minimum_size = (902.0000, 62.0000)
+  size = (914.0000, 62.0000)
+  minimum_size = (914.0000, 62.0000)
   layout_mode = 0
   anchor_top = 1.0000
   anchor_bottom = 1.0000

@@ -18,7 +18,7 @@ public sealed class TraitRowLookTests
         TraitRowLook row = TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Forge, 2, 1, 4, Player, Figures));
 
         Assert.Equal(
-            new TraitRowLook(UnitTrait.Forge, 1, "FORGE", "(2/4)", "+8 Shield on Armament/Forge & +1 Star/Pulse\n\nClick to open Codex", "trait_forge"),
+            new TraitRowLook(UnitTrait.Forge, 1, "FORGE", "(2/4)", "+8 Shield on Armament/Temper & +1 Ember/Pulse\n\nClick to open Codex", "trait_forge"),
             row);
         Assert.True(row.IsActive);
     }

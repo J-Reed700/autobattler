@@ -58,7 +58,7 @@ internal sealed class ForgeCampFrame
 
         Button restTab = AddTab(tabRow, tabs, ForgeTab.Rest, "REPAIR HULL", tooltip: string.Empty);
         AddTab(tabRow, tabs, ForgeTab.Upgrade, "UPGRADE SCHEMATIC", "Upgrade one unupgraded schematic");
-        AddTab(tabRow, tabs, ForgeTab.Enchant, "ENCHANT CHASSIS", "Bind a Forge Enchantment to a Unit/Banner");
+        AddTab(tabRow, tabs, ForgeTab.Enchant, "ENCHANT CHASSIS", "Bind a Foundry Enchantment to a Unit/Banner");
         Button ascendTab = AddTab(tabRow, tabs, ForgeTab.Ascend, ForgeAscensionText.AscendTabLabel, tooltip: string.Empty);
         return (restTab, ascendTab);
     }

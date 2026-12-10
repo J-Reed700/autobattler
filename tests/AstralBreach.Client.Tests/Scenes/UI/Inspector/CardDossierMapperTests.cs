@@ -55,16 +55,16 @@ public sealed class CardDossierMapperTests
     }
 
     [Fact]
-    public void AStarCostShowsInGoldWhetherOrNotThePlayerHasTheStars() => Assert.Equal(
-        new CardStarCost("★2", AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill),
+    public void AnEmberCostShowsInGoldWhetherOrNotThePlayerHasTheEmber() => Assert.Equal(
+        new CardStarCost("✹2", AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill),
         Map(Order.CostingStars(2, hasEnough: false)).Header.StarCost);
 
     [Fact]
-    public void ACardGrantingStarsIsBadgedSo()
+    public void ACardGrantingEmberIsBadgedSo()
     {
-        DossierBadgeModel stars = Assert.Single(Map(Order.GrantingStars(2)).Tags.Leading);
+        DossierBadgeModel embers = Assert.Single(Map(Order.GrantingStars(2)).Tags.Leading);
 
-        Assert.Equal(("+★2 STARS", "stars"), (stars.Text, stars.GlossaryId));
+        Assert.Equal(("+✹2 EMBERS", "ember"), (embers.Text, embers.GlossaryId));
     }
 
     [Fact]

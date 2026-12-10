@@ -15,14 +15,14 @@ namespace AstralBreach.Application.Tests;
 /// <summary>
 /// Content says exactly what its data does. Where the text promised what the data once set but no rule read, the
 /// rule now reads it: a line that reaches as far as its text states, a cleanse of the caster its text names, a shield
-/// its text grants. Where the text stated other figures than the data, the text now states the data's: forge figures,
+/// its text grants. Where the text stated other figures than the data, the text now states the data's: Temper figures,
 /// flux-scaled figures and Haste bonuses. And a reward no text offers is gone.
 /// </summary>
 public sealed class ContentTextPromiseTests
 {
     private readonly JsonContentCatalog _content = ShippedContent.Catalog;
 
-    /// <summary>Overcharge Thrust: "Fire a 2-hex Flux line for 16 damage + 2 Overload and shield self 16."</summary>
+    /// <summary>Overcharge Thrust: "Fire a 2-hex Flux line for 16 (+55% Flux) Flux damage + 2 Overload and shield self 16."</summary>
     [Fact]
     public void OverchargeThrustsLineReachesTwoHexes()
     {
@@ -60,24 +60,32 @@ public sealed class ContentTextPromiseTests
         Assert.Contains(new GrantShieldAction(new FlatAmount(10)), step.Actions);
     }
 
-    /// <summary>A forge's text gives its Attack, Max HP and Shield, in that order, as <paramref name="figures"/>.</summary>
-    [Theory]
-    [InlineData("aug_arm_forge_beacon_core", "(+4/+10/+10)", 4, 10, 10)]
-    [InlineData("innate_banner_forge_foundry", "(+3/+8/+8)", 3, 8, 8)]
-    [InlineData("relic_molten_tongs", "(+4/+12/+12)", 4, 12, 12)]
-    [InlineData("card_stoke_the_forge", "(+2 Attack, +4 Max HP, +8 Shield;", 2, 4, 8)]
-    [InlineData("card_hammer_of_dawn", "(+2 Attack, +4 Max HP, +8 Shield)", 2, 4, 8)]
-    [InlineData("card_forge_molten_quench", "(+5 ATK / +14 HP / +18 Shield)", 5, 14, 18)]
-    [InlineData("ab_forge_cinder_triage", "(+3/+8/+8)", 3, 8, 8)]
-    [InlineData("ab_forge_rivet_shield", "(+2/+10/+10)", 2, 10, 10)]
-    [InlineData("ab_forge_hyperion_verdict", "(+6/+16/+16)", 6, 16, 16)]
-    [InlineData("ab_solarius_sovereign_decree", "(+2 Attack, +4 HP, 10 Shield)", 2, 4, 10)]
-    public void EachForgeGivesTheFiguresItsTextStates(string owner, string figures, int attack, int maxHp, int shield)
+    /// <summary>Every Temper effect's text states its exact Attack, Max HP and Shield bonuses in standard form.</summary>
+    [Fact]
+    public void EachTemperGivesTheFiguresItsTextStates()
     {
-        ForgeConstructStep forge = Assert.Single(StepsOf(owner).OfType<ForgeConstructStep>());
+        List<(string Owner, string Text, ForgeConstructStep Step)> tempers =
+        [
+            .. _content.Cards.Values
+                .Where(card => card.Play.OrderEffects is not null)
+                .SelectMany(card => card.Play.OrderEffects!.OfType<ForgeConstructStep>().Select(step => (card.Id.Value, card.Description, step))),
+            .. _content.Augments.Values
+                .Where(augment => augment.Reaction is not null)
+                .SelectMany(augment => augment.Reaction!.Effects.OfType<ForgeConstructStep>().Select(step => (augment.Id.Value, augment.Description, step))),
+            .. _content.Units.Values
+                .Select(unit => unit.Kit.ActiveAbility)
+                .OfType<AbilityDefinition>()
+                .SelectMany(ability => ability.Effects.OfType<ForgeConstructStep>().Select(step => (ability.Id.Value, ability.Description, step)))
+        ];
 
-        Assert.Equal((attack, maxHp, shield), (forge.AttackBonus, forge.MaxHpBonus, forge.ShieldBonus));
-        Assert.Contains(figures, TextOf(owner));
+        Assert.NotEmpty(tempers);
+        Assert.All(tempers, entry =>
+        {
+            string expected = string.Create(
+                CultureInfo.InvariantCulture,
+                $"(+{entry.Step.AttackBonus} Attack, +{entry.Step.MaxHpBonus} Max HP, +{entry.Step.ShieldBonus} Shield");
+            Assert.Contains(expected, entry.Text, StringComparison.Ordinal);
+        });
     }
 
     /// <summary>
@@ -168,6 +176,35 @@ public sealed class ContentTextPromiseTests
             $"At the start of each Clash Pulse, gain {shield} Shield and grant {mana} Mana to adjacent allies.",
             surge.Description);
     }
+
+    /// <summary>
+    /// Content text uses the canonical terms: ★ is reserved for promotion tiers, Armament slots use Plating/Module
+    /// rather than Armor/Aura, attacks say "attacks" rather than "executes an attack", and no raw dev labels leak.
+    /// </summary>
+    [Fact]
+    public void ContentTextUsesCanonicalTerminology()
+    {
+        Assert.All(AllPlayerFacingText(), text =>
+        {
+            Assert.DoesNotContain("\u2605", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("executes an attack", text, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Mythic-contender", text, StringComparison.OrdinalIgnoreCase);
+            Assert.DoesNotContain("Armor:", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("Aura:", text, StringComparison.Ordinal);
+        });
+    }
+
+    private IEnumerable<string> AllPlayerFacingText() =>
+        _content.Cards.Values.SelectMany(card => new[] { card.Name, card.Description })
+            .Concat(_content.Augments.Values.SelectMany(augment => new[] { augment.Name, augment.Description }))
+            .Concat(_content.Relics.Values.SelectMany(relic => new[] { relic.Name, relic.Description }))
+            .Concat(_content.Items.Values.SelectMany(item => new[] { item.Name, item.Description }))
+            .Concat(_content.Enchantments.Values.SelectMany(enchantment => new[] { enchantment.Name, enchantment.Description }))
+            .Concat(_content.Units.Values.Select(unit => unit.Name))
+            .Concat(_content.Units.Values
+                .Select(unit => unit.Kit.ActiveAbility)
+                .OfType<AbilityDefinition>()
+                .SelectMany(ability => new[] { ability.Name, ability.Description }));
 
     /// <summary>What tier 2 adds to <paramref name="definition"/>'s unit beyond the flat promotion bonus.</summary>
     private static List<string> VeteranGains(UnitDefinition definition)

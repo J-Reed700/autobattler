@@ -73,7 +73,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
     {
         AddPill(row, MapNodeType.Skirmish, false, StarChartTheme.FormatNodeType(MapNodeType.Skirmish), "Hover or click to highlight Skirmish sectors.");
         AddPill(row, MapNodeType.Elite, false, StarChartTheme.FormatNodeType(MapNodeType.Elite), "Hover or click to highlight Elite sectors.");
-        AddPill(row, MapNodeType.ForgeCamp, false, StarChartTheme.FormatNodeType(MapNodeType.ForgeCamp), "Hover or click to highlight Forge Campfires.");
+        AddPill(row, MapNodeType.ForgeCamp, false, StarChartTheme.FormatNodeType(MapNodeType.ForgeCamp), "Hover or click to highlight Astral Foundries.");
         AddPill(row, MapNodeType.VoidMarket, false, StarChartTheme.FormatNodeType(MapNodeType.VoidMarket), "Hover or click to highlight Void Markets.");
         AddPill(row, MapNodeType.AnomalyShrine, false, StarChartTheme.FormatNodeType(MapNodeType.AnomalyShrine), "Hover or click to highlight Anomaly Shrines.");
         AddPill(row, MapNodeType.TreasureVault, false, StarChartTheme.FormatNodeType(MapNodeType.TreasureVault), "Hover or click to highlight Treasure Vaults.");
