@@ -824,7 +824,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "41/88"
+  text = "80/88"
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 42.0000)
   size = (60.0000, 4.0000)
@@ -3713,7 +3713,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
 node /VoidMarketGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #65b84cb05a3a8fd1 over 306 blocks
+-- checkpoint 2 at frame 3: #420b849c5c386957 over 306 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -3755,7 +3755,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #be768d405b1eed8f over 306 blocks
+-- checkpoint 4 at frame 5: #743ea1d0b10d6e2f over 306 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the market leaves alone
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3797,13 +3797,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #9b872e4f2c48d5cc over 306 blocks
+-- checkpoint 6 at frame 7: #830c3ef58e4ff89f over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 7 at frame 8: #65c8cb72f3e98169 over 306 blocks
+-- checkpoint 7 at frame 8: #6e039673b5798c5b over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 8 at frame 9: #ecd99b2da2a94a5f over 306 blocks
+-- checkpoint 8 at frame 9: #4ff47ea72d8eaf1e over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 9 at frame 10: #7bd1894afff36252 over 306 blocks
+-- checkpoint 9 at frame 10: #adb38988096a48b9 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 10 at frame 11: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3861,7 +3861,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 11 at frame 12: #e762f66c026e6cec over 306 blocks
+-- checkpoint 11 at frame 12: #9b2a00f3f46fae8f over 306 blocks
 == checkpoint 12 at frame 13: PURGE CARD: the deck picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9950, 0.0000)
@@ -4250,7 +4250,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
--- checkpoint 13 at frame 14: #008149f32d95707b over 306 blocks
+-- checkpoint 13 at frame 14: #ebc75f45dde388cb over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 14 at frame 15: scrolled down to the deck picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4308,7 +4308,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 15 at frame 16: #29dd947d4fbcaa1a over 306 blocks
+-- checkpoint 15 at frame 16: #f3094fc873db6298 over 306 blocks
 == checkpoint 16 at frame 17: CANCEL: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -4372,7 +4372,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 17 at frame 18: #c022942381415dc9 over 306 blocks
+-- checkpoint 17 at frame 18: #b0bf55ceb7b2ba31 over 306 blocks
 == checkpoint 18 at frame 19: PURGE CARD again: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -4427,7 +4427,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 19 at frame 20: #b8a77fc1c8cd6363 over 306 blocks
+-- checkpoint 19 at frame 20: #68cccd0fc3546138 over 306 blocks
 == checkpoint 20 at frame 21: PURGE CARD once more: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -4482,7 +4482,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 21 at frame 22: #733b5cb0abc9c949 over 306 blocks
+-- checkpoint 21 at frame 22: #111b230f8e6cd29c over 306 blocks
 == checkpoint 22 at frame 23: PURGE CARD: the picker open to pick from
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -4537,13 +4537,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 23 at frame 24: #228b1ca45357778b over 306 blocks
+-- checkpoint 23 at frame 24: #204318d22cbf36cb over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 24 at frame 25: #026a78a634e6069e over 306 blocks
+-- checkpoint 24 at frame 25: #0442b78292ad1d14 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 25 at frame 26: #8a28a16f25c99527 over 306 blocks
+-- checkpoint 25 at frame 26: #677e1305cff9e753 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 26 at frame 27: #43bab80e5b7753c4 over 306 blocks
+-- checkpoint 26 at frame 27: #230ab65979b3c135 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 27 at frame 28: scrolled down to the whole picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4601,7 +4601,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 28 at frame 29: #2d28e6b5ed698751 over 306 blocks
+-- checkpoint 28 at frame 29: #837c63daaca9d17e over 306 blocks
 event unhandled input: WheelDown release at (717.0000, 742.0000)
 == checkpoint 29 at frame 30: the deck picker a notch down
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4662,7 +4662,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 8
   columns = 4
--- checkpoint 30 at frame 31: #1b0980e9a4aaac57 over 306 blocks
+-- checkpoint 30 at frame 31: #992d6a3cb1ae79bd over 306 blocks
 event RemoveCardRequested(6)
 event unhandled input: Left release at (555.0000, 730.0000)
 == checkpoint 31 at frame 32: a deck card picked: purged, the picker closed and the purge used
@@ -5110,7 +5110,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 33 at frame 34: #4104d80fc123842c over 305 blocks
+-- checkpoint 33 at frame 34: #4fe016af8fdcfeef over 305 blocks
 event BuyCardRequested(3)
 event unhandled input: Left release at (302.0000, 369.0000)
 == checkpoint 34 at frame 35: ACQUIRE a schematic: sold
@@ -5302,7 +5302,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[28] #91fe01b2fe745273
--- checkpoint 35 at frame 36: #40507473eec7133a over 306 blocks
+-- checkpoint 35 at frame 36: #6229aa272b33ab2a over 306 blocks
 == checkpoint 36 at frame 37: its SOLD button, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9548, 0.0000)
@@ -5383,7 +5383,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 38 at frame 39: #ffc47157df45fe58 over 306 blocks
+-- checkpoint 38 at frame 39: #d483b40fd5192cdf over 306 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1069.5000, 603.0000)
 == checkpoint 39 at frame 40: ACQUIRE a gear module: sold
@@ -5531,7 +5531,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 41 at frame 42: #5acc51b2fc18598b over 306 blocks
+-- checkpoint 41 at frame 42: #79ed2cfe0ad78506 over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 827.0000)
 == checkpoint 42 at frame 43: ACQUIRE the Merchant's Cipher: sold, and its badge shows
@@ -5858,13 +5858,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 43 at frame 44: #b7cfde01dcbb0ab2 over 306 blocks
+-- checkpoint 43 at frame 44: #9513ad3563e61ef8 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 44 at frame 45: #a0a32cfb03f26344 over 306 blocks
+-- checkpoint 44 at frame 45: #f41e3628c3d23e3e over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 45 at frame 46: #c12655020f0f2354 over 306 blocks
+-- checkpoint 45 at frame 46: #17ab0fe1ff41f4d2 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 46 at frame 47: #a630229f6bcfd67a over 306 blocks
+-- checkpoint 46 at frame 47: #34c687398906a400 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 47 at frame 48: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -5921,7 +5921,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 48 at frame 49: #c6aaf6d1c944a460 over 306 blocks
+-- checkpoint 48 at frame 49: #b10567d3b7e830a3 over 306 blocks
 event RerollShopRequested()
 == checkpoint 49 at frame 50: RESTOCK: a fresh stock, the first relic restocked out of reach
 resource Image#0bc1d62e711e2f4a
@@ -7257,13 +7257,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "167 ◈"
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #c0918800047c9dd4 over 306 blocks
+-- checkpoint 50 at frame 51: #1a5d51f0e216c580 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 51 at frame 52: #649c981bf17f351f over 306 blocks
+-- checkpoint 51 at frame 52: #c831043efa043ad8 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 52 at frame 53: #afc93e6ad547ceb0 over 306 blocks
+-- checkpoint 52 at frame 53: #ee84b9450f7dde0d over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 53 at frame 54: #07211a6d4a6f85cf over 306 blocks
+-- checkpoint 53 at frame 54: #f3f47ae43bac3f3c over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 54 at frame 55: scrolled down to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -7321,7 +7321,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 55 at frame 56: #3565a78a27cd2154 over 306 blocks
+-- checkpoint 55 at frame 56: #254488db0500b8a5 over 306 blocks
 == checkpoint 56 at frame 57: a LOCKED relic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8907, 0.0000)
@@ -7362,7 +7362,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 57 at frame 58: #5ff7d9db048fbda6 over 306 blocks
+-- checkpoint 57 at frame 58: #702fae27aba62443 over 306 blocks
 event LeaveShopRequested()
 == checkpoint 58 at frame 59: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -9129,7 +9129,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 61 at frame 62: #5c3a2739a2920146 over 306 blocks
+-- checkpoint 61 at frame 62: #dd3f02cbf66f1f3e over 306 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.0000, 827.0000)
 == checkpoint 62 at frame 63: ACQUIRE the first relic
@@ -9237,7 +9237,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 63 at frame 64: #5f269deddf0fa80e over 306 blocks
+-- checkpoint 63 at frame 64: #db53c8bcc2f488aa over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 827.0000)
 == checkpoint 64 at frame 65: ACQUIRE the Merchant's Cipher
@@ -9385,7 +9385,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 66 at frame 67: #ba35f7b3347209ec over 306 blocks
+-- checkpoint 66 at frame 67: #6609dc50fcc1f180 over 306 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (411.5000, 603.0000)
 == checkpoint 67 at frame 68: ACQUIRE the first gear module
@@ -9828,7 +9828,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 68 at frame 69: #4467bfe15d326426 over 306 blocks
+-- checkpoint 68 at frame 69: #95cc3339ef760494 over 306 blocks
 == checkpoint 69 at frame 70: ACQUIRE the second: the schematics and the purge out of reach
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8344, 0.0000)
@@ -9869,7 +9869,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 70 at frame 71: #f3ba02b9c1c4fa7c over 306 blocks
+-- checkpoint 70 at frame 71: #b46c3d8599d4996a over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 71 at frame 72: scrolled up to the schematics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9927,7 +9927,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 72 at frame 73: #f7cd133babfe7636 over 306 blocks
+-- checkpoint 72 at frame 73: #f7c89306341b81e3 over 306 blocks
 == checkpoint 73 at frame 74: a LOCKED schematic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8148, 0.0000)
@@ -9968,7 +9968,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 74 at frame 75: #837c2cfe79dd553f over 306 blocks
+-- checkpoint 74 at frame 75: #070db0f889261a06 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 75 at frame 76: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10026,7 +10026,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 76 at frame 77: #c14c3911ffee043d over 306 blocks
+-- checkpoint 76 at frame 77: #292fbd7d7dc5b543 over 306 blocks
 == checkpoint 77 at frame 78: the purge out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7941, 0.0000)
@@ -10067,13 +10067,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 78 at frame 79: #ecc841d86c413966 over 306 blocks
+-- checkpoint 78 at frame 79: #12b6cf62da756991 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 79 at frame 80: #b1951dcba201bb2a over 306 blocks
+-- checkpoint 79 at frame 80: #aa629a87611b495e over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 80 at frame 81: #04dd6d9c58a7ebe5 over 306 blocks
+-- checkpoint 80 at frame 81: #88ca69ce6184162c over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 81 at frame 82: #3f54c0d1b6c34cca over 306 blocks
+-- checkpoint 81 at frame 82: #510f668e8e35ce3f over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 82 at frame 83: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10130,7 +10130,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 83 at frame 84: #1bec9f138afd4114 over 306 blocks
+-- checkpoint 83 at frame 84: #21c586fbc1e8e2b9 over 306 blocks
 event RerollShopRequested()
 == checkpoint 84 at frame 85: RESTOCK with the last of the salvage: every new offer out of reach
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -11153,7 +11153,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "58 ◈"
   vertical_alignment = 1
--- checkpoint 85 at frame 86: #31525181aeb3a520 over 306 blocks
+-- checkpoint 85 at frame 86: #7cc3d7e676753534 over 306 blocks
 == checkpoint 86 at frame 87: RESTOCK out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7436, 0.0000)
@@ -11194,7 +11194,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 87 at frame 88: #4490d52f58cf9e57 over 306 blocks
+-- checkpoint 87 at frame 88: #3b1b0b4968d58365 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 88 at frame 89: scrolled down to the gear
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -11252,7 +11252,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 89 at frame 90: #f126cb52b4d660de over 306 blocks
+-- checkpoint 89 at frame 90: #f0d299d0358d544f over 306 blocks
 == checkpoint 90 at frame 91: a LOCKED gear module, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7194, 0.0000)
@@ -11293,7 +11293,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 91 at frame 92: #b09b1fd8cf6d148f over 306 blocks
+-- checkpoint 91 at frame 92: #c8607c5190eb5952 over 306 blocks
 event LeaveShopRequested()
 == checkpoint 92 at frame 93: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -12699,11 +12699,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "PURGE CARD — 60 ◈"
--- checkpoint 94 at frame 95: #b2b50ad1d9702672 over 306 blocks
+-- checkpoint 94 at frame 95: #dd0a95b24e4aff8c over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 95 at frame 96: #5c0eeeb2ff3961fa over 306 blocks
+-- checkpoint 95 at frame 96: #e159b5f50d890a78 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 96 at frame 97: #c701e751de5619d3 over 306 blocks
+-- checkpoint 96 at frame 97: #941a51faee46f64a over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 97 at frame 98: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -12761,7 +12761,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 98 at frame 99: #d4bef5d2c700206b over 306 blocks
+-- checkpoint 98 at frame 99: #91a835c64b58856a over 306 blocks
 == checkpoint 99 at frame 100: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6612, 0.0000)
@@ -13082,7 +13082,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
--- checkpoint 100 at frame 101: #81a182d8287ea9c1 over 306 blocks
+-- checkpoint 100 at frame 101: #6f52b29948ccd20c over 306 blocks
 event LeaveShopRequested()
 == checkpoint 101 at frame 102: LEAVE MARKET with the picker open: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -13498,7 +13498,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 104 at frame 105: #5ba958649e9805b6 over 306 blocks
+-- checkpoint 104 at frame 105: #4052bf5be671209c over 306 blocks
 == checkpoint 105 at frame 106: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6194, 0.0000)
@@ -14234,7 +14234,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 109 at frame 110: #9f8de45c469eb23c over 306 blocks
+-- checkpoint 109 at frame 110: #2f5d1b1b2b60d113 over 306 blocks
 == checkpoint 110 at frame 111: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5828, 0.0000)
@@ -15126,7 +15126,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 114 at frame 115: #f5de044e346ea7fa over 306 blocks
+-- checkpoint 114 at frame 115: #ed81f38cdb6f44d2 over 306 blocks
 == checkpoint 115 at frame 116: PURGE CARD: the picker shows the enchanted card
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5446, 0.0000)
@@ -20438,13 +20438,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
--- checkpoint 121 at frame 122: #6b909e77a17838d5 over 306 blocks
+-- checkpoint 121 at frame 122: #24b74a75cd49bff2 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 122 at frame 123: #76dfde834459ddcb over 306 blocks
+-- checkpoint 122 at frame 123: #ca2b493bb5416ef2 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 123 at frame 124: #38bd7e73d30670d3 over 306 blocks
+-- checkpoint 123 at frame 124: #c768d5fef37c15a9 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 124 at frame 125: #88dab60ebd5bf10c over 306 blocks
+-- checkpoint 124 at frame 125: #75b6121e22f9c546 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 125 at frame 126: scrolled to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -20502,7 +20502,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 126 at frame 127: #00d7ac4dc7115b70 over 306 blocks
+-- checkpoint 126 at frame 127: #40003631144b2c34 over 306 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.0000, 769.0000)
 == checkpoint 127 at frame 128: ACQUIRE the first relic
@@ -20610,7 +20610,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 128 at frame 129: #6f7136f7d27b35cd over 306 blocks
+-- checkpoint 128 at frame 129: #df95b8d405f5904a over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 769.0000)
 == checkpoint 129 at frame 130: ACQUIRE the Merchant's Cipher
@@ -20758,7 +20758,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 131 at frame 132: #60b560a0939afa37 over 306 blocks
+-- checkpoint 131 at frame 132: #6eec5b3bb2577a3c over 306 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (411.5000, 545.0000)
 == checkpoint 132 at frame 133: ACQUIRE the first gear module
@@ -21201,7 +21201,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 133 at frame 134: #0e2e97b8a4b01637 over 306 blocks
+-- checkpoint 133 at frame 134: #4df8a66f6d1b1f8d over 306 blocks
 == checkpoint 134 at frame 135: ACQUIRE the second: the purge out of reach, the picker still open
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3851, 0.0000)
@@ -21242,11 +21242,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 135 at frame 136: #83045d4ed755fb92 over 306 blocks
+-- checkpoint 135 at frame 136: #4876ed0f5a5e30a8 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 136 at frame 137: #fb51f6426d3de68e over 306 blocks
+-- checkpoint 136 at frame 137: #e33a1bae71b038bd over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 137 at frame 138: #63475087bd5edb3d over 306 blocks
+-- checkpoint 137 at frame 138: #cfbad152a2654fd4 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 138 at frame 139: scrolled down to the picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -21344,7 +21344,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 140 at frame 141: #d0d5967e7f38e556 over 306 blocks
+-- checkpoint 140 at frame 141: #65e16a9dd104498b over 306 blocks
 event RemoveCardRequested(1)
 == checkpoint 141 at frame 142: a deck card picked with the purge out of reach: refused, the picker closed
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible

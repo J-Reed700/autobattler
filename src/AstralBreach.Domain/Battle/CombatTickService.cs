@@ -120,7 +120,7 @@ public sealed class CombatTickService : ICombatTickService
             .Where(a => a.Unit.Id != unit.Id)
             .ToList();
         var actor = new PositionedUnit(unit, unitPos.Value);
-        if (_targeting.SelectTarget(new TargetingContext(actor, enemies, battle.Threat)) is not { } selection)
+        if (_targeting.SelectTarget(new TargetingContext(actor, enemies, allies, battle.Threat)) is not { } selection)
         {
             return;
         }
@@ -142,7 +142,7 @@ public sealed class CombatTickService : ICombatTickService
     private static bool ShouldLockTarget(TargetReason reason) => reason switch
     {
         TargetReason.Role or TargetReason.Threat or TargetReason.CommanderHunt => true,
-        TargetReason.Taunted or TargetReason.Guarded => false,
+        TargetReason.Taunted or TargetReason.Guarded or TargetReason.CommanderDefense => false,
         _ => throw new ArgumentOutOfRangeException(nameof(reason), reason, "Unhandled target reason.")
     };
 
@@ -202,7 +202,7 @@ public sealed class CombatTickService : ICombatTickService
         IReadOnlyList<PositionedUnit> allies)
     {
         MovementDecision decision = _movement.DecideMove(
-            new MovementSituation(actor, target, enemies, allies, battle.Grid));
+            new MovementSituation(actor, target, enemies, allies, battle.Grid, battle.Threat));
         if (decision.Destination is not { } destination)
         {
             return false;

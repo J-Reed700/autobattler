@@ -131,7 +131,7 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
     private static Color ArcColorFor(EnemyIntentSnapshot intent) =>
         intent.Reason switch
         {
-            TargetReason.Taunted or TargetReason.Guarded => BoardPalette.IntentGuardArc,
+            TargetReason.Taunted or TargetReason.Guarded or TargetReason.CommanderDefense => BoardPalette.IntentGuardArc,
             TargetReason.Threat => BoardPalette.IntentThreatArc,
             TargetReason.CommanderHunt => BoardPalette.IntentHuntArc,
             TargetReason.Role => intent.WillCastAbilitySoon ? BoardPalette.IntentAbilityArc : BoardPalette.IntentAttackArc,
