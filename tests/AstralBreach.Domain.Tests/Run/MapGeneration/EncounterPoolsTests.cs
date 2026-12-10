@@ -13,7 +13,7 @@ public sealed class EncounterPoolsTests
     [Fact]
     public void AnActsMapHoldsOnlyItsOwnEncounters()
     {
-        ActMap map = Generator.Generate(2, 77UL, GeneratorTestContent.MultiActEncounters, GeneratorTestContent.Events);
+        ActMap map = Generator.Generate(2, 77UL, GeneratorTestContent.MultiActEncounters, GeneratorTestContent.Events, GeneratorTestContent.EmptyUnits);
 
         Assert.All(map.Nodes.Select(static node => node.EncounterId).OfType<EncounterDefId>(),
             static id => Assert.StartsWith("a2_", id.Value, StringComparison.Ordinal));
@@ -28,7 +28,7 @@ public sealed class EncounterPoolsTests
         EncounterDefinition[] without = [.. GeneratorTestContent.MultiActEncounters.Where(encounter => encounter.Tier != missing)];
 
         var refusal = Assert.Throws<InvalidOperationException>(
-            () => Generator.Generate(1, 77UL, without, GeneratorTestContent.Events));
+            () => Generator.Generate(1, 77UL, without, GeneratorTestContent.Events, GeneratorTestContent.EmptyUnits));
 
         Assert.Contains(missing.ToString(), refusal.Message, StringComparison.Ordinal);
     }

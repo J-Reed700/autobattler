@@ -64,7 +64,13 @@ public sealed class RunContentReferencesTests
         RestoreCase.OnMap("armory item", $"armory item {Missing}",
             static () => RestoreFixture.AtArmory().WithRoom(static room => room with { Stops = room.Stops with { Armory = RestoreFixture.Armory with { GearChoices = [new ItemDefId(Missing)] } } })),
         RestoreCase.OnMap("armory card", $"armory card {Missing}",
-            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { Stops = room.Stops with { Armory = RestoreFixture.Armory with { RequisitionCards = [new CardDefId(Missing)] } } }))
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with
+            {
+                Stops = room.Stops with
+                {
+                    Armory = RestoreFixture.Armory with { RequisitionCards = [new CardDefId(Missing)], RequisitionStartingTiers = [PromotionTiers.Base] }
+                }
+            }))
     ];
 
     // The relic an awakened boss's bounty granted, removed from content since: the run owns it and the bounty names it.

@@ -21,6 +21,13 @@ public sealed class RunStartingTierRulesTests
         ("Void Market card offer", "Void Market card offer 0", static tier => RestoreFixture.AtShop(shop => shop with
         {
             Cards = [shop.Cards[0] with { StartingTier = tier }, .. shop.Cards.Skip(1)]
+        })),
+        ("armory requisition card", "armory requisition card 0", static tier => RestoreFixture.AtArmory().WithRoom(room => room with
+        {
+            Stops = room.Stops with
+            {
+                Armory = RestoreFixture.Armory with { RequisitionStartingTiers = [tier, .. RestoreFixture.Armory.RequisitionStartingTiers.Skip(1)] }
+            }
         }))
     ];
 

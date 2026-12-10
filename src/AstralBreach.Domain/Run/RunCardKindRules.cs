@@ -75,6 +75,14 @@ internal static class RunCardKindRules
                 CheckStartingTier($"Void Market card offer {offer.OfferIndex}", offer.CardDefId, offer.StartingTier, content);
             }
         }
+
+        if (memento.Position.Room.Stops.Armory is { } armory)
+        {
+            for (int i = 0; i < armory.RequisitionCards.Count; i++)
+            {
+                CheckStartingTier($"armory requisition card {i}", armory.RequisitionCards[i], armory.StartingTier(i), content);
+            }
+        }
     }
 
     private static void CheckStartingTier(string holder, CardDefId cardId, int startingTier, IContentDefinitions content)

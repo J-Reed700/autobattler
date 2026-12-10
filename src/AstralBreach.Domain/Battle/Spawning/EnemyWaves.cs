@@ -11,7 +11,7 @@ namespace AstralBreach.Domain.Battle.Spawning;
 /// </summary>
 internal sealed class EnemyWaves
 {
-    private readonly IReadOnlyList<EnemySpawnSpec> _spawns;
+    private readonly IReadOnlyList<EnemySpawnSpec> _opening;
     private readonly EncounterDoctrine _doctrine;
     private readonly UnitCatalog _units;
     private readonly BattleRoster _roster;
@@ -28,7 +28,7 @@ internal sealed class EnemyWaves
         BattleRoster roster,
         UnitSpawner spawner)
     {
-        _spawns = spawns;
+        _opening = [.. ReinforcementWaves.Opening(spawns, depth.Enemies)];
         _doctrine = doctrine;
         _units = units;
         _roster = roster;
@@ -65,7 +65,7 @@ internal sealed class EnemyWaves
     /// <exception cref="InvalidOperationException">A spawn names a hex off the board.</exception>
     public void SpawnOpening()
     {
-        foreach (EnemySpawnSpec spawn in _spawns.Where(spawn => !ReinforcementWaves.IsReinforcement(spawn)))
+        foreach (EnemySpawnSpec spawn in _opening)
         {
             Spawn(spawn);
         }

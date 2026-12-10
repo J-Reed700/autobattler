@@ -84,7 +84,9 @@ public sealed class RunRoomRulesTests
                 Awards = transition.Awards with { AwakenedBounty = new AwakenedBossBounty(RestoreContent.BossRelic) }
             })),
         RestoreCase.OnMap("vault taking Salvage away", "Saved vault offers -1 Salvage; a cache never takes Salvage away.",
-            static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { SalvageOffer = -1 } } }))
+            static () => RestoreFixture.AtVault().WithRoom(static room => room with { Stops = room.Stops with { Vault = RestoreFixture.Vault with { SalvageOffer = -1 } } })),
+        RestoreCase.OnMap("armory starting tier count mismatch", "Saved armory has 0 starting tiers for 3 requisition cards.",
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { Stops = room.Stops with { Armory = RestoreFixture.Armory with { RequisitionStartingTiers = [] } } }))
     ];
 
     private static RunMemento AtForgeOffering(IReadOnlyList<ForgeAscensionTributeKind> tributes) =>

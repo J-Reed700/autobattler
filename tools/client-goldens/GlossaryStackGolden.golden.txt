@@ -2098,17 +2098,17 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Command Phase"
--- checkpoint 74 at frame 588: #6db5d6f6158d7c7d over 39 blocks
--- checkpoint 75 at frame 589: #62f6a051fbe82f74 over 39 blocks
--- checkpoint 76 at frame 591: #79a6d07b2e2d4c58 over 39 blocks
--- checkpoint 77 at frame 595: #33265fb146cd6b94 over 39 blocks
--- checkpoint 78 at frame 603: #33265fb146cd6b94 over 39 blocks
--- checkpoint 79 at frame 619: #33265fb146cd6b94 over 39 blocks
--- checkpoint 80 at frame 651: #33265fb146cd6b94 over 39 blocks
+-- checkpoint 74 at frame 588: #a01a0611ff6b7dfc over 40 blocks
+-- checkpoint 75 at frame 589: #e0bfc6c9cee35fcc over 40 blocks
+-- checkpoint 76 at frame 591: #b4eb6c84e876417b over 40 blocks
+-- checkpoint 77 at frame 595: #9cbe472dc96131da over 40 blocks
+-- checkpoint 78 at frame 603: #9cbe472dc96131da over 40 blocks
+-- checkpoint 79 at frame 619: #9cbe472dc96131da over 40 blocks
+-- checkpoint 80 at frame 651: #9cbe472dc96131da over 40 blocks
 == checkpoint 81 at frame 652: promote opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
-  position = (500.0000, 297.5000)
-  size = (440.0000, 305.0000)
+  position = (500.0000, 273.5000)
+  size = (440.0000, 353.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_left = 0.5000
@@ -2116,13 +2116,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   anchor_right = 0.5000
   anchor_bottom = 0.5000
   offset_left = -220.0000
-  offset_top = -152.5000
+  offset_top = -176.5000
   offset_right = 220.0000
-  offset_bottom = 152.5000
+  offset_bottom = 176.5000
   mouse_filter = 1
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
   position = (0.0000, 0.0000)
-  size = (440.0000, 305.0000)
+  size = (440.0000, 353.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
@@ -2130,21 +2130,21 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
   mouse_filter = 1
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (440.0000, 305.0000)
-  minimum_size = (440.0000, 305.0000)
+  size = (440.0000, 353.0000)
+  minimum_size = (440.0000, 353.0000)
   custom_minimum_size = (440.0000, 0.0000)
   clip_contents = true
   layout_mode = 0
   offset_right = 440.0000
-  offset_bottom = 305.0000
-  pivot_offset = (220.0000, 152.5000)
+  offset_bottom = 353.0000
+  pivot_offset = (220.0000, 176.5000)
   size_flags_vertical = 0
   theme_override_styles/panel = StyleBoxFlat#9c2e7838b86611a8
   metadata/depth_from_top = 0
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (438.0000, 303.0000)
-  minimum_size = (436.0000, 303.0000)
+  size = (438.0000, 351.0000)
+  minimum_size = (436.0000, 351.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -2190,8 +2190,8 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "Promote"
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
   position = (0.0000, 71.0000)
-  size = (438.0000, 232.0000)
-  minimum_size = (436.0000, 232.0000)
+  size = (438.0000, 280.0000)
+  minimum_size = (436.0000, 280.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -2201,8 +2201,8 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ Marg
   theme_override_constants/margin_bottom = 16
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~ VBoxContainer visible
   position = (18.0000, 12.0000)
-  size = (402.0000, 204.0000)
-  minimum_size = (400.0000, 204.0000)
+  size = (402.0000, 252.0000)
+  minimum_size = (400.0000, 252.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -2221,9 +2221,9 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   autowrap_mode = 3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[2]GlossaryBodyRichText RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 35.0000)
-  size = (402.0000, 70.0000)
-  minimum_size = (400.0000, 70.0000)
-  custom_minimum_size = (400.0000, 70.0000)
+  size = (402.0000, 118.0000)
+  minimum_size = (400.0000, 118.0000)
+  custom_minimum_size = (400.0000, 118.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -2238,12 +2238,12 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[498] #9a3ce4a0ed623d09
+  text = text[746] #673b8705c5294e18
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[3]~ ColorRect visible
-  position = (0.0000, 115.0000)
+  position = (0.0000, 163.0000)
   size = (402.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -2251,7 +2251,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   mouse_filter = 2
   color = rgba(0.1850, 0.2180, 0.2780, 0.3500)
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[4]~ Label visible
-  position = (0.0000, 126.0000)
+  position = (0.0000, 174.0000)
   size = (402.0000, 14.0000)
   minimum_size = (45.0000, 14.0000)
   layout_mode = 2
@@ -2259,7 +2259,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/font_size = 10
   text = "SEE ALSO"
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~ HFlowContainer visible
-  position = (0.0000, 150.0000)
+  position = (0.0000, 198.0000)
   size = (402.0000, 54.0000)
   minimum_size = (400.0000, 54.0000)
   custom_minimum_size = (400.0000, 0.0000)
@@ -2344,7 +2344,26 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Legendary Hero"
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~ Button visible
-  position = (329.0000, 0.0000)
+  position = (0.0000, 30.0000)
+  size = (91.0000, 24.0000)
+  minimum_size = (91.0000, 24.0000)
+  layout_mode = 2
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.8550, 0.7530, 0.5490, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.8550, 0.7530, 0.5490, 1.0000)
+  theme_override_fonts/font = FontFile#acd9ab5f92756a64
+  theme_override_font_sizes/font_size = 11
+  theme_override_styles/normal = StyleBoxFlat#e7c059a8d1b889e9
+  theme_override_styles/pressed = StyleBoxFlat#27ccbbcf7a769f6a
+  theme_override_styles/hover = StyleBoxFlat#27ccbbcf7a769f6a
+  theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
+  theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
+  text = "Enchantment"
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[5]~ Button visible
+  position = (97.0000, 30.0000)
   size = (51.0000, 24.0000)
   minimum_size = (51.0000, 24.0000)
   layout_mode = 2
@@ -2362,8 +2381,8 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Armor"
-node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[5]~ Button visible
-  position = (0.0000, 30.0000)
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[6]~ Button visible
+  position = (154.0000, 30.0000)
   size = (51.0000, 24.0000)
   minimum_size = (51.0000, 24.0000)
   layout_mode = 2
@@ -2628,6 +2647,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Shield"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[5]~
+gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[6]~
 -- checkpoint 90 at frame 718: #7703a6f41d9a5f68 over 38 blocks
 -- checkpoint 91 at frame 719: #a0b73a525d9a34b9 over 38 blocks
 -- checkpoint 92 at frame 721: #8d24ed774abfa0c4 over 38 blocks
@@ -12838,13 +12858,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Rift Bleed"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 514 at frame 4163: #4ff6e6ac7762fe9c over 37 blocks
--- checkpoint 515 at frame 4164: #613539da7059e785 over 37 blocks
--- checkpoint 516 at frame 4166: #e1bf4f577cd9ff25 over 37 blocks
--- checkpoint 517 at frame 4170: #6d1c1ab13065d018 over 37 blocks
--- checkpoint 518 at frame 4178: #6d1c1ab13065d018 over 37 blocks
--- checkpoint 519 at frame 4194: #6d1c1ab13065d018 over 37 blocks
--- checkpoint 520 at frame 4226: #6d1c1ab13065d018 over 37 blocks
+-- checkpoint 514 at frame 4163: #6f3c770ed9cd74f0 over 37 blocks
+-- checkpoint 515 at frame 4164: #e9d5bb9e341a9ac9 over 37 blocks
+-- checkpoint 516 at frame 4166: #adabe967485f0564 over 37 blocks
+-- checkpoint 517 at frame 4170: #c84ac5771dcdaa0f over 37 blocks
+-- checkpoint 518 at frame 4178: #c84ac5771dcdaa0f over 37 blocks
+-- checkpoint 519 at frame 4194: #c84ac5771dcdaa0f over 37 blocks
+-- checkpoint 520 at frame 4226: #c84ac5771dcdaa0f over 37 blocks
 == checkpoint 521 at frame 4227: trait_forge opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -12966,7 +12986,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[602] #451c40252a203c1d
+  text = text[603] #cabbdc163a3ad09a
   fit_content = true
   scroll_active = false
   meta_underlined = false

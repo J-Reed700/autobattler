@@ -19,8 +19,8 @@ public sealed class ArmamentCardMapperTests
         Assert.Equal("[WEAPON]", card.Slot.Text);
         Assert.Equal("weapon", card.Slot.GlossaryId);
         Assert.Equal("RAIL CARBINE", card.Title);
-        Assert.Equal("+7 ATK · +0.1 HST · +1 RNG", card.Bonuses);
-        Assert.Equal("Weapon: +7 Attack, +1 Range, +0.10 Haste.", card.Description);
+        Assert.Equal("+8 ATK · +1 RNG", card.Bonuses);
+        Assert.Equal("Weapon: +8 Attack, +1 Range.", card.Description);
     }
 
     [Fact]

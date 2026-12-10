@@ -16,7 +16,7 @@ public sealed partial class BattleCommandGoldenScene : BattleGoldenScene
         _host = new GoldenSceneHost(this, recording => BattleGoldenRun.Start(
             this,
             recording,
-            new NewRunRequest(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 113, 0),
+            new NewRunRequest(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 64, 0),
             stage => new CommandScenario(stage).Play()));
     }
 

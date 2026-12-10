@@ -89,7 +89,7 @@ public sealed class ContentTextPromiseTests
     }
 
     /// <summary>
-    /// A flux-scaled figure reads as its base and its share of the caster's Flux: Starlight Beam's "16 (+40% Flux)"
+    /// A flux-scaled figure reads as its base and its share of the caster's Flux: Starlight Beam's "26 (+65% Flux)"
     /// beam and Sovereign Decree's "10 (+35% Flux)" Shield.
     /// </summary>
     [Theory]

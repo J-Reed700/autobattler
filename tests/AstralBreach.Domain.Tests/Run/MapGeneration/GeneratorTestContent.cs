@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
@@ -7,6 +8,9 @@ namespace AstralBreach.Domain.Tests.Run.MapGeneration;
 /// <summary>The encounters and events the generator tests fill their maps from.</summary>
 internal static class GeneratorTestContent
 {
+    /// <summary>No units: synthetic generator encounters carry empty spawn lists and never look up a unit.</summary>
+    public static IReadOnlyDictionary<UnitDefId, UnitDefinition> EmptyUnits { get; } =
+        ImmutableDictionary<UnitDefId, UnitDefinition>.Empty;
     /// <summary>Three skirmishes, two elites and a boss, none tied to an act.</summary>
     public static IReadOnlyList<EncounterDefinition> Encounters { get; } =
     [

@@ -36,7 +36,8 @@ public sealed class ActMapGenerator : IActMapGenerator
         int actNumber,
         ulong seed,
         IReadOnlyList<EncounterDefinition> encounters,
-        IReadOnlyList<AnomalyEventDefinition> events)
+        IReadOnlyList<AnomalyEventDefinition> events,
+        IReadOnlyDictionary<UnitDefId, UnitDefinition> units)
     {
         if (!RunActs.IsAct(actNumber))
         {
@@ -45,8 +46,9 @@ public sealed class ActMapGenerator : IActMapGenerator
 
         ArgumentNullException.ThrowIfNull(encounters);
         ArgumentNullException.ThrowIfNull(events);
+        ArgumentNullException.ThrowIfNull(units);
 
-        EncounterPools pools = EncounterPools.For(actNumber, encounters);
+        EncounterPools pools = EncounterPools.For(actNumber, encounters, units);
         IReadOnlyList<ActMapRuleViolation> lastViolations = [];
         for (int attempt = 0; attempt < MaxGenerationAttempts; attempt++)
         {

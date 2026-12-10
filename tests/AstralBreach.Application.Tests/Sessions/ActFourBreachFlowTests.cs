@@ -138,7 +138,8 @@ public sealed class ActFourBreachFlowTests : IDisposable
             3,
             999UL,
             ContentOrder.ById(_catalog.Encounters.Values, static e => e.Id.Value),
-            ContentOrder.ById(_catalog.AnomalyEvents.Values, static e => e.Id.Value));
+            ContentOrder.ById(_catalog.AnomalyEvents.Values, static e => e.Id.Value),
+            _catalog.Units);
 
         CommanderDefinition commander = _catalog.GetCommander(new CommanderDefId("vaelis"));
         RunAggregate act3Run = RunAggregate.StartNew(commander, BattleModeKind.TacticalClash, 999UL, 0, act3Map, _catalog, RunStamp);

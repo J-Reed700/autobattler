@@ -4,16 +4,16 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 
 /// <summary>
-/// The command golden's run: Solarius on seed 17, tactical. The first battle, the Knight's Watch, is toured card by
-/// card and control by control, then played out and won; its spoils are a gear module, claimed, and a draft, the
-/// star-paid hero taken. The second, the Salvage Picket, deals that hero with one of the two stars it costs: clicked,
-/// it is refused. The battle is then played greedily and lost, which ends the run.
+/// The command golden's run: Solarius on seed 64, tactical. The first battle is toured card by card and control by
+/// control, then played out and won; its spoils are a gear module, claimed, and a card drafted. The second battle deals
+/// Hammer of Dawn with one of the two Embers it costs: clicked, it is refused, and the battle is then played out
+/// greedily.
 /// </summary>
 internal sealed class CommandScenario
 {
     private const int FirstBattleNode = 2;
-    private const int SecondBattleNode = 6;
-    private const string DraftedCard = "card_forge_star_barrage";
+    private const int SecondBattleNode = 5;
+    private const string DraftedCard = "card_forge_stoke_bellows";
 
     private readonly BattleStage _stage;
     private readonly GreedyHand _greedy;

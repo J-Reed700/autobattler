@@ -11,7 +11,7 @@ namespace AstralBreach.Application.Tests.Battles;
 /// </summary>
 public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture>
 {
-    // Iron Phalanx's last wave arrives on pulse 3, the first pulse a deep breach hastens.
+    // Iron Phalanx has spawns on pulses 1, 2 and 3: Depth 5 folds pulse 2 into the opening wave and brings pulse 3 to pulse 2.
     private static readonly EncounterDefId IronPhalanx = new("enc_elite_iron_phalanx");
 
     private readonly RealContentFixture _content;
@@ -35,11 +35,16 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     }
 
     [Fact]
-    public void BothDepthsFieldTheSameEnemies()
+    public void DepthFiveFieldsTheOpeningWavePlusHastenedPulseTwoReinforcements()
     {
-        Assert.Equal(
-            Enemies(_depthZero).Select(u => u.Profile.DefId),
-            Enemies(_depthFive).Select(u => u.Profile.DefId));
+        IEnumerable<UnitDefId> expectedDepthZero =
+            ReinforcementWaves.Opening(_encounter.Spawns, BreachDepthModifiers.ForDepth(0).Enemies).Select(static s => s.UnitDefId);
+        IEnumerable<UnitDefId> expectedDepthFive =
+            ReinforcementWaves.Opening(_encounter.Spawns, BreachDepthModifiers.ForDepth(5).Enemies).Select(static s => s.UnitDefId);
+
+        Assert.Equal(expectedDepthZero, Enemies(_depthZero).Select(u => u.Profile.DefId));
+        Assert.Equal(expectedDepthFive, Enemies(_depthFive).Select(u => u.Profile.DefId));
+        Assert.True(Enemies(_depthFive).Count > Enemies(_depthZero).Count);
     }
 
     [Fact]

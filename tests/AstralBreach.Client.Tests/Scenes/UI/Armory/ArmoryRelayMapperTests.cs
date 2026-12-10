@@ -61,7 +61,7 @@ public sealed class ArmoryRelayMapperTests
     public void AGearModuleShowsItsIdTheSharedHeadingAndItsDescription()
     {
         Assert.Equal(
-            new ArmoryGearModel(_samples.Fang.Id, GearCardHeadingMapper.For(_samples.Fang), "+5 Attack and +25% Leech."),
+            new ArmoryGearModel(_samples.Fang.Id, GearCardHeadingMapper.For(_samples.Fang), "+8 Attack and +28% Leech."),
             ArmoryRelayMapper.Gear(_samples.Fang.Id, _samples.Fang));
     }
 

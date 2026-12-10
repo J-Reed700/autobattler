@@ -11,6 +11,7 @@ internal sealed class ArmoryRelayDto
     public required IReadOnlyList<ItemDefId> GearChoices { get; init; }
     public required IReadOnlyList<CardDefId> RequisitionCards { get; init; }
     public required int RequisitionUpgradeLevel { get; init; }
+    public required IReadOnlyList<int> RequisitionStartingTiers { get; init; }
 
     public static ArmoryRelayDto FromDomain(ArmoryRelayState armory)
     {
@@ -19,9 +20,10 @@ internal sealed class ArmoryRelayDto
         {
             GearChoices = armory.GearChoices,
             RequisitionCards = armory.RequisitionCards,
-            RequisitionUpgradeLevel = armory.RequisitionUpgradeLevel
+            RequisitionUpgradeLevel = armory.RequisitionUpgradeLevel,
+            RequisitionStartingTiers = armory.RequisitionStartingTiers
         };
     }
 
-    public ArmoryRelayState ToDomain() => new(GearChoices, RequisitionCards, RequisitionUpgradeLevel);
+    public ArmoryRelayState ToDomain() => new(GearChoices, RequisitionCards, RequisitionUpgradeLevel, RequisitionStartingTiers);
 }

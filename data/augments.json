@@ -153,7 +153,7 @@
   {
     "id": "aug_shield_reflect",
     "name": "Shield Reflect",
-    "description": "Whenever the augmented unit gains Shield, deal 10 Flux damage to adjacent enemies.",
+    "description": "Whenever the augmented unit gains Shield, deal 8 Flux damage to adjacent enemies.",
     "eventKind": "ShieldGained",
     "priority": "Augment",
     "scope": "Owner",
@@ -178,7 +178,7 @@
             "damageType": "Flux",
             "amount": {
               "kind": "fluxScaled",
-              "base": 10,
+              "base": 8,
               "fluxRatio": 0.0
             }
           }
@@ -1086,7 +1086,7 @@
   {
     "id": "aug_aether_conduit",
     "name": "Aether Conduit",
-    "description": "Whenever the augmented unit casts its ability, bank 1 Energy for the next Command Phase.",
+    "description": "+8 Flux. Whenever the augmented unit casts its ability, bank 1 Energy for the next Command Phase and grant it 10 Shield.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -1095,8 +1095,24 @@
       {
         "kind": "bankEnergy",
         "energy": 1
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 10
+            }
+          }
+        ]
       }
-    ]
+    ],
+    "bonusFlux": 8
   },
   {
     "id": "aug_scavengers_mark",
@@ -1144,7 +1160,7 @@
   {
     "id": "vexia_pulse_chrono",
     "name": "Chrono-Weaver Pulse",
-    "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 10 Mana to adjacent allies.",
+    "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 6 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1179,7 +1195,7 @@
         "actions": [
           {
             "kind": "grantMana",
-            "mana": 10
+            "mana": 6
           }
         ]
       }
@@ -1316,7 +1332,7 @@
   {
     "id": "ion_amplifier_pulse_buff",
     "name": "Ion Overdrive",
-    "description": "At the start of each Clash Pulse, grant adjacent allies +3 Attack and +4 Flux.",
+    "description": "At the start of each Clash Pulse, grant adjacent allies +3 Attack, +4 Flux, and 8 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1340,6 +1356,13 @@
             "modifier": {
               "attack": 3,
               "flux": 4
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 8
             }
           }
         ]
@@ -2641,7 +2664,7 @@
   {
     "id": "relic_vector_thrusters",
     "name": "Vector Thrusters Trigger",
-    "description": "Whenever an allied unit Hex-Shifts, it gains 4 Shield.",
+    "description": "Whenever an allied unit Hex-Shifts, it gains 7 Shield.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "scope": "Allied",
@@ -2657,7 +2680,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 4,
+              "base": 7,
               "fluxRatio": 0.0
             }
           }
@@ -2851,21 +2874,21 @@
   {
     "id": "aug_arm_rail_carbine",
     "name": "Rail Carbine",
-    "description": "Weapon: +7 Attack, +1 Range, +0.10 Haste.",
+    "description": "Weapon: +8 Attack, +1 Range.",
     "slotCategory": "Weapon",
-    "bonusAttack": 7,
+    "bonusAttack": 8,
     "bonusRange": 1,
-    "bonusHaste": 0.1
+    "bonusHaste": 0.0
   },
   {
     "id": "aug_arm_aegis_carapace",
     "name": "Aegis Carapace",
-    "description": "Plating: +38 Max HP, +4 Armor, +6 Thorns, and grant 20 Shield on attach.",
+    "description": "Plating: +24 Max HP, +3 Armor, +3 Thorns, and grant 14 Shield on attach.",
     "slotCategory": "Armor",
-    "bonusMaxHp": 38,
-    "bonusArmor": 4,
-    "bonusThorns": 6,
-    "grantShieldOnAttach": 20
+    "bonusMaxHp": 24,
+    "bonusArmor": 3,
+    "bonusThorns": 3,
+    "grantShieldOnAttach": 14
   },
   {
     "id": "aug_arm_war_banner_aura",
@@ -3525,10 +3548,10 @@
   {
     "id": "aug_arm_longshot_optic",
     "name": "Longshot Telemetry Scope",
-    "description": "Weapon: +5 Attack, +1 Range, +0.08 Haste.",
+    "description": "Weapon: +4 Attack, +1 Range, +0.15 Haste.",
     "slotCategory": "Weapon",
-    "bonusAttack": 5,
-    "bonusHaste": 0.08,
+    "bonusAttack": 4,
+    "bonusHaste": 0.15,
     "bonusRange": 1
   },
   {
@@ -3543,11 +3566,12 @@
   {
     "id": "aug_arm_titan_plating",
     "name": "Titan Blast-Plating",
-    "description": "Plating: +42 Max HP, +4 Armor, +5 Thorns.",
+    "description": "Plating: +48 Max HP, +5 Armor, +8 Thorns, and grant 24 Shield on attach.",
     "slotCategory": "Armor",
-    "bonusMaxHp": 42,
-    "bonusArmor": 4,
-    "bonusThorns": 5
+    "bonusMaxHp": 48,
+    "bonusArmor": 5,
+    "bonusThorns": 8,
+    "grantShieldOnAttach": 24
   },
   {
     "id": "aug_arm_command_standard",
@@ -4031,7 +4055,7 @@
   {
     "id": "relic_paradox_lens",
     "name": "Paradox Lens",
-    "description": "Whenever an ally casts an ability, deal 5 Flux to the lowest HP enemy.",
+    "description": "Whenever an ally casts an ability, deal 5 Flux damage and apply 1 Stasis to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Relic",
     "scope": "Allied",
@@ -4052,6 +4076,13 @@
               "base": 5,
               "fluxRatio": 0.0
             }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Stasis",
+            "stacks": 1
           }
         ]
       }
@@ -5469,11 +5500,11 @@
   {
     "id": "aug_kinetic_overboost_rig",
     "name": "Overboost Rig",
-    "description": "Weapon: +14 Max HP, +6 Attack, +0.20 Haste. Promotes target 1 Tier on attach.",
+    "description": "Weapon: +10 Max HP, +4 Attack, +0.12 Haste. Promotes target 1 Tier on attach.",
     "slotCategory": "Weapon",
-    "bonusMaxHp": 14,
-    "bonusAttack": 6,
-    "bonusHaste": 0.2,
+    "bonusMaxHp": 10,
+    "bonusAttack": 4,
+    "bonusHaste": 0.12,
     "promotesTargetOnAttach": true
   },
   {
@@ -5686,7 +5717,7 @@
   {
     "id": "innate_solaris_colossus_fortify",
     "name": "Solaris Bastion",
-    "description": "At the start of each Clash Pulse, gain +1 Armor and 16 Shield.",
+    "description": "At the start of each Clash Pulse, gain +1 Armor and 12 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -5708,7 +5739,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "flat",
-              "value": 16
+              "value": 12
             }
           }
         ]
@@ -5845,7 +5876,7 @@
   {
     "id": "innate_celestial_seraph_conduit",
     "name": "Equinox Grace",
-    "description": "Whenever Polarity shifts, gain +2 Flux and heal the most hurt ally for 14 HP.",
+    "description": "Whenever Polarity shifts, gain +2 Flux and heal the most hurt ally for 8 HP.",
     "eventKind": "PolarityShifted",
     "priority": "Innate",
     "scope": "Any",
@@ -5876,7 +5907,7 @@
             "kind": "heal",
             "amount": {
               "kind": "flat",
-              "value": 14
+              "value": 8
             }
           }
         ]
@@ -5912,7 +5943,7 @@
   {
     "id": "innate_orbital_vanguard_momentum",
     "name": "Orbital Shockwave",
-    "description": "Whenever Orbital Vanguard Hex-Shifts, gain 16 Shield and deal 12 Kinetic damage to adjacent enemies.",
+    "description": "Whenever Orbital Vanguard Hex-Shifts, gain 12 Shield and deal 10 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Innate",
     "scope": "Owner",
@@ -5928,7 +5959,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "flat",
-              "value": 16
+              "value": 12
             }
           }
         ]
@@ -5952,7 +5983,7 @@
             "damageType": "Kinetic",
             "amount": {
               "kind": "flat",
-              "value": 12
+              "value": 10
             }
           }
         ]
@@ -6179,6 +6210,116 @@
             "kind": "applyStatus",
             "status": "Stasis",
             "stacks": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "solarius_pulse_forge",
+    "name": "Crucible Ward",
+    "description": "At the start of each Clash Pulse, grant your Commander and adjacent allies 10 Shield and +1 Attack.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 10
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "selene_pulse_conduit",
+    "name": "Lunar Attunement",
+    "description": "At the start of each Clash Pulse, gain +1 Conduit and grant your Commander 4 Shield.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "gainConduit",
+        "conduit": 1
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "varek_pulse_momentum",
+    "name": "Vanguard Momentum",
+    "description": "At the start of each Clash Pulse, grant Varek and adjacent allies 8 Shield and +1 Attack.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "scope": "Any",
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 8
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
+            }
           }
         ]
       }

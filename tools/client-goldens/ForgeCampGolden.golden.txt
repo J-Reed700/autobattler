@@ -875,7 +875,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[1]
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
-  text = "85/88"
+  text = "88/88"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~ PanelContainer visible
   position = (0.0000, 37.0000)
   size = (58.0000, 4.0000)
@@ -1150,7 +1150,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 15
-  text = text[104] #59eb3b13c7a472ce
+  text = text[104] #16b46e2e3e00dad3
   horizontal_alignment = 1
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~ Button visible
@@ -2724,7 +2724,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4547,8 +4547,8 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   horizontal_scroll_mode = 0
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (315.0000, 8156.0000)
-  minimum_size = (315.0000, 8156.0000)
+  size = (315.0000, 8171.0000)
+  minimum_size = (315.0000, 8171.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -4686,7 +4686,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[140] #84126bf33a75ba20
+  text = text[140] #b8e09822c0be9ca7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4844,7 +4844,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[165] #ec305fc6fdc6424f
+  text = text[165] #5631cee63ba33791
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5160,7 +5160,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = text[137] #6bf66ff4aa86bd85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5186,15 +5186,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (270.0000, 450.0000)
-  minimum_size = (270.0000, 450.0000)
+  size = (270.0000, 465.0000)
+  minimum_size = (270.0000, 465.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (268.0000, 448.0000)
-  minimum_size = (268.0000, 448.0000)
+  size = (268.0000, 463.0000)
+  minimum_size = (268.0000, 463.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -5202,14 +5202,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 428.0000)
-  minimum_size = (244.0000, 428.0000)
+  size = (244.0000, 443.0000)
+  minimum_size = (244.0000, 443.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 428.0000)
-  minimum_size = (120.0000, 428.0000)
+  size = (120.0000, 443.0000)
+  minimum_size = (120.0000, 443.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
@@ -5224,8 +5224,8 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 405.0000)
-  minimum_size = (1.0000, 405.0000)
+  size = (1.0000, 420.0000)
+  minimum_size = (1.0000, 420.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -5239,7 +5239,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[126] #fcf00d764e3b7189
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5397,7 +5397,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+4 Attack and +18% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
+  text = "+7 Attack and +25% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -5653,7 +5653,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "★ → ★★: 280 Salvage"
+  text = "★ → ★★: 200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
@@ -5663,7 +5663,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "★★ → ★★★: 560 Salvage"
+  text = "★★ → ★★★: 420 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[1]~/[1]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -5764,16 +5764,16 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[1]~/[2]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (204.0000, 1835.0000)
-  minimum_size = (204.0000, 1835.0000)
+  size = (204.0000, 1816.0000)
+  minimum_size = (204.0000, 1816.0000)
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (202.0000, 1833.0000)
-  minimum_size = (202.0000, 1833.0000)
+  size = (202.0000, 1814.0000)
+  minimum_size = (202.0000, 1814.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 8
@@ -5781,8 +5781,8 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 8
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (178.0000, 1817.0000)
-  minimum_size = (178.0000, 1817.0000)
+  size = (178.0000, 1798.0000)
+  minimum_size = (178.0000, 1798.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
@@ -5847,17 +5847,17 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "★ → ★★: Lose 20 Hull HP & -7 Max HP + 80 Salvage"
+  text = "★ → ★★: Lose 14 Hull HP & -5 Max HP + 80 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[0]~/[2]~ Label visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 757.0000)
-  minimum_size = (1.0000, 757.0000)
+  size = (1.0000, 738.0000)
+  minimum_size = (1.0000, 738.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "★★ → ★★★: Lose 30 Hull HP & -12 Max HP + 180 Salvage"
+  text = "★★ → ★★★: Lose 20 Hull HP & -8 Max HP + 180 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~ HBoxContainer visible
   position = (0.0000, 0.0000)
@@ -6003,7 +6003,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -6130,7 +6130,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -6257,7 +6257,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -6384,7 +6384,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -6511,7 +6511,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -6638,7 +6638,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -6757,7 +6757,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   disabled = true
   text = "ASCEND UNIT"
 node /ForgeCampGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #1ea32a1b84207759 over 600 blocks
+-- checkpoint 2 at frame 3: #ee1ed9fed5b033bd over 600 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -6799,7 +6799,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #b9b3d09b116dd583 over 600 blocks
+-- checkpoint 4 at frame 5: #cd405a423c448759 over 600 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the forge leaves alone
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -6841,7 +6841,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #cfd9b8579175ea5f over 600 blocks
+-- checkpoint 6 at frame 7: #623e25405dfd7ccf over 600 blocks
 == checkpoint 7 at frame 8: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -8396,7 +8396,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -9156,7 +9156,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 8 at frame 9: #f4989f214d90c005 over 600 blocks
+-- checkpoint 8 at frame 9: #d61dbb5cb9beac1f over 600 blocks
 == checkpoint 9 at frame 10: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -10409,7 +10409,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[140] #84126bf33a75ba20
+  text = text[140] #b8e09822c0be9ca7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10567,7 +10567,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[165] #ec305fc6fdc6424f
+  text = text[165] #5631cee63ba33791
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10883,7 +10883,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = text[137] #6bf66ff4aa86bd85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -10962,7 +10962,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[126] #fcf00d764e3b7189
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11120,7 +11120,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+4 Attack and +18% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
+  text = "+7 Attack and +25% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -11260,7 +11260,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "APPLY ENCHANTMENT"
--- checkpoint 10 at frame 11: #8528328ad4e5e4d6 over 600 blocks
+-- checkpoint 10 at frame 11: #1ce0d00e1175fd75 over 600 blocks
 == checkpoint 11 at frame 12: back to the rest tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -11354,7 +11354,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   theme_override_constants/separation = 12
--- checkpoint 12 at frame 13: #e5efa1fa21536e43 over 600 blocks
+-- checkpoint 12 at frame 13: #0e8ca72558d5a671 over 600 blocks
 event RestRequested()
 == checkpoint 13 at frame 14: REPAIR HULL: rested and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -12894,7 +12894,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -14579,7 +14579,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (638.0000, 928.0000)
-  minimum_size = (315.0000, 8156.0000)
+  minimum_size = (315.0000, 8171.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -14717,7 +14717,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[140] #84126bf33a75ba20
+  text = text[140] #b8e09822c0be9ca7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -14875,7 +14875,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[165] #ec305fc6fdc6424f
+  text = text[165] #5631cee63ba33791
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15191,7 +15191,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = text[137] #6bf66ff4aa86bd85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15217,15 +15217,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (270.0000, 450.0000)
-  minimum_size = (270.0000, 450.0000)
+  size = (270.0000, 465.0000)
+  minimum_size = (270.0000, 465.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (268.0000, 448.0000)
-  minimum_size = (268.0000, 448.0000)
+  size = (268.0000, 463.0000)
+  minimum_size = (268.0000, 463.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -15233,14 +15233,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 428.0000)
-  minimum_size = (244.0000, 428.0000)
+  size = (244.0000, 443.0000)
+  minimum_size = (244.0000, 443.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 428.0000)
-  minimum_size = (120.0000, 428.0000)
+  size = (120.0000, 443.0000)
+  minimum_size = (120.0000, 443.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
@@ -15255,8 +15255,8 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 405.0000)
-  minimum_size = (1.0000, 405.0000)
+  size = (1.0000, 420.0000)
+  minimum_size = (1.0000, 420.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -15270,7 +15270,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[126] #fcf00d764e3b7189
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15428,7 +15428,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+4 Attack and +18% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
+  text = "+7 Attack and +25% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -15547,7 +15547,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_top = 12
   theme_override_constants/margin_right = 14
   theme_override_constants/margin_bottom = 12
--- checkpoint 15 at frame 16: #76a30cec736eda0e over 600 blocks
+-- checkpoint 15 at frame 16: #db0e9092e356f129 over 600 blocks
 == checkpoint 16 at frame 17: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -17085,7 +17085,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -17808,7 +17808,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 17 at frame 18: #c93a9a40e945213b over 600 blocks
+-- checkpoint 17 at frame 18: #91b5572784443c69 over 600 blocks
 == checkpoint 18 at frame 19: UPGRADE SCHEMATIC with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -17849,7 +17849,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #a0635a0ea7e8fdd0 over 600 blocks
+-- checkpoint 19 at frame 20: #a64b21c76f6b0fc5 over 600 blocks
 == checkpoint 20 at frame 21: the second card selected
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -18001,7 +18001,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UPGRADE SCHEMATIC"
--- checkpoint 21 at frame 22: #f8f469a013e32b74 over 600 blocks
+-- checkpoint 21 at frame 22: #f31d7416488864a4 over 600 blocks
 == checkpoint 22 at frame 23: the fourth card selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -18458,7 +18458,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Flux Battery] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 23 at frame 24: #aabde6ce59085a69 over 600 blocks
+-- checkpoint 23 at frame 24: #0278272cba5f6f21 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 == checkpoint 24 at frame 25: the schematics a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -18518,25 +18518,25 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 10
   theme_override_constants/v_separation = 10
   columns = 5
--- checkpoint 25 at frame 26: #b63fc4c75d23aa51 over 600 blocks
+-- checkpoint 25 at frame 26: #b40df62afe9828d8 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 26 at frame 27: #554f027d7b7e8c5d over 600 blocks
+-- checkpoint 26 at frame 27: #b1a15522e1a54ec0 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 27 at frame 28: #b193f2f260281e93 over 600 blocks
+-- checkpoint 27 at frame 28: #02b86166d2b8e5f4 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 28 at frame 29: #3a493d3633dde4a6 over 600 blocks
+-- checkpoint 28 at frame 29: #82e6861d5c39dca1 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 29 at frame 30: #1e9db3cfbe8c0f92 over 600 blocks
+-- checkpoint 29 at frame 30: #09b8413f9e0692e2 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 30 at frame 31: #d78044323218dbe5 over 600 blocks
+-- checkpoint 30 at frame 31: #1a38390f233a9857 over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 event unhandled input: WheelDown press at (720.0000, 505.5000)
--- checkpoint 31 at frame 32: #f50c29cbf8cc803c over 600 blocks
+-- checkpoint 31 at frame 32: #93fe273e4bc025ae over 600 blocks
 event unhandled input: WheelDown release at (720.0000, 505.5000)
 == checkpoint 32 at frame 33: the schematics a row down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -18596,7 +18596,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 10
   theme_override_constants/v_separation = 10
   columns = 5
--- checkpoint 33 at frame 34: #bd848e3e2d27de98 over 600 blocks
+-- checkpoint 33 at frame 34: #09763f9a3122f1fd over 600 blocks
 == checkpoint 34 at frame 35: the sixth card selected
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9596, 0.0000)
@@ -19129,7 +19129,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Bulkhead Drop] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 35 at frame 36: #cc947528baff197c over 600 blocks
+-- checkpoint 35 at frame 36: #32e0d3c3ff8d2558 over 600 blocks
 event UpgradeCardRequested(6)
 == checkpoint 36 at frame 37: UPGRADE SCHEMATIC: upgraded and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -19337,7 +19337,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 38 at frame 39: #1dbaf7e53a25d448 over 600 blocks
+-- checkpoint 38 at frame 39: #635d3e7fe511105f over 600 blocks
 == checkpoint 39 at frame 40: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9469, 0.0000)
@@ -20532,7 +20532,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[140] #84126bf33a75ba20
+  text = text[140] #b8e09822c0be9ca7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20690,7 +20690,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[165] #ec305fc6fdc6424f
+  text = text[165] #5631cee63ba33791
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21006,7 +21006,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = text[137] #6bf66ff4aa86bd85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21085,7 +21085,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[126] #fcf00d764e3b7189
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21243,7 +21243,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+4 Attack and +18% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
+  text = "+7 Attack and +25% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -21346,7 +21346,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 40 at frame 41: #a4f7b2d7ef71a0a7 over 600 blocks
+-- checkpoint 40 at frame 41: #8632a51aca31e406 over 600 blocks
 == checkpoint 41 at frame 42: APPLY ENCHANTMENT with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9413, 0.0000)
@@ -21387,7 +21387,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 42 at frame 43: #dc59ccc08af7c048 over 600 blocks
+-- checkpoint 42 at frame 43: #87449f617514c6de over 600 blocks
 == checkpoint 43 at frame 44: the first unit selected, no enchantment yet
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -21513,7 +21513,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   custom_minimum_size = (0.0000, 76.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
--- checkpoint 44 at frame 45: #cbba4af747657419 over 600 blocks
+-- checkpoint 44 at frame 45: #4147ac8b8c7908a3 over 600 blocks
 == checkpoint 45 at frame 46: the second enchantment selected: ready
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
@@ -21639,7 +21639,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "APPLY ENCHANTMENT"
--- checkpoint 46 at frame 47: #815c7a78dabeeb89 over 600 blocks
+-- checkpoint 46 at frame 47: #ad165cc082277b6f over 600 blocks
 event unhandled input: WheelDown release at (1052.0000, 503.5000)
 == checkpoint 47 at frame 48: the enchantments a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -21697,7 +21697,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
--- checkpoint 48 at frame 49: #13f4c577b6196b22 over 600 blocks
+-- checkpoint 48 at frame 49: #b560e76bb67c1e17 over 600 blocks
 == checkpoint 49 at frame 50: the fourth enchantment selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9163, 0.0000)
@@ -21853,7 +21853,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Bind [Ember-Bound] onto [Aegis Bulwark]."
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #beaf02d4a5a57949 over 600 blocks
+-- checkpoint 50 at frame 51: #778b1509bb3a4f6c over 600 blocks
 == checkpoint 51 at frame 52: the second unit selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9093, 0.0000)
@@ -21966,7 +21966,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED ✓"
--- checkpoint 52 at frame 53: #d004908aa4105e31 over 600 blocks
+-- checkpoint 52 at frame 53: #65a151bde36bf53c over 600 blocks
 event EnchantCardRequested(2, ench_star_tempered)
 == checkpoint 53 at frame 54: APPLY ENCHANTMENT: enchanted and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -23506,7 +23506,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -24651,7 +24651,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "✦ BASTION PLATING"
   horizontal_alignment = 1
   vertical_alignment = 1
--- checkpoint 56 at frame 57: #f946a2f963248ed7 over 606 blocks
+-- checkpoint 56 at frame 57: #d4b2f03bba3a6a08 over 606 blocks
 == checkpoint 57 at frame 58: the upgrade tab, showing the enchantment
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8868, 0.0000)
@@ -26211,7 +26211,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28011,7 +28011,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, -72.0000)
   size = (638.0000, 928.0000)
-  minimum_size = (315.0000, 8156.0000)
+  minimum_size = (315.0000, 8171.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -28149,7 +28149,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[140] #84126bf33a75ba20
+  text = text[140] #b8e09822c0be9ca7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28307,7 +28307,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[165] #ec305fc6fdc6424f
+  text = text[165] #5631cee63ba33791
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28623,7 +28623,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = text[137] #6bf66ff4aa86bd85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28649,15 +28649,15 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "SELECT"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (270.0000, 450.0000)
-  minimum_size = (270.0000, 450.0000)
+  size = (270.0000, 465.0000)
+  minimum_size = (270.0000, 465.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (268.0000, 448.0000)
-  minimum_size = (268.0000, 448.0000)
+  size = (268.0000, 463.0000)
+  minimum_size = (268.0000, 463.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 12
   theme_override_constants/margin_top = 10
@@ -28665,14 +28665,14 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/margin_bottom = 10
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 428.0000)
-  minimum_size = (244.0000, 428.0000)
+  size = (244.0000, 443.0000)
+  minimum_size = (244.0000, 443.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (120.0000, 428.0000)
-  minimum_size = (120.0000, 428.0000)
+  size = (120.0000, 443.0000)
+  minimum_size = (120.0000, 443.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
@@ -28687,8 +28687,8 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   text = "✦ Siphon Matrix"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[1]~/[0]~/[8]~/[0]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 405.0000)
-  minimum_size = (1.0000, 405.0000)
+  size = (1.0000, 420.0000)
+  minimum_size = (1.0000, 420.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -28702,7 +28702,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[126] #fcf00d764e3b7189
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -28860,7 +28860,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+4 Attack and +18% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
+  text = "+7 Attack and +25% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -29191,7 +29191,7 @@ gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~
--- checkpoint 59 at frame 60: #f83b7d9fafcd6577 over 378 blocks
+-- checkpoint 59 at frame 60: #cf083a159856b0bf over 378 blocks
 == checkpoint 60 at frame 61: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8746, 0.0000)
@@ -30386,7 +30386,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[140] #84126bf33a75ba20
+  text = text[140] #b8e09822c0be9ca7
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30544,7 +30544,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[165] #ec305fc6fdc6424f
+  text = text[165] #5631cee63ba33791
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30860,7 +30860,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[137] #1e993b5f60dc596d
+  text = text[137] #6bf66ff4aa86bd85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -30939,7 +30939,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[125] #8a6841fe920611bd
+  text = text[126] #fcf00d764e3b7189
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -31097,7 +31097,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "+4 Attack and +18% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
+  text = "+7 Attack and +25% [url=leech][u][color=#dac08c]Leech[/color][/u][/url]."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -31678,7 +31678,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -33895,7 +33895,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 25 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -35780,7 +35780,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -35907,7 +35907,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -36034,7 +36034,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -36161,7 +36161,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -36288,7 +36288,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)
@@ -36415,7 +36415,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
-  text = "280 Salvage"
+  text = "200 Salvage"
   autowrap_mode = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[2]~ Button visible
   position = (0.0000, 0.0000)

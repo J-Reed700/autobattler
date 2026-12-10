@@ -67,7 +67,7 @@ internal sealed class ActMapJourney
         () => _steps.Hover(Medallion(_stage.Map.BossNodeId), "act 2's boss"),
         () => RoomSteps.Call(() => _stage.WalkToFloor(10), "travelled to act 2's floor 10"),
         () => RoomSteps.Call(() => _screen.SmokeSelectNode(_stage.NextTowardBoss()), "the smoke test's node pick, on the boss: the map hidden"),
-        () => RoomSteps.Call(_stage.BeatBossAndMoveOn, "act 2's boss beaten: act 3, with four relics"),
+        () => RoomSteps.Call(_stage.BeatBossAndMoveOn, "act 2's boss beaten: act 3, with seven relics"),
         () => _steps.Hover(Medallion(_stage.Map.BossNodeId), "act 3's boss"),
         () => _steps.Hover(Medallion(FirstUnder(SectorModifier.BountySignal)), "a skirmish with a bounty signal, a hazard of act 3's map alone"));
 

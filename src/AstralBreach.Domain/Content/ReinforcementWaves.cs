@@ -10,10 +10,10 @@ public static class ReinforcementWaves
     public const int OpeningPulse = 1;
 
     /// <summary>The first pulse whose wave a deep breach brings sooner; a wave due before it keeps its pulse.</summary>
-    public const int FirstHastenedPulse = 3;
+    public const int FirstHastenedPulse = 2;
 
-    /// <summary>The earliest pulse a hastened wave arrives on: the first after the opening pulse.</summary>
-    private const int EarliestHastenedArrival = OpeningPulse + 1;
+    /// <summary>The earliest pulse a hastened wave arrives on: the opening pulse.</summary>
+    private const int EarliestHastenedArrival = OpeningPulse;
 
     /// <summary>Whether <paramref name="spawn"/> arrives after the battle's opening pulse.</summary>
     public static bool IsReinforcement(EnemySpawnSpec spawn)
@@ -23,14 +23,26 @@ public static class ReinforcementWaves
     }
 
     /// <summary>
-    /// The reinforcements among <paramref name="spawns"/> at a breach whose enemies <paramref name="enemies"/> describes:
-    /// a deep breach brings a wave due at <see cref="FirstHastenedPulse"/> or later sooner, though never before the pulse after the opening one.
+    /// The opening wave among <paramref name="spawns"/> at a breach whose enemies <paramref name="enemies"/> describes:
+    /// every enemy already due on <see cref="OpeningPulse"/>, plus any reinforcement hastened onto it by a deep breach.
+    /// </summary>
+    public static IReadOnlyList<EnemySpawnSpec> Opening(IEnumerable<EnemySpawnSpec> spawns, BreachEnemyModifiers enemies)
+    {
+        ArgumentNullException.ThrowIfNull(spawns);
+        ArgumentNullException.ThrowIfNull(enemies);
+        return [.. spawns.Select(spawn => Hastened(spawn, enemies.WavePulseReduction)).Where(static spawn => !IsReinforcement(spawn))];
+    }
+
+    /// <summary>
+    /// The reinforcements still arriving after <see cref="OpeningPulse"/> among <paramref name="spawns"/> at a breach
+    /// whose enemies <paramref name="enemies"/> describes: a deep breach brings a wave due at
+    /// <see cref="FirstHastenedPulse"/> or later sooner, folding Pulse 2 reinforcements into the opening wave.
     /// </summary>
     public static IReadOnlyList<EnemySpawnSpec> Of(IEnumerable<EnemySpawnSpec> spawns, BreachEnemyModifiers enemies)
     {
         ArgumentNullException.ThrowIfNull(spawns);
         ArgumentNullException.ThrowIfNull(enemies);
-        return [.. spawns.Where(IsReinforcement).Select(spawn => Hastened(spawn, enemies.WavePulseReduction))];
+        return [.. spawns.Select(spawn => Hastened(spawn, enemies.WavePulseReduction)).Where(IsReinforcement)];
     }
 
     /// <summary>The pulse of the last wave of <paramref name="reinforcements"/>; the opening pulse when none is to come.</summary>

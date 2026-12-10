@@ -44,10 +44,17 @@ public sealed class SynergyChainTests
         AssertBastionShockwaveAndShieldReflectBothHit(castTick, bulwarkId);
     }
 
-    /// <summary>Hardlight Bastion's own Flux shockwave hits adjacent enemies, and Shield Reflect (10 Flux) lands on each of them too.</summary>
+    /// <summary>Hardlight Bastion's own Flux shockwave hits adjacent enemies, and Shield Reflect's Flux proc lands on each of them too.</summary>
     private static void AssertBastionShockwaveAndShieldReflectBothHit(IReadOnlyList<IDomainEvent> castTick, UnitId bulwarkId)
     {
-        const int shieldReflectDamage = 10;
+        int shieldReflectDamage = ShippedContent.Catalog
+            .GetAugment(new AugmentDefId("aug_shield_reflect"))
+            .Reaction!.Effects.SelectMany(step => step.Flatten())
+            .OfType<DamageAction>()
+            .Select(a => a.Amount)
+            .OfType<FluxScaledAmount>()
+            .Single()
+            .Base;
         List<DamageDealtEvent> fluxSplashHits = castTick
             .OfType<DamageDealtEvent>()
             .Where(e =>
@@ -61,7 +68,7 @@ public sealed class SynergyChainTests
             fluxSplashHits.Count >= 2,
             $"Expected both Hardlight Bastion and Shield Reflect to deal Flux damage (observed {fluxSplashHits.Count} hits).");
 
-        // Every surviving adjacent enemy receives both Hardlight Bastion's Flux shockwave and Shield Reflect's 10 Flux
+        // Every surviving adjacent enemy receives both Hardlight Bastion's Flux shockwave and Shield Reflect's Flux
         // proc (a critical Shield Reflect hit can finish off a low-HP foe before the shockwave lands).
         Dictionary<UnitId, int> hitsByTarget = fluxSplashHits
             .GroupBy(e => e.TargetId)
@@ -107,7 +114,7 @@ public sealed class SynergyChainTests
     }
 
     /// <summary>
-    /// Pulse 2 Command Phase (3 Energy): attaches Shield Reflect (2) to Bulwark and Phase Steps (1) Vaelis next to
+    /// Pulse 2 Command Phase (3 Energy): attaches Shield Reflect (1) to Bulwark and Phase Steps (1) Vaelis next to
     /// Bulwark, which he is not beside yet.
     /// </summary>
     private static void AttachShieldReflectAndKeepVaelisBesideBulwark(BattleDriver battle, UnitId bulwarkId)

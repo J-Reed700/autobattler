@@ -74,12 +74,13 @@
   {
     "id": "astral_reactor",
     "name": "Astral Reactor",
-    "description": "Gain +1 Energy at the start of every Command Phase.",
+    "description": "Gain +1 Energy at the start of every Command Phase and begin every battle with 20 Commander Shield.",
     "triggerId": null,
     "rarity": "Boss",
     "factionTag": "neutral",
     "modifiers": {
-      "bonusEnergyPerPhase": 1
+      "bonusEnergyPerPhase": 1,
+      "startingCommanderShield": 20
     }
   },
   {
@@ -97,12 +98,13 @@
   {
     "id": "tactical_uplink",
     "name": "Tactical Uplink",
-    "description": "Draw +1 additional card every Command Phase.",
+    "description": "Draw +1 additional card every Command Phase and +1 Max Energy.",
     "triggerId": null,
     "rarity": "Rare",
     "factionTag": "neutral",
     "modifiers": {
-      "bonusDrawPerPhase": 1
+      "bonusDrawPerPhase": 1,
+      "bonusMaxEnergy": 1
     }
   },
   {
@@ -152,12 +154,13 @@
   {
     "id": "forge_hammer",
     "name": "Forge Hammer",
-    "description": "All newly drafted Unit and Banner cards enter your deck Upgraded (+1).",
+    "description": "All newly drafted Unit and Banner cards enter your deck Upgraded (+1), plus +16 Starting Commander Shield.",
     "triggerId": null,
     "rarity": "Rare",
     "factionTag": "neutral",
     "modifiers": {
-      "upgradeDraftedUnits": true
+      "upgradeDraftedUnits": true,
+      "startingCommanderShield": 16
     }
   },
   {
@@ -266,7 +269,7 @@
   {
     "id": "vector_thrusters",
     "name": "Vector Thrusters",
-    "description": "Whenever an allied unit Hex-Shifts, it gains 4 Shield.",
+    "description": "Whenever an allied unit Hex-Shifts, it gains 7 Shield.",
     "triggerId": "relic_vector_thrusters",
     "rarity": "Starter",
     "factionTag": "kinetic"
@@ -298,7 +301,7 @@
   {
     "id": "paradox_lens",
     "name": "Paradox Lens",
-    "description": "Whenever an ally casts an ability, zap the lowest HP enemy for 5 Flux.",
+    "description": "Whenever an ally casts an ability, deal 5 Flux damage and apply 1 Stasis to the lowest-HP enemy.",
     "triggerId": "relic_paradox_lens",
     "rarity": "Common",
     "factionTag": "chrono"
@@ -410,12 +413,13 @@
   {
     "id": "void_capacitor_core",
     "name": "Void Capacitor Core",
-    "description": "+1 Energy every Command Phase and +1 Max Energy.",
+    "description": "+1 Energy every Command Phase, preserves unspent Energy between Command Phases, and +12 Starting Commander Shield.",
     "rarity": "Boss",
     "factionTag": "neutral",
     "modifiers": {
       "bonusEnergyPerPhase": 1,
-      "bonusMaxEnergy": 1
+      "preserveUnspentEnergy": true,
+      "startingCommanderShield": 12
     }
   },
   {
@@ -432,11 +436,12 @@
   {
     "id": "astral_chronometer",
     "name": "Astral Chronometer",
-    "description": "+1 Energy/Phase, +2 \u2739 Starting Embers, and +2 Starting Conduit.",
+    "description": "+1 Energy/Phase, +1 Max Energy, +2 \u2739 Starting Embers, and +2 Starting Conduit.",
     "rarity": "Boss",
     "factionTag": "neutral",
     "modifiers": {
       "bonusEnergyPerPhase": 1,
+      "bonusMaxEnergy": 1,
       "startingStars": 2,
       "startingConduit": 2
     }

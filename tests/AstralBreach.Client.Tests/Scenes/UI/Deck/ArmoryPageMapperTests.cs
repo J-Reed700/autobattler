@@ -55,8 +55,8 @@ public sealed class ArmoryPageMapperTests
         Assert.True(stash.Armed);
         Assert.Equal(
             [
-                new StashModuleModel(new StashPick(_samples.Fang.Id, 0), ItemRarity.Common, "COMMON MODULE", "Vampiric Fang", _samples.Fang.Description, "+5 ATK · +25% LEECH", Armed: false),
-                new StashModuleModel(new StashPick(_samples.Fang.Id, 1), ItemRarity.Common, "COMMON MODULE", "Vampiric Fang", _samples.Fang.Description, "+5 ATK · +25% LEECH", Armed: true)
+                new StashModuleModel(new StashPick(_samples.Fang.Id, 0), ItemRarity.Common, "COMMON MODULE", "Vampiric Fang", _samples.Fang.Description, "+8 ATK · +28% LEECH", Armed: false),
+                new StashModuleModel(new StashPick(_samples.Fang.Id, 1), ItemRarity.Common, "COMMON MODULE", "Vampiric Fang", _samples.Fang.Description, "+8 ATK · +28% LEECH", Armed: true)
             ],
             stash.Modules);
     }

@@ -32,21 +32,36 @@ public sealed class ReinforcementWavesTests
     }
 
     [Fact]
-    public void ADeepBreachBringsALateWaveSoonerButNeverBeforePulseTwo()
+    public void ADeepBreachBringsPulseTwoAndLaterWavesSoonerIncludingIntoTheOpeningWave()
     {
         BreachEnemyModifiers accelerated = EnemiesAt(4);
 
         Assert.True(accelerated.WavePulseReduction > 0);
         Assert.Equal(4, ReinforcementWaves.Total([Spawn(1), Spawn(5)], accelerated));
         Assert.Equal(2, ReinforcementWaves.Total([Spawn(3)], accelerated));
-        Assert.Equal(2, ReinforcementWaves.Total([Spawn(2)], accelerated));
+        Assert.Equal(1, ReinforcementWaves.Total([Spawn(2)], accelerated));
     }
 
     [Fact]
-    public void TheReinforcementsKeepTheirOrderAndLoseTheOpeningEnemies()
+    public void ADeepBreachFoldsPulseTwoReinforcementsIntoTheOpeningWaveAndKeepsLaterWavesPending()
     {
-        IReadOnlyList<EnemySpawnSpec> waves = ReinforcementWaves.Of([Spawn(1), Spawn(5), Spawn(2)], EnemiesAt(4));
+        BreachEnemyModifiers accelerated = EnemiesAt(4);
+        EnemySpawnSpec[] spawns = [Spawn(1), Spawn(5), Spawn(2), Spawn(3)];
 
-        Assert.Equal([4, 2], waves.Select(spawn => spawn.SpawnPulse));
+        IReadOnlyList<EnemySpawnSpec> opening = ReinforcementWaves.Opening(spawns, accelerated);
+        IReadOnlyList<EnemySpawnSpec> pending = ReinforcementWaves.Of(spawns, accelerated);
+
+        Assert.Equal([1, 1], opening.Select(spawn => spawn.SpawnPulse));
+        Assert.Equal([4, 2], pending.Select(spawn => spawn.SpawnPulse));
+    }
+
+    [Fact]
+    public void StandardBreachDepthLeavesOpeningAndReinforcementWavesUnchanged()
+    {
+        BreachEnemyModifiers standard = EnemiesAt(0);
+        EnemySpawnSpec[] spawns = [Spawn(1), Spawn(2), Spawn(3)];
+
+        Assert.Equal([1], ReinforcementWaves.Opening(spawns, standard).Select(spawn => spawn.SpawnPulse));
+        Assert.Equal([2, 3], ReinforcementWaves.Of(spawns, standard).Select(spawn => spawn.SpawnPulse));
     }
 }

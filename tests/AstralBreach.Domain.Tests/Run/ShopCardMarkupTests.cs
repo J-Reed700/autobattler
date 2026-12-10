@@ -31,4 +31,22 @@ public sealed class ShopCardMarkupTests
         Assert.Equal(
             ShopCardMarkup.For(upgraded: true, PromotionTiers.Base) * ShopCardMarkup.For(upgraded: false, PromotionTiers.Veteran),
             ShopCardMarkup.For(upgraded: true, PromotionTiers.Veteran));
+
+    [Fact]
+    public void AnApexCardMarksUpMoreThanAVeteranAndCompoundsWithUpgrades()
+    {
+        double veteran = ShopCardMarkup.For(upgraded: false, PromotionTiers.Veteran);
+        double apex = ShopCardMarkup.For(upgraded: false, PromotionTiers.Apex);
+
+        Assert.True(apex > veteran);
+        Assert.Equal(
+            ShopCardMarkup.For(upgraded: true, PromotionTiers.Base) * apex,
+            ShopCardMarkup.For(upgraded: true, PromotionTiers.Apex));
+    }
+
+    [Theory]
+    [InlineData(PromotionTiers.Base - 1)]
+    [InlineData(PromotionTiers.PastApex)]
+    public void OutOfRangeStartingTierThrowsLoudly(int invalidTier) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => ShopCardMarkup.For(upgraded: false, invalidTier));
 }

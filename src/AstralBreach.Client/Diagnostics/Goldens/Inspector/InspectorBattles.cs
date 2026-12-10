@@ -77,10 +77,11 @@ internal sealed class InspectorBattles
         InspectorFight fight = Fight("kaelen", "enc_act1_boss_scrapyard_sovereign", 0xB2007D01UL,
             Plain("card_hive_surge"),
             Plain("card_bone_drone"),
-            Plain("card_seraphina_solar_vanguard"),
+            Plain("card_aether_surge"),
             Plain("card_aegis_dome"),
             Plain("card_arm_gilded_plate"),
             Plain("card_arm_solar_aura_core"));
+        fight.Play("card_aether_surge");
         fight.Play("card_bone_drone");
         fight.Play("card_hive_surge");
         fight.PlayOn("card_arm_gilded_plate", 5);

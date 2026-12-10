@@ -27,6 +27,8 @@ public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, RunCardId NextR
 
     public bool CanLoseCard => Cards.Length > MinimumSize;
 
+    public bool HasUpgradableCard => Cards.Any(static card => card.CanBeUpgraded);
+
     public RunCardEntry? Find(RunCardId runCardId) => Cards.FirstOrDefault(card => card.RunCardId == runCardId);
 
     public RunDeck Joining(CardDefId cardId, int upgradeLevel) => Adding(RunCardEntry.Joining(NextRunCardId, cardId, upgradeLevel));

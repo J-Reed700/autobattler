@@ -7,9 +7,9 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// The campaign golden's run: Vaelis on seed 1, tactical, through the first act to its boss. The rooms it doesn't
 /// show are settled off screen. Four battles are bound and played out greedily through the screen: the Scrapgate
 /// Bastion, where four enemies fall in a pulse; the Scrap Garrison, an elite whose doctrine bearer falls; the Iron
-/// Phalanx, where the X-cost card is clicked with no energy left, then cast; and the Scrapyard Sovereign, the boss,
-/// where the hero deploys and whose victory ends the act. Three more battles are played off screen and only their
-/// spoils opened. Every spoil kind is claimed, forfeited or skipped on the way: see <see cref="CampaignSpoils"/>.
+/// Phalanx; and the Scrapyard Sovereign, the boss, where the hero deploys, the X-cost card is clicked with no energy
+/// left, and whose victory ends the act. Three more battles are played off screen and only their spoils opened. Every
+/// spoil kind is claimed, forfeited or skipped on the way: see <see cref="CampaignSpoils"/>.
 /// </summary>
 internal sealed class CampaignScenario
 {

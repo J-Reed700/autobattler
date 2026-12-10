@@ -37,7 +37,7 @@ internal sealed class FullRunSeedSearch
 
         for (ulong seed = FirstSeed; seed < SeedLimit; seed++)
         {
-            ActMap firstAct = _mapGenerator.Generate(1, seed, encounters, events);
+            ActMap firstAct = _mapGenerator.Generate(1, seed, encounters, events, _catalog.Units);
             List<MapNodeId> path = RoutePlanner.FindPathVisitingNodeTypes(firstAct);
             if (path.Count > 0 && PlaysThroughEveryKindOfRoomToTheEnd(seed, path))
             {

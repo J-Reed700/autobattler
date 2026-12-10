@@ -96,15 +96,26 @@
         "removeRandomCard": false
       },
       {
-        "label": "Feed It a Spare Schematic (Remove a Random Card, +30 Salvage)",
+        "label": "Feed It a Spare Schematic (Remove a Random Card, +45 Salvage)",
         "resultText": "It chews through one of your old deck chips, grimaces at the taste, and flicks a pouch of salvage at you for the fiber.",
-        "salvageDelta": 30,
+        "salvageDelta": 45,
         "hpDelta": 0,
         "maxHpDelta": 0,
         "grantRandomRelic": false,
         "grantRandomCard": false,
         "upgradeRandomCard": false,
         "removeRandomCard": true
+      },
+      {
+        "label": "Wave It Off and Patch Your Hull (+10 HP)",
+        "resultText": "You keep your plating and your deck intact, pausing by the mooring line to seal a few hairline cracks before moving on.",
+        "salvageDelta": 0,
+        "hpDelta": 10,
+        "maxHpDelta": 0,
+        "grantRandomRelic": false,
+        "grantRandomCard": false,
+        "upgradeRandomCard": false,
+        "removeRandomCard": false
       }
     ]
   },
@@ -154,9 +165,9 @@
     "description": "A glitching crew locker flickers in an empty corridor, stamped with your callsign. Inside sits a sticky note in your handwriting: 'Don't touch the latch, idiot.'",
     "choices": [
       {
-        "label": "Grab What's Inside Anyway (Upgrade a Random Card, Lose 8 HP)",
+        "label": "Grab What's Inside Anyway (Upgrade a Random Card, +35 Salvage, Lose 8 HP)",
         "resultText": "The latch shocks you hard enough to taste copper, and you pull out an already-upgraded version of a card you haven't lost yet.",
-        "salvageDelta": 0,
+        "salvageDelta": 35,
         "hpDelta": -8,
         "maxHpDelta": 0,
         "grantRandomRelic": false,
@@ -223,10 +234,10 @@
     "description": "A severed cruiser armory drifts past on a tether, its terminal blinking 'UNAUTHORIZED PERSONNEL' in polite blue letters. Live cybernetic gear sits right behind the wire mesh.",
     "choices": [
       {
-        "label": "Crowbar the Mesh (Gain Random Cybernetic Gear, Lose 10 HP)",
+        "label": "Crowbar the Mesh (Gain Random Cybernetic Gear, +25 Salvage, Lose 8 HP)",
         "resultText": "The anti-theft zappers fry your gloves twice before the lock snaps. You walk off with military-grade hardware and smoking fingertips.",
-        "salvageDelta": 0,
-        "hpDelta": -10,
+        "salvageDelta": 25,
+        "hpDelta": -8,
         "maxHpDelta": 0,
         "grantRandomRelic": false,
         "grantRandomCard": false,
@@ -265,9 +276,9 @@
     "description": "A dented auction drone orbits a miniature sinkhole, shouting rapid-fire bids to nobody. 'Going once, going twice—please somebody bid, my battery is at four percent!'",
     "choices": [
       {
-        "label": "Buy the Mystery Lot (-75 Salvage, Gain a Random Relic)",
+        "label": "Buy the Mystery Lot (-115 Salvage, Gain a Random Relic)",
         "resultText": "Confetti bursts out of a thruster port as the drone launches a sealed pre-Breach relic straight into your lap.",
-        "salvageDelta": -75,
+        "salvageDelta": -115,
         "hpDelta": 0,
         "maxHpDelta": 0,
         "grantRandomRelic": true,
@@ -276,9 +287,9 @@
         "removeRandomCard": false
       },
       {
-        "label": "Sell a Card Into the Sinkhole (+85 Salvage, Remove a Random Card)",
+        "label": "Sell a Card Into the Sinkhole (+55 Salvage, Remove a Random Card)",
         "resultText": "The bot buys one of your spare schematics on the spot, wires you top-dollar salvage, and immediately drops the blueprint into the gravity well.",
-        "salvageDelta": 85,
+        "salvageDelta": 55,
         "hpDelta": 0,
         "maxHpDelta": 0,
         "grantRandomRelic": false,
@@ -366,6 +377,17 @@
         "grantRandomCard": false,
         "upgradeRandomCard": false,
         "removeRandomCard": true
+      },
+      {
+        "label": "Pocket the Spare Battery (+25 Salvage)",
+        "resultText": "You leave the timeline alone, pop the auxiliary cell out of the casing, and move on with a clean conscience.",
+        "salvageDelta": 25,
+        "hpDelta": 0,
+        "maxHpDelta": 0,
+        "grantRandomRelic": false,
+        "grantRandomCard": false,
+        "upgradeRandomCard": false,
+        "removeRandomCard": false
       }
     ]
   },

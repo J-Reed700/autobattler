@@ -97,7 +97,7 @@ public sealed class CardDossierMapperTests
 
     [Fact]
     public void AnEnchantedCardShowsItsEnchantment() => Assert.Equal(
-        new DossierSubCardModel("ENCHANT · VAMPIRIC CORE", "+4 Attack and +18% Leech.", AstralPalette.FluxViolet),
+        new DossierSubCardModel("ENCHANT · VAMPIRIC CORE", "+7 Attack and +25% Leech.", AstralPalette.FluxViolet),
         Map(Order.EnchantedWith("ench_vampiric", "Vampiric Core")).Enchantment);
 
     [Fact]

@@ -31,10 +31,12 @@ internal static class ArmoryStock
             RunPickers.CardOffers(stepped, rng),
             content.CardPool,
             new RewardCardDraw(CardChoiceCount, EliteOdds: true, HeroicFirst: upgraded, TracksPity: false));
+        ImmutableArray<int> startingTiers = [.. cards.Cards.Select(card => CardStartingTierOdds.RollForReward(card, actNumber, rng))];
         var armory = new ArmoryRelayState(
             gear,
             [.. cards.Cards.Select(static card => card.Id)],
-            upgraded ? CardUpgradeLevel.Upgraded : 0);
+            upgraded ? CardUpgradeLevel.Upgraded : 0,
+            startingTiers);
         return (stepped with { Offers = cards.History }, new ArmoryRoom(armory));
     }
 

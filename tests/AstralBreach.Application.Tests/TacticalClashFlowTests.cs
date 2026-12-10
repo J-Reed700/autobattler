@@ -263,17 +263,17 @@ public sealed class TacticalClashFlowTests
     [Fact]
     public void ChampionDeathFracturesCard()
     {
-        var deck = Enumerable.Repeat(new CardDefId("card_railgunner"), 6).ToList();
+        var deck = Enumerable.Repeat(new CardDefId("card_chrono_lancer"), 6).ToList();
         var battle = new BattleDriver(TestHelpers.CreateBattle(
             ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck) with { Seed = 42UL }));
 
-        UnitId railgunnerId = battle.PlayForUnit(battle.Snapshot().Deck.Hand[0], HexCoord.FromOffset(2, 1));
+        UnitId championId = battle.PlayForUnit(battle.Snapshot().Deck.Hand[0], HexCoord.FromOffset(2, 1));
 
         bool died = battle.AdvanceClashUntil(
             maxPulses: 4,
             BattleAggregate.DefaultPulseDurationTicks,
-            () => !IsOnBoard(battle, railgunnerId));
+            () => !IsOnBoard(battle, championId));
 
         Assert.True(died, "Expected deployed Champion to die during combat so Fracture could be verified.");
         BattleSnapshot afterDeath = battle.Snapshot();

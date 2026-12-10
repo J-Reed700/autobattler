@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Tests.MapGeneration;
 
@@ -8,5 +9,6 @@ internal sealed record MapScenario(
     string Name,
     IReadOnlyList<EncounterDefinition> Encounters,
     IReadOnlyList<AnomalyEventDefinition> Events,
+    IReadOnlyDictionary<UnitDefId, UnitDefinition> Units,
     ImmutableArray<int> Acts,
     ImmutableArray<ulong> Seeds);

@@ -205,5 +205,5 @@ public sealed class GeneratedMapShapeTests
 
     private static ActMap Generate(ulong seed) =>
         new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps())
-            .Generate(1, seed, GeneratorTestContent.Encounters, GeneratorTestContent.Events);
+            .Generate(1, seed, GeneratorTestContent.Encounters, GeneratorTestContent.Events, GeneratorTestContent.EmptyUnits);
 }
