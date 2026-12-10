@@ -7,12 +7,15 @@ namespace AstralBreach.Domain.Combat.Policies;
 public sealed record TargetingContext(
     PositionedUnit Actor,
     IReadOnlyList<PositionedUnit> Enemies,
+    IReadOnlyList<PositionedUnit> Allies,
     IReadOnlyThreatTable Threat)
 {
     public IReadOnlyList<PositionedUnit> Enemies { get; } = Enemies ?? throw new ArgumentNullException(nameof(Enemies));
 
+    public IReadOnlyList<PositionedUnit> Allies { get; } = Allies ?? throw new ArgumentNullException(nameof(Allies));
+
     public IReadOnlyThreatTable Threat { get; } = Threat ?? throw new ArgumentNullException(nameof(Threat));
 
     public static TargetingContext WithoutThreat(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies) =>
-        new(actor, enemies, EmptyThreatTable.Instance);
+        new(actor, enemies, [], EmptyThreatTable.Instance);
 }

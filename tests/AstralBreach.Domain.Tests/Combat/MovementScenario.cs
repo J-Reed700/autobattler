@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
+using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 
@@ -38,5 +39,5 @@ internal sealed class MovementScenario
         PositionedUnit target,
         IReadOnlyList<PositionedUnit> enemies,
         IReadOnlyList<PositionedUnit> allies) =>
-        _resolver.DecideMove(new MovementSituation(actor, target, enemies, allies, _grid));
+        _resolver.DecideMove(new MovementSituation(actor, target, enemies, allies, _grid, EmptyThreatTable.Instance));
 }

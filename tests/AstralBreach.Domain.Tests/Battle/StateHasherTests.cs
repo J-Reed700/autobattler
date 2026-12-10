@@ -41,6 +41,23 @@ public sealed class StateHasherTests
         Assert.NotEqual(afterFreeze, afterAugment);
     }
 
+    [Fact]
+    public void HashChangesWhenCommanderThreatDiffersAtSameTick()
+    {
+        BattleAggregate withThreat = new BattleBuilder().Build();
+        BattleAggregate withoutThreat = new BattleBuilder().Build();
+        Unit enemy = withThreat.GetAliveUnits(Faction.Enemy).Single();
+
+        withThreat.DealDamage(enemy.Id, withThreat.PlayerCommander.Id, 10, DamageType.True, DamageOrigin.Ability);
+        withoutThreat.DealDamage(null, withoutThreat.PlayerCommander.Id, 10, DamageType.True, DamageOrigin.Ability);
+
+        Assert.Equal(withThreat.PlayerCommander.CurrentHp, withoutThreat.PlayerCommander.CurrentHp);
+        Assert.Equal(withThreat.CurrentTick, withoutThreat.CurrentTick);
+        Assert.Single(withThreat.Threat.OrderedCommanderThreats());
+        Assert.Empty(withoutThreat.Threat.OrderedCommanderThreats());
+        Assert.NotEqual(StateHasher.ComputeHash(withThreat), StateHasher.ComputeHash(withoutThreat));
+    }
+
     private static BattleAggregate BuildBattle()
     {
         var cardDef = new CardDefinition(

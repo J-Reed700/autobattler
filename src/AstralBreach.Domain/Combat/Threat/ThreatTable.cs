@@ -5,18 +5,23 @@ namespace AstralBreach.Domain.Combat.Threat;
 
 /// <summary>
 /// Tracks per-unit accumulated aggro/threat on enemy units (from damage, Bulwark tanking, support healing/shielding,
-/// and status infliction), together with active target locks for hysteresis and deterministic decay.
+/// and status infliction), active target locks for hysteresis, recent attackers of a side's Commander or Boss for
+/// Bulwark peeling, and deterministic decay.
 /// </summary>
 public sealed class ThreatTable : IReadOnlyThreatTable
 {
     private readonly Dictionary<(UnitId ActorId, UnitId OpponentId), double> _threat = [];
     private readonly Dictionary<UnitId, UnitId> _locks = [];
+    private readonly Dictionary<(Faction CommanderFaction, UnitId AttackerId), double> _commanderThreats = [];
 
     public double ThreatOf(UnitId actorId, UnitId opponentId) =>
         _threat.TryGetValue((actorId, opponentId), out double value) ? value : 0.0;
 
     public UnitId? LockedTargetOf(UnitId actorId) =>
         _locks.TryGetValue(actorId, out UnitId targetId) ? targetId : null;
+
+    public double CommanderThreatOf(Faction commanderFaction, UnitId attackerId) =>
+        _commanderThreats.TryGetValue((commanderFaction, attackerId), out double value) ? value : 0.0;
 
     public IReadOnlyList<(UnitId ActorId, UnitId OpponentId, double Threat)> OrderedEntries() =>
         _threat
@@ -31,11 +36,23 @@ public sealed class ThreatTable : IReadOnlyThreatTable
             .Select(pair => (pair.Key, pair.Value))
             .ToList();
 
+    public IReadOnlyList<(Faction CommanderFaction, UnitId AttackerId, double Threat)> OrderedCommanderThreats() =>
+        _commanderThreats
+            .OrderBy(pair => pair.Key.CommanderFaction)
+            .ThenBy(pair => pair.Key.AttackerId)
+            .Select(pair => (pair.Key.CommanderFaction, pair.Key.AttackerId, pair.Value))
+            .ToList();
+
     public void RecordDamage(Unit source, Unit target, int finalDamage)
     {
         if (source.Faction == target.Faction || finalDamage <= 0)
         {
             return;
+        }
+
+        if (target.IsLeader)
+        {
+            AddCommanderThreat(target.Faction, source.Id, finalDamage * ThreatTuning.DamageThreatFactor);
         }
 
         double gain = finalDamage * ThreatTuning.DamageThreatFactor * ArchetypeMultiplier(source);
@@ -103,8 +120,11 @@ public sealed class ThreatTable : IReadOnlyThreatTable
             c => ThreatOf(actorId, c.Id),
             static c => c.Id)?.Item.Id;
 
-    public void DecayTick() =>
+    public void DecayTick()
+    {
         DecayMap(_threat, ThreatTuning.ThreatRetentionPerTick, static k => k.ActorId, static k => k.OpponentId);
+        DecayMap(_commanderThreats, ThreatTuning.CommanderThreatRetentionPerTick, static k => k.CommanderFaction, static k => k.AttackerId);
+    }
 
     public void Forget(UnitId unitId)
     {
@@ -117,6 +137,11 @@ public sealed class ThreatTable : IReadOnlyThreatTable
         foreach ((UnitId ActorId, UnitId OpponentId) key in _threat.Keys.Where(k => k.ActorId == unitId || k.OpponentId == unitId).ToList())
         {
             _threat.Remove(key);
+        }
+
+        foreach ((Faction CommanderFaction, UnitId AttackerId) key in _commanderThreats.Keys.Where(k => k.AttackerId == unitId).ToList())
+        {
+            _commanderThreats.Remove(key);
         }
     }
 
@@ -165,6 +190,17 @@ public sealed class ThreatTable : IReadOnlyThreatTable
 
         (UnitId, UnitId) key = (actorId, opponentId);
         _threat[key] = _threat.GetValueOrDefault(key) + amount;
+    }
+
+    private void AddCommanderThreat(Faction commanderFaction, UnitId attackerId, double amount)
+    {
+        if (amount <= 0.0)
+        {
+            return;
+        }
+
+        (Faction, UnitId) key = (commanderFaction, attackerId);
+        _commanderThreats[key] = _commanderThreats.GetValueOrDefault(key) + amount;
     }
 
     private static double ArchetypeMultiplier(Unit unit) =>

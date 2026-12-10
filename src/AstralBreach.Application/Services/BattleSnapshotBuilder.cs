@@ -192,14 +192,18 @@ internal sealed class BattleSnapshotBuilder
     {
         List<PositionedUnit> playerTargets =
             _battle.GetAliveUnits(Faction.Player).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
+        List<PositionedUnit> enemyUnits =
+            _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
 
         TraitSynergies enemySynergies = _battle.SynergiesOf(Faction.Enemy);
         var intents = new List<EnemyIntentSnapshot>();
-        foreach (Unit enemy in _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id))
+        foreach (PositionedUnit enemyEntry in enemyUnits)
         {
-            HexCoord enemyPos = PositionOf(enemy);
+            Unit enemy = enemyEntry.Unit;
+            HexCoord enemyPos = enemyEntry.Pos;
+            List<PositionedUnit> enemyAllies = enemyUnits.Where(a => a.Unit.Id != enemy.Id).ToList();
             TargetSelection? selection = playerTargets.Count > 0
-                ? _targeting.SelectTarget(new TargetingContext(new PositionedUnit(enemy, enemyPos), playerTargets, _battle.Threat))
+                ? _targeting.SelectTarget(new TargetingContext(enemyEntry, playerTargets, enemyAllies, _battle.Threat))
                 : null;
             bool willCastAbilitySoon = enemy.Stats.Mana.Max > 0 && enemy.Mana >= enemy.Stats.Mana.Max * AbilityImminentManaFraction;
 

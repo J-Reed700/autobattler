@@ -6,8 +6,9 @@ using AstralBreach.Domain.Spatial;
 namespace AstralBreach.Domain.Combat.Policies;
 
 /// <summary>
-/// Positions Bulwarks to intercept threats close to the allied Commander or wounded backline allies before
-/// advancing normally toward their own combat target.
+/// Positions Bulwarks to peel back when targeting a close attacker of their allied Commander or Boss, intercept threats
+/// close to their allied leader or wounded backline allies when unengaged, and otherwise advance toward their combat
+/// target.
 /// </summary>
 public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPolicy approach) : IMovementPolicy
 {
@@ -17,27 +18,55 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
     public MovementDecision DecideMove(MovementSituation situation)
     {
         PositionedUnit actor = situation.Actor;
-        bool alreadyEngaged = situation.Enemies.Any(e => actor.DistanceTo(e) <= actor.Unit.Stats.Range);
-        if (!alreadyEngaged &&
-            FindThreatenedVip(situation) is (PositionedUnit vip, PositionedUnit threat) &&
-            actor.DistanceTo(vip) > ThreatTuning.BulwarkGuardRadius &&
-            actor.DistanceTo(threat) > ThreatTuning.BulwarkTauntRadius)
+        if (BulwarkCommanderDefense.FindCloseDefendedCommander(situation.Target, situation.Allies, situation.Threat) is { } commander)
         {
-            HexCoord? intercept = ChooseInterceptHex(actor.Pos, vip.Pos, threat, situation.Grid);
-            if (intercept.HasValue && pathfinder.FindNextStep(situation.Grid, actor.Pos, intercept.Value, 0) is { } next)
-            {
-                return MovementDecision.StepTo(next);
-            }
+            return PeelToDefendCommander(situation, commander, situation.Target);
+        }
+
+        if (!BulwarkCommanderDefense.IsEngaged(actor, situation.Enemies) &&
+            FindThreatenedVip(situation) is (PositionedUnit vip, PositionedUnit threat) &&
+            TryInterceptStep(actor, vip, threat, situation.Grid) is { } interceptMove)
+        {
+            return interceptMove;
         }
 
         return approach.DecideMove(situation);
     }
 
+    private MovementDecision PeelToDefendCommander(MovementSituation situation, PositionedUnit commander, PositionedUnit attacker)
+    {
+        PositionedUnit actor = situation.Actor;
+        if (actor.DistanceTo(attacker) <= actor.Unit.Stats.Range)
+        {
+            return MovementDecision.Stay;
+        }
+
+        return TryInterceptStep(actor, commander, attacker, situation.Grid) ?? approach.DecideMove(situation);
+    }
+
+    private MovementDecision? TryInterceptStep(
+        PositionedUnit actor,
+        PositionedUnit vip,
+        PositionedUnit threat,
+        IHexGridReadOnly grid)
+    {
+        if (actor.DistanceTo(vip) <= ThreatTuning.BulwarkGuardRadius ||
+            actor.DistanceTo(threat) <= ThreatTuning.BulwarkTauntRadius)
+        {
+            return null;
+        }
+
+        HexCoord? intercept = ChooseInterceptHex(actor.Pos, vip, threat, grid);
+        return intercept.HasValue && pathfinder.FindNextStep(grid, actor.Pos, intercept.Value, 0) is { } next
+            ? MovementDecision.StepTo(next)
+            : null;
+    }
+
     private static (PositionedUnit Vip, PositionedUnit Threat)? FindThreatenedVip(MovementSituation situation)
     {
         IEnumerable<PositionedUnit> vips = situation.Allies
-            .Where(a => a.Unit.IsCommander || IsWoundedProtectee(a.Unit))
-            .OrderBy(a => a.Unit.IsCommander ? 0 : 1)
+            .Where(a => a.Unit.IsLeader || IsWoundedProtectee(a.Unit))
+            .OrderBy(a => a.Unit.IsLeader ? 0 : 1)
             .ThenBy(a => a.Unit.CurrentHp / (double)a.Unit.Stats.MaxHp)
             .ThenBy(a => a.Unit.Id);
 
@@ -63,12 +92,17 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
         unit.MovementArchetype != MovementArchetype.Bulwark &&
         unit.CurrentHp / (double)unit.Stats.MaxHp < ProtectedAllyHpRatio;
 
-    private static HexCoord? ChooseInterceptHex(HexCoord actorPos, HexCoord vipPos, PositionedUnit threat, IHexGridReadOnly grid) =>
-        grid.GetValidNeighbors(vipPos)
+    private static HexCoord? ChooseInterceptHex(HexCoord actorPos, PositionedUnit vip, PositionedUnit threat, IHexGridReadOnly grid)
+    {
+        IEnumerable<HexCoord> neighbors = grid.GetUnitPosition(vip.Unit.Id).HasValue
+            ? grid.NeighborsOf(vip.Unit.Id)
+            : grid.GetValidNeighbors(vip.Pos);
+        return neighbors
             .Where(h => !grid.IsOccupied(h))
             .OrderBy(h => threat.DistanceTo(h))
             .ThenBy(h => actorPos.DistanceTo(h))
             .ThenBy(h => h)
             .Cast<HexCoord?>()
             .FirstOrDefault();
+    }
 }

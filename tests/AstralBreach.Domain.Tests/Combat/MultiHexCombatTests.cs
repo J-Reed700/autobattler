@@ -122,7 +122,8 @@ public sealed class MultiHexCombatTests
             new PositionedUnit(battle.PlayerCommander, battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value),
             [new PositionedUnit(battle.PlayerCommander, battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value)],
             [],
-            battle.Grid);
+            battle.Grid,
+            battle.Threat);
         Assert.Equal(MovementDecision.Stay, mover.DecideMove(situation));
     }
 

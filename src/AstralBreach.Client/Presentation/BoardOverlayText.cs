@@ -29,6 +29,7 @@ public static class BoardOverlayText
             TargetReason.Taunted => string.Create(CultureInfo.InvariantCulture, $"TAUNT {damage}"),
             TargetReason.Threat => string.Create(CultureInfo.InvariantCulture, $"AGGRO {damage}"),
             TargetReason.CommanderHunt => string.Create(CultureInfo.InvariantCulture, $"HUNT {damage}"),
+            TargetReason.CommanderDefense => string.Create(CultureInfo.InvariantCulture, $"DEFEND {damage}"),
             _ => throw new ArgumentOutOfRangeException(nameof(reason), reason, "Unhandled target reason."),
         };
         return willCastAbilitySoon ? $"★ {core}" : core;
