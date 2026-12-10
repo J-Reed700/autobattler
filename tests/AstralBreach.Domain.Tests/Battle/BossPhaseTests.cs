@@ -82,8 +82,8 @@ public sealed class BossPhaseTests
 
         Assert.True(boss.HasPerformedOpeningBlink);
         HexCoord bossPos = battle.Grid.GetUnitPosition(boss.Id)!.Value;
-        HexCoord cmdPos = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
-        Assert.Equal(1, bossPos.DistanceTo(cmdPos));
+        HexCoord tankPos = battle.Grid.GetUnitPosition(tank.Id)!.Value;
+        Assert.Equal(1, bossPos.DistanceTo(tankPos));
     }
 
     [Fact]

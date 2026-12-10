@@ -16,9 +16,19 @@ internal static class CommanderScreening
             return enemies;
         }
 
+        return FilterNonCommanders(enemies);
+    }
+
+    /// <summary>Returns non-Commander units from <paramref name="enemies"/> when any exist, falling back to <paramref name="enemies"/> only when none remain.</summary>
+    public static IReadOnlyList<PositionedUnit> FilterNonCommanders(IReadOnlyList<PositionedUnit> enemies)
+    {
         List<PositionedUnit> nonCommanders = enemies.Where(e => !e.Unit.IsCommander).ToList();
         return nonCommanders.Count > 0 ? nonCommanders : enemies;
     }
+
+    /// <summary>Returns the single Commander in <paramref name="units"/>, or <see langword="null"/> if none is present.</summary>
+    public static PositionedUnit? FindCommander(IReadOnlyList<PositionedUnit> units) =>
+        units.Where(u => u.Unit.IsCommander).Cast<PositionedUnit?>().SingleOrDefault();
 
     public static IReadOnlyList<Unit> FilterUnits(Unit? actor, IReadOnlyList<Unit> enemies)
     {
