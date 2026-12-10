@@ -16,7 +16,7 @@ public sealed class ContentCatalogTests
 
         Assert.Equal(206, catalog.Units.Count);
         Assert.Equal(279, catalog.Cards.Count);
-        Assert.Equal(195, catalog.Augments.Count);
+        Assert.Equal(198, catalog.Augments.Count);
         Assert.Equal(46, catalog.Relics.Count);
         Assert.Equal(20, catalog.Items.Count);
         Assert.Equal(90, catalog.Encounters.Count);

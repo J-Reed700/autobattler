@@ -45,5 +45,13 @@ internal static class RunStartingTierRules
                 yield return ($"Void Market card offer {offer.OfferIndex}", offer.StartingTier);
             }
         }
+
+        if (memento.Position.Room.Stops.Armory is { } armory)
+        {
+            for (int i = 0; i < armory.RequisitionStartingTiers.Count; i++)
+            {
+                yield return ($"armory requisition card {i}", armory.StartingTier(i));
+            }
+        }
     }
 }

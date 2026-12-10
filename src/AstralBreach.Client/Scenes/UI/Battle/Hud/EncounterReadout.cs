@@ -10,6 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 /// </summary>
 internal sealed class EncounterReadout
 {
+    private readonly ScrollContainer _badgesScroll;
     private readonly HBoxContainer _badgesRow;
     private readonly PanelContainer _tierBadge;
     private readonly Label _tierLabel;
@@ -27,7 +28,10 @@ internal sealed class EncounterReadout
         var stack = new VBoxContainer
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
-            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            SizeFlagsStretchRatio = 1.6f,
+            CustomMinimumSize = new Vector2(180f, 0f)
         };
         stack.AddThemeConstantOverride("separation", 2);
         row.AddChild(stack);
@@ -44,17 +48,32 @@ internal sealed class EncounterReadout
         _name = BuildNameLabel();
         titleRow.AddChild(_name);
 
-        _badgesRow = new HBoxContainer
-        {
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
-            Visible = false
-        };
-        _badgesRow.AddThemeConstantOverride("separation", 5);
-        stack.AddChild(_badgesRow);
-
+        (_badgesScroll, _badgesRow) = BuildBadgesStrip(stack);
         _doctrineBadge = AddDoctrineBadge(_badgesRow, AstralPalette.EnemyAccent, out _doctrineLabel);
         _sectorBadge = AddBadge(_badgesRow, Control.MouseFilterEnum.Stop, AstralPalette.AccentBrass, 0.14f, new Vector2I(6, 1), "", out _sectorLabel);
+    }
+
+    private static (ScrollContainer Scroll, HBoxContainer Row) BuildBadgesStrip(VBoxContainer stack)
+    {
+        var scroll = new ScrollContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            VerticalScrollMode = ScrollContainer.ScrollMode.Disabled,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.ShowNever,
+            MouseFilter = Control.MouseFilterEnum.Pass,
+            Visible = false
+        };
+        stack.AddChild(scroll);
+
+        var row = new HBoxContainer
+        {
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+        };
+        row.AddThemeConstantOverride("separation", 5);
+        scroll.AddChild(row);
+        return (scroll, row);
     }
 
     private static Label BuildNameLabel()
@@ -63,6 +82,7 @@ internal sealed class EncounterReadout
         {
             Text = "Encounter",
             CustomMinimumSize = new Vector2(100f, 0f),
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             MaxLinesVisible = 1,
             TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
             VerticalAlignment = VerticalAlignment.Center,
@@ -80,7 +100,7 @@ internal sealed class EncounterReadout
         Apply(_doctrineBadge, _doctrineLabel, DoctrineBadges.Of(battle));
         ShowPhase(BossPhaseBadges.Of(battle));
         Apply(_sectorBadge, _sectorLabel, EncounterBadges.SectorOf(battle.Encounter));
-        _badgesRow.Visible = _doctrineBadge.Visible || (_phaseBadge is { Visible: true }) || _sectorBadge.Visible;
+        _badgesScroll.Visible = _doctrineBadge.Visible || (_phaseBadge is { Visible: true }) || _sectorBadge.Visible;
     }
 
     private void ShowPhase(EncounterBadge? phaseLook)

@@ -9,7 +9,7 @@ namespace AstralBreach.Application.Tests;
 
 /// <summary>
 /// The economy orders that bank Energy, played in a Command Phase: Borrow Tomorrow costs 1 Energy, gives it back at
-/// once, banks 1 for the next Command Phase and draws nothing; Stoke the Bellows gives its Stars at once and banks its
+/// once, banks 1 for the next Command Phase and draws 1 card; Stoke the Bellows gives its Embers at once and banks its
 /// Energy for the next Command Phase.
 /// </summary>
 public sealed class EnergyGrantingCardTests
@@ -29,7 +29,7 @@ public sealed class EnergyGrantingCardTests
 
         Assert.Equal(before.Resources.Energy, after.Resources.Energy, Precision);
         Assert.Equal(before.Resources.BankedEnergy + 1, after.Resources.BankedEnergy);
-        Assert.Equal(before.Deck.Hand.Count - 1, after.Deck.Hand.Count);
+        Assert.Equal(before.Deck.Hand.Count, after.Deck.Hand.Count);
     }
 
     [Fact]

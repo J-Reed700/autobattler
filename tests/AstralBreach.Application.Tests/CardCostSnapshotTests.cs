@@ -66,9 +66,9 @@ public sealed class CardCostSnapshotTests
     [Fact]
     public void AnArmoryOffersItsCardsAtTheStartingTierTheyJoinTheDeckAt()
     {
-        RunSnapshot armory = ResumedInAnArmoryRequisitioningTheUpgrade(new CardDefId("card_arc_sentinel"));
+        RunSnapshot armory = ResumedInAnArmoryRequisitioningTheUpgrade(new CardDefId("card_arc_sentinel"), PromotionTiers.Veteran);
 
-        Assert.Equal(ArmoryRelayState.RequisitionStartingTier, Assert.Single(armory.PhaseState.Stops.ActiveArmory!.RequisitionCards).StartingTier);
+        Assert.Equal(PromotionTiers.Veteran, Assert.Single(armory.PhaseState.Stops.ActiveArmory!.RequisitionCards).StartingTier);
     }
 
     [Fact]
@@ -183,7 +183,7 @@ public sealed class CardCostSnapshotTests
         return Resume().GetSnapshot();
     }
 
-    private RunSnapshot ResumedInAnArmoryRequisitioningTheUpgrade(CardDefId card)
+    private RunSnapshot ResumedInAnArmoryRequisitioningTheUpgrade(CardDefId card, int startingTier = PromotionTiers.Base)
     {
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ArmoryRelay, (m, _) => m with
@@ -191,7 +191,13 @@ public sealed class CardCostSnapshotTests
             Position = m.Position with
             {
                 Phase = RunPhase.ArmoryRelay,
-                Room = m.Position.Room with { Stops = m.Position.Room.Stops with { Armory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1) } },
+                Room = m.Position.Room with
+                {
+                    Stops = m.Position.Room.Stops with
+                    {
+                        Armory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1, [startingTier]),
+                    },
+                },
             },
         });
         return Resume().GetSnapshot();

@@ -24,10 +24,10 @@ internal static class PlayerTraitBonuses
             critChance: new(Inactive: 0.0, Tier1: 0.20, Tier2: 0.40),
             critMultiplier: new(Inactive: 0.0, Tier1: 0.25, Tier2: 0.50)),
         Forge = new(
-            armamentShield: TieredBonus.FromTier1(inactive: 0, value: 8),
+            armamentShield: new(Inactive: 0, Tier1: 8, Tier2: 14),
             pulseGift: ForgePulseGift.Stars,
             pulseGiftAmount: new(Inactive: 0, Tier1: 1, Tier2: 2),
-            offense: TieredBonus.FromTier2(inactive: 1.0, value: 1.15),
+            offense: TieredBonus.FromTier2(inactive: 1.0, value: 1.25),
             offenseFromUnitTier: 2),
         Eclipse = new(
             shiftConduit: new(Inactive: 0, Tier1: 4, Tier2: 8),

@@ -8,20 +8,22 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 public static class ForgeAscensionRules
 {
-    private const int BullionVeteranSalvage = 280;
-    private const int BullionApexSalvage = 560;
-    private const int LiquidationVeteranSalvage = 180;
-    private const int LiquidationApexSalvage = 360;
+    private const int BullionVeteranSalvage = 200;
+    private const int BullionApexSalvage = 420;
+    private const int LiquidationVeteranSalvage = 150;
+    private const int LiquidationApexSalvage = 320;
     private const int StandardSacrificeVeteranSalvage = 120;
     private const int StandardSacrificeApexSalvage = 280;
-    private const int PremiumSacrificeVeteranSalvage = 100;
-    private const int PremiumSacrificeApexSalvage = 240;
+    private const int OverclockedPurgeVeteranSalvage = 60;
+    private const int OverclockedPurgeApexSalvage = 160;
+    private const int RelicOfferingVeteranSalvage = 0;
+    private const int RelicOfferingApexSalvage = 60;
     private const int BloodTitheVeteranSalvage = 80;
     private const int BloodTitheApexSalvage = 180;
-    private const int BloodTitheVeteranHull = 20;
-    private const int BloodTitheApexHull = 30;
-    private const int BloodTitheVeteranMaxHp = 7;
-    private const int BloodTitheApexMaxHp = 12;
+    private const int BloodTitheVeteranHull = 14;
+    private const int BloodTitheApexHull = 20;
+    private const int BloodTitheVeteranMaxHp = 5;
+    private const int BloodTitheApexMaxHp = 8;
 
     /// <summary>Salvage demanded by <paramref name="kind"/> to ascend a unit to <paramref name="targetTier"/>.</summary>
     public static int SalvageCost(ForgeAscensionTributeKind kind, int targetTier)
@@ -34,8 +36,8 @@ public static class ForgeAscensionRules
             ForgeAscensionTributeKind.TacticalLiquidation => apex ? LiquidationApexSalvage : LiquidationVeteranSalvage,
             ForgeAscensionTributeKind.UnitCannibalize
                 or ForgeAscensionTributeKind.GearSmelt => apex ? StandardSacrificeApexSalvage : StandardSacrificeVeteranSalvage,
-            ForgeAscensionTributeKind.RelicOffering
-                or ForgeAscensionTributeKind.OverclockedPurge => apex ? PremiumSacrificeApexSalvage : PremiumSacrificeVeteranSalvage,
+            ForgeAscensionTributeKind.OverclockedPurge => apex ? OverclockedPurgeApexSalvage : OverclockedPurgeVeteranSalvage,
+            ForgeAscensionTributeKind.RelicOffering => apex ? RelicOfferingApexSalvage : RelicOfferingVeteranSalvage,
             ForgeAscensionTributeKind.BloodTithe => apex ? BloodTitheApexSalvage : BloodTitheVeteranSalvage,
             _ => throw UnknownTribute(kind)
         };

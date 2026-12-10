@@ -1096,7 +1096,7 @@
         "unitDefId": "enemy_singularity_bulwark",
         "col": 7,
         "row": 1,
-        "spawnPulse": 2
+        "spawnPulse": 3
       }
     ],
     "boardLayout": "Colossal9x7"
@@ -1604,7 +1604,8 @@
         "col": 6,
         "row": 3,
         "spawnPulse": 1,
-        "startingTier": 2
+        "startingTier": 2,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_starforged_praetorian",
@@ -1618,7 +1619,6 @@
         "col": 7,
         "row": 2,
         "spawnPulse": 1,
-        "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
@@ -1728,15 +1728,15 @@
         "unitDefId": "enemy_ironclad_bulwark",
         "col": 4,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "startingTier": 2
       },
       {
         "unitDefId": "enemy_scrap_turret",
         "col": 6,
         "row": 1,
         "spawnPulse": 1,
-        "isDoctrineBearer": true,
-        "startingTier": 2
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_scrap_turret",
@@ -1761,6 +1761,18 @@
         "col": 5,
         "row": 4,
         "spawnPulse": 3
+      },
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_ironclad_bulwark",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
       }
     ]
   },
@@ -3575,7 +3587,7 @@
     "id": "enc_act3_elite_horizon_court",
     "name": "Event Horizon Court",
     "actNumber": 3,
-    "doctrineId": "doctrine_eclipse_liturgy",
+    "doctrineId": "doctrine_field_triage",
     "tier": "Elite",
     "spawns": [
       {
@@ -3891,14 +3903,14 @@
         "col": 4,
         "row": 2,
         "spawnPulse": 1,
-        "startingTier": 3
+        "startingTier": 3,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "mythic_wyrmkin",
         "col": 6,
         "row": 2,
         "spawnPulse": 1,
-        "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
@@ -3955,7 +3967,8 @@
         "col": 4,
         "row": 2,
         "spawnPulse": 1,
-        "startingTier": 3
+        "startingTier": 3,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "mythic_risen_ghoul",
@@ -3972,22 +3985,21 @@
         "startingTier": 2
       },
       {
-        "unitDefId": "mythic_blight_cultist",
+        "unitDefId": "enemy_plague_reaper",
         "col": 6,
         "row": 1,
         "spawnPulse": 1,
-        "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
-        "unitDefId": "mythic_ritual_acolyte",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 6,
         "row": 4,
         "spawnPulse": 1,
         "startingTier": 2
       },
       {
-        "unitDefId": "mythic_blight_cultist",
+        "unitDefId": "enemy_blight_harbinger",
         "col": 5,
         "row": 3,
         "spawnPulse": 2
@@ -4015,11 +4027,12 @@
     "boardLayout": "Standard7x6",
     "spawns": [
       {
-        "unitDefId": "mythic_abyssal_tendril",
+        "unitDefId": "enemy_rift_ravager",
         "col": 4,
         "row": 1,
         "spawnPulse": 1,
-        "startingTier": 3
+        "startingTier": 3,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "mythic_tide_spawn",
@@ -4036,15 +4049,14 @@
         "startingTier": 2
       },
       {
-        "unitDefId": "mythic_deep_caller",
+        "unitDefId": "enemy_horizon_rift_weaver",
         "col": 6,
         "row": 2,
         "spawnPulse": 1,
-        "isDoctrineBearer": true,
         "startingTier": 2
       },
       {
-        "unitDefId": "mythic_deep_caller",
+        "unitDefId": "nether_eye_watcher",
         "col": 6,
         "row": 4,
         "spawnPulse": 1,
@@ -4057,13 +4069,13 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "mythic_abyssal_tendril",
+        "unitDefId": "enemy_rift_ravager",
         "col": 5,
         "row": 5,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "mythic_deep_caller",
+        "unitDefId": "nether_rift_acolyte",
         "col": 6,
         "row": 0,
         "spawnPulse": 2
@@ -4409,7 +4421,7 @@
         "spawnPulse": 2
       },
       {
-        "unitDefId": "mythic_abyssal_tendril",
+        "unitDefId": "horizon_wraith",
         "col": 4,
         "row": 5,
         "spawnPulse": 2
@@ -4512,7 +4524,7 @@
         "startingTier": 2
       },
       {
-        "unitDefId": "mythic_abyssal_tendril",
+        "unitDefId": "enemy_rift_ravager",
         "col": 5,
         "row": 3,
         "spawnPulse": 1,
@@ -4536,7 +4548,7 @@
     "id": "enc_act5_elite_unraveling_choir",
     "name": "The Unraveling Choir",
     "actNumber": 5,
-    "doctrineId": "doctrine_temporal_backlash",
+    "doctrineId": "doctrine_static_surge",
     "tier": "Elite",
     "boardLayout": "Standard7x6",
     "spawns": [
@@ -4594,7 +4606,7 @@
     "id": "enc_act5_boss_ocularis",
     "name": "Sanctum of the Blind Star",
     "actNumber": 5,
-    "doctrineId": "doctrine_feedback_loop",
+    "doctrineId": "doctrine_static_surge",
     "tier": "Boss",
     "boardLayout": "Leviathan11x8",
     "spawns": [
@@ -4720,7 +4732,7 @@
     "id": "enc_act5_boss_khathun",
     "name": "Spire of Unmaking",
     "actNumber": 5,
-    "doctrineId": "doctrine_temporal_backlash",
+    "doctrineId": "doctrine_shield_wall",
     "tier": "Boss",
     "boardLayout": "Leviathan11x8",
     "spawns": [

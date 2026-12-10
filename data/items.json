@@ -2,15 +2,15 @@
   {
     "id": "item_vampiric_fang",
     "name": "Vampiric Fang",
-    "description": "+5 Attack and +25% Leech.",
+    "description": "+8 Attack and +28% Leech.",
     "rarity": "Common",
     "bonusMaxHp": 0,
-    "bonusAttack": 5,
+    "bonusAttack": 8,
     "bonusFlux": 0,
     "bonusArmor": 0,
     "bonusHaste": 0.0,
     "bonusCritChance": 0.0,
-    "bonusLeech": 0.25,
+    "bonusLeech": 0.28,
     "bonusManaRegen": 0.0,
     "startingShield": 0,
     "startingManaPercent": 0.0,
@@ -211,14 +211,14 @@
   {
     "id": "item_chrono_greaves",
     "name": "Chrono Greaves",
-    "description": "+0.40 Haste, +25 Max HP, +15% Crit Chance, and starts battle with 30% Mana.",
+    "description": "+0.45 Haste, +25 Max HP, +4 Attack, +20% Crit Chance, and starts battle with 30% Mana.",
     "rarity": "Mythic",
     "bonusMaxHp": 25,
-    "bonusAttack": 0,
+    "bonusAttack": 4,
     "bonusFlux": 0,
     "bonusArmor": 0,
-    "bonusHaste": 0.4,
-    "bonusCritChance": 0.15,
+    "bonusHaste": 0.45,
+    "bonusCritChance": 0.2,
     "bonusLeech": 0.0,
     "bonusManaRegen": 0.0,
     "startingShield": 0,
@@ -230,10 +230,10 @@
   {
     "id": "item_starlight_cell",
     "name": "Starlight Power Cell",
-    "description": "+15 Max HP, +5 Attack. Generates +1 \u2739 Ember each Clash Pulse.",
+    "description": "+20 Max HP, +7 Attack. Generates +1 \u2739 Ember each Clash Pulse.",
     "rarity": "Common",
-    "bonusMaxHp": 15,
-    "bonusAttack": 5,
+    "bonusMaxHp": 20,
+    "bonusAttack": 7,
     "grantedAugmentId": "item_trig_star_core"
   },
   {
@@ -248,20 +248,21 @@
   {
     "id": "item_dual_phase_prism",
     "name": "Dual-Phase Prism",
-    "description": "+10 Flux, +2 Armor. Shifting Polarity grants +1 Conduit and 8 Shield.",
+    "description": "+10 Flux, +2 Armor, +2.0 Mana Regen. Shifting Polarity grants +1 Conduit and 8 Shield.",
     "rarity": "Common",
     "bonusFlux": 10,
     "bonusArmor": 2,
-    "grantedAugmentId": "item_trig_eclipse_prism"
+    "grantedAugmentId": "item_trig_eclipse_prism",
+    "bonusManaRegen": 2.0
   },
   {
     "id": "item_siphon_rig",
     "name": "Blood-Steel Siphon",
-    "description": "+20 Max HP, +6 Attack, +22% Leech.",
+    "description": "+24 Max HP, +5 Attack, +18% Leech.",
     "rarity": "Common",
-    "bonusMaxHp": 20,
-    "bonusAttack": 6,
-    "bonusLeech": 0.22
+    "bonusMaxHp": 24,
+    "bonusAttack": 5,
+    "bonusLeech": 0.18
   },
   {
     "id": "item_volatile_capacitor",
@@ -295,10 +296,10 @@
   {
     "id": "item_omni_stabilizer",
     "name": "Omni-Phase Stabilizer",
-    "description": "+35 Max HP, +0.35 Haste, +4.0 Mana Regen, starts battle at 40% Mana with +25 Shield.",
+    "description": "+35 Max HP, +0.25 Haste, +4.0 Mana Regen, starts battle at 40% Mana with +25 Shield.",
     "rarity": "Mythic",
     "bonusMaxHp": 35,
-    "bonusHaste": 0.35,
+    "bonusHaste": 0.25,
     "bonusManaRegen": 4.0,
     "startingShield": 25,
     "startingManaPercent": 0.4

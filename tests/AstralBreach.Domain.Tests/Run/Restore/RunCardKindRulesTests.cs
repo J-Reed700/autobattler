@@ -23,6 +23,18 @@ public sealed class RunCardKindRulesTests
             static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { Choices = [new CardDefId("card_volley"), .. reward.CardDraft.Choices.Skip(1)], StartingTiers = [PromotionTiers.Veteran, .. reward.CardDraft.StartingTiers.Skip(1)] } })),
         RestoreCase.OnMap("Void Market card offer a Banner that ascended", $"Saved Void Market card offer 0 is at starting tier {PromotionTiers.Veteran}, but Banner cards can't ascend.",
             static () => RestoreFixture.AtShop(static shop => shop with { Cards = [shop.Cards[0] with { CardDefId = new CardDefId("card_standard"), StartingTier = PromotionTiers.Veteran }, .. shop.Cards.Skip(1)] })),
+        RestoreCase.OnMap("armory requisition an Order that ascended", $"Saved armory requisition card 0 is at starting tier {PromotionTiers.Veteran}, but Order cards can't ascend.",
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with
+            {
+                Stops = room.Stops with
+                {
+                    Armory = RestoreFixture.Armory with
+                    {
+                        RequisitionCards = [new CardDefId("card_volley"), .. RestoreFixture.Armory.RequisitionCards.Skip(1)],
+                        RequisitionStartingTiers = [PromotionTiers.Veteran, .. RestoreFixture.Armory.RequisitionStartingTiers.Skip(1)]
+                    }
+                }
+            })),
         RestoreCase.OnMap("starter card as a reward choice", $"Saved reward card choice {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
             static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { Choices = [RestoreContent.StarterUnit, .. reward.CardDraft.Choices.Skip(1)] } })),
         RestoreCase.OnMap("starter card as an armory requisition", $"Saved armory requisition card {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",

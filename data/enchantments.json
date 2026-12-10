@@ -2,27 +2,27 @@
   {
     "id": "ench_vampiric",
     "name": "Vampiric Core",
-    "description": "+4 Attack and +18% Leech.",
+    "description": "+7 Attack and +25% Leech.",
     "bonusMaxHp": 0,
-    "bonusAttack": 4,
+    "bonusAttack": 7,
     "bonusFlux": 0,
     "bonusArmor": 0,
     "bonusHaste": 0.0,
-    "bonusLeech": 0.18,
+    "bonusLeech": 0.25,
     "startingShield": 0,
     "grantedAugmentId": null
   },
   {
     "id": "ench_bastion",
     "name": "Bastion Plating",
-    "description": "+25 Max HP, +3 Armor, and 20 starting Shield.",
+    "description": "+25 Max HP, +3 Armor, and 32 starting Shield.",
     "bonusMaxHp": 25,
     "bonusAttack": 0,
     "bonusFlux": 0,
     "bonusArmor": 3,
     "bonusHaste": 0.0,
     "bonusLeech": 0.0,
-    "startingShield": 20,
+    "startingShield": 32,
     "grantedAugmentId": null
   },
   {
@@ -80,9 +80,9 @@
   {
     "id": "ench_star_tempered",
     "name": "Ember-Bound",
-    "description": "+15 Max HP, +4 Attack, and generates +1 \u2739 Ember each Clash Pulse.",
-    "bonusMaxHp": 15,
-    "bonusAttack": 4,
+    "description": "+20 Max HP, +6 Attack, and generates +1 \u2739 Ember each Clash Pulse.",
+    "bonusMaxHp": 20,
+    "bonusAttack": 6,
     "grantedAugmentId": "ench_trig_star_tempered"
   },
   {
@@ -103,18 +103,18 @@
   {
     "id": "ench_thorns_plated",
     "name": "Reactor-Plated",
-    "description": "+35 Max HP, +4 Armor, +18 Starting Shield.",
+    "description": "+35 Max HP, +5 Armor, +12 Starting Shield.",
     "bonusMaxHp": 35,
-    "bonusArmor": 4,
-    "startingShield": 18
+    "bonusArmor": 5,
+    "startingShield": 12
   },
   {
     "id": "ench_siphon_matrix",
     "name": "Siphon Matrix",
-    "description": "+15 Max HP, +8 Flux, +20% Leech.",
+    "description": "+15 Max HP, +10 Flux, +16% Leech.",
     "bonusMaxHp": 15,
-    "bonusFlux": 8,
-    "bonusLeech": 0.2
+    "bonusFlux": 10,
+    "bonusLeech": 0.16
   },
   {
     "id": "ench_apex_sigil",

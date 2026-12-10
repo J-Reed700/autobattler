@@ -3,8 +3,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
-/// The rules the Void Market, the act transition and the vault keep; see <see cref="RunRestoreRules"/>. The armory's
-/// only rule is its requisition's upgrade level, in <see cref="RunUpgradeLevelRules"/>.
+/// The rules the Void Market, the act transition, the vault, the forge camp and the armory keep; see
+/// <see cref="RunRestoreRules"/>.
 /// </summary>
 internal static class RunRoomRules
 {
@@ -26,6 +26,13 @@ internal static class RunRoomRules
             UnreachableStateException.ThrowUnless(
                 vault.SalvageOffer >= 0,
                 $"Saved vault offers {vault.SalvageOffer} Salvage; a cache never takes Salvage away.");
+        }
+
+        if (memento.Position.Room.Stops.Armory is { } armory)
+        {
+            UnreachableStateException.ThrowUnless(
+                armory.RequisitionStartingTiers.Count == armory.RequisitionCards.Count,
+                $"Saved armory has {armory.RequisitionStartingTiers.Count} starting tiers for {armory.RequisitionCards.Count} requisition cards.");
         }
 
         if (memento.Position.Room.Stops.Forge is { } forge)

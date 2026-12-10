@@ -198,11 +198,12 @@ public sealed class BreachThresholdTests
     }
 
     private static ActMap GenerateActFourMap() =>
-        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(RunActs.MythicFinal, 44UL, GeneratorTestContent.ActFourEncounters, []);
+        new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()).Generate(
+            RunActs.MythicFinal, 44UL, GeneratorTestContent.ActFourEncounters, [], GeneratorTestContent.EmptyUnits);
 
     private static ActMap GenerateActFiveMap() =>
         new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps())
-            .Generate(RunActs.Total, 44UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents);
+            .Generate(RunActs.Total, 44UL, GeneratorTestContent.ActFiveEncounters, GeneratorTestContent.VoidEvents, GeneratorTestContent.EmptyUnits);
 
     /// <summary>The world's content for <paramref name="map"/>, with the encounters and events Acts 4 and 5 draw from beside it.</summary>
     private IContentDefinitions ContentWithLaterActs(ActMap map)

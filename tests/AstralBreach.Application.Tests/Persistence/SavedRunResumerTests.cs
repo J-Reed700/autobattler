@@ -365,7 +365,8 @@ public sealed class SavedRunResumerTests : IDisposable
             int actNumber,
             ulong seed,
             IReadOnlyList<EncounterDefinition> encounters,
-            IReadOnlyList<AnomalyEventDefinition> events) =>
+            IReadOnlyList<AnomalyEventDefinition> events,
+            IReadOnlyDictionary<UnitDefId, UnitDefinition> units) =>
             throw new InvalidOperationException("Resuming a saved run must not regenerate its map.");
     }
 }

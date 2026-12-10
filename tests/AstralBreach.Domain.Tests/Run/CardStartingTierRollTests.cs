@@ -75,6 +75,25 @@ public sealed class CardStartingTierRollTests
         }
     }
 
+    [Fact]
+    public void OnlyActsFourAndFiveRollApexAndActFiveRollsItMoreOften()
+    {
+        for (int act = RunActs.First; act <= RunActs.StandardFinal; act++)
+        {
+            Assert.Equal(0, RewardsApex(act));
+            Assert.Equal(0, ShopCardsApex(act));
+        }
+
+        int act4RewardApex = RewardsApex(RunActs.MythicFinal);
+        int act5RewardApex = RewardsApex(RunActs.Total);
+        int act4ShopApex = ShopCardsApex(RunActs.MythicFinal);
+        int act5ShopApex = ShopCardsApex(RunActs.Total);
+
+        Assert.True(act4RewardApex > 0 && act5RewardApex > act4RewardApex, $"reward apex: {act4RewardApex} vs {act5RewardApex}");
+        Assert.True(act4ShopApex > 0 && act5ShopApex > act4ShopApex, $"shop apex: {act4ShopApex} vs {act5ShopApex}");
+        Assert.True(act4RewardApex > act4ShopApex && act5RewardApex > act5ShopApex);
+    }
+
     /// <summary>How many of the rolls of a reward's Unit card promote it in <paramref name="act"/>.</summary>
     internal static int RewardsPromoted(int act) =>
         Count(seed => CardStartingTierOdds.RollForReward(UnitCard, act, new DeterministicRng(seed)));
@@ -83,8 +102,17 @@ public sealed class CardStartingTierRollTests
     internal static int ShopCardsPromoted(int act) =>
         Count(seed => CardStartingTierOdds.RollForShop(UnitCard, act, new DeterministicRng(seed)));
 
+    private static int RewardsApex(int act) =>
+        CountApex(seed => CardStartingTierOdds.RollForReward(UnitCard, act, new DeterministicRng(seed)));
+
+    private static int ShopCardsApex(int act) =>
+        CountApex(seed => CardStartingTierOdds.RollForShop(UnitCard, act, new DeterministicRng(seed)));
+
     private static int Count(Func<ulong, int> roll) =>
         Enumerable.Range(1, Rolls).Count(seed => PromotionTiers.IsPromoted(roll((ulong)seed)));
+
+    private static int CountApex(Func<ulong, int> roll) =>
+        Enumerable.Range(1, Rolls).Count(seed => PromotionTiers.IsApexTier(roll((ulong)seed)));
 
     private static CardDefinition CardOf(CardType type) =>
         new(new CardDefId($"card_net_{type}"), "Net Card", string.Empty, FactionTags.Neutral, new CardCost(1), new CardPlay(type, CardTargetRule.None));

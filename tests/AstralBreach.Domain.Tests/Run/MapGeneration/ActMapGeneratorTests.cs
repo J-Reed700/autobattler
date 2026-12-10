@@ -32,8 +32,8 @@ public sealed class ActMapGeneratorTests
     {
         var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
-        ActMap mapA = generator.Generate(1, 0xCAFEBABE_12345678UL, TestEncounters, TestEvents);
-        ActMap mapB = generator.Generate(1, 0xCAFEBABE_12345678UL, TestEncounters, TestEvents);
+        ActMap mapA = generator.Generate(1, 0xCAFEBABE_12345678UL, TestEncounters, TestEvents, GeneratorTestContent.EmptyUnits);
+        ActMap mapB = generator.Generate(1, 0xCAFEBABE_12345678UL, TestEncounters, TestEvents, GeneratorTestContent.EmptyUnits);
 
         Assert.Equal(mapA.ActNumber, mapB.ActNumber);
         Assert.Equal(mapA.TotalFloors, mapB.TotalFloors);
@@ -64,9 +64,9 @@ public sealed class ActMapGeneratorTests
     {
         var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
-        ActMap seed1Act1 = generator.Generate(1, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents);
-        ActMap seed2Act1 = generator.Generate(1, 2002UL, GeneratorTestContent.MultiActEncounters, TestEvents);
-        ActMap seed1Act2 = generator.Generate(2, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents);
+        ActMap seed1Act1 = generator.Generate(1, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents, GeneratorTestContent.EmptyUnits);
+        ActMap seed2Act1 = generator.Generate(1, 2002UL, GeneratorTestContent.MultiActEncounters, TestEvents, GeneratorTestContent.EmptyUnits);
+        ActMap seed1Act2 = generator.Generate(2, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents, GeneratorTestContent.EmptyUnits);
 
         Assert.NotEqual(SerializeSignature(seed1Act1), SerializeSignature(seed2Act1));
         Assert.NotEqual(SerializeSignature(seed1Act1), SerializeSignature(seed1Act2));
@@ -80,7 +80,7 @@ public sealed class ActMapGeneratorTests
 
         for (ulong seed = 1; seed <= 200; seed++)
         {
-            ActMap map = generator.Generate(1, seed, TestEncounters, TestEvents);
+            ActMap map = generator.Generate(1, seed, TestEncounters, TestEvents, GeneratorTestContent.EmptyUnits);
             ActMapValidationResult result = validator.Validate(map);
 
             Assert.True(
@@ -97,7 +97,7 @@ public sealed class ActMapGeneratorTests
         var generator = new ActMapGenerator(impossibleValidator);
 
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(
-            () => generator.Generate(1, 42UL, TestEncounters, TestEvents));
+            () => generator.Generate(1, 42UL, TestEncounters, TestEvents, GeneratorTestContent.EmptyUnits));
 
         Assert.Contains("AlwaysFail", ex.Message, StringComparison.Ordinal);
     }
@@ -110,7 +110,7 @@ public sealed class ActMapGeneratorTests
         var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
         ArgumentOutOfRangeException ex = Assert.Throws<ArgumentOutOfRangeException>(
-            () => generator.Generate(actNumber, 42UL, TestEncounters, TestEvents));
+            () => generator.Generate(actNumber, 42UL, TestEncounters, TestEvents, GeneratorTestContent.EmptyUnits));
 
         Assert.Equal("actNumber", ex.ParamName);
         Assert.StartsWith($"{actNumber} is not an act; {RunActs.PlayedRange}.", ex.Message, StringComparison.Ordinal);
@@ -124,7 +124,7 @@ public sealed class ActMapGeneratorTests
         var generator = new ActMapGenerator(validator);
         var byId = GeneratorTestContent.MultiActEncounters.ToDictionary(static e => e.Id);
 
-        ActMap map = generator.Generate(act, seed, GeneratorTestContent.MultiActEncounters, TestEvents);
+        ActMap map = generator.Generate(act, seed, GeneratorTestContent.MultiActEncounters, TestEvents, GeneratorTestContent.EmptyUnits);
         Assert.Equal(act, map.ActNumber);
 
         ActMapValidationResult validation = validator.Validate(map);

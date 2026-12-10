@@ -16,7 +16,7 @@ internal static class ArmoryClaims
     public static RunChange ClaimCard(RunState state, RunContent content, CardDefId cardId) => WithArmory(state, armory =>
         armory.RequisitionCards.Contains(cardId)
             ? RunChange.To(DraftedCards.JoiningAtTier(
-                state, content, cardId, armory.RequisitionUpgradeLevel, ArmoryRelayState.RequisitionStartingTier)
+                state, content, cardId, armory.RequisitionUpgradeLevel, armory.StartingTierOf(cardId))
                 .BackOnMap(RoomOutcome.Of(RoomOutcomeKind.ArmoryDraft)))
             : RunChange.Refused(RunOperationError.CardNotOffered));
 

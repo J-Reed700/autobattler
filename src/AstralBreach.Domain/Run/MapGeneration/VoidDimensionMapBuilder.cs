@@ -5,14 +5,14 @@ namespace AstralBreach.Domain.Run.MapGeneration;
 
 /// <summary>
 /// Builds the deterministic 6-floor Act 5 Void Dimension star-chart: Prep Fork (Forge/Market) -> Twin Void Skirmishes
-/// -> Three-branch Rift Fork (Skirmish / Overclocked Elite / Anomaly Shrine) -> Mid-Void Sanctum (Vault / Forge) ->
-/// Overclocked Nether Elite Vanguard -> Lovecraftian Leviathan Boss.
+/// -> Three-branch Rift Fork (Skirmish / Overclocked Elite / Anomaly Shrine) -> Mid-Void Sanctum
+/// (Vault / Market / Forge) -> Overclocked Nether Elite Vanguard -> Lovecraftian Leviathan Boss.
 /// </summary>
 internal static class VoidDimensionMapBuilder
 {
     private const int LeftLane = 1;
     private const int CenterLane = 2;
-    private const int RiftEliteLane = 3;
+    private const int MiddleLane = 3;
     private const int RightLane = 4;
     private const int FarRightLane = 5;
 
@@ -24,9 +24,10 @@ internal static class VoidDimensionMapBuilder
     private static readonly MapNodeId RiftEliteId = new(6);
     private static readonly MapNodeId RiftShrineId = new(7);
     private static readonly MapNodeId SanctumVaultId = new(8);
-    private static readonly MapNodeId SanctumForgeId = new(9);
-    private static readonly MapNodeId VanguardId = new(10);
-    private static readonly MapNodeId BossId = new(11);
+    private static readonly MapNodeId SanctumMarketId = new(9);
+    private static readonly MapNodeId SanctumForgeId = new(10);
+    private static readonly MapNodeId VanguardId = new(11);
+    private static readonly MapNodeId BossId = new(12);
 
     public static ActMap Build(
         int actNumber,
@@ -42,7 +43,8 @@ internal static class VoidDimensionMapBuilder
 
         List<MapNode> nodes = [];
         AddOpeningFloors(nodes, skirmishes);
-        AddRiftAndSanctumFloors(nodes, skirmishes, elites, shrineEvent);
+        AddRiftFloor(nodes, skirmishes, elites, shrineEvent);
+        AddSanctumFloor(nodes);
         AddClimaxFloors(nodes, elites, bossEncounter);
 
         return new ActMap(actNumber, spec.TotalFloors, spec.LanesPerFloor, nodes, BossId);
@@ -80,7 +82,7 @@ internal static class VoidDimensionMapBuilder
             NextNodeIds: [RiftEliteId, RiftShrineId]));
     }
 
-    private static void AddRiftAndSanctumFloors(
+    private static void AddRiftFloor(
         List<MapNode> nodes,
         ShuffledBag<EncounterDefId> skirmishes,
         ShuffledBag<EncounterDefId> elites,
@@ -92,14 +94,14 @@ internal static class VoidDimensionMapBuilder
             MapNodeType.Skirmish,
             EncounterId: skirmishes.Next(),
             EventId: null,
-            NextNodeIds: [SanctumVaultId]));
+            NextNodeIds: [SanctumVaultId, SanctumMarketId]));
         nodes.Add(new MapNode(
             RiftEliteId,
-            new MapNodePlacement(ActMapLayout.VoidRiftFloor, RiftEliteLane),
+            new MapNodePlacement(ActMapLayout.VoidRiftFloor, MiddleLane),
             MapNodeType.Elite,
             EncounterId: elites.Next(),
             EventId: null,
-            NextNodeIds: [SanctumVaultId, SanctumForgeId],
+            NextNodeIds: [SanctumMarketId, SanctumForgeId],
             Modifier: SectorModifier.Overclocked));
         nodes.Add(new MapNode(
             RiftShrineId,
@@ -108,6 +110,10 @@ internal static class VoidDimensionMapBuilder
             EncounterId: null,
             EventId: shrineEvent,
             NextNodeIds: [SanctumForgeId]));
+    }
+
+    private static void AddSanctumFloor(List<MapNode> nodes)
+    {
         nodes.Add(new MapNode(
             SanctumVaultId,
             new MapNodePlacement(ActMapLayout.VoidVaultFloor, LeftLane),
@@ -116,8 +122,15 @@ internal static class VoidDimensionMapBuilder
             EventId: null,
             NextNodeIds: [VanguardId]));
         nodes.Add(new MapNode(
+            SanctumMarketId,
+            new MapNodePlacement(ActMapLayout.VoidVaultFloor, MiddleLane),
+            MapNodeType.VoidMarket,
+            EncounterId: null,
+            EventId: null,
+            NextNodeIds: [VanguardId]));
+        nodes.Add(new MapNode(
             SanctumForgeId,
-            new MapNodePlacement(ActMapLayout.VoidVaultFloor, RightLane),
+            new MapNodePlacement(ActMapLayout.VoidVaultFloor, FarRightLane),
             MapNodeType.ForgeCamp,
             EncounterId: null,
             EventId: null,
