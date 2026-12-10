@@ -107,7 +107,7 @@ public sealed class CardPlayService : ICardPlayService
     {
         SpendCardCosts(battle, card);
 
-        if (!battle.TryPromoteUnit(ally.Id))
+        if (!battle.TryPromoteUnitFromCard(ally.Id, LoadoutOf(card)))
         {
             throw new InvalidOperationException($"Card {card.Definition.Id} was allowed to promote unit {ally.Id.Value}, which the battle then refused.");
         }
@@ -124,13 +124,15 @@ public sealed class CardPlayService : ICardPlayService
 
         SpendCardCosts(battle, card);
 
-        var loadout = new DeployedCardLoadout(card.UpgradeLevel, card.StartingTier, card.Enchantment, card.EquippedItems);
-        Unit deployed = battle.TryDeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, loadout)
+        Unit deployed = battle.TryDeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, LoadoutOf(card))
             ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy onto {hex}, which the board then refused.");
 
         battle.PlayableDeck.MoveFromHandToDeployed(card.Id, deployed.Id);
         return CardPlayOutcome.Ok(deployed.Id);
     }
+
+    private static DeployedCardLoadout LoadoutOf(CardInstance card) =>
+        new(card.UpgradeLevel, card.StartingTier, card.Enchantment, card.EquippedItems);
 
     // The judge allowed the attach only for a card that carries an augment, onto a living ally.
     private static CardPlayOutcome AttachAugment(BattleAggregate battle, CardInstance card, Unit ally)
