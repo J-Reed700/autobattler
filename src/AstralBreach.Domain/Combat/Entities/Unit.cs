@@ -61,6 +61,8 @@ public sealed class Unit
     public double AttackCooldownTicks => _cooldowns.AttackTicks;
     public int MoveCooldownTicks => _cooldowns.MoveTicks;
     public int SkirmishDashCooldownTicks => _cooldowns.DashTicks;
+    public int BlinkRecoveryTicks => _cooldowns.BlinkRecoveryTicks;
+    public bool IsRecoveringFromBlink => _cooldowns.BlinkRecoveryTicks > 0;
     public bool HasPerformedOpeningBlink { get; private set; }
     public double EscalationMultiplier { get; private set; } = 1.0;
 
@@ -110,6 +112,7 @@ public sealed class Unit
     public bool CanCastAbility =>
         IsAlive &&
         !Statuses.IsFrozen &&
+        !IsRecoveringFromBlink &&
         ActiveAbility is not null &&
         Stats.Mana.Max > 0 &&
         Mana >= Stats.Mana.Max;
@@ -160,6 +163,9 @@ public sealed class Unit
 
     /// <summary>Starts the wait before the next move.</summary>
     public void StartMoveCooldown(int ticks) => _cooldowns.StartMove(ticks);
+
+    /// <summary>Starts the phase-in recovery wait after an opening blink.</summary>
+    public void StartBlinkRecovery(int ticks) => _cooldowns.StartBlinkRecovery(ticks);
 
     /// <summary>Starts the wait before the skirmisher can dash away again.</summary>
     public void StartDashCooldown(int ticks) => _cooldowns.StartDash(ticks);

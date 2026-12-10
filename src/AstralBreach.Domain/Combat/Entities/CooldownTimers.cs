@@ -1,11 +1,12 @@
 namespace AstralBreach.Domain.Combat.Entities;
 
-/// <summary>The ticks a unit waits before its next attack, its next move and its skirmisher's next dash.</summary>
+/// <summary>The ticks a unit waits before its next attack, move, skirmisher dash, or post-blink recovery.</summary>
 internal sealed class CooldownTimers
 {
     public double AttackTicks { get; private set; }
     public int MoveTicks { get; private set; }
     public int DashTicks { get; private set; }
+    public int BlinkRecoveryTicks { get; private set; }
 
     /// <summary>One tick passes: every running timer counts down toward zero and stops there.</summary>
     public void CountDown()
@@ -23,6 +24,11 @@ internal sealed class CooldownTimers
         if (DashTicks > 0)
         {
             DashTicks--;
+        }
+
+        if (BlinkRecoveryTicks > 0)
+        {
+            BlinkRecoveryTicks--;
         }
     }
 
@@ -42,6 +48,12 @@ internal sealed class CooldownTimers
     {
         ArgumentOutOfRangeException.ThrowIfNegative(ticks);
         DashTicks = ticks;
+    }
+
+    public void StartBlinkRecovery(int ticks)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(ticks);
+        BlinkRecoveryTicks = ticks;
     }
 
     /// <summary>Starts the move and attack waits, each only if that timer is not already running.</summary>

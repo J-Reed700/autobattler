@@ -16,7 +16,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • BACKLINE TELEPORTER", AstralPalette.FluxViolet),
             pattern: @"Phase[\s\-]+Stalker",
-            body: "Teleports at the start of its first active Clash Pulse to ambush behind a priority non-Commander target (the furthest or lowest-HP enemy, or the defender closest to an enemy Commander for Commander Hunters).",
+            body: $"Teleports at the start of its first active Clash Pulse to ambush behind a priority non-Commander target (the furthest or lowest-HP enemy, or the defender closest to an enemy Commander for Commander Hunters), then recovers for {Figure(RuleFigures.Current.Combat.PhaseStalkerBlinkRecoverySeconds)}s before acting.",
             relatedIds: ["clash_pulse", "skirmisher", "trait_reaper"]),
 
         GlossaryTerm.Of(
