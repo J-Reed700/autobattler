@@ -56,6 +56,7 @@ public sealed record RuleFigures(
             ThreatTuning.BulwarkTauntRadius,
             ExecuteRule.BossThresholdShare,
             SkirmisherMovementPolicy.DashHexes,
+            Seconds(PhaseStalkerMovementPolicy.BlinkRecoveryTicks),
             new ThreatFigures(
                 ThreatTuning.BulwarkGuardRadius,
                 ThreatTuning.BulwarkThreatMultiplier,

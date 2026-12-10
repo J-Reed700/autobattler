@@ -39,6 +39,10 @@ public sealed class StateHasherTests
         Assert.True(battle.TryAttachAugment(commander.Id, AugmentId));
         ulong afterAugment = StateHasher.ComputeHash(battle);
         Assert.NotEqual(afterFreeze, afterAugment);
+
+        commander.StartBlinkRecovery(3);
+        ulong afterBlinkRecovery = StateHasher.ComputeHash(battle);
+        Assert.NotEqual(afterAugment, afterBlinkRecovery);
     }
 
     [Fact]

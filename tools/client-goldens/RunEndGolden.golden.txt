@@ -1818,7 +1818,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = "[lb]5.8s] FATAL BLOW: Commander Vaelis was slain by [url=blight][u][color=#dac08c]Blight[/color][/u][/url] Stalker!"
+  text = "[lb]6.2s] FATAL BLOW: Commander Vaelis was slain by Dawn Oracle!"
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -1839,7 +1839,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[632] #0767ab46388c1afe
+  text = text[477] #617aa7b8a3a4b633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2335,7 +2335,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 3 at frame 4: #d70b9072e2039aca over 146 blocks
+-- checkpoint 3 at frame 4: #cf4ec365e936912b over 146 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the archive
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -2377,7 +2377,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #cbd1043eb6375f51 over 146 blocks
+-- checkpoint 5 at frame 6: #3279713fcada7564 over 146 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the archive leaves alone
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -2419,7 +2419,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #9a7f5867744a2d23 over 146 blocks
+-- checkpoint 7 at frame 8: #555a858ec71d2f16 over 146 blocks
 event PlayAgainRequested()
 == checkpoint 8 at frame 9: NEW EXPEDITION: a new run begins, the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2515,7 +2515,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #c59011fc1ffb69a6 over 146 blocks
+-- checkpoint 10 at frame 11: #a97404703e289719 over 146 blocks
 event ReturnToTitleRequested()
 == checkpoint 11 at frame 12: RETURN TO TITLE: the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2874,7 +2874,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[632] #0767ab46388c1afe
+  text = text[477] #617aa7b8a3a4b633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3048,7 +3048,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[229] #e331a60a5f8f4e23
+  text = text[240] #bcef6b2821497484
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3222,7 +3222,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = "[lb]5.8s] FATAL BLOW: Commander Vaelis was slain by [url=blight][u][color=#dac08c]Blight[/color][/u][/url] Stalker!"
+  text = "[lb]6.2s] FATAL BLOW: Commander Vaelis was slain by Dawn Oracle!"
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3243,7 +3243,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[632] #0767ab46388c1afe
+  text = text[477] #617aa7b8a3a4b633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -7957,7 +7957,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = "[lb]5.8s] FATAL BLOW: Commander Vaelis was slain by [url=blight][u][color=#dac08c]Blight[/color][/u][/url] Stalker!"
+  text = "[lb]6.2s] FATAL BLOW: Commander Vaelis was slain by Dawn Oracle!"
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -7978,7 +7978,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[632] #0767ab46388c1afe
+  text = text[477] #617aa7b8a3a4b633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8005,7 +8005,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1
   layout_mode = 2
   theme_override_constants/separation = 14
   alignment = 1
--- checkpoint 31 at frame 32: #cfe23f4533d00748 over 152 blocks
+-- checkpoint 31 at frame 32: #911ed9c8d6bee811 over 152 blocks
 event OpenLeaderboardRequested(run-0000000000000007-vaelis-c3000000000040008000000000000001)
 == checkpoint 32 at frame 33: LEADERBOARD: asks GameApp to open the Breach Leaderboard on this run
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
