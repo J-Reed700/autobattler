@@ -18,6 +18,27 @@ internal sealed class UnitBaseStats(IContentCatalog catalog)
     /// <summary>The energy cost of the first Unit card in the catalog that deploys <paramref name="unit"/>.</summary>
     /// <exception cref="InvalidOperationException">No Unit card deploys the unit.</exception>
     public int CardEnergyCost(UnitDefId unit) =>
-        catalog.Cards.Values.FirstOrDefault(card => card.Play.CardType == CardType.Unit && card.Play.DeployUnitDefId == unit)?.Cost.Energy
+        FindUnitCardEnergyCost(unit)
         ?? throw new InvalidOperationException($"No Unit card deploys {unit}, so it has no card cost to rank it by.");
+
+    /// <summary>
+    /// The energy cost used to rank <paramref name="unit"/> for promotion: its Unit card's cost, or the cheapest
+    /// Order card that summons it as a Tempered construct when no standalone Unit card deploys it.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Neither a Unit card nor a construct-summoning Order card produces the unit.</exception>
+    public int PromotionEnergyCost(UnitDefId unit) =>
+        FindUnitCardEnergyCost(unit)
+        ?? FindConstructSummonEnergyCost(unit)
+        ?? throw new InvalidOperationException($"No Unit card or construct Order deploys {unit}, so it has no card cost to rank it by.");
+
+    private int? FindUnitCardEnergyCost(UnitDefId unit) =>
+        catalog.Cards.Values.FirstOrDefault(card => card.Play.CardType == CardType.Unit && card.Play.DeployUnitDefId == unit)?.Cost.Energy;
+
+    private int? FindConstructSummonEnergyCost(UnitDefId unit)
+    {
+        IEnumerable<int> costs = catalog.Cards.Values
+            .Where(card => card.Play.ForgedConstructs().Contains(unit))
+            .Select(static card => card.Cost.Energy);
+        return costs.Any() ? costs.Min() : null;
+    }
 }

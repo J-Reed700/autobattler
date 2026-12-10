@@ -51,15 +51,16 @@ public sealed class SelfDamagePolicyTests
         Assert.False(Allows(battle, battle.Session.GetSnapshot()));
     }
 
-    // Hammer of Dawn costs one energy and one star.
+    // Hammer of Dawn costs one energy and requires Embers to cast.
     [Theory]
-    [InlineData(0, false)]
-    [InlineData(1, true)]
-    public void ACheapCardCountsOnlyWhenItsStarsAreThere(int stars, bool expected)
+    [InlineData(-1, false)]
+    [InlineData(0, true)]
+    public void ACheapCardCountsOnlyWhenItsStarsAreThere(int deltaFromRequired, bool expected)
     {
+        int required = ShippedContent.Catalog.GetCard(new("card_hammer_of_dawn")).Cost.Stars;
         StagedBattle battle = StagedBattle.With(DarkPact, "card_hammer_of_dawn");
 
-        Assert.Equal(expected, Allows(battle, battle.Session.GetSnapshot().WithStars(stars)));
+        Assert.Equal(expected, Allows(battle, battle.Session.GetSnapshot().WithStars(required + deltaFromRequired)));
     }
 
     [Fact]

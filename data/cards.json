@@ -2365,19 +2365,6 @@
     "rarity": "Common"
   },
   {
-    "id": "card_forge_colossus_construct",
-    "name": "Sovereign Colossus",
-    "description": "Deploy an armored Forge Bulwark that blasts adjacent enemies and scales permanently with every Temper effect.",
-    "cardType": "Unit",
-    "energyCost": 3,
-    "targetRule": "DeployOrPromoteHex",
-    "deployUnitDefId": "forge_colossus_construct",
-    "augmentDefId": null,
-    "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Starter"
-  },
-  {
     "id": "card_forge_anvil_smith",
     "name": "Starlight Artificer",
     "description": "Deploy a ranged Forge Skirmisher that generates Embers while shielding and empowering adjacent allies.",
@@ -2497,9 +2484,9 @@
   {
     "id": "card_stoke_the_forge",
     "name": "Stoke the Forge",
-    "description": "Gain 1 Ember. Temper your Sovereign Colossus (+2 Attack, +4 Max HP, +8 Shield; promotes every 2nd Temper).",
+    "description": "Gain 1 Ember. Temper your Sovereign Colossus (+3 Attack, +7 Max HP, +10 Shield; promotes every 2nd Temper).",
     "cardType": "Order",
-    "energyCost": 1,
+    "energyCost": 2,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
@@ -2507,9 +2494,9 @@
       {
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
-        "attackBonus": 2,
-        "maxHpBonus": 4,
-        "shieldBonus": 8
+        "attackBonus": 3,
+        "maxHpBonus": 7,
+        "shieldBonus": 10
       }
     ],
     "factionTag": "forge",
@@ -2539,7 +2526,7 @@
   {
     "id": "card_hammer_of_dawn",
     "name": "Hammer of Dawn",
-    "description": "Spend 1 Ember. Deal 15 Flux damage to an enemy and Temper your Sovereign Colossus (+2 Attack, +4 Max HP, +8 Shield).",
+    "description": "Spend 2 Embers. Deal 16 Flux damage to an enemy and Temper your Sovereign Colossus (+3 Attack, +6 Max HP, +8 Shield).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -2557,7 +2544,7 @@
             "damageType": "Flux",
             "amount": {
               "kind": "fluxScaled",
-              "base": 15,
+              "base": 16,
               "fluxRatio": 0.0
             }
           }
@@ -2566,19 +2553,19 @@
       {
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
-        "attackBonus": 2,
-        "maxHpBonus": 4,
+        "attackBonus": 3,
+        "maxHpBonus": 6,
         "shieldBonus": 8
       }
     ],
     "factionTag": "forge",
     "rarity": "Starter",
-    "starCost": 1
+    "starCost": 2
   },
   {
     "id": "card_astral_ascension",
     "name": "Astral Ascension",
-    "description": "Costs 2 Embers. Promote an allied unit to the next Tier, grant it 24 Shield, and draw 1 card. Exhaust.",
+    "description": "Costs 2 Embers. Promote an allied unit to the next Tier, grant it +4 Attack, +4 Flux, and 30 Shield, and Temper your Sovereign Colossus (+4 Attack, +10 Max HP, +12 Shield). Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -2595,18 +2582,28 @@
             "kind": "promote"
           },
           {
+            "kind": "buff",
+            "modifier": {
+              "attack": 4,
+              "flux": 4
+            }
+          },
+          {
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 24,
+              "base": 30,
               "fluxRatio": 0.0
             }
           }
         ]
       },
       {
-        "kind": "drawCards",
-        "cards": 1
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 4,
+        "maxHpBonus": 10,
+        "shieldBonus": 12
       }
     ],
     "factionTag": "forge",
@@ -2617,7 +2614,7 @@
   {
     "id": "card_starfall_barrage",
     "name": "Starfall Barrage",
-    "description": "Spend 2 Embers and consume all remaining Embers to deal 10 (+4 per Ember) Flux damage to all enemies.",
+    "description": "Spend 2 Embers and consume all remaining Embers to deal 16 (+7 per Ember) Flux damage and inflict 2 Plasma Burn on all enemies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2638,14 +2635,19 @@
               "kind": "plusPerStar",
               "base": {
                 "kind": "fluxScaled",
-                "base": 10,
+                "base": 16,
                 "fluxRatio": 0.0
               },
-              "bonusPerStar": 4
+              "bonusPerStar": 7
             }
           }
         ],
         "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          },
           {
             "kind": "spendAllStars"
           }
@@ -3527,7 +3529,7 @@
   {
     "id": "card_forge_sunblade_duelist",
     "name": "Deploy Sunblade Duelist",
-    "description": "Deploy Sunblade Duelist (104 HP, 12 ATK) and gain +1 \u2739 Ember. Lunge strikes a single target, builds +1 \u2739 Ember, and grants 12 Shield.",
+    "description": "Deploy Sunblade Duelist (94 HP, 11 ATK) and gain +1 \u2739 Ember. Lunge strikes a single target, builds +1 \u2739 Ember, and grants 12 Shield.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -3535,7 +3537,7 @@
     "augmentDefId": null,
     "orderEffects": null,
     "factionTag": "forge",
-    "rarity": "Common",
+    "rarity": "Starter",
     "starsGranted": 1
   },
   {
@@ -3583,7 +3585,7 @@
     "name": "Plant Foundry Bellows",
     "description": "Banner: Each Clash Pulse generates +1 \u2739 Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
     "cardType": "Banner",
-    "energyCost": 1,
+    "energyCost": 2,
     "targetRule": "EmptyDeployHex",
     "deployUnitDefId": "forge_anvil_foundry_banner",
     "augmentDefId": null,
@@ -3594,7 +3596,7 @@
   {
     "id": "card_forge_starlight_beacon",
     "name": "Plant Starlight Beacon",
-    "description": "Banner: Each Clash Pulse grants all allies 6 (+2 per Temper stack) Shield.",
+    "description": "Banner: Each Clash Pulse grants all allies 8 (+3 per Temper stack) Shield and +1 Attack.",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
@@ -3633,7 +3635,7 @@
   {
     "id": "card_forge_arm_forge_beacon_core",
     "name": "Starforge Relay Core",
-    "description": "Equip Module: +10 Max HP, +8 Flux. Tempers your Sovereign Colossus (+4 Attack, +10 Max HP, +10 Shield) whenever this unit casts.",
+    "description": "Equip Module: +12 Max HP, +8 Flux. Tempers your Sovereign Colossus (+3 Attack, +7 Max HP, +8 Shield) whenever this unit casts.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3682,9 +3684,9 @@
   {
     "id": "card_forge_star_barrage",
     "name": "Starfall Anvil",
-    "description": "Spend 2 \u2739 Embers: Deal 14 + 5 per \u2739 Ember Flux damage to all enemies.",
+    "description": "Spend 2 \u2739 Embers: Deal 14 (+4 per \u2739 Ember) Flux damage to all enemies without consuming remaining Embers.",
     "cardType": "Order",
-    "energyCost": 1,
+    "energyCost": 2,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
@@ -3706,7 +3708,7 @@
                 "base": 14,
                 "fluxRatio": 0.0
               },
-              "bonusPerStar": 5
+              "bonusPerStar": 4
             }
           }
         ]
@@ -3719,7 +3721,7 @@
   {
     "id": "card_forge_masterwork_temper",
     "name": "Masterwork Promotion",
-    "description": "Costs 1 \u2739 Ember. Promote target ally (+1 Tier) and grant +30 Shield. Draw 1 card. Exhaust.",
+    "description": "Costs 1 \u2739 Ember. Promote target ally (+1 Tier) and grant +26 Shield. Draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3739,7 +3741,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 30,
+              "base": 26,
               "fluxRatio": 0.0
             }
           }
@@ -3778,7 +3780,7 @@
   {
     "id": "card_forge_molten_quench",
     "name": "Molten Quench",
-    "description": "Temper your Sovereign Colossus (+5 Attack, +14 Max HP, +18 Shield) and grant +2 Armor to all allies.",
+    "description": "Temper your Sovereign Colossus (+5 Attack, +16 Max HP, +20 Shield) and grant all allies +2 Armor and 16 Shield.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -3789,8 +3791,8 @@
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
         "attackBonus": 5,
-        "maxHpBonus": 14,
-        "shieldBonus": 18
+        "maxHpBonus": 16,
+        "shieldBonus": 20
       },
       {
         "kind": "targeted",
@@ -3806,6 +3808,13 @@
               "kind": "fluxScaled",
               "base": 2,
               "fluxRatio": 0.0
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 16
             }
           }
         ]
@@ -7089,7 +7098,7 @@
   {
     "id": "card_forge_slag_artificer",
     "name": "Deploy Slag Artificer",
-    "description": "Deploy Slag Artificer (130 HP, 4 Armor). Gains Embers, inflicts Plasma Burn and Overload, and shields itself.",
+    "description": "Deploy Slag Artificer (154 HP, 5 Armor). Gains Embers, splashes Plasma Burn and Overload around its target, and shields itself.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",

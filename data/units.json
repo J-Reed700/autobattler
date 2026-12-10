@@ -3709,9 +3709,9 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 114,
-      "attack": 10,
-      "flux": 12,
+      "maxHp": 122,
+      "attack": 11,
+      "flux": 13,
       "haste": 0.78,
       "armor": 4,
       "maxMana": 85,
@@ -3725,7 +3725,7 @@
     "activeAbility": {
       "id": "ab_forge_sovereign_nova",
       "name": "Sovereign Nova",
-      "description": "Blast adjacent enemies for 11 (+30% Flux) Flux damage and fortify self with 14 (+30% Flux) Shield.",
+      "description": "Blast adjacent enemies for 12 (+30% Flux) Flux damage and fortify self with 16 (+30% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -3746,7 +3746,7 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 11,
+                "base": 12,
                 "fluxRatio": 0.3
               }
             }
@@ -3762,7 +3762,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 14,
+                "base": 16,
                 "fluxRatio": 0.3
               }
             }
@@ -3896,13 +3896,13 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 136,
-      "attack": 10,
-      "flux": 14,
-      "haste": 0.75,
-      "armor": 5,
-      "maxMana": 75,
-      "manaRegen": 5.0,
+      "maxHp": 162,
+      "attack": 13,
+      "flux": 16,
+      "haste": 0.85,
+      "armor": 6,
+      "maxMana": 70,
+      "manaRegen": 7.0,
       "critChance": 0.05,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -3912,7 +3912,7 @@
     "activeAbility": {
       "id": "ab_forge_starlight_bulwark",
       "name": "Starlight Bulwark",
-      "description": "Gain 14 Shield (+4 per Ember) and blast adjacent enemies for 9 (+35% Flux) Flux damage.",
+      "description": "Gain 20 Shield (+5 per Ember) and blast adjacent enemies for 14 (+45% Flux) Flux damage.",
       "effects": [
         {
           "kind": "targeted",
@@ -3926,10 +3926,10 @@
                 "kind": "plusPerStar",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 14,
+                  "base": 20,
                   "fluxRatio": 0.0
                 },
-                "bonusPerStar": 4
+                "bonusPerStar": 5
               }
             }
           ]
@@ -3953,8 +3953,8 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 9,
-                "fluxRatio": 0.35
+                "base": 14,
+                "fluxRatio": 0.45
               }
             }
           ]
@@ -3975,13 +3975,13 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 84,
-      "attack": 11,
-      "flux": 18,
-      "haste": 0.85,
-      "armor": 2,
-      "maxMana": 70,
-      "manaRegen": 6.0,
+      "maxHp": 116,
+      "attack": 16,
+      "flux": 22,
+      "haste": 1.0,
+      "armor": 3,
+      "maxMana": 60,
+      "manaRegen": 8.0,
       "critChance": 0.12,
       "critMultiplier": 1.6,
       "leech": 0.0,
@@ -3991,7 +3991,7 @@
     "activeAbility": {
       "id": "ab_forge_starlight_beam",
       "name": "Starlight Beam",
-      "description": "Fire a piercing 16 (+40% Flux) Flux beam along a hex line and gain 1 Ember.",
+      "description": "Fire a piercing 26 (+65% Flux) Flux beam with 2 Plasma Burn along a hex line and gain 1 Ember.",
       "effects": [
         {
           "kind": "targeted",
@@ -4005,9 +4005,16 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 16,
-                "fluxRatio": 0.4
+                "base": 26,
+                "fluxRatio": 0.65
               }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
             }
           ]
         },
@@ -5775,23 +5782,23 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 104,
-      "attack": 12,
-      "flux": 10,
-      "haste": 1.05,
+      "maxHp": 94,
+      "attack": 11,
+      "flux": 12,
+      "haste": 0.98,
       "armor": 3,
       "maxMana": 75,
-      "manaRegen": 8.0,
+      "manaRegen": 7.0,
       "critChance": 0.15,
       "critMultiplier": 1.6,
-      "leech": 0.08,
+      "leech": 0.05,
       "range": 1,
       "moveTicks": 16
     },
     "activeAbility": {
       "id": "ab_forge_sunblade_lunge",
       "name": "Starlight Lunge",
-      "description": "Strike the target for 14 (+50% Flux) Kinetic damage, gain +1 \u2739 Ember, and gain 12 Shield.",
+      "description": "Strike the target for 14 (+40% Flux) Kinetic damage, gain +1 \u2739 Ember, and gain 12 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -5805,7 +5812,7 @@
               "amount": {
                 "kind": "fluxScaled",
                 "base": 14,
-                "fluxRatio": 0.5
+                "fluxRatio": 0.4
               }
             }
           ]
@@ -6100,11 +6107,11 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 110,
+      "maxHp": 114,
       "attack": 0,
       "flux": 12,
       "haste": 0.0,
-      "armor": 4,
+      "armor": 5,
       "maxMana": 0,
       "manaRegen": 0.0,
       "critChance": 0.0,
@@ -12422,13 +12429,13 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 130,
-      "attack": 13,
-      "flux": 16,
-      "haste": 0.92,
-      "armor": 4,
-      "maxMana": 80,
-      "manaRegen": 8.0,
+      "maxHp": 154,
+      "attack": 16,
+      "flux": 18,
+      "haste": 0.96,
+      "armor": 5,
+      "maxMana": 75,
+      "manaRegen": 8.5,
       "critChance": 0.08,
       "critMultiplier": 1.5,
       "leech": 0.0,
@@ -12438,7 +12445,7 @@
     "activeAbility": {
       "id": "ab_forge_slag_artificer",
       "name": "Crucible Blast",
-      "description": "Gain 1 Ember, deal 16 (+45% Flux) Flux damage with 3 Plasma Burn and 1 Overload, and shield self for 22 (+40% Flux).",
+      "description": "Gain 1 Ember, deal 22 (+55% Flux) Flux damage with 3 Plasma Burn and 1 Overload to enemies within radius 1 of target, and shield self for 28 (+45% Flux).",
       "effects": [
         {
           "kind": "gainStars",
@@ -12447,7 +12454,16 @@
         {
           "kind": "targeted",
           "targets": {
-            "kind": "primaryTarget"
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "PrimaryTarget",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
           },
           "actions": [
             {
@@ -12455,8 +12471,8 @@
               "damageType": "Flux",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 16,
-                "fluxRatio": 0.45
+                "base": 22,
+                "fluxRatio": 0.55
               }
             },
             {
@@ -12481,8 +12497,8 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 22,
-                "fluxRatio": 0.4
+                "base": 28,
+                "fluxRatio": 0.45
               }
             }
           ]
