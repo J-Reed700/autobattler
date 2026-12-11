@@ -499,7 +499,8 @@
         "unitDefId": "enemy_blight_stalker",
         "col": 4,
         "row": 4,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "startingTier": 2
       },
       {
         "unitDefId": "enemy_brood_conduit",
@@ -517,7 +518,8 @@
         "unitDefId": "enemy_brood_mantis",
         "col": 5,
         "row": 1,
-        "spawnPulse": 2
+        "spawnPulse": 2,
+        "startingTier": 2
       }
     ]
   },
@@ -4066,13 +4068,15 @@
         "unitDefId": "mythic_tide_spawn",
         "col": 4,
         "row": 4,
-        "spawnPulse": 2
+        "spawnPulse": 2,
+        "startingTier": 2
       },
       {
         "unitDefId": "enemy_rift_ravager",
         "col": 5,
         "row": 5,
-        "spawnPulse": 2
+        "spawnPulse": 2,
+        "startingTier": 2
       },
       {
         "unitDefId": "nether_rift_acolyte",
@@ -4391,7 +4395,7 @@
         "col": 4,
         "row": 1,
         "spawnPulse": 1,
-        "startingTier": 2
+        "startingTier": 3
       },
       {
         "unitDefId": "nether_shard_sentinel",
@@ -4418,7 +4422,8 @@
         "unitDefId": "enemy_horizon_rift_weaver",
         "col": 5,
         "row": 2,
-        "spawnPulse": 2
+        "spawnPulse": 2,
+        "startingTier": 2
       },
       {
         "unitDefId": "horizon_wraith",
