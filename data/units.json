@@ -12465,8 +12465,7 @@
             "center": {
               "firstOf": [
                 "TargetHex",
-                "PrimaryTarget",
-                "SourceHex"
+                "PrimaryTarget"
               ]
             },
             "radius": 1
