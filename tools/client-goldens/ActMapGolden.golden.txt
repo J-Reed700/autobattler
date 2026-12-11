@@ -6002,33 +6002,15 @@ resource StyleBoxFlat#3e56951ad814c7d1
   corner_detail = 4
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_offset = (0.0000, 3.0000)
-resource Image#db02b2f4e24771b9
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ce7a66c9fb001063}
-resource Image#076b52bc83cd6334
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #118ddbc1717006d4}
-resource ImageTexture#f251226d521446e5
-  image = Image#076b52bc83cd6334
-resource ImageTexture#e29de1605d6d3b72
-  image = Image#db02b2f4e24771b9
-  metadata/pixelforge_strip = ImageTexture#f251226d521446e5
-resource Image#1d0295871e00a5f1
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #6448a1e10bd32b74}
-resource Image#e4864133e5ffedce
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #0fde0532cc007f0c}
-resource ImageTexture#b4b004a407f0c2d1
-  image = Image#e4864133e5ffedce
-resource ImageTexture#6aaf3ae63e75506a
-  image = Image#1d0295871e00a5f1
-  metadata/pixelforge_strip = ImageTexture#b4b004a407f0c2d1
-resource Image#61f608d272a08c33
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ca0fad5473884522}
-resource Image#6a3ad3849f12fe75
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #6ba03478b1769a11}
-resource ImageTexture#4fc7d778881ded83
-  image = Image#6a3ad3849f12fe75
-resource ImageTexture#556aafca57d5185e
-  image = Image#61f608d272a08c33
-  metadata/pixelforge_strip = ImageTexture#4fc7d778881ded83
+resource Image#5c3ac42e75f95c2b
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #731f6f7a33398442}
+resource Image#f687775d8dd8323b
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #fb4e7391e26c2cb5}
+resource ImageTexture#6232d27b42b25002
+  image = Image#f687775d8dd8323b
+resource ImageTexture#378f190a8077767a
+  image = Image#5c3ac42e75f95c2b
+  metadata/pixelforge_strip = ImageTexture#6232d27b42b25002
 resource Image#13bacdb2f3a3e388
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #dbd18e234ef4deac}
 resource Image#530a254cc59ff5f9
@@ -6038,15 +6020,15 @@ resource ImageTexture#e18d899a757b8504
 resource ImageTexture#fa8c943ea38885a6
   image = Image#13bacdb2f3a3e388
   metadata/pixelforge_strip = ImageTexture#e18d899a757b8504
-resource Image#bcc5c3668cd68642
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #a88eb1732cc3d583}
-resource Image#c38ec6f6e05a3945
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #44584cea5053c2e9}
-resource ImageTexture#bfc4bc34fc8d2069
-  image = Image#c38ec6f6e05a3945
-resource ImageTexture#3bd5a777dba860ed
-  image = Image#bcc5c3668cd68642
-  metadata/pixelforge_strip = ImageTexture#bfc4bc34fc8d2069
+resource Image#136957b31322bcc4
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #5236b116347fe705}
+resource Image#71a1670cb2b39ced
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #92429b4be6152a82}
+resource ImageTexture#2ece387afdcf7f09
+  image = Image#71a1670cb2b39ced
+resource ImageTexture#6678ae2cd3a9d343
+  image = Image#136957b31322bcc4
+  metadata/pixelforge_strip = ImageTexture#2ece387afdcf7f09
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
   size = (1520.0000, 900.0000)
@@ -6899,16 +6881,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 25.0000)
   size = (320.0000, 19.0000)
-  minimum_size = (175.0000, 19.0000)
+  minimum_size = (169.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "Shellfall Line • 2 Waves"
+  text = "Rift Ambush • 3 Waves"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ HBoxContainer visible
   position = (0.0000, 49.0000)
   size = (320.0000, 34.0000)
-  minimum_size = (190.0000, 34.0000)
+  minimum_size = (112.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 5
@@ -6926,7 +6908,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#e29de1605d6d3b72
+  texture = ImageTexture#378f190a8077767a
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
@@ -6943,7 +6925,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6aaf3ae63e75506a
+  texture = ImageTexture#fa8c943ea38885a6
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~ PanelContainer visible
@@ -6960,41 +6942,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#556aafca57d5185e
-  expand_mode = 1
-  stretch_mode = 5
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~ PanelContainer visible
-  position = (117.0000, 0.0000)
-  size = (34.0000, 34.0000)
-  minimum_size = (34.0000, 34.0000)
-  custom_minimum_size = (34.0000, 34.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#3e56951ad814c7d1
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~ TextureRect visible
-  position = (1.0000, 1.0000)
-  size = (32.0000, 32.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#fa8c943ea38885a6
-  expand_mode = 1
-  stretch_mode = 5
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~ PanelContainer visible
-  position = (156.0000, 0.0000)
-  size = (34.0000, 34.0000)
-  minimum_size = (34.0000, 34.0000)
-  custom_minimum_size = (34.0000, 34.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#3e56951ad814c7d1
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~ TextureRect visible
-  position = (1.0000, 1.0000)
-  size = (32.0000, 32.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#3bd5a777dba860ed
+  texture = ImageTexture#6678ae2cd3a9d343
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
@@ -7013,7 +6961,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "5 Hostiles • Danger +0% HP / +0% ATK."
+  text = "6 Hostiles • Danger +0% HP / +0% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8444,6 +8392,15 @@ resource ShaderMaterial#4937c6b674afee51
   shader_parameter/brightness_scale: Float = Float 1.1200
   shader_parameter/legend_dim: Float = Float 1.0000
   shader_parameter/visited_sepia: Float = Float 0.0000
+resource Image#db02b2f4e24771b9
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ce7a66c9fb001063}
+resource Image#076b52bc83cd6334
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #118ddbc1717006d4}
+resource ImageTexture#f251226d521446e5
+  image = Image#076b52bc83cd6334
+resource ImageTexture#e29de1605d6d3b72
+  image = Image#db02b2f4e24771b9
+  metadata/pixelforge_strip = ImageTexture#f251226d521446e5
 resource Image#c60f354e92d41c61
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #92a461a5654f7c8b}
 resource Image#09d64eadc588c21e
@@ -9021,6 +8978,15 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 5
+node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (32.0000, 32.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#e29de1605d6d3b72
+  expand_mode = 1
+  stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (32.0000, 32.0000)
@@ -9039,6 +9005,14 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   texture = ImageTexture#9b794ca35729316d
   expand_mode = 1
   stretch_mode = 5
+node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~ PanelContainer visible
+  position = (117.0000, 0.0000)
+  size = (34.0000, 34.0000)
+  minimum_size = (34.0000, 34.0000)
+  custom_minimum_size = (34.0000, 34.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#3e56951ad814c7d1
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
   size = (32.0000, 32.0000)
@@ -9993,8 +9967,6 @@ draws of StarChartLanesCanvas, call 908: line (659.2081, 763.0000) (659.2081, 77
 draws of StarChartLanesCanvas, call 909: line (630.2081, 734.0000) (623.2081, 734.0000) rgba(0.2400, 0.1800, 0.1200, 0.8500) width=1.4000 antialiased=True
 draws of StarChartLanesCanvas, call 910: line (659.2081, 705.0000) (659.2081, 698.0000) rgba(0.2400, 0.1800, 0.1200, 0.8500) width=1.4000 antialiased=True
 draws of StarChartLanesCanvas, call 911: arc (863.9675, 592.8737) radius=39.6597 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.7049) width=2.1000 antialiased=True
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~
 == checkpoint 5 at frame 6: a skirmish in a gravity well
 resource ShaderMaterial#049da494b9c908e0
   shader = Shader#56964ebf58a895dd
@@ -10644,15 +10616,6 @@ resource ShaderMaterial#008ec65ee542d474
   shader_parameter/brightness_scale: Float = Float 1.1200
   shader_parameter/legend_dim: Float = Float 1.0000
   shader_parameter/visited_sepia: Float = Float 0.0000
-resource Image#5c3ac42e75f95c2b
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #731f6f7a33398442}
-resource Image#f687775d8dd8323b
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #fb4e7391e26c2cb5}
-resource ImageTexture#6232d27b42b25002
-  image = Image#f687775d8dd8323b
-resource ImageTexture#378f190a8077767a
-  image = Image#5c3ac42e75f95c2b
-  metadata/pixelforge_strip = ImageTexture#6232d27b42b25002
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9987, 0.0000)
   size = (1520.0000, 900.0000)
@@ -12030,15 +11993,6 @@ resource ImageTexture#34b97bd83124aaf6
 resource ImageTexture#72af069a69d01130
   image = Image#ee009265aa30892f
   metadata/pixelforge_strip = ImageTexture#34b97bd83124aaf6
-resource Image#136957b31322bcc4
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #5236b116347fe705}
-resource Image#71a1670cb2b39ced
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #92429b4be6152a82}
-resource ImageTexture#2ece387afdcf7f09
-  image = Image#71a1670cb2b39ced
-resource ImageTexture#6678ae2cd3a9d343
-  image = Image#136957b31322bcc4
-  metadata/pixelforge_strip = ImageTexture#2ece387afdcf7f09
 resource Image#56f92d96ae41b9e3
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #5ee553fd4f3367c2}
 resource Image#93572952cd859852
@@ -37939,7 +37893,7 @@ gone draws of StarChartLanesCanvas, call 1334
 gone draws of StarChartLanesCanvas, call 1335
 gone draws of StarChartLanesCanvas, call 1336
 event NodeSelected(Node#1)
--- checkpoint 70 at frame 71: #5b0da6a29565fc1d over 1319 blocks
+-- checkpoint 70 at frame 71: #9a3afe1b88b0d9f3 over 1315 blocks
 event unhandled input: Left release at (158.6514, 422.2397)
 == checkpoint 71 at frame 72: a skirmish in reach picked: the run enters its battle, and GameApp hides the map
 node /ActMapGolden/[1]Main/[0]ActMapScreen Control (ActMapScreen) hidden
@@ -38726,16 +38680,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 25.0000)
   size = (321.0000, 19.0000)
-  minimum_size = (175.0000, 19.0000)
+  minimum_size = (169.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "Shellfall Line • 2 Waves"
+  text = "Rift Ambush • 3 Waves"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ HBoxContainer visible
   position = (0.0000, 49.0000)
   size = (321.0000, 34.0000)
-  minimum_size = (190.0000, 34.0000)
+  minimum_size = (112.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 5
@@ -38745,7 +38699,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#e29de1605d6d3b72
+  texture = ImageTexture#378f190a8077767a
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
@@ -38762,7 +38716,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6aaf3ae63e75506a
+  texture = ImageTexture#fa8c943ea38885a6
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~ PanelContainer visible
@@ -38779,41 +38733,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#556aafca57d5185e
-  expand_mode = 1
-  stretch_mode = 5
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (34.0000, 34.0000)
-  minimum_size = (34.0000, 34.0000)
-  custom_minimum_size = (34.0000, 34.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#3e56951ad814c7d1
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~ TextureRect visible
-  position = (0.0000, 0.0000)
-  size = (0.0000, 0.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#fa8c943ea38885a6
-  expand_mode = 1
-  stretch_mode = 5
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (34.0000, 34.0000)
-  minimum_size = (34.0000, 34.0000)
-  custom_minimum_size = (34.0000, 34.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#3e56951ad814c7d1
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~ TextureRect visible
-  position = (0.0000, 0.0000)
-  size = (0.0000, 0.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#3bd5a777dba860ed
+  texture = ImageTexture#6678ae2cd3a9d343
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
@@ -38832,7 +38752,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "5 Hostiles • Danger +0% HP / +0% ATK."
+  text = "6 Hostiles • Danger +0% HP / +0% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -38859,6 +38779,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~
+gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~
+gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~
 == checkpoint 72 at frame 73: the battle won and its reward taken: back on the map, standing on the first floor
 resource ShaderMaterial#b9b71de7ee15e6d6
   shader = Shader#56964ebf58a895dd
@@ -41885,10 +41807,6 @@ gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~
 gone draws of StarChartLanesCanvas, call 231
 gone draws of StarChartLanesCanvas, call 232
 gone draws of StarChartLanesCanvas, call 233
@@ -45699,16 +45617,16 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 25.0000)
   size = (320.0000, 19.0000)
-  minimum_size = (175.0000, 19.0000)
+  minimum_size = (169.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "Shellfall Line • 2 Waves"
+  text = "Rift Ambush • 3 Waves"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ HBoxContainer visible
   position = (0.0000, 49.0000)
   size = (320.0000, 34.0000)
-  minimum_size = (190.0000, 34.0000)
+  minimum_size = (112.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 5
@@ -45726,7 +45644,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#e29de1605d6d3b72
+  texture = ImageTexture#378f190a8077767a
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ PanelContainer visible
@@ -45743,7 +45661,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6aaf3ae63e75506a
+  texture = ImageTexture#fa8c943ea38885a6
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~ PanelContainer visible
@@ -45760,41 +45678,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#556aafca57d5185e
-  expand_mode = 1
-  stretch_mode = 5
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~ PanelContainer visible
-  position = (117.0000, 0.0000)
-  size = (34.0000, 34.0000)
-  minimum_size = (34.0000, 34.0000)
-  custom_minimum_size = (34.0000, 34.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#3e56951ad814c7d1
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~ TextureRect visible
-  position = (1.0000, 1.0000)
-  size = (32.0000, 32.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#fa8c943ea38885a6
-  expand_mode = 1
-  stretch_mode = 5
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~ PanelContainer visible
-  position = (156.0000, 0.0000)
-  size = (34.0000, 34.0000)
-  minimum_size = (34.0000, 34.0000)
-  custom_minimum_size = (34.0000, 34.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#3e56951ad814c7d1
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~ TextureRect visible
-  position = (1.0000, 1.0000)
-  size = (32.0000, 32.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#3bd5a777dba860ed
+  texture = ImageTexture#6678ae2cd3a9d343
   expand_mode = 1
   stretch_mode = 5
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
@@ -45813,7 +45697,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "5 Hostiles • Danger +0% HP / +0% ATK."
+  text = "6 Hostiles • Danger +0% HP / +0% ATK."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -47272,10 +47156,6 @@ gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~
 gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~
-gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~
 gone draws of StarChartLanesCanvas, call 228
 gone draws of StarChartLanesCanvas, call 229
 gone draws of StarChartLanesCanvas, call 230
