@@ -20,7 +20,7 @@ public sealed record RunCardEntry(
     public bool CanBeUpgraded => CardInstance.CanBeUpgradedFrom(UpgradeLevel);
 
     /// <summary>Whether the card has taken its upgrade.</summary>
-    public bool IsUpgraded => !CanBeUpgraded;
+    public bool IsUpgraded => CardInstance.IsUpgraded(UpgradeLevel);
 
     /// <summary>Whether this card is a Unit card whose permanent starting tier can still be raised.</summary>
     public bool CanAscend(CardDefinition definition)

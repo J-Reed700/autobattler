@@ -28,7 +28,7 @@ public sealed class DraftPoolsTests
     public void ACommanderWithNothingToDraftIsRejectedByName()
     {
         string[] allDraftable = [.. ShippedContent.Catalog.Cards.Values.Where(c => !c.IsStarter).Select(c => c.Id.Value)];
-        var catalog = new CatalogWithout(ShippedContent.Catalog, allDraftable);
+        var catalog = new ModifiedCatalog(ShippedContent.Catalog, allDraftable);
 
         InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => DraftPools.CardsFor(catalog, Commander));
 

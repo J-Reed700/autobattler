@@ -34,11 +34,9 @@ internal sealed class UnitBaseStats(IContentCatalog catalog)
     private int? FindUnitCardEnergyCost(UnitDefId unit) =>
         catalog.Cards.Values.FirstOrDefault(card => card.Play.CardType == CardType.Unit && card.Play.DeployUnitDefId == unit)?.Cost.Energy;
 
-    private int? FindConstructSummonEnergyCost(UnitDefId unit)
-    {
-        IEnumerable<int> costs = catalog.Cards.Values
+    private int? FindConstructSummonEnergyCost(UnitDefId unit) =>
+        catalog.Cards.Values
             .Where(card => card.Play.ForgedConstructs().Contains(unit))
-            .Select(static card => card.Cost.Energy);
-        return costs.Any() ? costs.Min() : null;
-    }
+            .Select(static card => (int?)card.Cost.Energy)
+            .Min();
 }

@@ -5,22 +5,37 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.BalanceRunner.Tests.Support;
 
 /// <summary>
-/// A catalog that serves everything the wrapped one does except the content ids it was told to drop. The ids are gone from
-/// every dictionary as well as from the lookups, so code that quietly filters on <c>ContainsKey</c> cannot still see them.
-/// Commanders can also be replaced by others of the same id.
+/// A catalog wrapping <see cref="IContentCatalog"/> that drops listed content ids and optionally adds or replaces
+/// commanders and cards. Dropped ids vanish from every dictionary as well as lookups, so code that filters on
+/// <c>ContainsKey</c> cannot still see them.
 /// </summary>
-internal sealed class CatalogWithout : IContentCatalog
+internal sealed class ModifiedCatalog : IContentCatalog
 {
-    public CatalogWithout(IContentCatalog inner, params string[] missingIds)
-        : this(inner, missingIds, replacedCommanders: [])
+    public ModifiedCatalog(IContentCatalog inner, params string[] missingIds)
+        : this(inner, missingIds, replacedCommanders: [], replacedCards: [])
     {
     }
 
-    public CatalogWithout(IContentCatalog inner, IReadOnlyCollection<string> missingIds, IReadOnlyCollection<CommanderDefinition> replacedCommanders)
+    public ModifiedCatalog(IContentCatalog inner, IReadOnlyCollection<string> missingIds, IReadOnlyCollection<CommanderDefinition> replacedCommanders)
+        : this(inner, missingIds, replacedCommanders, replacedCards: [])
+    {
+    }
+
+    public ModifiedCatalog(
+        IContentCatalog inner,
+        IReadOnlyCollection<string> missingIds,
+        IReadOnlyCollection<CommanderDefinition> replacedCommanders,
+        IReadOnlyCollection<CardDefinition> replacedCards)
     {
         Augments = Drop(inner.Augments, missingIds, id => id.Value);
         Units = Drop(inner.Units, missingIds, id => id.Value);
-        Cards = Drop(inner.Cards, missingIds, id => id.Value);
+        Dictionary<CardDefId, CardDefinition> cards = Drop(inner.Cards, missingIds, id => id.Value);
+        foreach (CardDefinition replacement in replacedCards)
+        {
+            cards[replacement.Id] = replacement;
+        }
+
+        Cards = cards;
         Relics = Drop(inner.Relics, missingIds, id => id.Value);
         Encounters = Drop(inner.Encounters, missingIds, id => id.Value);
         Enchantments = Drop(inner.Enchantments, missingIds, id => id.Value);

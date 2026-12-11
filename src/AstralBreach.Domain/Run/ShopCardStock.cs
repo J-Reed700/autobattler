@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run.Picking;
 
@@ -24,11 +25,10 @@ internal static class ShopCardStock
         var shelves = ShopCardShelves.Stock(content.CardPool, state.Setup.Faction);
         // The shop rolls rarity at the act's odds without moving the rare pity, which only battle rewards count towards.
         ShopCardSlot[] slots = FillSlots(shelves, picker, eliteOdds: state.ActNumber >= EliteOddsFromAct);
-        double upgradeChance = CardUpgradeOdds.ForShop(state.ActNumber);
         ImmutableArray<ShopCardOffer>.Builder offers = ImmutableArray.CreateBuilder<ShopCardOffer>(slots.Length);
         foreach (ShopCardSlot slot in slots)
         {
-            offers.Add(Offer(offers.Count, slot, upgradeChance, state.ActNumber, rng, pricing));
+            offers.Add(Offer(offers.Count, slot, state.ActNumber, rng, pricing));
         }
 
         return (offers.ToImmutable(), picker.History.Recording(offers.Select(static offer => offer.CardDefId)));
@@ -57,22 +57,21 @@ internal static class ShopCardStock
     private static ShopCardOffer Offer(
         int offerIndex,
         ShopCardSlot slot,
-        double upgradeChance,
         int actNumber,
         DeterministicRng rng,
         ShopPricing pricing)
     {
         int basePrice = ShopPriceRanges.ForCard(slot.Card.Rarity).Roll(rng);
-        bool upgraded = upgradeChance > 0.0 && rng.NextDouble() < upgradeChance;
+        int upgradeLevel = CardUpgradeOdds.RollForShop(actNumber, rng);
         int startingTier = CardStartingTierOdds.RollForShop(slot.Card, actNumber, rng);
-        int price = (int)Math.Round(basePrice * ShopCardMarkup.For(upgraded, startingTier));
+        int price = (int)Math.Round(basePrice * ShopCardMarkup.For(CardInstance.IsUpgraded(upgradeLevel), startingTier));
         return new ShopCardOffer(
             offerIndex,
             slot.Card.Id,
             pricing.Price(price),
             IsPurchased: false,
             slot.IsExotic,
-            upgraded ? CardUpgradeLevel.Upgraded : 0,
+            upgradeLevel,
             startingTier);
     }
 }

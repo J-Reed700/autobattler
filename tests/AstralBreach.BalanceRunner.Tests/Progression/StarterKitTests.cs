@@ -23,7 +23,7 @@ public sealed class StarterKitTests
     public void AStarterCardTheCatalogLacksIsNamedInTheError()
     {
         CardDefId missing = Commander.StartingKit.DeckCardIds[0];
-        var kit = new StarterKit(new CatalogWithout(ShippedContent.Catalog, missing.Value));
+        var kit = new StarterKit(new ModifiedCatalog(ShippedContent.Catalog, missing.Value));
 
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => kit.CardIds(Commander));
 
@@ -33,7 +33,7 @@ public sealed class StarterKitTests
     [Fact]
     public void AStartingRelicTheCatalogLacksIsNamedInTheError()
     {
-        var kit = new StarterKit(new CatalogWithout(ShippedContent.Catalog, Commander.StartingKit.RelicId.Value));
+        var kit = new StarterKit(new ModifiedCatalog(ShippedContent.Catalog, Commander.StartingKit.RelicId.Value));
 
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => kit.RelicIds(Commander));
 

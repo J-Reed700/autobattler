@@ -18,9 +18,6 @@ public static class ShopCardMarkup
         PromotionTiers.Base => 1.0,
         PromotionTiers.Veteran => VeteranPriceMarkup,
         PromotionTiers.Apex => ApexPriceMarkup,
-        _ => throw new ArgumentOutOfRangeException(
-            nameof(startingTier),
-            startingTier,
-            $"Starting tier must be between {PromotionTiers.Base} and {PromotionTiers.Apex}.")
+        _ => throw PromotionTiers.InvalidStartingTier(startingTier, nameof(startingTier))
     };
 }

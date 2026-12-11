@@ -57,6 +57,10 @@ public sealed class CardInstance
         return upgradeLevel < CardUpgradeLevel.Upgraded;
     }
 
+    /// <summary>Whether a card at <paramref name="upgradeLevel"/> has already taken its upgrade.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">A card can't be at <paramref name="upgradeLevel"/>; see <see cref="IsUpgradeLevel"/>.</exception>
+    public static bool IsUpgraded(int upgradeLevel) => !CanBeUpgradedFrom(upgradeLevel);
+
     /// <summary>The Energy the card costs to play at <paramref name="upgradeLevel"/>; see <see cref="CardCost.EnergyAfter"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">A card can't be at <paramref name="upgradeLevel"/>; see <see cref="IsUpgradeLevel"/>.</exception>
     public static int CostAtUpgradeLevel(CardDefinition definition, int upgradeLevel)
@@ -105,13 +109,7 @@ public sealed class CardInstance
 
     private static void RequireStartingTier(CardDefinition definition, int startingTier)
     {
-        if (!PromotionTiers.IsStartingTier(startingTier))
-        {
-            throw new ArgumentOutOfRangeException(
-                nameof(startingTier),
-                startingTier,
-                $"A card's starting tier is {PromotionTiers.Base} to {PromotionTiers.Apex}.");
-        }
+        PromotionTiers.RequireStartingTier(startingTier, nameof(startingTier));
 
         if (PromotionTiers.IsPromoted(startingTier) && !definition.CanAscend)
         {
