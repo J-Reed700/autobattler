@@ -1,4 +1,3 @@
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
@@ -9,7 +8,7 @@ namespace AstralBreach.Application.Snapshots;
 /// </summary>
 public sealed record RunPhaseStateSnapshot(
     BattleRewardSnapshot? PendingReward,
-    AnomalyEventDefinition? ActiveEvent,
+    AnomalyEventSnapshot? ActiveEvent,
     ActTransitionSnapshot? PendingActTransition,
     CosmeticDefId? VictoryCosmeticReward,
     RunStopRoomsSnapshot Stops);

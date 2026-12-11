@@ -1,6 +1,5 @@
 using System.Globalization;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Tests.GoldenMaster;
@@ -56,8 +55,8 @@ internal static class RunStepFormatter
         return "encounter " + snapshot.Map.GetNode(node).EncounterId;
     }
 
-    private static string DescribeEvent(AnomalyEventDefinition anomaly) =>
-        string.Create(CultureInfo.InvariantCulture, $"event {anomaly.Id} choices {anomaly.Choices.Count}");
+    private static string DescribeEvent(AnomalyEventSnapshot anomaly) =>
+        string.Create(CultureInfo.InvariantCulture, $"event {anomaly.Definition.Id} choices {anomaly.Choices.Count}");
 
     private static string DescribeVault(VaultCacheSnapshot vault) => string.Create(
         CultureInfo.InvariantCulture,

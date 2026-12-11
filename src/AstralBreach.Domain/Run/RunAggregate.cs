@@ -69,6 +69,10 @@ public sealed class RunAggregate
         _content,
         _state.Position.ActiveForge ?? throw new InvalidOperationException("The run isn't at a forge camp."));
 
+    /// <summary>The open anomaly shrine's choices with each choice's eligibility for the run as it stands.</summary>
+    /// <exception cref="InvalidOperationException">The run isn't at an anomaly shrine.</exception>
+    public IReadOnlyList<ShrineChoiceAvailability> OpenShrineChoices() => ShrineResolution.ChoicesOf(_state, _content);
+
     /// <summary>Whether the deck is above its minimum size, so a card can still leave it.</summary>
     public bool DeckCanLoseCard => _state.Deck.CanLoseCard;
 
