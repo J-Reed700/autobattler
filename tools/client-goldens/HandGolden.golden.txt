@@ -119,10 +119,10 @@ resource ShaderMaterial#22a10cde9ee8ebbe
   shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
   shader_parameter/foil_strength: Float = Float 0.0000
   shader_parameter/shimmer_speed: Float = never set, shader default 1.1
-resource Image#7424c22860e94b49
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
-resource ImageTexture#4317512428274764
-  image = Image#7424c22860e94b49
+resource Image#511812ca352a9163
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #22ccbb3d4d56767b}
+resource ImageTexture#1ccdd07ec6a24490
+  image = Image#511812ca352a9163
 resource ShaderMaterial#76f0167fc1e5f973
   shader = Shader#034ec07f8c19c6d1
   render_priority = 0
@@ -188,6 +188,10 @@ resource ShaderMaterial#0fa85a54a940cb3b
   shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
   shader_parameter/foil_strength: Float = Float 0.0000
   shader_parameter/shimmer_speed: Float = never set, shader default 1.1
+resource Image#7424c22860e94b49
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
+resource ImageTexture#4317512428274764
+  image = Image#7424c22860e94b49
 resource Image#cf7c17404137a1d2
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #496647a029674820}
 resource ImageTexture#272ab9c75636aa90
@@ -533,7 +537,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "2"
+  text = "0"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hidden
@@ -581,7 +585,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[1]~ Label vi
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#6de7ce31a81cb51f
   theme_override_font_sizes/font_size = 12
-  text = "Stoke the Forge"
+  text = "Stoke the Bellows"
   autowrap_mode = 3
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
   position = (0.0000, 56.0000)
@@ -599,7 +603,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#1ccdd07ec6a24490
   expand_mode = 1
   stretch_mode = 6
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[3]~ Label hidden
@@ -633,12 +637,12 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[5]~ RichText
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 10
-  theme_override_font_sizes/bold_font_size = 10
-  theme_override_font_sizes/bold_italics_font_size = 10
-  theme_override_font_sizes/italics_font_size = 10
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  theme_override_font_sizes/bold_italics_font_size = 11
+  theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[267] #5c7de78763c0ded4
   scroll_active = false
   meta_underlined = false
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -677,7 +681,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 9
-  text = "+✹1"
+  text = "+✹2"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
@@ -1576,13 +1580,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[2]ControlsStandIn MarginContainer visibl
   layout_mode = 2
 node /HandGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
 targeting origin of the selected card: none
--- checkpoint 2 at frame 3: #b7cdaa40865aa47b over 140 blocks
--- checkpoint 3 at frame 4: #046a797cf05a0b65 over 140 blocks
--- checkpoint 4 at frame 6: #ced474441eba7976 over 140 blocks
--- checkpoint 5 at frame 10: #8a247517b0786cb4 over 140 blocks
--- checkpoint 6 at frame 18: #83bd2f1cbb374fdc over 140 blocks
--- checkpoint 7 at frame 34: #5cbb73a494cee521 over 140 blocks
--- checkpoint 8 at frame 66: #eba1dbffde159ea9 over 140 blocks
+-- checkpoint 2 at frame 3: #b72df4600155cb66 over 140 blocks
+-- checkpoint 3 at frame 4: #45685cec1eeb2057 over 140 blocks
+-- checkpoint 4 at frame 6: #03347b1b319b1b31 over 140 blocks
+-- checkpoint 5 at frame 10: #95fdd0be5e5ccef7 over 140 blocks
+-- checkpoint 6 at frame 18: #230ccdc13d5cc38a over 140 blocks
+-- checkpoint 7 at frame 34: #f64914fd5dc3f4d5 over 140 blocks
+-- checkpoint 8 at frame 66: #91e3233f574dde19 over 140 blocks
 == checkpoint 9 at frame 67: the payment battle's opening hand, dealt before the dock's first layout
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (20.0000, 17.0000)
@@ -1669,13 +1673,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 event CardHovered(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0)
--- checkpoint 10 at frame 68: #656d9840b75eebd5 over 140 blocks
--- checkpoint 11 at frame 69: #e69a0a7ca290ee4c over 140 blocks
--- checkpoint 12 at frame 71: #289c0c6d4596ddde over 140 blocks
--- checkpoint 13 at frame 75: #7eb7ee40ccd4f842 over 140 blocks
--- checkpoint 14 at frame 83: #b2a25ea69452711c over 140 blocks
--- checkpoint 15 at frame 99: #355a87a213c96239 over 140 blocks
--- checkpoint 16 at frame 131: #355a87a213c96239 over 140 blocks
+-- checkpoint 10 at frame 68: #c714eaf89407514e over 140 blocks
+-- checkpoint 11 at frame 69: #b759d2c1165fa169 over 140 blocks
+-- checkpoint 12 at frame 71: #f1d210f1d75d6f31 over 140 blocks
+-- checkpoint 13 at frame 75: #1699e7872ef2173c over 140 blocks
+-- checkpoint 14 at frame 83: #f62477fc93e4383d over 140 blocks
+-- checkpoint 15 at frame 99: #fe57e0d61d8eafac over 140 blocks
+-- checkpoint 16 at frame 131: #fe57e0d61d8eafac over 140 blocks
 == checkpoint 17 at frame 132: the payment battle's opening hand: card_arm_starforged_glaive hovered
 resource StyleBoxFlat#afd5a445b7580de6
   content_margin_left = 1.0000
@@ -1849,14 +1853,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~ VBoxContainer visible
   mouse_filter = 2
   theme_override_constants/separation = 0
 targeting origin of the selected card: (386.0000, 615.0135)
--- checkpoint 19 at frame 134: #9dd4a04daf9f9b3f over 140 blocks
--- checkpoint 20 at frame 135: #f35c7f507dc4ab0e over 140 blocks
--- checkpoint 21 at frame 136: #1e2c4d75374f559f over 140 blocks
--- checkpoint 22 at frame 138: #2ac315b39ba63a25 over 140 blocks
--- checkpoint 23 at frame 142: #409553265bd24745 over 140 blocks
--- checkpoint 24 at frame 150: #cdfb4fa221dc99a0 over 140 blocks
--- checkpoint 25 at frame 166: #318c2f96f55267ec over 140 blocks
--- checkpoint 26 at frame 198: #318c2f96f55267ec over 140 blocks
+-- checkpoint 19 at frame 134: #f86fe60f7987c2ed over 140 blocks
+-- checkpoint 20 at frame 135: #3b0e112f163cff10 over 140 blocks
+-- checkpoint 21 at frame 136: #080d516f82644b13 over 140 blocks
+-- checkpoint 22 at frame 138: #f3d6adbbad3fa52d over 140 blocks
+-- checkpoint 23 at frame 142: #498a7e38a6f2df80 over 140 blocks
+-- checkpoint 24 at frame 150: #6064c2273e8c12c0 over 140 blocks
+-- checkpoint 25 at frame 166: #d81961c7010e9f95 over 140 blocks
+-- checkpoint 26 at frame 198: #d81961c7010e9f95 over 140 blocks
 == checkpoint 27 at frame 199: the payment battle's opening hand: card_arm_starforged_glaive clicked, Card#5 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (20.0000, -41.0000)
@@ -1890,14 +1894,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#afd5a445b7580de6
 targeting origin of the selected card: none
--- checkpoint 29 at frame 201: #f845a550f0b85930 over 140 blocks
--- checkpoint 30 at frame 202: #c695e466175424eb over 140 blocks
--- checkpoint 31 at frame 203: #5abd0615adceed90 over 140 blocks
--- checkpoint 32 at frame 205: #81c45c0e00cfd3db over 140 blocks
--- checkpoint 33 at frame 209: #060e25ee819f8c2e over 140 blocks
--- checkpoint 34 at frame 217: #1cc91a257742ada2 over 140 blocks
--- checkpoint 35 at frame 233: #fb3a9d438be6bfa0 over 140 blocks
--- checkpoint 36 at frame 265: #fb3a9d438be6bfa0 over 140 blocks
+-- checkpoint 29 at frame 201: #9895ed33d6e5eb33 over 140 blocks
+-- checkpoint 30 at frame 202: #7ebbc89f1a48036b over 140 blocks
+-- checkpoint 31 at frame 203: #dd9d0c40722ba3a1 over 140 blocks
+-- checkpoint 32 at frame 205: #1083b3deb91b33f3 over 140 blocks
+-- checkpoint 33 at frame 209: #bff4eb375b94d875 over 140 blocks
+-- checkpoint 34 at frame 217: #4c1108c7e481ec47 over 140 blocks
+-- checkpoint 35 at frame 233: #184417a9d051efec over 140 blocks
+-- checkpoint 36 at frame 265: #184417a9d051efec over 140 blocks
 == checkpoint 37 at frame 266: the payment battle's opening hand: card_arm_starforged_glaive clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (20.0000, -31.0000)
@@ -1914,15 +1918,15 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#afd5a445b7580de6
 event CardHovered(null)
-event CardHovered(Card#1 card_stoke_the_forge cost 2 payable upgrade 0)
--- checkpoint 38 at frame 267: #8c3746c4ccef8a81 over 140 blocks
--- checkpoint 39 at frame 268: #d950bcef7e8f7c0b over 140 blocks
--- checkpoint 40 at frame 270: #0a0f56d5aa527780 over 140 blocks
--- checkpoint 41 at frame 274: #b0ca459d64b3b517 over 140 blocks
--- checkpoint 42 at frame 282: #27e3484ae435b86e over 140 blocks
--- checkpoint 43 at frame 298: #5e538bbc2a2d5956 over 140 blocks
--- checkpoint 44 at frame 330: #5e538bbc2a2d5956 over 140 blocks
-== checkpoint 45 at frame 331: the payment battle's opening hand: card_stoke_the_forge hovered
+event CardHovered(Card#1 card_forge_stoke_bellows cost 0 payable upgrade 0)
+-- checkpoint 38 at frame 267: #bff4a8a4caf08006 over 140 blocks
+-- checkpoint 39 at frame 268: #c40825249231402a over 140 blocks
+-- checkpoint 40 at frame 270: #73ecd0b8387ca8eb over 140 blocks
+-- checkpoint 41 at frame 274: #daadf5047b5405f5 over 140 blocks
+-- checkpoint 42 at frame 282: #b59808fbed192af7 over 140 blocks
+-- checkpoint 43 at frame 298: #21ee6756ef35dc45 over 140 blocks
+-- checkpoint 44 at frame 330: #21ee6756ef35dc45 over 140 blocks
+== checkpoint 45 at frame 331: the payment battle's opening hand: card_forge_stoke_bellows hovered
 resource StyleBoxFlat#3dffc1d8878d85af
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -2000,7 +2004,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#1ccdd07ec6a24490
   expand_mode = 1
   stretch_mode = 6
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
@@ -2060,8 +2064,8 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   rotation = 0.0838
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
-event CardClicked(Card#1 card_stoke_the_forge cost 2 payable upgrade 0)
-== checkpoint 46 at frame 332: the payment battle's opening hand: card_stoke_the_forge clicked: pressed
+event CardClicked(Card#1 card_forge_stoke_bellows cost 0 payable upgrade 0)
+== checkpoint 46 at frame 332: the payment battle's opening hand: card_forge_stoke_bellows clicked: pressed
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (164.0000, -33.3333)
   size = (160.0001, 226.0000)
@@ -2086,15 +2090,15 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~ VBoxContainer visible
   mouse_filter = 2
   theme_override_constants/separation = 0
 targeting origin of the selected card: (530.0000, 615.0135)
--- checkpoint 47 at frame 333: #cbed3b6d8480a367 over 140 blocks
--- checkpoint 48 at frame 334: #d882484a85068406 over 140 blocks
--- checkpoint 49 at frame 335: #4a2eb75c365832c4 over 140 blocks
--- checkpoint 50 at frame 337: #ca329a6f8875b738 over 140 blocks
--- checkpoint 51 at frame 341: #0663f234af933020 over 140 blocks
--- checkpoint 52 at frame 349: #f16a0c894b5ce525 over 140 blocks
--- checkpoint 53 at frame 365: #ff3f0983cc3f392d over 140 blocks
--- checkpoint 54 at frame 397: #ff3f0983cc3f392d over 140 blocks
-== checkpoint 55 at frame 398: the payment battle's opening hand: card_stoke_the_forge clicked, Card#1 selected
+-- checkpoint 47 at frame 333: #217842c6ff9e8d2b over 140 blocks
+-- checkpoint 48 at frame 334: #30b0884d3946137f over 140 blocks
+-- checkpoint 49 at frame 335: #079bafcc7ce405f9 over 140 blocks
+-- checkpoint 50 at frame 337: #ed8a6a7451ae0bfd over 140 blocks
+-- checkpoint 51 at frame 341: #59fe3be4e0ddd0e1 over 140 blocks
+-- checkpoint 52 at frame 349: #66d2a51371bb89fc over 140 blocks
+-- checkpoint 53 at frame 365: #a54c3878817903fa over 140 blocks
+-- checkpoint 54 at frame 397: #a54c3878817903fa over 140 blocks
+== checkpoint 55 at frame 398: the payment battle's opening hand: card_forge_stoke_bellows clicked, Card#1 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (164.0000, -41.0000)
   size = (160.0001, 226.0000)
@@ -2110,8 +2114,8 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 targeting origin of the selected card: (530.0000, 605.8300)
-event CardClicked(Card#1 card_stoke_the_forge cost 2 payable upgrade 0)
-== checkpoint 56 at frame 399: the payment battle's opening hand: card_stoke_the_forge clicked again: pressed
+event CardClicked(Card#1 card_forge_stoke_bellows cost 0 payable upgrade 0)
+== checkpoint 56 at frame 399: the payment battle's opening hand: card_forge_stoke_bellows clicked again: pressed
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (164.0000, -38.6667)
   size = (160.0001, 226.0000)
@@ -2127,15 +2131,15 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 targeting origin of the selected card: none
--- checkpoint 57 at frame 400: #d61a445f0b361701 over 140 blocks
--- checkpoint 58 at frame 401: #7a3e765342090a9e over 140 blocks
--- checkpoint 59 at frame 402: #ff4058199ce481cc over 140 blocks
--- checkpoint 60 at frame 404: #c0296eec0ff693e5 over 140 blocks
--- checkpoint 61 at frame 408: #c8ef6fd34ec453e6 over 140 blocks
--- checkpoint 62 at frame 416: #60b10d0b5862caa7 over 140 blocks
--- checkpoint 63 at frame 432: #853a15025bafacc4 over 140 blocks
--- checkpoint 64 at frame 464: #853a15025bafacc4 over 140 blocks
-== checkpoint 65 at frame 465: the payment battle's opening hand: card_stoke_the_forge clicked again, no card selected
+-- checkpoint 57 at frame 400: #624e2df59ad00011 over 140 blocks
+-- checkpoint 58 at frame 401: #f665988c498ff851 over 140 blocks
+-- checkpoint 59 at frame 402: #bc004e5ee5a3840f over 140 blocks
+-- checkpoint 60 at frame 404: #81708f48ba3c0b84 over 140 blocks
+-- checkpoint 61 at frame 408: #220fc6b0c0ed6a72 over 140 blocks
+-- checkpoint 62 at frame 416: #3138bba39dd28100 over 140 blocks
+-- checkpoint 63 at frame 432: #d1cf9cbb26601041 over 140 blocks
+-- checkpoint 64 at frame 464: #d1cf9cbb26601041 over 140 blocks
+== checkpoint 65 at frame 465: the payment battle's opening hand: card_forge_stoke_bellows clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (164.0000, -31.0000)
   size = (160.0001, 226.0000)
@@ -2152,13 +2156,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 event CardHovered(null)
 event CardHovered(Card#6 card_hardlight_pylon cost 1 payable upgrade 0)
--- checkpoint 66 at frame 466: #1419d56d5d68cce9 over 140 blocks
--- checkpoint 67 at frame 467: #d4786b497b06c6d3 over 140 blocks
--- checkpoint 68 at frame 469: #21ee8a035ad48f4e over 140 blocks
--- checkpoint 69 at frame 473: #36f43eb6a1fdf0d4 over 140 blocks
--- checkpoint 70 at frame 481: #46fbcd8fe99edc6b over 140 blocks
--- checkpoint 71 at frame 497: #993df7e550de3b2d over 140 blocks
--- checkpoint 72 at frame 529: #993df7e550de3b2d over 140 blocks
+-- checkpoint 66 at frame 466: #6b2583bd5dbc9f38 over 140 blocks
+-- checkpoint 67 at frame 467: #75eb86f6cafc2fb8 over 140 blocks
+-- checkpoint 68 at frame 469: #93bf8f43b5d3f118 over 140 blocks
+-- checkpoint 69 at frame 473: #ce881ce63c88eafd over 140 blocks
+-- checkpoint 70 at frame 481: #287721d6ea475ea7 over 140 blocks
+-- checkpoint 71 at frame 497: #363d0cd8fb2c0d1f over 140 blocks
+-- checkpoint 72 at frame 529: #363d0cd8fb2c0d1f over 140 blocks
 == checkpoint 73 at frame 530: the payment battle's opening hand: card_hardlight_pylon hovered
 resource StyleBoxFlat#e85c8da27e0d6867
   content_margin_left = 1.0000
@@ -2235,7 +2239,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#1ccdd07ec6a24490
   expand_mode = 1
   stretch_mode = 6
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
@@ -2332,14 +2336,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 targeting origin of the selected card: (674.0000, 615.0135)
--- checkpoint 75 at frame 532: #256ba37c334c1962 over 140 blocks
--- checkpoint 76 at frame 533: #6d51f14452f03d65 over 140 blocks
--- checkpoint 77 at frame 534: #926cf888c5f782e3 over 140 blocks
--- checkpoint 78 at frame 536: #89a500f999a8071d over 140 blocks
--- checkpoint 79 at frame 540: #9bfdf366d0a02d4e over 140 blocks
--- checkpoint 80 at frame 548: #456668c4b3756184 over 140 blocks
--- checkpoint 81 at frame 564: #606c74e1e3b4e4e6 over 140 blocks
--- checkpoint 82 at frame 596: #606c74e1e3b4e4e6 over 140 blocks
+-- checkpoint 75 at frame 532: #394cd88522408cfe over 140 blocks
+-- checkpoint 76 at frame 533: #fc72efcb33e250f2 over 140 blocks
+-- checkpoint 77 at frame 534: #315bcb031daec07a over 140 blocks
+-- checkpoint 78 at frame 536: #d50fa71db4f46760 over 140 blocks
+-- checkpoint 79 at frame 540: #45199c5d029de735 over 140 blocks
+-- checkpoint 80 at frame 548: #a8a40d015aba7f69 over 140 blocks
+-- checkpoint 81 at frame 564: #d28a10b88224f8fb over 140 blocks
+-- checkpoint 82 at frame 596: #d28a10b88224f8fb over 140 blocks
 == checkpoint 83 at frame 597: the payment battle's opening hand: card_hardlight_pylon clicked, Card#6 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
   position = (308.0000, -41.0000)
@@ -2373,14 +2377,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#e85c8da27e0d6867
 targeting origin of the selected card: none
--- checkpoint 85 at frame 599: #00193298abd308e5 over 140 blocks
--- checkpoint 86 at frame 600: #fd0bf6137e0da70e over 140 blocks
--- checkpoint 87 at frame 601: #0b93492785d0c3b2 over 140 blocks
--- checkpoint 88 at frame 603: #df6d5095c8537683 over 140 blocks
--- checkpoint 89 at frame 607: #1949fb9c17f620e2 over 140 blocks
--- checkpoint 90 at frame 615: #58a796343ba34550 over 140 blocks
--- checkpoint 91 at frame 631: #fa83797edbb22386 over 140 blocks
--- checkpoint 92 at frame 663: #fa83797edbb22386 over 140 blocks
+-- checkpoint 85 at frame 599: #3243747f2c72cf8d over 140 blocks
+-- checkpoint 86 at frame 600: #54f46246006d328a over 140 blocks
+-- checkpoint 87 at frame 601: #f3add741dcf923c5 over 140 blocks
+-- checkpoint 88 at frame 603: #29903bd0fdaa3b68 over 140 blocks
+-- checkpoint 89 at frame 607: #3ab575f2e4777fe5 over 140 blocks
+-- checkpoint 90 at frame 615: #f04fcae8f616481e over 140 blocks
+-- checkpoint 91 at frame 631: #92c30b4feb62a716 over 140 blocks
+-- checkpoint 92 at frame 663: #92c30b4feb62a716 over 140 blocks
 == checkpoint 93 at frame 664: the payment battle's opening hand: card_hardlight_pylon clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
   position = (308.0000, -31.0000)
@@ -2398,13 +2402,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#e85c8da27e0d6867
 event CardHovered(null)
 event CardHovered(Card#2 card_hammer_of_dawn cost 1 unpayable upgrade 0)
--- checkpoint 94 at frame 665: #c8ddcee2ea211cd9 over 140 blocks
--- checkpoint 95 at frame 666: #cd20f967f925d502 over 140 blocks
--- checkpoint 96 at frame 668: #ea8b84fa6c34139a over 140 blocks
--- checkpoint 97 at frame 672: #0760491512c7312e over 140 blocks
--- checkpoint 98 at frame 680: #963fa8ad976b1d1f over 140 blocks
--- checkpoint 99 at frame 696: #d95d5684577da990 over 140 blocks
--- checkpoint 100 at frame 728: #d95d5684577da990 over 140 blocks
+-- checkpoint 94 at frame 665: #4123f12b28f119f9 over 140 blocks
+-- checkpoint 95 at frame 666: #d89117174dc15fda over 140 blocks
+-- checkpoint 96 at frame 668: #881fb4f5700da4ac over 140 blocks
+-- checkpoint 97 at frame 672: #d252659b9fc76086 over 140 blocks
+-- checkpoint 98 at frame 680: #a1ca73d02f72d2ec over 140 blocks
+-- checkpoint 99 at frame 696: #6396d8c7313d1bfb over 140 blocks
+-- checkpoint 100 at frame 728: #6396d8c7313d1bfb over 140 blocks
 == checkpoint 101 at frame 729: the payment battle's opening hand: card_hammer_of_dawn hovered
 resource StyleBoxFlat#b5827ed23ce3da92
   content_margin_left = 1.0000
@@ -2570,14 +2574,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: (818.0000, 615.0135)
--- checkpoint 103 at frame 731: #f70a6f95379e8774 over 140 blocks
--- checkpoint 104 at frame 732: #a4b4be49cbcb991d over 140 blocks
--- checkpoint 105 at frame 733: #52e6554d3d626777 over 140 blocks
--- checkpoint 106 at frame 735: #f1ab27986ee0bf31 over 140 blocks
--- checkpoint 107 at frame 739: #b135daa70857c5e2 over 140 blocks
--- checkpoint 108 at frame 747: #3a6c2bee9d0735d1 over 140 blocks
--- checkpoint 109 at frame 763: #30b2735b022d303a over 140 blocks
--- checkpoint 110 at frame 795: #30b2735b022d303a over 140 blocks
+-- checkpoint 103 at frame 731: #b27e15e11d9d25aa over 140 blocks
+-- checkpoint 104 at frame 732: #8d52a12bc1839a9f over 140 blocks
+-- checkpoint 105 at frame 733: #191ba3a1795e5337 over 140 blocks
+-- checkpoint 106 at frame 735: #3123ec8ed2c2db9b over 140 blocks
+-- checkpoint 107 at frame 739: #00d63cebef1c6462 over 140 blocks
+-- checkpoint 108 at frame 747: #02b930e618d17efb over 140 blocks
+-- checkpoint 109 at frame 763: #f020607d8d8c40cd over 140 blocks
+-- checkpoint 110 at frame 795: #f020607d8d8c40cd over 140 blocks
 == checkpoint 111 at frame 796: the payment battle's opening hand: card_hammer_of_dawn clicked, Card#2 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) visible
   position = (452.0000, -41.0000)
@@ -2624,14 +2628,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: none
--- checkpoint 113 at frame 798: #9a56e0726d75365f over 140 blocks
--- checkpoint 114 at frame 799: #4fc5ff43592039db over 140 blocks
--- checkpoint 115 at frame 800: #e8b694d8d30dc650 over 140 blocks
--- checkpoint 116 at frame 802: #d89596cd0c6a96d9 over 140 blocks
--- checkpoint 117 at frame 806: #66b7cde65e09bdf8 over 140 blocks
--- checkpoint 118 at frame 814: #845999261b5e9a06 over 140 blocks
--- checkpoint 119 at frame 830: #dc8f5258d9c86204 over 140 blocks
--- checkpoint 120 at frame 862: #dc8f5258d9c86204 over 140 blocks
+-- checkpoint 113 at frame 798: #350199f1e72abab1 over 140 blocks
+-- checkpoint 114 at frame 799: #d8aad88fdcc7a2dc over 140 blocks
+-- checkpoint 115 at frame 800: #21f23f742e291030 over 140 blocks
+-- checkpoint 116 at frame 802: #405d2e1a1753390f over 140 blocks
+-- checkpoint 117 at frame 806: #6fb88fcc750059f8 over 140 blocks
+-- checkpoint 118 at frame 814: #268a455843939a61 over 140 blocks
+-- checkpoint 119 at frame 830: #882b30da0f26f697 over 140 blocks
+-- checkpoint 120 at frame 862: #882b30da0f26f697 over 140 blocks
 == checkpoint 121 at frame 863: the payment battle's opening hand: card_hammer_of_dawn clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) visible
   position = (452.0000, -31.0000)
@@ -2650,13 +2654,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#b5827ed23ce3da92
 event CardHovered(null)
 event CardHovered(Card#4 card_astral_nova cost 0X payable upgrade 0)
--- checkpoint 122 at frame 864: #4ffc098bd20ef510 over 140 blocks
--- checkpoint 123 at frame 865: #2fbc3439e822522e over 140 blocks
--- checkpoint 124 at frame 867: #4199ce6707e46f80 over 140 blocks
--- checkpoint 125 at frame 871: #378f83a63a1ba3e7 over 140 blocks
--- checkpoint 126 at frame 879: #e16e7518bf2f5bf1 over 140 blocks
--- checkpoint 127 at frame 895: #baf5f8dc263cc17f over 140 blocks
--- checkpoint 128 at frame 927: #baf5f8dc263cc17f over 140 blocks
+-- checkpoint 122 at frame 864: #6f6aaa46a752580e over 140 blocks
+-- checkpoint 123 at frame 865: #e7a5d22889418322 over 140 blocks
+-- checkpoint 124 at frame 867: #3a56fccea655b76c over 140 blocks
+-- checkpoint 125 at frame 871: #c90c5f28822f9550 over 140 blocks
+-- checkpoint 126 at frame 879: #ad781b1eabd487a3 over 140 blocks
+-- checkpoint 127 at frame 895: #169343356ca8f0cd over 140 blocks
+-- checkpoint 128 at frame 927: #169343356ca8f0cd over 140 blocks
 == checkpoint 129 at frame 928: the payment battle's opening hand: card_astral_nova hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (14.4828, 17.0000)
@@ -2779,14 +2783,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 targeting origin of the selected card: (962.0000, 615.0135)
--- checkpoint 131 at frame 930: #3d498038b6b030da over 140 blocks
--- checkpoint 132 at frame 931: #2473ad9da02f054c over 140 blocks
--- checkpoint 133 at frame 932: #100abcaad22b6529 over 140 blocks
--- checkpoint 134 at frame 934: #8da8a5b62ea419e1 over 140 blocks
--- checkpoint 135 at frame 938: #9806c35987f1d1d8 over 140 blocks
--- checkpoint 136 at frame 946: #6a3fd4df5efdf99c over 140 blocks
--- checkpoint 137 at frame 962: #1e79cb02554ec545 over 140 blocks
--- checkpoint 138 at frame 994: #1e79cb02554ec545 over 140 blocks
+-- checkpoint 131 at frame 930: #e6e8024c64990a03 over 140 blocks
+-- checkpoint 132 at frame 931: #04c68d1cce340546 over 140 blocks
+-- checkpoint 133 at frame 932: #6f5e076391d259cb over 140 blocks
+-- checkpoint 134 at frame 934: #727d3311ea9e193b over 140 blocks
+-- checkpoint 135 at frame 938: #f162faf3aa7679d0 over 140 blocks
+-- checkpoint 136 at frame 946: #fc80df87ef5d9c9d over 140 blocks
+-- checkpoint 137 at frame 962: #d5c513b065d8aec1 over 140 blocks
+-- checkpoint 138 at frame 994: #d5c513b065d8aec1 over 140 blocks
 == checkpoint 139 at frame 995: the payment battle's opening hand: card_astral_nova clicked, Card#4 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) visible
   position = (596.0000, -41.0000)
@@ -2820,14 +2824,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 targeting origin of the selected card: none
--- checkpoint 141 at frame 997: #a43497488b96ff50 over 140 blocks
--- checkpoint 142 at frame 998: #412c3ac7fa907045 over 140 blocks
--- checkpoint 143 at frame 999: #13d3e221353bb0e5 over 140 blocks
--- checkpoint 144 at frame 1001: #9a2f70afaa98d64c over 140 blocks
--- checkpoint 145 at frame 1005: #72164e218a79963e over 140 blocks
--- checkpoint 146 at frame 1013: #ecb8479c752adb7f over 140 blocks
--- checkpoint 147 at frame 1029: #b0224a0e84575eed over 140 blocks
--- checkpoint 148 at frame 1061: #b0224a0e84575eed over 140 blocks
+-- checkpoint 141 at frame 997: #aa9455300c80dc52 over 140 blocks
+-- checkpoint 142 at frame 998: #ff8003c514939dab over 140 blocks
+-- checkpoint 143 at frame 999: #6a8fc54a52c98b14 over 140 blocks
+-- checkpoint 144 at frame 1001: #c3451c2686340985 over 140 blocks
+-- checkpoint 145 at frame 1005: #6ef6e33744f4e682 over 140 blocks
+-- checkpoint 146 at frame 1013: #2ea6f30722045762 over 140 blocks
+-- checkpoint 147 at frame 1029: #fbd5af93f83818d1 over 140 blocks
+-- checkpoint 148 at frame 1061: #fbd5af93f83818d1 over 140 blocks
 == checkpoint 149 at frame 1062: the payment battle's opening hand: card_astral_nova clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) visible
   position = (596.0000, -31.0000)
@@ -2845,13 +2849,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 event CardHovered(null)
 event CardHovered(Card#3 card_aegis_bulwark cost 2 payable upgrade 1)
--- checkpoint 150 at frame 1063: #6080da3e49bed3ae over 140 blocks
--- checkpoint 151 at frame 1064: #17fc76ab7db135c6 over 140 blocks
--- checkpoint 152 at frame 1066: #4658fd64a23a294d over 140 blocks
--- checkpoint 153 at frame 1070: #eedc947846c253f0 over 140 blocks
--- checkpoint 154 at frame 1078: #5ab7f2b3baef16a9 over 140 blocks
--- checkpoint 155 at frame 1094: #a22631dd97c005c9 over 140 blocks
--- checkpoint 156 at frame 1126: #a22631dd97c005c9 over 140 blocks
+-- checkpoint 150 at frame 1063: #d3cc119afd830a26 over 140 blocks
+-- checkpoint 151 at frame 1064: #ce062f77d9a05943 over 140 blocks
+-- checkpoint 152 at frame 1066: #810eb4fc9daca028 over 140 blocks
+-- checkpoint 153 at frame 1070: #98200b672bc678fe over 140 blocks
+-- checkpoint 154 at frame 1078: #b3a094c2b06d9b3c over 140 blocks
+-- checkpoint 155 at frame 1094: #1d519ae096a4d325 over 140 blocks
+-- checkpoint 156 at frame 1126: #1d519ae096a4d325 over 140 blocks
 == checkpoint 157 at frame 1127: the payment battle's opening hand: card_aegis_bulwark hovered
 resource StyleBoxFlat#82d3b8f49beb49c6
   content_margin_left = 1.0000
@@ -3016,14 +3020,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 targeting origin of the selected card: (1106.0000, 615.0135)
--- checkpoint 159 at frame 1129: #cfce0681757a184c over 140 blocks
--- checkpoint 160 at frame 1130: #6881645d6ccdcae0 over 140 blocks
--- checkpoint 161 at frame 1131: #76f1c67d7d1aee92 over 140 blocks
--- checkpoint 162 at frame 1133: #f8a8ecd83887285c over 140 blocks
--- checkpoint 163 at frame 1137: #0a63b8d1ff3df74a over 140 blocks
--- checkpoint 164 at frame 1145: #99ce5ac134f8bb20 over 140 blocks
--- checkpoint 165 at frame 1161: #4b2fc1369e2993b1 over 140 blocks
--- checkpoint 166 at frame 1193: #4b2fc1369e2993b1 over 140 blocks
+-- checkpoint 159 at frame 1129: #34ee28b23d9e8b8f over 140 blocks
+-- checkpoint 160 at frame 1130: #c1807a9a1620b25e over 140 blocks
+-- checkpoint 161 at frame 1131: #78b8796727102653 over 140 blocks
+-- checkpoint 162 at frame 1133: #0e0df1053b778867 over 140 blocks
+-- checkpoint 163 at frame 1137: #6e18d997a30d343b over 140 blocks
+-- checkpoint 164 at frame 1145: #e33cbcde3fc6301d over 140 blocks
+-- checkpoint 165 at frame 1161: #9b63b71a7f9656bd over 140 blocks
+-- checkpoint 166 at frame 1193: #9b63b71a7f9656bd over 140 blocks
 == checkpoint 167 at frame 1194: the payment battle's opening hand: card_aegis_bulwark clicked, Card#3 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) visible
   position = (740.0000, -41.0000)
@@ -3057,14 +3061,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#82d3b8f49beb49c6
 targeting origin of the selected card: none
--- checkpoint 169 at frame 1196: #0258e6c4c4783672 over 140 blocks
--- checkpoint 170 at frame 1197: #069ebab9d16211ca over 140 blocks
--- checkpoint 171 at frame 1198: #637deba1a9fc0d2f over 140 blocks
--- checkpoint 172 at frame 1200: #7160e6c325b2ec07 over 140 blocks
--- checkpoint 173 at frame 1204: #06bab598e3815943 over 140 blocks
--- checkpoint 174 at frame 1212: #d3e7fa8d7decbc4d over 140 blocks
--- checkpoint 175 at frame 1228: #c2c489eef5a1c9e1 over 140 blocks
--- checkpoint 176 at frame 1260: #c2c489eef5a1c9e1 over 140 blocks
+-- checkpoint 169 at frame 1196: #3d502f96c70e3d53 over 140 blocks
+-- checkpoint 170 at frame 1197: #fe180c38ccb3385b over 140 blocks
+-- checkpoint 171 at frame 1198: #a0dbcdaeb334e18f over 140 blocks
+-- checkpoint 172 at frame 1200: #0cbe6b0d3d714d80 over 140 blocks
+-- checkpoint 173 at frame 1204: #6e797ef2cf3850e4 over 140 blocks
+-- checkpoint 174 at frame 1212: #ccb4d0c6259a852f over 140 blocks
+-- checkpoint 175 at frame 1228: #5d0639aa920edaa7 over 140 blocks
+-- checkpoint 176 at frame 1260: #5d0639aa920edaa7 over 140 blocks
 == checkpoint 177 at frame 1261: the payment battle's opening hand: card_aegis_bulwark clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) visible
   position = (740.0000, -31.0000)
@@ -3082,13 +3086,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#82d3b8f49beb49c6
 event CardHovered(null)
 event unhandled input: motion to (746.0000, 597.0000)
--- checkpoint 178 at frame 1262: #c7370ff845707837 over 140 blocks
--- checkpoint 179 at frame 1263: #73552f4275f165a0 over 140 blocks
--- checkpoint 180 at frame 1265: #aeb469c3785a915d over 140 blocks
--- checkpoint 181 at frame 1269: #3a56d6fb74fd15c9 over 140 blocks
--- checkpoint 182 at frame 1277: #1f83d665c6b2ea34 over 140 blocks
--- checkpoint 183 at frame 1293: #37a86e136f6d7647 over 140 blocks
--- checkpoint 184 at frame 1325: #37a86e136f6d7647 over 140 blocks
+-- checkpoint 178 at frame 1262: #0d3419de674493fb over 140 blocks
+-- checkpoint 179 at frame 1263: #4bb58696ca3669d6 over 140 blocks
+-- checkpoint 180 at frame 1265: #47c9477ebb9814b5 over 140 blocks
+-- checkpoint 181 at frame 1269: #20d0cfdc4f78908f over 140 blocks
+-- checkpoint 182 at frame 1277: #750b124572cfad0e over 140 blocks
+-- checkpoint 183 at frame 1293: #19384362d21d75a5 over 140 blocks
+-- checkpoint 184 at frame 1325: #19384362d21d75a5 over 140 blocks
 == checkpoint 185 at frame 1326: the payment battle's opening hand: the pointer left the hand
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (20.0000, 17.0000)
@@ -3185,15 +3189,15 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   texture = ImageTexture#19656d30153d040d
   expand_mode = 1
   stretch_mode = 6
-event CardHovered(Card#1 card_stoke_the_forge cost 2 payable upgrade 0)
--- checkpoint 186 at frame 1327: #a3be4d79fd525202 over 140 blocks
--- checkpoint 187 at frame 1328: #c38dbe0ce833898c over 140 blocks
--- checkpoint 188 at frame 1330: #141e2ef51505614a over 140 blocks
--- checkpoint 189 at frame 1334: #7305d46f9d4a73d2 over 140 blocks
--- checkpoint 190 at frame 1342: #f1ecd3cced61aeaa over 140 blocks
--- checkpoint 191 at frame 1358: #44f15ed55d405d2b over 140 blocks
--- checkpoint 192 at frame 1390: #44f15ed55d405d2b over 140 blocks
-== checkpoint 193 at frame 1391: the forge card hovered
+event CardHovered(Card#1 card_forge_stoke_bellows cost 0 payable upgrade 0)
+-- checkpoint 186 at frame 1327: #1bc2c76a1b29888e over 140 blocks
+-- checkpoint 187 at frame 1328: #58eaa2e0cb356665 over 140 blocks
+-- checkpoint 188 at frame 1330: #fb143cbacffa3b99 over 140 blocks
+-- checkpoint 189 at frame 1334: #c3f3cd9dfaafbaf7 over 140 blocks
+-- checkpoint 190 at frame 1342: #102c593fc76f2e6a over 140 blocks
+-- checkpoint 191 at frame 1358: #31ebf6cb33c267ae over 140 blocks
+-- checkpoint 192 at frame 1390: #31ebf6cb33c267ae over 140 blocks
+== checkpoint 193 at frame 1391: the bellows card hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (2.2222, 17.0000)
   size = (160.0000, 226.0000)
@@ -3238,7 +3242,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#1ccdd07ec6a24490
   expand_mode = 1
   stretch_mode = 6
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
@@ -3299,14 +3303,32 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 event CardHovered(null)
--- checkpoint 194 at frame 1392: #9483e72979660f0a over 118 blocks
--- checkpoint 195 at frame 1393: #e01e7c74617e2a9d over 118 blocks
--- checkpoint 196 at frame 1395: #2fab6cdee22923de over 118 blocks
--- checkpoint 197 at frame 1399: #c4752470035db820 over 118 blocks
--- checkpoint 198 at frame 1407: #9b51babb26817960 over 118 blocks
--- checkpoint 199 at frame 1423: #41b2f3de0ea8f582 over 118 blocks
--- checkpoint 200 at frame 1455: #41b2f3de0ea8f582 over 118 blocks
-== checkpoint 201 at frame 1456: the forge card played under the pointer, its Star paying the hammer's
+-- checkpoint 194 at frame 1392: #afef1314567d0664 over 118 blocks
+-- checkpoint 195 at frame 1393: #5ae02fe4172f1926 over 118 blocks
+-- checkpoint 196 at frame 1395: #37229ab0d08e9aab over 118 blocks
+-- checkpoint 197 at frame 1399: #0496ff55b30bd353 over 118 blocks
+-- checkpoint 198 at frame 1407: #9b6c81b2c3a1a82d over 118 blocks
+-- checkpoint 199 at frame 1423: #f00b579b4a06f3f3 over 118 blocks
+-- checkpoint 200 at frame 1455: #f00b579b4a06f3f3 over 118 blocks
+== checkpoint 201 at frame 1456: the bellows card played under the pointer, its Ember paying the hammer's
+resource StyleBoxFlat#179d8cd7440be9c8
+  content_margin_left = 4.0000
+  content_margin_top = 0.0000
+  content_margin_right = 4.0000
+  content_margin_bottom = 0.0000
+  bg_color = rgba(0.1800, 0.1300, 0.0400, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_offset = (0.0000, 3.0000)
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (76.0000, 17.0000)
   size = (160.0000, 226.0000)
@@ -3493,7 +3515,6 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   position = (380.0000, 5.0000)
   size = (160.0002, 226.0000)
   minimum_size = (160.0000, 226.0000)
-  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
   z_index = 2
   custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
@@ -3502,7 +3523,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   offset_right = 540.0002
   offset_bottom = 231.0000
   pivot_offset = (80.0000, 113.0000)
-  theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
+  theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0003, 224.0000)
@@ -3521,7 +3542,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[0]~ ColorRect visible
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
+  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (158.0000, 222.0000)
@@ -3556,13 +3577,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Pan
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (20.0000, 16.0000)
   minimum_size = (15.0000, 16.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
   text = "✹2"
@@ -3601,7 +3622,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#0fa85a54a940cb3b
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3616,7 +3637,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[5]~ RichText
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_colors/default_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
@@ -3635,10 +3656,10 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~ Lab
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "NEED ✹"
+  text = "TARGET ENEMY"
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
@@ -3978,14 +3999,14 @@ gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~/[1]~/[0]~/[6]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
-event CardHovered(Card#2 card_hammer_of_dawn cost 1 unpayable upgrade 0)
--- checkpoint 202 at frame 1457: #a3f83d58f03f1928 over 118 blocks
--- checkpoint 203 at frame 1458: #a909122f1fbdf398 over 118 blocks
--- checkpoint 204 at frame 1460: #0400d0305d8b5a5f over 118 blocks
--- checkpoint 205 at frame 1464: #44b19ce2e528e9f6 over 118 blocks
--- checkpoint 206 at frame 1472: #acf72efd788036a2 over 118 blocks
--- checkpoint 207 at frame 1488: #21342f0ac2dd6a5f over 118 blocks
--- checkpoint 208 at frame 1520: #21342f0ac2dd6a5f over 118 blocks
+event CardHovered(Card#2 card_hammer_of_dawn cost 1 payable upgrade 0)
+-- checkpoint 202 at frame 1457: #e6ea79c0327297c9 over 118 blocks
+-- checkpoint 203 at frame 1458: #bb82cd8717bedd89 over 118 blocks
+-- checkpoint 204 at frame 1460: #d857e931ac857d87 over 118 blocks
+-- checkpoint 205 at frame 1464: #325145575d7f37ec over 118 blocks
+-- checkpoint 206 at frame 1472: #828f5fb2286ce5c5 over 118 blocks
+-- checkpoint 207 at frame 1488: #3dad276ff6913038 over 118 blocks
+-- checkpoint 208 at frame 1520: #3dad276ff6913038 over 118 blocks
 == checkpoint 209 at frame 1521: the hammer hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (65.7872, 17.0000)
@@ -4018,7 +4039,6 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   position = (380.0000, -31.0000)
   size = (160.0002, 226.0000)
   minimum_size = (160.0000, 226.0000)
-  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
   z_index = 50
   custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
@@ -4028,7 +4048,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   offset_bottom = 195.0000
   scale = (1.0600, 1.0600)
   pivot_offset = (80.0000, 113.0000)
-  theme_override_styles/panel = StyleBoxFlat#b5827ed23ce3da92
+  theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0002, 224.0000)
@@ -4038,6 +4058,17 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~ VBoxContainer visible
   size_flags_vertical = 3
   mouse_filter = 2
   theme_override_constants/separation = 0
+node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
+  material = ShaderMaterial#5bf52164bf48a50e
+  custom_minimum_size = (0.0000, 52.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#4317512428274764
+  expand_mode = 1
+  stretch_mode = 6
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) visible
   position = (549.7778, 8.0000)
   size = (160.0000, 226.0000)
@@ -4066,7 +4097,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) 
   rotation = 0.0838
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
-event CardClicked(Card#2 card_hammer_of_dawn cost 1 unpayable upgrade 0)
+event CardClicked(Card#2 card_hammer_of_dawn cost 1 payable upgrade 0)
 == checkpoint 210 at frame 1522: the hammer clicked: pressed
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
@@ -4081,7 +4112,6 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   position = (380.0000, -33.3333)
   size = (160.0002, 226.0000)
   minimum_size = (160.0000, 226.0000)
-  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
   z_index = 60
   custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
@@ -4092,34 +4122,22 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   scale = (1.0766, 1.0766)
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
-node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
-  position = (0.0000, 0.0000)
-  size = (142.0000, 52.0000)
-  minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#d164db5221b4ad4b
-  custom_minimum_size = (0.0000, 52.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#4317512428274764
-  expand_mode = 1
-  stretch_mode = 6
 targeting origin of the selected card: (746.0000, 615.0135)
--- checkpoint 211 at frame 1523: #b8c5e5d5af345d42 over 118 blocks
+-- checkpoint 211 at frame 1523: #6277a5e3cc05c544 over 118 blocks
 event CardHovered(null)
 event unhandled input: motion to (746.0000, 597.0000)
--- checkpoint 212 at frame 1524: #0c77a9bb1711139e over 118 blocks
--- checkpoint 213 at frame 1525: #d24fd370d7cdc63c over 118 blocks
--- checkpoint 214 at frame 1527: #99299106057f3526 over 118 blocks
--- checkpoint 215 at frame 1531: #31bb3817c77c645d over 118 blocks
--- checkpoint 216 at frame 1539: #89e48b1b7ec4f81c over 118 blocks
--- checkpoint 217 at frame 1555: #08406829e5f631b2 over 118 blocks
--- checkpoint 218 at frame 1587: #08406829e5f631b2 over 118 blocks
+-- checkpoint 212 at frame 1524: #005d667de45e6f33 over 118 blocks
+-- checkpoint 213 at frame 1525: #10dde4bc0433ea1f over 118 blocks
+-- checkpoint 214 at frame 1527: #1ad652de7e392fa9 over 118 blocks
+-- checkpoint 215 at frame 1531: #c2eb9fcb3c165837 over 118 blocks
+-- checkpoint 216 at frame 1539: #51c29aa9133e7a37 over 118 blocks
+-- checkpoint 217 at frame 1555: #1753bfda1e4ec267 over 118 blocks
+-- checkpoint 218 at frame 1587: #1753bfda1e4ec267 over 118 blocks
 == checkpoint 219 at frame 1588: the hammer selected, the pointer gone
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
   position = (380.0000, -41.0000)
   size = (160.0002, 226.0000)
   minimum_size = (160.0000, 226.0000)
-  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
   z_index = 60
   custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
@@ -4131,13 +4149,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 targeting origin of the selected card: (746.0000, 605.8300)
--- checkpoint 220 at frame 1589: #5daeeb7d71794978 over 96 blocks
--- checkpoint 221 at frame 1590: #bc2bd9b263ce776d over 96 blocks
--- checkpoint 222 at frame 1592: #31f6452cbf57d0c1 over 96 blocks
--- checkpoint 223 at frame 1596: #8646230d11fa4ea3 over 96 blocks
--- checkpoint 224 at frame 1604: #255ff4b19768c3cf over 96 blocks
--- checkpoint 225 at frame 1620: #dfdd81a19771e5dc over 96 blocks
--- checkpoint 226 at frame 1652: #dfdd81a19771e5dc over 96 blocks
+-- checkpoint 220 at frame 1589: #85a40f943c8d5739 over 96 blocks
+-- checkpoint 221 at frame 1590: #89fc45e2d3144575 over 96 blocks
+-- checkpoint 222 at frame 1592: #47a0f52dcd0eae44 over 96 blocks
+-- checkpoint 223 at frame 1596: #a16fb107500b7a19 over 96 blocks
+-- checkpoint 224 at frame 1604: #d9699240c158f468 over 96 blocks
+-- checkpoint 225 at frame 1620: #bf48795df305516c over 96 blocks
+-- checkpoint 226 at frame 1652: #bf48795df305516c over 96 blocks
 == checkpoint 227 at frame 1653: the bulwark played while the hammer is selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (141.7872, 17.0000)
@@ -4170,7 +4188,6 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   position = (456.0000, -41.0000)
   size = (160.0002, 226.0000)
   minimum_size = (160.0000, 226.0000)
-  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
   z_index = 60
   custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
@@ -4218,13 +4235,13 @@ gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~/[0]~/[1]~/[0]~/[6]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 228 at frame 1654: #4ac2e397a446e601 over 74 blocks
--- checkpoint 229 at frame 1655: #884480305447f0c4 over 74 blocks
--- checkpoint 230 at frame 1657: #62c78028967cd46c over 74 blocks
--- checkpoint 231 at frame 1661: #5c988a2551b64a45 over 74 blocks
--- checkpoint 232 at frame 1669: #4189033f4d1fbfb2 over 74 blocks
--- checkpoint 233 at frame 1685: #abff94f0688ee252 over 74 blocks
--- checkpoint 234 at frame 1717: #abff94f0688ee252 over 74 blocks
+-- checkpoint 228 at frame 1654: #59a1faa36496c86d over 74 blocks
+-- checkpoint 229 at frame 1655: #e70524888a4d2361 over 74 blocks
+-- checkpoint 230 at frame 1657: #5a500b382845e995 over 74 blocks
+-- checkpoint 231 at frame 1661: #b72dc5eb7db7fec1 over 74 blocks
+-- checkpoint 232 at frame 1669: #51d41db89389b157 over 74 blocks
+-- checkpoint 233 at frame 1685: #a6c5b8ee826bfac6 over 74 blocks
+-- checkpoint 234 at frame 1717: #a6c5b8ee826bfac6 over 74 blocks
 == checkpoint 235 at frame 1718: the nova played, spending every Energy point
 resource StyleBoxFlat#cc3e0b03fa33efeb
   content_margin_left = 3.0000
@@ -4470,6 +4487,16 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   scale = (1.0900, 1.0900)
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
+node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (158.0000, 2.0000)
+  minimum_size = (0.0000, 2.0000)
+  custom_minimum_size = (0.0000, 2.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  mouse_filter = 2
+  color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (28.0000, 28.0000)
@@ -4490,6 +4517,38 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]
   text = "1"
   horizontal_alignment = 1
   vertical_alignment = 1
+node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
+  material = ShaderMaterial#d164db5221b4ad4b
+  custom_minimum_size = (0.0000, 52.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#4317512428274764
+  expand_mode = 1
+  stretch_mode = 6
+node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
+  minimum_size = (1.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  mouse_filter = 2
+  theme_override_colors/default_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
+  bbcode_enabled = true
+  text = text[306] #466c3c4c571bea0e
+  scroll_active = false
+  meta_underlined = false
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (142.0000, 13.0000)
@@ -4527,13 +4586,13 @@ gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event CardHovered(Card#5 card_arm_starforged_glaive cost 1 unpayable upgrade 0)
--- checkpoint 236 at frame 1719: #ed52ac4eb1e047cf over 74 blocks
--- checkpoint 237 at frame 1720: #6ff87e20a78dfdf1 over 74 blocks
--- checkpoint 238 at frame 1722: #3b6c739aa1d7fc04 over 74 blocks
--- checkpoint 239 at frame 1726: #1783b23612533ff5 over 74 blocks
--- checkpoint 240 at frame 1734: #98f5a6583b58f614 over 74 blocks
--- checkpoint 241 at frame 1750: #ad3313b0ae56c683 over 74 blocks
--- checkpoint 242 at frame 1782: #ad3313b0ae56c683 over 74 blocks
+-- checkpoint 236 at frame 1719: #6991e28a262cdd99 over 74 blocks
+-- checkpoint 237 at frame 1720: #41b90c0e8695d9be over 74 blocks
+-- checkpoint 238 at frame 1722: #ac8f2b12c7918f5b over 74 blocks
+-- checkpoint 239 at frame 1726: #28be91eda5141d53 over 74 blocks
+-- checkpoint 240 at frame 1734: #489ce137a94110d7 over 74 blocks
+-- checkpoint 241 at frame 1750: #be37a61a351fdb45 over 74 blocks
+-- checkpoint 242 at frame 1782: #be37a61a351fdb45 over 74 blocks
 == checkpoint 243 at frame 1783: the payment battle's hand, out of Energy: card_arm_starforged_glaive hovered
 resource StyleBoxFlat#c938fd997cae8070
   content_margin_left = 1.0000
@@ -4667,14 +4726,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: (594.0000, 615.0135)
--- checkpoint 245 at frame 1785: #d159580fa1764cc8 over 74 blocks
--- checkpoint 246 at frame 1786: #1dc2615b2899b5be over 74 blocks
--- checkpoint 247 at frame 1787: #f9e1b3c7b7846b3b over 74 blocks
--- checkpoint 248 at frame 1789: #4a43fff4c2c4e090 over 74 blocks
--- checkpoint 249 at frame 1793: #56223b6365dff0ba over 74 blocks
--- checkpoint 250 at frame 1801: #7b5cf60a62575251 over 74 blocks
--- checkpoint 251 at frame 1817: #e12a5115d1429aa6 over 74 blocks
--- checkpoint 252 at frame 1849: #e12a5115d1429aa6 over 74 blocks
+-- checkpoint 245 at frame 1785: #04cb229465ca51d7 over 74 blocks
+-- checkpoint 246 at frame 1786: #97450b18460164ef over 74 blocks
+-- checkpoint 247 at frame 1787: #c6bd43f09d61fe8b over 74 blocks
+-- checkpoint 248 at frame 1789: #59cc02007aeb71b5 over 74 blocks
+-- checkpoint 249 at frame 1793: #7be57dc9eb459ffb over 74 blocks
+-- checkpoint 250 at frame 1801: #e6be6acd475b3293 over 74 blocks
+-- checkpoint 251 at frame 1817: #926d0d40001a99ff over 74 blocks
+-- checkpoint 252 at frame 1849: #926d0d40001a99ff over 74 blocks
 == checkpoint 253 at frame 1850: the payment battle's hand, out of Energy: card_arm_starforged_glaive clicked, Card#5 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (228.0000, -41.0000)
@@ -4736,14 +4795,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: none
--- checkpoint 255 at frame 1852: #3e198c1973bd5b3f over 74 blocks
--- checkpoint 256 at frame 1853: #dcc38c55afea2ef7 over 74 blocks
--- checkpoint 257 at frame 1854: #41976aab0ac6ad77 over 74 blocks
--- checkpoint 258 at frame 1856: #92bb44f3e1373a7d over 74 blocks
--- checkpoint 259 at frame 1860: #f7021eeda98743c6 over 74 blocks
--- checkpoint 260 at frame 1868: #324f3f8d58e9299c over 74 blocks
--- checkpoint 261 at frame 1884: #4b1e78558c69b502 over 74 blocks
--- checkpoint 262 at frame 1916: #4b1e78558c69b502 over 74 blocks
+-- checkpoint 255 at frame 1852: #1086aaa334aebf21 over 74 blocks
+-- checkpoint 256 at frame 1853: #cfa413e2af934890 over 74 blocks
+-- checkpoint 257 at frame 1854: #6fb6775d8f6e0b1b over 74 blocks
+-- checkpoint 258 at frame 1856: #aae79e789d10471c over 74 blocks
+-- checkpoint 259 at frame 1860: #9682a2fe009cfbf9 over 74 blocks
+-- checkpoint 260 at frame 1868: #4caf34c9f6e5f28d over 74 blocks
+-- checkpoint 261 at frame 1884: #5c3f88f5e870f8e2 over 74 blocks
+-- checkpoint 262 at frame 1916: #5c3f88f5e870f8e2 over 74 blocks
 == checkpoint 263 at frame 1917: the payment battle's hand, out of Energy: card_arm_starforged_glaive clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (228.0000, -31.0000)
@@ -4762,13 +4821,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#c938fd997cae8070
 event CardHovered(null)
 event CardHovered(Card#6 card_hardlight_pylon cost 1 unpayable upgrade 0)
--- checkpoint 264 at frame 1918: #678f29574fa0eef8 over 74 blocks
--- checkpoint 265 at frame 1919: #85189f84e5ad07d9 over 74 blocks
--- checkpoint 266 at frame 1921: #45c7cd21be872fb5 over 74 blocks
--- checkpoint 267 at frame 1925: #8e6aa1405a872394 over 74 blocks
--- checkpoint 268 at frame 1933: #66da510e68d5d211 over 74 blocks
--- checkpoint 269 at frame 1949: #edb01bbbae503969 over 74 blocks
--- checkpoint 270 at frame 1981: #edb01bbbae503969 over 74 blocks
+-- checkpoint 264 at frame 1918: #a399eba44708bbda over 74 blocks
+-- checkpoint 265 at frame 1919: #6d91ec9310f659d0 over 74 blocks
+-- checkpoint 266 at frame 1921: #7133925eebe06b6f over 74 blocks
+-- checkpoint 267 at frame 1925: #171ef461d6c275bc over 74 blocks
+-- checkpoint 268 at frame 1933: #5a97124d1203f2e8 over 74 blocks
+-- checkpoint 269 at frame 1949: #e32d97b1c8e65f54 over 74 blocks
+-- checkpoint 270 at frame 1981: #e32d97b1c8e65f54 over 74 blocks
 == checkpoint 271 at frame 1982: the payment battle's hand, out of Energy: card_hardlight_pylon hovered
 resource StyleBoxFlat#96c056cb367267e6
   content_margin_left = 1.0000
@@ -4892,14 +4951,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: (746.0000, 615.0135)
--- checkpoint 273 at frame 1984: #e2130daefab7a719 over 74 blocks
--- checkpoint 274 at frame 1985: #c26c4d13a784f7b8 over 74 blocks
--- checkpoint 275 at frame 1986: #ac5e312212997d19 over 74 blocks
--- checkpoint 276 at frame 1988: #0421f452391eba0c over 74 blocks
--- checkpoint 277 at frame 1992: #cf593774fda73881 over 74 blocks
--- checkpoint 278 at frame 2000: #d85ee307ba3efb69 over 74 blocks
--- checkpoint 279 at frame 2016: #9a94a4f6488715a5 over 74 blocks
--- checkpoint 280 at frame 2048: #9a94a4f6488715a5 over 74 blocks
+-- checkpoint 273 at frame 1984: #20ee3997c7ddb578 over 74 blocks
+-- checkpoint 274 at frame 1985: #07e48d5162da29ea over 74 blocks
+-- checkpoint 275 at frame 1986: #dbab17ff7d8fa7f5 over 74 blocks
+-- checkpoint 276 at frame 1988: #e7994a4ca420f745 over 74 blocks
+-- checkpoint 277 at frame 1992: #1cdd96b018987047 over 74 blocks
+-- checkpoint 278 at frame 2000: #29bb14c0ed31f2e0 over 74 blocks
+-- checkpoint 279 at frame 2016: #4dd810614ad1d549 over 74 blocks
+-- checkpoint 280 at frame 2048: #4dd810614ad1d549 over 74 blocks
 == checkpoint 281 at frame 2049: the payment battle's hand, out of Energy: card_hardlight_pylon clicked, Card#6 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (380.0000, -41.0000)
@@ -4946,14 +5005,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: none
--- checkpoint 283 at frame 2051: #f0fca19a061164c5 over 74 blocks
--- checkpoint 284 at frame 2052: #a20c69d331f9cb45 over 74 blocks
--- checkpoint 285 at frame 2053: #47e2db0d6e91467a over 74 blocks
--- checkpoint 286 at frame 2055: #53a865f08b664504 over 74 blocks
--- checkpoint 287 at frame 2059: #e3441d70face35f7 over 74 blocks
--- checkpoint 288 at frame 2067: #aeb02d00d983ae0d over 74 blocks
--- checkpoint 289 at frame 2083: #b854bb3b46928a82 over 74 blocks
--- checkpoint 290 at frame 2115: #b854bb3b46928a82 over 74 blocks
+-- checkpoint 283 at frame 2051: #56d801be66014d1b over 74 blocks
+-- checkpoint 284 at frame 2052: #b35e2a3c38016ec8 over 74 blocks
+-- checkpoint 285 at frame 2053: #936e13e3a76df6d8 over 74 blocks
+-- checkpoint 286 at frame 2055: #144d01b3e6bfe054 over 74 blocks
+-- checkpoint 287 at frame 2059: #f6f8a51d66a20b1f over 74 blocks
+-- checkpoint 288 at frame 2067: #0eecab03512ea961 over 74 blocks
+-- checkpoint 289 at frame 2083: #8892a477a09748f1 over 74 blocks
+-- checkpoint 290 at frame 2115: #8892a477a09748f1 over 74 blocks
 == checkpoint 291 at frame 2116: the payment battle's hand, out of Energy: card_hardlight_pylon clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (380.0000, -31.0000)
@@ -4972,13 +5031,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#96c056cb367267e6
 event CardHovered(null)
 event CardHovered(Card#2 card_hammer_of_dawn cost 1 unpayable upgrade 0)
--- checkpoint 292 at frame 2117: #54c447407dbd31ea over 74 blocks
--- checkpoint 293 at frame 2118: #9c87b7f930623364 over 74 blocks
--- checkpoint 294 at frame 2120: #9d957e675da6310f over 74 blocks
--- checkpoint 295 at frame 2124: #60732e77eff6957e over 74 blocks
--- checkpoint 296 at frame 2132: #32304df3774c1ab2 over 74 blocks
--- checkpoint 297 at frame 2148: #bd0ea3900d3a5c77 over 74 blocks
--- checkpoint 298 at frame 2180: #bd0ea3900d3a5c77 over 74 blocks
+-- checkpoint 292 at frame 2117: #c4c07f74b0ba38b0 over 74 blocks
+-- checkpoint 293 at frame 2118: #4e527737b994ce48 over 74 blocks
+-- checkpoint 294 at frame 2120: #3569e2155d1a631c over 74 blocks
+-- checkpoint 295 at frame 2124: #95e6b0cd4c365096 over 74 blocks
+-- checkpoint 296 at frame 2132: #0caa63bf6e65557f over 74 blocks
+-- checkpoint 297 at frame 2148: #2bace9f7f80bf578 over 74 blocks
+-- checkpoint 298 at frame 2180: #2bace9f7f80bf578 over 74 blocks
 == checkpoint 299 at frame 2181: the payment battle's hand, out of Energy: card_hammer_of_dawn hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (217.7872, 17.0000)
@@ -5061,14 +5120,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: (898.0000, 615.0135)
--- checkpoint 301 at frame 2183: #5cbf3bcc4b40768d over 74 blocks
--- checkpoint 302 at frame 2184: #ec08db3dd6b4d572 over 74 blocks
--- checkpoint 303 at frame 2185: #47fe3598edde3709 over 74 blocks
--- checkpoint 304 at frame 2187: #c660f0d935f03207 over 74 blocks
--- checkpoint 305 at frame 2191: #aea300ba0a02592b over 74 blocks
--- checkpoint 306 at frame 2199: #b243d8fe24667ffb over 74 blocks
--- checkpoint 307 at frame 2215: #1d0022fbd4aa5e9b over 74 blocks
--- checkpoint 308 at frame 2247: #1d0022fbd4aa5e9b over 74 blocks
+-- checkpoint 301 at frame 2183: #7a045f0ab26b4227 over 74 blocks
+-- checkpoint 302 at frame 2184: #83b41e2f462157ae over 74 blocks
+-- checkpoint 303 at frame 2185: #aa6ddf80da26257e over 74 blocks
+-- checkpoint 304 at frame 2187: #5fb05fba5a536ce9 over 74 blocks
+-- checkpoint 305 at frame 2191: #f5844665d2383e30 over 74 blocks
+-- checkpoint 306 at frame 2199: #c0e479df04024261 over 74 blocks
+-- checkpoint 307 at frame 2215: #e7c3a1c5ab70225b over 74 blocks
+-- checkpoint 308 at frame 2247: #e7c3a1c5ab70225b over 74 blocks
 == checkpoint 309 at frame 2248: the payment battle's hand, out of Energy: card_hammer_of_dawn clicked, Card#2 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
   position = (532.0000, -41.0000)
@@ -5115,14 +5174,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[2]~/[0]~ Tex
   expand_mode = 1
   stretch_mode = 6
 targeting origin of the selected card: none
--- checkpoint 311 at frame 2250: #e3c303e12b32fd21 over 74 blocks
--- checkpoint 312 at frame 2251: #2511e406b6c3b8fd over 74 blocks
--- checkpoint 313 at frame 2252: #ae145945ce942533 over 74 blocks
--- checkpoint 314 at frame 2254: #a6ad349462186061 over 74 blocks
--- checkpoint 315 at frame 2258: #d1dd69c603e4e441 over 74 blocks
--- checkpoint 316 at frame 2266: #09a2eecb6ec65a2c over 74 blocks
--- checkpoint 317 at frame 2282: #c3224ea6eed1f3de over 74 blocks
--- checkpoint 318 at frame 2314: #c3224ea6eed1f3de over 74 blocks
+-- checkpoint 311 at frame 2250: #63aebeb08319f4ad over 74 blocks
+-- checkpoint 312 at frame 2251: #cf6743458de1545d over 74 blocks
+-- checkpoint 313 at frame 2252: #4f9e4c1ffdd473b6 over 74 blocks
+-- checkpoint 314 at frame 2254: #55c6e671b51d0e1d over 74 blocks
+-- checkpoint 315 at frame 2258: #f63220c1ad7d5478 over 74 blocks
+-- checkpoint 316 at frame 2266: #6c7862895537a817 over 74 blocks
+-- checkpoint 317 at frame 2282: #903c05004f33a12d over 74 blocks
+-- checkpoint 318 at frame 2314: #903c05004f33a12d over 74 blocks
 == checkpoint 319 at frame 2315: the payment battle's hand, out of Energy: card_hammer_of_dawn clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
   position = (532.0000, -31.0000)
@@ -5141,13 +5200,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#b5827ed23ce3da92
 event CardHovered(null)
 event unhandled input: motion to (746.0000, 597.0000)
--- checkpoint 320 at frame 2316: #d330b8b8ad46d515 over 74 blocks
--- checkpoint 321 at frame 2317: #1188702ef3a63cef over 74 blocks
--- checkpoint 322 at frame 2319: #f9a54b506c4e6320 over 74 blocks
--- checkpoint 323 at frame 2323: #bcc7d0efb5d82d30 over 74 blocks
--- checkpoint 324 at frame 2331: #5daf229460d505cf over 74 blocks
--- checkpoint 325 at frame 2347: #4203f096ea519d91 over 74 blocks
--- checkpoint 326 at frame 2379: #4203f096ea519d91 over 74 blocks
+-- checkpoint 320 at frame 2316: #417d15649cf59887 over 74 blocks
+-- checkpoint 321 at frame 2317: #c40a7d344b468b3a over 74 blocks
+-- checkpoint 322 at frame 2319: #45a17d4c9ef171d0 over 74 blocks
+-- checkpoint 323 at frame 2323: #6ffaad46d8dc4444 over 74 blocks
+-- checkpoint 324 at frame 2331: #d19f5dc77909a5ad over 74 blocks
+-- checkpoint 325 at frame 2347: #fe4a291aa31ba52c over 74 blocks
+-- checkpoint 326 at frame 2379: #fe4a291aa31ba52c over 74 blocks
 == checkpoint 327 at frame 2380: the payment battle's hand, out of Energy: the pointer left the hand
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (228.0000, 17.0000)
@@ -5192,13 +5251,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   rotation = 0.0698
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
--- checkpoint 328 at frame 2381: #5fd7d4dfe8a7cdbd over 140 blocks
--- checkpoint 329 at frame 2382: #4f703f76a2c8ad4b over 140 blocks
--- checkpoint 330 at frame 2384: #72747c7cf2ae9ef8 over 140 blocks
--- checkpoint 331 at frame 2388: #4adf8ca2c6339a72 over 140 blocks
--- checkpoint 332 at frame 2396: #740751a2782d3798 over 140 blocks
--- checkpoint 333 at frame 2412: #c7a9510f66871b77 over 140 blocks
--- checkpoint 334 at frame 2444: #80522d2020c35a53 over 140 blocks
+-- checkpoint 328 at frame 2381: #54290ebf3703db6f over 140 blocks
+-- checkpoint 329 at frame 2382: #f73dff2b4838a755 over 140 blocks
+-- checkpoint 330 at frame 2384: #0fee8b4628baccfe over 140 blocks
+-- checkpoint 331 at frame 2388: #95191acecad09d7b over 140 blocks
+-- checkpoint 332 at frame 2396: #909df39b05e598a1 over 140 blocks
+-- checkpoint 333 at frame 2412: #e95250d9edc29422 over 140 blocks
+-- checkpoint 334 at frame 2444: #3e225e05ec00aae8 over 140 blocks
 == checkpoint 335 at frame 2445: the hero battle's opening hand
 resource Image#565277fa030c629e
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #bb3e2c0e53ee7a4c}
@@ -5623,7 +5682,7 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Pan
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
   size = (30.0000, 28.0000)
@@ -6365,13 +6424,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]
   horizontal_alignment = 1
   vertical_alignment = 1
 event CardHovered(Card#6 card_bone_drone cost 1 payable upgrade 0)
--- checkpoint 336 at frame 2446: #6acb2992a1fcc2de over 140 blocks
--- checkpoint 337 at frame 2447: #31e435317db58e15 over 140 blocks
--- checkpoint 338 at frame 2449: #28523d83c19f3e91 over 140 blocks
--- checkpoint 339 at frame 2453: #261963b042501467 over 140 blocks
--- checkpoint 340 at frame 2461: #273f77b03febf544 over 140 blocks
--- checkpoint 341 at frame 2477: #150bccd74fd24078 over 140 blocks
--- checkpoint 342 at frame 2509: #150bccd74fd24078 over 140 blocks
+-- checkpoint 336 at frame 2446: #d64eeed5f92babd6 over 140 blocks
+-- checkpoint 337 at frame 2447: #643a0beaebc27500 over 140 blocks
+-- checkpoint 338 at frame 2449: #229d7cff926f59dc over 140 blocks
+-- checkpoint 339 at frame 2453: #ab0407ea56443439 over 140 blocks
+-- checkpoint 340 at frame 2461: #891daac3311dcd45 over 140 blocks
+-- checkpoint 341 at frame 2477: #7679fbec3eb2ef98 over 140 blocks
+-- checkpoint 342 at frame 2509: #7679fbec3eb2ef98 over 140 blocks
 == checkpoint 343 at frame 2510: the hero battle's opening hand: card_bone_drone hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (744.4860, 17.0000)
@@ -6494,14 +6553,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~ VBoxContainer visible
   mouse_filter = 2
   theme_override_constants/separation = 0
 targeting origin of the selected card: (386.0000, 615.0135)
--- checkpoint 345 at frame 2512: #5291a4f5c02c27ba over 140 blocks
--- checkpoint 346 at frame 2513: #7fbeb3138b3dae69 over 140 blocks
--- checkpoint 347 at frame 2514: #9996b2284ab5ea73 over 140 blocks
--- checkpoint 348 at frame 2516: #999fc053d62f4a42 over 140 blocks
--- checkpoint 349 at frame 2520: #79f107a571571fb3 over 140 blocks
--- checkpoint 350 at frame 2528: #5d8b82609d5f5776 over 140 blocks
--- checkpoint 351 at frame 2544: #edf035681035645a over 140 blocks
--- checkpoint 352 at frame 2576: #edf035681035645a over 140 blocks
+-- checkpoint 345 at frame 2512: #1673fa87c670f781 over 140 blocks
+-- checkpoint 346 at frame 2513: #d20494f196066bf3 over 140 blocks
+-- checkpoint 347 at frame 2514: #dd636dc04760690c over 140 blocks
+-- checkpoint 348 at frame 2516: #11054b8da97edaa1 over 140 blocks
+-- checkpoint 349 at frame 2520: #6c7bd146d0bb12b5 over 140 blocks
+-- checkpoint 350 at frame 2528: #4bc2599d73cb73cf over 140 blocks
+-- checkpoint 351 at frame 2544: #d637dab64b5ac172 over 140 blocks
+-- checkpoint 352 at frame 2576: #d637dab64b5ac172 over 140 blocks
 == checkpoint 353 at frame 2577: the hero battle's opening hand: card_bone_drone clicked, Card#6 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (20.0000, -41.0000)
@@ -6535,14 +6594,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#82d3b8f49beb49c6
 targeting origin of the selected card: none
--- checkpoint 355 at frame 2579: #e07c0c052dc8ea11 over 140 blocks
--- checkpoint 356 at frame 2580: #fa8a97710d1afd05 over 140 blocks
--- checkpoint 357 at frame 2581: #8f6a692da2827d1c over 140 blocks
--- checkpoint 358 at frame 2583: #17ed66196655238f over 140 blocks
--- checkpoint 359 at frame 2587: #bfceb02418a5925b over 140 blocks
--- checkpoint 360 at frame 2595: #025e0849aac43c6d over 140 blocks
--- checkpoint 361 at frame 2611: #8a4d56bcc7c8f59c over 140 blocks
--- checkpoint 362 at frame 2643: #8a4d56bcc7c8f59c over 140 blocks
+-- checkpoint 355 at frame 2579: #a5cd2dd3db0ab4fa over 140 blocks
+-- checkpoint 356 at frame 2580: #8f9a1b338010ee9d over 140 blocks
+-- checkpoint 357 at frame 2581: #55dddf0e2e503e76 over 140 blocks
+-- checkpoint 358 at frame 2583: #d905cc506a3fcf8d over 140 blocks
+-- checkpoint 359 at frame 2587: #5510c76825ffa3c9 over 140 blocks
+-- checkpoint 360 at frame 2595: #31a6032dd1582a13 over 140 blocks
+-- checkpoint 361 at frame 2611: #6a9cc706c15f2fc3 over 140 blocks
+-- checkpoint 362 at frame 2643: #6a9cc706c15f2fc3 over 140 blocks
 == checkpoint 363 at frame 2644: the hero battle's opening hand: card_bone_drone clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) visible
   position = (20.0000, -31.0000)
@@ -6560,13 +6619,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[1]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#82d3b8f49beb49c6
 event CardHovered(null)
 event CardHovered(Card#3 card_phase_step cost 0 payable upgrade 0)
--- checkpoint 364 at frame 2645: #6b93bcb3b1c06252 over 140 blocks
--- checkpoint 365 at frame 2646: #22579159a7bf9c10 over 140 blocks
--- checkpoint 366 at frame 2648: #64872f6037b0759c over 140 blocks
--- checkpoint 367 at frame 2652: #8d7a336568e93a82 over 140 blocks
--- checkpoint 368 at frame 2660: #700ba4f6f3fa6008 over 140 blocks
--- checkpoint 369 at frame 2676: #9dac05935ef1ba99 over 140 blocks
--- checkpoint 370 at frame 2708: #9dac05935ef1ba99 over 140 blocks
+-- checkpoint 364 at frame 2645: #45e3481aa0bfe51f over 140 blocks
+-- checkpoint 365 at frame 2646: #9ad103bdadaf3531 over 140 blocks
+-- checkpoint 366 at frame 2648: #4d7d5352a39f1d39 over 140 blocks
+-- checkpoint 367 at frame 2652: #8f453e5dd5553b5a over 140 blocks
+-- checkpoint 368 at frame 2660: #d3ac1deace00bc65 over 140 blocks
+-- checkpoint 369 at frame 2676: #976ec1d24ae1ba57 over 140 blocks
+-- checkpoint 370 at frame 2708: #976ec1d24ae1ba57 over 140 blocks
 == checkpoint 371 at frame 2709: the hero battle's opening hand: card_phase_step hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (745.5172, 17.0000)
@@ -6699,14 +6758,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~ VBoxContainer visible
   mouse_filter = 2
   theme_override_constants/separation = 0
 targeting origin of the selected card: (530.0000, 615.0135)
--- checkpoint 373 at frame 2711: #6819b34e54df9b50 over 140 blocks
--- checkpoint 374 at frame 2712: #aa919873d2cd578a over 140 blocks
--- checkpoint 375 at frame 2713: #ba81d2ad4246d451 over 140 blocks
--- checkpoint 376 at frame 2715: #63d9428256db9fc0 over 140 blocks
--- checkpoint 377 at frame 2719: #57a8e24fda61665a over 140 blocks
--- checkpoint 378 at frame 2727: #970974c7ab698021 over 140 blocks
--- checkpoint 379 at frame 2743: #d4175ef428b8ef1a over 140 blocks
--- checkpoint 380 at frame 2775: #d4175ef428b8ef1a over 140 blocks
+-- checkpoint 373 at frame 2711: #f9b9bb728d35fd71 over 140 blocks
+-- checkpoint 374 at frame 2712: #cb7e8551690146a0 over 140 blocks
+-- checkpoint 375 at frame 2713: #4e209424ee1955a3 over 140 blocks
+-- checkpoint 376 at frame 2715: #03aee52008b1e0b0 over 140 blocks
+-- checkpoint 377 at frame 2719: #ea6ae01701058a1d over 140 blocks
+-- checkpoint 378 at frame 2727: #97bafcaf1ead2458 over 140 blocks
+-- checkpoint 379 at frame 2743: #47d2b551302f40c8 over 140 blocks
+-- checkpoint 380 at frame 2775: #47d2b551302f40c8 over 140 blocks
 == checkpoint 381 at frame 2776: the hero battle's opening hand: card_phase_step clicked, Card#3 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) visible
   position = (164.0000, -41.0000)
@@ -6740,14 +6799,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 targeting origin of the selected card: none
--- checkpoint 383 at frame 2778: #a1dc672a1e2c867c over 140 blocks
--- checkpoint 384 at frame 2779: #37262ae20bf3a072 over 140 blocks
--- checkpoint 385 at frame 2780: #240722bfabc4601d over 140 blocks
--- checkpoint 386 at frame 2782: #3c699db60284bcc8 over 140 blocks
--- checkpoint 387 at frame 2786: #c077b89eee8e636e over 140 blocks
--- checkpoint 388 at frame 2794: #59bc0e600a9766c6 over 140 blocks
--- checkpoint 389 at frame 2810: #41902d87ddafac30 over 140 blocks
--- checkpoint 390 at frame 2842: #41902d87ddafac30 over 140 blocks
+-- checkpoint 383 at frame 2778: #7a729655c887311c over 140 blocks
+-- checkpoint 384 at frame 2779: #f084042afce04550 over 140 blocks
+-- checkpoint 385 at frame 2780: #0929816d1e74e0f4 over 140 blocks
+-- checkpoint 386 at frame 2782: #6948f73852de1fc4 over 140 blocks
+-- checkpoint 387 at frame 2786: #9750c5f5bd9befbc over 140 blocks
+-- checkpoint 388 at frame 2794: #402d19fef21b9708 over 140 blocks
+-- checkpoint 389 at frame 2810: #0831e519dcfff648 over 140 blocks
+-- checkpoint 390 at frame 2842: #0831e519dcfff648 over 140 blocks
 == checkpoint 391 at frame 2843: the hero battle's opening hand: card_phase_step clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) visible
   position = (164.0000, -31.0000)
@@ -6765,13 +6824,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 event CardHovered(null)
 event CardHovered(Card#1 card_seraphina_solar_vanguard cost 4 payable upgrade 0)
--- checkpoint 392 at frame 2844: #48c58ad278ea0092 over 140 blocks
--- checkpoint 393 at frame 2845: #4173619571f69125 over 140 blocks
--- checkpoint 394 at frame 2847: #48c502458c502ee2 over 140 blocks
--- checkpoint 395 at frame 2851: #c98286e32cc4a05c over 140 blocks
--- checkpoint 396 at frame 2859: #da1114426ed0b4f7 over 140 blocks
--- checkpoint 397 at frame 2875: #e79d05c03030c565 over 140 blocks
--- checkpoint 398 at frame 2907: #e79d05c03030c565 over 140 blocks
+-- checkpoint 392 at frame 2844: #801b945876b54ff6 over 140 blocks
+-- checkpoint 393 at frame 2845: #109f11b3108dd2ad over 140 blocks
+-- checkpoint 394 at frame 2847: #cbdf39eaefa25d7a over 140 blocks
+-- checkpoint 395 at frame 2851: #afe81d50fceb20f5 over 140 blocks
+-- checkpoint 396 at frame 2859: #8bbda45e41ec2390 over 140 blocks
+-- checkpoint 397 at frame 2875: #388e0361a1545ef0 over 140 blocks
+-- checkpoint 398 at frame 2907: #388e0361a1545ef0 over 140 blocks
 == checkpoint 399 at frame 2908: the hero battle's opening hand: card_seraphina_solar_vanguard hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (747.1642, 17.0000)
@@ -6913,14 +6972,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 targeting origin of the selected card: (674.0000, 615.0135)
--- checkpoint 401 at frame 2910: #88d3f706abd4d021 over 140 blocks
--- checkpoint 402 at frame 2911: #dc726f47b6ba288a over 140 blocks
--- checkpoint 403 at frame 2912: #12dd5efdc44125cf over 140 blocks
--- checkpoint 404 at frame 2914: #855cb410b1b085cb over 140 blocks
--- checkpoint 405 at frame 2918: #920e6a162f28c76f over 140 blocks
--- checkpoint 406 at frame 2926: #7f26cd69207f39bf over 140 blocks
--- checkpoint 407 at frame 2942: #29dc4597ff007f7c over 140 blocks
--- checkpoint 408 at frame 2974: #29dc4597ff007f7c over 140 blocks
+-- checkpoint 401 at frame 2910: #8020f213a63aa863 over 140 blocks
+-- checkpoint 402 at frame 2911: #c416089870b9ff76 over 140 blocks
+-- checkpoint 403 at frame 2912: #a875881e993b11a3 over 140 blocks
+-- checkpoint 404 at frame 2914: #7ed0453e8f41cde4 over 140 blocks
+-- checkpoint 405 at frame 2918: #c0f76aa2071d8e61 over 140 blocks
+-- checkpoint 406 at frame 2926: #b0974d2770bdd654 over 140 blocks
+-- checkpoint 407 at frame 2942: #313cfb9e87b6fa2f over 140 blocks
+-- checkpoint 408 at frame 2974: #313cfb9e87b6fa2f over 140 blocks
 == checkpoint 409 at frame 2975: the hero battle's opening hand: card_seraphina_solar_vanguard clicked, Card#1 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) visible
   position = (308.0000, -41.0000)
@@ -6954,14 +7013,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#82d3b8f49beb49c6
 targeting origin of the selected card: none
--- checkpoint 411 at frame 2977: #5c0949a7eb5244df over 140 blocks
--- checkpoint 412 at frame 2978: #3308ad2c871182b6 over 140 blocks
--- checkpoint 413 at frame 2979: #1ed8bbb9cb0402ea over 140 blocks
--- checkpoint 414 at frame 2981: #47057179551b35aa over 140 blocks
--- checkpoint 415 at frame 2985: #28188b2dc8c726fe over 140 blocks
--- checkpoint 416 at frame 2993: #59a55e39e615c5de over 140 blocks
--- checkpoint 417 at frame 3009: #4106e5e9a32b9dd3 over 140 blocks
--- checkpoint 418 at frame 3041: #4106e5e9a32b9dd3 over 140 blocks
+-- checkpoint 411 at frame 2977: #bace809777ec41c5 over 140 blocks
+-- checkpoint 412 at frame 2978: #25942bb250df5d06 over 140 blocks
+-- checkpoint 413 at frame 2979: #514c638dbc73c748 over 140 blocks
+-- checkpoint 414 at frame 2981: #3f9330218c80ebd1 over 140 blocks
+-- checkpoint 415 at frame 2985: #da9c43c58eff08c5 over 140 blocks
+-- checkpoint 416 at frame 2993: #a4c063e3b47b50f1 over 140 blocks
+-- checkpoint 417 at frame 3009: #1f040d603ce5af47 over 140 blocks
+-- checkpoint 418 at frame 3041: #1f040d603ce5af47 over 140 blocks
 == checkpoint 419 at frame 3042: the hero battle's opening hand: card_seraphina_solar_vanguard clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) visible
   position = (308.0000, -31.0000)
@@ -6979,13 +7038,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[4]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#82d3b8f49beb49c6
 event CardHovered(null)
 event CardHovered(Card#4 card_solar_flare cost 1 payable upgrade 0)
--- checkpoint 420 at frame 3043: #a900150a9363404c over 140 blocks
--- checkpoint 421 at frame 3044: #e4b9132a1d7e280e over 140 blocks
--- checkpoint 422 at frame 3046: #ddc57de8d2b501df over 140 blocks
--- checkpoint 423 at frame 3050: #1a6b34cffe80d4d2 over 140 blocks
--- checkpoint 424 at frame 3058: #3875974fa6623c22 over 140 blocks
--- checkpoint 425 at frame 3074: #cf652fbe728bceb8 over 140 blocks
--- checkpoint 426 at frame 3106: #cf652fbe728bceb8 over 140 blocks
+-- checkpoint 420 at frame 3043: #bd6ba7fc7bd4acf0 over 140 blocks
+-- checkpoint 421 at frame 3044: #01ff0b4aec2eaf46 over 140 blocks
+-- checkpoint 422 at frame 3046: #28bd67f49e5b9c66 over 140 blocks
+-- checkpoint 423 at frame 3050: #15a10d55591922e5 over 140 blocks
+-- checkpoint 424 at frame 3058: #1103c2f9813b150e over 140 blocks
+-- checkpoint 425 at frame 3074: #dba63cb6a09f273c over 140 blocks
+-- checkpoint 426 at frame 3106: #dba63cb6a09f273c over 140 blocks
 == checkpoint 427 at frame 3107: the hero battle's opening hand: card_solar_flare hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (750.2128, 17.0000)
@@ -7118,14 +7177,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~ VBoxContainer visible
   mouse_filter = 2
   theme_override_constants/separation = 0
 targeting origin of the selected card: (818.0000, 615.0135)
--- checkpoint 429 at frame 3109: #3f3de2600a119ffc over 140 blocks
--- checkpoint 430 at frame 3110: #60a883deacf05435 over 140 blocks
--- checkpoint 431 at frame 3111: #31aefd70d414f3f5 over 140 blocks
--- checkpoint 432 at frame 3113: #45864d2fac78ccef over 140 blocks
--- checkpoint 433 at frame 3117: #6c261ac224da113c over 140 blocks
--- checkpoint 434 at frame 3125: #6698ec0cd210f44c over 140 blocks
--- checkpoint 435 at frame 3141: #9b25ba1b524b6909 over 140 blocks
--- checkpoint 436 at frame 3173: #9b25ba1b524b6909 over 140 blocks
+-- checkpoint 429 at frame 3109: #0c0aecac55708238 over 140 blocks
+-- checkpoint 430 at frame 3110: #fa4dd3ad9497686e over 140 blocks
+-- checkpoint 431 at frame 3111: #f24fda49eaa3aa54 over 140 blocks
+-- checkpoint 432 at frame 3113: #5f2f8ee083a4f6d0 over 140 blocks
+-- checkpoint 433 at frame 3117: #097494a918576c4d over 140 blocks
+-- checkpoint 434 at frame 3125: #a8106399d6ddf4ff over 140 blocks
+-- checkpoint 435 at frame 3141: #ef0a8ceb666c9b64 over 140 blocks
+-- checkpoint 436 at frame 3173: #ef0a8ceb666c9b64 over 140 blocks
 == checkpoint 437 at frame 3174: the hero battle's opening hand: card_solar_flare clicked, Card#4 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) visible
   position = (452.0000, -41.0000)
@@ -7159,14 +7218,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 targeting origin of the selected card: none
--- checkpoint 439 at frame 3176: #2da3715705022b04 over 140 blocks
--- checkpoint 440 at frame 3177: #a1385d73e3241be3 over 140 blocks
--- checkpoint 441 at frame 3178: #fe862a2de956cff4 over 140 blocks
--- checkpoint 442 at frame 3180: #33dfca2ac0ab47c4 over 140 blocks
--- checkpoint 443 at frame 3184: #fb3f91d19faf3b0d over 140 blocks
--- checkpoint 444 at frame 3192: #eff316777c5da526 over 140 blocks
--- checkpoint 445 at frame 3208: #bd617aa2df29fbe8 over 140 blocks
--- checkpoint 446 at frame 3240: #bd617aa2df29fbe8 over 140 blocks
+-- checkpoint 439 at frame 3176: #f095fe2080034ae2 over 140 blocks
+-- checkpoint 440 at frame 3177: #2f424496e91f9b0a over 140 blocks
+-- checkpoint 441 at frame 3178: #577df9ddf83478dd over 140 blocks
+-- checkpoint 442 at frame 3180: #65113f0205deca38 over 140 blocks
+-- checkpoint 443 at frame 3184: #4c1092824e848e89 over 140 blocks
+-- checkpoint 444 at frame 3192: #2100040460dd14d6 over 140 blocks
+-- checkpoint 445 at frame 3208: #77335a353f27dab5 over 140 blocks
+-- checkpoint 446 at frame 3240: #77335a353f27dab5 over 140 blocks
 == checkpoint 447 at frame 3241: the hero battle's opening hand: card_solar_flare clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) visible
   position = (452.0000, -31.0000)
@@ -7184,13 +7243,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 event CardHovered(null)
 event CardHovered(Card#2 card_orbital_barrage cost 2 payable upgrade 0)
--- checkpoint 448 at frame 3242: #0fb4423a4eb60931 over 140 blocks
--- checkpoint 449 at frame 3243: #6a98586e398cf820 over 140 blocks
--- checkpoint 450 at frame 3245: #a51b36c6806f9c20 over 140 blocks
--- checkpoint 451 at frame 3249: #c6492bad8f7e2c48 over 140 blocks
--- checkpoint 452 at frame 3257: #33b97f0490b33da8 over 140 blocks
--- checkpoint 453 at frame 3273: #eee874c706294a8e over 140 blocks
--- checkpoint 454 at frame 3305: #eee874c706294a8e over 140 blocks
+-- checkpoint 448 at frame 3242: #3698780668a2273b over 140 blocks
+-- checkpoint 449 at frame 3243: #8a66f148f5d7394b over 140 blocks
+-- checkpoint 450 at frame 3245: #588e9eecc4e386e9 over 140 blocks
+-- checkpoint 451 at frame 3249: #966d258705a159cc over 140 blocks
+-- checkpoint 452 at frame 3257: #0d50d8f6d2c93a49 over 140 blocks
+-- checkpoint 453 at frame 3273: #38dfb76ee5a23049 over 140 blocks
+-- checkpoint 454 at frame 3305: #38dfb76ee5a23049 over 140 blocks
 == checkpoint 455 at frame 3306: the hero battle's opening hand: card_orbital_barrage hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (757.7778, 17.0000)
@@ -7323,14 +7382,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[5]~/[0]~ VBoxContainer visible
   mouse_filter = 2
   theme_override_constants/separation = 0
 targeting origin of the selected card: (962.0000, 615.0135)
--- checkpoint 457 at frame 3308: #0782e6f4bfe7dbe2 over 140 blocks
--- checkpoint 458 at frame 3309: #13340b302d16876a over 140 blocks
--- checkpoint 459 at frame 3310: #69a676a280eb547e over 140 blocks
--- checkpoint 460 at frame 3312: #aff59cb0c7a9a4aa over 140 blocks
--- checkpoint 461 at frame 3316: #f78b5c6e4d7b9320 over 140 blocks
--- checkpoint 462 at frame 3324: #f9745f266de5cbf9 over 140 blocks
--- checkpoint 463 at frame 3340: #3d3f2396b4edc681 over 140 blocks
--- checkpoint 464 at frame 3372: #3d3f2396b4edc681 over 140 blocks
+-- checkpoint 457 at frame 3308: #ff203a2d1a96df10 over 140 blocks
+-- checkpoint 458 at frame 3309: #26051fbd27e688de over 140 blocks
+-- checkpoint 459 at frame 3310: #85162a36d4b7bcb9 over 140 blocks
+-- checkpoint 460 at frame 3312: #e14b197a8e37c820 over 140 blocks
+-- checkpoint 461 at frame 3316: #66c10ada19bd2fd0 over 140 blocks
+-- checkpoint 462 at frame 3324: #55edc40eefa56b6f over 140 blocks
+-- checkpoint 463 at frame 3340: #3bcd1274f10a2451 over 140 blocks
+-- checkpoint 464 at frame 3372: #3bcd1274f10a2451 over 140 blocks
 == checkpoint 465 at frame 3373: the hero battle's opening hand: card_orbital_barrage clicked, Card#2 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
   position = (596.0000, -41.0000)
@@ -7364,14 +7423,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 targeting origin of the selected card: none
--- checkpoint 467 at frame 3375: #4be76261601e491b over 140 blocks
--- checkpoint 468 at frame 3376: #404fbe054f7ca2be over 140 blocks
--- checkpoint 469 at frame 3377: #e8a6a22abcebc465 over 140 blocks
--- checkpoint 470 at frame 3379: #2a0abcbce7f9b3e2 over 140 blocks
--- checkpoint 471 at frame 3383: #91468dc26f6a742b over 140 blocks
--- checkpoint 472 at frame 3391: #be73c84af9c7955a over 140 blocks
--- checkpoint 473 at frame 3407: #ebb2d6ec64cca3a9 over 140 blocks
--- checkpoint 474 at frame 3439: #ebb2d6ec64cca3a9 over 140 blocks
+-- checkpoint 467 at frame 3375: #2769018a0a7a183f over 140 blocks
+-- checkpoint 468 at frame 3376: #384042d344cbda71 over 140 blocks
+-- checkpoint 469 at frame 3377: #a0bc707d31d421e7 over 140 blocks
+-- checkpoint 470 at frame 3379: #bc976e9ec5561a8c over 140 blocks
+-- checkpoint 471 at frame 3383: #4efa41f44d19d9bf over 140 blocks
+-- checkpoint 472 at frame 3391: #be6b1d4eaa4220ba over 140 blocks
+-- checkpoint 473 at frame 3407: #881cd6258590874f over 140 blocks
+-- checkpoint 474 at frame 3439: #881cd6258590874f over 140 blocks
 == checkpoint 475 at frame 3440: the hero battle's opening hand: card_orbital_barrage clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) visible
   position = (596.0000, -31.0000)
@@ -7389,13 +7448,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 event CardHovered(null)
 event CardHovered(Card#5 card_aegis_dome cost 1 payable upgrade 0)
--- checkpoint 476 at frame 3441: #e6488d00184f7694 over 140 blocks
--- checkpoint 477 at frame 3442: #c62d0405064e5d68 over 140 blocks
--- checkpoint 478 at frame 3444: #c1edc8a5c6a8505c over 140 blocks
--- checkpoint 479 at frame 3448: #a9ba4fa468f7456c over 140 blocks
--- checkpoint 480 at frame 3456: #3894dc20843816e2 over 140 blocks
--- checkpoint 481 at frame 3472: #dd37a8fe8658dacf over 140 blocks
--- checkpoint 482 at frame 3504: #dd37a8fe8658dacf over 140 blocks
+-- checkpoint 476 at frame 3441: #9fb41aae6788736d over 140 blocks
+-- checkpoint 477 at frame 3442: #527f2dcc6aaec475 over 140 blocks
+-- checkpoint 478 at frame 3444: #6ba11c6e2b6104bb over 140 blocks
+-- checkpoint 479 at frame 3448: #ea7e1560449b7804 over 140 blocks
+-- checkpoint 480 at frame 3456: #ef6d2ae7dd9a6033 over 140 blocks
+-- checkpoint 481 at frame 3472: #7607a5c536ed14a2 over 140 blocks
+-- checkpoint 482 at frame 3504: #7607a5c536ed14a2 over 140 blocks
 == checkpoint 483 at frame 3505: the hero battle's opening hand: card_aegis_dome hovered
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (740.0000, -31.0000)
@@ -7528,14 +7587,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[3]~/[0]~ VBoxContainer visible
   mouse_filter = 2
   theme_override_constants/separation = 0
 targeting origin of the selected card: (1106.0000, 615.0135)
--- checkpoint 485 at frame 3507: #5991098f416320b0 over 140 blocks
--- checkpoint 486 at frame 3508: #f6d9fbfad66b22c8 over 140 blocks
--- checkpoint 487 at frame 3509: #f9981de03dd9cfbd over 140 blocks
--- checkpoint 488 at frame 3511: #0603426de45f3afa over 140 blocks
--- checkpoint 489 at frame 3515: #e6e3a89ab23ed11d over 140 blocks
--- checkpoint 490 at frame 3523: #3dcd6e97606769da over 140 blocks
--- checkpoint 491 at frame 3539: #afe49da52e2496a9 over 140 blocks
--- checkpoint 492 at frame 3571: #afe49da52e2496a9 over 140 blocks
+-- checkpoint 485 at frame 3507: #a0cb0dc4b11edd17 over 140 blocks
+-- checkpoint 486 at frame 3508: #5d7e48b6708f9792 over 140 blocks
+-- checkpoint 487 at frame 3509: #e65798a461d81a61 over 140 blocks
+-- checkpoint 488 at frame 3511: #6957e083d6c71fb8 over 140 blocks
+-- checkpoint 489 at frame 3515: #3766252b85978b21 over 140 blocks
+-- checkpoint 490 at frame 3523: #5ecc77fd9ecffd86 over 140 blocks
+-- checkpoint 491 at frame 3539: #c19506423ead06f2 over 140 blocks
+-- checkpoint 492 at frame 3571: #c19506423ead06f2 over 140 blocks
 == checkpoint 493 at frame 3572: the hero battle's opening hand: card_aegis_dome clicked, Card#5 selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (740.0000, -41.0000)
@@ -7569,14 +7628,14 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) 
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 targeting origin of the selected card: none
--- checkpoint 495 at frame 3574: #b63bd5614d23cb15 over 140 blocks
--- checkpoint 496 at frame 3575: #74c3fa24879c05ea over 140 blocks
--- checkpoint 497 at frame 3576: #8304d8e40576ca08 over 140 blocks
--- checkpoint 498 at frame 3578: #9267267214baf276 over 140 blocks
--- checkpoint 499 at frame 3582: #3ca8973acd8ab0da over 140 blocks
--- checkpoint 500 at frame 3590: #e3731dd8baa94261 over 140 blocks
--- checkpoint 501 at frame 3606: #57a89c323a825676 over 140 blocks
--- checkpoint 502 at frame 3638: #57a89c323a825676 over 140 blocks
+-- checkpoint 495 at frame 3574: #98502385a79d5334 over 140 blocks
+-- checkpoint 496 at frame 3575: #a52f857863b34aab over 140 blocks
+-- checkpoint 497 at frame 3576: #70b12ee69adf3d10 over 140 blocks
+-- checkpoint 498 at frame 3578: #3079cb0a173e3d56 over 140 blocks
+-- checkpoint 499 at frame 3582: #c01e33dcfc7048a8 over 140 blocks
+-- checkpoint 500 at frame 3590: #3ace566eb39d5596 over 140 blocks
+-- checkpoint 501 at frame 3606: #1e9e55907ca271af over 140 blocks
+-- checkpoint 502 at frame 3638: #1e9e55907ca271af over 140 blocks
 == checkpoint 503 at frame 3639: the hero battle's opening hand: card_aegis_dome clicked again, no card selected
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (740.0000, -31.0000)
@@ -7594,13 +7653,13 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) 
   theme_override_styles/panel = StyleBoxFlat#3dffc1d8878d85af
 event CardHovered(null)
 event unhandled input: motion to (746.0000, 597.0000)
--- checkpoint 504 at frame 3640: #476a4f3d96b83a6e over 140 blocks
--- checkpoint 505 at frame 3641: #104e25eb71ca69f9 over 140 blocks
--- checkpoint 506 at frame 3643: #f7a7466f191c2511 over 140 blocks
--- checkpoint 507 at frame 3647: #32dd237a6e4c8e86 over 140 blocks
--- checkpoint 508 at frame 3655: #951d5dc6b196c95e over 140 blocks
--- checkpoint 509 at frame 3671: #64f98fee450de1f5 over 140 blocks
--- checkpoint 510 at frame 3703: #64f98fee450de1f5 over 140 blocks
+-- checkpoint 504 at frame 3640: #9a7b68b33c6aca62 over 140 blocks
+-- checkpoint 505 at frame 3641: #b843cbb48595da92 over 140 blocks
+-- checkpoint 506 at frame 3643: #3d910b1648744d3f over 140 blocks
+-- checkpoint 507 at frame 3647: #4b24d05d626d9304 over 140 blocks
+-- checkpoint 508 at frame 3655: #07051005f98a06bb over 140 blocks
+-- checkpoint 509 at frame 3671: #0e397744eab3a57e over 140 blocks
+-- checkpoint 510 at frame 3703: #0e397744eab3a57e over 140 blocks
 == checkpoint 511 at frame 3704: the hero battle's opening hand: the pointer left the hand
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (740.0000, 17.0000)
@@ -7763,10 +7822,6 @@ resource Image#91401be281918353
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #8a0d9e8ce342bc64}
 resource ImageTexture#19fa999512b40252
   image = Image#91401be281918353
-resource Image#511812ca352a9163
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #22ccbb3d4d56767b}
-resource ImageTexture#1ccdd07ec6a24490
-  image = Image#511812ca352a9163
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[0]~ PanelContainer (CardWidget) visible
   position = (20.0000, 17.0000)
   size = (160.0001, 226.0000)
@@ -8137,6 +8192,17 @@ node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Pan
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (4.0000, 4.0000)
+  size = (20.0000, 16.0000)
+  minimum_size = (15.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "✹2"
+  horizontal_alignment = 1
+  vertical_alignment = 1
 node /HandGolden/[0]CommandDock/[0]Row/[1]Hand/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
   size = (4.0000, 28.0000)

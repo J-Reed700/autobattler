@@ -18,8 +18,8 @@ internal sealed class HandPlays
     }
 
     public IEnumerable<GoldenCue> Play() => WidgetCues.InTurn(
-        () => PointAt("card_stoke_the_forge", "the forge card hovered"),
-        () => Played("card_stoke_the_forge", "the forge card played under the pointer, its Star paying the hammer's"),
+        () => PointAt("card_forge_stoke_bellows", "the bellows card hovered"),
+        () => Played("card_forge_stoke_bellows", "the bellows card played under the pointer, its Ember paying the hammer's"),
         () => PointAt("card_hammer_of_dawn", "the hammer hovered"),
         () => _stage.Pointer.Click("the hammer clicked"),
         MovedAway,
