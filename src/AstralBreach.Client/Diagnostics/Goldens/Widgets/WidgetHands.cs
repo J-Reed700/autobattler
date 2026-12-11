@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Widgets;
 /// <summary>
 /// Four seeded battles whose six-card decks are drawn whole into the opening hand, so between them the hands hold
 /// every kind of card a hand shows: unit, order, augment with and without a slot, banner, X-cost plain and upgraded,
-/// Star cost, Stars granted, Heroic, legendary hero, reforming, every target rule a card carries, and an upgrade, an
+/// Ember cost, Ember granted, Heroic, legendary hero, reforming, every target rule a card carries, and an upgrade, an
 /// enchantment and items, alone and together.
 /// </summary>
 internal static class WidgetHands
@@ -15,10 +15,10 @@ internal static class WidgetHands
     private const string Commander = "vaelis";
     private const string Encounter = "enc_01_skirmish";
 
-    /// <summary>Orders that pay in Energy, Stars or both, a geared unit, a slotted augment and a banner.</summary>
+    /// <summary>Orders that pay in Energy, Ember or both, a geared unit, a slotted augment and a banner.</summary>
     public static WidgetBattle Payments(IContentCatalog catalog) => Battle(catalog, 0x5A11D001UL,
     [
-        Plain("card_stoke_the_forge"),
+        Plain("card_forge_stoke_bellows"),
         Plain("card_hammer_of_dawn"),
         new BattleDeckCard(new CardDefId("card_aegis_bulwark"), UpgradeLevel: 1, PromotionTiers.Base, new EnchantmentDefId("ench_vampiric"), [new ItemDefId("item_aegis_core")]),
         Plain("card_astral_nova"),
@@ -37,7 +37,7 @@ internal static class WidgetHands
         Plain("card_bone_drone"),
     ]);
 
-    /// <summary>An unslotted augment, a Star-cost hero unit, an upgraded X-cost, Stars granted, an enchantment and items.</summary>
+    /// <summary>An unslotted augment, an Ember-cost hero unit, an upgraded X-cost, Ember granted, an enchantment and items.</summary>
     public static WidgetBattle Loadouts(IContentCatalog catalog) => Battle(catalog, 0x5A11D003UL,
     [
         Plain("card_hardlight_link"),
@@ -48,7 +48,7 @@ internal static class WidgetHands
         new BattleDeckCard(new CardDefId("card_railgunner"), UpgradeLevel: 0, PromotionTiers.Base, EnchantmentId: null, [new ItemDefId("item_vampiric_fang"), new ItemDefId("item_thorns_carapace")]),
     ]);
 
-    /// <summary>The other augment slots, an ally and an enemy order, a unit that grants Stars and an ally order with a Star cost.</summary>
+    /// <summary>The other augment slots, an ally and an enemy order, a unit that grants Ember and an ally order with an Ember cost.</summary>
     public static WidgetBattle Armory(IContentCatalog catalog) => Battle(catalog, 0x5A11D004UL,
     [
         Plain("card_arm_gilded_plate"),

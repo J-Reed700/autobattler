@@ -27,15 +27,15 @@ internal sealed class HandCardKinds
             .Concat(Labelled("opening", WidgetHands.Loadouts(_catalog).Hand))
             .Concat(Labelled("opening", WidgetHands.Armory(_catalog).Hand));
 
-        // Stars from the forge pay the hammer's Star cost; the bulwark and the nova then spend every Energy point.
-        payments.Play("card_stoke_the_forge");
-        IReadOnlyList<CardSnapshot> afterStars = payments.Hand;
+        // Ember from the bellows pays the hammer's Ember cost; the bulwark and the nova then spend every Energy point.
+        payments.Play("card_forge_stoke_bellows");
+        IReadOnlyList<CardSnapshot> afterEmber = payments.Hand;
         payments.Play("card_aegis_bulwark");
         payments.Play("card_astral_nova");
         return opening
-            .Concat(Labelled("with a Star", afterStars.Where(c => c.DefId.Value == "card_hammer_of_dawn")))
+            .Concat(Labelled("with Ember", afterEmber.Where(c => c.DefId.Value == "card_hammer_of_dawn")))
             .Concat(Labelled("no Energy left", payments.Hand))
-            .Concat(Synthesized(afterStars));
+            .Concat(Synthesized(afterEmber));
     }
 
     private static IEnumerable<(string, CardSnapshot)> Labelled(string state, IEnumerable<CardSnapshot> cards) =>

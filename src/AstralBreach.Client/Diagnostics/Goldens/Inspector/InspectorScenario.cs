@@ -60,8 +60,10 @@ internal sealed class InspectorScenario
 
     private IEnumerable<GoldenCue> Cards()
     {
+        var seenLabels = new HashSet<string>(StringComparer.Ordinal);
         foreach ((string label, CardSnapshot card) in new HandCardKinds(_catalog).All())
         {
+            seenLabels.Add(label);
             _dock.Inspector.ShowCard(card);
             _lastCard = card;
             yield return GoldenCue.Checkpoint($"card: {label}");
@@ -69,6 +71,13 @@ internal sealed class InspectorScenario
             {
                 yield return cue;
             }
+        }
+
+        string[] unmatched = [.. InspectorCardClicks.ExpectedLabels.Where(label => !seenLabels.Contains(label))];
+        if (unmatched.Length > 0)
+        {
+            throw new InvalidOperationException(
+                $"InspectorCardClicks names card labels never shown by the scenario: {string.Join(", ", unmatched)}.");
         }
 
         // The same card again changes nothing.

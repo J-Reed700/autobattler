@@ -505,7 +505,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 7 at frame 8: card_stoke_the_forge, opening
+== checkpoint 7 at frame 8: card_forge_stoke_bellows, opening
 resource ShaderMaterial#22a10cde9ee8ebbe
   shader = Shader#034ec07f8c19c6d1
   render_priority = 0
@@ -518,10 +518,10 @@ resource ShaderMaterial#22a10cde9ee8ebbe
   shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
   shader_parameter/foil_strength: Float = Float 0.0000
   shader_parameter/shimmer_speed: Float = never set, shader default 1.1
-resource Image#7424c22860e94b49
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
-resource ImageTexture#4317512428274764
-  image = Image#7424c22860e94b49
+resource Image#511812ca352a9163
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #22ccbb3d4d56767b}
+resource ImageTexture#1ccdd07ec6a24490
+  image = Image#511812ca352a9163
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -575,7 +575,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "2"
+  text = "0"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
@@ -605,7 +605,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#6de7ce31a81cb51f
   theme_override_font_sizes/font_size = 12
-  text = "Stoke the Forge"
+  text = "Stoke the Bellows"
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
@@ -615,7 +615,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#4317512428274764
+  texture = ImageTexture#1ccdd07ec6a24490
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
@@ -631,12 +631,12 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 10
-  theme_override_font_sizes/bold_font_size = 10
-  theme_override_font_sizes/bold_italics_font_size = 10
-  theme_override_font_sizes/italics_font_size = 10
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  theme_override_font_sizes/bold_italics_font_size = 11
+  theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[267] #5c7de78763c0ded4
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -675,7 +675,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 9
-  text = "+✹1"
+  text = "+✹2"
   horizontal_alignment = 1
   vertical_alignment = 1
 == checkpoint 8 at frame 9: card_hardlight_pylon, opening
@@ -890,6 +890,10 @@ resource ShaderMaterial#0fa85a54a940cb3b
   shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
   shader_parameter/foil_strength: Float = Float 0.0000
   shader_parameter/shimmer_speed: Float = never set, shader default 1.1
+resource Image#7424c22860e94b49
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #a901d4e8676ee26e}
+resource ImageTexture#4317512428274764
+  image = Image#7424c22860e94b49
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (160.0000, 226.0000)
@@ -2439,10 +2443,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 == checkpoint 20 at frame 21: card_celestial_hoard, opening
-resource Image#511812ca352a9163
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #22ccbb3d4d56767b}
-resource ImageTexture#1ccdd07ec6a24490
-  image = Image#511812ca352a9163
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -2607,17 +2607,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer vi
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#68d57ef3b5135426
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visible
-  position = (4.0000, 1.0000)
-  size = (18.0000, 13.0000)
-  minimum_size = (18.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 9
-  text = "+✹2"
-  horizontal_alignment = 1
-  vertical_alignment = 1
 == checkpoint 21 at frame 22: card_hardlight_link, opening
 resource ShaderMaterial#183440790d2458e2
   shader = Shader#034ec07f8c19c6d1
@@ -3956,20 +3945,25 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 30 at frame 31: card_hammer_of_dawn, with a Star
-node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, 9.0000)
-  size = (160.0000, 226.0000)
-  minimum_size = (160.0000, 226.0000)
-  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
-  custom_minimum_size = (160.0000, 226.0000)
-  layout_mode = 0
-  offset_left = 384.0000
-  offset_top = 9.0000
-  offset_right = 544.0000
-  offset_bottom = 235.0000
-  pivot_offset = (80.0000, 113.0000)
-  theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
+== checkpoint 30 at frame 31: card_hammer_of_dawn, with Ember
+resource StyleBoxFlat#179d8cd7440be9c8
+  content_margin_left = 4.0000
+  content_margin_top = 0.0000
+  content_margin_right = 4.0000
+  content_margin_bottom = 0.0000
+  bg_color = rgba(0.1800, 0.1300, 0.0400, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_offset = (0.0000, 3.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -3979,16 +3973,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   size_flags_vertical = 3
   mouse_filter = 2
   theme_override_constants/separation = 0
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 0.0000)
-  size = (158.0000, 2.0000)
-  minimum_size = (0.0000, 2.0000)
-  custom_minimum_size = (0.0000, 2.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 0
-  mouse_filter = 2
-  color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (158.0000, 222.0000)
@@ -4023,13 +4007,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (20.0000, 16.0000)
   minimum_size = (15.0000, 16.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 11
   text = "✹2"
@@ -4057,7 +4041,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#0fa85a54a940cb3b
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4072,7 +4056,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_colors/default_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
@@ -4085,19 +4069,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   text = text[306] #466c3c4c571bea0e
   scroll_active = false
   meta_underlined = false
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (142.0000, 13.0000)
-  minimum_size = (1.0000, 13.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "NEED ✹"
-  vertical_alignment = 1
-  clip_text = true
-  text_overrun_behavior = 3
 == checkpoint 31 at frame 32: card_arm_starforged_glaive, no Energy left
 resource StyleBoxFlat#cc3e0b03fa33efeb
   content_margin_left = 3.0000
@@ -4129,6 +4100,19 @@ resource ShaderMaterial#b652c021901f9672
   shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
   shader_parameter/foil_strength: Float = Float 0.0000
   shader_parameter/shimmer_speed: Float = never set, shader default 1.1
+node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
+  position = (384.0000, 9.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
+  custom_minimum_size = (160.0000, 226.0000)
+  layout_mode = 0
+  offset_left = 384.0000
+  offset_top = 9.0000
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
+  theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -4202,7 +4186,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
   size = (68.0000, 28.0000)
@@ -4408,7 +4392,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
   size = (42.0000, 28.0000)
@@ -4556,7 +4540,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
   size = (68.0000, 28.0000)
@@ -4632,19 +4616,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 35 at frame 36: synthesized: the hammer as an order for an empty deploy hex
-node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, 9.0000)
-  size = (160.0000, 226.0000)
-  minimum_size = (160.0000, 226.0000)
-  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
-  custom_minimum_size = (160.0000, 226.0000)
-  layout_mode = 0
-  offset_left = 384.0000
-  offset_top = 9.0000
-  offset_right = 544.0000
-  offset_bottom = 235.0000
-  pivot_offset = (80.0000, 113.0000)
-  theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -4663,7 +4634,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   size_flags_horizontal = 3
   size_flags_vertical = 0
   mouse_filter = 2
-  color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
+  color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (158.0000, 222.0000)
@@ -4698,7 +4669,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
   size = (42.0000, 28.0000)
@@ -4732,7 +4703,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  material = ShaderMaterial#0fa85a54a940cb3b
+  material = ShaderMaterial#22a10cde9ee8ebbe
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4747,7 +4718,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_colors/default_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
@@ -4766,26 +4737,14 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "NEED ✹"
+  text = "DEPLOY HEX"
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
 == checkpoint 36 at frame 37: synthesized: the glaive as an augment that deploys or promotes
-node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, 9.0000)
-  size = (160.0000, 226.0000)
-  minimum_size = (160.0000, 226.0000)
-  custom_minimum_size = (160.0000, 226.0000)
-  layout_mode = 0
-  offset_left = 384.0000
-  offset_top = 9.0000
-  offset_right = 544.0000
-  offset_bottom = 235.0000
-  pivot_offset = (80.0000, 113.0000)
-  theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (158.0000, 224.0000)
@@ -4839,7 +4798,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
+  theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
   size = (68.0000, 28.0000)
@@ -4972,10 +4931,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 39 at frame 40: right-clicked: pressed
--- checkpoint 40 at frame 41: #19848d6687a7a3a8 over 25 blocks
+-- checkpoint 40 at frame 41: #4530949c42e8a439 over 25 blocks
 event CardSelected(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0)
 == checkpoint 41 at frame 42: clicked: pressed
--- checkpoint 42 at frame 43: #19848d6687a7a3a8 over 25 blocks
+-- checkpoint 42 at frame 43: #4530949c42e8a439 over 25 blocks
 == checkpoint 43 at frame 44: selected by its owner while hovered
 resource StyleBoxFlat#44ba342030667088
   content_margin_left = 1.0000
