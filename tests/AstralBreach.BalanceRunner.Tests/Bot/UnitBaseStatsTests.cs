@@ -1,4 +1,7 @@
 using AstralBreach.BalanceRunner.Bot;
+using AstralBreach.BalanceRunner.Tests.Support;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 
@@ -33,15 +36,46 @@ public sealed class UnitBaseStatsTests
     [Fact]
     public void ATemperedConstructWithoutAUnitCardUsesItsCheapestConstructOrderCost()
     {
-        var construct = new UnitDefId("forge_colossus_construct");
-        int cheapestOrder = ShippedContent.Catalog.Cards.Values
-            .Where(card => card.Play.ForgedConstructs().Contains(construct))
-            .Min(static card => card.Cost.Energy);
+        var construct = new UnitDefId("zz_synthetic_construct");
+        CardDefinition cheapOrder = ConstructOrder("zz_construct_order_2", construct, energy: 2);
+        CardDefinition costlyOrder = ConstructOrder("zz_construct_order_3", construct, energy: 3);
+        var withBothOrders = new ModifiedCatalog(ShippedContent.Catalog, [], [], [cheapOrder, costlyOrder]);
+        var withOnlyCostly = new ModifiedCatalog(ShippedContent.Catalog, [], [], [costlyOrder]);
 
-        Assert.Equal(cheapestOrder, BaseStats.PromotionEnergyCost(construct));
+        Assert.Equal(2, new UnitBaseStats(withBothOrders).PromotionEnergyCost(construct));
+        Assert.Equal(3, new UnitBaseStats(withOnlyCostly).PromotionEnergyCost(construct));
+    }
+
+    [Fact]
+    public void PromotionEnergyCostPrefersAUnitCardOverACheaperConstructOrder()
+    {
+        var construct = new UnitDefId("zz_synthetic_construct");
+        CardDefinition cheapOrder = ConstructOrder("zz_construct_order_1", construct, energy: 1);
+        CardDefinition unitTemplate = ShippedContent.Catalog.GetCard(new CardDefId("card_aegis_bulwark"));
+        CardDefinition constructUnitCard = unitTemplate with
+        {
+            Id = new CardDefId("zz_construct_unit_card"),
+            Cost = unitTemplate.Cost with { Energy = 5 },
+            Play = unitTemplate.Play with { DeployUnitDefId = construct }
+        };
+        var catalog = new ModifiedCatalog(ShippedContent.Catalog, [], [], [cheapOrder, constructUnitCard]);
+
+        Assert.Equal(5, new UnitBaseStats(catalog).PromotionEnergyCost(construct));
     }
 
     [Fact]
     public void AnUnproducibleUnitHasNoPromotionEnergyCost() =>
         Assert.Throws<InvalidOperationException>(() => BaseStats.PromotionEnergyCost(new UnitDefId("breach_trooper")));
+
+    private static CardDefinition ConstructOrder(string id, UnitDefId construct, int energy) =>
+        new(
+            new CardDefId(id),
+            id,
+            "Tempers a synthetic construct.",
+            FactionTags.Neutral,
+            new CardCost(Energy: energy),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.None,
+                OrderEffects: [new ForgeConstructStep(construct, AttackBonus: 1, MaxHpBonus: 1, ShieldBonus: 1)]));
 }

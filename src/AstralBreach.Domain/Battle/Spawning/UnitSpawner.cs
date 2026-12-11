@@ -60,13 +60,7 @@ internal sealed class UnitSpawner(
     /// </summary>
     private void PromoteToStartingTier(Unit unit, UnitArrival arrival)
     {
-        if (!PromotionTiers.IsStartingTier(arrival.StartingTier))
-        {
-            throw new ArgumentOutOfRangeException(
-                nameof(arrival),
-                arrival.StartingTier,
-                $"A unit's starting tier is {PromotionTiers.Base} to {PromotionTiers.Apex}.");
-        }
+        PromotionTiers.RequireStartingTier(arrival.StartingTier, nameof(arrival));
 
         for (int tier = PromotionTiers.Base; tier < arrival.StartingTier; tier++)
         {

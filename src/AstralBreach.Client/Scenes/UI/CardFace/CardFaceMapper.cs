@@ -55,7 +55,7 @@ internal static class CardFaceMapper
 
     private static CardStarCost? StarCost(CardCostSnapshot cost) => cost.StarCost > 0
         ? new CardStarCost(
-            CardFaceText.EmberCost(cost.StarCost),
+            EmberText.Cost(cost.StarCost),
             cost.HasEnoughStars ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent,
             cost.HasEnoughStars ? CardFacePalette.StarCostFill : CardFacePalette.StarCostShortFill)
         : null;
@@ -98,7 +98,7 @@ internal static class CardFaceMapper
 
         if (!card.Cost.IsAffordable)
         {
-            return new CardLine(card.Cost.HasEnoughEnergy ? CardFaceText.NeedEmber : CardFaceText.NoEnergy, AstralPalette.EnemyAccent);
+            return new CardLine(card.Cost.HasEnoughEnergy ? EmberText.Need : CardFaceText.NoEnergy, AstralPalette.EnemyAccent);
         }
 
         if (card.Payload.IsLegendaryHero)
@@ -116,5 +116,5 @@ internal static class CardFaceMapper
     }
 
     private static string? StarsGranted(CardPayloadSnapshot payload) =>
-        payload.StarsGranted > 0 ? CardFaceText.EmbersGranted(payload.StarsGranted) : null;
+        payload.StarsGranted > 0 ? EmberText.Granted(payload.StarsGranted) : null;
 }

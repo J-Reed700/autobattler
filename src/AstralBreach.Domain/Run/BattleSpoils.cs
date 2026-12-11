@@ -48,12 +48,15 @@ internal static class BattleSpoils
     /// <summary>A Flux Surge sector upgrades every card; elsewhere the chance of each grows with the act.</summary>
     private static ImmutableArray<int> UpgradeLevels(int cardCount, SectorModifierRule sector, int actNumber, DeterministicRng rng)
     {
-        double chance = sector.UpgradesEveryRewardCard ? 1.0 : CardUpgradeOdds.ForReward(actNumber);
+        if (sector.UpgradesEveryRewardCard)
+        {
+            return [.. Enumerable.Repeat(CardUpgradeLevel.Upgraded, cardCount)];
+        }
+
         ImmutableArray<int>.Builder levels = ImmutableArray.CreateBuilder<int>(cardCount);
         for (int i = 0; i < cardCount; i++)
         {
-            bool upgraded = chance >= 1.0 || (chance > 0.0 && rng.NextDouble() < chance);
-            levels.Add(upgraded ? CardUpgradeLevel.Upgraded : 0);
+            levels.Add(CardUpgradeOdds.RollForReward(actNumber, rng));
         }
 
         return levels.MoveToImmutable();

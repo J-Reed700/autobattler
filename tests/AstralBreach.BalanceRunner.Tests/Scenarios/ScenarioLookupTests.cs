@@ -52,7 +52,7 @@ public sealed class ScenarioLookupTests
     public void ARosterCommanderTheCatalogLacksIsNamedInTheError()
     {
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(
-            () => CommanderRoster.Resolve(new CatalogWithout(ShippedContent.Catalog, "selene")));
+            () => CommanderRoster.Resolve(new ModifiedCatalog(ShippedContent.Catalog, "selene")));
 
         Assert.Equal("Unknown commander 'selene'.", error.Message);
     }
@@ -71,7 +71,7 @@ public sealed class ScenarioLookupTests
     public void AGauntletEncounterTheCatalogLacksIsNamedInTheError()
     {
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(
-            () => GauntletEncounters.Resolve(new CatalogWithout(ShippedContent.Catalog, "enc_act2_slag_foundry")));
+            () => GauntletEncounters.Resolve(new ModifiedCatalog(ShippedContent.Catalog, "enc_act2_slag_foundry")));
 
         Assert.Equal("Unknown encounter 'enc_act2_slag_foundry'.", error.Message);
     }
@@ -95,7 +95,7 @@ public sealed class ScenarioLookupTests
     public void AScenarioIdTheCatalogLacksIsNamedInTheError(string id, string kind)
     {
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(
-            () => ProgressionScenario.Resolve(new CatalogWithout(ShippedContent.Catalog, id)));
+            () => ProgressionScenario.Resolve(new ModifiedCatalog(ShippedContent.Catalog, id)));
 
         Assert.Equal($"Unknown {kind} '{id}'.", error.Message);
     }
@@ -106,7 +106,7 @@ public sealed class ScenarioLookupTests
         CommanderDefinition vaelis = ShippedContent.Catalog.GetCommander(new CommanderDefId("vaelis"));
         CommanderDefinition kaelen = ShippedContent.Catalog.GetCommander(new CommanderDefId("kaelen"));
         CommanderDefinition kaelenInVaelisFaction = kaelen with { FactionTag = vaelis.FactionTag.ToUpperInvariant() };
-        var catalog = new CatalogWithout(ShippedContent.Catalog, [], [kaelenInVaelisFaction]);
+        var catalog = new ModifiedCatalog(ShippedContent.Catalog, [], [kaelenInVaelisFaction]);
 
         InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => CommanderRoster.Resolve(catalog));
 

@@ -70,7 +70,7 @@ public sealed class EncounterThreatTests
             ActMap map = generator.Generate(RunActs.First, seed, encounters, GeneratorTestContent.Events, Units);
             foreach (MapNode node in map.Nodes.Where(static n => n.NodeType == MapNodeType.Skirmish))
             {
-                if (node.Placement.Floor <= ContentAssigner.EarlySkirmishLastFloor)
+                if (node.Placement.Floor <= FloorRoleConstraintRule.EarlySkirmishLastFloor)
                 {
                     Assert.Contains(node.EncounterId!.Value, gentle);
                 }

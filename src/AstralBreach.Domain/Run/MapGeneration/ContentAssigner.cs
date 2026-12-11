@@ -10,9 +10,6 @@ namespace AstralBreach.Domain.Run.MapGeneration;
 /// </summary>
 internal sealed class ContentAssigner
 {
-    /// <summary>Opening floors that draw from the early skirmish pool when the act splits one out.</summary>
-    internal const int EarlySkirmishLastFloor = FloorRoleConstraintRule.FirstEliteFloor - 1;
-
     private readonly ShuffledBag<EncounterDefId> _skirmishes;
     private readonly ShuffledBag<EncounterDefId>? _earlySkirmishes;
     private readonly ShuffledBag<EncounterDefId> _elites;
@@ -45,7 +42,7 @@ internal sealed class ContentAssigner
         switch (node.AssignedType)
         {
             case MapNodeType.Skirmish:
-                ShuffledBag<EncounterDefId> bag = _earlySkirmishes is not null && node.Floor <= EarlySkirmishLastFloor
+                ShuffledBag<EncounterDefId> bag = _earlySkirmishes is not null && node.Floor <= FloorRoleConstraintRule.EarlySkirmishLastFloor
                     ? _earlySkirmishes
                     : _skirmishes;
                 node.AssignEncounter(PickAvoidingParents(node, bag));
