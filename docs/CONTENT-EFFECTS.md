@@ -242,9 +242,10 @@ The Stasis Bolt order deals flux-scaled damage, then freezes the target, then dr
 
 ## Adding a kind
 
-A new kind is one record, one rule, one reader entry and one row on this page. Prefer composing existing
-kinds: a heal of the ally with the least health plus shield is a `targeted` step with `lowestHealth` (`Allies`)
-and `heal`, not a new kind. A new way to choose targets is just a new selector; every action works with it.
+A new kind is one record, one rule, one reader entry, one threat classification (for steps, selectors and actions) and
+one row on this page. Prefer composing existing kinds: a heal of the ally with the least health plus shield is a
+`targeted` step with `lowestHealth` (`Allies`) and `heal`, not a new kind. A new way to choose targets is just a new
+selector; every action works with it.
 
 1. **Record.** Add a sealed record to `AstralBreach.Domain.Content.Effects` (a step), or to its `Targeting`,
    `Actions`, `Amounts` or `Riders` namespace. Derive from `EffectStep`, `TargetSelector`, `UnitAction`,
@@ -260,7 +261,10 @@ and `heal`, not a new kind. A new way to choose targets is just a new selector; 
 3. **Reader.** Add the kind's entry to the kind table in the matching reader in
    `AstralBreach.Infrastructure.Catalogs.Effects` (`StepJson`, `SelectorJson`, `ActionJson`, `AmountJson` or
    `RiderJson`). Read each field through `JsonFields` with its range, so that a bad value is a content problem.
-4. **Docs.** Add a row to the table above.
-5. **Golden.** If content uses the new kind, the effect characterization golden
+4. **Threat scoring.** If the new kind is an `EffectStep`, `TargetSelector`, or `UnitAction`, add it to the matching
+   switch in `AstralBreach.Domain.Run.MapGeneration.EncounterThreat`.
+   - The test `EncounterThreatClassifiesEveryEffectStepSelectorAndAction` fails until it is classified.
+5. **Docs.** Add a row to the table above.
+6. **Golden.** If content uses the new kind, the effect characterization golden
    (`tests/AstralBreach.Application.Tests/Golden/effects.golden.txt`) gains lines for it. Review the new lines
    before you accept them.
