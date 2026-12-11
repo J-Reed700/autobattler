@@ -12,9 +12,6 @@ internal static class CardFaceText
     /// <summary>The cue of a card the player lacks the Energy for.</summary>
     public const string NoEnergy = "NO ENERGY";
 
-    /// <summary>The cue of a card the player has the Energy but not the Ember for.</summary>
-    public const string NeedEmber = EmberText.Need;
-
     /// <summary>The cue of a legendary hero's card, played once.</summary>
     public const string HeroOnce = "HERO · ONCE";
 
@@ -37,12 +34,6 @@ internal static class CardFaceText
         string tag = card.Profile.IsHero ? HeroTag(baseTag) : baseTag;
         return CardStartingTierText.WithBadge(tag, card.Loadout.StartingTier);
     }
-
-    /// <summary>An Ember cost of <paramref name="embers"/>.</summary>
-    public static string EmberCost(int embers) => EmberText.Cost(embers);
-
-    /// <summary>A grant of <paramref name="embers"/> Ember.</summary>
-    public static string EmbersGranted(int embers) => EmberText.Granted(embers);
 
     /// <summary>The loadout line of a card carrying <paramref name="gearCount"/> items and no enchantment.</summary>
     public static string Gear(int gearCount) => $"GEAR ×{gearCount}";

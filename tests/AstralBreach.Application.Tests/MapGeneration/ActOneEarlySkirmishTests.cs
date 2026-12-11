@@ -8,11 +8,9 @@ using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.MapGeneration;
 
-/// <summary>Verifies that shipped Act 1 maps keep high-threat skirmishes off the opening floors (Floors 0–2).</summary>
+/// <summary>Verifies that shipped Act 1 maps keep high-threat skirmishes off the opening floors.</summary>
 public sealed class ActOneEarlySkirmishTests
 {
-    private const int LastOpeningFloor = FloorRoleConstraintRule.FirstEliteFloor - 1;
-
     [Fact]
     public void ShippedActOneOpeningFloorsNeverRollTheHardestSkirmishes()
     {
@@ -31,7 +29,7 @@ public sealed class ActOneEarlySkirmishTests
         for (ulong seed = 1; seed <= 50; seed++)
         {
             ActMap map = generator.Generate(RunActs.First, seed, encounters, events, catalog.Units);
-            foreach (MapNode node in map.Nodes.Where(static n => n.NodeType == MapNodeType.Skirmish && n.Placement.Floor <= LastOpeningFloor))
+            foreach (MapNode node in map.Nodes.Where(static n => n.NodeType == MapNodeType.Skirmish && n.Placement.Floor <= FloorRoleConstraintRule.EarlySkirmishLastFloor))
             {
                 Assert.DoesNotContain(node.EncounterId!.Value, brutalOpeners);
             }

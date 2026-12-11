@@ -273,6 +273,36 @@ public sealed class RunPlayabilityChecksTests
                 ContentProblemKind.StarterDeckCardNotStarter));
     }
 
+    [Theory]
+    [InlineData("Rarity")]
+    [InlineData("CardType")]
+    public void AStarterCardWithALoaderRejectedRarityOrCardTypeIsNotDoubleReported(string rejectedField)
+    {
+        SyntheticContentCatalog catalog = Real();
+        CommanderDefinition commander = catalog.Commanders.Values.First();
+        CardDefinition nonStarterUnit = catalog.Cards.Values.First(c =>
+            c.Play.CardType == CardType.Unit
+            && !c.IsStarter
+            && FactionTags.FitsCommander(c.FactionTag, commander.FactionTag));
+        catalog.Put(commander with
+        {
+            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds, nonStarterUnit.Id] }
+        });
+        var loaderProblem = new ContentProblem(
+            ContentProblemKind.MissingField,
+            $"cards.json: Cards[{nonStarterUnit.Id.Value}].{rejectedField}",
+            "");
+
+        ContentProblem[] problems =
+        [
+            .. ContentValidator.CreateDefault()
+                .Validate(new LoadedContent<SyntheticContentCatalog>(catalog, [loaderProblem], TestHelpers.RealSources()))
+                .Problems.Where(static problem => problem.Kind == ContentProblemKind.StarterDeckCardNotStarter)
+        ];
+
+        Assert.Empty(problems);
+    }
+
     // The real catalog with its non-starter cards replaced by the given number of units, orders and banners of each
     // faction a commander is of, so every shelf's count is the test's to set.
     private static SyntheticContentCatalog Stocked(
