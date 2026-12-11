@@ -18,6 +18,12 @@ public sealed class FloorRoleConstraintRule : IActMapRule
     /// <summary>The first floor an elite may stand on.</summary>
     public const int FirstEliteFloor = 3;
 
+    /// <summary>Opening floors that draw from the early skirmish pool when the act splits one out.</summary>
+    public const int EarlySkirmishLastFloor = FirstEliteFloor - 1;
+
+    private const string MythicRealm = "Mythic Breach";
+    private const string VoidRealm = "Void Dimension";
+
     public string Name => "FloorRoleConstraint";
 
     public void Validate(ActMap map, List<ActMapRuleViolation> violations)
@@ -57,58 +63,62 @@ public sealed class FloorRoleConstraintRule : IActMapRule
     private void ValidateMythicBreach(ActMap map, List<ActMapRuleViolation> violations)
     {
         CheckNoBossBeforeItsFloor(map, ActMapLayout.MythicBossFloor, violations);
-        CheckMythicPrepFloor(map, violations);
-        CheckMythicVanguardFloor(map, violations);
+        CheckDistinctFloorRoles(map, ActMapLayout.MythicPrepFloor, MythicRealm, [MapNodeType.ForgeCamp, MapNodeType.VoidMarket], violations);
+        CheckVanguardFloor(map, ActMapLayout.MythicVanguardFloor, MythicRealm, violations);
         CheckBossFloor(map, ActMapLayout.MythicBossFloor, violations);
-    }
-
-    private void CheckMythicPrepFloor(ActMap map, List<ActMapRuleViolation> violations)
-    {
-        IReadOnlyList<MapNode> prepNodes = map.GetFloorNodes(ActMapLayout.MythicPrepFloor);
-        bool hasForge = prepNodes.Count(static node => node.NodeType == MapNodeType.ForgeCamp) == 1;
-        bool hasMarket = prepNodes.Count(static node => node.NodeType == MapNodeType.VoidMarket) == 1;
-        if (prepNodes.Count != 2 || !hasForge || !hasMarket)
-        {
-            violations.Add(new ActMapRuleViolation(
-                Name,
-                $"Floor {ActMapLayout.MythicPrepFloor} of the Mythic Breach must hold one ForgeCamp and one VoidMarket."));
-        }
-    }
-
-    private void CheckMythicVanguardFloor(ActMap map, List<ActMapRuleViolation> violations)
-    {
-        IReadOnlyList<MapNode> vanguard = map.GetFloorNodes(ActMapLayout.MythicVanguardFloor);
-        if (vanguard.Count != 1 || vanguard[0].NodeType != MapNodeType.Elite)
-        {
-            violations.Add(new ActMapRuleViolation(
-                Name,
-                $"Floor {ActMapLayout.MythicVanguardFloor} of the Mythic Breach must hold a single Elite node."));
-        }
     }
 
     private void ValidateVoidDimension(ActMap map, List<ActMapRuleViolation> violations)
     {
         CheckNoBossBeforeItsFloor(map, ActMapLayout.VoidBossFloor, violations);
-        CheckVoidPairFloor(map, ActMapLayout.VoidPrepFloor, MapNodeType.ForgeCamp, MapNodeType.VoidMarket, violations);
+        CheckDistinctFloorRoles(map, ActMapLayout.VoidPrepFloor, VoidRealm, [MapNodeType.ForgeCamp, MapNodeType.VoidMarket], violations);
         CheckVoidSkirmishFloor(map, violations);
-        CheckVoidTripleFloor(map, ActMapLayout.VoidRiftFloor, MapNodeType.Skirmish, MapNodeType.Elite, MapNodeType.AnomalyShrine, violations);
-        CheckVoidTripleFloor(map, ActMapLayout.VoidVaultFloor, MapNodeType.TreasureVault, MapNodeType.VoidMarket, MapNodeType.ForgeCamp, violations);
-        CheckVoidVanguardFloor(map, violations);
+        CheckDistinctFloorRoles(map, ActMapLayout.VoidRiftFloor, VoidRealm, [MapNodeType.Skirmish, MapNodeType.Elite, MapNodeType.AnomalyShrine], violations);
+        CheckDistinctFloorRoles(map, ActMapLayout.VoidVaultFloor, VoidRealm, [MapNodeType.TreasureVault, MapNodeType.VoidMarket, MapNodeType.ForgeCamp], violations);
+        CheckVanguardFloor(map, ActMapLayout.VoidVanguardFloor, VoidRealm, violations);
         CheckBossFloor(map, ActMapLayout.VoidBossFloor, violations);
     }
 
-    private void CheckVoidPairFloor(ActMap map, int floor, MapNodeType first, MapNodeType second, List<ActMapRuleViolation> violations)
+    private void CheckVanguardFloor(ActMap map, int floor, string realm, List<ActMapRuleViolation> violations)
     {
-        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(floor);
-        bool hasFirst = nodes.Count(node => node.NodeType == first) == 1;
-        bool hasSecond = nodes.Count(node => node.NodeType == second) == 1;
-        if (nodes.Count != 2 || !hasFirst || !hasSecond)
+        IReadOnlyList<MapNode> vanguard = map.GetFloorNodes(floor);
+        if (vanguard.Count != 1 || vanguard[0].NodeType != MapNodeType.Elite)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Floor {floor} of the Void Dimension must hold one {first} and one {second}."));
+                $"Floor {floor} of the {realm} must hold a single Elite node."));
         }
     }
+
+    private void CheckDistinctFloorRoles(
+        ActMap map,
+        int floor,
+        string realm,
+        ReadOnlySpan<MapNodeType> expectedRoles,
+        List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(floor);
+        bool matches = nodes.Count == expectedRoles.Length;
+        for (int i = 0; matches && i < expectedRoles.Length; i++)
+        {
+            MapNodeType expected = expectedRoles[i];
+            matches = nodes.Count(node => node.NodeType == expected) == 1;
+        }
+
+        if (!matches)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {floor} of the {realm} must hold {FormatDistinctRoles(expectedRoles)}."));
+        }
+    }
+
+    private static string FormatDistinctRoles(ReadOnlySpan<MapNodeType> roles) => roles.Length switch
+    {
+        2 => $"one {roles[0]} and one {roles[1]}",
+        3 => $"one {roles[0]}, one {roles[1]}, and one {roles[2]}",
+        _ => throw new ArgumentOutOfRangeException(nameof(roles), roles.Length, "Distinct floor role check supports 2 or 3 roles.")
+    };
 
     private void CheckVoidSkirmishFloor(ActMap map, List<ActMapRuleViolation> violations)
     {
@@ -117,38 +127,7 @@ public sealed class FloorRoleConstraintRule : IActMapRule
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Floor {ActMapLayout.VoidSkirmishFloor} of the Void Dimension must hold two Skirmish nodes."));
-        }
-    }
-
-    private void CheckVoidTripleFloor(
-        ActMap map,
-        int floor,
-        MapNodeType first,
-        MapNodeType second,
-        MapNodeType third,
-        List<ActMapRuleViolation> violations)
-    {
-        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(floor);
-        bool hasFirst = nodes.Count(node => node.NodeType == first) == 1;
-        bool hasSecond = nodes.Count(node => node.NodeType == second) == 1;
-        bool hasThird = nodes.Count(node => node.NodeType == third) == 1;
-        if (nodes.Count != 3 || !hasFirst || !hasSecond || !hasThird)
-        {
-            violations.Add(new ActMapRuleViolation(
-                Name,
-                $"Floor {floor} of the Void Dimension must hold one {first}, one {second}, and one {third}."));
-        }
-    }
-
-    private void CheckVoidVanguardFloor(ActMap map, List<ActMapRuleViolation> violations)
-    {
-        IReadOnlyList<MapNode> vanguard = map.GetFloorNodes(ActMapLayout.VoidVanguardFloor);
-        if (vanguard.Count != 1 || vanguard[0].NodeType != MapNodeType.Elite)
-        {
-            violations.Add(new ActMapRuleViolation(
-                Name,
-                $"Floor {ActMapLayout.VoidVanguardFloor} of the Void Dimension must hold a single Elite node."));
+                $"Floor {ActMapLayout.VoidSkirmishFloor} of the {VoidRealm} must hold two Skirmish nodes."));
         }
     }
 

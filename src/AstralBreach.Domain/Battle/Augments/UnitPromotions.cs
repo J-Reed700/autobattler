@@ -23,7 +23,7 @@ internal sealed class UnitPromotions(
     /// Promotes a living unit on the board by one tier and reports it, queued with the events of the command it happens
     /// in and delivered with them.
     /// </summary>
-    public bool TryPromote(UnitId unitId) => TryPromoteFromCard(unitId, PromotionTiers.Base);
+    public bool TryPromote(UnitId unitId) => TryPromoteTo(unitId, PromotionTiers.Next);
 
     /// <summary>
     /// Promotes a living unit on the board using a unit card's starting tier, fitting every tier unlock passed along
@@ -31,14 +31,12 @@ internal sealed class UnitPromotions(
     /// </summary>
     public bool TryPromoteFromCard(UnitId unitId, int cardStartingTier)
     {
-        if (!PromotionTiers.IsStartingTier(cardStartingTier))
-        {
-            throw new ArgumentOutOfRangeException(
-                nameof(cardStartingTier),
-                cardStartingTier,
-                $"A card's starting tier is {PromotionTiers.Base} to {PromotionTiers.Apex}.");
-        }
+        PromotionTiers.RequireStartingTier(cardStartingTier, nameof(cardStartingTier));
+        return TryPromoteTo(unitId, currentTier => PromotionTiers.TierAfterCardPromotion(currentTier, cardStartingTier));
+    }
 
+    private bool TryPromoteTo(UnitId unitId, Func<int, int> targetTierOf)
+    {
         Unit? unit = roster.FindLiving(unitId);
         HexCoord? hex = roster.PositionOf(unitId);
         if (unit is null || !hex.HasValue)
@@ -46,7 +44,7 @@ internal sealed class UnitPromotions(
             return false;
         }
 
-        int targetTier = PromotionTiers.TierAfterCardPromotion(unit.Tier, cardStartingTier);
+        int targetTier = targetTierOf(unit.Tier);
         while (unit.Tier < targetTier)
         {
             unit.Promote();

@@ -27,6 +27,18 @@ public sealed class CardPromotionLoadoutTests
     private static readonly HexCoord AllyHex = HexCoord.FromOffset(1, 1);
 
     [Theory]
+    [InlineData(PromotionTiers.Base, PromotionTiers.Veteran)]
+    [InlineData(PromotionTiers.Veteran, PromotionTiers.Apex)]
+    [InlineData(PromotionTiers.Apex, PromotionTiers.PastApex)]
+    [InlineData(PromotionTiers.PastApex, PromotionTiers.PastApex + 1)]
+    public void NextTierAdvancesByOneAndRejectsBelowBase(int currentTier, int expectedNext)
+    {
+        Assert.Equal(expectedNext, PromotionTiers.Next(currentTier));
+        Assert.Throws<ArgumentOutOfRangeException>(() => PromotionTiers.Next(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => PromotionTiers.Next(-1));
+    }
+
+    [Theory]
     [InlineData(PromotionTiers.Base, PromotionTiers.Base, PromotionTiers.Veteran)]
     [InlineData(PromotionTiers.Base, PromotionTiers.Veteran, PromotionTiers.Apex)]
     [InlineData(PromotionTiers.Base, PromotionTiers.Apex, PromotionTiers.Apex)]

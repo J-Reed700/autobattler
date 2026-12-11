@@ -29,7 +29,7 @@ public sealed class DraftWorldTests
         string[] slot = [.. ShippedContent.Catalog.Encounters.Values
             .Where(e => e.ActNumber == fight.Act && e.Tier == fight.Tier)
             .Select(e => e.Id.Value)];
-        DraftWorld world = DraftWorld.Create(new CatalogWithout(ShippedContent.Catalog, slot));
+        DraftWorld world = DraftWorld.Create(new ModifiedCatalog(ShippedContent.Catalog, slot));
 
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => world.EncountersFor(fight));
 

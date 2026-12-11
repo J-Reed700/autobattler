@@ -48,6 +48,8 @@ public sealed class CardUpgradeRulesTests
     {
         Assert.True(CardInstance.CanBeUpgradedFrom(0));
         Assert.False(CardInstance.CanBeUpgradedFrom(CardUpgradeLevel.Upgraded));
+        Assert.False(CardInstance.IsUpgraded(0));
+        Assert.True(CardInstance.IsUpgraded(CardUpgradeLevel.Upgraded));
     }
 
     [Theory]

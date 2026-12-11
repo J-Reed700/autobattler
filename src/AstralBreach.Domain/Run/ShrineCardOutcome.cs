@@ -23,8 +23,7 @@ internal sealed class ShrineCardOutcome : IShrineOutcome
             new RewardCardDraw(Count: 1, EliteOdds: false, HeroicFirst: false, TracksPity: false));
         CardDefinition card = picks.Cards[0];
         int actNumber = state.ActNumber;
-        double upgradeChance = CardUpgradeOdds.ForReward(actNumber);
-        int offeredLevel = upgradeChance > 0.0 && rng.NextDouble() < upgradeChance ? CardUpgradeLevel.Upgraded : 0;
+        int offeredLevel = CardUpgradeOdds.RollForReward(actNumber, rng);
         int startingTier = CardStartingTierOdds.RollForReward(card, actNumber, rng);
         RunState offered = state with { Offers = picks.History };
         return DraftedCards.JoiningAtTier(offered, content, card.Id, offeredLevel, startingTier);

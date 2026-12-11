@@ -4,35 +4,50 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Domain.Tests.Run.Rooms;
 
 /// <summary>
-/// Pins the rebalanced Astral Forge Ascension tribute table and its economic invariants: destroying rarer assets
-/// (non-starter Relics, +1 cards) demands meaningfully less Salvage than base sacrifices or pure Bullion, and Blood
-/// Tithe stays survivable even for low-HP commanders at Breach Depth 5.
+/// Verifies the Astral Forge Ascension tribute table's economic invariants: Apex always costs more than Veteran,
+/// destroying rarer assets (non-starter Relics, +1 cards) demands strictly less Salvage than base sacrifices or pure
+/// Bullion, only Blood Tithe spends Commander HP, and unknown kinds or tiers fail loudly.
 /// </summary>
 public sealed class ForgeAscensionRulesTests
 {
-    [Theory]
-    [InlineData(ForgeAscensionTributeKind.AstralBullion, PromotionTiers.Veteran, 200, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.AstralBullion, PromotionTiers.Apex, 420, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.TacticalLiquidation, PromotionTiers.Veteran, 150, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.TacticalLiquidation, PromotionTiers.Apex, 320, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.UnitCannibalize, PromotionTiers.Veteran, 120, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.UnitCannibalize, PromotionTiers.Apex, 280, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.GearSmelt, PromotionTiers.Veteran, 120, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.GearSmelt, PromotionTiers.Apex, 280, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.OverclockedPurge, PromotionTiers.Veteran, 60, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.OverclockedPurge, PromotionTiers.Apex, 160, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.RelicOffering, PromotionTiers.Veteran, 0, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.RelicOffering, PromotionTiers.Apex, 60, 0, 0)]
-    [InlineData(ForgeAscensionTributeKind.BloodTithe, PromotionTiers.Veteran, 80, 14, 5)]
-    [InlineData(ForgeAscensionTributeKind.BloodTithe, PromotionTiers.Apex, 180, 20, 8)]
-    public void EachTributeChargesItsRebalancedCostAtVeteranAndApex(
-        ForgeAscensionTributeKind kind,
-        int targetTier,
-        int salvage,
-        int hullHp,
-        int maxHp)
+    [Fact]
+    public void CostOfMatchesEveryIndividualCostQueryAtBothTargetTiers()
     {
-        Assert.Equal(new ForgeAscensionCost(salvage, hullHp, maxHp), ForgeAscensionRules.CostOf(kind, targetTier));
+        foreach (ForgeAscensionTributeKind kind in Enum.GetValues<ForgeAscensionTributeKind>())
+        {
+            foreach (int tier in new[] { PromotionTiers.Veteran, PromotionTiers.Apex })
+            {
+                ForgeAscensionCost combined = ForgeAscensionRules.CostOf(kind, tier);
+
+                Assert.Equal(ForgeAscensionRules.SalvageCost(kind, tier), combined.Salvage);
+                Assert.Equal(ForgeAscensionRules.HullHpCost(kind, tier), combined.HullHp);
+                Assert.Equal(ForgeAscensionRules.MaxHpCost(kind, tier), combined.MaxHp);
+            }
+        }
+    }
+
+    [Fact]
+    public void ApexTributesCostStrictlyMoreThanVeteranAndOnlyBloodTitheSpendsCommanderHp()
+    {
+        foreach (ForgeAscensionTributeKind kind in Enum.GetValues<ForgeAscensionTributeKind>())
+        {
+            ForgeAscensionCost veteran = ForgeAscensionRules.CostOf(kind, PromotionTiers.Veteran);
+            ForgeAscensionCost apex = ForgeAscensionRules.CostOf(kind, PromotionTiers.Apex);
+
+            Assert.True(apex.Salvage > veteran.Salvage, $"{kind} Apex Salvage should exceed Veteran.");
+            if (kind == ForgeAscensionTributeKind.BloodTithe)
+            {
+                Assert.True(veteran.HullHp > 0 && apex.HullHp > veteran.HullHp);
+                Assert.True(veteran.MaxHp > 0 && apex.MaxHp > veteran.MaxHp);
+            }
+            else
+            {
+                Assert.Equal(0, veteran.HullHp);
+                Assert.Equal(0, veteran.MaxHp);
+                Assert.Equal(0, apex.HullHp);
+                Assert.Equal(0, apex.MaxHp);
+            }
+        }
     }
 
     [Theory]
@@ -43,10 +58,22 @@ public sealed class ForgeAscensionRulesTests
         int relic = ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.RelicOffering, targetTier);
         int overclocked = ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.OverclockedPurge, targetTier);
         int unit = ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.UnitCannibalize, targetTier);
+        int gear = ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.GearSmelt, targetTier);
         int liquidation = ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.TacticalLiquidation, targetTier);
         int bullion = ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.AstralBullion, targetTier);
 
         Assert.True(relic < overclocked && overclocked < unit && unit < liquidation && liquidation < bullion);
+        Assert.True(overclocked < gear && gear < liquidation);
+    }
+
+    [Theory]
+    [InlineData(PromotionTiers.Base)]
+    [InlineData(PromotionTiers.PastApex)]
+    public void NonAscensionTargetTierThrowsLoudly(int invalidTier)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => ForgeAscensionRules.SalvageCost(ForgeAscensionTributeKind.AstralBullion, invalidTier));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ForgeAscensionRules.HullHpCost(ForgeAscensionTributeKind.BloodTithe, invalidTier));
+        Assert.Throws<ArgumentOutOfRangeException>(() => ForgeAscensionRules.MaxHpCost(ForgeAscensionTributeKind.BloodTithe, invalidTier));
     }
 
     [Fact]

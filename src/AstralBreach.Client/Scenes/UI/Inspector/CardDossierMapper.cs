@@ -42,7 +42,7 @@ internal static class CardDossierMapper
             typeColor,
             card.Cost.Energy,
             starCost > 0
-                ? new CardStarCost(CardFaceText.EmberCost(starCost), AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill)
+                ? new CardStarCost(EmberText.Cost(starCost), AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill)
                 : null,
             CardFaceText.TypeTag(card, typeTag),
             typeColor.Lerp(AstralPalette.TextSecondary, 0.25f),
