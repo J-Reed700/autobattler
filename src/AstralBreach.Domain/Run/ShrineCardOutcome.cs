@@ -10,6 +10,8 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal sealed class ShrineCardOutcome : IShrineOutcome
 {
+    public bool OffersBenefit(AnomalyChoiceDefinition choice) => choice.Deck.GrantRandomCard;
+
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
         if (!choice.Deck.GrantRandomCard)

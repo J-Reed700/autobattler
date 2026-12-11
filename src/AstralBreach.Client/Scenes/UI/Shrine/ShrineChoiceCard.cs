@@ -24,9 +24,9 @@ internal static class ShrineChoiceCard
         var card = new PanelContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-            MouseFilter = choice.Affordable ? Control.MouseFilterEnum.Stop : Control.MouseFilterEnum.Pass,
-            MouseDefaultCursorShape = choice.Affordable ? Control.CursorShape.PointingHand : Control.CursorShape.Arrow,
-            Modulate = choice.Affordable ? Colors.White : AnomalyShrinePalette.UnaffordableTint
+            MouseFilter = choice.CanChoose ? Control.MouseFilterEnum.Stop : Control.MouseFilterEnum.Pass,
+            MouseDefaultCursorShape = choice.CanChoose ? Control.CursorShape.PointingHand : Control.CursorShape.Arrow,
+            Modulate = choice.CanChoose ? Colors.White : AnomalyShrinePalette.UnaffordableTint
         };
         card.AddThemeStyleboxOverride("panel", normalStyle);
 
@@ -34,7 +34,7 @@ internal static class ShrineChoiceCard
         AddInfo(row, choice);
         Button chooseBtn = AddButton(row, choice, choose);
 
-        if (choice.Affordable)
+        if (choice.CanChoose)
         {
             ShrineCardHover.Track(card, normalStyle, chooseBtn);
             card.GuiInput += @event =>
@@ -85,7 +85,7 @@ internal static class ShrineChoiceCard
         AstralUiKit.StyleBodyLabel(
             label,
             15,
-            choice.Affordable ? AstralPalette.TextPrimary : AstralPalette.TextMuted,
+            choice.CanChoose ? AstralPalette.TextPrimary : AstralPalette.TextMuted,
             semiBold: true);
         infoCol.AddChild(label);
 
@@ -123,7 +123,7 @@ internal static class ShrineChoiceCard
         Button chooseBtn = AstralUiKit.CreateSecondaryButton(choice.Button, minHeight: 38f, fontSize: 12);
         chooseBtn.CustomMinimumSize = new Vector2(136f, 38f);
         chooseBtn.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
-        chooseBtn.Disabled = !choice.Affordable;
+        chooseBtn.Disabled = !choice.CanChoose;
         chooseBtn.Pressed += () => choose(choice.Index);
         row.AddChild(chooseBtn);
         return chooseBtn;

@@ -1,7 +1,6 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Application.Tests.GoldenMaster;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 
@@ -167,10 +166,10 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
 
     private void OfferShrine(RunSession session, RunSnapshot snapshot)
     {
-        AnomalyEventDefinition anomaly = RunPhaseState.Require(snapshot.PhaseState.ActiveEvent, snapshot.Phase);
-        foreach (int choice in Enumerable.Range(0, anomaly.Choices.Count))
+        AnomalyEventSnapshot anomaly = RunPhaseState.Require(snapshot.PhaseState.ActiveEvent, snapshot.Phase);
+        foreach (AnomalyChoiceSnapshot choice in anomaly.Choices)
         {
-            Offer($"anomaly choice {choice}", () => session.ResolveAnomalyChoice(choice));
+            Offer($"anomaly choice {choice.Index}", () => session.ResolveAnomalyChoice(choice.Index));
         }
     }
 

@@ -38,34 +38,67 @@ public sealed class AnomalyShrineMapperTests
     }
 
     [Fact]
-    public void AChoiceTheRunCanPayForCanBeChosen()
+    public void AChoiceWithNoRefusalCanBeChosen()
     {
         var choice = new AnomalyChoiceDefinition("Buy", "Bought.", new AnomalyResourceChange(SalvageDelta: -45));
 
-        ShrineChoiceModel model = AnomalyShrineMapper.Choice(choice, 2, salvage: 45);
+        ShrineChoiceModel model = AnomalyShrineMapper.Choice(new AnomalyChoiceSnapshot(2, choice, Refusal: null));
 
         Assert.Equal(2, model.Index);
         Assert.Equal("Buy", model.Label);
-        Assert.True(model.Affordable);
-        Assert.Equal("CHOOSE", model.Button);
+        Assert.True(model.CanChoose);
+        Assert.Equal(ShrineChoiceText.Choose, model.Button);
         Assert.Equal(ShrineOutcomeTokens.For(choice, affordable: true), model.Tokens);
     }
 
     [Fact]
-    public void AChoiceOutOfReachNamesTheSalvageItNeeds()
+    public void AChoiceRefusedForSalvageNamesTheSalvageItNeeds()
     {
         var choice = new AnomalyChoiceDefinition("Buy", "Bought.", new AnomalyResourceChange(SalvageDelta: -45));
 
-        ShrineChoiceModel model = AnomalyShrineMapper.Choice(choice, 0, salvage: 44);
+        ShrineChoiceModel model = AnomalyShrineMapper.Choice(
+            new AnomalyChoiceSnapshot(0, choice, ShrineChoiceRefusal.InsufficientSalvage));
 
-        Assert.False(model.Affordable);
+        Assert.False(model.CanChoose);
         Assert.Equal("NEED 45 ◈", model.Button);
         Assert.Equal(ShrineOutcomeTokens.For(choice, affordable: false), model.Tokens);
+    }
+
+    [Fact]
+    public void AChoiceRefusedAsAlreadyUpgradedIsDisabledWithAllUpgradedLabelAndAffordableSalvageTone()
+    {
+        var choice = new AnomalyChoiceDefinition(
+            "Slide a Card Under the Die",
+            "Upgraded.",
+            Resources: new AnomalyResourceChange(SalvageDelta: -25),
+            Deck: new AnomalyDeckChange(UpgradeRandomCard: true));
+
+        ShrineChoiceModel model = AnomalyShrineMapper.Choice(
+            new AnomalyChoiceSnapshot(1, choice, ShrineChoiceRefusal.CardAlreadyUpgraded));
+
+        Assert.False(model.CanChoose);
+        Assert.Equal(ShrineChoiceText.AllUpgraded, model.Button);
+        Assert.Equal(ShrineOutcomeTokens.For(choice, affordable: true), model.Tokens);
+        Assert.NotEqual(ShrineOutcomeTokens.For(choice, affordable: false), model.Tokens);
+    }
+
+    [Fact]
+    public void AnUnknownRefusalThrowsLoudly()
+    {
+        var choice = new AnomalyChoiceDefinition("Leave", "Left.");
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            AnomalyShrineMapper.Choice(new AnomalyChoiceSnapshot(0, choice, (ShrineChoiceRefusal)999)));
     }
 
     private RunSnapshot Shrine(AnomalyEventDefinition? anomaly)
     {
         RunSnapshot run = _samples.Run(Inventory([]), armory: null);
-        return run with { Phase = RunPhase.AnomalyShrine, PhaseState = run.PhaseState with { ActiveEvent = anomaly } };
+        AnomalyEventSnapshot? activeEvent = anomaly is null
+            ? null
+            : new AnomalyEventSnapshot(
+                anomaly,
+                [.. anomaly.Choices.Select((choice, index) => new AnomalyChoiceSnapshot(index, choice, Refusal: null))]);
+        return run with { Phase = RunPhase.AnomalyShrine, PhaseState = run.PhaseState with { ActiveEvent = activeEvent } };
     }
 }

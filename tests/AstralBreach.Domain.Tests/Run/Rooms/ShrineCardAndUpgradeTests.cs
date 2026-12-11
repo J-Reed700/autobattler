@@ -88,6 +88,10 @@ public sealed class ShrineCardAndUpgradeTests
         RunAggregate run = FullyUpgradedRunAt(UpgradeShrine());
         int hpBefore = run.CurrentHp;
 
+        IReadOnlyList<ShrineChoiceAvailability> choices = run.OpenShrineChoices();
+        Assert.Equal(ShrineChoiceRefusal.CardAlreadyUpgraded, choices[0].Refusal);
+        Assert.Null(choices[1].Refusal);
+
         Assert.Equal(RunOperationError.CardAlreadyUpgraded, run.ResolveAnomalyChoice(0));
         Assert.Equal(RunPhase.AnomalyShrine, run.Phase);
         Assert.Equal(hpBefore, run.CurrentHp);
@@ -102,6 +106,53 @@ public sealed class ShrineCardAndUpgradeTests
         Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(1));
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
         Assert.Equal(deckBefore - 1, run.Deck.Count);
+    }
+
+    [Fact]
+    public void EveryNonUpgradeBenefitKeepsAnUpgradeChoiceSelectableWhenEveryCardIsUpgraded()
+    {
+        AnomalyChoiceDefinition[] comboChoices =
+        [
+            new("Plus Salvage", "Done.", new AnomalyResourceChange(SalvageDelta: 15), new AnomalyDeckChange(UpgradeRandomCard: true)),
+            new("Plus Hp", "Done.", new AnomalyResourceChange(HpDelta: 10), new AnomalyDeckChange(UpgradeRandomCard: true)),
+            new("Plus MaxHp", "Done.", new AnomalyResourceChange(MaxHpDelta: 5), new AnomalyDeckChange(UpgradeRandomCard: true)),
+            new("Plus Relic", "Done.", Deck: new AnomalyDeckChange(UpgradeRandomCard: true), Loadout: new AnomalyLoadoutChange(GrantRandomRelic: true)),
+            new("Plus Item", "Done.", Deck: new AnomalyDeckChange(UpgradeRandomCard: true), Loadout: new AnomalyLoadoutChange(GrantRandomItem: true)),
+            new("Plus Card", "Done.", Deck: new AnomalyDeckChange(GrantRandomCard: true, UpgradeRandomCard: true)),
+            new("Plus Remove", "Done.", Deck: new AnomalyDeckChange(UpgradeRandomCard: true, RemoveRandomCard: true))
+        ];
+
+        foreach (AnomalyChoiceDefinition choice in comboChoices)
+        {
+            Assert.Null(ShrineResolution.RefusalOf(choice, salvage: 0, hasUpgradableCard: false));
+        }
+
+        var freePureUpgrade = new AnomalyChoiceDefinition(
+            "Free Pure Upgrade",
+            "Done.",
+            Deck: new AnomalyDeckChange(UpgradeRandomCard: true));
+        Assert.Equal(ShrineChoiceRefusal.CardAlreadyUpgraded, ShrineResolution.RefusalOf(freePureUpgrade, salvage: 0, hasUpgradableCard: false));
+        Assert.Null(ShrineResolution.RefusalOf(freePureUpgrade, salvage: 0, hasUpgradableCard: true));
+
+        var pureUpgradeWithCosts = new AnomalyChoiceDefinition(
+            "Pure Paid Upgrade",
+            "Done.",
+            new AnomalyResourceChange(SalvageDelta: -10, HpDelta: -5, MaxHpDelta: -2),
+            new AnomalyDeckChange(UpgradeRandomCard: true));
+
+        Assert.Equal(ShrineChoiceRefusal.InsufficientSalvage, ShrineResolution.RefusalOf(pureUpgradeWithCosts, salvage: 9, hasUpgradableCard: false));
+        Assert.Equal(ShrineChoiceRefusal.CardAlreadyUpgraded, ShrineResolution.RefusalOf(pureUpgradeWithCosts, salvage: 10, hasUpgradableCard: false));
+        Assert.Null(ShrineResolution.RefusalOf(pureUpgradeWithCosts, salvage: 10, hasUpgradableCard: true));
+    }
+
+    [Fact]
+    public void OpenShrineChoicesThrowsWhenTheRunIsNotAtAShrine()
+    {
+        CommanderDefinition commander = VanguardWorld.Commander();
+        ActMap map = TestMaps.Linear(actNumber: RunActs.First, (MapNodeType.AnomalyShrine, null, CardShrineId));
+        RunAggregate run = Start(commander, map, 19UL, ContentWithEvent(commander, map, CardGrantShrine()));
+
+        Assert.Throws<InvalidOperationException>(() => run.OpenShrineChoices());
     }
 
     private static RunAggregate FullyUpgradedRunAt(AnomalyEventDefinition shrine)

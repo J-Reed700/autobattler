@@ -183,8 +183,7 @@ public sealed class ActFourBreachFlowTests : IDisposable
                 Assert.Equal(RunOperationError.None, session.LeaveArmoryRelay().Error);
                 break;
             case RunPhase.AnomalyShrine:
-                int choice = Enumerable.Range(0, snap.PhaseState.ActiveEvent!.Choices.Count)
-                    .First(i => snap.PhaseState.ActiveEvent.Choices[i].Resources.IsAffordableWith(snap.Inventory.Salvage));
+                int choice = snap.PhaseState.ActiveEvent!.Choices.First(static c => c.CanChoose).Index;
                 Assert.Equal(RunOperationError.None, session.ResolveAnomalyChoice(choice).Error);
                 break;
             default:

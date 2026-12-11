@@ -9,6 +9,8 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal sealed class ShrineRemovalOutcome : IShrineOutcome
 {
+    public bool OffersBenefit(AnomalyChoiceDefinition choice) => choice.Deck.RemoveRandomCard;
+
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
         if (!choice.Deck.RemoveRandomCard || !state.Deck.CanLoseCard)

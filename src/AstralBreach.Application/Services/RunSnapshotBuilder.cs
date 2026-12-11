@@ -70,7 +70,11 @@ internal static class RunSnapshotBuilder
 
     private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(
         PendingReward: run.PendingReward is { } reward ? RunPhaseStateMapper.ToSnapshot(reward, catalog) : null,
-        ActiveEvent: run.ActiveEventId is { } eventId ? catalog.GetAnomalyEvent(eventId) : null,
+        ActiveEvent: run.ActiveEventId is { } eventId
+            ? new AnomalyEventSnapshot(
+                catalog.GetAnomalyEvent(eventId),
+                [.. run.OpenShrineChoices().Select(static c => new AnomalyChoiceSnapshot(c.Index, c.Choice, c.Refusal))])
+            : null,
         PendingActTransition: run.PendingActTransition is { } transition ? RunPhaseStateMapper.ToSnapshot(transition) : null,
         VictoryCosmeticReward: run.VictoryCosmeticReward,
         Stops: new RunStopRoomsSnapshot(

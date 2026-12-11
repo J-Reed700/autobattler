@@ -6,7 +6,8 @@ namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// Answering the shrine's event: the chosen choice's outcomes apply in a fixed order, all drawing from one random step,
-/// and the run returns to the map telling what happened, or is lost when the choice destroyed the hull.
+/// and the run returns to the map telling what happened, or is lost when the choice destroyed the hull. Also owns
+/// whether a choice can be taken right now, checked against the same outcome list.
 /// </summary>
 internal static class ShrineResolution
 {
@@ -25,7 +26,45 @@ internal static class ShrineResolution
         new ShrineRemovalOutcome()
     ];
 
-    public static RunChange Resolve(RunState state, RunContent content, int choiceIndex)
+    /// <summary>
+    /// Why a run holding <paramref name="salvage"/> and whose deck <paramref name="hasUpgradableCard"/> cannot take
+    /// <paramref name="choice"/> right now, or null when it can. Pure-upgrade choices are refused when every deck card
+    /// is already upgraded; choices that also offer another outcome stay selectable.
+    /// </summary>
+    internal static ShrineChoiceRefusal? RefusalOf(AnomalyChoiceDefinition choice, int salvage, bool hasUpgradableCard)
+    {
+        ArgumentNullException.ThrowIfNull(choice);
+        if (!choice.Resources.IsAffordableWith(salvage))
+        {
+            return ShrineChoiceRefusal.InsufficientSalvage;
+        }
+
+        if (choice.Deck.UpgradeRandomCard && !hasUpgradableCard && !HasOtherBenefit(choice))
+        {
+            return ShrineChoiceRefusal.CardAlreadyUpgraded;
+        }
+
+        return null;
+    }
+
+    internal static IReadOnlyList<ShrineChoiceAvailability> ChoicesOf(RunState state, RunContent content)
+    {
+        if (state.Position.Room is not ShrineRoom shrine)
+        {
+            throw new InvalidOperationException("The run isn't at an anomaly shrine.");
+        }
+
+        AnomalyEventDefinition anomaly = content.AnomalyEvents[shrine.EventId];
+        int salvage = state.Resources.Salvage;
+        bool hasUpgradable = state.Deck.HasUpgradableCard;
+        return
+        [
+            .. anomaly.Choices.Select((choice, index) =>
+                new ShrineChoiceAvailability(index, choice, RefusalOf(choice, salvage, hasUpgradable)))
+        ];
+    }
+
+    internal static RunChange Resolve(RunState state, RunContent content, int choiceIndex)
     {
         if (state.Position.Room is not ShrineRoom shrine)
         {
@@ -39,14 +78,9 @@ internal static class ShrineResolution
         }
 
         AnomalyChoiceDefinition choice = anomaly.Choices[choiceIndex];
-        if (!choice.Resources.IsAffordableWith(state.Resources.Salvage))
+        if (RefusalOf(choice, state.Resources.Salvage, state.Deck.HasUpgradableCard) is { } refusal)
         {
-            return RunChange.Refused(RunOperationError.InsufficientSalvage);
-        }
-
-        if (ShrineUpgradeOutcome.IsPureUpgradeBlocked(state.Deck, choice))
-        {
-            return RunChange.Refused(RunOperationError.CardAlreadyUpgraded);
+            return RunChange.Refused(ErrorOf(refusal));
         }
 
         (RunState stepped, DeterministicRng rng) = state.Step(ShrineSalt);
@@ -55,4 +89,14 @@ internal static class ShrineResolution
             ? resolved.Lost(RoomOutcome.ShrineChoice(choice.ResultText))
             : resolved.BackOnMap(RoomOutcome.ShrineChoice(choice.ResultText)));
     }
+
+    private static bool HasOtherBenefit(AnomalyChoiceDefinition choice) =>
+        Outcomes.Any(outcome => outcome is not ShrineUpgradeOutcome && outcome.OffersBenefit(choice));
+
+    private static RunOperationError ErrorOf(ShrineChoiceRefusal refusal) => refusal switch
+    {
+        ShrineChoiceRefusal.InsufficientSalvage => RunOperationError.InsufficientSalvage,
+        ShrineChoiceRefusal.CardAlreadyUpgraded => RunOperationError.CardAlreadyUpgraded,
+        _ => throw new ArgumentOutOfRangeException(nameof(refusal), refusal, "Unhandled shrine choice refusal.")
+    };
 }
