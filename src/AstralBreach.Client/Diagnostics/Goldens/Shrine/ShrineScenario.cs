@@ -35,6 +35,9 @@ internal sealed class ShrineScenario
     // A first choice that both gains a card and upgrades one, so the order of its grants shows.
     private static readonly AnomalyEventDefId Broker = new("evt_astral_smuggler");
 
+    // A pure random-upgrade choice, blocked when every card in the deck is already upgraded.
+    private static readonly AnomalyEventDefId Crucible = new("evt_slag_crucible");
+
     private readonly AnomalyShrineView _view;
     private readonly RoomStage _stage;
     private readonly RoomSteps _steps;
@@ -83,7 +86,7 @@ internal sealed class ShrineScenario
             Card(2),
             "a click on its third choice's card, which the run refuses, its own event having two: GameApp ignores it, the screen stays"),
         () => _steps.Show(
-            ShrineSnapshots.WithSalvage(ShrineSnapshots.Showing(Snapshot(), Event(MedTank)), ShortOfSalvage),
+            ShrineSnapshots.WithSalvageShortfall(ShrineSnapshots.Showing(Snapshot(), Event(MedTank)), ShortOfSalvage, refusedChoiceIndex: 0),
             "made: the Overgrown Med-Tank with too little Salvage for its first choice"),
         () => _pointer.Hover(Card(0), "the pointer over the choice out of reach: it stays dark"),
         () => _pointer.Click(Card(0), "a click on its card, which does nothing"),
@@ -94,6 +97,9 @@ internal sealed class ShrineScenario
         () => _steps.Show(
             ShrineSnapshots.Showing(Snapshot(), Event(Broker)),
             "made: the No-Questions Salvage Broker, whose first choice both gains a card and upgrades one"),
+        () => _steps.Show(
+            ShrineSnapshots.WithChoiceRefused(ShrineSnapshots.Showing(Snapshot(), Event(Crucible)), choiceIndex: 0, ShrineChoiceRefusal.CardAlreadyUpgraded),
+            "made: the Slag Crucible with every card upgraded, disabling its pure-upgrade choice"),
         () => _steps.Show(
             ShrineSnapshots.FirstChoiceChangesNothing(Snapshot()), "made: a first choice that changes nothing, with no outcome to list"),
         () => _steps.Show(ShrineSnapshots.LowHull(Snapshot()), "made: the hull low, which turns its readout red"));

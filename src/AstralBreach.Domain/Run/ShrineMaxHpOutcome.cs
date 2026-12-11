@@ -9,6 +9,8 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal sealed class ShrineMaxHpOutcome : IShrineOutcome
 {
+    public bool OffersBenefit(AnomalyChoiceDefinition choice) => choice.Resources.MaxHpDelta > 0;
+
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
         AnomalyResourceChange change = choice.Resources;

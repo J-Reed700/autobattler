@@ -14,7 +14,7 @@ internal static class RunSnapshotAssertions
         AssertBoth(expected.PhaseState.PendingReward, actual.PhaseState.PendingReward, AssertRewardEquivalent);
         AssertBoth(expected.PhaseState.Stops.ActiveShop, actual.PhaseState.Stops.ActiveShop, AssertShopEquivalent);
         AssertBoth(expected.PhaseState.Stops.ActiveForge, actual.PhaseState.Stops.ActiveForge, AssertForgeEquivalent);
-        Assert.Equal(expected.PhaseState.ActiveEvent, actual.PhaseState.ActiveEvent);
+        AssertBoth(expected.PhaseState.ActiveEvent, actual.PhaseState.ActiveEvent, AssertEventEquivalent);
         AssertBoth(expected.PhaseState.PendingActTransition, actual.PhaseState.PendingActTransition, AssertTransitionEquivalent);
         AssertMap(expected, actual);
     }
@@ -121,6 +121,12 @@ internal static class RunSnapshotAssertions
             Assert.Equal(expectedOption.EligibleSacrificeCardIds, actualOption.EligibleSacrificeCardIds);
             Assert.Equal(expectedOption.CanAscendNow, actualOption.CanAscendNow);
         }
+    }
+
+    private static void AssertEventEquivalent(AnomalyEventSnapshot expected, AnomalyEventSnapshot actual)
+    {
+        Assert.Equal(expected.Definition, actual.Definition);
+        Assert.Equal(expected.Choices, actual.Choices);
     }
 
     private static void AssertTransitionEquivalent(ActTransitionSnapshot expected, ActTransitionSnapshot actual)

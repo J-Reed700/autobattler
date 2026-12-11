@@ -1,6 +1,5 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
@@ -176,11 +175,13 @@ internal static class RoomPassage
     private static void ChooseAtShrine(RunSession run)
     {
         RunSnapshot snapshot = run.GetSnapshot();
-        AnomalyEventDefinition shrine = snapshot.PhaseState.ActiveEvent
+        AnomalyEventSnapshot shrine = snapshot.PhaseState.ActiveEvent
             ?? throw new InvalidOperationException("The shrine shows no event.");
         int currentHp = snapshot.Commander.CurrentHp;
-        IEnumerable<int> choices = Enumerable.Range(0, shrine.Choices.Count)
-            .OrderBy(i => currentHp + shrine.Choices[i].Resources.HpDelta <= 0);
+        IEnumerable<int> choices = shrine.Choices
+            .Where(static c => c.CanChoose)
+            .OrderBy(c => currentHp + c.Definition.Resources.HpDelta <= 0)
+            .Select(static c => c.Index);
         if (!choices.Any(choice => run.ResolveAnomalyChoice(choice).Succeeded))
         {
             throw new InvalidOperationException($"The shrine accepted none of its {shrine.Choices.Count} choices.");

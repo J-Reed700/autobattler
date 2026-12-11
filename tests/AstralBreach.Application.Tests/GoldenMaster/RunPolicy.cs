@@ -1,7 +1,6 @@
 using System.Globalization;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 
@@ -196,19 +195,19 @@ internal sealed class RunPolicy
 
     private string ResolveAnomaly(RunSession session, RunSnapshot snapshot)
     {
-        AnomalyEventDefinition anomaly = RunPhaseState.Require(snapshot.PhaseState.ActiveEvent, snapshot.Phase);
-        IReadOnlyList<AnomalyChoiceDefinition> choices = anomaly.Choices;
+        AnomalyEventSnapshot anomaly = RunPhaseState.Require(snapshot.PhaseState.ActiveEvent, snapshot.Phase);
+        IReadOnlyList<AnomalyChoiceSnapshot> choices = anomaly.Choices;
         int start = _anomalyVisits++ % choices.Count;
         for (int offset = 0; offset < choices.Count; offset++)
         {
             int index = (start + offset) % choices.Count;
-            if (choices[index].Resources.IsAffordableWith(snapshot.Inventory.Salvage))
+            if (choices[index].CanChoose)
             {
                 return Do(session.ResolveAnomalyChoice(index), Describe($"anomaly choice {index}"));
             }
         }
 
-        throw new InvalidOperationException($"No affordable choice in anomaly event {anomaly.Id}.");
+        throw new InvalidOperationException($"No selectable choice in anomaly event {anomaly.Definition.Id}.");
     }
 
     private string OpenVault(RunSession session, VaultCacheSnapshot vault)
