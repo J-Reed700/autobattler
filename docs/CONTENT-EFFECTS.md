@@ -38,8 +38,8 @@ camelCase: `OrderEffects` is not `orderEffects`.
 - An action computes its numbers with **amounts**. An amount that scales with Stars or Conduit uses the value
   the step started with. The source's flux and tier are read when the amount is computed. An effect with no
   source unit counts flux 0 and no apex multiplier.
-- Steps that grant the player a resource (`bankEnergy`, `drawCards`, `grantEnergy`, `gainStars`) and the
-  `rewardOnKill` rider do nothing when the effect acts for the enemy.
+- Steps that grant the player a resource (`bankEnergy`, `drawCards`, `grantEnergy`, `gainStars`,
+  `forgeConstruct`) and the `rewardOnKill` rider do nothing when the effect acts for the enemy.
 
 ## JSON rules
 

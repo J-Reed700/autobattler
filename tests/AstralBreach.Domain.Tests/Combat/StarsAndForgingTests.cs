@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
@@ -133,6 +134,24 @@ public sealed class StarsAndForgingTests
         Assert.Contains(
             _fixture.Events.Events.OfType<UnitPromotedEvent>(),
             e => e.UnitId == colossus.Id && e.NewTier == 2);
+    }
+
+    [Fact]
+    public void AnEnemyForgeBuildsNoConstructWhereThePlayersForgeBuildsOne()
+    {
+        BattleAggregate battle = _fixture.CreateBattle([]);
+        Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
+        ForgeConstructStep[] forge = [new ForgeConstructStep(ForgeColossusDefId, AttackBonus: 5, MaxHpBonus: 10, ShieldBonus: 18)];
+        var executor = new EffectExecutor();
+
+        executor.Execute(forge, new EffectContext(battle, enemy, Faction.Enemy, null, null, SourceHex: null, XValue: 0));
+
+        Assert.DoesNotContain(battle.GetAliveUnits(Faction.Player), static u => u.Definition.Id == ForgeColossusDefId);
+        Assert.DoesNotContain(battle.GetAliveUnits(Faction.Enemy), static u => u.Definition.Id == ForgeColossusDefId);
+
+        executor.Execute(forge, new EffectContext(battle, battle.PlayerCommander, Faction.Player, null, null, SourceHex: null, XValue: 0));
+
+        Assert.Contains(battle.GetAliveUnits(Faction.Player), static u => u.Definition.Id == ForgeColossusDefId);
     }
 
     private (BattleAggregate Battle, CardInstance Hoard, CardInstance Spend, Unit Enemy) StarScenario()
