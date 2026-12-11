@@ -49,6 +49,8 @@ internal sealed class EncounterReadout
         titleRow.AddChild(_name);
 
         (_badgesScroll, _badgesRow) = BuildBadgesStrip(stack);
+        _badgesScroll.Resized += SyncOverflowMode;
+        _badgesRow.MinimumSizeChanged += SyncOverflowMode;
         _doctrineBadge = AddDoctrineBadge(_badgesRow, AstralPalette.EnemyAccent, out _doctrineLabel);
         _sectorBadge = AddBadge(_badgesRow, Control.MouseFilterEnum.Stop, AstralPalette.AccentBrass, 0.14f, new Vector2I(6, 1), "", out _sectorLabel);
     }
@@ -101,6 +103,22 @@ internal sealed class EncounterReadout
         ShowPhase(BossPhaseBadges.Of(battle));
         Apply(_sectorBadge, _sectorLabel, EncounterBadges.SectorOf(battle.Encounter));
         _badgesScroll.Visible = _doctrineBadge.Visible || (_phaseBadge is { Visible: true }) || _sectorBadge.Visible;
+        SyncOverflowMode();
+    }
+
+    // Reserve scrollbar height only when the visible badges actually exceed the strip width, so normal battles keep
+    // their compact two-row HUD height without silently hiding overflowing boss badges.
+    private void SyncOverflowMode()
+    {
+        bool overflows = _badgesScroll.Visible
+            && EncounterReadoutOverflow.Overflows(_badgesRow.GetCombinedMinimumSize().X, _badgesScroll.Size.X);
+        ScrollContainer.ScrollMode desired = overflows
+            ? ScrollContainer.ScrollMode.Auto
+            : ScrollContainer.ScrollMode.ShowNever;
+        if (_badgesScroll.HorizontalScrollMode != desired)
+        {
+            _badgesScroll.HorizontalScrollMode = desired;
+        }
     }
 
     private void ShowPhase(EncounterBadge? phaseLook)
