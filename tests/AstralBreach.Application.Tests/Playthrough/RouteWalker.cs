@@ -1,7 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Tests.Playthrough;
@@ -153,7 +152,7 @@ internal sealed class RouteWalker
     private static void ResolveShrine(RunSession session, RunSnapshot room)
     {
         Assert.NotNull(room.PhaseState.ActiveEvent);
-        int choice = PickSafeAnomalyChoiceIndex(room.PhaseState.ActiveEvent, room.Inventory.Salvage);
+        int choice = PickSafeAnomalyChoiceIndex(room.PhaseState.ActiveEvent);
         Assert.Equal(RunOperationError.None, session.ResolveAnomalyChoice(choice).Error);
     }
 
@@ -178,28 +177,27 @@ internal sealed class RouteWalker
     }
 
     /// <summary>
-    /// The first choice the run can pay for that costs it no health, else the first it can pay for: the walker needs a
-    /// shrine resolved, not the best resolution. Throws when the run can pay for none, since no choice could resolve it.
+    /// The first selectable choice that costs the run no health, else the first selectable one: the walker needs a
+    /// shrine resolved, not the best resolution. Throws when none is selectable, since no choice could resolve it.
     /// </summary>
-    private static int PickSafeAnomalyChoiceIndex(AnomalyEventDefinition anomaly, int currentSalvage)
+    private static int PickSafeAnomalyChoiceIndex(AnomalyEventSnapshot anomaly)
     {
-        for (int i = 0; i < anomaly.Choices.Count; i++)
+        foreach (AnomalyChoiceSnapshot choice in anomaly.Choices)
         {
-            AnomalyChoiceDefinition choice = anomaly.Choices[i];
-            if (choice.Resources.SalvageDelta >= -currentSalvage && choice.Resources.HpDelta >= 0 && choice.Resources.MaxHpDelta >= 0)
+            if (choice.CanChoose && choice.Definition.Resources.HpDelta >= 0 && choice.Definition.Resources.MaxHpDelta >= 0)
             {
-                return i;
+                return choice.Index;
             }
         }
 
-        for (int i = 0; i < anomaly.Choices.Count; i++)
+        foreach (AnomalyChoiceSnapshot choice in anomaly.Choices)
         {
-            if (anomaly.Choices[i].Resources.SalvageDelta >= -currentSalvage)
+            if (choice.CanChoose)
             {
-                return i;
+                return choice.Index;
             }
         }
 
-        throw new InvalidOperationException($"The run has {currentSalvage} salvage, and none of the choices of shrine {anomaly.Id} is one it can pay for.");
+        throw new InvalidOperationException($"None of the choices of shrine {anomaly.Definition.Id} is selectable.");
     }
 }

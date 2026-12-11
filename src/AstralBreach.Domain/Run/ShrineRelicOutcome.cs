@@ -6,6 +6,8 @@ namespace AstralBreach.Domain.Run;
 /// <summary>The choice grants a random unowned relic, if any is left.</summary>
 internal sealed class ShrineRelicOutcome : IShrineOutcome
 {
+    public bool OffersBenefit(AnomalyChoiceDefinition choice) => choice.Loadout.GrantRandomRelic;
+
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
         if (!choice.Loadout.GrantRandomRelic)
