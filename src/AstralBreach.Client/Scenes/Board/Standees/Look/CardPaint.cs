@@ -1,14 +1,13 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 
 /// <summary>
 /// What a standee's card shows of its unit beside the portrait: its rim color, its statuses, its tier's foil from 0 to
-/// 1, its shield as a share of its max HP, 1 for a large unit or 0 for any other, whether the portrait is mirrored, and
-/// its cosmetic frame shader parameters.
+/// 1, its shield as a share of its max HP, 1 for a large unit or 0 for any other, and its cosmetic frame shader
+/// parameters.
 /// </summary>
 internal sealed record CardPaint(
     Color Rim,
@@ -16,7 +15,6 @@ internal sealed record CardPaint(
     float TierGlow,
     float Shield,
     float Commander,
-    bool Mirrored,
     CardFramePaint Frame)
 {
     // The least foil a foiled card shows, whatever its tier.
@@ -35,7 +33,6 @@ internal sealed record CardPaint(
             foiled ? Mathf.Max(GlowOf(rank), FoilGlow) : GlowOf(rank),
             UnitVitals.ShieldRatio(unit),
             rank.Large ? 1.0f : 0.0f,
-            unit.Faction != Faction.Enemy,
             frame);
     }
 

@@ -55,12 +55,6 @@ public sealed class CardPaintTests
     public void AUnitWithNoMaxHpShowsNoShield() =>
         Assert.Equal(0.0f, CardPaint.Of(StandeeUnits.Of(Faction.Player).Shielded(5, 0), Rim, foiled: false, CardFramePaint.None).Shield);
 
-    [Theory]
-    [InlineData(Faction.Player, true)]
-    [InlineData(Faction.Enemy, false)]
-    public void OnlyThePlayersPortraitsAreMirroredToFaceTheEnemy(Faction faction, bool mirrored) =>
-        Assert.Equal(mirrored, CardPaint.Of(StandeeUnits.Of(faction), Rim, foiled: false, CardFramePaint.None).Mirrored);
-
     [Fact]
     public void OnlyCommandersAndBossesAreMarkedAsCommanders()
     {
