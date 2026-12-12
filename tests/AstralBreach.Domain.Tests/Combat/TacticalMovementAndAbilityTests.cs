@@ -39,7 +39,8 @@ public sealed class TacticalMovementAndAbilityTests
         Unit highestRawManaNotReady = NewUnit(3, Faction.Enemy).WithMaxMana(120).WithAbility(dummyAbility).Build();
         highestRawManaNotReady.AddMana(115);
 
-        Unit actor = NewUnit(99, Faction.Player).Targeting(TargetingPriority.HighestMana).Build();
+        // All three are within the actor's reach, so the role alone ranks them.
+        Unit actor = NewUnit(99, Faction.Player).Targeting(TargetingPriority.HighestMana).WithRange(3).Build();
         TargetSelection? picked = new TargetingPolicyResolver().SelectTarget(TargetingContext.WithoutThreat(
             new PositionedUnit(actor, HexCoord.FromOffset(0, 2)),
             [

@@ -60,7 +60,8 @@ public sealed class CombatTickWiringTests
             "Pull",
             "Pulls every enemy one hex toward the target's hex.",
             [TestSteps.PullEnemiesToCenter(damage: 0, distance: 1)]);
-        BattleAggregate battle = ClashPulseBattle(CommanderWith(pullEnemiesToTheTarget), [(6, 3), (2, 2)]);
+        // Both enemies stand beyond the caster's reach, so it targets the further one.
+        BattleAggregate battle = ClashPulseBattle(CommanderWith(pullEnemiesToTheTarget), [(6, 3), (4, 3)]);
         List<UnitId> enemies = EnemyIds(battle);
         HexCoord casterPos = PositionOf(battle, battle.PlayerCommanderId);
         HexCoord targetPos = PositionOf(battle, enemies[0]);
@@ -115,11 +116,11 @@ public sealed class CombatTickWiringTests
     }
 
     /// <summary>
-    /// A skirmisher whose dash is cooling down steps toward its target, which is out of range, from beside an enemy:
-    /// that step is no retreat, so the tick only counts the cooldown down.
+    /// A skirmisher whose dash is cooling down cannot retreat from the enemy beside it, and that enemy is in reach, so
+    /// it holds its hex to fight rather than walking to the further one; the tick only counts the dash down.
     /// </summary>
     [Fact]
-    public void ASkirmisherCoolingDownThatStepsTowardItsTargetFromBesideAnEnemyKeepsCountingItsDashDown()
+    public void ASkirmisherCoolingDownBesideAnEnemyHoldsToFightItAndKeepsCountingItsDashDown()
     {
         const int DashCooldownTicks = 20;
         BattleAggregate battle = ClashPulseBattle(CommanderWith(ability: null), [(2, 1), (6, 1)]);
@@ -128,6 +129,23 @@ public sealed class CombatTickWiringTests
         HexCoord start = PositionOf(battle, skirmisher.Id);
         Assert.Equal(1, start.DistanceTo(PositionOf(battle, EnemyIds(battle)[0])));
         Assert.True(start.DistanceTo(PositionOf(battle, EnemyIds(battle)[1])) > skirmisher.Stats.Range);
+
+        TickOnce(battle);
+
+        Assert.Equal(start, PositionOf(battle, skirmisher.Id));
+        Assert.Equal(DashCooldownTicks - 1, skirmisher.SkirmishDashCooldownTicks);
+    }
+
+    /// <summary>A skirmisher whose dash is cooling down steps toward a target out of reach: no retreat, so the tick only counts the dash down.</summary>
+    [Fact]
+    public void ASkirmisherCoolingDownThatStepsTowardItsTargetKeepsCountingItsDashDown()
+    {
+        const int DashCooldownTicks = 20;
+        BattleAggregate battle = ClashPulseBattle(CommanderWith(ability: null), [(6, 1)]);
+        Unit skirmisher = DeploySkirmisher(battle, HexCoord.FromOffset(1, 1));
+        skirmisher.StartDashCooldown(DashCooldownTicks);
+        HexCoord start = PositionOf(battle, skirmisher.Id);
+        Assert.True(start.DistanceTo(PositionOf(battle, EnemyIds(battle)[0])) > skirmisher.Stats.Range);
 
         TickOnce(battle);
 
