@@ -90,18 +90,21 @@ Each of these was found and fixed across the codebase. Bringing one back fails r
 
 ## Verify before you commit
 
-At your final commit, run the full gate in [ARCHITECTURE.md §4](docs/ARCHITECTURE.md#4-verification-gates), and all
-of it must pass:
-- the builds;
-- every test project;
-- the architecture tests in all four configurations;
-- `tools/smoke.sh`, `tools/sfx-golden.sh` and `tools/client-goldens.sh`.
+`tools/gate.sh` runs the gate in [ARCHITECTURE.md §4](docs/ARCHITECTURE.md#4-verification-gates): the builds, the
+test projects, the architecture tests in all four configurations, and `tools/smoke.sh`, `tools/sfx-golden.sh` and
+`tools/client-goldens.sh`, each scene on its own.
+- **At every commit,** run `tools/gate.sh`. It runs the checks your change can affect that have not already passed on
+  the same inputs, and all of them must pass.
+- **Once at the tip, before landing,** run `tools/gate.sh --full`, which runs every check.
+- **Never re-run a check by hand** that the gate reports as cached.
+- **An unmapped path** selects every check, and the gate names it. Extend the input map in the same change: add
+  what reads it to `DeclaredInputs`, or list it, with why, in `InertPaths`.
 
 While you iterate, run only the projects and golden scenes your change touches.
 
 - **Tools:**
   - Use SDK 11 at `/usr/local/share/dotnet/dotnet`; the Homebrew `dotnet` is SDK 10. Set
-    `DOTNET_CLI_USE_MSBUILD_SERVER=0`.
+    `DOTNET_CLI_USE_MSBUILD_SERVER=0`. `tools/gate.sh` sets both.
   - The Godot scripts read `GODOT`, which defaults to `/opt/homebrew/bin/godot-mono`.
   - Build test projects one at a time, because the `.slnx` includes the Godot client.
 - **Warnings are errors,** including unnecessary usings (IDE0005) and invalid doc comments.
@@ -118,12 +121,11 @@ Goldens stay byte-identical unless your change is meant to change what they reco
 
 ### Gameplay
 Battle results stay identical unless your change is meant to change them.
-- **Prove it with an A/B run:**
-  1. Build `tools/AstralBreach.BalanceRunner` at the base and at your tip.
-  2. At each, run it with `--suite all --trials 5 --mode both --act all`.
-  3. Compare the two outputs with the timings dropped. The runs are deterministic, and rows that only swap places are
-     tie order, not change. Match rows by their keys (commander, mode, act, encounter, tier, card, unit), never by
-     line.
+- **Prove it with an A/B run:** `tools/gate.sh ab`. It builds `tools/AstralBreach.BalanceRunner` at the merge-base
+  and at your working tree, runs `--suite all --trials 5 --mode both --act all` on each, and compares the two with
+  the timings dropped. The runs are deterministic, so it matches rows by their keys (commander, mode, act, encounter,
+  tier, card, unit), never by line: rows that only swap places are tie order, not change. It prints every changed
+  row and rating flip, and each mode, act and tier's difficulty spread at the base and the tip.
 - **A deliberate gameplay change** gets its own commit, with its goldens re-recorded and every rating flip listed.
 - **Difficulty:** keep a spread of easy, standard and spike fights in every act and tier. Never flatten difficulty.
 - **Baselines:** never re-capture a balance baseline without the owner's say-so.
