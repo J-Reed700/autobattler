@@ -28799,42 +28799,64 @@ event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx CriticalHit
--- checkpoint 125 at frame 366: #a11d400e790cd8a1 over 503 blocks
--- checkpoint 126 at frame 376: #69ab841146691402 over 488 blocks
--- checkpoint 127 at frame 386: #fa50645fb1557ab4 over 465 blocks
--- checkpoint 128 at frame 396: #1658678267f802be over 448 blocks
--- checkpoint 129 at frame 406: #db607e7507020154 over 448 blocks
+-- checkpoint 125 at frame 366: #8c130a58d4a29f4d over 503 blocks
+-- checkpoint 126 at frame 376: #748cdfee8efc2e29 over 488 blocks
+-- checkpoint 127 at frame 386: #688b8237394afca5 over 465 blocks
+-- checkpoint 128 at frame 396: #ee72f68b59e77655 over 448 blocks
+-- checkpoint 129 at frame 406: #adefc5466bf63418 over 448 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 130 at frame 416: #3cd8949af4fc00db over 455 blocks
--- checkpoint 131 at frame 426: #dfc4851a02d12b57 over 452 blocks
--- checkpoint 132 at frame 436: #dc07198d9ba3babb over 448 blocks
+-- checkpoint 130 at frame 416: #08db2a978ae2f3c2 over 455 blocks
+-- checkpoint 131 at frame 426: #df4e923027999dce over 452 blocks
+-- checkpoint 132 at frame 436: #e010c736c7904c82 over 448 blocks
 event sfx Attack
 event sfx Damage
 event sfx CriticalHit
--- checkpoint 133 at frame 446: #432f0c52f515d288 over 494 blocks
--- checkpoint 134 at frame 456: #561fcc223323f8d8 over 479 blocks
--- checkpoint 135 at frame 466: #ca50f2bec80d2a09 over 457 blocks
+-- checkpoint 133 at frame 446: #da0a20fb4d346933 over 494 blocks
+-- checkpoint 134 at frame 456: #bd7a9f8d72948a5f over 479 blocks
+-- checkpoint 135 at frame 466: #9725aa5ec35b510a over 457 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 136 at frame 476: #5bc2b54124f6bcd2 over 455 blocks
--- checkpoint 137 at frame 486: #915d12afdbb81989 over 452 blocks
--- checkpoint 138 at frame 496: #f3a52e8dabda1763 over 450 blocks
--- checkpoint 139 at frame 506: #d9028c608ff460f2 over 448 blocks
--- checkpoint 140 at frame 516: #09e205bbd5073754 over 448 blocks
+-- checkpoint 136 at frame 476: #80d38ffe989df45b over 455 blocks
+-- checkpoint 137 at frame 486: #12ff41fa2a6f6886 over 452 blocks
+-- checkpoint 138 at frame 496: #30768bae2e187c6b over 450 blocks
+-- checkpoint 139 at frame 506: #ef309a0f89bcc55f over 448 blocks
+-- checkpoint 140 at frame 516: #781ef36b1d120688 over 448 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 141 at frame 526: #75dda541fd7d992e over 488 blocks
+-- checkpoint 141 at frame 526: #b97f3baba9f95514 over 488 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 142 at frame 536: #f11b59f8417777d9 over 481 blocks
--- checkpoint 143 at frame 546: #9c013d7739b5ec31 over 461 blocks
--- checkpoint 144 at frame 556: #7e341fb09becef26 over 494 blocks
+-- checkpoint 142 at frame 536: #26a286d9d679930b over 481 blocks
+-- checkpoint 143 at frame 546: #d3cb377a6ee467ea over 461 blocks
+-- checkpoint 144 at frame 556: #bbb0602c31aee28d over 494 blocks
 == checkpoint 145 at frame 557: the first pulse over
+resource ShaderMaterial#65951d754e619555
+  shader = Shader#c069e128a38bd520
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#e979c0937aaa3e17
+  shader_parameter/rim_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/frame_style: Int = Int 0
+  shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/set_resonance: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
 resource StandardMaterial3D#0e683d39a09d6241
   transparency = 1
   blend_mode = 1
@@ -29103,7 +29125,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.1951, 0.1700, -2.0700)]
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0075, 0.0000, 0.0000) y:(0.0000, 0.8887, -0.4335) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7938, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4 Node3D (UnitStandee3D) visible
@@ -30316,8 +30338,8 @@ overlay draw calls of the battle board: 154
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[3]~
--- checkpoint 146 at frame 597: #8c8bebe8cc5de875 over 492 blocks
--- checkpoint 147 at frame 598: #2eb0269f1387d998 over 492 blocks
+-- checkpoint 146 at frame 597: #c226ebed75a7ec42 over 492 blocks
+-- checkpoint 147 at frame 598: #b77c9bb27891bc28 over 492 blocks
 event sfx UiClick
 == checkpoint 148 at frame 599: the speed button: double speed
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[0]~ Button visible
@@ -30371,7 +30393,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9908, 0.0000, 0.0000) y:(0.0000, 0.9111, -0.4444) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7696, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -30599,7 +30621,7 @@ overlay draw calls of the battle board: 140
   string FontFile "" (233.6210, 130.7137) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6210, 129.7137) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
--- checkpoint 149 at frame 600: #10ec044ef8387efa over 492 blocks
+-- checkpoint 149 at frame 600: #9cb34956752ee62d over 492 blocks
 == checkpoint 150 at frame 601: the sound button: muted
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
@@ -30843,7 +30865,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9903, 0.0000, 0.0000) y:(0.0000, 0.9119, -0.4447) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7686, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -31002,7 +31024,7 @@ overlay draw calls of the battle board: 140
   line (294.4356, 134.2169) (294.4356, 142.7169) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (233.6174, 130.7169) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6174, 129.7169) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 151 at frame 602: #1adf678d906aa7dc over 492 blocks
+-- checkpoint 151 at frame 602: #10366a5a8261821f over 492 blocks
 event sfx UiClick
 == checkpoint 152 at frame 603: the sound button: unmuted
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -31247,7 +31269,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9898, 0.0000, 0.0000) y:(0.0000, 0.9125, -0.4451) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7677, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -31406,7 +31428,7 @@ overlay draw calls of the battle board: 140
   line (294.4324, 134.2200) (294.4324, 142.7200) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (233.6142, 130.7200) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6142, 129.7200) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 153 at frame 604: #a0b6c26583c0fbe5 over 492 blocks
+-- checkpoint 153 at frame 604: #4d6fe9466ce0ba2e over 492 blocks
 event sfx UiClick
 event ViewDeckRequested()
 == checkpoint 154 at frame 605: the deck button
@@ -31442,7 +31464,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9894, 0.0000, 0.0000) y:(0.0000, 0.9131, -0.4454) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7669, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -31601,7 +31623,7 @@ overlay draw calls of the battle board: 140
   line (294.4295, 134.2231) (294.4295, 142.7231) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (233.6113, 130.7231) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6113, 129.7231) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 155 at frame 606: #2e2f4a161ffc6442 over 492 blocks
+-- checkpoint 155 at frame 606: #f7d2d6bc999d068d over 492 blocks
 event sfx UiClick
 event SaveAndMenuRequested()
 == checkpoint 156 at frame 607: the menu button
@@ -31637,7 +31659,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9890, 0.0000, 0.0000) y:(0.0000, 0.9136, -0.4456) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7662, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -31797,7 +31819,7 @@ overlay draw calls of the battle board: 140
   string FontFile "" (233.6088, 130.7257) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6088, 129.7257) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event unhandled input: "Escape"
--- checkpoint 157 at frame 608: #3f9d2d1b3d23ebdd over 492 blocks
+-- checkpoint 157 at frame 608: #0f523498b0983ac2 over 492 blocks
 event unhandled input: "Escape"
 == checkpoint 158 at frame 609: Escape with nothing selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -31832,7 +31854,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9887, 0.0000, 0.0000) y:(0.0000, 0.9141, -0.4458) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7655, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -32001,7 +32023,7 @@ overlay draw calls of the battle board: 140
   string FontFile "" (233.6066, 130.7282) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6066, 129.7282) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event sfx CardSelect
--- checkpoint 159 at frame 610: #4b53c313ba9c2547 over 489 blocks
+-- checkpoint 159 at frame 610: #b8db3ab099e54681 over 489 blocks
 == checkpoint 160 at frame 611: the hammer of dawn selected
 resource ShaderMaterial#2880334841f7f62c
   shader = Shader#a4895c1e0a34cd5a
@@ -32074,7 +32096,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9884, 0.0000, 0.0000) y:(0.0000, 0.9144, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7650, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -32653,7 +32675,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
--- checkpoint 161 at frame 612: #88e548af4befbd3c over 489 blocks
+-- checkpoint 161 at frame 612: #407455bf7258f106 over 489 blocks
 == checkpoint 162 at frame 613: the hammer aimed at an empty hex
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0065) y:(0.0049, 0.6504, -0.7596) z:(-0.0042, 0.7596, 0.6504) o:(-0.0545, 9.5681, 8.8000)]
@@ -32692,7 +32714,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9147, -0.4461) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7646, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -32936,7 +32958,7 @@ overlay draw calls of the battle board: 143
 event sfx AbilityCast
 event sfx Damage
 event sfx Shield
--- checkpoint 163 at frame 614: #69d41c2fffd95515 over 531 blocks
+-- checkpoint 163 at frame 614: #416269670db41ca9 over 531 blocks
 == checkpoint 164 at frame 615: the hammer cast on an enemy
 resource StyleBoxFlat#cb97795cd5228a8b
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -33167,7 +33189,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7643, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -34657,7 +34679,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7642, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -34937,12 +34959,12 @@ overlay draw calls of the battle board: 154
   string FontFile "" (430.8687, 58.1151) "-16" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.9444)
   string FontFile "" (40.1215, 4.4850) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8500)
   string FontFile "" (39.1215, 3.4850) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9444)
--- checkpoint 166 at frame 621: #8294832c6289a6ae over 531 blocks
--- checkpoint 167 at frame 626: #ae045a17c8d73b72 over 529 blocks
--- checkpoint 168 at frame 631: #3d1ca29677c4eed5 over 529 blocks
--- checkpoint 169 at frame 636: #8aad756ae7f5611f over 523 blocks
--- checkpoint 170 at frame 641: #79c6415127e61371 over 523 blocks
--- checkpoint 171 at frame 644: #815027bba1a0bdb0 over 522 blocks
+-- checkpoint 166 at frame 621: #0a3a1f3497a5bdf8 over 531 blocks
+-- checkpoint 167 at frame 626: #2726ba8d851afb10 over 529 blocks
+-- checkpoint 168 at frame 631: #a5ff81199b8c6a8e over 529 blocks
+-- checkpoint 169 at frame 636: #a671c2f48404a2ca over 523 blocks
+-- checkpoint 170 at frame 641: #2f7f65b94b73e367 over 523 blocks
+-- checkpoint 171 at frame 644: #8ec262ce09b1c993 over 522 blocks
 == checkpoint 172 at frame 645: the hammer striking, frame 30
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0065) y:(0.0049, 0.6503, -0.7597) z:(-0.0042, 0.7597, 0.6503) o:(-0.0547, 9.5713, 8.8000)]
@@ -34978,7 +35000,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9933, 0.0000, 0.0000) y:(0.0000, 0.9078, -0.4427) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7721, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -35223,7 +35245,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[7]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[8]~
 event sfx CardSelect
--- checkpoint 173 at frame 646: #e453983c353eaaf5 over 473 blocks
+-- checkpoint 173 at frame 646: #2f0ba8dd210672d6 over 473 blocks
 == checkpoint 174 at frame 647: stoke the forge selected
 resource ShaderMaterial#ff29a701999bdb74
   shader = Shader#a4895c1e0a34cd5a
@@ -35491,7 +35513,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9941, 0.0000, 0.0000) y:(0.0000, 0.9068, -0.4423) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7733, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -36140,7 +36162,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 175 at frame 648: #b8c8410c398fd5ea over 453 blocks
+-- checkpoint 175 at frame 648: #f77563e111eca87b over 453 blocks
 event unhandled input: Left release at (670.0000, 756.8215)
 == checkpoint 176 at frame 649: stoke the forge clicked again: cast
 resource ShaderMaterial#558a2435fe73df76
@@ -36427,7 +36449,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9949, 0.0000, 0.0000) y:(0.0000, 0.9057, -0.4417) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7746, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -37234,7 +37256,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9953, 0.0000, 0.0000) y:(0.0000, 0.9052, -0.4415) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7752, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -37475,10 +37497,10 @@ overlay draw calls of the battle board: 164
   string FontFile "" (27.2196, -37.6722) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.3148)
   string FontFile "" (66.1821, 86.5277) "+30 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8500)
   string FontFile "" (65.1821, 85.5277) "+30 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9444)
--- checkpoint 178 at frame 655: #afe60827a733474a over 453 blocks
--- checkpoint 179 at frame 660: #39040d5208b84d2d over 453 blocks
--- checkpoint 180 at frame 665: #12a745927a0179b7 over 453 blocks
--- checkpoint 181 at frame 668: #8ae9c139378b3e70 over 451 blocks
+-- checkpoint 178 at frame 655: #c0240d39a84ad94b over 453 blocks
+-- checkpoint 179 at frame 660: #4de8bdae7e68d463 over 453 blocks
+-- checkpoint 180 at frame 665: #51a7f25d503289a5 over 453 blocks
+-- checkpoint 181 at frame 668: #53c8f921b0c98b12 over 451 blocks
 == checkpoint 182 at frame 669: the forge stoked, frame 20
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0062) y:(0.0047, 0.6502, -0.7598) z:(-0.0041, 0.7598, 0.6502) o:(-0.0527, 9.5744, 8.8000)]
@@ -37512,7 +37534,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0035, 0.0000, 0.0000) y:(0.0000, 0.8941, -0.4361) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7875, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -37741,7 +37763,7 @@ overlay draw calls of the battle board: 160
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[1]~
 event sfx CardSelect
--- checkpoint 183 at frame 670: #033df779dfbf0ba8 over 450 blocks
+-- checkpoint 183 at frame 670: #2b242f99fc6e7a8e over 450 blocks
 == checkpoint 184 at frame 671: the second command phase: Starforged Glaive selected
 resource StyleBoxFlat#a3311f7e1a29aeb7
   content_margin_left = 6.0000
@@ -37875,7 +37897,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0043, 0.0000, 0.0000) y:(0.0000, 0.8930, -0.4355) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7886, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -38395,7 +38417,7 @@ overlay draw calls of the battle board: 163
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 185 at frame 672: #fc00ac946842e87a over 490 blocks
+-- checkpoint 185 at frame 672: #e83a810e3e402c89 over 490 blocks
 == checkpoint 186 at frame 673: the second command phase: Starforged Glaive played at (3,0)
 resource ShaderMaterial#df0c9c22bdcf0c52
   shader = Shader#c069e128a38bd520
@@ -38491,7 +38513,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0051, 0.0000, 0.0000) y:(0.0000, 0.8919, -0.4350) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7897, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -39800,7 +39822,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 187 at frame 674: #8c186128b21aaf69 over 490 blocks
+-- checkpoint 187 at frame 674: #3cf4ded066fff79c over 490 blocks
 event sfx UiClick
 == checkpoint 188 at frame 675: the step button toggles the commander step
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -39850,7 +39872,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0059, 0.0000, 0.0000) y:(0.0000, 0.8909, -0.4345) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7907, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -40158,7 +40180,7 @@ event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
 event sfx Shield
--- checkpoint 189 at frame 676: #a05731558465a7d3 over 519 blocks
+-- checkpoint 189 at frame 676: #fa3962e78c8669f1 over 519 blocks
 event unhandled input: "Space"
 == checkpoint 190 at frame 677: Space with the step aimed: the clash starts and drops the aim
 resource ShaderMaterial#8205000e69a78699
@@ -40678,7 +40700,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0066, 0.0000, 0.0000) y:(0.0000, 0.8899, -0.4340) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7917, 0.0000)]
-  material_override = ShaderMaterial#eaf8fecc9b2caf55
+  material_override = ShaderMaterial#65951d754e619555
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
@@ -41179,13 +41201,13 @@ overlay draw calls of the battle board: 114
   string FontFile "" (65.1215, 86.1386) "+10 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
 event sfx Attack
 event sfx Damage
--- checkpoint 191 at frame 687: #a19040e937e40361 over 526 blocks
+-- checkpoint 191 at frame 687: #b44f65c99bf8589d over 526 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 192 at frame 697: #eea65fa77a116467 over 546 blocks
+-- checkpoint 192 at frame 697: #2ba814d8ba6a5314 over 546 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -41196,44 +41218,44 @@ event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 195 at frame 727: #bb7bf5ac0f052fc0 over 531 blocks
+-- checkpoint 195 at frame 727: #af82cf809a9fe9a5 over 531 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx AbilityCast
--- checkpoint 196 at frame 737: #092d3be8ac5b5555 over 558 blocks
+-- checkpoint 196 at frame 737: #5b09926bdad334f0 over 558 blocks
 event sfx Attack
 event sfx Damage
 event sfx Damage
 event sfx AbilityCast
 event sfx UnitDeath
 event sfx CriticalHit
--- checkpoint 197 at frame 747: #319db5c05a42308e over 559 blocks
--- checkpoint 198 at frame 757: #c8b40f7da0e5c732 over 516 blocks
+-- checkpoint 197 at frame 747: #76ae6c9b15a3dfd6 over 559 blocks
+-- checkpoint 198 at frame 757: #257969e2ed4e5fd9 over 516 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 199 at frame 767: #ff592cec8f7c6aa3 over 492 blocks
+-- checkpoint 199 at frame 767: #6a68c5821f54ef0d over 492 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 200 at frame 777: #fcd23e5cc2abf950 over 498 blocks
--- checkpoint 201 at frame 787: #3b348bd296fd0bed over 489 blocks
+-- checkpoint 200 at frame 777: #7443b2695b66ed34 over 498 blocks
+-- checkpoint 201 at frame 787: #4bf5f52f56c23f11 over 489 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 202 at frame 797: #929ffe1571fd928a over 489 blocks
+-- checkpoint 202 at frame 797: #3b3e6eccfb0a9be3 over 489 blocks
 event sfx Attack
 event sfx Damage
 event sfx CriticalHit
--- checkpoint 203 at frame 807: #67449929fb3a4226 over 504 blocks
+-- checkpoint 203 at frame 807: #09c3e60153e2e352 over 504 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 204 at frame 817: #de8434e0bef73006 over 509 blocks
--- checkpoint 205 at frame 827: #63cd2dcc4f6903e2 over 496 blocks
+-- checkpoint 204 at frame 817: #d939889e60fc7e7c over 509 blocks
+-- checkpoint 205 at frame 827: #f77ca63096a20633 over 496 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 206 at frame 837: #aa1ea67abbda983a over 565 blocks
+-- checkpoint 206 at frame 837: #4f344979547f9c52 over 565 blocks
 == checkpoint 207 at frame 838: the second pulse over
 resource ShaderMaterial#04107a1205c53877
   shader = Shader#c069e128a38bd520
@@ -41257,7 +41279,7 @@ resource ShaderMaterial#04107a1205c53877
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource ShaderMaterial#1b8eabe049009b6a
+resource ShaderMaterial#f5ede2f5de13cb50
   shader = Shader#c069e128a38bd520
   render_priority = 0
   next_pass = null
@@ -41273,6 +41295,28 @@ resource ShaderMaterial#1b8eabe049009b6a
   shader_parameter/overload_amount: Float = Float 0.0000
   shader_parameter/tier_glow: Float = Float 0.0000
   shader_parameter/shield_amount: Float = Float 0.0930
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/frame_style: Int = Int 0
+  shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/set_resonance: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool false
+resource ShaderMaterial#7224523990bdf62c
+  shader = Shader#c069e128a38bd520
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#ae216aee786565ce
+  shader_parameter/rim_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/frame_style: Int = Int 0
   shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
@@ -41747,7 +41791,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0847, -0.0577, 0.0240) y:(0.0526, 0.8432, -0.3510) z:(0.0000, 0.3843, 0.9232) o:(0.0000, 0.7812, 0.0000)]
-  material_override = ShaderMaterial#1b8eabe049009b6a
+  material_override = ShaderMaterial#f5ede2f5de13cb50
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_7/[5]HeroAuraLight OmniLight3D hidden
@@ -41811,7 +41855,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_9/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9360, -0.0566, 0.0171) y:(0.0684, 1.0373, -0.3125) z:(0.0000, 0.2884, 0.9575) o:(0.0000, 0.8278, 0.0000)]
-  material_override = ShaderMaterial#c133b5fe45cf7ac9
+  material_override = ShaderMaterial#7224523990bdf62c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_9/[5]HeroAuraLight OmniLight3D hidden
@@ -43241,11 +43285,11 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_9/[3]ApexHaloRing
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_9/[4]StandeeCard
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_9/[5]HeroAuraLight
--- checkpoint 208 at frame 878: #2281a74baf7a2afe over 545 blocks
+-- checkpoint 208 at frame 878: #9f5c554fba7582d6 over 545 blocks
 event sfx CardSelect
--- checkpoint 209 at frame 879: #1967c46d810f87d6 over 492 blocks
+-- checkpoint 209 at frame 879: #68b22821369b7cba over 492 blocks
 == checkpoint 210 at frame 880: the third command phase: Starlight Artificer selected
-resource ShaderMaterial#98a268ffaf680633
+resource ShaderMaterial#2da9cd7e73963309
   shader = Shader#c069e128a38bd520
   render_priority = 0
   next_pass = null
@@ -43266,7 +43310,7 @@ resource ShaderMaterial#98a268ffaf680633
   shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
-  shader_parameter/mirrored: Bool = Bool true
+  shader_parameter/mirrored: Bool = Bool false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0019) y:(-0.0015, 0.6487, -0.7611) z:(0.0013, 0.7611, 0.6487) o:(0.0163, 9.6139, 8.8000)]
   current = true
@@ -43375,7 +43419,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-4.3821, 0.1700, -2.0700)]
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9943, 0.0000, 0.0000) y:(0.0000, 0.9065, -0.4421) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7955, 0.0000)]
-  material_override = ShaderMaterial#98a268ffaf680633
+  material_override = ShaderMaterial#2da9cd7e73963309
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_8/[4]StandeeCard MeshInstance3D visible
@@ -43387,7 +43431,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.1700, -3.4500)]
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_9/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9902, 0.0000, 0.0000) y:(0.0000, 0.9121, -0.4448) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7947, 0.0000)]
-  material_override = ShaderMaterial#c133b5fe45cf7ac9
+  material_override = ShaderMaterial#7224523990bdf62c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~ VBoxContainer visible
@@ -44055,7 +44099,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[2]~
 event sfx Deploy
--- checkpoint 211 at frame 881: #9da59dbd1fcbc2b2 over 483 blocks
+-- checkpoint 211 at frame 881: #b5569273f71b9894 over 483 blocks
 == checkpoint 212 at frame 882: the third command phase: Starlight Artificer played at (2,0)
 resource Image#693fe0d4c9a2fa55
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #e117b62758b4ce5e}
@@ -44255,7 +44299,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9936, 0.0000, 0.0000) y:(0.0000, 0.9075, -0.4426) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7951, 0.0000)]
-  material_override = ShaderMaterial#98a268ffaf680633
+  material_override = ShaderMaterial#2da9cd7e73963309
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_8/[4]StandeeCard MeshInstance3D visible
@@ -44265,7 +44309,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_9/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9897, 0.0000, 0.0000) y:(0.0000, 0.9127, -0.4452) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7941, 0.0000)]
-  material_override = ShaderMaterial#c133b5fe45cf7ac9
+  material_override = ShaderMaterial#7224523990bdf62c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_10 Node3D (UnitStandee3D) visible
@@ -44856,7 +44900,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 213 at frame 883: #e26dd8dce3226477 over 479 blocks
+-- checkpoint 213 at frame 883: #596c4ed0d8177dba over 479 blocks
 == checkpoint 214 at frame 884: the third command phase: Stoke the Forge selected
 resource StandardMaterial3D#d9a89b1bed74711f
   transparency = 1
@@ -45110,7 +45154,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9928, 0.0000, 0.0000) y:(0.0000, 0.9085, -0.4431) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7946, 0.0000)]
-  material_override = ShaderMaterial#98a268ffaf680633
+  material_override = ShaderMaterial#2da9cd7e73963309
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_8/[4]StandeeCard MeshInstance3D visible
@@ -45120,7 +45164,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_9/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9893, 0.0000, 0.0000) y:(0.0000, 0.9133, -0.4454) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7934, 0.0000)]
-  material_override = ShaderMaterial#c133b5fe45cf7ac9
+  material_override = ShaderMaterial#7224523990bdf62c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_10 Node3D (UnitStandee3D) visible
@@ -45688,7 +45732,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 event sfx AbilityCast
 event sfx Promote
 event sfx Shield
--- checkpoint 215 at frame 885: #ec0dad851ebdb3f4 over 538 blocks
+-- checkpoint 215 at frame 885: #3a9a00172cdf4f09 over 538 blocks
 == checkpoint 216 at frame 886: the third command phase: Stoke the Forge played at (-1,2)
 resource StandardMaterial3D#5679aa8674218d8e
   albedo_color = rgba(0.6175, 0.4680, 0.1430, 1.0000)
@@ -45700,7 +45744,7 @@ resource Image#2cad09b6d750dc1d
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #a410795c3ad74e76}
 resource ImageTexture#b94e9c945998daee
   image = Image#2cad09b6d750dc1d
-resource ShaderMaterial#cc220c7e6322915f
+resource ShaderMaterial#efcf0157c89c0d4d
   shader = Shader#c069e128a38bd520
   render_priority = 0
   next_pass = null
@@ -45721,7 +45765,7 @@ resource ShaderMaterial#cc220c7e6322915f
   shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
-  shader_parameter/mirrored: Bool = Bool true
+  shader_parameter/mirrored: Bool = Bool false
 resource StandardMaterial3D#e1534f24d087f9ba
   transparency = 1
   blend_mode = 1
@@ -46078,7 +46122,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.2477, 0.0000, 0.0000) y:(0.0000, 1.1436, -0.5578) z:(0.0000, 0.5513, 1.1303) o:(0.0000, 0.7940, 0.0000)]
-  material_override = ShaderMaterial#cc220c7e6322915f
+  material_override = ShaderMaterial#efcf0157c89c0d4d
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_8/[4]StandeeCard MeshInstance3D visible
@@ -46088,7 +46132,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_9/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9889, 0.0000, 0.0000) y:(0.0000, 0.9138, -0.4457) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7926, 0.0000)]
-  material_override = ShaderMaterial#c133b5fe45cf7ac9
+  material_override = ShaderMaterial#7224523990bdf62c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_10 Node3D (UnitStandee3D) visible
@@ -47770,7 +47814,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 217 at frame 887: #b45b1fa8b527804f over 538 blocks
+-- checkpoint 217 at frame 887: #bd23bd12f3c71a0c over 538 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -47798,7 +47842,7 @@ resource ShaderMaterial#466c734055363af2
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource ShaderMaterial#2ac801adb1b42c3f
+resource ShaderMaterial#15c0b542e6fa0f57
   shader = Shader#c069e128a38bd520
   render_priority = 0
   next_pass = null
@@ -47819,7 +47863,7 @@ resource ShaderMaterial#2ac801adb1b42c3f
   shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
-  shader_parameter/mirrored: Bool = Bool true
+  shader_parameter/mirrored: Bool = Bool false
 resource ShaderMaterial#b18c24650e7d0887
   shader = Shader#c069e128a38bd520
   render_priority = 0
@@ -48252,7 +48296,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.2247, 0.0000, 0.0000) y:(0.0000, 1.1243, -0.5484) z:(0.0000, 0.5415, 1.1102) o:(0.0000, 0.7933, 0.0000)]
-  material_override = ShaderMaterial#2ac801adb1b42c3f
+  material_override = ShaderMaterial#15c0b542e6fa0f57
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_8/[4]StandeeCard MeshInstance3D visible
@@ -48262,7 +48306,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_9/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9886, 0.0000, 0.0000) y:(0.0000, 0.9142, -0.4459) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7918, 0.0000)]
-  material_override = ShaderMaterial#c133b5fe45cf7ac9
+  material_override = ShaderMaterial#7224523990bdf62c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_10 Node3D (UnitStandee3D) visible
@@ -48780,7 +48824,7 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 219 at frame 898: #dd0a9743993f4fdf over 577 blocks
+-- checkpoint 219 at frame 898: #c933bd893a28decc over 577 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -48790,11 +48834,11 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 220 at frame 908: #b8a50e004276c297 over 587 blocks
--- checkpoint 221 at frame 918: #5e6de30084676fd6 over 552 blocks
+-- checkpoint 220 at frame 908: #91f99149e2011d76 over 587 blocks
+-- checkpoint 221 at frame 918: #f1ad2c964bab54d8 over 552 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 222 at frame 928: #91923a8ac8278f0e over 532 blocks
+-- checkpoint 222 at frame 928: #7035a5deca288bd5 over 532 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack

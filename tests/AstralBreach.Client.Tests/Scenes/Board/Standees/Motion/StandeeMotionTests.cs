@@ -75,6 +75,18 @@ public sealed class StandeeMotionTests
         Assert.Equal(StandeeFacing.Left, motion.Facing);
     }
 
+    [Fact]
+    public void AStandeeTurnsToFaceAPointToEitherSideOfWhereItStands()
+    {
+        StandeeMotion motion = Settled();
+
+        motion.TurnToward(Hex + new Vector3(-0.8f, 0.0f, 1.4f));
+        StandeeFacing turnedLeft = motion.Facing;
+        motion.TurnToward(Hex + new Vector3(0.8f, 0.0f, -1.4f));
+
+        Assert.Equal((StandeeFacing.Left, StandeeFacing.Right), (turnedLeft, motion.Facing));
+    }
+
     [Theory]
     [InlineData(false, 1)]
     [InlineData(true, -1)]

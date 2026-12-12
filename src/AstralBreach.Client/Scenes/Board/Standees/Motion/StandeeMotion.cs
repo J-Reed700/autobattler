@@ -63,6 +63,9 @@ internal sealed class StandeeMotion
     /// <summary>Faces the standee <paramref name="facing"/>.</summary>
     public void Face(StandeeFacing facing) => _facing = facing;
 
+    /// <summary>Turns the standee to face <paramref name="point"/>, as <see cref="StandeeFacing.Toward"/> turns it from where it stands.</summary>
+    public void TurnToward(Vector3 point) => _facing = Facing.Toward(point - _glide.Base);
+
     /// <summary>Strikes toward <paramref name="target"/>, along <see cref="StandeeHeading.Along"/>.</summary>
     public void Strike(Vector3 target, bool critical) =>
         _strike.Start(StandeeHeading.Along(target - _glide.Base, Facing), critical);
