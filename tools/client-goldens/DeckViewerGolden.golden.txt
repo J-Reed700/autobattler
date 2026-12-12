@@ -37453,14 +37453,14 @@ resource TorusMesh#24bc084a6d9b8c4a
   outer_radius = 0.6900
   rings = 24
   ring_segments = 8
-resource Shader#c069e128a38bd520
-  code = text[9627] #22ff64398fc30292
+resource Shader#547a779e7d865657
+  code = text[9937] #1170edd60d232c2a
 resource Image#2658ca230032fb17
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0b2549f746ce8b76}
 resource ImageTexture#0f09f5d5957d7d09
   image = Image#2658ca230032fb17
-resource ShaderMaterial#a0d8c4fe5b097802
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#de67dd4c1d86dec8
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0f09f5d5957d7d09
@@ -38059,7 +38059,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[5]HeroAuraLight OmniLight3D visible
@@ -40720,10 +40720,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   transform = [x:(1.0000, 0.0000, -0.0038) y:(0.0000, 1.0000, 0.0000) z:(0.0038, 0.0000, 1.0000) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9258, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 93 at frame 94: #a70a8fcc37044d2e over 363 blocks
+-- checkpoint 93 at frame 94: #400350be9c8e5a51 over 363 blocks
 event EquipCosmeticRequested(vaelis, Aura, cos_aura_spore_orbit)
 == checkpoint 94 at frame 95: the first trophy worn
 resource StandardMaterial3D#24bc74710699b925
@@ -40916,7 +40916,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   transform = [x:(0.9999, 0.0000, -0.0115) y:(0.0000, 1.0000, 0.0000) z:(0.0115, 0.0000, 0.9999) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot Node3D visible
@@ -41134,14 +41134,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 95 at frame 96: #34add6bf306c29dd over 363 blocks
+-- checkpoint 95 at frame 96: #737c370bd78a21b9 over 363 blocks
 event unhandled input: WheelDown release at (873.0000, 511.5000)
 == checkpoint 96 at frame 97: the next trophy's button in view
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable Node3D visible
   transform = [x:(0.9998, 0.0000, -0.0192) y:(0.0000, 1.0000, 0.0000) z:(0.0192, 0.0000, 0.9998) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
@@ -41162,7 +41162,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
--- checkpoint 97 at frame 98: #45ae2cf51c051387 over 363 blocks
+-- checkpoint 97 at frame 98: #15cb490184cf62c7 over 363 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_slag_gold)
 == checkpoint 98 at frame 99: the second trophy worn
 resource StandardMaterial3D#9e5f439d2371e481
@@ -41171,8 +41171,8 @@ resource StandardMaterial3D#9e5f439d2371e481
   emission_enabled = true
   emission = rgba(1.0000, 0.6824, 0.2196, 1.0000)
   emission_energy_multiplier = 1.8500
-resource ShaderMaterial#69f69d00bfea989b
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#abf3ce7c820dabd9
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0f09f5d5957d7d09
@@ -41313,7 +41313,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[5]HeroAuraLight OmniLight3D visible
@@ -41619,12 +41619,12 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   transform = [x:(0.9995, 0.0000, -0.0307) y:(0.0000, 1.0000, 0.0000) z:(0.0307, 0.0000, 0.9995) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
   transform = [x:(1.0117, 0.0000, 0.0992) y:(0.0000, 1.0000, 0.0000) z:(-0.0992, 0.0000, 1.0117) o:(0.0000, 0.1200, 0.0000)]
--- checkpoint 100 at frame 101: #d1eda7da11c08b7e over 363 blocks
+-- checkpoint 100 at frame 101: #f5a8418111fbd3cc over 363 blocks
 event EquipCosmeticRequested(vaelis, Aura, null)
 == checkpoint 101 at frame 102: the first trophy taken off
 resource ShaderMaterial#68c75d46e2ba4178
@@ -41700,7 +41700,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   transform = [x:(0.9993, 0.0000, -0.0383) y:(0.0000, 1.0000, 0.0000) z:(0.0383, 0.0000, 0.9993) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9256, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
@@ -41970,7 +41970,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraSigil
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[2]CosmeticAuraParticles
--- checkpoint 102 at frame 103: #af1842957b8af94b over 354 blocks
+-- checkpoint 102 at frame 103: #e851f1d6e60387eb over 354 blocks
 == checkpoint 103 at frame 104: the relics tab: the commander's relic and the elite's
 resource Shader#56964ebf58a895dd
   code = text[2938] #0c4903c4ed77023d
@@ -42123,7 +42123,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   transform = [x:(0.9991, 0.0000, -0.0421) y:(0.0000, 1.0000, 0.0000) z:(0.0421, 0.0000, 0.9991) o:(0.0000, 0.0000, 0.0000)]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9883, 0.0000, 0.0000) y:(0.0000, 0.9145, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9253, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -42626,7 +42626,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[5]~/[0]~/[0]~/[1]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[8]~/[5]~/[0]~/[0]~/[1]~/[2]~
--- checkpoint 104 at frame 105: #c7a98e1793a67320 over 131 blocks
+-- checkpoint 104 at frame 105: #3e87cfc86fa5e85d over 131 blocks
 event CloseRequested()
 == checkpoint 105 at frame 106: closed by its button
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -42639,7 +42639,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9886, 0.0000, 0.0000) y:(0.0000, 0.9142, -0.4459) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9248, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 106 at frame 107: opened again, still on the relics tab
@@ -42653,11 +42653,11 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9887, 0.0000, 0.0000) y:(0.0000, 0.9140, -0.4458) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9246, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 event CloseRequested()
--- checkpoint 107 at frame 108: #0ade0cb71b62913f over 131 blocks
+-- checkpoint 107 at frame 108: #83ff7bab76c93c9c over 131 blocks
 event unhandled input: "Escape"
 == checkpoint 108 at frame 109: closed by Escape, which the drawer handles
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -42670,7 +42670,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9891, 0.0000, 0.0000) y:(0.0000, 0.9135, -0.4456) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9240, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 109 at frame 110: made: an empty deck, on the relics tab
@@ -42818,10 +42818,10 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   mouse_filter = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9892, 0.0000, 0.0000) y:(0.0000, 0.9133, -0.4454) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9236, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 110 at frame 111: #6454a8e6e773be75 over 131 blocks
+-- checkpoint 110 at frame 111: #19985b9ba3304119 over 131 blocks
 == checkpoint 111 at frame 112: made: the empty deck's tab, where no card matches
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -43019,7 +43019,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9897, 0.0000, 0.0000) y:(0.0000, 0.9127, -0.4452) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9229, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -43086,7 +43086,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~
--- checkpoint 112 at frame 113: #1654d62f79d305ac over 116 blocks
+-- checkpoint 112 at frame 113: #6c82422d4be48ff6 over 116 blocks
 == checkpoint 113 at frame 114: made: the armory without a deployable
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -43199,7 +43199,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9901, 0.0000, 0.0000) y:(0.0000, 0.9121, -0.4449) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9221, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -43642,7 +43642,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   mouse_filter = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9904, 0.0000, 0.0000) y:(0.0000, 0.9117, -0.4447) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9216, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
@@ -44289,7 +44289,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "OPEN SLOTS"
--- checkpoint 115 at frame 116: #68c6affb15e738db over 210 blocks
+-- checkpoint 115 at frame 116: #29f55bdc6597a9c0 over 210 blocks
 == checkpoint 116 at frame 117: made: the empty relics tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -44381,7 +44381,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9909, 0.0000, 0.0000) y:(0.0000, 0.9110, -0.4443) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9207, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -44564,7 +44564,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9912, 0.0000, 0.0000) y:(0.0000, 0.9106, -0.4441) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9202, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -44827,7 +44827,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 118 at frame 119: #c69e567e5bb81731 over 131 blocks
+-- checkpoint 118 at frame 119: #70a02a45c8c08e7a over 131 blocks
 == checkpoint 119 at frame 120: made: the enchanted card's tile on the deck tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -45025,7 +45025,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9919, 0.0000, 0.0000) y:(0.0000, 0.9098, -0.4437) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9191, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -47396,7 +47396,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   text = "CYBERNETIC ARMORY (2)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9922, 0.0000, 0.0000) y:(0.0000, 0.9093, -0.4435) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9185, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~ VBoxContainer visible
@@ -47885,7 +47885,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[7]~
--- checkpoint 121 at frame 122: #a391e63bde90c855 over 345 blocks
+-- checkpoint 121 at frame 122: #5927791bf28e046a over 345 blocks
 == checkpoint 122 at frame 123: made: both copies on the armory tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -47998,7 +47998,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9929, 0.0000, 0.0000) y:(0.0000, 0.9084, -0.4431) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9174, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -49283,7 +49283,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[1]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[2]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[3]~
--- checkpoint 123 at frame 124: #692e935b6558c07e over 221 blocks
+-- checkpoint 123 at frame 124: #d0c3bcdec5d1e293 over 221 blocks
 == checkpoint 124 at frame 125: made: the second copy armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -49432,7 +49432,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9936, 0.0000, 0.0000) y:(0.0000, 0.9074, -0.4426) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9162, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -50533,7 +50533,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
   text = "CYBERNETIC ARMORY (1)"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9940, 0.0000, 0.0000) y:(0.0000, 0.9069, -0.4423) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9156, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~/[0]~ Label visible
@@ -50701,10 +50701,10 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 == checkpoint 126 at frame 127: opened on the run again, still armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9944, 0.0000, 0.0000) y:(0.0000, 0.9064, -0.4421) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9149, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 127 at frame 128: #7093538ba25917f5 over 215 blocks
+-- checkpoint 127 at frame 128: #c125f8e48a813637 over 215 blocks
 event CloseRequested()
 == checkpoint 128 at frame 129: closed by its button
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -50717,13 +50717,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9952, 0.0000, 0.0000) y:(0.0000, 0.9053, -0.4416) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9136, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 129 at frame 130: the run in its boss battle, the drawer closed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9956, 0.0000, 0.0000) y:(0.0000, 0.9048, -0.4413) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9130, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 130 at frame 131: opened in battle: the battle note shows
@@ -50847,7 +50847,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9960, 0.0000, 0.0000) y:(0.0000, 0.9042, -0.4410) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9123, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -50858,7 +50858,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
--- checkpoint 131 at frame 132: #037a29b24a72d335 over 215 blocks
+-- checkpoint 131 at frame 132: #37a610e70964e026 over 215 blocks
 event EquipItemOnCommanderRequested(item_bulwark_exoskeleton)
 == checkpoint 132 at frame 133: the armed module mounted on the commander in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -50974,7 +50974,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9968, 0.0000, 0.0000) y:(0.0000, 0.9031, -0.4405) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9110, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ ScrollContainer visible
@@ -51762,7 +51762,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 event CloseRequested()
--- checkpoint 133 at frame 134: #89d99fbe05e13cc8 over 201 blocks
+-- checkpoint 133 at frame 134: #798b169a46fc1c78 over 201 blocks
 event unhandled input: "Escape"
 == checkpoint 134 at frame 135: closed by Escape in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -51775,6 +51775,6 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) 
   anchor_bottom = 1.0000
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9977, 0.0000, 0.0000) y:(0.0000, 0.9019, -0.4399) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9097, 0.0000)]
-  material_override = ShaderMaterial#69f69d00bfea989b
+  material_override = ShaderMaterial#abf3ce7c820dabd9
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
