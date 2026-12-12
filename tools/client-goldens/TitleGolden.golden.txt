@@ -653,14 +653,14 @@ resource TorusMesh#24bc084a6d9b8c4a
   outer_radius = 0.6900
   rings = 24
   ring_segments = 8
-resource Shader#c069e128a38bd520
-  code = text[9627] #22ff64398fc30292
+resource Shader#547a779e7d865657
+  code = text[9937] #1170edd60d232c2a
 resource Image#2658ca230032fb17
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #0b2549f746ce8b76}
 resource ImageTexture#0f09f5d5957d7d09
   image = Image#2658ca230032fb17
-resource ShaderMaterial#a0d8c4fe5b097802
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#de67dd4c1d86dec8
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0f09f5d5957d7d09
@@ -3327,7 +3327,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[5]HeroAuraLight OmniLight3D visible
@@ -5530,7 +5530,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
 event unhandled input: "Escape"
--- checkpoint 2 at frame 3: #8a95a040bd46de15 over 490 blocks
+-- checkpoint 2 at frame 3: #3836f96ef514dd49 over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 3 at frame 4: Escape with nothing open, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -5574,10 +5574,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 4 at frame 5: #70a5fb9404372fa0 over 490 blocks
+-- checkpoint 4 at frame 5: #118104f2d8819f3a over 490 blocks
 event OpenLeaderboardRequested()
 == checkpoint 5 at frame 6: LEADERBOARD button pressed on empty profile
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -5621,10 +5621,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 6 at frame 7: #77480ed3ff639fec over 490 blocks
+-- checkpoint 6 at frame 7: #b2eaea2f4c6e4499 over 490 blocks
 == checkpoint 7 at frame 8: WARDROBE: every trophy locked
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -5880,7 +5880,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(1.0000, 0.0000, -0.0038) y:(0.0000, 1.0000, 0.0000) z:(0.0038, 0.0000, 1.0000) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[1]~ Label visible
@@ -7797,7 +7797,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 8 at frame 9: #164ae824a824cf15 over 490 blocks
+-- checkpoint 8 at frame 9: #44ceb63acd4e8804 over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 9 at frame 10: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -7854,10 +7854,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   render_target_update_mode = 0
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 10 at frame 11: #116e50ba773a4045 over 490 blocks
+-- checkpoint 10 at frame 11: #2c9e7331ec5c5c90 over 490 blocks
 == checkpoint 11 at frame 12: SELECT COMMANDER on Kaelen
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -8046,10 +8046,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   text = "SELECTED"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9256, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 12 at frame 13: #c43e454fc843357e over 490 blocks
+-- checkpoint 12 at frame 13: #1c07a7acb3fb3320 over 490 blocks
 == checkpoint 13 at frame 14: SELECT COMMANDER on Vexia
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -8238,10 +8238,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~/[1]~/[0]~
   text = "SELECTED"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9883, 0.0000, 0.0000) y:(0.0000, 0.9145, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9253, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 14 at frame 15: #7fafb533ca8e29ce over 490 blocks
+-- checkpoint 14 at frame 15: #b58196b327208893 over 490 blocks
 == checkpoint 15 at frame 16: SELECT COMMANDER on Solarius
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9921, 0.0000)
@@ -8644,10 +8644,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   text = "SELECT COMMANDER"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9886, 0.0000, 0.0000) y:(0.0000, 0.9142, -0.4459) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9248, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 16 at frame 17: #5af6ce99911128b0 over 490 blocks
+-- checkpoint 16 at frame 17: #01ff037426a737ab over 490 blocks
 == checkpoint 17 at frame 18: SELECT COMMANDER on Selene
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9899, 0.0000)
@@ -8836,10 +8836,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   text = "SELECTED"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9889, 0.0000, 0.0000) y:(0.0000, 0.9138, -0.4457) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9243, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 18 at frame 19: #b8a10c7059abb02d over 490 blocks
+-- checkpoint 18 at frame 19: #6acdfffff0c402f9 over 490 blocks
 == checkpoint 19 at frame 20: SELECT COMMANDER on Varek
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9874, 0.0000)
@@ -9098,10 +9098,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9892, 0.0000, 0.0000) y:(0.0000, 0.9133, -0.4454) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9236, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 20 at frame 21: #2b0e8de4e5172b46 over 490 blocks
+-- checkpoint 20 at frame 21: #397796900446354e over 490 blocks
 == checkpoint 21 at frame 22: SELECT COMMANDER on Vaelis again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9846, 0.0000)
@@ -9451,10 +9451,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9897, 0.0000, 0.0000) y:(0.0000, 0.9127, -0.4452) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9229, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 22 at frame 23: #a6667d3b25cd9e5a over 490 blocks
+-- checkpoint 22 at frame 23: #e8c22c27e1b89432 over 490 blocks
 == checkpoint 23 at frame 24: Real-Time Blitz
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -9547,10 +9547,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9901, 0.0000, 0.0000) y:(0.0000, 0.9121, -0.4449) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9221, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 24 at frame 25: #b2e3a3a78fe390f7 over 490 blocks
+-- checkpoint 24 at frame 25: #6cbf7e8d487c975a over 490 blocks
 == checkpoint 25 at frame 26: Tactical Clash again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9782, 0.0000)
@@ -9643,10 +9643,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9907, 0.0000, 0.0000) y:(0.0000, 0.9114, -0.4445) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9212, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 26 at frame 27: #88b5c2cbf6d45656 over 490 blocks
+-- checkpoint 26 at frame 27: #ccc4d52c9c2fa00f over 490 blocks
 == checkpoint 27 at frame 28: Real-Time Blitz for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -9739,10 +9739,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9912, 0.0000, 0.0000) y:(0.0000, 0.9106, -0.4441) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9202, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 28 at frame 29: #064e163aed1cb830 over 490 blocks
+-- checkpoint 28 at frame 29: #a254730822089455 over 490 blocks
 == checkpoint 29 at frame 30: - at depth 0, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
@@ -9785,10 +9785,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9919, 0.0000, 0.0000) y:(0.0000, 0.9098, -0.4437) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9191, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 30 at frame 31: #c4da0fbb47ed8b8b over 490 blocks
+-- checkpoint 30 at frame 31: #2cfd6ca070cdade7 over 490 blocks
 == checkpoint 31 at frame 32: +: depth 1
 resource StyleBoxFlat#810949c4d6cf9859
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -9955,10 +9955,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   meta_underlined = false
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9925, 0.0000, 0.0000) y:(0.0000, 0.9089, -0.4433) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9180, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 32 at frame 33: #018a97f405c19278 over 490 blocks
+-- checkpoint 32 at frame 33: #26c014af277c2919 over 490 blocks
 == checkpoint 33 at frame 34: +: depth 2
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9620, 0.0000)
@@ -10093,10 +10093,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   meta_underlined = false
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9932, 0.0000, 0.0000) y:(0.0000, 0.9079, -0.4428) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9168, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 34 at frame 35: #27d03ec5d1f7cac7 over 490 blocks
+-- checkpoint 34 at frame 35: #9313e59c852d0965 over 490 blocks
 == checkpoint 35 at frame 36: +: depth 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9572, 0.0000)
@@ -10231,10 +10231,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   meta_underlined = false
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9940, 0.0000, 0.0000) y:(0.0000, 0.9069, -0.4423) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9156, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 36 at frame 37: #636210ba57def93e over 490 blocks
+-- checkpoint 36 at frame 37: #872034897bc7a458 over 490 blocks
 == checkpoint 37 at frame 38: +: depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9522, 0.0000)
@@ -11847,10 +11847,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[3]~
   text = "WARDROBE (0/24)"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9948, 0.0000, 0.0000) y:(0.0000, 0.9059, -0.4418) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9143, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 38 at frame 39: #b4abbfa6198118f7 over 490 blocks
+-- checkpoint 38 at frame 39: #ce883a62158c5fd9 over 490 blocks
 == checkpoint 39 at frame 40: +: depth 5, the deepest
 resource StyleBoxFlat#9050db4470fff907
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -12086,10 +12086,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~ HBox
   alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9956, 0.0000, 0.0000) y:(0.0000, 0.9048, -0.4413) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9130, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 40 at frame 41: #d619004b92f280bf over 490 blocks
+-- checkpoint 40 at frame 41: #0f773eb53d1bb577 over 490 blocks
 == checkpoint 41 at frame 42: + at depth 5, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9413, 0.0000)
@@ -12132,10 +12132,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9964, 0.0000, 0.0000) y:(0.0000, 0.9037, -0.4407) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9117, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 42 at frame 43: #0255e128e103a0f9 over 490 blocks
+-- checkpoint 42 at frame 43: #1e775ea8dded7c9d over 490 blocks
 == checkpoint 43 at frame 44: -: back to depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -12357,10 +12357,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~ HBox
   alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9972, 0.0000, 0.0000) y:(0.0000, 0.9025, -0.4402) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9103, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 44 at frame 45: #5795b1ddecdcabf5 over 490 blocks
+-- checkpoint 44 at frame 45: #d685423c37dd9e7d over 490 blocks
 == checkpoint 45 at frame 46: Kaelen for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
@@ -12549,10 +12549,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   text = "SELECTED"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9981, 0.0000, 0.0000) y:(0.0000, 0.9013, -0.4396) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9090, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 46 at frame 47: #00ae93f3f5b56f0c over 490 blocks
+-- checkpoint 46 at frame 47: #4674d2a17eff8d11 over 490 blocks
 == checkpoint 47 at frame 48: the seed field focused, for the numeric seed 424242
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9230, 0.0000)
@@ -12613,36 +12613,36 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   caret_column = 8
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9990, 0.0000, 0.0000) y:(0.0000, 0.9002, -0.4390) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9077, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 48 at frame 49: #330ffa52f06ec033 over 490 blocks
+-- checkpoint 48 at frame 49: #b6d709a4b81b5e7f over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 49 at frame 50: #a16d0e458b10e129 over 490 blocks
+-- checkpoint 49 at frame 50: #03d108bfa47b27be over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 50 at frame 51: #0a66ffa6e480b596 over 490 blocks
+-- checkpoint 50 at frame 51: #486fd1060a3cfd94 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 51 at frame 52: #4f5bc1561ca97904 over 490 blocks
+-- checkpoint 51 at frame 52: #018547957a7de27a over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 52 at frame 53: #1ebebb676bd6209c over 490 blocks
+-- checkpoint 52 at frame 53: #c6f3ad8669bf110e over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 53 at frame 54: #482cbd526190f400 over 490 blocks
+-- checkpoint 53 at frame 54: #dd560067ec141002 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 54 at frame 55: #353a4dfa25cff715 over 490 blocks
+-- checkpoint 54 at frame 55: #d8e5a01949fa93c6 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 55 at frame 56: #011db8b3b819b97a over 490 blocks
+-- checkpoint 55 at frame 56: #9f3fa00a981b0e70 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 56 at frame 57: #2cdf9ecf1593d165 over 490 blocks
+-- checkpoint 56 at frame 57: #71b0bbd2353b5fe8 over 490 blocks
 event unhandled input: "4"
--- checkpoint 57 at frame 58: #6faf2752a0b67d9f over 490 blocks
+-- checkpoint 57 at frame 58: #a866b9c463bb3880 over 490 blocks
 event unhandled input: "2"
--- checkpoint 58 at frame 59: #98b71ae7cffbff32 over 490 blocks
+-- checkpoint 58 at frame 59: #a932dfa6583fd09e over 490 blocks
 event unhandled input: "4"
--- checkpoint 59 at frame 60: #6d22494a94deebc8 over 490 blocks
+-- checkpoint 59 at frame 60: #3d4ed119e48ef220 over 490 blocks
 event unhandled input: "2"
--- checkpoint 60 at frame 61: #1d558499d0ae008d over 490 blocks
+-- checkpoint 60 at frame 61: #4d4ad0f9a5c7ca9e over 490 blocks
 event unhandled input: "4"
--- checkpoint 61 at frame 62: #53d3356181004c8d over 490 blocks
+-- checkpoint 61 at frame 62: #6ef87e4e8f1aaa2c over 490 blocks
 event unhandled input: "2"
 == checkpoint 62 at frame 63: the numeric seed 424242 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -12704,10 +12704,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   caret_column = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0054, 0.0000, 0.0000) y:(0.0000, 0.8915, -0.4348) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8989, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 63 at frame 64: #d0f7d456a01caf30 over 490 blocks
+-- checkpoint 63 at frame 64: #677f608ab164c85e over 490 blocks
 event unhandled input: "Escape"
 == checkpoint 64 at frame 65: Escape with the seed field focused and no modal open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -12751,10 +12751,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0062, 0.0000, 0.0000) y:(0.0000, 0.8905, -0.4343) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8979, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 65 at frame 66: #b5546c99d9e4e60e over 490 blocks
+-- checkpoint 65 at frame 66: #9a934af444681fdf over 490 blocks
 event StartRunRequested(kaelen, RealtimeBlitz, 424242, 4)
 == checkpoint 66 at frame 67: EMBARK with the numeric seed 424242: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -12805,7 +12805,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0069, 0.0000, 0.0000) y:(0.0000, 0.8895, -0.4338) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8971, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 67 at frame 68: back on the title, with CONTINUE
@@ -12813,8 +12813,8 @@ resource Image#bbe54f76ca6c938d
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #cfca2d72c1ae9ebf}
 resource ImageTexture#0d769ab1c85befb0
   image = Image#bbe54f76ca6c938d
-resource ShaderMaterial#e9714b92d1222a31
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#15b3a76fa1ab6ebb
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0d769ab1c85befb0
@@ -13025,7 +13025,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Customizing Kaelen, The Reef Symbiont — 0/4 slots equipped, 0/24 trophies unlocked (Battle Drops & Mastery)."
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0072, 0.0000, 0.0000) y:(0.0000, 0.8890, -0.4336) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8967, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~ TextureRect visible
@@ -14797,7 +14797,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 68 at frame 69: #720a476571fcf585 over 490 blocks
+-- checkpoint 68 at frame 69: #b165cb738f3b4968 over 490 blocks
 == checkpoint 69 at frame 70: Tactical Clash for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8344, 0.0000)
@@ -14890,10 +14890,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   autowrap_mode = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0079, 0.0000, 0.0000) y:(0.0000, 0.8881, -0.4332) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8960, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 70 at frame 71: #ef9c21d08e55fa99 over 490 blocks
+-- checkpoint 70 at frame 71: #b73ed2f4edb7a93f over 490 blocks
 == checkpoint 71 at frame 72: the seed field focused, for the text seed 'astral tide ', hashed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8248, 0.0000)
@@ -14936,44 +14936,44 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0086, 0.0000, 0.0000) y:(0.0000, 0.8872, -0.4327) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8954, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 72 at frame 73: #b5ac62d2f2bf13e9 over 490 blocks
+-- checkpoint 72 at frame 73: #a7af3faeca215c18 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 73 at frame 74: #79354bf25ebd3435 over 490 blocks
+-- checkpoint 73 at frame 74: #d7ce79fcb4aa703a over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 74 at frame 75: #9f7736f4ab1272c2 over 490 blocks
+-- checkpoint 74 at frame 75: #dc02b3533e73d64e over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 75 at frame 76: #697cce53e351ea9f over 490 blocks
+-- checkpoint 75 at frame 76: #4a92821f854e2195 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 76 at frame 77: #2c6156868bf258f5 over 490 blocks
+-- checkpoint 76 at frame 77: #65981996228480f8 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 77 at frame 78: #0520aaa47d445bce over 490 blocks
+-- checkpoint 77 at frame 78: #23612d37ffdc5521 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 78 at frame 79: #42b42eff20f9577b over 490 blocks
+-- checkpoint 78 at frame 79: #04aff3ac42868c3b over 490 blocks
 event unhandled input: "A"
--- checkpoint 79 at frame 80: #40ca07ee1852d923 over 490 blocks
+-- checkpoint 79 at frame 80: #26fe9c6f85cc6224 over 490 blocks
 event unhandled input: "S"
--- checkpoint 80 at frame 81: #91daed4879990f32 over 490 blocks
+-- checkpoint 80 at frame 81: #4a7690ec778c7ec6 over 490 blocks
 event unhandled input: "T"
--- checkpoint 81 at frame 82: #2b152ba85188d8a1 over 490 blocks
+-- checkpoint 81 at frame 82: #828c124a2258de55 over 490 blocks
 event unhandled input: "R"
--- checkpoint 82 at frame 83: #a9929f5eb1d49915 over 490 blocks
+-- checkpoint 82 at frame 83: #7bc589154a2b3f63 over 490 blocks
 event unhandled input: "A"
--- checkpoint 83 at frame 84: #1e691e58ccfa62b6 over 490 blocks
+-- checkpoint 83 at frame 84: #066c491dbb4c547f over 490 blocks
 event unhandled input: "L"
--- checkpoint 84 at frame 85: #c8f7b37209847f21 over 490 blocks
+-- checkpoint 84 at frame 85: #75d0cc424621d4d0 over 490 blocks
 event unhandled input: "Space"
--- checkpoint 85 at frame 86: #fa3b5b30835f75c7 over 490 blocks
+-- checkpoint 85 at frame 86: #faa0bc88dbf5012e over 490 blocks
 event unhandled input: "T"
--- checkpoint 86 at frame 87: #f625231ff88ffd49 over 490 blocks
+-- checkpoint 86 at frame 87: #a444a810d610b68e over 490 blocks
 event unhandled input: "I"
--- checkpoint 87 at frame 88: #b3ce58ff461d9f42 over 490 blocks
+-- checkpoint 87 at frame 88: #6ce36b196565588e over 490 blocks
 event unhandled input: "D"
--- checkpoint 88 at frame 89: #e9708c0cdc2a6c71 over 490 blocks
+-- checkpoint 88 at frame 89: #f4510e55195847bb over 490 blocks
 event unhandled input: "E"
--- checkpoint 89 at frame 90: #73381787093edf68 over 490 blocks
+-- checkpoint 89 at frame 90: #8e7c2f96d34c9cbb over 490 blocks
 event unhandled input: "Space"
 == checkpoint 90 at frame 91: the text seed 'astral tide ', hashed typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15035,10 +15035,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   caret_column = 12
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0120, 0.0000, 0.0000) y:(0.0000, 0.8827, -0.4305) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8951, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 91 at frame 92: #eb256b8e62bdfa4b over 490 blocks
+-- checkpoint 91 at frame 92: #9e633956973d6baa over 490 blocks
 event StartRunRequested(kaelen, TacticalClash, 17379597925801703454, 4)
 == checkpoint 92 at frame 93: EMBARK with the text seed 'astral tide ', hashed: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -15089,7 +15089,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0120, 0.0000, 0.0000) y:(0.0000, 0.8826, -0.4305) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8956, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 93 at frame 94: back on the title, with CONTINUE
@@ -15141,10 +15141,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0120, 0.0000, 0.0000) y:(0.0000, 0.8826, -0.4305) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8959, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 94 at frame 95: #fa0970db412cae68 over 490 blocks
+-- checkpoint 94 at frame 95: #162ca5b9b1ddb2cc over 490 blocks
 == checkpoint 95 at frame 96: Selene for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6877, 0.0000)
@@ -15547,10 +15547,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   text = "SELECT COMMANDER"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0119, 0.0000, 0.0000) y:(0.0000, 0.8827, -0.4305) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8966, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 96 at frame 97: #0fa2e843f13f4bf3 over 490 blocks
+-- checkpoint 96 at frame 97: #b41a11626d157e3d over 490 blocks
 == checkpoint 97 at frame 98: the seed field focused, for an empty seed, which falls back to the title's own
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6746, 0.0000)
@@ -15593,32 +15593,32 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0118, 0.0000, 0.0000) y:(0.0000, 0.8829, -0.4306) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8973, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 98 at frame 99: #3841f7557e507111 over 490 blocks
+-- checkpoint 98 at frame 99: #6661930f2b667b81 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 99 at frame 100: #9f81e422ec13ca0c over 490 blocks
+-- checkpoint 99 at frame 100: #3863beed8edeca76 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 100 at frame 101: #f077c54c4cc98342 over 490 blocks
+-- checkpoint 100 at frame 101: #97825a436e464cfa over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 101 at frame 102: #dbdf1d45fa776d84 over 490 blocks
+-- checkpoint 101 at frame 102: #d9337c66dbf31cbd over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 102 at frame 103: #693a63b82528b655 over 490 blocks
+-- checkpoint 102 at frame 103: #4475b9d2501a096d over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 103 at frame 104: #a931ef9c20672806 over 490 blocks
+-- checkpoint 103 at frame 104: #80cf12064c4ae18a over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 104 at frame 105: #078d0d136f783bc6 over 490 blocks
+-- checkpoint 104 at frame 105: #1b752882e4b2b413 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 105 at frame 106: #c00f2007738b58bd over 490 blocks
+-- checkpoint 105 at frame 106: #0ff5853cb60c4a9a over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 106 at frame 107: #c77575048ae0bd1e over 490 blocks
+-- checkpoint 106 at frame 107: #563391a5ebd2edb3 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 107 at frame 108: #72a58f3c1fca9247 over 490 blocks
+-- checkpoint 107 at frame 108: #92cbecc59a6bf5cd over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 108 at frame 109: #c2241042c6e33d66 over 490 blocks
+-- checkpoint 108 at frame 109: #0f0099adb1358961 over 490 blocks
 event unhandled input: "Backspace"
--- checkpoint 109 at frame 110: #e63dff5fb3ed1b41 over 490 blocks
+-- checkpoint 109 at frame 110: #8d890dc88eedf133 over 490 blocks
 event unhandled input: "Backspace"
 == checkpoint 110 at frame 111: an empty seed, which falls back to the title's own typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15678,10 +15678,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   max_length = 24
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0095, 0.0000, 0.0000) y:(0.0000, 0.8860, -0.4321) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9042, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 111 at frame 112: #fbbf55ee78291f12 over 490 blocks
+-- checkpoint 111 at frame 112: #dffa66c28b173786 over 490 blocks
 event StartRunRequested(selene, TacticalClash, 20261128, 4)
 == checkpoint 112 at frame 113: EMBARK with an empty seed, which falls back to the title's own: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -15732,7 +15732,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0090, 0.0000, 0.0000) y:(0.0000, 0.8867, -0.4325) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9055, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 113 at frame 114: back on the title, with CONTINUE
@@ -15740,8 +15740,8 @@ resource Image#239b307eebf3505b
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #fb910e120fc42904}
 resource ImageTexture#c2cd3facce053ffe
   image = Image#239b307eebf3505b
-resource ShaderMaterial#f0a2d1ddde6d1099
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#ceeebeb6497b86d6
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#c2cd3facce053ffe
@@ -15819,7 +15819,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "Customizing Selene, The Eclipse Weaver — 0/4 slots equipped, 0/24 trophies unlocked (Battle Drops & Mastery)."
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0087, 0.0000, 0.0000) y:(0.0000, 0.8871, -0.4327) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9061, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~ TextureRect visible
@@ -15856,7 +15856,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   texture = ImageTexture#d1d440961c33c37a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 114 at frame 115: #a2304fcabd6cb8ed over 490 blocks
+-- checkpoint 114 at frame 115: #9d622cb5c72cd89b over 490 blocks
 == checkpoint 115 at frame 116: the seed field focused, for the seed 0, hashed as text
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5446, 0.0000)
@@ -15899,10 +15899,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0080, 0.0000, 0.0000) y:(0.0000, 0.8880, -0.4331) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9074, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 116 at frame 117: #f0a53c1bdcef372e over 490 blocks
+-- checkpoint 116 at frame 117: #33dec9a33662c94f over 490 blocks
 event unhandled input: "0"
 == checkpoint 117 at frame 118: the seed 0, hashed as text typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15964,10 +15964,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   caret_column = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0074, 0.0000, 0.0000) y:(0.0000, 0.8889, -0.4335) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9087, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 118 at frame 119: #9b6553f29497d2d5 over 490 blocks
+-- checkpoint 118 at frame 119: #395ecfd2668abadb over 490 blocks
 event StartRunRequested(selene, TacticalClash, 12638135523509116079, 4)
 == checkpoint 119 at frame 120: EMBARK with the seed 0, hashed as text: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -16018,7 +16018,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0066, 0.0000, 0.0000) y:(0.0000, 0.8898, -0.4340) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9101, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 120 at frame 121: back on the title, with CONTINUE
@@ -16070,10 +16070,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0063, 0.0000, 0.0000) y:(0.0000, 0.8903, -0.4342) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9107, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 121 at frame 122: #4ec5b44d57025612 over 490 blocks
+-- checkpoint 121 at frame 122: #c46fc6a43895ea5f over 490 blocks
 event ContinueRunRequested()
 == checkpoint 122 at frame 123: CONTINUE SAVED RUN: the saved run resumes and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -16124,7 +16124,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0055, 0.0000, 0.0000) y:(0.0000, 0.8914, -0.4348) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9121, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 123 at frame 124: back on the title
@@ -16176,7 +16176,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0051, 0.0000, 0.0000) y:(0.0000, 0.8919, -0.4350) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9127, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 event StartRunRequested(selene, TacticalClash, 99, 4)
@@ -16246,7 +16246,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   max_length = 24
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0047, 0.0000, 0.0000) y:(0.0000, 0.8924, -0.4353) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9134, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 125 at frame 126: back on the title
@@ -16298,7 +16298,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0043, 0.0000, 0.0000) y:(0.0000, 0.8930, -0.4355) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9140, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 event ContinueRunRequested()
@@ -16351,7 +16351,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0039, 0.0000, 0.0000) y:(0.0000, 0.8936, -0.4358) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9147, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 127 at frame 128: back on the title
@@ -16403,7 +16403,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0035, 0.0000, 0.0000) y:(0.0000, 0.8941, -0.4361) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9153, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 128 at frame 129: launched with a seasoned profile: three trophies, two lost expeditions, no saved run
@@ -16725,7 +16725,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_constants/separation = 14
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0030, 0.0000, 0.0000) y:(0.0000, 0.8947, -0.4364) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9159, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ ScrollContainer visible
@@ -17549,7 +17549,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Act Boss Trophy"
   autowrap_mode = 3
--- checkpoint 129 at frame 130: #f7b5cb88ce46f407 over 493 blocks
+-- checkpoint 129 at frame 130: #9a5cf724c2d07ad2 over 493 blocks
 event OpenLeaderboardRequested()
 == checkpoint 130 at frame 131: LEADERBOARD requested with two lost expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -17593,10 +17593,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0022, 0.0000, 0.0000) y:(0.0000, 0.8958, -0.4369) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9171, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 131 at frame 132: #27cbbebc528afd58 over 493 blocks
+-- checkpoint 131 at frame 132: #b2e5cce83eefaeef over 493 blocks
 == checkpoint 132 at frame 133: Kaelen selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4030, 0.0000)
@@ -17999,10 +17999,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   text = "SELECT COMMANDER"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0013, 0.0000, 0.0000) y:(0.0000, 0.8970, -0.4375) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9183, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 133 at frame 134: #9551a363c31d74dd over 493 blocks
+-- checkpoint 133 at frame 134: #67cb5ffe73f243b7 over 493 blocks
 == checkpoint 134 at frame 135: WARDROBE for Kaelen: three trophies to wear
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3851, 0.0000)
@@ -18207,7 +18207,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(1.0000, 0.0000, -0.0077) y:(0.0000, 1.0000, 0.0000) z:(0.0077, 0.0000, 1.0000) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0004, 0.0000, 0.0000) y:(0.0000, 0.8982, -0.4381) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9194, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~ TextureRect visible
@@ -20044,7 +20044,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 135 at frame 136: #32be0b03199af77e over 503 blocks
+-- checkpoint 135 at frame 136: #6a865b91248fb788 over 503 blocks
 event EquipCosmeticRequested(kaelen, Aura, cos_aura_spore_orbit)
 event unhandled input: Left release at (854.0000, 587.0000)
 == checkpoint 136 at frame 137: EQUIP the crown: Kaelen wears it
@@ -20245,7 +20245,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9999, 0.0000, -0.0154) y:(0.0000, 1.0000, 0.0000) z:(0.0154, 0.0000, 0.9999) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9996, 0.0000, 0.0000) y:(0.0000, 0.8994, -0.4387) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9205, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot Node3D visible
@@ -20369,11 +20369,11 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 137 at frame 138: #6bfe44a9e3947bb7 over 503 blocks
+-- checkpoint 137 at frame 138: #2430bdd33253e061 over 503 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
--- checkpoint 138 at frame 139: #dbf6d82b19c31b11 over 503 blocks
+-- checkpoint 138 at frame 139: #3ef8e1ede7f805fe over 503 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
--- checkpoint 139 at frame 140: #1949a4392fe107dc over 503 blocks
+-- checkpoint 139 at frame 140: #87b9a416b03f791b over 503 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
 == checkpoint 140 at frame 141: scrolled into view for: EQUIP the aura
 resource StandardMaterial3D#e721fbe37986a4f1
@@ -20490,7 +20490,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9995, 0.0000, -0.0307) y:(0.0000, 1.0000, 0.0000) z:(0.0307, 0.0000, 0.9995) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9978, 0.0000, 0.0000) y:(0.0000, 0.9017, -0.4398) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9223, 0.0000)]
-  material_override = ShaderMaterial#e9714b92d1222a31
+  material_override = ShaderMaterial#15b3a76fa1ab6ebb
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot Node3D visible
@@ -20597,7 +20597,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
--- checkpoint 141 at frame 142: #9570ef81b3a3db2c over 503 blocks
+-- checkpoint 141 at frame 142: #e1fe6c6828178ef3 over 503 blocks
 event EquipCosmeticRequested(kaelen, Frame, cos_frame_slag_gold)
 event unhandled input: Left release at (812.0000, 685.0000)
 == checkpoint 142 at frame 143: EQUIP the aura
@@ -20622,8 +20622,8 @@ resource StandardMaterial3D#9e5f439d2371e481
   emission_enabled = true
   emission = rgba(1.0000, 0.6824, 0.2196, 1.0000)
   emission_energy_multiplier = 1.8500
-resource ShaderMaterial#e1f6c5480c2762ee
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#990d475c06a88dd0
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0d769ab1c85befb0
@@ -20752,7 +20752,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9970, 0.0000, 0.0000) y:(0.0000, 0.9029, -0.4404) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9231, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[5]HeroAuraLight OmniLight3D visible
@@ -20913,7 +20913,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[6]~
--- checkpoint 143 at frame 144: #acd40569ba2b7267 over 503 blocks
+-- checkpoint 143 at frame 144: #b9c19165f7d7a307 over 503 blocks
 event EquipCosmeticRequested(kaelen, Aura, null)
 event unhandled input: Left release at (854.0000, 414.0000)
 == checkpoint 144 at frame 145: UNEQUIP the crown
@@ -20993,7 +20993,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9989, 0.0000, -0.0459) y:(0.0000, 1.0000, 0.0000) z:(0.0459, 0.0000, 0.9989) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9961, 0.0000, 0.0000) y:(0.0000, 0.9040, -0.4409) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9238, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
@@ -21080,15 +21080,15 @@ gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticAuraPivot/[5]~
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[1]CosmeticAuraSigil
 gone /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[2]CosmeticAuraParticles
--- checkpoint 145 at frame 146: #de8a0e88070d817d over 504 blocks
+-- checkpoint 145 at frame 146: #2424205c90a696e5 over 504 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
--- checkpoint 146 at frame 147: #48fe1a15afd222b3 over 503 blocks
+-- checkpoint 146 at frame 147: #895a5fc9b6f96b9d over 503 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
--- checkpoint 147 at frame 148: #ae5cf3746fb61b41 over 494 blocks
+-- checkpoint 147 at frame 148: #9127f4926e37b271 over 494 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
--- checkpoint 148 at frame 149: #102252050d19b082 over 494 blocks
+-- checkpoint 148 at frame 149: #28e7816e7daa6c1a over 494 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
--- checkpoint 149 at frame 150: #fd7728148ac728dd over 494 blocks
+-- checkpoint 149 at frame 150: #476b4622e6b9cc8c over 494 blocks
 event unhandled input: WheelDown release at (871.5000, 498.0000)
 == checkpoint 150 at frame 151: scrolled into view for: EQUIP the mantle
 resource ShaderMaterial#bc07684378dce72a
@@ -21149,7 +21149,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9976, 0.0000, -0.0685) y:(0.0000, 1.0000, 0.0000) z:(0.0685, 0.0000, 0.9976) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9937, 0.0000, 0.0000) y:(0.0000, 0.9073, -0.4425) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9254, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[1]~ PanelContainer hidden
@@ -21207,7 +21207,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
--- checkpoint 151 at frame 152: #881ae38e226c65ce over 498 blocks
+-- checkpoint 151 at frame 152: #2d2360124246eda4 over 498 blocks
 event EquipCosmeticRequested(kaelen, Mantle, cos_mantle_hardlight_pinions)
 event unhandled input: Left release at (853.0000, 667.0000)
 == checkpoint 152 at frame 153: EQUIP the mantle
@@ -21296,7 +21296,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9971, 0.0000, -0.0760) y:(0.0000, 1.0000, 0.0000) z:(0.0760, 0.0000, 0.9971) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9930, 0.0000, 0.0000) y:(0.0000, 0.9082, -0.4430) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9257, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
@@ -21379,7 +21379,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 153 at frame 154: #f726f54ac3b0b595 over 498 blocks
+-- checkpoint 153 at frame 154: #e3398d72d254fd5b over 498 blocks
 == checkpoint 154 at frame 155: a click on the wardrobe's backdrop, which leaves the wardrobe open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.1934, 0.0000)
@@ -21424,7 +21424,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9965, 0.0000, -0.0834) y:(0.0000, 1.0000, 0.0000) z:(0.0834, 0.0000, 0.9965) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9923, 0.0000, 0.0000) y:(0.0000, 0.9092, -0.4434) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
@@ -21439,7 +21439,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#226565eeb57d3f3b
   mesh = QuadMesh#18df101cb2888613
   surface_material_override/0 = null
--- checkpoint 155 at frame 156: #9b26d2f26f18b201 over 498 blocks
+-- checkpoint 155 at frame 156: #f7817184e7ec4960 over 498 blocks
 == checkpoint 156 at frame 157: the wardrobe closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.1729, 0.0000)
@@ -21497,7 +21497,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9962, 0.0000, -0.0871) y:(0.0000, 1.0000, 0.0000) z:(0.0871, 0.0000, 0.9962) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9916, 0.0000, 0.0000) y:(0.0000, 0.9101, -0.4439) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
@@ -21512,7 +21512,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#226565eeb57d3f3b
   mesh = QuadMesh#18df101cb2888613
   surface_material_override/0 = null
--- checkpoint 157 at frame 158: #d68b5019d3466549 over 498 blocks
+-- checkpoint 157 at frame 158: #4d16907c656ee5fe over 498 blocks
 == checkpoint 158 at frame 159: Vaelis selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.1521, 0.0000)
@@ -21701,7 +21701,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   text = "SELECT COMMANDER"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9910, 0.0000, 0.0000) y:(0.0000, 0.9109, -0.4443) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9260, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
@@ -21759,7 +21759,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9908, 0.0000, 0.0000) y:(0.0000, 0.9113, -0.4445) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9259, 0.0000)]
-  material_override = ShaderMaterial#e1f6c5480c2762ee
+  material_override = ShaderMaterial#990d475c06a88dd0
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[6]HeroCosmeticsRoot/[0]CosmeticCardMount Node3D visible
@@ -21774,7 +21774,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   material_override = ShaderMaterial#226565eeb57d3f3b
   mesh = QuadMesh#18df101cb2888613
   surface_material_override/0 = null
--- checkpoint 160 at frame 161: #58d4dcda9121fcc5 over 498 blocks
+-- checkpoint 160 at frame 161: #e2ea2e63e6ec5a77 over 498 blocks
 == checkpoint 161 at frame 162: WARDROBE for Vaelis, who wears nothing, opened with Escape still held
 resource ShaderMaterial#f569f6846390c9bc
   shader = Shader#034ec07f8c19c6d1
@@ -21858,7 +21858,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9902, 0.0000, 0.0000) y:(0.0000, 0.9120, -0.4448) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9257, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[5]HeroAuraLight OmniLight3D visible
@@ -22051,7 +22051,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9955, 0.0000, -0.0944) y:(0.0000, 1.0000, 0.0000) z:(0.0944, 0.0000, 0.9955) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9900, 0.0000, 0.0000) y:(0.0000, 0.9123, -0.4450) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9256, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 event unhandled input: "Escape"
@@ -22099,10 +22099,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9952, 0.0000, -0.0981) y:(0.0000, 1.0000, 0.0000) z:(0.0981, 0.0000, 0.9952) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9897, 0.0000, 0.0000) y:(0.0000, 0.9126, -0.4451) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9254, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 164 at frame 165: #5b86fb3b550383e8 over 494 blocks
+-- checkpoint 164 at frame 165: #76dc21ba81bfa8a4 over 494 blocks
 event unhandled input: "Escape"
 == checkpoint 165 at frame 166: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -22159,7 +22159,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   render_target_update_mode = 0
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9893, 0.0000, 0.0000) y:(0.0000, 0.9132, -0.4454) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9250, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 166 at frame 167: made: two victories before the latest loss, with cleared depths and top score on title
@@ -22408,7 +22408,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[2]~
   text = "LEADERBOARD · 6,216"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9891, 0.0000, 0.0000) y:(0.0000, 0.9135, -0.4455) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9248, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~/[0]~ VBoxContainer visible
@@ -24203,7 +24203,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 167 at frame 168: #3b2e721fbeb6a6d2 over 496 blocks
+-- checkpoint 167 at frame 168: #e55414a80730bd52 over 496 blocks
 event OpenLeaderboardRequested()
 == checkpoint 168 at frame 169: LEADERBOARD requested with victories
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -24247,7 +24247,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   stretch_mode = 6
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9888, 0.0000, 0.0000) y:(0.0000, 0.9139, -0.4458) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9242, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 == checkpoint 169 at frame 170: setup loaded from leaderboard: Selene, Blitz, seed 777, Depth 3
@@ -25862,10 +25862,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[3]~
   text = "WARDROBE (3/24)"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9886, 0.0000, 0.0000) y:(0.0000, 0.9141, -0.4459) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9239, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 170 at frame 171: #19225b1cb375fc23 over 496 blocks
+-- checkpoint 170 at frame 171: #02d928a5663a1164 over 496 blocks
 == checkpoint 171 at frame 172: the seed field focused, for the seed 7
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0119, 0.0000)
@@ -25926,16 +25926,16 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   caret_column = 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9884, 0.0000, 0.0000) y:(0.0000, 0.9145, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9232, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 172 at frame 173: #5ae581e4d0e829e2 over 496 blocks
+-- checkpoint 172 at frame 173: #c977552ed8b057c1 over 496 blocks
 event unhandled input: "Backspace"
--- checkpoint 173 at frame 174: #cb8d9e7befdf08e5 over 496 blocks
+-- checkpoint 173 at frame 174: #350b17ee60a8abb4 over 496 blocks
 event unhandled input: "Backspace"
--- checkpoint 174 at frame 175: #4d7aa69e3d278a93 over 496 blocks
+-- checkpoint 174 at frame 175: #cdb7286993082631 over 496 blocks
 event unhandled input: "Backspace"
--- checkpoint 175 at frame 176: #c7767527a1104fd1 over 496 blocks
+-- checkpoint 175 at frame 176: #f512c0ad78ff0581 over 496 blocks
 event unhandled input: "7"
 == checkpoint 176 at frame 177: the seed 7 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -25997,10 +25997,10 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   caret_column = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9211, 0.0000)]
-  material_override = ShaderMaterial#a0d8c4fe5b097802
+  material_override = ShaderMaterial#de67dd4c1d86dec8
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
--- checkpoint 177 at frame 178: #7c293adcafb00a4c over 496 blocks
+-- checkpoint 177 at frame 178: #c2f49d70b2113b99 over 496 blocks
 == checkpoint 178 at frame 179: WARDROBE, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9324, 0.0000)
@@ -26067,7 +26067,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   transform = [x:(0.9948, 0.0000, -0.1017) y:(0.0000, 1.0000, 0.0000) z:(0.1017, 0.0000, 0.9948) o:(0.0000, 0.0000, 0.0000)]
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9201, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~ TextureRect visible
@@ -27896,7 +27896,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy"
   autowrap_mode = 3
--- checkpoint 179 at frame 180: #150f1655d888ed81 over 496 blocks
+-- checkpoint 179 at frame 180: #26e07cb7f57d05e2 over 496 blocks
 event unhandled input: "Escape"
 == checkpoint 180 at frame 181: the wardrobe closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -27953,6 +27953,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   render_target_update_mode = 0
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]WardrobePreview/[0]~/[0]~/[0]~/[0]~/[0]~/[5]WardrobeTurntable/[0]WardrobeStandee/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9190, 0.0000)]
-  material_override = ShaderMaterial#f0a2d1ddde6d1099
+  material_override = ShaderMaterial#ceeebeb6497b86d6
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
