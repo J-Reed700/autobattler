@@ -98,7 +98,7 @@ DOTNET=/path/to/dotnet GODOT=/path/to/godot-mono tools/smoke.sh
 | `src/AstralBreach.Client` | Godot 4.7.2 presentation layer: scenes, presenters/views, shaders, audio playback, and baked unit sprites (`Assets/Units/`). |
 | `data/` | Single source of truth for game content (`units.json`, `cards.json`, `augments.json`, `relics.json`, `commanders.json`, `encounters.json`, `doctrines.json`, `items.json`, `enchantments.json`, `events.json`, `cosmetics.json`). |
 | `tests/` | Unit, characterization/golden, architecture-enforcement, audio, art, client-presentation, and tool test suites. |
-| `tools/` | `AstralBreach.BalanceRunner`, `PixelForge.Studio.Server` / `Web`, `AstralBreach.Art.Sheet`, client goldens, and the game launchers (`run.sh`, `run.cmd`), and verification scripts (`smoke.sh`, `sfx-golden.sh`, `client-goldens.sh`, `pf-studio.sh`). |
+| `tools/` | `AstralBreach.BalanceRunner`, `PixelForge.Studio.Server` / `Web`, `AstralBreach.Art.Sheet`, client goldens, and the game launchers (`run.sh`, `run.cmd`), and verification scripts (`gate.sh`, run by `AstralBreach.Gate`; `smoke.sh`, `sfx-golden.sh`, `client-goldens.sh`; `pf-studio.sh`). |
 | `art/unitforge/` | Procedural 3D-to-pixel-art Unit Forge for authoring standing unit tokens (Standard / Elite / Champion). |
 | `external/PixelForge/` | PixelForge, the pure-C# SDF raymarching & cel-shading pixel-art engine. |
 | `docs/` | Architecture contract, onboarding guides, and content schemas. |
@@ -134,38 +134,12 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before making structural chang
 
 ## Testing & Verification
 
-Build and test projects **individually** (because `AstralBreach.slnx` includes the Godot client project):
-
-```sh
-export DOTNET=/usr/local/share/dotnet/dotnet
-export DOTNET_CLI_USE_MSBUILD_SERVER=0
-
-# Core & tool builds
-$DOTNET build src/AstralBreach.Client/AstralBreach.Client.csproj
-$DOTNET build tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj
-
-# Test suites
-$DOTNET test tests/AstralBreach.Domain.Tests/AstralBreach.Domain.Tests.csproj
-$DOTNET test tests/AstralBreach.Application.Tests/AstralBreach.Application.Tests.csproj
-$DOTNET test tests/AstralBreach.Audio.Tests/AstralBreach.Audio.Tests.csproj
-$DOTNET test tests/AstralBreach.Art.Tests/AstralBreach.Art.Tests.csproj
-$DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj
-$DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj
-$DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj
-$DOTNET test tests/PixelForge.Studio.Server.Tests/PixelForge.Studio.Server.Tests.csproj
-
-# Architecture rules (all 4 build configurations)
-for c in Debug Release ExportDebug ExportRelease; do
-  $DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj -c $c
-done
-
-# Headless Godot checks
-tools/smoke.sh
-tools/sfx-golden.sh
-tools/client-goldens.sh
-```
-
-While iterating, run only the test projects and golden scenes relevant to your change; run the full gate before opening a PR or committing.
+`tools/gate.sh` runs the full gate from [docs/ARCHITECTURE.md §4](docs/ARCHITECTURE.md#4-verification-gates): the
+builds, the test projects, the architecture tests in all four configurations, and the headless Godot checks. It runs
+only what your change can affect and has not already passed on the same inputs; `tools/gate.sh --full` runs
+everything, and `tools/gate.sh ab` compares the balance runner's results at the merge-base and at your working tree.
+Build and test projects **individually** when you run them by hand, because `AstralBreach.slnx` includes the Godot
+client project.
 
 ---
 

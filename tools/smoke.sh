@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # End-to-end smoke test of the Astral Breach Godot client.
 #
-# Builds the client, then launches the real game with the user argument --smoke-test, which attaches
-# src/AstralBreach.Client/Diagnostics/SmokeTestDriver. The driver plays a seeded run through the actual screens
-# and prints "SMOKE STEP:" lines, then "SMOKE PASS" or "SMOKE FAIL: <reason>".
+# Builds the client (--no-build skips that for a caller that already has, as tools/gate.sh does), then launches the
+# real game with the user argument --smoke-test, which attaches src/AstralBreach.Client/Diagnostics/SmokeTestDriver.
+# The driver plays a seeded run through the actual screens and prints "SMOKE STEP:" lines, then "SMOKE PASS" or
+# "SMOKE FAIL: <reason>".
 #
 # Exits non-zero when Godot exits non-zero or hangs, when the log contains SMOKE FAIL, ERROR or
 # "Unhandled exception", or when SMOKE PASS is missing.
@@ -21,8 +22,9 @@ CLIENT_DIR="$REPO_ROOT/src/AstralBreach.Client"
 
 usage() {
   cat <<'EOF'
-Usage: tools/smoke.sh [--seed N] [--screenshots <dir>]
+Usage: tools/smoke.sh [--no-build] [--seed N] [--screenshots <dir>]
 
+  --no-build           Skip building the client: the caller has built it.
   --seed N             Run seed (positive integer). Defaults to the driver's fixed seed.
   --screenshots <dir>  Run windowed instead of headless and save a PNG of each screen into <dir>.
 
@@ -32,8 +34,10 @@ EOF
 
 seed=""
 screenshot_dir=""
+build=1
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --no-build) build=0; shift ;;
     --seed) seed="${2:?--seed needs a value}"; shift 2 ;;
     --screenshots) screenshot_dir="${2:?--screenshots needs a directory}"; shift 2 ;;
     -h|--help) usage; exit 0 ;;
@@ -50,8 +54,10 @@ done
 
 started_at=$(date +%s)
 
-echo "== build client"
-"$DOTNET" build "$CLIENT_DIR/AstralBreach.Client.csproj" -nologo -v q
+if [[ "$build" -eq 1 ]]; then
+  echo "== build client"
+  "$DOTNET" build "$CLIENT_DIR/AstralBreach.Client.csproj" -nologo -v q
+fi
 
 if [[ ! -d "$CLIENT_DIR/.godot" ]]; then
   echo "== import Godot project (no .godot/ yet)"

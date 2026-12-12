@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks that Godot plays exactly the sound effects the golden records, the way the game plays them.
 #
-# Builds the client, then runs the scene res://Diagnostics/SfxEngineCheck.tscn headless. That scene:
+# Builds the client (--no-build skips that for a caller that already has, as tools/gate.sh does), then runs the scene
+# res://Diagnostics/SfxEngineCheck.tscn headless. That scene:
 #   - loads or bakes every cue through SfxStreamBank, the game's own path, and writes one line per cue (sample
 #     count, mix rate, sample format, volume, cooldown, SHA-256 of the PCM bytes) read back from the AudioStreamWav
 #     Godot holds. The lines must equal the cue lines of tests/AstralBreach.Audio.Tests/Golden/sfx-cues.golden.txt;
@@ -42,7 +43,9 @@ UNLOADABLE_MARKER='sfx-engine-check-promote.wav\|Assets/Audio/promote.wav'
 
 usage() {
   cat <<'EOF'
-Usage: tools/sfx-golden.sh
+Usage: tools/sfx-golden.sh [--no-build]
+
+  --no-build  Skip building the client: the caller has built it.
 
   Bakes every cue in Godot (headless) and compares the result with the checked-in golden, then checks that
   SfxManager plays every cue and loads overrides as planned; exits 1 on any difference.
@@ -52,9 +55,11 @@ Environment: DOTNET, GODOT (tool paths), SFX_GOLDEN_TIMEOUT_SECONDS (hang limit,
 EOF
 }
 
+build=1
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
+    --no-build) build=0; shift ;;
     *) echo "sfx-golden.sh: unknown argument '$1'" >&2; usage >&2; exit 2 ;;
   esac
 done
@@ -72,8 +77,10 @@ fi
 
 # The build is all a fresh checkout needs: the check scene loads one script and no imported resources, so the
 # project is not imported first (a headless import of this project can crash Godot).
-echo "== build client"
-"$DOTNET" build "$CLIENT_DIR/AstralBreach.Client.csproj" -nologo -v q
+if [[ "$build" -eq 1 ]]; then
+  echo "== build client"
+  "$DOTNET" build "$CLIENT_DIR/AstralBreach.Client.csproj" -nologo -v q
+fi
 
 tmp_root="${TMPDIR:-/tmp}"
 work_dir="$(mktemp -d "${tmp_root%/}/astral-sfx-golden.XXXXXX")"

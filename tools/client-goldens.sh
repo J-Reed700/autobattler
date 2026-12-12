@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Golden masters of the Astral Breach Godot client's views.
 #
-# Builds the client, then plays every golden scene, src/AstralBreach.Client/Diagnostics/Goldens/*.tscn, headless
-# at a fixed 60 fps (--fixed-fps 60, so no wall clock reaches a recording). Each scene drives a real view through a
-# scripted scenario and records it at checkpoints: the node tree with its meshes, materials, lights, camera,
-# environment and labels, what the dummy renderer of a headless run can't keep (2D draw calls), and every event
-# the view raises. The scene prints "CLIENT GOLDEN SCENE PROGRESS: <Scene> frame <f>, <n> checkpoints" every two
+# Builds the client (--no-build skips that for a caller that already has: tools/gate.sh builds once, then plays its
+# Godot steps side by side, where builds of their own would collide), then plays every golden scene,
+# src/AstralBreach.Client/Diagnostics/Goldens/*.tscn, headless at a fixed 60 fps (--fixed-fps 60, so no wall clock
+# reaches a recording). Each scene drives a real view through a scripted scenario and records it at checkpoints: the
+# node tree with its meshes, materials, lights, camera, environment and labels, what the dummy renderer of a
+# headless run can't keep (2D draw calls), and every event the view raises. The scene prints "CLIENT GOLDEN SCENE PROGRESS: <Scene> frame <f>, <n> checkpoints" every two
 # seconds of play, writes its recording to the file named by the user argument --golden-out=<file>, prints
 # "CLIENT GOLDEN SCENE DONE: <Scene> <n> checkpoints" and quits. Nothing is imported first: the views load their art
 # and fonts from the files themselves, so a fresh export with no .godot/ plays exactly as a worked-in tree does.
@@ -53,10 +54,13 @@ GOLDEN_DIR="$REPO_ROOT/tools/client-goldens"
 
 usage() {
   cat <<'EOF'
-Usage: tools/client-goldens.sh [Scene ...]
+Usage: tools/client-goldens.sh [--no-build] [Scene ...]
+       tools/client-goldens.sh --list
 
-  Scene  The name of a golden scene in src/AstralBreach.Client/Diagnostics/Goldens/ (without .tscn).
-         Defaults to every scene there.
+  --no-build  Skip building the client: the caller has built it.
+  --list      Print each scene and its golden, "<Scene>\t<golden path from the repository root>", and play nothing.
+  Scene       The name of a golden scene in src/AstralBreach.Client/Diagnostics/Goldens/ (without .tscn).
+              Defaults to every scene there.
 
 Environment: DOTNET, GODOT (tool paths), ASTRAL_UPDATE_GOLDEN=1 (write the goldens instead of comparing),
 CLIENT_GOLDENS_STALL_SECONDS (how long a scene may print nothing, default 120),
@@ -64,14 +68,34 @@ CLIENT_GOLDENS_TIMEOUT_SECONDS (outer limit per scene, default 900).
 EOF
 }
 
+# Every golden scene there is, by name.
+all_scenes() {
+  local path
+  for path in "$SCENE_DIR"/*.tscn; do
+    [[ -e "$path" ]] && basename "$path" .tscn
+  done
+  return 0
+}
+
 scenes=()
+build=1
+listing=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
+    --no-build) build=0; shift ;;
+    --list) listing=1; shift ;;
     -*) echo "client-goldens.sh: unknown option '$1'" >&2; usage >&2; exit 2 ;;
     *) scenes+=("$1"); shift ;;
   esac
 done
+
+if [[ "$listing" -eq 1 ]]; then
+  while IFS= read -r scene; do
+    printf '%s\t%s\n' "$scene" "${GOLDEN_DIR#"$REPO_ROOT"/}/$scene.golden.txt"
+  done < <(all_scenes)
+  exit 0
+fi
 
 for tool in "$DOTNET" "$GODOT"; do
   if [[ ! -x "$tool" ]]; then
@@ -81,9 +105,9 @@ for tool in "$DOTNET" "$GODOT"; do
 done
 
 if [[ ${#scenes[@]} -eq 0 ]]; then
-  for path in "$SCENE_DIR"/*.tscn; do
-    [[ -e "$path" ]] && scenes+=("$(basename "$path" .tscn)")
-  done
+  while IFS= read -r scene; do
+    scenes+=("$scene")
+  done < <(all_scenes)
 fi
 if [[ ${#scenes[@]} -eq 0 ]]; then
   echo "client-goldens.sh: no golden scenes in $SCENE_DIR" >&2
@@ -132,8 +156,10 @@ isolated_godot() {
     "$GODOT" "$@"
 }
 
-echo "== build client"
-"$DOTNET" build "$CLIENT_DIR/AstralBreach.Client.csproj" -nologo -v q
+if [[ "$build" -eq 1 ]]; then
+  echo "== build client"
+  "$DOTNET" build "$CLIENT_DIR/AstralBreach.Client.csproj" -nologo -v q
+fi
 
 # What a log line shows when Godot reports a problem or crashes; the watch stops Godot at the first.
 PROBLEM_PATTERN='ERROR|WARNING|Unhandled exception|handle_crash|Program crashed|CrashHandlerException'
