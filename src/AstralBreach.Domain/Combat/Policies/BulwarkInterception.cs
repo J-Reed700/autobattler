@@ -32,12 +32,11 @@ internal static class BulwarkInterception
             return chosen;
         }
 
-        int range = actor.Unit.Stats.Range;
         PositionedUnit? bodyguard = allEnemies
             .Where(e => IsBulwark(e) &&
                         e.Unit.Id != chosen.Target.Unit.Id &&
                         chosen.Target.DistanceTo(e) <= ThreatTuning.BulwarkGuardRadius &&
-                        actor.DistanceTo(e) <= range)
+                        actor.CanReach(e))
             .OrderBy(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
