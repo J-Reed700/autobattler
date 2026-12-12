@@ -5,15 +5,17 @@ namespace AstralBreach.Domain.Combat.Policies;
 
 /// <summary>
 /// Tactical targeting AI: direct Bulwark Taunt, Commander screening behind surviving allies, Bulwark leader-defense
-/// peel, dynamic combat threat with hysteresis, role/lethal utility scoring, and adjacent Bulwark Bodyguard
-/// interception.
+/// peel, dynamic combat threat with hysteresis, role/lethal utility scoring among the enemies in reach, and adjacent
+/// Bulwark Bodyguard interception.
 /// </summary>
 public sealed class TargetingPolicyResolver : ITargetingPolicy
 {
-    private readonly NearestTargetingPolicy _nearest = new();
-    private readonly LowestHpTargetingPolicy _lowestHp = new();
-    private readonly FurthestTargetingPolicy _furthest = new();
-    private readonly HighestManaTargetingPolicy _highestMana = new();
+    private readonly ReachFirstTargetingPolicy _nearest = new(new NearestTargetingPolicy());
+    private readonly ReachFirstTargetingPolicy _lowestHp = new(new LowestHpTargetingPolicy());
+    private readonly ReachFirstTargetingPolicy _furthest = new(new FurthestTargetingPolicy());
+    private readonly ReachFirstTargetingPolicy _highestMana = new(new HighestManaTargetingPolicy());
+
+    // The one role that walks past what it can strike: reaching the Commander is the whole of its job.
     private readonly CommanderHunterTargetingPolicy _commanderHunter = new();
 
     public TargetSelection? SelectTarget(TargetingContext context)

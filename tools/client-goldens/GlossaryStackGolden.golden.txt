@@ -3003,17 +3003,17 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Taunt"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 106 at frame 848: #bdbfb8575ee5367e over 36 blocks
--- checkpoint 107 at frame 849: #eb82d43cd98f9d00 over 36 blocks
--- checkpoint 108 at frame 851: #6b3702baba8308b5 over 36 blocks
--- checkpoint 109 at frame 855: #42a75b4e0b68a11f over 36 blocks
--- checkpoint 110 at frame 863: #42a75b4e0b68a11f over 36 blocks
--- checkpoint 111 at frame 879: #42a75b4e0b68a11f over 36 blocks
--- checkpoint 112 at frame 911: #42a75b4e0b68a11f over 36 blocks
+-- checkpoint 106 at frame 848: #4fc8d9831d26069a over 36 blocks
+-- checkpoint 107 at frame 849: #8f3d78d8369e1bc0 over 36 blocks
+-- checkpoint 108 at frame 851: #c6fbbe001be2cda6 over 36 blocks
+-- checkpoint 109 at frame 855: #a2c8f88457350aa4 over 36 blocks
+-- checkpoint 110 at frame 863: #a2c8f88457350aa4 over 36 blocks
+-- checkpoint 111 at frame 879: #a2c8f88457350aa4 over 36 blocks
+-- checkpoint 112 at frame 911: #a2c8f88457350aa4 over 36 blocks
 == checkpoint 113 at frame 912: threat opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
-  position = (500.0000, 304.5000)
-  size = (440.0000, 291.0000)
+  position = (500.0000, 288.5000)
+  size = (440.0000, 323.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_left = 0.5000
@@ -3021,13 +3021,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   anchor_right = 0.5000
   anchor_bottom = 0.5000
   offset_left = -220.0000
-  offset_top = -145.5000
+  offset_top = -161.5000
   offset_right = 220.0000
-  offset_bottom = 145.5000
+  offset_bottom = 161.5000
   mouse_filter = 1
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
   position = (0.0000, 0.0000)
-  size = (440.0000, 291.0000)
+  size = (440.0000, 323.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
@@ -3035,21 +3035,21 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
   mouse_filter = 1
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (440.0000, 291.0000)
-  minimum_size = (440.0000, 291.0000)
+  size = (440.0000, 323.0000)
+  minimum_size = (440.0000, 323.0000)
   custom_minimum_size = (440.0000, 0.0000)
   clip_contents = true
   layout_mode = 0
   offset_right = 440.0000
-  offset_bottom = 291.0000
-  pivot_offset = (220.0000, 145.5000)
+  offset_bottom = 323.0000
+  pivot_offset = (220.0000, 161.5000)
   size_flags_vertical = 0
   theme_override_styles/panel = StyleBoxFlat#9c2e7838b86611a8
   metadata/depth_from_top = 0
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (438.0000, 289.0000)
-  minimum_size = (436.0000, 289.0000)
+  size = (438.0000, 321.0000)
+  minimum_size = (436.0000, 321.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -3095,8 +3095,8 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "Combat Threat"
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
   position = (0.0000, 71.0000)
-  size = (438.0000, 218.0000)
-  minimum_size = (436.0000, 218.0000)
+  size = (438.0000, 250.0000)
+  minimum_size = (436.0000, 250.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -3106,8 +3106,8 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ Marg
   theme_override_constants/margin_bottom = 16
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~ VBoxContainer visible
   position = (18.0000, 12.0000)
-  size = (402.0000, 190.0000)
-  minimum_size = (400.0000, 190.0000)
+  size = (402.0000, 222.0000)
+  minimum_size = (400.0000, 222.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -3126,9 +3126,9 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   autowrap_mode = 3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[2]GlossaryBodyRichText RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 35.0000)
-  size = (402.0000, 86.0000)
-  minimum_size = (400.0000, 86.0000)
-  custom_minimum_size = (400.0000, 86.0000)
+  size = (402.0000, 118.0000)
+  minimum_size = (400.0000, 118.0000)
+  custom_minimum_size = (400.0000, 118.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -3143,12 +3143,12 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[431] #6c08a30178645d0a
+  text = text[564] #7880f5d71b6687ff
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[3]~ ColorRect visible
-  position = (0.0000, 131.0000)
+  position = (0.0000, 163.0000)
   size = (402.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -3156,7 +3156,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   mouse_filter = 2
   color = rgba(0.1850, 0.2180, 0.2780, 0.3500)
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[4]~ Label visible
-  position = (0.0000, 142.0000)
+  position = (0.0000, 174.0000)
   size = (402.0000, 14.0000)
   minimum_size = (45.0000, 14.0000)
   layout_mode = 2
@@ -3164,7 +3164,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/font_size = 10
   text = "SEE ALSO"
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~ HFlowContainer visible
-  position = (0.0000, 166.0000)
+  position = (0.0000, 198.0000)
   size = (402.0000, 24.0000)
   minimum_size = (400.0000, 24.0000)
   custom_minimum_size = (400.0000, 0.0000)
