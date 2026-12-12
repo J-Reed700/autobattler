@@ -178,14 +178,13 @@ public sealed class CombatTickService : ICombatTickService
         TargetSelection selection,
         IReadOnlyList<PositionedUnit> enemies)
     {
-        int range = actor.Unit.Stats.Range;
-        if (actor.DistanceTo(selection.Target) <= range || selection.Reason == TargetReason.Taunted)
+        if (actor.CanReach(selection.Target) || selection.Reason == TargetReason.Taunted)
         {
             return selection.Target;
         }
 
         PositionedUnit? reachableFallback = CommanderScreening.Filter(actor.Unit, enemies)
-            .Where(e => actor.DistanceTo(e) <= range)
+            .Where(actor.CanReach)
             .OrderBy(e => actor.DistanceTo(e))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
@@ -251,7 +250,7 @@ public sealed class CombatTickService : ICombatTickService
 
         // Every branch that moves the unit or casts has already returned, so the position read
         // at the top of this turn still holds.
-        if (actor.DistanceTo(target) <= unit.Stats.Range)
+        if (actor.CanReach(target))
         {
             ExecuteBasicAttack(battle, unit, target.Unit);
             battle.EventBus.Flush();
