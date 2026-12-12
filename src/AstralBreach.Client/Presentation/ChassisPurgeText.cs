@@ -39,13 +39,14 @@ public static class ChassisPurgeText
         affordable ? $"PURGE CARD — {SalvageAmountText.For(price)}" : $"NEED {SalvageAmountText.For(price)}";
 
     /// <summary>
-    /// A deck card as the purge's picker lists it: its cost and title, its type, and the enchantment it carries, each on a
-    /// line of its own.
+    /// A deck card as the purge's picker lists it: its cost and title, its type with the stars of a promoted starting tier,
+    /// and the enchantment it carries, each on a line of its own.
     /// </summary>
     public static string DeckCard(RunCardSnapshot card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        string typed = $"{CostedCardNameText.For(card)}\n({card.Definition.Play.CardType})";
+        string type = CardStartingTierText.WithBadge($"{card.Definition.Play.CardType}", card.Loadout.StartingTier);
+        string typed = $"{CostedCardNameText.For(card)}\n({type})";
         return EnchantmentBadgeText.ForCard(card) is string enchantment ? $"{typed}\n{enchantment}" : typed;
     }
 }

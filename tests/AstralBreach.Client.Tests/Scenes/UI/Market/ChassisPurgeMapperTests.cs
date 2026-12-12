@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Market;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
@@ -46,6 +47,18 @@ public sealed class ChassisPurgeMapperTests
 
         Assert.Equal((Status, "PURGE CARD — 75 ◈", true, false), Tray(ChassisPurgeMapper.Map(Inventory(0, Deck(3), []), EmptyShop)));
         Assert.Equal((Status, "NEED 75 ◈", false, false), Tray(ChassisPurgeMapper.Map(Inventory(500, Deck(3), []), outOfReach)));
+    }
+
+    [Fact]
+    public void ThePickerListsAnAscendedUnitWithItsStars()
+    {
+        RunCardSnapshot veteran = _samples.Catalog.DeckCard(7, _samples.Unit).Ascended(PromotionTiers.Veteran);
+
+        PurgeDeckCardModel card = Assert.Single(ChassisPurgeMapper.Map(Inventory(0, [veteran], []), shop: null).Deck);
+
+        Assert.Equal(
+            $"{CostedCardNameText.For(veteran)}\n({CardStartingTierText.WithBadge("Unit", PromotionTiers.Veteran)})",
+            card.Label);
     }
 
     [Fact]
