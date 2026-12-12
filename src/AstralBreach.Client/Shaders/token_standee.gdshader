@@ -21,18 +21,20 @@ uniform float set_resonance : hint_range(0.0, 1.0) = 0.0;
 // Mirrors the sprite left to right: unit art faces left, and the player's units face right, toward the enemy.
 uniform bool mirrored = false;
 
+// 1 inside the portrait, 0 past its edge. Reads past the edge are masked rather than skipped: a texture read that some
+// pixels of a 2x2 block skip has no defined mip level, and the GPU then picked a coarse one, whose edge texels had soaked
+// up the art and drew stray lines down the side of the standee.
+float insidePortrait(vec2 uv) {
+	vec2 inside = step(vec2(0.0), uv) * step(uv, vec2(1.0));
+	return inside.x * inside.y;
+}
+
 float sampleAlpha(vec2 uv) {
-	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-		return 0.0;
-	}
-	return texture(portrait_tex, uv).a;
+	return texture(portrait_tex, uv).a * insidePortrait(uv);
 }
 
 vec4 sampleTex(vec2 uv) {
-	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-		return vec4(0.0);
-	}
-	return texture(portrait_tex, uv);
+	return texture(portrait_tex, uv) * insidePortrait(uv);
 }
 
 float maxNeighborAlpha(vec2 uv, vec2 radius) {

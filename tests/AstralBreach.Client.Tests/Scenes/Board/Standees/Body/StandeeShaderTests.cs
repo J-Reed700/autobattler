@@ -20,4 +20,42 @@ public sealed class StandeeShaderTests
 
         Assert.DoesNotContain("discard", shader, StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// The portrait is mipmapped, so each read needs a defined mip level, and a read that some pixels of a 2x2 block
+    /// branch around has none: the GPU picked a coarse mip whose edge texels drew stray lines beside the standee.
+    /// </summary>
+    [Fact]
+    public void TheStandeeReadsItsPortraitOnlyInFunctionsThatNeverBranch()
+    {
+        string shader = File.ReadAllText(
+            Path.Combine(RepositoryRoot.Find(), "src", "AstralBreach.Client", "Shaders", "token_standee.gdshader"));
+
+        List<string> readers = FunctionBodies(shader).Where(body => body.Contains("texture(", StringComparison.Ordinal)).ToList();
+
+        Assert.NotEmpty(readers);
+        Assert.All(readers, body =>
+        {
+            Assert.DoesNotContain("if (", body, StringComparison.Ordinal);
+            Assert.DoesNotContain("?", body, StringComparison.Ordinal);
+        });
+    }
+
+    /// <summary>The text between each top-level pair of braces: a GLSL function's body.</summary>
+    private static IEnumerable<string> FunctionBodies(string shader)
+    {
+        int depth = 0;
+        int start = 0;
+        for (int i = 0; i < shader.Length; i++)
+        {
+            if (shader[i] == '{' && depth++ == 0)
+            {
+                start = i + 1;
+            }
+            else if (shader[i] == '}' && --depth == 0)
+            {
+                yield return shader[start..i];
+            }
+        }
+    }
 }

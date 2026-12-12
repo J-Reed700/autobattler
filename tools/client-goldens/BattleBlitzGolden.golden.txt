@@ -512,14 +512,14 @@ resource TorusMesh#24bc084a6d9b8c4a
   outer_radius = 0.6900
   rings = 24
   ring_segments = 8
-resource Shader#c069e128a38bd520
-  code = text[9627] #22ff64398fc30292
+resource Shader#547a779e7d865657
+  code = text[9937] #1170edd60d232c2a
 resource Image#6d9a2568c282c1e1
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #1e3ada603b0a0c5d}
 resource ImageTexture#3ca7f389a4d8e90d
   image = Image#6d9a2568c282c1e1
-resource ShaderMaterial#70de6ff0ad259592
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#3e19a3e9e06e1048
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#3ca7f389a4d8e90d
@@ -552,8 +552,8 @@ resource Image#95566994664c8b8a
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #d30834677166fc81}
 resource ImageTexture#53070f65bfd3782c
   image = Image#95566994664c8b8a
-resource ShaderMaterial#bc25fa4cba7863e8
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#c101c476c875ae4a
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#53070f65bfd3782c
@@ -580,8 +580,8 @@ resource Image#9788d0949ad73677
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #b7b2830a777aac2c}
 resource ImageTexture#773b83e09da084bb
   image = Image#9788d0949ad73677
-resource ShaderMaterial#deb0702c350f4bfd
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#1e0fba42d0c7350b
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#773b83e09da084bb
@@ -606,8 +606,8 @@ resource Image#9ffc9918a8540848
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #30001fb810796dfe}
 resource ImageTexture#e9b94069bbe07df1
   image = Image#9ffc9918a8540848
-resource ShaderMaterial#89b271a62f1f40f3
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#a74ca290125c4ce5
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#e9b94069bbe07df1
@@ -2738,7 +2738,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#70de6ff0ad259592
+  material_override = ShaderMaterial#3e19a3e9e06e1048
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[5]HeroAuraLight OmniLight3D visible
@@ -2770,7 +2770,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[5]HeroAuraLight OmniLight3D hidden
@@ -2802,7 +2802,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[5]HeroAuraLight OmniLight3D hidden
@@ -2834,7 +2834,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[5]HeroAuraLight OmniLight3D hidden
@@ -2866,7 +2866,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[5]HeroAuraLight OmniLight3D hidden
@@ -5530,14 +5530,14 @@ overlay draw calls of the battle board: 147
   string FontFile "" (885.6793, 503.7128) "64" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((885.6793, 519.2128) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((885.6793, 519.2128) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 2 at frame 7: #1e6a630d105ece3a over 495 blocks
--- checkpoint 3 at frame 12: #9b31cb758cd09f1b over 495 blocks
--- checkpoint 4 at frame 17: #1cf9217bc0efcbb7 over 495 blocks
--- checkpoint 5 at frame 22: #2da642f6da04b38f over 495 blocks
--- checkpoint 6 at frame 27: #931231c26a8168c1 over 495 blocks
--- checkpoint 7 at frame 32: #3f044069913eada6 over 495 blocks
--- checkpoint 8 at frame 37: #675eef61aae39005 over 495 blocks
--- checkpoint 9 at frame 40: #ffaee718717b4aba over 495 blocks
+-- checkpoint 2 at frame 7: #852e75959a2b6186 over 495 blocks
+-- checkpoint 3 at frame 12: #bc0c0da3461d7af0 over 495 blocks
+-- checkpoint 4 at frame 17: #396fa4e4a27de9b0 over 495 blocks
+-- checkpoint 5 at frame 22: #dab47848947fd712 over 495 blocks
+-- checkpoint 6 at frame 27: #9be12059a3e919ff over 495 blocks
+-- checkpoint 7 at frame 32: #51cf01d0f0c25853 over 495 blocks
+-- checkpoint 8 at frame 37: #6e3e022f392568ad over 495 blocks
+-- checkpoint 9 at frame 40: #936f44fdb3cd191c over 495 blocks
 == checkpoint 10 at frame 41: the battle bound tactical, frame 40
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0019) y:(-0.0014, 0.6479, -0.7617) z:(0.0012, 0.7617, 0.6479) o:(0.0159, 9.6341, 8.8000)]
@@ -5561,27 +5561,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.2068, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9960, 0.0000, 0.0000) y:(0.0000, 0.9042, -0.4410) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9123, 0.0000)]
-  material_override = ShaderMaterial#70de6ff0ad259592
+  material_override = ShaderMaterial#3e19a3e9e06e1048
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0103, 0.0000, 0.0000) y:(0.0000, 0.8849, -0.4316) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7650, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0081, 0.0000, 0.0000) y:(0.0000, 0.8878, -0.4330) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7717, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9930, 0.0000, 0.0000) y:(0.0000, 0.9083, -0.4430) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7917, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9891, 0.0000, 0.0000) y:(0.0000, 0.9135, -0.4456) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7930, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
@@ -5835,11 +5835,11 @@ overlay draw calls of the battle board: 147
   string FontFile "" (884.0606, 504.2419) "64" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((884.0606, 519.7419) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((884.0606, 519.7419) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 11 at frame 42: #d9c8f93c626a0c8b over 495 blocks
+-- checkpoint 11 at frame 42: #dd90ed91a8799f13 over 495 blocks
 event sfx UiClick
 == checkpoint 12 at frame 43: the mode button: blitz
-resource ShaderMaterial#3963fdb2e3d2c905
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#9421b3d6f0e3b804
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#3ca7f389a4d8e90d
@@ -6090,27 +6090,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.2000, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9968, 0.0000, 0.0000) y:(0.0000, 0.9031, -0.4405) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9110, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0107, 0.0000, 0.0000) y:(0.0000, 0.8844, -0.4313) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7646, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0075, 0.0000, 0.0000) y:(0.0000, 0.8887, -0.4335) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7728, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9923, 0.0000, 0.0000) y:(0.0000, 0.9092, -0.4435) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7926, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9895, 0.0000, 0.0000) y:(0.0000, 0.9130, -0.4453) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7922, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -6296,27 +6296,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1966, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9972, 0.0000, 0.0000) y:(0.0000, 0.9025, -0.4402) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9103, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0109, 0.0000, 0.0000) y:(0.0000, 0.8841, -0.4312) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7644, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0071, 0.0000, 0.0000) y:(0.0000, 0.8892, -0.4337) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7734, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9919, 0.0000, 0.0000) y:(0.0000, 0.9097, -0.4437) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7930, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9897, 0.0000, 0.0000) y:(0.0000, 0.9127, -0.4452) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7918, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[0]~ Control visible
@@ -6402,12 +6402,12 @@ overlay draw calls of the battle board: 58
   rect rect((884.0419, 519.7993) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 14 at frame 49: #0d20378129fac34a over 503 blocks
--- checkpoint 15 at frame 54: #2fbae223162ffa64 over 503 blocks
--- checkpoint 16 at frame 59: #46dfe3f18cc4fc15 over 500 blocks
--- checkpoint 17 at frame 64: #1fcf20154bcddde9 over 499 blocks
--- checkpoint 18 at frame 69: #d6d977d9e66059d7 over 498 blocks
--- checkpoint 19 at frame 72: #3b876d8f4271f620 over 497 blocks
+-- checkpoint 14 at frame 49: #acd2a2aaa3823296 over 503 blocks
+-- checkpoint 15 at frame 54: #7871e5282407a4e8 over 503 blocks
+-- checkpoint 16 at frame 59: #01602423b7c94ff3 over 500 blocks
+-- checkpoint 17 at frame 64: #37b75db09965d174 over 499 blocks
+-- checkpoint 18 at frame 69: #1f5dbe6141cb8eb8 over 498 blocks
+-- checkpoint 19 at frame 72: #e9b2805bcda9ae30 over 497 blocks
 == checkpoint 20 at frame 73: the battle restarted in blitz, frame 30
 resource StandardMaterial3D#306dc451a04ea81c
   transparency = 1
@@ -6445,35 +6445,35 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-3.5853, 0.1700, -0.6900)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0089, 0.0000, 0.0000) y:(0.0000, 0.8868, -0.4325) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8952, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-0.3984, 0.1700, -0.6900)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0097, 0.0000, 0.0000) y:(0.0000, 0.8857, -0.4320) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7712, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(2.7886, 0.1700, -3.4500)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9950, 0.0000, 0.0000) y:(0.0000, 0.9055, -0.4417) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7913, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(4.3821, 0.1700, -0.6900)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9883, 0.0000, 0.0000) y:(0.0000, 0.9145, -0.4461) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7933, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(4.3821, 0.1700, 2.0700)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0003, 0.0000, 0.0000) y:(0.0000, 0.8983, -0.4381) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7740, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ MeshInstance3D visible
@@ -6875,27 +6875,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1272, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0092, 0.0000, 0.0000) y:(0.0000, 0.8864, -0.4323) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8949, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0094, 0.0000, 0.0000) y:(0.0000, 0.8861, -0.4322) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7717, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9946, 0.0000, 0.0000) y:(0.0000, 0.9061, -0.4419) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7918, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9884, 0.0000, 0.0000) y:(0.0000, 0.9144, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7930, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0008, 0.0000, 0.0000) y:(0.0000, 0.8977, -0.4379) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7734, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ MeshInstance3D visible
@@ -7434,27 +7434,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1261, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0094, 0.0000, 0.0000) y:(0.0000, 0.8861, -0.4322) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.8947, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0091, 0.0000, 0.0000) y:(0.0000, 0.8865, -0.4324) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7723, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9942, 0.0000, 0.0000) y:(0.0000, 0.9066, -0.4422) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7922, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9885, 0.0000, 0.0000) y:(0.0000, 0.9142, -0.4459) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7926, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0012, 0.0000, 0.0000) y:(0.0000, 0.8971, -0.4376) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7728, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ MeshInstance3D visible
@@ -7607,12 +7607,12 @@ overlay draw calls of the battle board: 60
   rect rect((786.9314, 421.0441) (1.7000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
   string FontFile "" (384.1113, 147.9734) "-5" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
   string FontFile "" (383.1113, 146.9734) "-5" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
--- checkpoint 23 at frame 80: #2013a6282ce99fa0 over 518 blocks
--- checkpoint 24 at frame 85: #e71c86c67f83e058 over 518 blocks
--- checkpoint 25 at frame 90: #42eb302142f99d52 over 518 blocks
--- checkpoint 26 at frame 95: #e48de673863b2542 over 518 blocks
--- checkpoint 27 at frame 100: #a59440be3ae9c66a over 518 blocks
--- checkpoint 28 at frame 103: #e572a6579c2a2d8e over 518 blocks
+-- checkpoint 23 at frame 80: #ddc2f601609959f2 over 518 blocks
+-- checkpoint 24 at frame 85: #e75bf85c6c60beea over 518 blocks
+-- checkpoint 25 at frame 90: #eb2a2fb2e5a9740e over 518 blocks
+-- checkpoint 26 at frame 95: #f5e14f8ddbb044e3 over 518 blocks
+-- checkpoint 27 at frame 100: #b60e5a1049065be5 over 518 blocks
+-- checkpoint 28 at frame 103: #f688abea3637f0a8 over 518 blocks
 == checkpoint 29 at frame 104: the clock in bullet time, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0045) y:(-0.0034, 0.6481, -0.7615) z:(0.0029, 0.7615, 0.6481) o:(0.0381, 9.6290, 8.8000)]
@@ -7636,27 +7636,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1336, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0111, 0.0000, 0.0000) y:(0.0000, 0.8839, -0.4311) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9001, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9977, 0.0000, 0.0000) y:(0.0000, 0.9020, -0.4399) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7904, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7940, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9976, 0.0000, 0.0000) y:(0.0000, 0.9021, -0.4400) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7752, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0110, 0.0000, 0.0000) y:(0.0000, 0.8839, -0.4311) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7641, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
@@ -7812,7 +7812,7 @@ overlay draw calls of the battle board: 58
   rect rect((786.8959, 421.3706) (2.0400, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 event sfx CardSelect
--- checkpoint 30 at frame 105: #e587055e95cf7f1f over 518 blocks
+-- checkpoint 30 at frame 105: #3118d5ec46ce01e7 over 518 blocks
 == checkpoint 31 at frame 106: the drone selected while the battle runs
 resource ShaderMaterial#920d6bf1999ca5a6
   shader = Shader#a4895c1e0a34cd5a
@@ -7952,27 +7952,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0107, 0.0000, 0.0000) y:(0.0000, 0.8844, -0.4313) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9012, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9968, 0.0000, 0.0000) y:(0.0000, 0.9031, -0.4405) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7914, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7933, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9984, 0.0000, 0.0000) y:(0.0000, 0.9009, -0.4394) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7739, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0113, 0.0000, 0.0000) y:(0.0000, 0.8835, -0.4309) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7643, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
@@ -8062,7 +8062,7 @@ overlay draw calls of the battle board: 61
   polyline [(502.0000, 561.2200), (481.0833, 532.6449), (460.1667, 504.5211), (439.2500, 476.8488), (418.3333, 449.6278), (397.4167, 422.8582), (376.5000, 396.5400), (355.5834, 370.6732), (334.6666, 345.2578), (313.7500, 320.2938), (292.8334, 295.7812), (271.9167, 271.7198), (251.0000, 248.1100), (230.0833, 224.9515), (209.1667, 202.2445), (188.2500, 179.9888), (167.3333, 158.1844), (146.4167, 136.8315), (125.5000, 115.9300), (104.5833, 95.4799), (83.6667, 75.4811), (62.7500, 55.9338), (41.8333, 36.8378), (20.9167, 18.1932), (0.0000, 0.0000)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (0.0000, 0.0000) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 32 at frame 107: #005463f0a2836608 over 509 blocks
+-- checkpoint 32 at frame 107: #8d039f1cec7c73e2 over 509 blocks
 == checkpoint 33 at frame 108: the drone deployed in real time
 resource StyleBoxFlat#bf35cbaae6fbe252
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -8100,8 +8100,8 @@ resource Image#7b83e658b7e69e81
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #b0d6d8c1eeac8505}
 resource ImageTexture#0bc4aa59ee4e4a82
   image = Image#7b83e658b7e69e81
-resource ShaderMaterial#3c785c318664f883
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#ec579d36eb4e861c
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0bc4aa59ee4e4a82
@@ -8362,27 +8362,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0103, 0.0000, 0.0000) y:(0.0000, 0.8850, -0.4316) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9024, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9960, 0.0000, 0.0000) y:(0.0000, 0.9042, -0.4410) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7923, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7925, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9993, 0.0000, 0.0000) y:(0.0000, 0.8997, -0.4388) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7727, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0116, 0.0000, 0.0000) y:(0.0000, 0.8832, -0.4307) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7646, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6 Node3D (UnitStandee3D) visible
@@ -8409,7 +8409,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9890, 0.0000, 0.0000) y:(0.0000, 0.9137, -0.4456) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7947, 0.0000)]
-  material_override = ShaderMaterial#3c785c318664f883
+  material_override = ShaderMaterial#ec579d36eb4e861c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6/[5]HeroAuraLight OmniLight3D hidden
@@ -9038,34 +9038,34 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.1423, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0100, 0.0000, 0.0000) y:(0.0000, 0.8853, -0.4318) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9030, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9955, 0.0000, 0.0000) y:(0.0000, 0.9048, -0.4413) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7927, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9147, -0.4461) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7921, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9997, 0.0000, 0.0000) y:(0.0000, 0.8991, -0.4385) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7721, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0117, 0.0000, 0.0000) y:(0.0000, 0.8830, -0.4307) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7648, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6 Node3D (UnitStandee3D) visible
   transform = [x:(0.7746, 0.0000, 0.0000) y:(0.0000, 0.7746, 0.0000) z:(0.0000, 0.0000, 0.7746) o:(-4.5220, 1.2177, -3.4500)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9891, 0.0000, 0.0000) y:(0.0000, 0.9134, -0.4455) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7944, 0.0000)]
-  material_override = ShaderMaterial#3c785c318664f883
+  material_override = ShaderMaterial#ec579d36eb4e861c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ MeshInstance3D visible
@@ -9210,12 +9210,12 @@ overlay draw calls of the battle board: 65
   string FontFile "" (165.2717, 76.5835) "48" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 35 at frame 114: #8b79a44b00bf293e over 517 blocks
--- checkpoint 36 at frame 119: #3a9281bbe6c91e2f over 516 blocks
--- checkpoint 37 at frame 124: #572ae0f60bee7831 over 513 blocks
--- checkpoint 38 at frame 129: #5558617e7ce77cb3 over 510 blocks
--- checkpoint 39 at frame 134: #76be134c4a4d97b9 over 508 blocks
--- checkpoint 40 at frame 137: #34b178a18d23ac80 over 508 blocks
+-- checkpoint 35 at frame 114: #1f8594c62aba3d7c over 517 blocks
+-- checkpoint 36 at frame 119: #e23fd474728b4453 over 516 blocks
+-- checkpoint 37 at frame 124: #7d9f053ffad9dd38 over 513 blocks
+-- checkpoint 38 at frame 129: #f09059f155642e7a over 510 blocks
+-- checkpoint 39 at frame 134: #9a56d72cce79651b over 508 blocks
+-- checkpoint 40 at frame 137: #d3af3fa2bc35f18e over 508 blocks
 == checkpoint 41 at frame 138: the clock back to speed, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0055) y:(-0.0042, 0.6483, -0.7614) z:(0.0036, 0.7614, 0.6483) o:(0.0469, 9.6246, 8.8000)]
@@ -9239,40 +9239,40 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.2275, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9991, 0.0000, 0.0000) y:(0.0000, 0.9000, -0.4390) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9209, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.0711, 0.1700, -1.8552)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9881, 0.0000, 0.0000) y:(0.0000, 0.9148, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7936, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9961, 0.0000, 0.0000) y:(0.0000, 0.9040, -0.4409) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7745, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(3.5905, 0.1700, -2.0611)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0104, 0.0000, 0.0000) y:(0.0000, 0.8848, -0.4316) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7642, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(3.6105, 0.1700, 0.7336)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0080, 0.0000, 0.0000) y:(0.0000, 0.8880, -0.4331) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7792, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-3.5853, 0.1700, -3.4500)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9992, 0.0000, 0.0000) y:(0.0000, 0.8999, -0.4389) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7786, 0.0000)]
-  material_override = ShaderMaterial#3c785c318664f883
+  material_override = ShaderMaterial#ec579d36eb4e861c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
@@ -9472,7 +9472,7 @@ overlay draw calls of the battle board: 67
   string FontFile "" (79.3861, -17.9928) "-9" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 event unhandled input: "Space"
--- checkpoint 42 at frame 139: #bc292a2e6bb977cd over 508 blocks
+-- checkpoint 42 at frame 139: #7a2efd448b084fc2 over 508 blocks
 event unhandled input: "Space"
 == checkpoint 43 at frame 140: Space in blitz: no pulse to start
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -9497,38 +9497,38 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.2349, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9982, 0.0000, 0.0000) y:(0.0000, 0.9012, -0.4395) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9219, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.1222, 0.1700, -1.9437)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7929, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9970, 0.0000, 0.0000) y:(0.0000, 0.9029, -0.4404) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7733, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(3.5853, 0.1700, -2.0700)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0108, 0.0000, 0.0000) y:(0.0000, 0.8843, -0.4313) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7644, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(3.6002, 0.1700, 0.7156)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0073, 0.0000, 0.0000) y:(0.0000, 0.8889, -0.4336) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7805, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_6/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0001, 0.0000, 0.0000) y:(0.0000, 0.8987, -0.4383) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7773, 0.0000)]
-  material_override = ShaderMaterial#3c785c318664f883
+  material_override = ShaderMaterial#ec579d36eb4e861c
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 overlay draw calls of the battle board: 67
@@ -9599,7 +9599,7 @@ overlay draw calls of the battle board: 67
   string FontFile "" (235.7740, 128.2043) "39" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   string FontFile "" (79.8331, -19.1323) "-9" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4000)
   string FontFile "" (78.8331, -20.1323) "-9" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4444)
--- checkpoint 44 at frame 141: #cca78460b9897e7b over 508 blocks
+-- checkpoint 44 at frame 141: #5436f4eca21b9802 over 508 blocks
 event sfx UiClick
 == checkpoint 45 at frame 142: the mode button: tactical
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -9910,35 +9910,35 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-4.3821, 0.1700, 0.6900)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9974, 0.0000, 0.0000) y:(0.0000, 0.9023, -0.4401) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9227, 0.0000)]
-  material_override = ShaderMaterial#70de6ff0ad259592
+  material_override = ShaderMaterial#3e19a3e9e06e1048
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.1951, 0.1700, -0.6900)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9150, -0.4463) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7920, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(4.3821, 0.1700, -3.4500)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9978, 0.0000, 0.0000) y:(0.0000, 0.9017, -0.4398) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7721, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(5.1788, 0.1700, 0.6900)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0111, 0.0000, 0.0000) y:(0.0000, 0.8838, -0.4310) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7648, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(5.1788, 0.1700, 3.4500)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0066, 0.0000, 0.0000) y:(0.0000, 0.8899, -0.4340) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7819, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~ VBoxContainer visible
@@ -10651,27 +10651,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.2464, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9970, 0.0000, 0.0000) y:(0.0000, 0.9029, -0.4404) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9231, 0.0000)]
-  material_override = ShaderMaterial#70de6ff0ad259592
+  material_override = ShaderMaterial#3e19a3e9e06e1048
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9880, 0.0000, 0.0000) y:(0.0000, 0.9149, -0.4462) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7916, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9983, 0.0000, 0.0000) y:(0.0000, 0.9011, -0.4395) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7715, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0113, 0.0000, 0.0000) y:(0.0000, 0.8836, -0.4309) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7650, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0062, 0.0000, 0.0000) y:(0.0000, 0.8904, -0.4343) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7825, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
@@ -10928,12 +10928,12 @@ overlay draw calls of the battle board: 147
   string FontFile "" (883.7885, 505.8399) "64" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((883.7885, 521.3399) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((883.7885, 521.3399) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 47 at frame 148: #2f5c59f6cc9978bb over 495 blocks
--- checkpoint 48 at frame 153: #6011cad5aa5a533a over 495 blocks
--- checkpoint 49 at frame 158: #f04f2909c9e645af over 495 blocks
--- checkpoint 50 at frame 163: #4b068820a462a8f8 over 495 blocks
--- checkpoint 51 at frame 168: #5ebbabf35adb97d8 over 495 blocks
--- checkpoint 52 at frame 171: #f989e167ea372fda over 495 blocks
+-- checkpoint 47 at frame 148: #1aa997223245c4ce over 495 blocks
+-- checkpoint 48 at frame 153: #f28c07ceafd0adff over 495 blocks
+-- checkpoint 49 at frame 158: #61d19932855b165b over 495 blocks
+-- checkpoint 50 at frame 163: #498f432d6ac90b82 over 495 blocks
+-- checkpoint 51 at frame 168: #10c2e24d24a6e6fa over 495 blocks
+-- checkpoint 52 at frame 171: #f419db161c4606f4 over 495 blocks
 == checkpoint 53 at frame 172: the battle restarted tactical, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6485, -0.7612) z:(0.0040, 0.7612, 0.6485) o:(0.0526, 9.6192, 8.8000)]
@@ -10957,27 +10957,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.3618, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9884, 0.0000, 0.0000) y:(0.0000, 0.9145, -0.4460) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9232, 0.0000)]
-  material_override = ShaderMaterial#70de6ff0ad259592
+  material_override = ShaderMaterial#3e19a3e9e06e1048
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9948, 0.0000, 0.0000) y:(0.0000, 0.9059, -0.4418) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7738, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0095, 0.0000, 0.0000) y:(0.0000, 0.8859, -0.4321) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7643, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0090, 0.0000, 0.0000) y:(0.0000, 0.8866, -0.4324) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9941, 0.0000, 0.0000) y:(0.0000, 0.9068, -0.4423) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7957, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
@@ -11232,7 +11232,7 @@ overlay draw calls of the battle board: 147
   string FontFile "" (883.8674, 506.0957) "64" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((883.8674, 521.5957) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((883.8674, 521.5957) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 54 at frame 173: #96ad6a1622d499d6 over 495 blocks
+-- checkpoint 54 at frame 173: #3ed79786e84f6fec over 495 blocks
 event sfx UiClick
 == checkpoint 55 at frame 174: the mode button: blitz again
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -11458,27 +11458,27 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   transform = [x:(0.4226, 0.0000, -0.9063) y:(-0.0632, 0.9976, -0.0295) z:(0.9041, 0.0698, 0.4216) o:(-7.3411, -0.3693, -2.3667)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_1/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9882, 0.0000, 0.0000) y:(0.0000, 0.9147, -0.4461) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9224, 0.0000)]
-  material_override = ShaderMaterial#3963fdb2e3d2c905
+  material_override = ShaderMaterial#9421b3d6f0e3b804
   mesh = QuadMesh#1c05d6c1bb398aa1
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9956, 0.0000, 0.0000) y:(0.0000, 0.9048, -0.4413) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7726, 0.0000)]
-  material_override = ShaderMaterial#bc25fa4cba7863e8
+  material_override = ShaderMaterial#c101c476c875ae4a
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0100, 0.0000, 0.0000) y:(0.0000, 0.8853, -0.4318) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7646, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0084, 0.0000, 0.0000) y:(0.0000, 0.8874, -0.4328) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7813, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9933, 0.0000, 0.0000) y:(0.0000, 0.9078, -0.4428) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7959, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -11658,114 +11658,114 @@ overlay draw calls of the battle board: 58
   rect rect((883.8755, 521.6093) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 56 at frame 184: #fe08af8d856cc6f6 over 503 blocks
--- checkpoint 57 at frame 194: #343350b80d16057a over 499 blocks
--- checkpoint 58 at frame 204: #41665bf61ce7bd96 over 497 blocks
--- checkpoint 59 at frame 214: #648fb71eac3a3891 over 495 blocks
--- checkpoint 60 at frame 224: #32e05753461f0a55 over 495 blocks
+-- checkpoint 56 at frame 184: #19fbb73ede0f833b over 503 blocks
+-- checkpoint 57 at frame 194: #dd3037a2bf1fbc3b over 499 blocks
+-- checkpoint 58 at frame 204: #4cdb6c51dc8588f8 over 497 blocks
+-- checkpoint 59 at frame 214: #8641da5be401f198 over 495 blocks
+-- checkpoint 60 at frame 224: #36932cfd92cf9bbe over 495 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 61 at frame 234: #de37ecfee571ddf0 over 519 blocks
--- checkpoint 62 at frame 244: #4bed50df23cb5bd1 over 512 blocks
+-- checkpoint 61 at frame 234: #30e4ebfe92653019 over 519 blocks
+-- checkpoint 62 at frame 244: #516ae8fbd1fb9f46 over 512 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 63 at frame 254: #3983560b32db3c10 over 507 blocks
--- checkpoint 64 at frame 264: #5c87fec2096b6b46 over 499 blocks
--- checkpoint 65 at frame 274: #30dea4e895f92760 over 496 blocks
--- checkpoint 66 at frame 284: #efeb36ce63a8c78b over 495 blocks
--- checkpoint 67 at frame 294: #163c5c3bcec3b2c6 over 495 blocks
--- checkpoint 68 at frame 304: #d241da2cf10953b4 over 495 blocks
+-- checkpoint 63 at frame 254: #2b428d1fae93d877 over 507 blocks
+-- checkpoint 64 at frame 264: #188d2fd2e50e12f7 over 499 blocks
+-- checkpoint 65 at frame 274: #6c6d4db64ec1af2a over 496 blocks
+-- checkpoint 66 at frame 284: #e3839f1453bed35e over 495 blocks
+-- checkpoint 67 at frame 294: #eb431ed01cfe8029 over 495 blocks
+-- checkpoint 68 at frame 304: #c2ef6e7382cdc16e over 495 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 69 at frame 314: #8257a5136931e531 over 503 blocks
+-- checkpoint 69 at frame 314: #410cbf296b2e4c5d over 503 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 70 at frame 324: #08edd4e6f26b6b6f over 515 blocks
--- checkpoint 71 at frame 334: #e861079b5c8dba70 over 507 blocks
--- checkpoint 72 at frame 344: #5d14526562027551 over 501 blocks
--- checkpoint 73 at frame 354: #e7574cd9430f6d5a over 495 blocks
+-- checkpoint 70 at frame 324: #176763177807bd80 over 515 blocks
+-- checkpoint 71 at frame 334: #b6e04d2ec720d3a2 over 507 blocks
+-- checkpoint 72 at frame 344: #7bf1c9a39267f86c over 501 blocks
+-- checkpoint 73 at frame 354: #751f7b0b03186579 over 495 blocks
 event sfx CriticalHit
--- checkpoint 74 at frame 364: #9ee6a764cd4f2372 over 509 blocks
--- checkpoint 75 at frame 374: #6a5e5c43dfde6ea5 over 506 blocks
--- checkpoint 76 at frame 384: #8ea5373fa62d20f6 over 501 blocks
+-- checkpoint 74 at frame 364: #bb552ed48905ab57 over 509 blocks
+-- checkpoint 75 at frame 374: #7727b6725c4739f9 over 506 blocks
+-- checkpoint 76 at frame 384: #593f300e66e6d504 over 501 blocks
 event sfx CriticalHit
--- checkpoint 77 at frame 394: #09c0a36176173608 over 509 blocks
+-- checkpoint 77 at frame 394: #e0342a7387f4336a over 509 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 78 at frame 404: #f9775102341fd22d over 515 blocks
+-- checkpoint 78 at frame 404: #be3b10d0dd882757 over 515 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 79 at frame 414: #bc059f232000a096 over 517 blocks
--- checkpoint 80 at frame 424: #76e0dae2dc6f22f8 over 501 blocks
--- checkpoint 81 at frame 434: #386e5a3515546ed0 over 499 blocks
--- checkpoint 82 at frame 444: #1f24b18b5a4598c2 over 495 blocks
+-- checkpoint 79 at frame 414: #3dee74597feea689 over 517 blocks
+-- checkpoint 80 at frame 424: #347c966124458981 over 501 blocks
+-- checkpoint 81 at frame 434: #b7159daec94f2104 over 499 blocks
+-- checkpoint 82 at frame 444: #55fe89769a2661aa over 495 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 83 at frame 454: #025c24db25bf4208 over 502 blocks
+-- checkpoint 83 at frame 454: #d7bdd0a413122904 over 502 blocks
 event sfx CriticalHit
--- checkpoint 84 at frame 464: #c26f69b99d8a7ccc over 510 blocks
--- checkpoint 85 at frame 474: #3235dc604a0a3a94 over 505 blocks
+-- checkpoint 84 at frame 464: #44d327fbaee45dc8 over 510 blocks
+-- checkpoint 85 at frame 474: #6455df4a5839aff5 over 505 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 86 at frame 484: #5fea255a0bb5ddc7 over 529 blocks
+-- checkpoint 86 at frame 484: #4af5faeff568201f over 529 blocks
 event sfx WaveHorn
 event sfx Attack
 event sfx Damage
 event sfx PolarityShift
 event sfx Shield
--- checkpoint 87 at frame 494: #d4216ab03bb68250 over 551 blocks
+-- checkpoint 87 at frame 494: #ced7e70e3cd3c8c2 over 551 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 88 at frame 504: #2bb49a3706dd7452 over 540 blocks
--- checkpoint 89 at frame 514: #0ba8cc3505a38db0 over 524 blocks
--- checkpoint 90 at frame 524: #de994578350276ce over 520 blocks
+-- checkpoint 88 at frame 504: #c5fcb6236805382f over 540 blocks
+-- checkpoint 89 at frame 514: #e19bea8ef43322d8 over 524 blocks
+-- checkpoint 90 at frame 524: #78e2da22c16360fe over 520 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 91 at frame 534: #416473fb30abc59f over 526 blocks
+-- checkpoint 91 at frame 534: #dc042e5a49efa1c4 over 526 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 92 at frame 544: #6212b416ef3e8e96 over 529 blocks
+-- checkpoint 92 at frame 544: #f3c7e7143c48374a over 529 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 93 at frame 554: #cc8d9ef71325c2a6 over 531 blocks
+-- checkpoint 93 at frame 554: #ce57471968eaad6c over 531 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 94 at frame 564: #881f31b8eb0e9673 over 539 blocks
--- checkpoint 95 at frame 574: #c642a44ff74bb671 over 533 blocks
+-- checkpoint 94 at frame 564: #a18ac695f20fda28 over 539 blocks
+-- checkpoint 95 at frame 574: #1d6ca35b3f657653 over 533 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 96 at frame 584: #cba566ee5816a026 over 531 blocks
--- checkpoint 97 at frame 594: #4e0e5217d64e5424 over 523 blocks
--- checkpoint 98 at frame 604: #9a06bc3cceaf67f2 over 520 blocks
+-- checkpoint 96 at frame 584: #1faa3f9daa270b06 over 531 blocks
+-- checkpoint 97 at frame 594: #54cfc04f84d280fc over 523 blocks
+-- checkpoint 98 at frame 604: #fa43a22455cf84aa over 520 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Attack
 event sfx Damage
--- checkpoint 99 at frame 614: #5f0ec73832b62b2e over 544 blocks
+-- checkpoint 99 at frame 614: #9fc57e2aaefd2e27 over 544 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 100 at frame 624: #dd3e616223a7abf8 over 540 blocks
--- checkpoint 101 at frame 634: #8483b13fdfe8f4e0 over 529 blocks
+-- checkpoint 100 at frame 624: #4a8e4d4950af5ea6 over 540 blocks
+-- checkpoint 101 at frame 634: #3a8cf23dd5ca5dc8 over 529 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 102 at frame 644: #fb3976f75429e3f5 over 542 blocks
+-- checkpoint 102 at frame 644: #7a37d3a548d88e83 over 542 blocks
 event sfx UnitDeath
 event sfx ShieldBreak
 event sfx AbilityCast
 event sfx Defeat
 event RunEndedRequested()
--- checkpoint 103 at frame 654: #eb246fc353759e15 over 592 blocks
+-- checkpoint 103 at frame 654: #2fc15ef63f5a4aed over 592 blocks
 == checkpoint 104 at frame 655: the battle lost in real time
-resource ShaderMaterial#bffd60392339a460
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#a5870748b4ff12a4
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#53070f65bfd3782c
@@ -11790,8 +11790,8 @@ resource Image#c02e458d42a1fef6
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #a3f190133c0df6b1}
 resource ImageTexture#78aa21e573e90d1e
   image = Image#c02e458d42a1fef6
-resource ShaderMaterial#eab0bc5365399324
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#f5ee4e1d525993d8
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#78aa21e573e90d1e
@@ -11816,8 +11816,8 @@ resource Image#90155d62b7d2047d
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #2dcec721a59075be}
 resource ImageTexture#5b6f095b5e9eabeb
   image = Image#90155d62b7d2047d
-resource ShaderMaterial#5f79207456592971
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#9c64842f502567e1
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#5b6f095b5e9eabeb
@@ -12745,7 +12745,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0841, 0.0000, 0.0000) y:(0.0000, 1.0039, -0.4896) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9695, 0.0000)]
-  material_override = ShaderMaterial#bffd60392339a460
+  material_override = ShaderMaterial#a5870748b4ff12a4
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_2/[5]HeroAuraLight OmniLight3D hidden
@@ -12777,7 +12777,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0943, 0.0000, 0.0000) y:(0.0000, 0.9901, -0.4829) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9839, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_3/[5]HeroAuraLight OmniLight3D hidden
@@ -12809,7 +12809,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0109, 0.0000, 0.0000) y:(0.0000, 0.8840, -0.4312) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7953, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_4/[5]HeroAuraLight OmniLight3D hidden
@@ -12841,7 +12841,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0070, 0.0000, 0.0000) y:(0.0000, 0.8894, -0.4338) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7877, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_5/[5]HeroAuraLight OmniLight3D hidden
@@ -12873,7 +12873,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_6/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0028, 0.0187, -0.0092) y:(-0.0208, 0.8999, -0.4421) z:(0.0000, 0.4409, 0.8975) o:(0.0000, 0.7844, 0.0000)]
-  material_override = ShaderMaterial#eab0bc5365399324
+  material_override = ShaderMaterial#f5ee4e1d525993d8
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_6/[5]HeroAuraLight OmniLight3D hidden
@@ -12905,7 +12905,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0014, 0.0000, 0.0000) y:(0.0000, 0.8969, -0.4375) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7668, 0.0000)]
-  material_override = ShaderMaterial#5f79207456592971
+  material_override = ShaderMaterial#9c64842f502567e1
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_7/[5]HeroAuraLight OmniLight3D hidden
@@ -13680,8 +13680,8 @@ gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
 event LastKillingBlowSummary = "[7.7s] FATAL BLOW: Solarius, The Astral Forgemaster was slain by Null Warden!"
 event LastCommanderDamageEvents = ["[3.6s] Solarius, The Astral Forgemaster took 13 HP damage (Remaining HP: 30)", "[3.9s] Plasma Marksman hit Solarius, The Astral Forgemaster for 8 HP (Kinetic)", "[3.9s] Solarius, The Astral Forgemaster took 8 HP damage (Remaining HP: 22)", "[4.4s] Null Warden hit Solarius, The Astral Forgemaster for 9 HP (Kinetic)", "[4.4s] Solarius, The Astral Forgemaster took 9 HP damage (Remaining HP: 13)", "[4.6s] Blight Acolyte hit Solarius, The Astral Forgemaster for 9 HP (Kinetic)", "[4.6s] Solarius, The Astral Forgemaster took 9 HP damage (Remaining HP: 4)", "[7.7s] Null Warden hit Solarius, The Astral Forgemaster for 15 (12 shd, 3 HP) (Flux)", "[7.7s] Solarius, The Astral Forgemaster took 3 HP damage (Remaining HP: 1)", "[7.7s] Null Warden hit Solarius, The Astral Forgemaster for 1 HP (Flux)", "[7.7s] Solarius, The Astral Forgemaster took 1 HP damage (Remaining HP: 0)", "[7.7s] FATAL BLOW: Solarius, The Astral Forgemaster was slain by Null Warden!"]
 == checkpoint 105 at frame 656: the battle's readouts
-resource ShaderMaterial#a75e37f6e1400030
-  shader = Shader#c069e128a38bd520
+resource ShaderMaterial#e0332607263aca41
+  shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#78aa21e573e90d1e
@@ -13704,34 +13704,34 @@ resource ShaderMaterial#a75e37f6e1400030
   shader_parameter/mirrored: Bool = Bool true
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[0]Standee_2/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0721, 0.0000, 0.0000) y:(0.0000, 0.9929, -0.4842) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9462, 0.0000)]
-  material_override = ShaderMaterial#bffd60392339a460
+  material_override = ShaderMaterial#a5870748b4ff12a4
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[1]Standee_3/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0827, 0.0000, 0.0000) y:(0.0000, 0.9785, -0.4773) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.9611, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[2]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0111, 0.0000, 0.0000) y:(0.0000, 0.8838, -0.4311) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7955, 0.0000)]
-  material_override = ShaderMaterial#deb0702c350f4bfd
+  material_override = ShaderMaterial#1e0fba42d0c7350b
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_5/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0066, 0.0000, 0.0000) y:(0.0000, 0.8898, -0.4340) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7871, 0.0000)]
-  material_override = ShaderMaterial#89b271a62f1f40f3
+  material_override = ShaderMaterial#a74ca290125c4ce5
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_6 Node3D (UnitStandee3D) visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-4.3895, 0.1700, -2.0682)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_6/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9953, 0.0082, -0.0040) y:(-0.0092, 0.9075, -0.4438) z:(0.0000, 0.4393, 0.8983) o:(0.0000, 0.7838, 0.0000)]
-  material_override = ShaderMaterial#a75e37f6e1400030
+  material_override = ShaderMaterial#e0332607263aca41
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[5]Standee_7/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0018, 0.0000, 0.0000) y:(0.0000, 0.8963, -0.4372) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7665, 0.0000)]
-  material_override = ShaderMaterial#5f79207456592971
+  material_override = ShaderMaterial#9c64842f502567e1
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[0]~ Control visible
