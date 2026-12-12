@@ -36,7 +36,7 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
     private MovementDecision PeelToDefendCommander(MovementSituation situation, PositionedUnit commander, PositionedUnit attacker)
     {
         PositionedUnit actor = situation.Actor;
-        if (actor.DistanceTo(attacker) <= actor.Unit.Stats.Range)
+        if (actor.CanReach(attacker))
         {
             return MovementDecision.Stay;
         }

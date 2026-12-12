@@ -12,7 +12,7 @@ namespace AstralBreach.Domain.Combat.Policies;
 internal static class BulwarkCommanderDefense
 {
     public static bool IsEngaged(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies) =>
-        enemies.Any(e => actor.DistanceTo(e) <= actor.Unit.Stats.Range);
+        enemies.Any(actor.CanReach);
 
     public static bool IsCloseAttacker(
         PositionedUnit leader,
