@@ -1,11 +1,12 @@
 using AstralBreach.Client.Scenes.Board.Standees.Look;
+using AstralBreach.Client.Scenes.Board.Standees.Motion;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
-/// A transparent cutout drawn with the standee shader, which outlines and tints the silhouette, mirrors it as its paint
-/// says, and shows the unit's statuses, tier foil, shield and hit flash.
+/// A transparent cutout drawn with the standee shader, which outlines and tints the silhouette, turns it the way its
+/// standee faces, and shows the unit's statuses, tier foil, shield and hit flash.
 /// </summary>
 internal sealed class ShadedCardSurface
 {
@@ -35,8 +36,10 @@ internal sealed class ShadedCardSurface
         _material.SetShaderParameter("frame_primary", paint.Frame.Primary);
         _material.SetShaderParameter("frame_secondary", paint.Frame.Secondary);
         _material.SetShaderParameter("set_resonance", paint.Frame.SetResonance);
-        _material.SetShaderParameter("mirrored", paint.Mirrored);
     }
+
+    /// <summary>Turns the portrait to <paramref name="facing"/>: unit art is drawn facing left, so facing right mirrors it.</summary>
+    public void Face(StandeeFacing facing) => _material.SetShaderParameter("mirrored", facing.FacesRight);
 
     public void ShowHitFlash(float amount, Color color)
     {

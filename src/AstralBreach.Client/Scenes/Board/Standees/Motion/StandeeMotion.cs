@@ -4,8 +4,8 @@ using Godot;
 namespace AstralBreach.Client.Scenes.Board.Standees.Motion;
 
 /// <summary>
-/// Everything that moves a standee: its glide between hexes and the player's hold, its drop onto the board, the
-/// strikes, kicks, casts and hits it plays, a promotion's burst and its idle bob. Advanced each frame, it poses the
+/// Everything that moves a standee: its glide between hexes and the player's hold, its drop onto the board, the way it
+/// faces, the strikes, kicks, casts and hits it plays, a promotion's burst and its idle bob. Advanced each frame, it poses the
 /// standee and its card.
 /// </summary>
 internal sealed class StandeeMotion
@@ -36,10 +36,14 @@ internal sealed class StandeeMotion
     private readonly PromoteBurst _burst = new();
     private float _time;
     private float _phase;
+    private StandeeFacing? _facing;
 
     public StandeeBeat Beat => new(_time, _phase);
 
     public bool IsDropping => _drop.IsDropping;
+
+    /// <summary>The way the standee faces, which it has once it is first faced.</summary>
+    public StandeeFacing Facing => _facing ?? throw new InvalidOperationException("A standee faces no way until it is faced.");
 
     /// <summary>Where a drop starts: <see cref="SpawnDrop.Height"/> above where the standee stands, knock and all.</summary>
     public Vector3 DropStart => _glide.Base + _glide.Knock + new Vector3(0.0f, SpawnDrop.Height, 0.0f);
@@ -56,22 +60,25 @@ internal sealed class StandeeMotion
 
     public void Hold(bool held, Vector3? preview) => _glide.Hold(held, preview);
 
-    /// <summary>Strikes toward <paramref name="target"/>, as <see cref="StandeeHeading.Along"/> heads an <paramref name="enemy"/> or not.</summary>
-    public void Strike(Vector3 target, bool critical, bool enemy) =>
-        _strike.Start(StandeeHeading.Along(target - _glide.Base, enemy), critical);
+    /// <summary>Faces the standee <paramref name="facing"/>.</summary>
+    public void Face(StandeeFacing facing) => _facing = facing;
 
-    /// <summary>Kicks back from <paramref name="target"/>, as <see cref="StandeeHeading.Along"/> heads an <paramref name="enemy"/> or not.</summary>
-    public void Kick(Vector3 target, bool enemy) => _kick.Start(StandeeHeading.Along(target - _glide.Base, enemy));
+    /// <summary>Strikes toward <paramref name="target"/>, along <see cref="StandeeHeading.Along"/>.</summary>
+    public void Strike(Vector3 target, bool critical) =>
+        _strike.Start(StandeeHeading.Along(target - _glide.Base, Facing), critical);
+
+    /// <summary>Kicks back from <paramref name="target"/>, along <see cref="StandeeHeading.Along"/>.</summary>
+    public void Kick(Vector3 target) => _kick.Start(StandeeHeading.Along(target - _glide.Base, Facing));
 
     public void Cast() => _cast.Start();
 
     /// <summary>
-    /// Takes a hit from <paramref name="source"/>, knocked <paramref name="strength"/> away from it as
-    /// <see cref="StandeeHeading.Along"/> heads an <paramref name="enemy"/> or not.
+    /// Takes a hit from <paramref name="source"/>, knocked <paramref name="strength"/> away from it along
+    /// <see cref="StandeeHeading.Along"/>.
     /// </summary>
-    public void TakeHit(Vector3 source, float strength, bool critical, bool enemy)
+    public void TakeHit(Vector3 source, float strength, bool critical)
     {
-        Vector3 away = StandeeHeading.Along(_glide.Base - source, enemy);
+        Vector3 away = StandeeHeading.Along(_glide.Base - source, Facing);
         _glide.KnockBy(away * strength);
         _tilt.Start(away, critical);
     }

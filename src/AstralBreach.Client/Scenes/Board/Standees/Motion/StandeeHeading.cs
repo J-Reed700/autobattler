@@ -6,10 +6,10 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Motion;
 internal static class StandeeHeading
 {
     /// <summary>
-    /// The level unit vector along <paramref name="toward"/>. With no level distance to go by, an enemy's heading is
-    /// left and any other standee's right.
+    /// The level unit vector along <paramref name="toward"/>. With no level distance to go by, a standee heads the way
+    /// it faces, <paramref name="facing"/>.
     /// </summary>
-    public static Vector3 Along(Vector3 toward, bool enemy)
+    public static Vector3 Along(Vector3 toward, StandeeFacing facing)
     {
         toward.Y = 0.0f;
         if (toward.LengthSquared() > 0.001f)
@@ -17,6 +17,6 @@ internal static class StandeeHeading
             return toward.Normalized();
         }
 
-        return enemy ? Vector3.Left : Vector3.Right;
+        return facing.Direction;
     }
 }

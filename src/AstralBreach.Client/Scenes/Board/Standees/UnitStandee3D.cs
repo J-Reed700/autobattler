@@ -5,7 +5,6 @@ using AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 using AstralBreach.Client.Scenes.Board.Standees.Look;
 using AstralBreach.Client.Scenes.Board.Standees.Motion;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Standees;
@@ -58,8 +57,6 @@ public sealed partial class UnitStandee3D : Node3D
     // The size of the standee's unit, or the plain size before the first sync.
     private StandeeSize Size => Rank is { } rank ? StandeeSize.Of(rank) : StandeeSize.Plain;
 
-    private bool IsEnemy => Snapshot?.Faction == Faction.Enemy;
-
     public override void _Ready() => Build();
 
     public override void _Process(double delta)
@@ -95,6 +92,8 @@ public sealed partial class UnitStandee3D : Node3D
                 Position = targetWorldPos;
             }
 
+            _motion.Face(StandeeFacing.Of(snapshot.Faction));
+            Build().Face(_motion.Facing);
             _placed = true;
         }
 
@@ -142,17 +141,17 @@ public sealed partial class UnitStandee3D : Node3D
 
     /// <summary>Triggers a directional 3-phase Anticipation -> Snap-Strike -> Follow-Through melee choreography.</summary>
     public void TriggerMeleeAttack(Vector3 targetWorldPos, bool isCritical) =>
-        _motion.Strike(targetWorldPos, isCritical, IsEnemy);
+        _motion.Strike(targetWorldPos, isCritical);
 
     /// <summary>Triggers a crisp kickback, backward tilt, and horizontal squash-pop when firing a ranged attack.</summary>
-    public void TriggerRangedRecoil(Vector3 targetWorldPos) => _motion.Kick(targetWorldPos, IsEnemy);
+    public void TriggerRangedRecoil(Vector3 targetWorldPos) => _motion.Kick(targetWorldPos);
 
     /// <summary>Triggers an energetic levitation hop and radiant scale swell for ability casts.</summary>
     public void TriggerAbilityCast() => _motion.Cast();
 
     /// <summary>Triggers a crisp directional knockback recoil, impact tilt, and squash-pop away from the damage source.</summary>
     public void TriggerHitRecoil(Vector3 sourceWorldPos, float strength, bool isCritical) =>
-        _motion.TakeHit(sourceWorldPos, strength, isCritical, IsEnemy);
+        _motion.TakeHit(sourceWorldPos, strength, isCritical);
 
     /// <summary>Triggers an animated spawn drop-in from above with a subtle scale pop.</summary>
     public void TriggerSpawnDrop()
