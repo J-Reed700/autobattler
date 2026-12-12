@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -97,6 +98,16 @@ public sealed class ArmoryPageMapperTests
         Assert.Equal(
             [(CardType.Unit, "Astral Railgunner", 1, "UNIT  ·  SLOTS 0/2"), (CardType.Banner, "Mana Relay", 3, "BANNER  ·  SLOTS 1/2")],
             deployables.Rows.Select(row => (row.Type, row.Name, row.Gear.RunCardId.Value, row.Gear.Header)));
+    }
+
+    [Fact]
+    public void AnAscendedUnitsRowCarriesItsStarsBeforeItsSlots()
+    {
+        RunSnapshot run = _samples.Run(Inventory([_samples.Catalog.DeckCard(1, _samples.Unit).Ascended(PromotionTiers.Apex)], [], []));
+
+        ArmoryTargetRowModel row = Assert.Single(ArmoryPageMapper.Map(Shown(_samples.Source(run))).Deployables!.Rows);
+
+        Assert.Equal($"{CardStartingTierText.WithBadge("UNIT", PromotionTiers.Apex)}  ·  SLOTS 0/2", row.Gear.Header);
     }
 
     [Fact]

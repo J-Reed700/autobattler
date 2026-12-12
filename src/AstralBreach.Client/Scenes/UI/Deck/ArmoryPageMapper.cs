@@ -76,7 +76,7 @@ internal static class ArmoryPageMapper
     {
         CardType type = card.Definition.Play.CardType;
         int carried = card.Loadout.Gear.EquippedItemIds.Count;
-        string header = string.Create(CultureInfo.InvariantCulture, $"{BadgeText.For(type)}  ·  SLOTS {carried}/{slots}");
+        string header = string.Create(CultureInfo.InvariantCulture, $"{CardStartingTierText.WithBadge(BadgeText.For(type), card.Loadout.StartingTier)}  ·  SLOTS {carried}/{slots}");
         return new ArmoryTargetRowModel(
             type,
             CardNameText.WithUpgrade(card.Definition.Name, card.Loadout.UpgradeLevel),

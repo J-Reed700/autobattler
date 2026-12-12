@@ -29,6 +29,10 @@ internal static class CatalogDeckCards
     public static RunCardSnapshot Upgraded(this IContentCatalog catalog, int runCardId, CardDefinition card) =>
         new(new RunCardId(runCardId), card, IsHero(catalog, card), RunSnapshots.PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1));
 
+    /// <summary><paramref name="card"/> after the forge has raised its permanent starting tier to <paramref name="startingTier"/>.</summary>
+    public static RunCardSnapshot Ascended(this RunCardSnapshot card, int startingTier) =>
+        card with { Loadout = card.Loadout with { StartingTier = startingTier } };
+
     private static bool IsHero(IContentCatalog catalog, CardDefinition card) => card.IsHero(catalog.Units);
 
     // What the forge can do to the card: give it the upgrade, if any, and bind an enchantment where the run's rule for

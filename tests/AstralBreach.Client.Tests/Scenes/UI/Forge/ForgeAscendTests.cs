@@ -138,6 +138,38 @@ public sealed class ForgeAscendTests
     }
 
     [Fact]
+    public void GearOnAnAscendedUnitNamesItsHolderWithItsStarsAndGearOnABaseCopyWithout()
+    {
+        var fang = new ItemDefId("item_vampiric_fang");
+        List<RunCardSnapshot> deck =
+        [
+            _decks.Catalog.DeckCard(FirstUnit.Value, _decks.Unit).Ascended(PromotionTiers.Veteran),
+            _decks.Catalog.DeckCard(SecondUnit.Value, _decks.Unit)
+        ];
+        ForgeAscensionOfferSnapshot bullion = ForgeDecks.ActiveForge(deck, salvage: 80).AscensionOffers[0];
+        ForgeAscensionOfferSnapshot smelt = bullion with
+        {
+            Tribute = ForgeAscensionTributeKind.GearSmelt,
+            Sacrifices = new ForgeAscensionSacrificesSnapshot(
+                ForgeSacrificeKind.Gear,
+                DestroysNothing: false,
+                [GearSacrificeTarget.FromCard(FirstUnit, fang), GearSacrificeTarget.FromCard(SecondUnit, fang)],
+                [])
+        };
+
+        ForgeCampModel forge = ForgeCampMapper.Map(
+            _decks.Commander(62), RunSnapshots.Inventory(80, deck, relics: [], stash: [], minimumDeckSize: 10), _decks.Catalog, new([smelt]));
+
+        string name = _decks.Unit.Name;
+        Assert.Equal(
+            [
+                ForgeAscensionText.GearLocation(GearSacrificeSource.DeckCard, CardStartingTierText.WithBadge(name, PromotionTiers.Veteran)),
+                ForgeAscensionText.GearLocation(GearSacrificeSource.DeckCard, name)
+            ],
+            Offer(forge.Ascension, ForgeAscensionTributeKind.GearSmelt).Choices.SharedSacrifices.Items.Select(static row => row.Badge));
+    }
+
+    [Fact]
     public void APickTheTabDoesNotShowIsACallerBug()
     {
         _selection.PickAscendTribute(ForgeAscensionTributeKind.GearSmelt);

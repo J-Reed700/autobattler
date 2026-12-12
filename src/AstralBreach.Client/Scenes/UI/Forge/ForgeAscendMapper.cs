@@ -131,7 +131,8 @@ internal static class ForgeAscendMapper
         IContentCatalog catalog)
     {
         ItemDefinition item = catalog.GetItem(target.ItemId);
-        string? holderName = target.CardId is { } cardId ? deckById[cardId].Definition.Name : null;
+        // The holder is named with its stars, so gear on an ascended copy of a unit reads apart from gear on a base one.
+        string? holderName = target.CardId is { } cardId ? HolderName(deckById[cardId]) : null;
         return new ForgeAscendSacrificeRowModel(
             ForgeSacrifice.OfGear(target),
             item.Name,
@@ -139,6 +140,9 @@ internal static class ForgeAscendMapper
             item.Description,
             Portrait: null);
     }
+
+    private static string HolderName(RunCardSnapshot holder) =>
+        CardStartingTierText.WithBadge(holder.Definition.Name, holder.Loadout.StartingTier);
 
     private static ForgeAscendSacrificeRowModel RelicSacrificeRow(RelicDefId relicId, IContentCatalog catalog)
     {

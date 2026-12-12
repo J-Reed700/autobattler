@@ -53,7 +53,7 @@ internal static class ForgeCampMapper
     private static ForgeCardModel Card(RunCardSnapshot card, IContentCatalog catalog) => new(
         card.RunCardId,
         card.Definition.Play.CardType,
-        BadgeText.For(card.Definition.Play.CardType),
+        CardStartingTierText.WithBadge(BadgeText.For(card.Definition.Play.CardType), card.Loadout.StartingTier),
         Portrait(card.Definition.Id, card.Loadout.StartingStage, catalog),
         card.Definition.Description,
         EnchantmentBadgeText.ForCard(card));
