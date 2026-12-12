@@ -72588,15 +72588,15 @@ resource ShaderMaterial#d50144b89d5977a5
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource Image#dc6da7cc0c1f1b9c
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #c9f81752bd66efe7}
-resource ImageTexture#658c95cf494bba18
-  image = Image#dc6da7cc0c1f1b9c
-resource ShaderMaterial#06e808f08377d993
+resource Image#8ab5f0e1dd6dd110
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #ee7de98bd89af9f3}
+resource ImageTexture#a3f591ef29bd2501
+  image = Image#8ab5f0e1dd6dd110
+resource ShaderMaterial#56867426498e5c7f
   shader = Shader#547a779e7d865657
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#658c95cf494bba18
+  shader_parameter/portrait_tex: Object = Object ImageTexture#a3f591ef29bd2501
   shader_parameter/rim_color: Color = Color rgba(0.6491, 0.5215, 0.3836, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.6491, 0.5215, 0.3836, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
@@ -73265,7 +73265,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[25]Standee_316/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8988, -0.4384) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#06e808f08377d993
+  material_override = ShaderMaterial#56867426498e5c7f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[25]Standee_316/[5]HeroAuraLight OmniLight3D hidden
