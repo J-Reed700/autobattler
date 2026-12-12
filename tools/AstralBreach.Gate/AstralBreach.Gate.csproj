@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The verification gate behind tools/gate.sh: runs the checks of docs/ARCHITECTURE.md §4 that a change can affect
+       and that have not already passed on the same inputs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AstralBreach.Gate.Tests" />
+  </ItemGroup>
+
+</Project>

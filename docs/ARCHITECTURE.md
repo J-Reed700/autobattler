@@ -169,7 +169,17 @@ Rules the tests can't measure, which reviewers enforce:
 
 ## 4. Verification gates
 
-Every change must pass all of these before merge:
+Every change must pass all of these before merge. `tools/gate.sh` runs them:
+
+```sh
+tools/gate.sh                    # what the change can affect and has not passed on these inputs; at every commit
+tools/gate.sh --full             # every check; once at the tip before landing
+tools/gate.sh ab                 # the balance A/B against the merge-base
+tools/gate.sh --explain <path>   # which checks read a path, and why
+tools/gate.sh --list             # every check and its inputs
+```
+
+The checks, each a step of the gate, with `tools/client-goldens.sh` a step per scene:
 
 ```sh
 DOTNET=/usr/local/share/dotnet/dotnet   # SDK 11 — the Homebrew `dotnet` on PATH is SDK 10 and cannot build net11.0
@@ -185,11 +195,33 @@ $DOTNET test tests/AstralBreach.Art.Tests/AstralBreach.Art.Tests.csproj
 $DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj   # client presentation code that needs no running engine
 $DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj
 $DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj   # the balance runner's option parser, statistics and scenario lookups
+$DOTNET test tests/AstralBreach.Gate.Tests/AstralBreach.Gate.Tests.csproj   # the gate's input map, fingerprint, cache, scheduler and A/B comparison
 tools/smoke.sh                                                            # headless end-to-end client run
 tools/sfx-golden.sh                                                       # Godot bakes and plays every cue as the sound golden records
 tools/client-goldens.sh                                                   # client views recorded headless, against their goldens
 ```
 
+- **What a check reads.** The gate derives each check's inputs: its project's folder and every project it references,
+  transitively; the files their items name outside their folders; the shared build files in every folder above them
+  (`BuildFilesInput` names them), and what those name; and a Godot check's script and goldens. What code opens while
+  it runs, which no project file names, such as `data/` for whatever loads the shipped content, is declared in
+  `DeclaredInputs`; paths no check reads are listed, with why, in `InertPaths`. A test project under `tests/` that no
+  step runs stops the gate: give it a step, or list it, with why, in `UngatedTestProjects`.
+- **What a change runs.** The change is every path that differs from the merge-base with `main`, committed or not,
+  untracked files included. A check runs when the change reaches it and no pass is recorded on its inputs as they now
+  are. A changed path reaches the checks it is an input of; a file read only by name, as a script's list of goldens,
+  is changed by its appearing or going, not by an edit. A change to the gate's own source reaches every check, and so
+  does a changed path that is neither an input nor inert, which the gate names and counts as an input of every check:
+  extend `DeclaredInputs` or `InertPaths` in the same change. A check nothing changed is not run, on the strength of
+  `main` having passed, which is why `--full` runs once at the tip.
+- **Recorded passes.** A pass is recorded under a fingerprint of the check's inputs as the working tree holds them,
+  the SDK and Godot versions, the configuration and the gate's own source, in `astral-gate/` in the git common
+  directory, which every worktree shares. A failure is never recorded, and an entry that does not read back is
+  reported and ignored. Never re-run a cached check by hand. The gate refuses to run while any `ASTRAL_*` variable is
+  set, since those switch tests out of checking.
+- **How it runs.** It restores once, builds each project once per configuration, then runs `dotnet test --no-build`
+  and the Godot scripts with `--no-build` side by side, within limits on processes and on Godot runs that every gate
+  on the machine shares (`GATE_JOBS`, `GATE_GODOT_JOBS`). It prints a line per check and the folder of its logs.
 - **Architecture tests in every configuration.** The rules that read built assemblies (the pure layers, test
   support) see only what one configuration compiled, so code under `#if DEBUG`, `#if RELEASE` or
   `#if EXPORTRELEASE`, or a reference or item a build file adds for some configurations, is checked only in those.
