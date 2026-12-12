@@ -17,4 +17,7 @@ public readonly record struct PositionedUnit(Unit Unit, HexCoord Pos)
 
     /// <summary>Minimum hex distance between any pair of occupied hexes of this unit and <paramref name="other"/>.</summary>
     public int DistanceTo(PositionedUnit other) => UnitFootprints.DistanceBetween(Footprint, Pos, other.Footprint, other.Pos);
+
+    /// <summary>Whether <paramref name="other"/> stands within this unit's attack range.</summary>
+    public bool CanReach(PositionedUnit other) => DistanceTo(other) <= Unit.Stats.Range;
 }

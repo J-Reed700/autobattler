@@ -51,10 +51,11 @@ public sealed class PolicyTests
 
         var resolver = new TargetingPolicyResolver();
 
-        Unit nearestActor = NewUnit(10, Faction.Player).Targeting(TargetingPriority.Nearest).Build();
-        Unit lowestHpActor = NewUnit(11, Faction.Player).Targeting(TargetingPriority.LowestHp).Build();
-        Unit furthestActor = NewUnit(12, Faction.Player).Targeting(TargetingPriority.Furthest).Build();
-        Unit highestManaActor = NewUnit(13, Faction.Player).Targeting(TargetingPriority.HighestMana).Build();
+        // Every enemy is within the role actors' reach, so each role ranks the whole field.
+        Unit nearestActor = NewUnit(10, Faction.Player).Targeting(TargetingPriority.Nearest).WithRange(5).Build();
+        Unit lowestHpActor = NewUnit(11, Faction.Player).Targeting(TargetingPriority.LowestHp).WithRange(5).Build();
+        Unit furthestActor = NewUnit(12, Faction.Player).Targeting(TargetingPriority.Furthest).WithRange(5).Build();
+        Unit highestManaActor = NewUnit(13, Faction.Player).Targeting(TargetingPriority.HighestMana).WithRange(5).Build();
         Unit hunterActor = NewUnit(14, Faction.Player).Targeting(TargetingPriority.CommanderHunter).Build();
 
         Assert.Equal(nearFull.Id, resolver.SelectTarget(TargetingContext.WithoutThreat(new PositionedUnit(nearestActor, actorPos), enemies))?.Target.Unit.Id);
