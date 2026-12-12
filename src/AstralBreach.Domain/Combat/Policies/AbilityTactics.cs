@@ -148,8 +148,7 @@ public static class AbilityTactics
         int? selectorReach)
     {
         int maxRange = selectorReach ?? caster.Unit.Stats.Range;
-        List<PositionedUnit> inRange = enemies.Where(e => caster.DistanceTo(e) <= maxRange).ToList();
-        IReadOnlyList<PositionedUnit> candidates = inRange.Count > 0 ? inRange : enemies;
+        IReadOnlyList<PositionedUnit> candidates = ReachPreference.InReachOrAll(enemies, e => caster.DistanceTo(e) <= maxRange);
 
         return candidates
             .OrderByDescending(c => CountLineHits(caster.Pos, c.Pos, enemies, selectorReach))
@@ -183,8 +182,7 @@ public static class AbilityTactics
         PositionedUnit defaultTarget,
         int radius)
     {
-        List<PositionedUnit> inRange = enemies.Where(e => caster.DistanceTo(e) <= caster.Unit.Stats.Range).ToList();
-        IReadOnlyList<PositionedUnit> candidates = inRange.Count > 0 ? inRange : enemies;
+        IReadOnlyList<PositionedUnit> candidates = ReachPreference.InReachOrAll(enemies, caster.CanReach);
 
         return candidates
             .OrderByDescending(c => enemies.Count(e => e.DistanceTo(c.Pos) <= radius))
