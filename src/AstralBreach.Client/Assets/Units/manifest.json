@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-07T23:18:25.5182910Z",
+  "exportedAt": "2026-12-12T01:40:15.1866760Z",
   "unitCount": 206,
   "units": [
     {
@@ -2803,7 +2803,7 @@
       "unitId": "ossuary_mire_totem",
       "spec": "u:ossuary_mire_totem:Idle:0",
       "hasOverride": false,
-      "contentHash": "5dca92c2aac0deaa8db49f04bd05a0e3e62e66fa6e8928731d2a6ce33099747c",
+      "contentHash": "c53b132db14075f6f8a6a08e248f49d215cc3c9bd00238ed5592651f7298ca89",
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/ossuary_mire_totem_elite.png",
