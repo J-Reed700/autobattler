@@ -40,6 +40,7 @@ For the strict dependency rules between layers, see [ARCHITECTURE.md](ARCHITECTU
 | Procedural emblems, banners, vistas, runtime SDF fallbacks | `src/AstralBreach.Art/` |
 | Core PixelForge raymarching & cel-shading engine | `external/PixelForge/` |
 | Balance simulation bot | `tools/AstralBreach.BalanceRunner/` |
+| Verification gate: what a change must pass, cached passes, the balance A/B | `tools/AstralBreach.Gate/`, run by `tools/gate.sh` |
 
 ---
 
@@ -135,6 +136,7 @@ Presentation only — reads Application snapshots, dispatches Commands, owns no 
 | `AstralBreach.Client.Tests` | Pure C# presentation/text logic, `WeaponVfxProfiles` coverage for all units in `data/units.json` |
 | `AstralBreach.Architecture.Tests` | Layer boundaries, file/method length, complexity, param counts, static state, naming (tested in all 4 build configs) |
 | `AstralBreach.BalanceRunner.Tests` | CLI argument parsing and balance runner suite logic |
+| `AstralBreach.Gate.Tests` | The gate's input map, fingerprint, pass cache, coverage check, scheduler and A/B row matching |
 | `PixelForge.Studio.Server.Tests` | Studio API endpoints, override persistence, and Godot export pipeline |
 | `AstralBreach.TestSupport` / `.Tests` | Shared test fixtures and `ShippedContent.Catalog` |
 | `external/PixelForge/tests/PixelForge.Tests` | Core PixelForge SDF, cel-shading, edge-line, and rasterizer tests |

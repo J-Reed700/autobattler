@@ -89,43 +89,15 @@ Astral Breach uses golden-master recordings to catch accidental changes to gamep
 
 ## 6. Gameplay & Balance Changes
 
-If your change modifies gameplay rules or `data/*.json` stats, verify its impact with `tools/AstralBreach.BalanceRunner`:
-
-```sh
-$DOTNET run --project tools/AstralBreach.BalanceRunner -- --suite all --trials 5 --mode both --act all
-```
-
-For refactors that must **not** alter gameplay, run the command above at base and at your branch tip and verify all deterministic battle results match (ignoring timing lines and tie-order swaps).
+If your change modifies gameplay rules or `data/*.json` stats, verify its impact with `tools/gate.sh ab`, which runs
+`tools/AstralBreach.BalanceRunner` with `--suite all --trials 5 --mode both --act all` at the merge-base and at your
+working tree and compares the two, rows matched by their keys and timings dropped. A refactor that must **not** alter
+gameplay shows no difference.
 
 ---
 
 ## 7. Pre-PR Verification Checklist
 
-Before opening a PR (or merging to `main`), run the full gate from [docs/ARCHITECTURE.md §4](docs/ARCHITECTURE.md#4-verification-gates):
-
-```sh
-export DOTNET=/usr/local/share/dotnet/dotnet   # or `dotnet` if SDK 11 is on PATH
-export DOTNET_CLI_USE_MSBUILD_SERVER=0
-
-$DOTNET build src/AstralBreach.Client/AstralBreach.Client.csproj
-$DOTNET build tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj
-
-$DOTNET test tests/AstralBreach.Domain.Tests/AstralBreach.Domain.Tests.csproj
-$DOTNET test tests/AstralBreach.Application.Tests/AstralBreach.Application.Tests.csproj
-$DOTNET test tests/AstralBreach.Audio.Tests/AstralBreach.Audio.Tests.csproj
-$DOTNET test tests/AstralBreach.Art.Tests/AstralBreach.Art.Tests.csproj
-$DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj
-$DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj
-$DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj
-$DOTNET test tests/PixelForge.Studio.Server.Tests/PixelForge.Studio.Server.Tests.csproj
-
-for c in Debug Release ExportDebug ExportRelease; do
-  $DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj -c $c
-done
-
-tools/smoke.sh
-tools/sfx-golden.sh
-tools/client-goldens.sh
-```
-
-Every build, test suite, architecture configuration, and Godot script must pass with zero warnings and no unexpected diffs.
+Before opening a PR (or merging to `main`), run the gate from [docs/ARCHITECTURE.md §4](docs/ARCHITECTURE.md#4-verification-gates):
+`tools/gate.sh` at every commit, and `tools/gate.sh --full` once at the tip. Every build, test suite, architecture
+configuration and Godot script must pass with zero warnings and no unexpected diffs.

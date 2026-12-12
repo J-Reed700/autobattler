@@ -44,30 +44,9 @@ Always pass **individual `.csproj` paths** (do not run `dotnet test AstralBreach
 
 ### Run the Full Verification Gate
 
-```sh
-$DOTNET build src/AstralBreach.Client/AstralBreach.Client.csproj
-$DOTNET build tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj
-
-for proj in \
-  tests/AstralBreach.Domain.Tests/AstralBreach.Domain.Tests.csproj \
-  tests/AstralBreach.Application.Tests/AstralBreach.Application.Tests.csproj \
-  tests/AstralBreach.Audio.Tests/AstralBreach.Audio.Tests.csproj \
-  tests/AstralBreach.Art.Tests/AstralBreach.Art.Tests.csproj \
-  tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj \
-  tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj \
-  tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj \
-  tests/PixelForge.Studio.Server.Tests/PixelForge.Studio.Server.Tests.csproj; do
-  $DOTNET test "$proj"
-done
-
-for c in Debug Release ExportDebug ExportRelease; do
-  $DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj -c "$c"
-done
-
-tools/smoke.sh
-tools/sfx-golden.sh
-tools/client-goldens.sh
-```
+`tools/gate.sh` runs the gate of [ARCHITECTURE.md §4](ARCHITECTURE.md#4-verification-gates), only what your change can
+affect and has not already passed on the same inputs; `tools/gate.sh --full` runs all of it, `tools/gate.sh ab` runs
+the balance A/B, and `tools/gate.sh --explain <path>` says which checks read a path.
 
 ---
 
