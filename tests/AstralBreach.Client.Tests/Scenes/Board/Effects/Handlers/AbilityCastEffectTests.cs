@@ -31,6 +31,27 @@ public sealed class AbilityCastEffectTests
     }
 
     [Fact]
+    public void TheCasterTurnsToFaceTheUnitItCastsAt()
+    {
+        _units.Stand(_caster);
+        Vector3 target = _units.Stand(_distant);
+
+        Assert.Equal(new AbilityCastCue(_caster.Id, target), Show(_distant)[0]);
+    }
+
+    [Fact]
+    public void ACastAtNoUnitOnTheBoardTurnsTheCasterNowhereAndReleasesNothing()
+    {
+        _units.Stand(_caster);
+
+        List<IBoardCue> untargeted = Show(target: null);
+        List<IBoardCue> atAUnitNotOnTheBoard = Show(_distant);
+
+        Assert.Equal(new AbilityCastCue(_caster.Id, null), untargeted[0]);
+        Assert.Equal(untargeted, atAUnitNotOnTheBoard);
+    }
+
+    [Fact]
     public void ABossCastsInItsOwnColorAndShakesTheCamera()
     {
         _units.Stand(_caster.AsClass(UnitClass.Boss));
