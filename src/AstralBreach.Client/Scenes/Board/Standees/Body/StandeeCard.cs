@@ -47,6 +47,9 @@ internal sealed class StandeeCard
         ShowHitFlash();
     }
 
+    /// <summary>Turns the card's portrait to <paramref name="facing"/>.</summary>
+    public void Face(StandeeFacing facing) => _surface.Face(facing);
+
     /// <summary>Flashes the card for a hit, gold-white for a <paramref name="critical"/> one.</summary>
     public void FlashHit(bool critical)
     {
