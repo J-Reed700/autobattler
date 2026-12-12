@@ -7,11 +7,11 @@ using static Kit;
 
 /// <summary>
 /// Venom Totem (<c>ossuary_mire_totem</c>): an Abyssal Verdance (Ossuary) shrine on <see cref="StructureRig"/>.
-/// An irregular stone-rimmed glowing lime mire pool supports a totem stack of three carved bleached-shell masks with
-/// stern carved mauve brows/cheeks and glowing lime venom eyes dripping venom streams down the outer flanks into
-/// the pool, topped by sweeping bone horn crests. Elite widens the totem sides with weathered-shell barnacle crust
-/// flanges and ridged bone horn plates; Champion crowns the stack with a fourth carved mask sprouting tall branching
-/// bleached coral antlers with glowing lime spore tips.
+/// An irregular stone-rimmed glowing lime mire pool supports a spine of bleached vertebrae ringed with mauve, swept bone
+/// spurs jutting from their sides, with glowing lime venom in the seams between them oozing down the bone; a bone spire
+/// tops the spine between sweeping bone horn crests. Elite crusts the spurs with weathered-shell barnacles and ridged
+/// bone horn plates; Champion raises a fourth vertebra sprouting tall branching bleached coral antlers with glowing
+/// lime spore tips.
 /// </summary>
 public static partial class Designs
 {
@@ -39,7 +39,7 @@ public static partial class Designs
         AttachMirePool(u, elite);
         AttachTotemStack(u, elite, champion);
         AttachTotemHorns(u, elite);
-        if (champion) AttachCrowningMaskAndAntlers(u);
+        if (champion) AttachCrowningAntlers(u);
         return u;
     }
 
@@ -81,80 +81,90 @@ public static partial class Designs
         Matrix4x4 coreFrame = ViewerFrame.On(u, "shaft", new Vector3(0f, 0.16f + (coreH * 0.5f), 0f), behind: 0.06f);
         u.Rigid("shaft", Cyl(MaterialSlot.Cloth, 0.14f, coreH, 10, 0.015f), coreFrame);
 
-        float[] centers = [0.37f, 0.78f, 1.19f];
-        float[] scales = [1.06f, 1.01f, 0.96f];
-        for (int i = 0; i < centers.Length; i++)
+        (float Y, float Scale)[] vertebrae = champion
+            ? [(0.37f, 1.06f), (0.78f, 1.01f), (1.19f, 0.96f), (1.58f, 0.88f)]
+            : [(0.37f, 1.06f), (0.78f, 1.01f), (1.19f, 0.96f)];
+        for (int i = 0; i < vertebrae.Length; i++)
         {
-            AttachCarvedMask(u, "shaft", centers[i], scales[i], showCrust: elite);
+            string bone = i == 3 ? "crown" : "shaft";
+            AttachVertebra(u, bone, vertebrae[i].Y, vertebrae[i].Scale, showCrust: elite);
+            if (i > 0) AttachVertebraDisc(u, bone, (vertebrae[i - 1].Y + vertebrae[i].Y) * 0.5f);
         }
-        AttachVenomStreams(u, champion, elite);
+        (float topY, float topScale) = vertebrae[^1];
+        AttachTotemSpire(u, vertebrae.Length == 4 ? "crown" : "shaft", topY, topScale);
+        AttachVenomDrips(u, vertebrae);
     }
 
-    private static void AttachCarvedMask(UnitBuild u, string bone, float y, float scale, bool showCrust)
+    private static float VertebraRadius(float scale) => 0.23f * scale;
+
+    private static float VertebraHeight(float scale) => 0.28f * scale;
+
+    // The venom glows only in the seams between vertebrae: any light set on the face of a pale block reads as an eye.
+    private static void AttachVertebra(UnitBuild u, string bone, float y, float scale, bool showCrust)
     {
         Matrix4x4 frame = ViewerFrame.On(u, bone, new Vector3(0f, y, 0f));
-        float w = 0.27f * scale, h = 0.185f * scale;
-        Vector2[] shell =
-        [
-            V(-w, h * 0.62f), V(-w * 0.76f, h), V(w * 0.76f, h), V(w, h * 0.62f),
-            V(w * 0.86f, -h * 0.54f), V(w * 0.48f, -h), V(-w * 0.48f, -h), V(-w * 0.86f, -h * 0.54f),
-        ];
-        u.Rigid(bone, Slab(MaterialSlot.Plate, 0.18f * scale, 0.022f, shell), At(0f, 0f, 0.09f * scale) * frame);
-        u.Rigid(bone, Box(MaterialSlot.Abyss, w * 1.44f, h * 0.48f, 0.07f * scale, 0.008f),
-            At(0f, h * 0.16f, 0.165f * scale) * frame);
-        u.Rigid(bone, Box(MaterialSlot.Trim, w * 0.24f, h * 0.48f, 0.06f * scale, 0.008f),
-            At(0f, -h * 0.06f, 0.175f * scale) * frame);
-        u.Rigid(bone, Box(MaterialSlot.Trim, w * 0.66f, h * 0.20f, 0.055f * scale, 0.008f),
-            At(0f, -h * 0.68f, 0.162f * scale) * frame);
+        float r = VertebraRadius(scale), h = VertebraHeight(scale);
+        u.Rigid(bone, Shape.Lathe(MaterialSlot.Plate,
+            [V(0f, -h * 0.5f), V(r, -h * 0.5f), V(r, -h * 0.30f), V(r * 0.84f, 0f), V(r, h * 0.30f), V(r, h * 0.5f),
+                V(0f, h * 0.5f)], 12), frame);
+        foreach (float rim in new[] { -0.40f, 0.40f })
+        {
+            u.Rigid(bone, Cyl(MaterialSlot.Trim, r * 1.03f, 0.035f * scale, 12, 0.006f), At(0f, h * rim, 0f) * frame);
+        }
 
-        Symmetry.Pair(u, bone, MaskPairShapes(w, h, scale, showCrust), Id, frame);
+        Symmetry.Pair(u, bone, VertebraWingShapes(r, h, scale, showCrust), Id, frame);
     }
 
-    private static IEnumerable<Shape> MaskPairShapes(float w, float h, float scale, bool showCrust)
+    private static IEnumerable<Shape> VertebraWingShapes(float r, float h, float scale, bool showCrust)
     {
-        yield return Slab(MaterialSlot.Trim, 0.06f * scale, 0.01f,
-            V(0f, h * 0.36f), V(w * 0.98f, h * 0.68f), V(w * 0.84f, h * 0.90f), V(0f, h * 0.58f))
-            .Moved(At(0f, 0f, 0.17f * scale));
-        yield return Slab(MaterialSlot.Trim, 0.055f * scale, 0.008f,
-            V(w * 0.50f, -h * 0.12f), V(w * 0.88f, -h * 0.02f),
-            V(w * 0.78f, -h * 0.62f), V(w * 0.44f, -h * 0.48f))
-            .Moved(At(0f, 0f, 0.162f * scale));
-        yield return Box(MaterialSlot.Energy, w * 0.46f, h * 0.30f, 0.055f * scale, 0.008f)
-            .Moved(Rot(0f, 0f, 8f) * At(w * 0.44f, h * 0.15f, 0.18f * scale));
+        yield return Slab(MaterialSlot.Bone, 0.07f * scale, 0.012f,
+            V(r * 0.70f, h * 0.26f), V(r * 1.85f, -h * 0.34f), V(r * 0.80f, -h * 0.14f));
 
         if (!showCrust) yield break;
-        yield return Slab(MaterialSlot.Armor, 0.16f * scale, 0.02f,
-            V(w * 0.82f, -h * 0.78f), V(w * 1.44f, -h * 0.42f),
-            V(w * 1.50f, h * 0.34f), V(w * 1.16f, h * 0.82f), V(w * 0.78f, h * 0.76f))
-            .Moved(At(0f, 0f, 0.01f));
-        yield return Cyl(MaterialSlot.Armor, 0.056f * scale, 0.13f * scale, 7, 0.012f)
-            .Moved(Rot(0f, 0f, -24f) * At(w * 1.34f, h * 0.52f, 0.01f));
+        yield return Slab(MaterialSlot.Armor, 0.10f * scale, 0.014f,
+            V(r * 0.92f, -h * 0.16f), V(r * 1.38f, -h * 0.26f), V(r * 1.52f, -h * 0.52f), V(r * 0.98f, -h * 0.46f))
+            .Moved(At(0f, 0f, -0.01f));
+        yield return Cyl(MaterialSlot.Armor, 0.05f * scale, 0.11f * scale, 7, 0.012f)
+            .Moved(Rot(0f, 0f, -30f) * At(r * 1.22f, h * 0.20f, -0.01f));
     }
 
-    private static void AttachVenomStreams(UnitBuild u, bool champion, bool elite)
+    private static void AttachVertebraDisc(UnitBuild u, string bone, float y)
     {
-        Matrix4x4 frame = ViewerFrame.On(u, "shaft", Vector3.Zero);
-        float xOut = elite ? 0.295f : 0.275f;
-        float topEyeY = champion ? 1.60f : 1.21f;
-        Shape[] shapes =
+        Matrix4x4 frame = ViewerFrame.On(u, bone, new Vector3(0f, y, 0f));
+        u.Rigid(bone, Cyl(MaterialSlot.Energy, 0.19f, 0.085f, 12, 0.012f), frame);
+    }
+
+    // A spire on the top vertebra, so the stack ends in a point rather than a round crown that reads as a head.
+    private static void AttachTotemSpire(UnitBuild u, string bone, float y, float scale)
+    {
+        Matrix4x4 frame = ViewerFrame.On(u, bone, new Vector3(0f, y + (VertebraHeight(scale) * 0.5f) - 0.01f, 0f));
+        u.Rigid(bone, Spike(MaterialSlot.Bone, 0.10f * scale, 0.26f * scale, 8), frame);
+    }
+
+    // Venom oozes from each seam down the vertebra below it. The drips are deliberately uneven: a mirrored pair on a pale
+    // block reads as eyes.
+    private static void AttachVenomDrips(UnitBuild u, (float Y, float Scale)[] vertebrae)
+    {
+        (float X, float Length)[][] drips =
         [
-            Tube(MaterialSlot.Energy,
-                [new(0.21f, 1.21f, 0.18f), new(xOut, 1.06f, 0.14f), new(xOut + 0.01f, 0.68f, 0.14f),
-                    new(xOut + 0.02f, 0.30f, 0.15f), new(xOut + 0.06f, 0.10f, 0.18f)],
-                [0.032f, 0.036f, 0.036f, 0.038f, 0.048f], 8),
-            Tube(MaterialSlot.Energy, [new(0.21f, 0.80f, 0.18f), new(xOut + 0.01f, 0.68f, 0.14f)],
-                [0.030f, 0.034f], 7),
-            Tube(MaterialSlot.Energy, [new(0.22f, 0.39f, 0.18f), new(xOut + 0.02f, 0.28f, 0.15f)],
-                [0.030f, 0.034f], 7),
-            Ball(MaterialSlot.Energy, 0.048f, 0.062f, 0.038f, 8, 5).Moved(At(xOut + 0.015f, 0.50f, 0.145f)),
-            Ball(MaterialSlot.Energy, 0.050f, 0.062f, 0.040f, 8, 5).Moved(At(xOut + 0.035f, 0.20f, 0.155f)),
+            [(-0.09f, 0.15f), (0.07f, 0.09f)],
+            [(0.10f, 0.14f), (-0.05f, 0.08f)],
+            [(-0.11f, 0.12f), (0.04f, 0.16f)],
         ];
-        Symmetry.Pair(u, "shaft", shapes, Id, frame);
-        if (!champion) return;
-        Shape topDrop = Tube(MaterialSlot.Energy,
-            [new(0.20f, topEyeY, 0.18f), new(xOut, 1.40f, 0.16f), new(xOut, 1.18f, 0.14f)],
-            [0.032f, 0.036f, 0.036f], 7);
-        Symmetry.Pair(u, "shaft", [topDrop], Id, frame);
+        Matrix4x4 frame = ViewerFrame.On(u, "shaft", Vector3.Zero);
+        for (int i = 1; i < vertebrae.Length; i++)
+        {
+            (float y, float scale) = vertebrae[i - 1];
+            float r = VertebraRadius(scale), top = y + (VertebraHeight(scale) * 0.5f);
+            foreach ((float x, float length) in drips[i - 1])
+            {
+                float z = MathF.Sqrt((r * r) - (x * x)) + 0.01f;
+                u.Rigid("shaft", Tube(MaterialSlot.Energy, [new(x, top + 0.01f, z), new(x, top - length, z)],
+                    [0.024f, 0.018f], 7), frame);
+                u.Rigid("shaft", Ball(MaterialSlot.Energy, 0.026f, 0.032f, 0.024f, 8, 5),
+                    At(x, top - length - 0.02f, z) * frame);
+            }
+        }
     }
 
     private static void AttachTotemHorns(UnitBuild u, bool elite)
@@ -180,9 +190,8 @@ public static partial class Designs
         Symmetry.Pair(u, "crown", shapes, Id, frame);
     }
 
-    private static void AttachCrowningMaskAndAntlers(UnitBuild u)
+    private static void AttachCrowningAntlers(UnitBuild u)
     {
-        AttachCarvedMask(u, "crown", 1.58f, 0.88f, showCrust: true);
         Matrix4x4 frame = ViewerFrame.On(u, "crown", new Vector3(0f, 1.72f, 0f));
         Shape[] antlers =
         [
