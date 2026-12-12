@@ -74,6 +74,19 @@ public sealed class ForgeCampMapperTests
     }
 
     [Fact]
+    public void AnAscendedUnitsUpgradeTileAndEnchantRowCarryItsStarsBesideABaseCopys()
+    {
+        RunCardSnapshot veteran = _decks.Catalog.Upgradable(7, _decks.Unit).Ascended(PromotionTiers.Veteran);
+        RunCardSnapshot printed = _decks.Catalog.Upgradable(8, _decks.Unit);
+
+        ForgeCampModel forge = _decks.Forge([veteran, printed]);
+
+        string[] expected = [CardStartingTierText.WithBadge("UNIT", PromotionTiers.Veteran), "UNIT"];
+        Assert.Equal(expected, forge.UpgradeTiles.Select(static tile => tile.Card.TypeBadge));
+        Assert.Equal(expected, forge.EnchantCards.Select(static row => row.Card.TypeBadge));
+    }
+
+    [Fact]
     public void AnEnchantedDeckCardCarriesItsEnchantmentsBadge()
     {
         RunCardSnapshot upgradable = _decks.Catalog.Upgradable(7, _decks.Unit);

@@ -90,6 +90,14 @@ public sealed class ArmoryRelayMapperTests
     }
 
     [Fact]
+    public void APromotedSchematicsTypeBadgeCarriesItsStars()
+    {
+        OfferedCardSnapshot apex = Offer(_samples.Unit, 0) with { StartingTier = PromotionTiers.Apex };
+
+        Assert.Equal(CardStartingTierText.WithBadge("UNIT", PromotionTiers.Apex), ArmoryRelayMapper.Requisition(apex, _samples.Catalog).Face.TypeBadge);
+    }
+
+    [Fact]
     public void ASchematicTheCatalogLacksStopsTheArmory()
     {
         var missing = new OfferedCardSnapshot(new CardDefId("card_not_in_the_catalog"), 0, PromotionTiers.Base, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0), IsHero: false);
@@ -116,6 +124,14 @@ public sealed class ArmoryRelayMapperTests
 
         Assert.Equal((CardRarity.Starter, "UNIT"), (face.Rarity, face.TypeBadge));
         Assert.Null(face.RarityBadge);
+    }
+
+    [Fact]
+    public void AnAscendedDeckCardsTypeBadgeCarriesItsStars()
+    {
+        RunCardSnapshot veteran = _samples.Catalog.DeckCard(1, _samples.Unit).Ascended(PromotionTiers.Veteran);
+
+        Assert.Equal(CardStartingTierText.WithBadge("UNIT", PromotionTiers.Veteran), ArmoryRelayMapper.DeckCard(veteran).Face.TypeBadge);
     }
 
     [Fact]
