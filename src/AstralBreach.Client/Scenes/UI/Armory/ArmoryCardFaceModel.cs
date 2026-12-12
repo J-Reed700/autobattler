@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Scenes.UI.Armory;
 /// <param name="Type">The card's type, which colors its tile and type badge.</param>
 /// <param name="Rarity">The card's rarity, which colors its rarity badge.</param>
 /// <param name="Cost">The card's Energy cost.</param>
-/// <param name="TypeBadge">The type badge, e.g. "UNIT".</param>
+/// <param name="TypeBadge">The type badge, with the stars of a promoted starting tier, e.g. "UNIT · ★★".</param>
 /// <param name="RarityBadge">The rarity badge, e.g. "RARE"; null when the tile shows none.</param>
 /// <param name="Name">The card's name with its upgrade level, e.g. "Mana Relay +1".</param>
 /// <param name="Description">The card's description, with its glossary terms.</param>
