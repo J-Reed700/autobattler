@@ -11,6 +11,7 @@ using AstralBreach.Client.Scenes.Board.Standees;
 using AstralBreach.Client.Scenes.Board.Vfx;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board;
@@ -162,6 +163,12 @@ internal sealed class LiveBoard
 
     public void PointerLeft() => _input.PointerLeft();
 
+    /// <summary>Updates the hovered hex and aiming overlay from a card drag whose pointer is at <paramref name="localPosition"/>.</summary>
+    public void UpdateDragPointer(Vector2 localPosition) => _input.UpdateDragPointer(localPosition);
+
+    /// <summary>Picks the board hex under <paramref name="localPosition"/>, or null if off-board.</summary>
+    public HexCoord? PickHexAt(Vector2 localPosition) => _input.PickHexAt(localPosition);
+
     private BoardCueStage StageFor(Action<float> requestHitstop) =>
         new(
             new ShaderVfxSpawner(_scene.VfxLayer, new VfxShaders(), _scene.Camera, _vfx.Strikes),
@@ -175,6 +182,7 @@ internal sealed class LiveBoard
         new(_state.Battle, () => _state.Space, projection, _clock, [
             new BreachBadgeLayer(_roster),
             new EnemyIntentLayer(_units, _state.Interaction),
+            new DeploymentPreviewLayer(_state.Interaction, _state.Battle),
             new UnitTelemetryLayer(_roster),
             new HoveredCueLayer(_state.Interaction, _state.Battle),
             new FloatingTextLayer(_vfx.Texts),

@@ -21,4 +21,6 @@ internal sealed class SessionBoardRules : IBoardRules
     public bool CanMoveCommanderTo(HexCoord hex) => _session.CanMoveCommanderTo(hex);
 
     public CardTargetSnapshot JudgeCardTarget(CardTargeting card, HexCoord hex) => _session.JudgeCardTarget(card, hex);
+
+    public CardPlayPreviewSnapshot? PreviewCardPlay(CardInstanceId cardId, HexCoord hex) => _session.PreviewCardPlay(cardId, hex);
 }

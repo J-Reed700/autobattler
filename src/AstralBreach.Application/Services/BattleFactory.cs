@@ -56,10 +56,12 @@ public sealed class BattleFactory
             setup);
 
         var targetingResolver = new TargetingPolicyResolver();
-        IBattleModeController modeController = CreateModeController(config, effectExecutor, targetingResolver, pathfinder);
+        var movementResolver = new MovementPolicyResolver(pathfinder);
+        IBattleModeController modeController = CreateModeController(config, effectExecutor, targetingResolver, movementResolver);
 
         var snapshotBuilder = new BattleSnapshotBuilder(battle, targetingResolver, _catalog.Units, _catalog.Augments);
-        return new BattleSession(battle, modeController, snapshotBuilder, eventRecorder);
+        var previewer = new BattlePreviewer(battle, targetingResolver, movementResolver, _catalog.Units);
+        return new BattleSession(battle, modeController, snapshotBuilder, previewer, eventRecorder);
     }
 
     private static BattlefieldGrid CreateGrid(BattlefieldLayout layout) => new(layout);
@@ -103,10 +105,9 @@ public sealed class BattleFactory
         BattleSetupConfig config,
         IEffectExecutor effectExecutor,
         TargetingPolicyResolver targetingResolver,
-        AStarHexPathfinder pathfinder)
+        MovementPolicyResolver movementResolver)
     {
         var cardPlayService = new CardPlayService(effectExecutor);
-        var movementResolver = new MovementPolicyResolver(pathfinder);
         var tickService = new CombatTickService(targetingResolver, movementResolver, effectExecutor);
 
         return config.Mode switch

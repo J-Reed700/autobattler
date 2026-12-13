@@ -16,6 +16,7 @@ public sealed class BattleSession
     private readonly BattleAggregate _battle;
     private readonly IBattleModeController _modeController;
     private readonly BattleSnapshotBuilder _snapshotBuilder;
+    private readonly BattlePreviewer _previewer;
     private readonly BattleEventRecorder _eventRecorder;
 
     // Sessions are assembled by BattleFactory only: it wires the aggregate, the mode controller and the
@@ -24,11 +25,13 @@ public sealed class BattleSession
         BattleAggregate battle,
         IBattleModeController modeController,
         BattleSnapshotBuilder snapshotBuilder,
+        BattlePreviewer previewer,
         BattleEventRecorder eventRecorder)
     {
         _battle = battle ?? throw new ArgumentNullException(nameof(battle));
         _modeController = modeController ?? throw new ArgumentNullException(nameof(modeController));
         _snapshotBuilder = snapshotBuilder ?? throw new ArgumentNullException(nameof(snapshotBuilder));
+        _previewer = previewer ?? throw new ArgumentNullException(nameof(previewer));
         _eventRecorder = eventRecorder ?? throw new ArgumentNullException(nameof(eventRecorder));
         Board = BattleBoardSnapshot.Of(battle.Grid);
         _modeController.Initialize(_battle);
@@ -94,6 +97,15 @@ public sealed class BattleSession
         CardTargetVerdict verdict = CardTargetJudge.Judge(_battle, card, hex);
         return verdict.IsAllowed ? CardTargetSnapshot.Allowed(verdict.Promotes) : CardTargetSnapshot.Refused(verdict.Refusal);
     }
+
+    /// <summary>
+    /// Pure read-only tactical lookahead for playing <paramref name="cardId"/> on <paramref name="hex"/>: projected
+    /// attack reach, opening blink landing, first target sightline, redirected enemy intents, Bulwark Commander guard
+    /// link, and synergy tier breakthroughs. Returns null if the card is not in hand, does not deploy a unit, or
+    /// <paramref name="hex"/> is refused.
+    /// </summary>
+    public CardPlayPreviewSnapshot? PreviewCardPlay(CardInstanceId cardId, HexCoord hex) =>
+        _previewer.PreviewCardPlay(cardId, hex);
 
     /// <summary>Whether a <see cref="RepositionUnitCommand"/> would move or swap the unit onto <paramref name="hex"/> now.</summary>
     public bool IsValidRepositionDestination(UnitId unitId, HexCoord hex) => _modeController.CanRepositionUnitTo(_battle, unitId, hex);

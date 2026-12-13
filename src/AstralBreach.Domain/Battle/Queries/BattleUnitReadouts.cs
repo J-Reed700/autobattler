@@ -101,7 +101,7 @@ public static class BattleUnitReadouts
         return unit.Stats.Mana.Max > 0 && unit.Mana >= unit.Stats.Mana.Max * AbilityImminentManaFraction;
     }
 
-    private static List<PositionedUnit> PositionedLiving(BattleAggregate battle, Faction faction) =>
+    internal static List<PositionedUnit> PositionedLiving(BattleAggregate battle, Faction faction) =>
         battle.GetAliveUnits(faction)
             .OrderBy(u => u.Id)
             .Select(u => new PositionedUnit(

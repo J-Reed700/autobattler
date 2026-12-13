@@ -60,6 +60,18 @@ internal sealed class BoardInput
         }
     }
 
+    /// <summary>Tracks a dragged hand card's pointer in board coordinates so highlights and sightlines stay live.</summary>
+    public void UpdateDragPointer(Vector2 localPosition)
+    {
+        _interaction.Gesture.PointAt(localPosition);
+        UpdateHover(localPosition);
+        _refresh.Overlay();
+    }
+
+    /// <summary>Picks the board hex under <paramref name="localPosition"/>, or null when no hex lies there.</summary>
+    public HexCoord? PickHexAt(Vector2 localPosition) =>
+        _battle.Rules is not null && _projection.TryPickHex(localPosition, out HexCoord? hex) ? hex : null;
+
     private void Move(Vector2 position)
     {
         _interaction.Gesture.PointAt(position);
