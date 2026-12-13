@@ -14,7 +14,7 @@ internal interface IStandeeStage
 
     void RangedRecoil(RangedRecoilCue cue);
 
-    void AbilityCast(UnitId unit);
+    void AbilityCast(AbilityCastCue cue);
 
     void HitFlash(HitFlashCue cue);
 
