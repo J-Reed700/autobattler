@@ -53,7 +53,7 @@ public sealed class StandeeMotionTests
     public void AHitKnocksTheStandeeAwayFromItsSourceAndRollsTheCard()
     {
         StandeeMotion motion = Settled();
-        motion.TakeHit(Hex - new Vector3(1.0f, 0.0f, 0.0f), strength: 0.22f, critical: false, enemy: false);
+        motion.TakeHit(Hex - new Vector3(1.0f, 0.0f, 0.0f), strength: 0.22f, critical: false);
 
         StandeePose pose = motion.Advance(Frame, CardRest);
 
@@ -61,13 +61,40 @@ public sealed class StandeeMotionTests
         Assert.True(pose.CardRotationDegrees.Z < 0.0f);
     }
 
-    [Theory]
-    [InlineData(true, 1)]
-    [InlineData(false, -1)]
-    public void AStrikeWithNoLevelDistanceToGoWindsUpBackAlongItsSidesHeading(bool enemy, int windUpSide)
+    [Fact]
+    public void AStandeeFacesNoWayUntilItIsFaced() =>
+        Assert.Throws<InvalidOperationException>(() => new StandeeMotion().Facing);
+
+    [Fact]
+    public void AFacedStandeeFacesThatWay()
     {
         StandeeMotion motion = Settled();
-        motion.Strike(Hex, critical: false, enemy);
+
+        motion.Face(StandeeFacing.Left);
+
+        Assert.Equal(StandeeFacing.Left, motion.Facing);
+    }
+
+    [Fact]
+    public void AStandeeTurnsToFaceAPointToEitherSideOfWhereItStands()
+    {
+        StandeeMotion motion = Settled();
+
+        motion.TurnToward(Hex + new Vector3(-0.8f, 0.0f, 1.4f));
+        StandeeFacing turnedLeft = motion.Facing;
+        motion.TurnToward(Hex + new Vector3(0.8f, 0.0f, -1.4f));
+
+        Assert.Equal((StandeeFacing.Left, StandeeFacing.Right), (turnedLeft, motion.Facing));
+    }
+
+    [Theory]
+    [InlineData(false, 1)]
+    [InlineData(true, -1)]
+    public void AStrikeWithNoLevelDistanceToGoWindsUpBackFromTheWayTheStandeeFaces(bool facesRight, int windUpSide)
+    {
+        StandeeMotion motion = Settled();
+        motion.Face(facesRight ? StandeeFacing.Right : StandeeFacing.Left);
+        motion.Strike(Hex, critical: false);
 
         StandeePose pose = motion.Advance(0.04f, CardRest);
 
@@ -78,7 +105,7 @@ public sealed class StandeeMotionTests
     public void ADropStartsHighAboveWhereTheStandeeStands()
     {
         StandeeMotion motion = Settled();
-        motion.TakeHit(Hex - new Vector3(1.0f, 0.0f, 0.0f), strength: 0.22f, critical: false, enemy: false);
+        motion.TakeHit(Hex - new Vector3(1.0f, 0.0f, 0.0f), strength: 0.22f, critical: false);
 
         Assert.Equal(Hex + new Vector3(0.22f, SpawnDrop.Height, 0.0f), motion.DropStart);
     }
@@ -88,7 +115,7 @@ public sealed class StandeeMotionTests
     {
         StandeeMotion motion = Settled();
         var blinkedTo = new Vector3(-4.0f, 0.0f, 1.0f);
-        motion.Strike(Hex + new Vector3(5.0f, 0.0f, 0.0f), critical: true, enemy: false);
+        motion.Strike(Hex + new Vector3(5.0f, 0.0f, 0.0f), critical: true);
 
         motion.BlinkTo(blinkedTo);
         StandeePose pose = motion.Advance(Frame, CardRest);
@@ -104,6 +131,7 @@ public sealed class StandeeMotionTests
         var motion = new StandeeMotion();
         motion.Track(new UnitId(1), Hex);
         motion.Settle();
+        motion.Face(StandeeFacing.Right);
         return motion;
     }
 }

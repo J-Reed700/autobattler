@@ -50,6 +50,9 @@ internal sealed class StandeeBody
         _pedestal.TurnHalo(beat, haloScale);
     }
 
+    /// <summary>Turns the card's portrait to <paramref name="facing"/>.</summary>
+    public void Face(StandeeFacing facing) => _card.Face(facing);
+
     /// <summary>Flashes the card for a hit, gold-white for a <paramref name="critical"/> one.</summary>
     public void FlashHit(bool critical) => _card.FlashHit(critical);
 
