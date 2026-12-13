@@ -50,7 +50,7 @@ public sealed class ResourceReadingsTests
     {
         BattleSnapshot synergy = TestBattle.With() with
         {
-            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 1, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [])
+            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 1, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [], new Dictionary<UnitId, UnitCombatSnapshot>())
         };
 
         Assert.NotNull(ResourceReadings.For(TestBattle.With(Carrying(Faction.Player, UnitTrait.Forge))).Stars);
@@ -62,7 +62,7 @@ public sealed class ResourceReadingsTests
     {
         BattleSnapshot empty = TestBattle.With() with
         {
-            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 0, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [])
+            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 0, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [], new Dictionary<UnitId, UnitCombatSnapshot>())
         };
 
         Assert.Null(ResourceReadings.For(TestBattle.With(Carrying(Faction.Enemy, UnitTrait.Forge))).Stars);

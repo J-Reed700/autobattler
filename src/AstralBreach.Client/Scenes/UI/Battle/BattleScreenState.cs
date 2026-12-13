@@ -4,6 +4,7 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Battle.Flow;
 using AstralBreach.Client.Scenes.UI.Battle.Juice;
 using AstralBreach.Client.Scenes.UI.Battle.Targeting;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Battle;
 
@@ -37,6 +38,9 @@ internal sealed class BattleScreenState
     /// <summary>The clash pulse's kill streak, as the last batch of events left it.</summary>
     public KillStreak Streak { get; private set; }
 
+    /// <summary>The unit currently shown in the inspector, kept so live clashes refresh its dossier each tick.</summary>
+    public UnitId? InspectedUnitId { get; private set; }
+
     /// <summary>
     /// Whether the screen has taken up the end of the battle in play. It does so once, so a settlement the run refuses
     /// is not asked for again.
@@ -53,10 +57,14 @@ internal sealed class BattleScreenState
         Cosmetics = cosmetics;
         Session = binding.Run.ActiveBattle;
         CompletionHandled = false;
+        InspectedUnitId = null;
         Selection.Reset();
         Pace.Reset();
         Streak = KillStreak.None;
     }
+
+    /// <summary>Records which unit the inspector is showing so combat ticks refresh its live readout.</summary>
+    public void InspectUnit(UnitId? unitId) => InspectedUnitId = unitId;
 
     /// <summary>Takes up <paramref name="cosmetics"/>, the hero cosmetics the player now owns and wears.</summary>
     public void Redress(HeroCosmeticsSnapshot cosmetics) => Cosmetics = cosmetics;

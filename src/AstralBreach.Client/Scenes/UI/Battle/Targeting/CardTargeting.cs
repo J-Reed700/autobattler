@@ -66,6 +66,7 @@ internal sealed class CardTargeting
         _state.Selection.Hover(card);
         if (card is not null)
         {
+            _state.InspectUnit(null);
             _inspector.ShowCard(card);
         }
     }
@@ -86,6 +87,7 @@ internal sealed class CardTargeting
         _aim.Show(hand);
         if (click.Kind == CardClickKind.Selected)
         {
+            _state.InspectUnit(null);
             _inspector.ShowCard(click.Card);
             _toast(click.Toast);
         }

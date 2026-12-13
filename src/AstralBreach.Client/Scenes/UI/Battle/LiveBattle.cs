@@ -42,7 +42,7 @@ internal sealed class LiveBattle
         var aim = new SelectionView(_state.Selection, _scene.Commands.Hand, _scene.Board);
         var juice = new JuicePlayer(toast, _scene.Board, _scene.Callout, _scene.Barks);
         var events = new EventPlayback(_state, _scene.Board, combatLog, juice);
-        _refresh = new BattleRefresh(_state, _scene.Board, events, aim, _scene.TopBar, _scene.Synergies, _scene.Commands);
+        _refresh = new BattleRefresh(_state, _scene, events, aim);
 
         _cards = new CardTargeting(_state, aim, _scene.Inspector, toast, _refresh);
         var units = new UnitTargeting(_state, aim, _scene.Inspector, toast, _refresh);
