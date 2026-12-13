@@ -1,5 +1,6 @@
 using AstralBreach.Application.Commands;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Application.Snapshots.Telemetry;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Content;
@@ -104,6 +105,9 @@ public sealed class BattleSession
     public IReadOnlyList<IDomainEvent> DrainVisualEvents() => _eventRecorder.Drain();
 
     public ulong ComputeStateHash() => StateHasher.ComputeHash(_battle);
+
+    /// <summary>Pure read-only causal battle recount snapshot for live meters and post-battle debrief.</summary>
+    public BattleTelemetrySnapshot GetTelemetry() => BattleTelemetryMapper.Map(_battle.BuildTelemetrySummary());
 
     public BattleSnapshot GetSnapshot() => _snapshotBuilder.Build(_modeController);
 }

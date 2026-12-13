@@ -1,6 +1,8 @@
+using AstralBreach.Domain.Battle.Telemetry;
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Threat;
+using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -17,13 +19,32 @@ internal sealed class UnitEffects(
     BattleSynergies synergies,
     ThreatTable threat,
     BattleTimeline timeline,
+    BattleTelemetryLedger telemetry,
     IDomainEventBus bus)
 {
     /// <summary>
     /// Shields a living unit by <paramref name="rawAmount"/>, scaled by its own side's Aegis synergy, and reports how
     /// much it gained.
     /// </summary>
-    public void GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount)
+    public void GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount) =>
+        ApplyShield(sourceId, targetId, rawAmount, (target, resolution) =>
+        {
+            Unit? source = sourceId.HasValue ? roster.Get(sourceId.Value) : null;
+            telemetry.RecordShieldGrant(source, target, resolution);
+        });
+
+    /// <summary>
+    /// Shields a living unit from an ambient source (synergy, polarity, relic, or forge construction) so combat events
+    /// and threat still see <paramref name="eventSourceId"/> while telemetry credits no individual unit grantor.
+    /// </summary>
+    public void GrantAmbientShield(UnitId? eventSourceId, UnitId targetId, int rawAmount) =>
+        ApplyShield(eventSourceId, targetId, rawAmount, telemetry.RecordAmbientShieldGrant);
+
+    private void ApplyShield(
+        UnitId? eventSourceId,
+        UnitId targetId,
+        int rawAmount,
+        Action<Unit, SupportResolution> recordTelemetry)
     {
         Unit? target = roster.FindLiving(targetId);
         if (target is null || rawAmount <= 0)
@@ -32,12 +53,12 @@ internal sealed class UnitEffects(
         }
 
         int scaledAmount = (int)Math.Round(rawAmount * synergies.For(target.Faction).ShieldMultiplier);
-
-        int added = target.AddShield(scaledAmount);
-        if (added > 0)
+        SupportResolution resolution = target.AddShieldDetailed(scaledAmount);
+        recordTelemetry(target, resolution);
+        if (resolution.Applied > 0)
         {
-            bus.Publish(new ShieldGainedEvent(timeline.CurrentTick, sourceId, targetId, added));
-            RecordSupportThreat(sourceId, target, added);
+            bus.Publish(new ShieldGainedEvent(timeline.CurrentTick, eventSourceId, targetId, resolution.Applied));
+            RecordSupportThreat(eventSourceId, target, resolution.Applied);
         }
     }
 
@@ -50,11 +71,13 @@ internal sealed class UnitEffects(
             return;
         }
 
-        int healed = target.Heal(rawAmount);
-        if (healed > 0)
+        SupportResolution resolution = target.HealDetailed(rawAmount);
+        Unit? source = sourceId.HasValue ? roster.Get(sourceId.Value) : null;
+        telemetry.RecordHeal(source, target, resolution);
+        if (resolution.Applied > 0)
         {
-            bus.Publish(new HealAppliedEvent(timeline.CurrentTick, sourceId, targetId, healed));
-            RecordSupportThreat(sourceId, target, healed);
+            bus.Publish(new HealAppliedEvent(timeline.CurrentTick, sourceId, targetId, resolution.Applied));
+            RecordSupportThreat(sourceId, target, resolution.Applied);
         }
     }
 
@@ -105,6 +128,8 @@ internal sealed class UnitEffects(
 
         bool triggeredFreeze = target.Statuses.WouldFreeze(status, stacks);
         target.AddStatusStacks(status, stacks);
+        Unit? applier = sourceId.HasValue ? roster.Get(sourceId.Value) : null;
+        telemetry.RecordStatusApplied(applier, target, status, triggeredFreeze);
         bus.Publish(new StatusAppliedEvent(timeline.CurrentTick, sourceId, targetId, status, stacks, triggeredFreeze));
         if (sourceId.HasValue && roster.FindLiving(sourceId.Value) is { } source && source.Faction != target.Faction)
         {
@@ -115,7 +140,14 @@ internal sealed class UnitEffects(
     public void BuffStats(UnitId targetId, StatModifier modifier) => roster.FindLiving(targetId)?.ApplyStatModifier(modifier);
 
     /// <summary>Strips all the shield from a living unit.</summary>
-    public void StripAllShield(UnitId targetId) => roster.FindLiving(targetId)?.StripAllShield();
+    public void StripAllShield(UnitId targetId)
+    {
+        if (roster.FindLiving(targetId) is { } target)
+        {
+            target.StripAllShield();
+            telemetry.RecordShieldStripped(target);
+        }
+    }
 
     public void CleanseStatuses(UnitId targetId) => roster.FindLiving(targetId)?.CleanseNegativeStatuses();
 
