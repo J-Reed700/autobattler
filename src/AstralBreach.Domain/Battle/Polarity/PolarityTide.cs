@@ -61,7 +61,7 @@ internal sealed class PolarityTide(
         {
             foreach (Unit ally in roster.GetAlive(side))
             {
-                effects.GrantShield(sourceId, ally.Id, eclipse.EclipseUmbralShield);
+                effects.GrantAmbientShield(sourceId, ally.Id, eclipse.EclipseUmbralShield);
             }
 
             return;

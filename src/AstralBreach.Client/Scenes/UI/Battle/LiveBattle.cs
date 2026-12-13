@@ -1,3 +1,4 @@
+using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
@@ -43,6 +44,7 @@ internal sealed class LiveBattle
         var juice = new JuicePlayer(toast, _scene.Board, _scene.Callout, _scene.Barks);
         var events = new EventPlayback(_state, _scene.Board, combatLog, juice);
         _refresh = new BattleRefresh(_state, _scene.Board, events, aim, _scene.TopBar, _scene.Synergies, _scene.Commands);
+        _refresh.Refreshed += RefreshRecountIfOpen;
 
         _cards = new CardTargeting(_state, aim, _scene.Inspector, toast, _refresh);
         var units = new UnitTargeting(_state, aim, _scene.Inspector, toast, _refresh);
@@ -60,8 +62,8 @@ internal sealed class LiveBattle
             _scene.Reward,
             new RunLook(_state, _scene.Board, _scene.TopBar, _scene.Barks, _scene.Inspector, _scene.Commands.Hand));
         _opening = new BattleOpening(_state, combatLog, _scene.Board, _scene.Barks, _scene.Callout, toast, _refresh);
-        _frame = new BattleFrame(_state, _scene.Callout, new BattleEnding(_state, _scene.Barks, _reward, signals.RunEndedRequested), _refresh);
-        _hotkeys = new BattleHotkeys(_scene.Reward, _refresh, _clash, commander);
+        _frame = new BattleFrame(_state, _scene.Callout, new BattleEnding(_state, _scene.Barks, _scene.Recount, _reward, signals.RunEndedRequested), _refresh);
+        _hotkeys = new BattleHotkeys(_scene.Reward, _refresh, _clash, commander, ToggleRecount);
 
         Connect(units, commander);
         new UtilityControls(_state, _scene.TopBar.Utilities, signals, Bind).Connect();
@@ -76,6 +78,7 @@ internal sealed class LiveBattle
     /// </summary>
     public void Bind(BattleBinding binding, HeroCosmeticsSnapshot cosmetics)
     {
+        _scene.Recount.Close();
         _binder.Bind(binding, cosmetics);
         if (_state.Session is { } battle)
         {
@@ -120,6 +123,24 @@ internal sealed class LiveBattle
 
     /// <summary>Finishes the reward, as the reward modal's last button does.</summary>
     public void FinishReward() => _reward.Finish();
+
+    /// <summary>Toggles the live Astral Recount causal telemetry drawer and refreshes it when opened.</summary>
+    public void ToggleRecount()
+    {
+        _scene.Recount.Toggle();
+        if (_scene.Recount.IsOpen && _state.Session is { } session)
+        {
+            _scene.Recount.Show(session.GetTelemetry());
+        }
+    }
+
+    private void RefreshRecountIfOpen(BattleSession session)
+    {
+        if (_scene.Recount.IsOpen)
+        {
+            _scene.Recount.Show(session.GetTelemetry());
+        }
+    }
 
     private void Connect(UnitTargeting units, CommanderStepping commander)
     {

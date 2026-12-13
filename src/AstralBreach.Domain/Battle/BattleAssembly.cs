@@ -10,6 +10,7 @@ using AstralBreach.Domain.Battle.Pulses;
 using AstralBreach.Domain.Battle.Scaling;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Battle.Spawning;
+using AstralBreach.Domain.Battle.Telemetry;
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Threat;
@@ -28,6 +29,7 @@ internal sealed class BattleAssembly
 
     public BattleTimeline Timeline { get; private set; } = null!;
     public ThreatTable Threat { get; private set; } = null!;
+    public BattleTelemetryLedger Telemetry { get; private set; } = null!;
     public CommanderStep CommanderStep { get; } = new();
     public BattleRoster Roster { get; private set; } = null!;
     public BattleSynergies Synergies { get; private set; } = null!;
@@ -67,6 +69,7 @@ internal sealed class BattleAssembly
         var swarm = assembly.WireSpawningAndAugments(services, setup, triggers);
         assembly.WireCombatAndFlow(battle, services, setup, reaches, swarm);
         triggers.RegisterStanding(services.StatusHandlers, setup.Relics);
+        services.EventBus.RegisterListener(new TelemetryEventBridge(assembly.Roster, assembly.Telemetry));
         assembly.PlayerCommanderId = assembly.Spawner.DeployCommander(setup.Commander, assembly.Zone.CommanderStart).Id;
         return assembly;
     }
@@ -77,9 +80,10 @@ internal sealed class BattleAssembly
         Timeline = new BattleTimeline();
         Threat = new ThreatTable();
         Roster = new BattleRoster(services.Grid);
+        Telemetry = new BattleTelemetryLedger(Timeline, Threat, Roster.PositionOf, Roster.PositionedAlive);
         Synergies = new BattleSynergies(Roster);
         var reaches = new FoeReaches(Roster);
-        Effects = new UnitEffects(Roster, Synergies, Threat, Timeline, bus);
+        Effects = new UnitEffects(Roster, Synergies, Threat, Timeline, Telemetry, bus);
         Relics = RelicPassives.Of(setup.Relics, CommandEconomy.DefaultMaxEnergy);
         Economy = new CommandEconomy(Relics, Roster, Timeline, services.Deck, services.Rng);
         Tide = new PolarityTide(Relics, Roster, Synergies, reaches, Effects, Timeline, bus);
@@ -96,7 +100,7 @@ internal sealed class BattleAssembly
         Augments = new AugmentCatalog(setup.AugmentCatalog);
         var fitter = new AugmentFitter(triggers);
         Promotions = new UnitPromotions(Augments, fitter, Roster, Timeline, bus);
-        Spawner = new UnitSpawner(Roster, scaling, triggers, new UnitSettling(scaling, Repositioning, Synergies), Promotions, Timeline, bus);
+        Spawner = new UnitSpawner(Roster, scaling, triggers, new UnitSettling(scaling, Repositioning, Synergies, Telemetry), Promotions, Timeline, bus);
         Units = new UnitCatalog(setup.UnitCatalog);
         Summons = new UnitSummons(Units, Roster, Spawner);
         var doctrine = new EncounterDoctrine(setup.Doctrine, setup.Encounter.Spawns);
@@ -123,7 +127,7 @@ internal sealed class BattleAssembly
             Roster,
             new DamageBonuses(Synergies, services.Rng),
             Effects,
-            new DamageSinks(deaths, Threat, BossPhases.EvaluateAfterDamage),
+            new DamageSinks(deaths, Threat, Telemetry, BossPhases.EvaluateAfterDamage),
             Timeline,
             bus);
         Knockback = new UnitKnockback(Roster, Synergies, Shifts, Effects, Damage);

@@ -93,7 +93,7 @@ internal sealed class PulseOpening(
         foreach (Unit ally in roster.GetAlive(side))
         {
             int forgeShield = ally.Definition.Profile.HasTrait(UnitTrait.Forge) ? bonuses.ForgePulseShield : 0;
-            effects.GrantShield(sourceId, ally.Id, bonuses.PulseTeamShield + forgeShield);
+            effects.GrantAmbientShield(sourceId, ally.Id, bonuses.PulseTeamShield + forgeShield);
         }
 
         if (bonuses.PulseFoeStasis <= 0)

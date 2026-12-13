@@ -1,5 +1,6 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Application.Snapshots.Telemetry;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Battle.Flow;
 using AstralBreach.Client.Scenes.UI.Battle.Juice;
@@ -37,6 +38,9 @@ internal sealed class BattleScreenState
     /// <summary>The clash pulse's kill streak, as the last batch of events left it.</summary>
     public KillStreak Streak { get; private set; }
 
+    /// <summary>The final causal telemetry captured when the last battle settled, shown in the Breach Spoils debrief.</summary>
+    public BattleTelemetrySnapshot? LastBattleTelemetry { get; private set; }
+
     /// <summary>
     /// Whether the screen has taken up the end of the battle in play. It does so once, so a settlement the run refuses
     /// is not asked for again.
@@ -53,10 +57,19 @@ internal sealed class BattleScreenState
         Cosmetics = cosmetics;
         Session = binding.Run.ActiveBattle;
         CompletionHandled = false;
+        if (Session is not null)
+        {
+            LastBattleTelemetry = null;
+        }
+
         Selection.Reset();
         Pace.Reset();
         Streak = KillStreak.None;
     }
+
+    /// <summary>Retains the final causal telemetry of a finished battle for the post-battle debrief.</summary>
+    public void RecordFinalTelemetry(BattleTelemetrySnapshot telemetry) =>
+        LastBattleTelemetry = telemetry ?? throw new ArgumentNullException(nameof(telemetry));
 
     /// <summary>Takes up <paramref name="cosmetics"/>, the hero cosmetics the player now owns and wears.</summary>
     public void Redress(HeroCosmeticsSnapshot cosmetics) => Cosmetics = cosmetics;

@@ -40,7 +40,7 @@ internal sealed class ForgeConstructs(
         }
 
         effects.BuffStats(existing.Id, new StatModifier { Attack = attackBonus, MaxHp = hpBonus });
-        effects.GrantShield(commanderId, existing.Id, shield);
+        effects.GrantAmbientShield(commanderId, existing.Id, shield);
         existing.RecordForge();
         if (existing.ForgeCount % ForgeConstructTuning.TempersPerPromotion == 0)
         {
@@ -65,6 +65,6 @@ internal sealed class ForgeConstructs(
 
         Unit built = spawner.TrySpawn(UnitArrival.Fresh(definition, Faction.Player, hex.Value))
             ?? throw new InvalidOperationException($"Construct '{constructDefId}' was refused the open hex {hex.Value}.");
-        effects.GrantShield(commanderId, built.Id, shield);
+        effects.GrantAmbientShield(commanderId, built.Id, shield);
     }
 }

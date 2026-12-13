@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle.Scaling;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Battle.Spawning;
+using AstralBreach.Domain.Battle.Telemetry;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
@@ -64,6 +65,9 @@ public sealed class BattleAggregate : IBattleCombatContext
     public DoctrineDefinition? Doctrine => _setup.Doctrine;
     public UnitId PlayerCommanderId => _a.PlayerCommanderId;
     public IReadOnlyThreatTable Threat => _a.Threat;
+
+    /// <summary>Computes the immutable causal combat telemetry summary for this battle up to the current tick.</summary>
+    public BattleTelemetrySummary BuildTelemetrySummary() => _a.Telemetry.BuildSummary();
 
     internal void LockTarget(UnitId actorId, UnitId targetId) => _a.Threat.LockTarget(actorId, targetId);
 

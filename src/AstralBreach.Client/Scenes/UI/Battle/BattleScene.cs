@@ -4,6 +4,7 @@ using AstralBreach.Client.Scenes.UI.Battle.Callouts;
 using AstralBreach.Client.Scenes.UI.Battle.Commands;
 using AstralBreach.Client.Scenes.UI.Battle.Hud;
 using AstralBreach.Client.Scenes.UI.Battle.Reward;
+using AstralBreach.Client.Scenes.UI.Battle.Telemetry;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle;
@@ -37,6 +38,7 @@ internal sealed class BattleScene
 
         Barks = new CommanderBarkOverlay(art);
         screen.AddChild(Barks);
+        Recount = new BattleRecountDrawer(screen);
         Callout = new MomentCallout(screen);
         Reward = new RewardModal(screen);
     }
@@ -54,6 +56,8 @@ internal sealed class BattleScene
     public CommandDock Commands { get; }
 
     public CommanderBarkOverlay Barks { get; }
+
+    public BattleRecountDrawer Recount { get; }
 
     public MomentCallout Callout { get; }
 

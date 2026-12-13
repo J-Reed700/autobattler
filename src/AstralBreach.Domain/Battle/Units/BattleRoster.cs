@@ -56,6 +56,10 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
         return list;
     }
 
+    /// <summary>The living units of <paramref name="faction"/> paired with the hex each currently stands on.</summary>
+    public IReadOnlyList<PositionedUnit> PositionedAlive(Faction faction) =>
+        [.. GetAlive(faction).Where(unit => PositionOf(unit.Id).HasValue).Select(unit => new PositionedUnit(unit, PositionOf(unit.Id)!.Value))];
+
     /// <summary>The enemy's leader: its first living boss or commander; null when none lives.</summary>
     public Unit? EnemyLeader() => GetAlive(Faction.Enemy).FirstOrDefault(unit => unit.IsLeader);
 

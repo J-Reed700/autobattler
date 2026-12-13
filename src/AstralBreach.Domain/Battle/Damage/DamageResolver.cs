@@ -36,10 +36,13 @@ internal sealed class DamageResolver(
         Unit? source = sourceId.HasValue ? roster.Get(sourceId.Value) : null;
         int amount = bonuses.WithFlux(source, rawAmount, damageType, origin);
         int? critical = bonuses.Critical(source, amount, origin);
+        int critBonus = critical.HasValue ? critical.Value - amount : 0;
         HexCoord targetHex = roster.PositionOfPlaced(target);
-        DamageResult result = target.ApplyDamage(critical ?? amount, damageType) with { WasCritical = critical.HasValue };
+        (DamageResult rawResult, DamageBreakdown breakdown) = target.ApplyDamageDetailed(critical ?? amount, damageType);
+        DamageResult result = rawResult with { WasCritical = critical.HasValue };
         if (result.FinalAmount > 0)
         {
+            sinks.Telemetry.RecordDamage(source, target, result, breakdown, origin, critBonus);
             var landed = new LandedDamage(
                 result.FinalAmount, result.ShieldAbsorbed, result.HpDamage, damageType, origin, result.WasCritical, result.BrokeShield);
             bus.Publish(new DamageDealtEvent(timeline.CurrentTick, sourceId, targetId, targetHex, landed));
