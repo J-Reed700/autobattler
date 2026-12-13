@@ -109,7 +109,7 @@ internal sealed class CommandDock
 
         var hint = new Label
         {
-            Text = "SPACE: CLASH  ·  RMB/ESC: CANCEL",
+            Text = "SPACE: CLASH / PAUSE  ·  1-4: SPEED",
             HorizontalAlignment = HorizontalAlignment.Center
         };
         AstralUiKit.StyleMonoLabel(hint, 9, AstralPalette.TextDim, bold: false);

@@ -81,6 +81,9 @@ internal sealed class TopBar
     /// <summary>Shows how far <paramref name="run"/> has come: its act and its breach depth.</summary>
     public void ShowRun(RunSnapshot run) => Telemetry.ShowRun(RunReadings.For(run));
 
+    /// <summary>Shows the tactical-freeze button and single-tick step sibling as <paramref name="pause"/> reads them.</summary>
+    public void ShowPause(PauseReading pause) => Utilities.ShowPause(pause);
+
     /// <summary>Tints the bar toward the commander's faction, <paramref name="factionTag"/>.</summary>
     public void ApplyTheme(string factionTag)
     {

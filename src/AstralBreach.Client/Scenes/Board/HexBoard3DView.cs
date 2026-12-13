@@ -159,9 +159,22 @@ public sealed partial class HexBoard3DView : Control
     /// <summary>Clears any bound battle, standees, effects, and selection from the board.</summary>
     public void Clear()
     {
+        _state.SetSimulationPaused(false);
         _state.Battle.Clear();
         _state.Interaction.Select(null, false, null, null);
         _live?.Clear();
+    }
+
+    /// <summary>Freezes or resumes board combat animations and VFX while keeping hover inspection live.</summary>
+    public void SetSimulationPaused(bool paused)
+    {
+        if (_state.SimulationPaused == paused)
+        {
+            return;
+        }
+
+        _state.SetSimulationPaused(paused);
+        _live?.RefreshAll();
     }
 
     public override void _Process(double delta)

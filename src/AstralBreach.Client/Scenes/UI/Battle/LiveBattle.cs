@@ -61,10 +61,11 @@ internal sealed class LiveBattle
             new RunLook(_state, _scene.Board, _scene.TopBar, _scene.Barks, _scene.Inspector, _scene.Commands.Hand));
         _opening = new BattleOpening(_state, combatLog, _scene.Board, _scene.Barks, _scene.Callout, toast, _refresh);
         _frame = new BattleFrame(_state, _scene.Callout, new BattleEnding(_state, _scene.Barks, _reward, signals.RunEndedRequested), _refresh);
-        _hotkeys = new BattleHotkeys(_scene.Reward, _refresh, _clash, commander);
+        var utilities = new UtilityControls(_state, _scene.TopBar.Utilities, _clash, signals, Bind);
+        _hotkeys = new BattleHotkeys(_scene.Reward, _refresh, _clash, commander, utilities.SelectSpeedTier);
 
         Connect(units, commander);
-        new UtilityControls(_state, _scene.TopBar.Utilities, signals, Bind).Connect();
+        utilities.Connect();
     }
 
     /// <summary>Whether the reward modal is showing.</summary>
@@ -117,6 +118,12 @@ internal sealed class LiveBattle
 
     /// <summary>Starts a clash, as START CLASH does.</summary>
     public void StartClash() => _clash.StartClash();
+
+    /// <summary>Toggles mid-clash Tactical Freeze, as PAUSE or Space does during a clash.</summary>
+    public void TogglePause() => _clash.TogglePause();
+
+    /// <summary>Steps one deterministic combat tick while frozen mid-clash.</summary>
+    public void StepOneTick() => _clash.StepOneTick();
 
     /// <summary>Finishes the reward, as the reward modal's last button does.</summary>
     public void FinishReward() => _reward.Finish();

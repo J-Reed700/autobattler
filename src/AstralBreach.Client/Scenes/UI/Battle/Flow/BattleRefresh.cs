@@ -5,6 +5,7 @@ using AstralBreach.Client.Scenes.UI.Battle.Commands;
 using AstralBreach.Client.Scenes.UI.Battle.Hud;
 using AstralBreach.Client.Scenes.UI.Battle.Targeting;
 using AstralBreach.Domain.Events;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Flow;
 
@@ -61,6 +62,14 @@ internal sealed class BattleRefresh
         }
 
         BattleSnapshot battle = session.GetSnapshot();
+        if (battle.Flow.Phase != BattlePhase.ClashPulse && _state.Pace.IsPaused)
+        {
+            _state.Pace.Resume();
+        }
+
+        bool simulationPaused = _state.Pace.IsPaused && battle.Flow.Phase == BattlePhase.ClashPulse;
+        _board.SetSimulationPaused(simulationPaused);
+
         RunSnapshot run = _state.Binding.Run.GetSnapshot();
         IReadOnlyList<IDomainEvent> events = session.DrainVisualEvents();
         bind(session, battle);
@@ -72,6 +81,7 @@ internal sealed class BattleRefresh
         _state.Selection.Reconcile(battle);
         _aim.Show(battle.Deck.Hand);
         _topBar.Show(battle, run);
+        _topBar.ShowPause(UtilityReadings.Pause(battle.Flow.Phase, simulationPaused));
         _synergies.Show(battle.Battlefield);
         _commands.Show(battle, _state.Selection.CommanderStepMode);
     }

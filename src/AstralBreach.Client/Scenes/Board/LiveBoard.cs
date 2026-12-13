@@ -141,13 +141,16 @@ internal sealed class LiveBoard
     /// </summary>
     public void Frame(float dt)
     {
-        _clock.Advance(dt);
-        _state.CameraMotion.Decay(dt);
-        _scene.Camera.Show(_state.CameraMotion.PoseAt(_clock.Elapsed));
-        _state.Lighting.EaseTowardTarget(dt);
-        _scene.Backdrop.Lights.Show(_state.Lighting);
-        _scene.Backdrop.Monoliths.Bob(_clock.Elapsed);
-        _vfx.Advance(dt);
+        if (!_state.SimulationPaused)
+        {
+            _clock.Advance(dt);
+            _state.CameraMotion.Decay(dt);
+            _scene.Camera.Show(_state.CameraMotion.PoseAt(_clock.Elapsed));
+            _state.Lighting.EaseTowardTarget(dt);
+            _scene.Backdrop.Lights.Show(_state.Lighting);
+            _scene.Backdrop.Monoliths.Bob(_clock.Elapsed);
+            _vfx.Advance(dt);
+        }
 
         if (_state.Battle.Snapshot is not null)
         {
@@ -175,6 +178,7 @@ internal sealed class LiveBoard
             new UnitTelemetryLayer(_roster),
             new HoveredCueLayer(_state.Interaction, _state.Battle),
             new FloatingTextLayer(_vfx.Texts),
-            new TargetingArcLayer(board, _state.Interaction, _state.Battle)
+            new TargetingArcLayer(board, _state.Interaction, _state.Battle),
+            new TacticalFreezeLayer(board, _state)
         ]);
 }
