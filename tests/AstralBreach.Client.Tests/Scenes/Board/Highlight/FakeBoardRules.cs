@@ -26,6 +26,8 @@ internal sealed class FakeBoardRules : IBoardRules
     public CardTargetSnapshot JudgeCardTarget(CardTargeting card, HexCoord hex) =>
         CardTargets.TryGetValue((card, hex), out CardTargetSnapshot? target) ? target : Refused;
 
+    public CardPlayPreviewSnapshot? PreviewCardPlay(CardInstanceId cardId, HexCoord hex) => null;
+
     /// <summary>Lets <paramref name="card"/> be played at <paramref name="hex"/>, promoting the ally there if <paramref name="promotes"/>.</summary>
     public void Allow(CardSnapshot card, HexCoord hex, bool promotes = false) =>
         CardTargets[(card.Profile.Targeting, hex)] = CardTargetSnapshot.Allowed(promotes);

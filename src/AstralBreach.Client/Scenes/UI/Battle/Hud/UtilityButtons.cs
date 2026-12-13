@@ -3,13 +3,15 @@ using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 
-/// <summary>The top bar's uniform ghost utility buttons: playback speed, battle mode, deck, sound and menu.</summary>
+/// <summary>The top bar's uniform ghost utility buttons: playback speed, tactical freeze, single-tick step, battle mode, deck, sound and menu.</summary>
 internal sealed class UtilityButtons
 {
     private const float Height = 32f;
     private const int FontSize = 11;
 
     private readonly Button _speed;
+    private readonly Button _pause;
+    private readonly Button _step;
     private readonly Button _mode;
     private readonly Button _deck;
     private readonly Button _mute;
@@ -27,6 +29,13 @@ internal sealed class UtilityButtons
         topRow.AddChild(row);
 
         _speed = Add(row, "1x");
+        _speed.TooltipText = "Cycle battle speed (1x / 2x / 3x / 4x) [1-4]";
+        _pause = Add(row, "||");
+        _pause.TooltipText = "Tactical Freeze: pause clash to inspect units [Space / P]";
+        _pause.Disabled = true;
+        _step = Add(row, "+1");
+        _step.TooltipText = "Step 1 combat tick forward while paused [.]";
+        _step.Visible = false;
         _mode = Add(row, string.Empty);
         _deck = Add(row, string.Empty);
         _mute = AstralUiKit.CreateGhostButton(UtilityReadings.Sound(muted: false).Text, minHeight: Height, fontSize: FontSize);
@@ -37,6 +46,10 @@ internal sealed class UtilityButtons
 
     public event Action SpeedPressed { add => _speed.Pressed += value; remove => _speed.Pressed -= value; }
 
+    public event Action PausePressed { add => _pause.Pressed += value; remove => _pause.Pressed -= value; }
+
+    public event Action StepPressed { add => _step.Pressed += value; remove => _step.Pressed -= value; }
+
     public event Action ModePressed { add => _mode.Pressed += value; remove => _mode.Pressed -= value; }
 
     public event Action DeckPressed { add => _deck.Pressed += value; remove => _deck.Pressed -= value; }
@@ -46,6 +59,16 @@ internal sealed class UtilityButtons
     public event Action MenuPressed { add => _menu.Pressed += value; remove => _menu.Pressed -= value; }
 
     public void ShowSpeed(string speed) => _speed.Text = speed;
+
+    /// <summary>Shows the tactical-freeze button and its single-tick step sibling as <paramref name="pause"/> reads them.</summary>
+    public void ShowPause(PauseReading pause)
+    {
+        _pause.Disabled = pause.Disabled;
+        _pause.Text = pause.Text;
+        _pause.AddThemeColorOverride("font_color", BattleScreenPalette.Of(pause.Tone));
+        _step.Visible = pause.StepVisible;
+        _step.Disabled = !pause.StepVisible;
+    }
 
     public void ShowMode(string mode) => _mode.Text = mode;
 

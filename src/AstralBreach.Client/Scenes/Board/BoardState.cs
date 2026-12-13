@@ -30,6 +30,12 @@ internal sealed class BoardState
 
     public CameraMotion CameraMotion { get; } = new();
 
+    /// <summary>Whether the battle screen has frozen combat simulation so the player can inspect units mid-clash.</summary>
+    public bool SimulationPaused { get; private set; }
+
+    /// <summary>Marks whether the running clash is frozen.</summary>
+    public void SetSimulationPaused(bool paused) => SimulationPaused = paused;
+
     /// <summary>Updates the board's coordinate space and camera framing for <paramref name="board"/>.</summary>
     public void SetBoard(BattleBoardSnapshot board)
     {

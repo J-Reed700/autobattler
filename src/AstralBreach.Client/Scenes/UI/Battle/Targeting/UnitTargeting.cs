@@ -103,6 +103,9 @@ internal sealed class UnitTargeting
         _refresh.Refresh();
     }
 
-    private void ShowInInspector(UnitSnapshot unit) =>
+    private void ShowInInspector(UnitSnapshot unit)
+    {
+        _state.InspectUnit(unit.Id);
         _inspector.ShowUnit(unit, _state.Binding.Catalog.GetUnit(unit.Profile.DefId));
+    }
 }

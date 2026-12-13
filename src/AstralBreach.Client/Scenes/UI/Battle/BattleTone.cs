@@ -19,5 +19,6 @@ internal enum BattleTone
     SolarAmber,
     UmbralViolet,
     TierApexGold,
-    KineticCrimson
+    KineticCrimson,
+    ShieldCyan
 }

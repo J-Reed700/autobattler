@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using AstralBreach.Client.Presentation;
 using Godot;
 
@@ -34,25 +35,30 @@ internal static class BattleScreenPalette
     private const float CalloutTextLift = 0.30f;
     private const float DraftTypeFade = 0.35f;
 
-    /// <summary>The <see cref="AstralPalette"/> color a view model asked for by <paramref name="tone"/>.</summary>
-    public static Color Of(BattleTone tone) => tone switch
+    private static readonly FrozenDictionary<BattleTone, Color> ToneColors = new Dictionary<BattleTone, Color>
     {
-        BattleTone.TextPrimary => AstralPalette.TextPrimary,
-        BattleTone.TextSecondary => AstralPalette.TextSecondary,
-        BattleTone.TextDim => AstralPalette.TextDim,
-        BattleTone.AccentBrass => AstralPalette.AccentBrass,
-        BattleTone.AccentBrassBright => AstralPalette.AccentBrassBright,
-        BattleTone.EnemyAccent => AstralPalette.EnemyAccent,
-        BattleTone.HpGreen => AstralPalette.HpGreen,
-        BattleTone.PlayerAccent => AstralPalette.PlayerAccent,
-        BattleTone.FluxViolet => AstralPalette.FluxViolet,
-        BattleTone.ForgeMoltenGold => AstralPalette.ForgeMoltenGold,
-        BattleTone.SolarAmber => AstralPalette.SolarAmber,
-        BattleTone.UmbralViolet => AstralPalette.UmbralViolet,
-        BattleTone.TierApexGold => AstralPalette.TierApexGold,
-        BattleTone.KineticCrimson => AstralPalette.KineticCrimson,
-        _ => throw new ArgumentOutOfRangeException(nameof(tone), tone, "The battle screen has no color for this tone.")
-    };
+        [BattleTone.TextPrimary] = AstralPalette.TextPrimary,
+        [BattleTone.TextSecondary] = AstralPalette.TextSecondary,
+        [BattleTone.TextDim] = AstralPalette.TextDim,
+        [BattleTone.AccentBrass] = AstralPalette.AccentBrass,
+        [BattleTone.AccentBrassBright] = AstralPalette.AccentBrassBright,
+        [BattleTone.EnemyAccent] = AstralPalette.EnemyAccent,
+        [BattleTone.HpGreen] = AstralPalette.HpGreen,
+        [BattleTone.PlayerAccent] = AstralPalette.PlayerAccent,
+        [BattleTone.FluxViolet] = AstralPalette.FluxViolet,
+        [BattleTone.ForgeMoltenGold] = AstralPalette.ForgeMoltenGold,
+        [BattleTone.SolarAmber] = AstralPalette.SolarAmber,
+        [BattleTone.UmbralViolet] = AstralPalette.UmbralViolet,
+        [BattleTone.TierApexGold] = AstralPalette.TierApexGold,
+        [BattleTone.KineticCrimson] = AstralPalette.KineticCrimson,
+        [BattleTone.ShieldCyan] = AstralPalette.ShieldCyan
+    }.ToFrozenDictionary();
+
+    /// <summary>The <see cref="AstralPalette"/> color a view model asked for by <paramref name="tone"/>.</summary>
+    public static Color Of(BattleTone tone) =>
+        ToneColors.TryGetValue(tone, out Color color)
+            ? color
+            : throw new ArgumentOutOfRangeException(nameof(tone), tone, "The battle screen has no color for this tone.");
 
     /// <summary>The top bar's background, faintly tinted toward the commander's faction.</summary>
     public static Color TopBarTinted(Color faction) => new(

@@ -159,9 +159,36 @@ public sealed partial class HexBoard3DView : Control
     /// <summary>Clears any bound battle, standees, effects, and selection from the board.</summary>
     public void Clear()
     {
+        _state.SetSimulationPaused(false);
         _state.Battle.Clear();
         _state.Interaction.Select(null, false, null, null);
         _live?.Clear();
+    }
+
+    /// <summary>Freezes or resumes board combat animations and VFX while keeping hover inspection live.</summary>
+    public void SetSimulationPaused(bool paused)
+    {
+        if (_state.SimulationPaused == paused)
+        {
+            return;
+        }
+
+        _state.SetSimulationPaused(paused);
+        _live?.RefreshAll();
+    }
+
+    /// <summary>Updates hex highlights and predictive sightlines while dragging a hand card at <paramref name="globalPosition"/>.</summary>
+    public void UpdateCardDragPointer(Vector2 globalPosition) => _live?.UpdateDragPointer(globalPosition - GlobalPosition);
+
+    /// <summary>Returns the board hex beneath <paramref name="globalPosition"/> if inside the board, or null otherwise.</summary>
+    public HexCoord? TryPickHexAtGlobalPosition(Vector2 globalPosition)
+    {
+        if (_live is null || !GetGlobalRect().HasPoint(globalPosition))
+        {
+            return null;
+        }
+
+        return _live.PickHexAt(globalPosition - GlobalPosition);
     }
 
     public override void _Process(double delta)

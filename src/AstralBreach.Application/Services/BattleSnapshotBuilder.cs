@@ -1,7 +1,8 @@
+using System.Collections.Frozen;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Battle.Damage;
 using AstralBreach.Domain.Battle.Modes;
+using AstralBreach.Domain.Battle.Queries;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Traits;
@@ -19,9 +20,6 @@ namespace AstralBreach.Application.Services;
 /// </summary>
 internal sealed class BattleSnapshotBuilder
 {
-    // An enemy this close to a full mana bar is flagged as about to cast its ability.
-    private const double AbilityImminentManaFraction = 0.70;
-
     private readonly BattleAggregate _battle;
     private readonly ITargetingPolicy _targeting;
     private readonly IReadOnlyDictionary<UnitDefId, UnitDefinition> _unitCatalog;
@@ -44,8 +42,10 @@ internal sealed class BattleSnapshotBuilder
     }
 
     /// <summary>The battle as it stands, fought in <paramref name="mode"/>.</summary>
-    public BattleSnapshot Build(IBattleModeController mode) =>
-        new(
+    public BattleSnapshot Build(IBattleModeController mode)
+    {
+        IReadOnlyDictionary<UnitId, UnitCombatReadout> readouts = BattleUnitReadouts.Compute(_battle, _targeting);
+        return new(
             Flow: new BattleFlowSnapshot(
                 Mode: mode.ModeKind,
                 Phase: _battle.Phase,
@@ -71,21 +71,23 @@ internal sealed class BattleSnapshotBuilder
                 MaxHp: _battle.PlayerCommander.Stats.MaxHp,
                 StepAvailable: _battle.CommanderStepAvailable),
             Deck: BuildDeck(),
-            Battlefield: BuildBattlefield(),
+            Battlefield: BuildBattlefield(readouts),
             Forecast: new EnemyForecastSnapshot(
-                EnemyIntents: BuildEnemyIntents(),
+                EnemyIntents: BuildEnemyIntents(readouts),
                 UpcomingBreaches: BuildUpcomingBreaches(),
                 TotalWaves: _battle.TotalWaves,
                 CurrentWave: _battle.CurrentWave,
                 NextWavePulse: _battle.NextWavePulse,
                 NextWaveCount: _battle.NextWaveCount),
             Encounter: BuildEncounter());
+    }
 
-    private BattlefieldSnapshot BuildBattlefield() =>
+    private BattlefieldSnapshot BuildBattlefield(IReadOnlyDictionary<UnitId, UnitCombatReadout> readouts) =>
         new(
             Units: _battle.GetAliveUnits().OrderBy(u => u.Id).Select(BuildUnit).ToList(),
             ActiveTraits: BuildActiveTraits(Faction.Player),
-            EnemyActiveTraits: BuildActiveTraits(Faction.Enemy));
+            EnemyActiveTraits: BuildActiveTraits(Faction.Enemy),
+            CombatReadouts: readouts.ToFrozenDictionary(static pair => pair.Key, static pair => MapReadout(pair.Value)));
 
     private EncounterSnapshot BuildEncounter() =>
         new(
@@ -188,35 +190,45 @@ internal sealed class BattleSnapshotBuilder
                 IsInForce: _battle.DoctrineBearerId is UnitId bearer && _battle.GetUnit(bearer) is { IsAlive: true })
             : null;
 
-    private List<EnemyIntentSnapshot> BuildEnemyIntents()
-    {
-        List<PositionedUnit> playerTargets =
-            _battle.GetAliveUnits(Faction.Player).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
-        List<PositionedUnit> enemyUnits =
-            _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
+    private List<EnemyIntentSnapshot> BuildEnemyIntents(IReadOnlyDictionary<UnitId, UnitCombatReadout> readouts) =>
+        _battle.GetAliveUnits(Faction.Enemy)
+            .OrderBy(u => u.Id)
+            .Select(enemy =>
+            {
+                UnitCombatReadout readout = readouts[enemy.Id];
+                bool willCastSoon = readout.Target?.WillCastAbilitySoon ?? BattleUnitReadouts.IsAbilityImminent(enemy);
+                return new EnemyIntentSnapshot(
+                    EnemyUnitId: enemy.Id,
+                    EnemyPosition: PositionOf(enemy),
+                    TargetUnitId: readout.Target?.TargetUnitId,
+                    TargetPosition: readout.Target?.TargetPosition,
+                    PredictedDamage: readout.EffectiveAttackDamage,
+                    WillCastAbilitySoon: willCastSoon,
+                    Reason: readout.Target?.Reason);
+            })
+            .ToList();
 
-        TraitSynergies enemySynergies = _battle.SynergiesOf(Faction.Enemy);
-        var intents = new List<EnemyIntentSnapshot>();
-        foreach (PositionedUnit enemyEntry in enemyUnits)
-        {
-            Unit enemy = enemyEntry.Unit;
-            HexCoord enemyPos = enemyEntry.Pos;
-            List<PositionedUnit> enemyAllies = enemyUnits.Where(a => a.Unit.Id != enemy.Id).ToList();
-            TargetSelection? selection = playerTargets.Count > 0
-                ? _targeting.SelectTarget(new TargetingContext(enemyEntry, playerTargets, enemyAllies, _battle.Threat))
-                : null;
-            bool willCastAbilitySoon = enemy.Stats.Mana.Max > 0 && enemy.Mana >= enemy.Stats.Mana.Max * AbilityImminentManaFraction;
-
-            intents.Add(new EnemyIntentSnapshot(
-                EnemyUnitId: enemy.Id,
-                EnemyPosition: enemyPos,
-                TargetUnitId: selection?.Target.Unit.Id,
-                TargetPosition: selection?.Target.Pos,
-                PredictedDamage: BasicAttackDamage.For(enemy, enemySynergies),
-                WillCastAbilitySoon: willCastAbilitySoon,
-                Reason: selection?.Reason));
-        }
-
-        return intents;
-    }
+    private static UnitCombatSnapshot MapReadout(UnitCombatReadout readout) =>
+        new(
+            Cooldowns: new UnitCooldownsSnapshot(
+                readout.Cooldowns.AttackTicksRemaining,
+                readout.Cooldowns.AttackIntervalTicks,
+                readout.Cooldowns.MoveTicksRemaining,
+                readout.Cooldowns.DashTicksRemaining,
+                readout.Cooldowns.BlinkRecoveryTicksRemaining,
+                readout.Cooldowns.FreezeTicksRemaining),
+            Target: readout.Target is { } target
+                ? new UnitTargetSnapshot(
+                    target.TargetUnitId,
+                    target.TargetPosition,
+                    target.Reason,
+                    target.IsLocked,
+                    target.IsInRange,
+                    target.WillCastAbilitySoon)
+                : null,
+            EffectiveHaste: readout.EffectiveHaste,
+            EffectiveAttackDamage: readout.EffectiveAttackDamage,
+            CanCastAbility: readout.CanCastAbility,
+            IsTaunted: readout.IsTaunted,
+            CommanderThreat: readout.CommanderThreat);
 }

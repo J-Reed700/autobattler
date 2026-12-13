@@ -17,7 +17,7 @@ internal static class TestBattle
         new PlayerResourcesSnapshot(Energy: 0.0, WholeEnergy: 0, MaxEnergy: 0, BankedEnergy: 0, PreserveUnspentEnergy: false, Stars: 0, Conduit: 0),
         new CommanderStatusSnapshot(CommanderIdOf(units), CurrentHp: 80, MaxHp: 80, StepAvailable: true),
         new DeckSnapshot([], 0, 0, 0, 0, 0),
-        new BattlefieldSnapshot(units, [], []),
+        new BattlefieldSnapshot(units, [], [], new Dictionary<UnitId, UnitCombatSnapshot>()),
         new EnemyForecastSnapshot([], [], TotalWaves: 1, CurrentWave: 1, NextWavePulse: null, NextWaveCount: 0),
         new EncounterSnapshot(
             "Test Encounter",

@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Flow;
 
 /// <summary>
 /// Moves the battle screen on by a frame: the moment callout plays on, a battle whose outcome is in is ended once, a
-/// hitstop holds the action, and a running clash advances by the ticks the frame plays.
+/// tactical freeze or hitstop holds the action, and a running clash advances by the ticks the frame plays.
 /// </summary>
 internal sealed class BattleFrame
 {
@@ -40,6 +40,7 @@ internal sealed class BattleFrame
         BattleSnapshot battle = session.GetSnapshot();
         if (battle.Flow.Outcome != BattleOutcome.InProgress)
         {
+            _state.Pace.Resume();
             if (!_state.CompletionHandled)
             {
                 _state.MarkCompletionHandled();
@@ -49,15 +50,32 @@ internal sealed class BattleFrame
             return;
         }
 
+        if (battle.Flow.Phase != BattlePhase.ClashPulse)
+        {
+            ReleaseStalePause();
+            return;
+        }
+
+        if (_state.Pace.IsPaused)
+        {
+            return;
+        }
+
         if (_state.Pace.IsHeld)
         {
             _state.Pace.SpendHitstop((float)delta);
             return;
         }
 
-        if (battle.Flow.Phase == BattlePhase.ClashPulse)
+        PlayClash(session, battle.Flow.Mode, delta);
+    }
+
+    private void ReleaseStalePause()
+    {
+        if (_state.Pace.IsPaused)
         {
-            PlayClash(session, battle.Flow.Mode, delta);
+            _state.Pace.Resume();
+            _refresh.Refresh();
         }
     }
 

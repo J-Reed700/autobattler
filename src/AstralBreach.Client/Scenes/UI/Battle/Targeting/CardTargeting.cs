@@ -66,6 +66,7 @@ internal sealed class CardTargeting
         _state.Selection.Hover(card);
         if (card is not null)
         {
+            _state.InspectUnit(null);
             _inspector.ShowCard(card);
         }
     }
@@ -79,6 +80,39 @@ internal sealed class CardTargeting
         }
     }
 
+    /// <summary>Ensures <paramref name="card"/> remains aimed when a press turns into a drag-to-hex gesture.</summary>
+    public void BeginDrag(CardSnapshot card)
+    {
+        if (_state.Session is not { } session || _state.Selection.IsSelected(card))
+        {
+            return;
+        }
+
+        BattleSnapshot battle = session.GetSnapshot();
+        if (CardClick.For(battle, card, _state.Selection) is { Kind: CardClickKind.Selected } selected)
+        {
+            Toggle(selected, battle.Deck.Hand);
+        }
+    }
+
+    /// <summary>Resolves a card drag released at <paramref name="droppedHex"/>, playing there or cancelling cleanly.</summary>
+    public void EndDrag(CardSnapshot card, HexCoord? droppedHex)
+    {
+        if (!_state.Selection.IsSelected(card))
+        {
+            return;
+        }
+
+        if (droppedHex is { } hex)
+        {
+            Play(card.Profile.TargetRule == CardTargetRule.None ? null : hex);
+        }
+        else
+        {
+            _refresh.ClearSelection();
+        }
+    }
+
     private void Toggle(CardClick click, IReadOnlyList<CardSnapshot> hand)
     {
         _state.Sfx?.PlayCardSelect();
@@ -86,6 +120,7 @@ internal sealed class CardTargeting
         _aim.Show(hand);
         if (click.Kind == CardClickKind.Selected)
         {
+            _state.InspectUnit(null);
             _inspector.ShowCard(click.Card);
             _toast(click.Toast);
         }

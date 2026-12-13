@@ -5,7 +5,6 @@ using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -283,8 +282,7 @@ public sealed class CombatTickService : ICombatTickService
 
         var dmg = battle.DealDamage(attacker.Id, target.Id, attackDamage, DamageType.Kinetic, DamageOrigin.Attack);
 
-        double haste = attacker.EffectiveHaste * synergies.HasteMultiplier;
-        double ticksPerAttack = BattleTempo.TicksPerSecond / Math.Max(UnitOffense.MinimumHaste, haste);
+        double ticksPerAttack = BasicAttackCadence.TicksPerAttack(attacker, synergies);
         attacker.StartAttackCooldown(ticksPerAttack);
 
         if (attacker.IsAlive && attacker.Stats.Mana.Max > 0)

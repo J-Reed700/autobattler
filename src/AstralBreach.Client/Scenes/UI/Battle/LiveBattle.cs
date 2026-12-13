@@ -42,7 +42,7 @@ internal sealed class LiveBattle
         var aim = new SelectionView(_state.Selection, _scene.Commands.Hand, _scene.Board);
         var juice = new JuicePlayer(toast, _scene.Board, _scene.Callout, _scene.Barks);
         var events = new EventPlayback(_state, _scene.Board, combatLog, juice);
-        _refresh = new BattleRefresh(_state, _scene.Board, events, aim, _scene.TopBar, _scene.Synergies, _scene.Commands);
+        _refresh = new BattleRefresh(_state, _scene, events, aim);
 
         _cards = new CardTargeting(_state, aim, _scene.Inspector, toast, _refresh);
         var units = new UnitTargeting(_state, aim, _scene.Inspector, toast, _refresh);
@@ -61,10 +61,11 @@ internal sealed class LiveBattle
             new RunLook(_state, _scene.Board, _scene.TopBar, _scene.Barks, _scene.Inspector, _scene.Commands.Hand));
         _opening = new BattleOpening(_state, combatLog, _scene.Board, _scene.Barks, _scene.Callout, toast, _refresh);
         _frame = new BattleFrame(_state, _scene.Callout, new BattleEnding(_state, _scene.Barks, _reward, signals.RunEndedRequested), _refresh);
-        _hotkeys = new BattleHotkeys(_scene.Reward, _refresh, _clash, commander);
+        var utilities = new UtilityControls(_state, _scene.TopBar.Utilities, _clash, signals, Bind);
+        _hotkeys = new BattleHotkeys(_scene.Reward, _refresh, _clash, commander, utilities.SelectSpeedTier);
 
         Connect(units, commander);
-        new UtilityControls(_state, _scene.TopBar.Utilities, signals, Bind).Connect();
+        utilities.Connect();
     }
 
     /// <summary>Whether the reward modal is showing.</summary>
@@ -118,6 +119,12 @@ internal sealed class LiveBattle
     /// <summary>Starts a clash, as START CLASH does.</summary>
     public void StartClash() => _clash.StartClash();
 
+    /// <summary>Toggles mid-clash Tactical Freeze, as PAUSE or Space does during a clash.</summary>
+    public void TogglePause() => _clash.TogglePause();
+
+    /// <summary>Steps one deterministic combat tick while frozen mid-clash.</summary>
+    public void StepOneTick() => _clash.StepOneTick();
+
     /// <summary>Finishes the reward, as the reward modal's last button does.</summary>
     public void FinishReward() => _reward.Finish();
 
@@ -132,6 +139,9 @@ internal sealed class LiveBattle
 
         _scene.Commands.Hand.CardClicked += _cards.Click;
         _scene.Commands.Hand.CardHovered += _cards.Hover;
+        _scene.Commands.Hand.CardDragStarted += _cards.BeginDrag;
+        _scene.Commands.Hand.CardDragMoved += board.UpdateCardDragPointer;
+        _scene.Commands.Hand.CardDragEnded += (card, globalPos) => _cards.EndDrag(card, board.TryPickHexAtGlobalPosition(globalPos));
         _scene.Commands.StepPressed += commander.Toggle;
         _scene.Commands.ClashPressed += _clash.StartClash;
     }

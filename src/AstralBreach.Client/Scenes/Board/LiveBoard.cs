@@ -11,6 +11,7 @@ using AstralBreach.Client.Scenes.Board.Standees;
 using AstralBreach.Client.Scenes.Board.Vfx;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board;
@@ -141,13 +142,16 @@ internal sealed class LiveBoard
     /// </summary>
     public void Frame(float dt)
     {
-        _clock.Advance(dt);
-        _state.CameraMotion.Decay(dt);
-        _scene.Camera.Show(_state.CameraMotion.PoseAt(_clock.Elapsed));
-        _state.Lighting.EaseTowardTarget(dt);
-        _scene.Backdrop.Lights.Show(_state.Lighting);
-        _scene.Backdrop.Monoliths.Bob(_clock.Elapsed);
-        _vfx.Advance(dt);
+        if (!_state.SimulationPaused)
+        {
+            _clock.Advance(dt);
+            _state.CameraMotion.Decay(dt);
+            _scene.Camera.Show(_state.CameraMotion.PoseAt(_clock.Elapsed));
+            _state.Lighting.EaseTowardTarget(dt);
+            _scene.Backdrop.Lights.Show(_state.Lighting);
+            _scene.Backdrop.Monoliths.Bob(_clock.Elapsed);
+            _vfx.Advance(dt);
+        }
 
         if (_state.Battle.Snapshot is not null)
         {
@@ -158,6 +162,12 @@ internal sealed class LiveBoard
     public void HandleInput(InputEvent @event) => _input.Handle(@event);
 
     public void PointerLeft() => _input.PointerLeft();
+
+    /// <summary>Updates the hovered hex and aiming overlay from a card drag whose pointer is at <paramref name="localPosition"/>.</summary>
+    public void UpdateDragPointer(Vector2 localPosition) => _input.UpdateDragPointer(localPosition);
+
+    /// <summary>Picks the board hex under <paramref name="localPosition"/>, or null if off-board.</summary>
+    public HexCoord? PickHexAt(Vector2 localPosition) => _input.PickHexAt(localPosition);
 
     private BoardCueStage StageFor(Action<float> requestHitstop) =>
         new(
@@ -172,9 +182,12 @@ internal sealed class LiveBoard
         new(_state.Battle, () => _state.Space, projection, _clock, [
             new BreachBadgeLayer(_roster),
             new EnemyIntentLayer(_units, _state.Interaction),
+            new DeploymentPreviewLayer(_state.Interaction, _state.Battle),
             new UnitTelemetryLayer(_roster),
             new HoveredCueLayer(_state.Interaction, _state.Battle),
             new FloatingTextLayer(_vfx.Texts),
-            new TargetingArcLayer(board, _state.Interaction, _state.Battle)
+            new TargetingArcLayer(board, _state.Interaction, _state.Battle),
+            new UnitHoverCardLayer(board, _state.Interaction),
+            new TacticalFreezeLayer(board, _state)
         ]);
 }
