@@ -33,6 +33,9 @@ public partial class CardHandView : Control
 
     public event Action<CardSnapshot>? CardClicked;
     public event Action<CardSnapshot?>? CardHovered;
+    public event Action<CardSnapshot>? CardDragStarted;
+    public event Action<Vector2>? CardDragMoved;
+    public event Action<CardSnapshot, Vector2>? CardDragEnded;
 
     public override void _Ready()
     {
@@ -95,6 +98,9 @@ public partial class CardHandView : Control
         widget.SetCommanderCosmetics(_commanderFrame, _activeSet);
         widget.CardSelected += OnCardWidgetSelected;
         widget.CardHoverChanged += OnCardWidgetHoverChanged;
+        widget.CardDragStarted += OnCardWidgetDragStarted;
+        widget.CardDragMoved += OnCardWidgetDragMoved;
+        widget.CardDragEnded += OnCardWidgetDragEnded;
         AddChild(widget);
         _slotsById[cardId] = new HandFanSlot(cardId, widget, _layout.SpawnPoint(Size));
     }
@@ -108,6 +114,9 @@ public partial class CardHandView : Control
             CardWidget stale = _slotsById[removedId].Widget;
             stale.CardSelected -= OnCardWidgetSelected;
             stale.CardHoverChanged -= OnCardWidgetHoverChanged;
+            stale.CardDragStarted -= OnCardWidgetDragStarted;
+            stale.CardDragMoved -= OnCardWidgetDragMoved;
+            stale.CardDragEnded -= OnCardWidgetDragEnded;
             _slotsById.Remove(removedId);
             stale.QueueFree();
 
@@ -157,6 +166,12 @@ public partial class CardHandView : Control
     {
         CardClicked?.Invoke(card);
     }
+
+    private void OnCardWidgetDragStarted(CardSnapshot card) => CardDragStarted?.Invoke(card);
+
+    private void OnCardWidgetDragMoved(Vector2 globalPosition) => CardDragMoved?.Invoke(globalPosition);
+
+    private void OnCardWidgetDragEnded(CardSnapshot card, Vector2 globalPosition) => CardDragEnded?.Invoke(card, globalPosition);
 
     private void OnCardWidgetHoverChanged(CardSnapshot card, bool isHovered)
     {

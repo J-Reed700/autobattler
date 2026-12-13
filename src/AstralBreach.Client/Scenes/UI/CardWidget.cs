@@ -22,6 +22,7 @@ public partial class CardWidget : PanelContainer
 
     public const float CardWidth = 160.0f;
     public const float CardHeight = 226.0f;
+    private const float DragStartDistance = 8.0f;
 
     private CardFaceParts? _parts;
 
@@ -29,6 +30,9 @@ public partial class CardWidget : PanelContainer
     private HeroicCardCosmetic _heroicCosmetic = HeroicCardCosmetic.None;
     private bool _isSelected;
     private bool _isHovered;
+    private bool _isPressed;
+    private bool _isDragging;
+    private Vector2 _pressOrigin;
 
     public CardSnapshot? Card => _card;
 
@@ -64,6 +68,9 @@ public partial class CardWidget : PanelContainer
 
     public event Action<CardSnapshot>? CardSelected;
     public event Action<CardSnapshot, bool>? CardHoverChanged;
+    public event Action<CardSnapshot>? CardDragStarted;
+    public event Action<Vector2>? CardDragMoved;
+    public event Action<CardSnapshot, Vector2>? CardDragEnded;
 
     public override void _Ready()
     {
@@ -106,12 +113,55 @@ public partial class CardWidget : PanelContainer
 
     public override void _GuiInput(InputEvent @event)
     {
-        if (@event is InputEventMouseButton mb &&
-            mb.Pressed &&
-            mb.ButtonIndex == MouseButton.Left &&
-            _card is not null)
+        if (_card is null)
         {
-            CardSelected?.Invoke(_card);
+            return;
+        }
+
+        if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Left } mb)
+        {
+            HandleLeftMouse(mb, _card);
+        }
+        else if (@event is InputEventMouseMotion motion && _isPressed)
+        {
+            HandleDragMotion(motion, _card);
+        }
+    }
+
+    private void HandleLeftMouse(InputEventMouseButton mb, CardSnapshot card)
+    {
+        if (mb.Pressed)
+        {
+            _isPressed = true;
+            _isDragging = false;
+            _pressOrigin = mb.Position;
+            CardSelected?.Invoke(card);
+            AcceptEvent();
+        }
+        else if (_isPressed)
+        {
+            bool wasDragging = _isDragging;
+            _isPressed = false;
+            _isDragging = false;
+            if (wasDragging)
+            {
+                CardDragEnded?.Invoke(card, GetGlobalMousePosition());
+                AcceptEvent();
+            }
+        }
+    }
+
+    private void HandleDragMotion(InputEventMouseMotion motion, CardSnapshot card)
+    {
+        if (!_isDragging && motion.Position.DistanceTo(_pressOrigin) >= DragStartDistance)
+        {
+            _isDragging = true;
+            CardDragStarted?.Invoke(card);
+        }
+
+        if (_isDragging)
+        {
+            CardDragMoved?.Invoke(GetGlobalMousePosition());
             AcceptEvent();
         }
     }

@@ -13,4 +13,7 @@ internal interface IBoardRules
 
     /// <summary>Whether a card aimed as <paramref name="card"/> may be played at <paramref name="hex"/>, and how it lands there.</summary>
     CardTargetSnapshot JudgeCardTarget(CardTargeting card, HexCoord hex);
+
+    /// <summary>Pure read-only tactical forecast for playing <paramref name="cardId"/> at <paramref name="hex"/>.</summary>
+    CardPlayPreviewSnapshot? PreviewCardPlay(CardInstanceId cardId, HexCoord hex);
 }

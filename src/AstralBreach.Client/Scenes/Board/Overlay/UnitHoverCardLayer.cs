@@ -27,6 +27,7 @@ internal sealed class UnitHoverCardLayer : IOverlayLayer
 
     private readonly Control _board;
     private readonly BoardInteraction _interaction;
+    private (BattleSnapshot Snapshot, UnitId UnitId, UnitHoverCardModel Model)? _cached;
 
     public UnitHoverCardLayer(Control board, BoardInteraction interaction)
     {
@@ -41,10 +42,22 @@ internal sealed class UnitHoverCardLayer : IOverlayLayer
             return;
         }
 
-        UnitHoverCardModel model = UnitHoverCardMapper.Map(unit, frame.Snapshot.Battlefield);
+        UnitHoverCardModel model = ResolveModel(frame.Snapshot, unit);
         PaintAttackRange(frame, unit, model);
         PaintTargetSightline(frame, unit, model);
         PaintCard(frame, unit, model);
+    }
+
+    private UnitHoverCardModel ResolveModel(BattleSnapshot snapshot, UnitSnapshot unit)
+    {
+        if (_cached is { } hit && ReferenceEquals(hit.Snapshot, snapshot) && hit.UnitId == unit.Id)
+        {
+            return hit.Model;
+        }
+
+        UnitHoverCardModel model = UnitHoverCardMapper.Map(unit, snapshot.Battlefield);
+        _cached = (snapshot, unit.Id, model);
+        return model;
     }
 
     private UnitSnapshot? HoveredInspectableUnit(BattlefieldSnapshot battlefield)

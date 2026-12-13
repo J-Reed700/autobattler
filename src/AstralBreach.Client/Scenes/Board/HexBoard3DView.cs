@@ -177,6 +177,20 @@ public sealed partial class HexBoard3DView : Control
         _live?.RefreshAll();
     }
 
+    /// <summary>Updates hex highlights and predictive sightlines while dragging a hand card at <paramref name="globalPosition"/>.</summary>
+    public void UpdateCardDragPointer(Vector2 globalPosition) => _live?.UpdateDragPointer(globalPosition - GlobalPosition);
+
+    /// <summary>Returns the board hex beneath <paramref name="globalPosition"/> if inside the board, or null otherwise.</summary>
+    public HexCoord? TryPickHexAtGlobalPosition(Vector2 globalPosition)
+    {
+        if (_live is null || !GetGlobalRect().HasPoint(globalPosition))
+        {
+            return null;
+        }
+
+        return _live.PickHexAt(globalPosition - GlobalPosition);
+    }
+
     public override void _Process(double delta)
     {
         if (IsVisibleInTree())

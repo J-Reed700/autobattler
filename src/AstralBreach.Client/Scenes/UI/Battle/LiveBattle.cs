@@ -139,6 +139,9 @@ internal sealed class LiveBattle
 
         _scene.Commands.Hand.CardClicked += _cards.Click;
         _scene.Commands.Hand.CardHovered += _cards.Hover;
+        _scene.Commands.Hand.CardDragStarted += _cards.BeginDrag;
+        _scene.Commands.Hand.CardDragMoved += board.UpdateCardDragPointer;
+        _scene.Commands.Hand.CardDragEnded += (card, globalPos) => _cards.EndDrag(card, board.TryPickHexAtGlobalPosition(globalPos));
         _scene.Commands.StepPressed += commander.Toggle;
         _scene.Commands.ClashPressed += _clash.StartClash;
     }
