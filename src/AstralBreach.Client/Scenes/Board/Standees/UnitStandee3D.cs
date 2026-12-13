@@ -93,7 +93,7 @@ public sealed partial class UnitStandee3D : Node3D
             }
 
             _motion.Face(StandeeFacing.Of(snapshot.Faction));
-            Build().Face(_motion.Facing);
+            ShowFacing();
             _placed = true;
         }
 
@@ -139,15 +139,39 @@ public sealed partial class UnitStandee3D : Node3D
     /// <summary>Lifts or drops the standee visually when the player picks it up to reposition before a clash.</summary>
     public void SetPickedUp(bool pickedUp, Vector3? dragPreviewWorldPos) => _motion.Hold(pickedUp, dragPreviewWorldPos);
 
-    /// <summary>Triggers a directional 3-phase Anticipation -> Snap-Strike -> Follow-Through melee choreography.</summary>
-    public void TriggerMeleeAttack(Vector3 targetWorldPos, bool isCritical) =>
+    /// <summary>
+    /// Turns to face the target, then plays a directional 3-phase Anticipation -> Snap-Strike -> Follow-Through melee
+    /// choreography.
+    /// </summary>
+    public void TriggerMeleeAttack(Vector3 targetWorldPos, bool isCritical)
+    {
+        TurnToward(targetWorldPos);
         _motion.Strike(targetWorldPos, isCritical);
+    }
 
-    /// <summary>Triggers a crisp kickback, backward tilt, and horizontal squash-pop when firing a ranged attack.</summary>
-    public void TriggerRangedRecoil(Vector3 targetWorldPos) => _motion.Kick(targetWorldPos);
+    /// <summary>
+    /// Turns to face the target, then plays a crisp kickback, backward tilt, and horizontal squash-pop as it fires a
+    /// ranged attack.
+    /// </summary>
+    public void TriggerRangedRecoil(Vector3 targetWorldPos)
+    {
+        TurnToward(targetWorldPos);
+        _motion.Kick(targetWorldPos);
+    }
 
-    /// <summary>Triggers an energetic levitation hop and radiant scale swell for ability casts.</summary>
-    public void TriggerAbilityCast() => _motion.Cast();
+    /// <summary>
+    /// Turns to face the cast's target, when it has one at <paramref name="targetWorldPos"/>, then plays an energetic
+    /// levitation hop and radiant scale swell.
+    /// </summary>
+    public void TriggerAbilityCast(Vector3? targetWorldPos)
+    {
+        if (targetWorldPos is { } target)
+        {
+            TurnToward(target);
+        }
+
+        _motion.Cast();
+    }
 
     /// <summary>Triggers a crisp directional knockback recoil, impact tilt, and squash-pop away from the damage source.</summary>
     public void TriggerHitRecoil(Vector3 sourceWorldPos, float strength, bool isCritical) =>
@@ -177,6 +201,16 @@ public sealed partial class UnitStandee3D : Node3D
     // The standee's body, built the first time anything needs it: as the standee enters the tree, or when it is first
     // synced or dressed or flashed before that.
     private StandeeBody Build() => _body ??= new StandeeBody(_art, this);
+
+    // Turns the standee, and the portrait on its card, to face point.
+    private void TurnToward(Vector3 point)
+    {
+        _motion.TurnToward(point);
+        ShowFacing();
+    }
+
+    // Shows the way the standee's motion faces it on its card.
+    private void ShowFacing() => Build().Face(_motion.Facing);
 
     private void Show(UnitSnapshot unit) =>
         Build().Show(StandeeLook.Of(unit, _cosmetics.Frame, _cosmetics.SetResonance, _frameEcho), unit.Profile.DefId);

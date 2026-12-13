@@ -48,7 +48,7 @@ internal sealed class RecordingCueStage : IShaderVfxStage, IPrimitiveVfxStage, I
 
     public void RangedRecoil(RangedRecoilCue cue) => Played.Add(cue);
 
-    public void AbilityCast(UnitId unit) => Played.Add(new AbilityCastCue(unit));
+    public void AbilityCast(AbilityCastCue cue) => Played.Add(cue);
 
     public void HitFlash(HitFlashCue cue) => Played.Add(cue);
 

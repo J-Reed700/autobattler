@@ -6,6 +6,10 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Motion;
 /// <summary>Which way a standee faces along the board: right or left, as the player looks at it.</summary>
 internal readonly record struct StandeeFacing
 {
+    // How far to one side of a standee, in world units, a point must lie to turn it: a point nearer its line than that
+    // lies straight up or down the board, and leaves it facing as it was.
+    private const float TurnReach = 0.2f;
+
     private StandeeFacing(bool right)
     {
         FacesRight = right;
@@ -27,4 +31,15 @@ internal readonly record struct StandeeFacing
         Faction.Enemy => Left,
         _ => throw new ArgumentOutOfRangeException(nameof(faction), faction, "Only a player's or an enemy's unit has a standee."),
     };
+
+    /// <summary>The way a standee facing this way faces once it turns toward a point <paramref name="offset"/> from it.</summary>
+    public StandeeFacing Toward(Vector3 offset)
+    {
+        if (offset.X > TurnReach)
+        {
+            return Right;
+        }
+
+        return offset.X < -TurnReach ? Left : this;
+    }
 }

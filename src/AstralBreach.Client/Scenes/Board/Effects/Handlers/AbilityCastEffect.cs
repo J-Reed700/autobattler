@@ -8,8 +8,9 @@ using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 namespace AstralBreach.Client.Scenes.Board.Effects.Handlers;
 
 /// <summary>
-/// An ability cast: the caster rises in a mana ring and flash, then cleaves an adjacent target or fires at a distant
-/// one. Bosses cast in their own color and shake the camera; an equipped player commander casts in its cosmetic colors.
+/// An ability cast: the caster turns to its target and rises in a mana ring and flash, then cleaves an adjacent target
+/// or fires at a distant one. Bosses cast in their own color and shake the camera; an equipped player commander casts
+/// in its cosmetic colors.
 /// </summary>
 internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
 {
@@ -20,7 +21,8 @@ internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
             return;
         }
 
-        cues.Add(new AbilityCastCue(ev.CasterId));
+        UnitLocation? target = TargetOf(ev, batch);
+        cues.Add(new AbilityCastCue(ev.CasterId, target?.Position));
         WeaponVfxProfile profile = WeaponVfxProfiles.For(caster.Snapshot);
         CommanderVfxAccent? accent = batch.CommanderAccentFor(ev.CasterId);
         Color primary = caster.IsBoss
@@ -29,11 +31,15 @@ internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
         Color ringColor = accent?.Secondary ?? AstralPalette.ManaBlue;
         ShowWindUp(caster, profile, primary, ringColor, cues);
 
-        if (ev.PrimaryTargetId.HasValue && batch.Units.TryLocate(ev.PrimaryTargetId.Value, out UnitLocation target))
+        if (target is { } aim)
         {
-            ShowRelease(caster, target, profile, new CommanderVfxAccent(primary, accent?.Secondary ?? primary), accent.HasValue, cues);
+            ShowRelease(caster, aim, profile, new CommanderVfxAccent(primary, accent?.Secondary ?? primary), accent.HasValue, cues);
         }
     }
+
+    // Where the unit the cast is aimed at stands, or fell; none when the cast is aimed at no unit the board has shown.
+    private static UnitLocation? TargetOf(AbilityCastEvent ev, EffectBatch batch) =>
+        ev.PrimaryTargetId is { } id && batch.Units.TryLocate(id, out UnitLocation target) ? target : null;
 
     private static void ShowWindUp(
         BoardUnit caster,

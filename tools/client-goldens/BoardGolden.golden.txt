@@ -45543,10 +45543,10 @@ overlay draw calls of Board: 107
 -- checkpoint 503 at frame 1730: #840c53b1567a3cb2 over 254 blocks
 -- checkpoint 504 at frame 1731: #eb5548378623201c over 254 blocks
 -- checkpoint 505 at frame 1732: #83619fdb24383c3b over 249 blocks
--- checkpoint 506 at frame 1733: #9fdc301e37a3d7cc over 245 blocks
--- checkpoint 507 at frame 1734: #2efa7936f2d9f9d4 over 254 blocks
--- checkpoint 508 at frame 1735: #dcb5a9867dfb0f55 over 248 blocks
--- checkpoint 509 at frame 1736: #32b8be92a3d608e5 over 246 blocks
+-- checkpoint 506 at frame 1733: #fd49af9a9ccadf6e over 245 blocks
+-- checkpoint 507 at frame 1734: #ed7fc105dcdff7fb over 254 blocks
+-- checkpoint 508 at frame 1735: #0642c3a1ef41c7cf over 248 blocks
+-- checkpoint 509 at frame 1736: #ad221d4869b7218a over 246 blocks
 == checkpoint 510 at frame 1737: pulse 1 over after 50 steps, Command
 resource ShaderMaterial#fe59d04434b8aa7a
   shader = Shader#547a779e7d865657
@@ -45570,6 +45570,28 @@ resource ShaderMaterial#fe59d04434b8aa7a
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool false
+resource ShaderMaterial#fa5e611748f1273f
+  shader = Shader#547a779e7d865657
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#e979c0937aaa3e17
+  shader_parameter/rim_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/frame_style: Int = Int 0
+  shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/set_resonance: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
 resource ShaderMaterial#0581f26e07d630c4
   shader = Shader#547a779e7d865657
   render_priority = 0
@@ -46007,7 +46029,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.0319, 0.1700, -3.0953)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9310, -0.0493, 0.0148) y:(0.0604, 1.0471, -0.3154) z:(0.0000, 0.2884, 0.9575) o:(0.0000, 0.8357, 0.0000)]
-  material_override = ShaderMaterial#d2f4415ddcda3183
+  material_override = ShaderMaterial#fa5e611748f1273f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
@@ -46613,9 +46635,9 @@ overlay draw calls of Board: 240
   string FontFile "" (145.2406, 127.7833) "(-1 SHD)" Center width=240.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.8333)
   string FontFile "" (144.2406, 126.7833) "(-1 SHD)" Center width=240.0000 size=17 rgba(0.7650, 0.3100, 0.3550, 0.9259)
 event HexHovered((0,0))
--- checkpoint 511 at frame 1738: #a77e1bc1661ae876 over 239 blocks
+-- checkpoint 511 at frame 1738: #a1b5fe058e58f51d over 239 blocks
 event HexClicked((0,0))
--- checkpoint 512 at frame 1739: #16862f16c566ac4c over 236 blocks
+-- checkpoint 512 at frame 1739: #fbba5439fab7af1e over 236 blocks
 == checkpoint 513 at frame 1740: card_phase_step played on (0,0)
 resource ShaderMaterial#f0bd87a3109048cb
   shader = Shader#547a779e7d865657
@@ -47017,7 +47039,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.0065, 0.1700, -3.1476)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9108, -0.0642, 0.0159) y:(0.0812, 1.0859, -0.2694) z:(0.0000, 0.2407, 0.9706) o:(0.0000, 0.8419, 0.0000)]
-  material_override = ShaderMaterial#d2f4415ddcda3183
+  material_override = ShaderMaterial#fa5e611748f1273f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
@@ -47560,9 +47582,9 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[66]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[67]~
 event HexHovered((4,1))
--- checkpoint 514 at frame 1741: #a9b43853c747f153 over 223 blocks
+-- checkpoint 514 at frame 1741: #467bd849dbe83aa4 over 223 blocks
 event HexClicked((4,1))
--- checkpoint 515 at frame 1742: #f07ceb0392fe30d8 over 218 blocks
+-- checkpoint 515 at frame 1742: #67e17d4495ae7d66 over 218 blocks
 == checkpoint 516 at frame 1743: card_aegis_dome played on (4,1)
 resource ShaderMaterial#21bb285d927a971d
   shader = Shader#a4895c1e0a34cd5a
@@ -47862,7 +47884,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.2032, 0.1700, -2.7433)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(1.0017, 0.0028, -0.0014) y:(-0.0031, 0.8927, -0.4455) z:(0.0000, 0.4465, 0.8948) o:(0.0000, 0.7885, 0.0000)]
-  material_override = ShaderMaterial#d2f4415ddcda3183
+  material_override = ShaderMaterial#fa5e611748f1273f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
@@ -48316,9 +48338,9 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[52]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[53]~
 event HexHovered((0,0))
--- checkpoint 517 at frame 1744: #67b1578101574aa4 over 209 blocks
+-- checkpoint 517 at frame 1744: #52b22f86456e4d04 over 209 blocks
 event HexClicked((0,0))
--- checkpoint 518 at frame 1745: #89d92d5cca2ae827 over 204 blocks
+-- checkpoint 518 at frame 1745: #8394da2be91b7233 over 204 blocks
 == checkpoint 519 at frame 1746: card_overclocked_relay played on (0,0)
 resource ShaderMaterial#96dc811d8608f713
   shader = Shader#547a779e7d865657
@@ -48557,7 +48579,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.1974, 0.1700, -2.7553)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9978, 0.0008, -0.0004) y:(-0.0009, 0.9007, -0.4422) z:(0.0000, 0.4407, 0.8977) o:(0.0000, 0.7867, 0.0000)]
-  material_override = ShaderMaterial#d2f4415ddcda3183
+  material_override = ShaderMaterial#fa5e611748f1273f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
@@ -48939,9 +48961,9 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[35]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[36]~
 event HexHovered((4,0))
--- checkpoint 520 at frame 1747: #fa8f313b1fcb8584 over 195 blocks
+-- checkpoint 520 at frame 1747: #d8eb6f1b1b87b94c over 195 blocks
 event HexClicked((4,0))
--- checkpoint 521 at frame 1748: #66aa9ea2fd34a6a0 over 194 blocks
+-- checkpoint 521 at frame 1748: #7300f62aaab681c1 over 194 blocks
 == checkpoint 522 at frame 1749: card_hardlight_link played on (4,0)
 resource ShaderMaterial#05e4afcf203d4d5a
   shader = Shader#547a779e7d865657
@@ -49114,7 +49136,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.1951, 0.1700, -2.7600)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9955, 0.0000, 0.0000) y:(0.0000, 0.9049, -0.4413) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7849, 0.0000)]
-  material_override = ShaderMaterial#d2f4415ddcda3183
+  material_override = ShaderMaterial#fa5e611748f1273f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5 Node3D (UnitStandee3D) visible
@@ -49462,9 +49484,9 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[19]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[20]~
 event HexHovered((1,0))
--- checkpoint 523 at frame 1750: #520aa342629f5ef0 over 192 blocks
+-- checkpoint 523 at frame 1750: #dfabdc9fbed517f2 over 192 blocks
 event HexClicked((1,0))
--- checkpoint 524 at frame 1751: #6e6f46bce41de0a0 over 197 blocks
+-- checkpoint 524 at frame 1751: #ebad8e8832123db0 over 197 blocks
 == checkpoint 525 at frame 1752: card_bone_drone played on (1,0)
 resource StandardMaterial3D#ff893ffaee673848
   transparency = 1
@@ -49588,7 +49610,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9943, 0.0000, 0.0000) y:(0.0000, 0.9065, -0.4421) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7830, 0.0000)]
-  material_override = ShaderMaterial#d2f4415ddcda3183
+  material_override = ShaderMaterial#fa5e611748f1273f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
@@ -50259,7 +50281,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[3]Standee_4/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9939, 0.0000, 0.0000) y:(0.0000, 0.9070, -0.4424) z:(0.0000, 0.4384, 0.8988) o:(0.0000, 0.7823, 0.0000)]
-  material_override = ShaderMaterial#d2f4415ddcda3183
+  material_override = ShaderMaterial#fa5e611748f1273f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[4]Standee_5/[4]StandeeCard MeshInstance3D visible
@@ -50728,52 +50750,52 @@ overlay draw calls of Board: 192
   string FontFile "" (137.9539, 110.3565) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (98.5455, 18.4835) "+8 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (97.5455, 17.4835) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 527 at frame 1754: #df900af3dd2a6f75 over 242 blocks
--- checkpoint 528 at frame 1755: #d4dbd78a63a357c0 over 241 blocks
--- checkpoint 529 at frame 1756: #8ff404e2cd7b0f1b over 248 blocks
--- checkpoint 530 at frame 1757: #8a7f2e9c6bc5dc80 over 300 blocks
--- checkpoint 531 at frame 1758: #3b983f70f408cfd1 over 296 blocks
--- checkpoint 532 at frame 1759: #9e897998d1f0760c over 298 blocks
--- checkpoint 533 at frame 1760: #244e23cbf3977243 over 303 blocks
--- checkpoint 534 at frame 1761: #251eacc4844a0dc0 over 301 blocks
--- checkpoint 535 at frame 1762: #b9fff070416e6fb2 over 311 blocks
--- checkpoint 536 at frame 1763: #2a9ea6dbbef06f9a over 317 blocks
--- checkpoint 537 at frame 1764: #cfdbb8b034f3a123 over 315 blocks
--- checkpoint 538 at frame 1765: #02c63651cfacdafa over 323 blocks
--- checkpoint 539 at frame 1766: #731595ac72f2fd29 over 324 blocks
--- checkpoint 540 at frame 1767: #061ebce98327058a over 320 blocks
--- checkpoint 541 at frame 1768: #698a802542a2a0c2 over 323 blocks
--- checkpoint 542 at frame 1769: #30f623d937125794 over 318 blocks
--- checkpoint 543 at frame 1770: #7472f3d0bc70492e over 317 blocks
--- checkpoint 544 at frame 1771: #22db740a17090577 over 318 blocks
--- checkpoint 545 at frame 1772: #8b827f51accd3e32 over 296 blocks
--- checkpoint 546 at frame 1773: #d80b25234c02ed35 over 288 blocks
--- checkpoint 547 at frame 1774: #76ce5d8f0f5d0277 over 288 blocks
--- checkpoint 548 at frame 1775: #3658e5cf08b77d05 over 289 blocks
+-- checkpoint 527 at frame 1754: #8bf195421b4333e2 over 242 blocks
+-- checkpoint 528 at frame 1755: #1ad804dcb37203b9 over 241 blocks
+-- checkpoint 529 at frame 1756: #a95e0e11762aed54 over 248 blocks
+-- checkpoint 530 at frame 1757: #c9847f33523cb110 over 300 blocks
+-- checkpoint 531 at frame 1758: #2b37d66c51df1262 over 296 blocks
+-- checkpoint 532 at frame 1759: #eaacc3e2da32fa3e over 298 blocks
+-- checkpoint 533 at frame 1760: #362ce8db00560bb5 over 303 blocks
+-- checkpoint 534 at frame 1761: #690d746f23473978 over 301 blocks
+-- checkpoint 535 at frame 1762: #dd7c2bc4da6a38cf over 311 blocks
+-- checkpoint 536 at frame 1763: #7a3a72dc30f7a0f7 over 317 blocks
+-- checkpoint 537 at frame 1764: #dd3202ca1db73e1c over 315 blocks
+-- checkpoint 538 at frame 1765: #d4f6e20b6b174326 over 323 blocks
+-- checkpoint 539 at frame 1766: #6c101abaecbcac20 over 324 blocks
+-- checkpoint 540 at frame 1767: #329b0e379bb2cad7 over 320 blocks
+-- checkpoint 541 at frame 1768: #20ed80f9502ffe7c over 323 blocks
+-- checkpoint 542 at frame 1769: #c1f8494380bb73ad over 318 blocks
+-- checkpoint 543 at frame 1770: #8ad2ef43dba3b3ca over 317 blocks
+-- checkpoint 544 at frame 1771: #12a8b019b7da286f over 318 blocks
+-- checkpoint 545 at frame 1772: #15576b4b8b96a088 over 296 blocks
+-- checkpoint 546 at frame 1773: #d42a34c65158cfb2 over 288 blocks
+-- checkpoint 547 at frame 1774: #a8ff0db0e2eeb9be over 288 blocks
+-- checkpoint 548 at frame 1775: #f69fd9f01330386f over 289 blocks
 event HitstopRequested(0.0650)
--- checkpoint 549 at frame 1776: #5c728972ce3b74d1 over 298 blocks
--- checkpoint 550 at frame 1777: #d8cb331f54ef0122 over 299 blocks
--- checkpoint 551 at frame 1778: #88ae52265e757ade over 298 blocks
--- checkpoint 552 at frame 1779: #b2776064af0ad073 over 303 blocks
--- checkpoint 553 at frame 1780: #3674e7376def0363 over 301 blocks
--- checkpoint 554 at frame 1781: #14889cb5474d0568 over 298 blocks
+-- checkpoint 549 at frame 1776: #4f79cb415a460f84 over 298 blocks
+-- checkpoint 550 at frame 1777: #5fde904cd4b01e24 over 299 blocks
+-- checkpoint 551 at frame 1778: #60f27709ceb37071 over 298 blocks
+-- checkpoint 552 at frame 1779: #d83b9cb3e2f40208 over 303 blocks
+-- checkpoint 553 at frame 1780: #4256224075aed812 over 301 blocks
+-- checkpoint 554 at frame 1781: #d1904b85ae65f37c over 298 blocks
 event HitstopRequested(0.0320)
--- checkpoint 555 at frame 1782: #d93809c32db130f5 over 319 blocks
--- checkpoint 556 at frame 1783: #fe7455aa51ba4940 over 312 blocks
--- checkpoint 557 at frame 1784: #f60ef46c8566c852 over 308 blocks
--- checkpoint 558 at frame 1785: #29df7ed49933d5b2 over 319 blocks
--- checkpoint 559 at frame 1786: #ff01dec33a9dbca1 over 316 blocks
--- checkpoint 560 at frame 1787: #6318775d49587f7b over 315 blocks
--- checkpoint 561 at frame 1788: #a89f4c7e1d761f42 over 312 blocks
--- checkpoint 562 at frame 1789: #26b508cc1ce30cea over 305 blocks
--- checkpoint 563 at frame 1790: #d83e4613d50b95f7 over 299 blocks
+-- checkpoint 555 at frame 1782: #7a8eb100a99206ac over 319 blocks
+-- checkpoint 556 at frame 1783: #3b581d710b719662 over 312 blocks
+-- checkpoint 557 at frame 1784: #8721a8ae7ad90057 over 308 blocks
+-- checkpoint 558 at frame 1785: #8f78d8dd040438c1 over 319 blocks
+-- checkpoint 559 at frame 1786: #6039a87c72f9dfc1 over 316 blocks
+-- checkpoint 560 at frame 1787: #040386a4df0fc95c over 315 blocks
+-- checkpoint 561 at frame 1788: #aae89bafebefd405 over 312 blocks
+-- checkpoint 562 at frame 1789: #e4c0d2f2de19f0a2 over 305 blocks
+-- checkpoint 563 at frame 1790: #39e28eb81482ba2b over 299 blocks
 event HitstopRequested(0.0320)
--- checkpoint 564 at frame 1791: #a2f1db7d1250a95a over 295 blocks
--- checkpoint 565 at frame 1792: #dbab921c296daeca over 292 blocks
--- checkpoint 566 at frame 1793: #4b98a9a2615d0f06 over 296 blocks
--- checkpoint 567 at frame 1794: #9da0dbdfb8c0b725 over 288 blocks
--- checkpoint 568 at frame 1795: #3d90507301d0a6d6 over 283 blocks
--- checkpoint 569 at frame 1796: #0d02c0b234976b28 over 278 blocks
+-- checkpoint 564 at frame 1791: #920bb0398d3f0de4 over 295 blocks
+-- checkpoint 565 at frame 1792: #b1251cada10ac4d0 over 292 blocks
+-- checkpoint 566 at frame 1793: #635219bef19bc799 over 296 blocks
+-- checkpoint 567 at frame 1794: #b444d57634ef9ac7 over 288 blocks
+-- checkpoint 568 at frame 1795: #3233ffae0bca3a10 over 283 blocks
+-- checkpoint 569 at frame 1796: #cc32e25d556a5c4e over 278 blocks
 event HitstopRequested(0.0320)
 -- checkpoint 570 at frame 1797: #5a5a7f0cde8d2ca6 over 288 blocks
 -- checkpoint 571 at frame 1798: #831673aaccce11eb over 276 blocks
@@ -56285,60 +56307,60 @@ overlay draw calls of Board: 257
   string FontFile "" (168.6100, 155.9876) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (107.6718, 50.6307) "+8 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (106.6718, 49.6307) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 591 at frame 1818: #53786b18a50ed6df over 274 blocks
--- checkpoint 592 at frame 1819: #142fb649fa315da0 over 296 blocks
--- checkpoint 593 at frame 1820: #fdb4cef50370a3b9 over 304 blocks
--- checkpoint 594 at frame 1821: #df4b355db2a3a578 over 310 blocks
--- checkpoint 595 at frame 1822: #70939f4604d4b787 over 314 blocks
--- checkpoint 596 at frame 1823: #fde43eab88cfaeff over 329 blocks
--- checkpoint 597 at frame 1824: #e2dbf150e0b59eb9 over 328 blocks
--- checkpoint 598 at frame 1825: #f210a34b60a4c6e9 over 333 blocks
--- checkpoint 599 at frame 1826: #c6854e798457423b over 331 blocks
--- checkpoint 600 at frame 1827: #4139d33497e52673 over 328 blocks
--- checkpoint 601 at frame 1828: #850ed2a7bbf1234a over 331 blocks
--- checkpoint 602 at frame 1829: #0d7eb9511d5fc0f5 over 330 blocks
--- checkpoint 603 at frame 1830: #87fe5f183945ead3 over 322 blocks
--- checkpoint 604 at frame 1831: #72a411ae4ebc5c3a over 320 blocks
--- checkpoint 605 at frame 1832: #1ac677131035177d over 321 blocks
--- checkpoint 606 at frame 1833: #fe7f4e6b804894b1 over 325 blocks
--- checkpoint 607 at frame 1834: #14b79114550ffb98 over 323 blocks
--- checkpoint 608 at frame 1835: #85457e6290865a16 over 317 blocks
--- checkpoint 609 at frame 1836: #f56400723a2805a0 over 291 blocks
--- checkpoint 610 at frame 1837: #71abe708afd12fe7 over 290 blocks
--- checkpoint 611 at frame 1838: #15e99fb4c657dbaf over 284 blocks
--- checkpoint 612 at frame 1839: #b464ae5bd2debfe1 over 286 blocks
--- checkpoint 613 at frame 1840: #af0714e7acb755d9 over 280 blocks
--- checkpoint 614 at frame 1841: #34de10183cc62dc7 over 281 blocks
--- checkpoint 615 at frame 1842: #38127b290163c75f over 281 blocks
+-- checkpoint 591 at frame 1818: #6c861c46600710e6 over 274 blocks
+-- checkpoint 592 at frame 1819: #3a1266052c8f067e over 296 blocks
+-- checkpoint 593 at frame 1820: #fcefe1faecdf5a5e over 304 blocks
+-- checkpoint 594 at frame 1821: #de0fbea7cb50d8a0 over 310 blocks
+-- checkpoint 595 at frame 1822: #e35a51578d8c8732 over 314 blocks
+-- checkpoint 596 at frame 1823: #34820792550d20e2 over 329 blocks
+-- checkpoint 597 at frame 1824: #c29c855c8a2070dd over 328 blocks
+-- checkpoint 598 at frame 1825: #de15d9787c059a3c over 333 blocks
+-- checkpoint 599 at frame 1826: #e9416727e26efa9e over 331 blocks
+-- checkpoint 600 at frame 1827: #cb3989f9d172c54e over 328 blocks
+-- checkpoint 601 at frame 1828: #fb1866673f127189 over 331 blocks
+-- checkpoint 602 at frame 1829: #1c75a3f7b69af77f over 330 blocks
+-- checkpoint 603 at frame 1830: #dbfc6070049e8198 over 322 blocks
+-- checkpoint 604 at frame 1831: #ca4479163120ec5b over 320 blocks
+-- checkpoint 605 at frame 1832: #a2763bb1c2e37b3b over 321 blocks
+-- checkpoint 606 at frame 1833: #3e0c7617f4ddbff9 over 325 blocks
+-- checkpoint 607 at frame 1834: #85b22beeca6d4c90 over 323 blocks
+-- checkpoint 608 at frame 1835: #60e6ab7bf5977ebb over 317 blocks
+-- checkpoint 609 at frame 1836: #00c4e8dd4a00e160 over 291 blocks
+-- checkpoint 610 at frame 1837: #98005664bc7ba791 over 290 blocks
+-- checkpoint 611 at frame 1838: #ea66ea95a6de6542 over 284 blocks
+-- checkpoint 612 at frame 1839: #779d5638022f6d79 over 286 blocks
+-- checkpoint 613 at frame 1840: #e61596f889339dcb over 280 blocks
+-- checkpoint 614 at frame 1841: #1d2fd4f00bfbd96a over 281 blocks
+-- checkpoint 615 at frame 1842: #4cbada7f2023a8b4 over 281 blocks
 event HitstopRequested(0.0550)
--- checkpoint 616 at frame 1843: #a93d096f515037f6 over 275 blocks
--- checkpoint 617 at frame 1844: #0edf5092a9aaec1c over 281 blocks
--- checkpoint 618 at frame 1845: #27ccbec3fb70f338 over 285 blocks
+-- checkpoint 616 at frame 1843: #a19fb849569c4c3d over 275 blocks
+-- checkpoint 617 at frame 1844: #7150565a464e93b9 over 281 blocks
+-- checkpoint 618 at frame 1845: #3d9d90d5764f4c50 over 285 blocks
 event HitstopRequested(0.0320)
 event HitstopRequested(0.0650)
--- checkpoint 619 at frame 1846: #6c8221a90a376f9e over 323 blocks
--- checkpoint 620 at frame 1847: #a15fbfea9cd16d5c over 317 blocks
+-- checkpoint 619 at frame 1846: #43871c07fbe0b55f over 323 blocks
+-- checkpoint 620 at frame 1847: #482328644fdb42b9 over 317 blocks
 event HitstopRequested(0.0550)
--- checkpoint 621 at frame 1848: #3e9651dae2aa8e27 over 330 blocks
--- checkpoint 622 at frame 1849: #24852f5cbc618967 over 322 blocks
--- checkpoint 623 at frame 1850: #fc86deaf39978a0f over 322 blocks
--- checkpoint 624 at frame 1851: #f7b921b58edc6173 over 328 blocks
--- checkpoint 625 at frame 1852: #6b93e99310590643 over 331 blocks
--- checkpoint 626 at frame 1853: #1c39209fa66826ed over 334 blocks
--- checkpoint 627 at frame 1854: #48598cd1fc17db57 over 337 blocks
--- checkpoint 628 at frame 1855: #719e8a09373ec82e over 335 blocks
--- checkpoint 629 at frame 1856: #01424068e124dd1a over 322 blocks
--- checkpoint 630 at frame 1857: #5d59003fa61da9e1 over 321 blocks
--- checkpoint 631 at frame 1858: #7dc8ac1da0f614df over 304 blocks
--- checkpoint 632 at frame 1859: #1672dce1f19e12d0 over 299 blocks
--- checkpoint 633 at frame 1860: #90b27fc742aecd56 over 304 blocks
--- checkpoint 634 at frame 1861: #edcd10ab9debbe81 over 301 blocks
--- checkpoint 635 at frame 1862: #18e1a5ade455eb3d over 297 blocks
--- checkpoint 636 at frame 1863: #da7880bc56fe9fea over 292 blocks
--- checkpoint 637 at frame 1864: #fcde72f680b3e7a5 over 299 blocks
--- checkpoint 638 at frame 1865: #44262f5ede6834b7 over 285 blocks
--- checkpoint 639 at frame 1866: #f6365c813a4d664f over 279 blocks
--- checkpoint 640 at frame 1867: #16bc74fffaf0aca6 over 276 blocks
+-- checkpoint 621 at frame 1848: #cea38efb922e985c over 330 blocks
+-- checkpoint 622 at frame 1849: #f503d6d6c34e2c96 over 322 blocks
+-- checkpoint 623 at frame 1850: #82d5607b5576e227 over 322 blocks
+-- checkpoint 624 at frame 1851: #0436497954a31618 over 328 blocks
+-- checkpoint 625 at frame 1852: #14c41634a0373553 over 331 blocks
+-- checkpoint 626 at frame 1853: #d2e47d840165dd6f over 334 blocks
+-- checkpoint 627 at frame 1854: #2ed4186414cf8c3c over 337 blocks
+-- checkpoint 628 at frame 1855: #83733cabb457acfc over 335 blocks
+-- checkpoint 629 at frame 1856: #cc21237531009df0 over 322 blocks
+-- checkpoint 630 at frame 1857: #a8648b7d129125c7 over 321 blocks
+-- checkpoint 631 at frame 1858: #601ce16165777f10 over 304 blocks
+-- checkpoint 632 at frame 1859: #6d3e741b7fa1547b over 299 blocks
+-- checkpoint 633 at frame 1860: #1c7418b5f27d643e over 304 blocks
+-- checkpoint 634 at frame 1861: #e7af9703f1bf9b57 over 301 blocks
+-- checkpoint 635 at frame 1862: #633d282f177ffc20 over 297 blocks
+-- checkpoint 636 at frame 1863: #cb90a12cbfaa4689 over 292 blocks
+-- checkpoint 637 at frame 1864: #3963524de8688fab over 299 blocks
+-- checkpoint 638 at frame 1865: #07622ca1a7157919 over 285 blocks
+-- checkpoint 639 at frame 1866: #f3b7ca0d66d451f7 over 279 blocks
+-- checkpoint 640 at frame 1867: #5ff15f1490eb0160 over 276 blocks
 == checkpoint 641 at frame 1868: pulse 3 over after 50 steps, Command
 resource ShaderMaterial#66ba1f833d6eb56a
   shader = Shader#547a779e7d865657
@@ -56400,6 +56422,28 @@ resource ShaderMaterial#be1face7444c9712
   shader_parameter/overload_amount: Float = Float 0.0000
   shader_parameter/tier_glow: Float = Float 0.0000
   shader_parameter/shield_amount: Float = Float 0.3692
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/frame_style: Int = Int 0
+  shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/set_resonance: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#6098ff02464ecfca
+  shader = Shader#547a779e7d865657
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#c954d26a607394b9
+  shader_parameter/rim_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/frame_style: Int = Int 0
   shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
@@ -56799,7 +56843,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_14/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9206, -0.0600, 0.0181) y:(0.0756, 1.0625, -0.3201) z:(0.0000, 0.2884, 0.9575) o:(0.0000, 0.8343, 0.0000)]
-  material_override = ShaderMaterial#5a99a6173b9721ea
+  material_override = ShaderMaterial#6098ff02464ecfca
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_14/[5]HeroAuraLight OmniLight3D hidden
@@ -57609,15 +57653,15 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_14/[3]ApexHaloRing
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_14/[4]StandeeCard
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_14/[5]HeroAuraLight
--- checkpoint 642 at frame 1869: #3ac80c22026634ae over 265 blocks
+-- checkpoint 642 at frame 1869: #54a3de7b69e15ab8 over 265 blocks
 event HexClicked((2,0))
--- checkpoint 643 at frame 1870: #7c5d2f2c8a9c4e61 over 258 blocks
--- checkpoint 644 at frame 1871: #e22f6ec9c2f65ce6 over 248 blocks
+-- checkpoint 643 at frame 1870: #1d3102301a892607 over 258 blocks
+-- checkpoint 644 at frame 1871: #b65b128728b4bef3 over 248 blocks
 event HexHovered((4,0))
--- checkpoint 645 at frame 1872: #9084eaa9bbbf3443 over 235 blocks
+-- checkpoint 645 at frame 1872: #82489d4218ddd538 over 235 blocks
 event HexClicked((4,0))
 event HitstopRequested(0.0400)
--- checkpoint 646 at frame 1873: #2916af99852e51c1 over 244 blocks
+-- checkpoint 646 at frame 1873: #4d7cfd63ffb70715 over 244 blocks
 == checkpoint 647 at frame 1874: card_aegis_bulwark played on (4,0)
 resource StandardMaterial3D#bdf90f19793166cd
   albedo_color = rgba(0.3656, 0.4472, 0.4421, 1.0000)
@@ -57954,7 +57998,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.2051, 0.1700, -2.7444)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_14/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9958, 0.0034, -0.0017) y:(-0.0039, 0.9007, -0.4495) z:(0.0000, 0.4465, 0.8948) o:(0.0000, 0.7868, 0.0000)]
-  material_override = ShaderMaterial#5a99a6173b9721ea
+  material_override = ShaderMaterial#6098ff02464ecfca
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ MeshInstance3D visible
@@ -58592,10 +58636,10 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[70]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[71]~
 event HexHovered((0,0))
--- checkpoint 648 at frame 1875: #7a3b6a8e5604a20f over 237 blocks
+-- checkpoint 648 at frame 1875: #4c2ea12073461582 over 237 blocks
 event HexClicked((0,0))
--- checkpoint 649 at frame 1876: #6d6f69e96a38f52a over 233 blocks
--- checkpoint 650 at frame 1877: #03987946949d87ec over 229 blocks
+-- checkpoint 649 at frame 1876: #328e113e06b90d15 over 233 blocks
+-- checkpoint 650 at frame 1877: #7e28bef24be2ee5f over 229 blocks
 == checkpoint 651 at frame 1878: pulse 4 started
 resource ShaderMaterial#228f36d1a3b0f980
   shader = Shader#547a779e7d865657
@@ -58701,6 +58745,28 @@ resource ShaderMaterial#ce69201d5e93d339
   shader_parameter/overload_amount: Float = Float 0.0000
   shader_parameter/tier_glow: Float = Float 0.0000
   shader_parameter/shield_amount: Float = Float 0.5538
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/frame_style: Int = Int 0
+  shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/set_resonance: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#d0dab513508b7d94
+  shader = Shader#547a779e7d865657
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#c954d26a607394b9
+  shader_parameter/rim_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0694
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/frame_style: Int = Int 0
   shader_parameter/frame_primary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
@@ -58942,7 +59008,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.1957, 0.1700, -2.7591)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_14/[4]StandeeCard MeshInstance3D visible
   transform = [x:(0.9937, 0.0002, -0.0001) y:(-0.0002, 0.9071, -0.4430) z:(0.0000, 0.4389, 0.8986) o:(0.0000, 0.7843, 0.0000)]
-  material_override = ShaderMaterial#e8446f64f18bb757
+  material_override = ShaderMaterial#d0dab513508b7d94
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_15 Node3D (UnitStandee3D) visible
@@ -59554,27 +59620,27 @@ overlay draw calls of Board: 286
   string FontFile "" (137.4977, 110.6158) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (111.1488, 70.3672) "+8 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (110.1488, 69.3672) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 652 at frame 1879: #db50a6ea9a20c3a0 over 314 blocks
+-- checkpoint 652 at frame 1879: #eb41d26c7a743fdf over 314 blocks
 event HitstopRequested(0.0500)
 event HitstopRequested(0.0320)
--- checkpoint 653 at frame 1880: #903059e93c69e24c over 321 blocks
--- checkpoint 654 at frame 1881: #f75e639f1157b598 over 320 blocks
--- checkpoint 655 at frame 1882: #59aa3bd4572472f8 over 317 blocks
--- checkpoint 656 at frame 1883: #3d02d0dd2f97dd03 over 315 blocks
+-- checkpoint 653 at frame 1880: #d3eb46be67be7d2c over 321 blocks
+-- checkpoint 654 at frame 1881: #ef2acb44549bbab6 over 320 blocks
+-- checkpoint 655 at frame 1882: #2490612664723b6b over 317 blocks
+-- checkpoint 656 at frame 1883: #e5c0fb4f009d47e1 over 315 blocks
 event HitstopRequested(0.0320)
--- checkpoint 657 at frame 1884: #d0f2107c326cc818 over 322 blocks
--- checkpoint 658 at frame 1885: #fae79ec9910e6061 over 335 blocks
--- checkpoint 659 at frame 1886: #82b6cfe8c25c6c5b over 348 blocks
--- checkpoint 660 at frame 1887: #45b0d4de0384c863 over 348 blocks
--- checkpoint 661 at frame 1888: #621b13a027096d71 over 346 blocks
--- checkpoint 662 at frame 1889: #20684d41de5db4c9 over 340 blocks
--- checkpoint 663 at frame 1890: #e20dc32c28a9a837 over 342 blocks
--- checkpoint 664 at frame 1891: #509f246f0f8f446e over 334 blocks
--- checkpoint 665 at frame 1892: #84fae62210b32106 over 329 blocks
--- checkpoint 666 at frame 1893: #9033b6fa6d68e59e over 325 blocks
--- checkpoint 667 at frame 1894: #19a522e9fe68a603 over 320 blocks
--- checkpoint 668 at frame 1895: #1d613c31554118b6 over 305 blocks
--- checkpoint 669 at frame 1896: #6a7d662eb7af000d over 311 blocks
+-- checkpoint 657 at frame 1884: #2d6a3b8bfe2bc97d over 322 blocks
+-- checkpoint 658 at frame 1885: #5b0220ff69dce897 over 335 blocks
+-- checkpoint 659 at frame 1886: #6b79e6b1dbb31d8b over 348 blocks
+-- checkpoint 660 at frame 1887: #844d9736b67b702b over 348 blocks
+-- checkpoint 661 at frame 1888: #524b58ffcd7d05d8 over 346 blocks
+-- checkpoint 662 at frame 1889: #a3ffa6fb8d4dbdf0 over 340 blocks
+-- checkpoint 663 at frame 1890: #770330e3d07ab535 over 342 blocks
+-- checkpoint 664 at frame 1891: #30955d87473185dd over 334 blocks
+-- checkpoint 665 at frame 1892: #64bff9b39bd64c72 over 329 blocks
+-- checkpoint 666 at frame 1893: #174f4632ee4e387f over 325 blocks
+-- checkpoint 667 at frame 1894: #64da7836869b8dee over 320 blocks
+-- checkpoint 668 at frame 1895: #6fb961a769af93d9 over 305 blocks
+-- checkpoint 669 at frame 1896: #fcc81738264c934e over 311 blocks
 -- checkpoint 670 at frame 1897: #44ca3cfba0514ae4 over 281 blocks
 -- checkpoint 671 at frame 1898: #2b2c28ff38bb2ca3 over 269 blocks
 -- checkpoint 672 at frame 1899: #ae4294d7b88f607f over 281 blocks
