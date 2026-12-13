@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -59,7 +60,7 @@ internal sealed class SynergyDock
     }
 
     /// <summary>Clears both synergy lists back to the empty hint state.</summary>
-    public void Clear() => Show(new BattlefieldSnapshot([], [], []));
+    public void Clear() => Show(new BattlefieldSnapshot([], [], [], new Dictionary<UnitId, UnitCombatSnapshot>()));
 
     private static VBoxContainer AddList(VBoxContainer dock)
     {

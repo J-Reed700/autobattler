@@ -179,6 +179,7 @@ internal sealed class LiveBoard
             new HoveredCueLayer(_state.Interaction, _state.Battle),
             new FloatingTextLayer(_vfx.Texts),
             new TargetingArcLayer(board, _state.Interaction, _state.Battle),
+            new UnitHoverCardLayer(board, _state.Interaction),
             new TacticalFreezeLayer(board, _state)
         ]);
 }
