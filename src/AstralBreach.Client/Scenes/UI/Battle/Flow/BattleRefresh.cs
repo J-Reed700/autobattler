@@ -47,6 +47,9 @@ internal sealed class BattleRefresh
         _commands = commands;
     }
 
+    /// <summary>Raised after the bound battle views have refreshed for the current frame.</summary>
+    public event Action<BattleSession>? Refreshed;
+
     /// <summary>Shows the battle as it stands; nothing happens while no battle is in play.</summary>
     public void Refresh() => Show(_board.BindSession);
 
@@ -74,6 +77,7 @@ internal sealed class BattleRefresh
         _topBar.Show(battle, run);
         _synergies.Show(battle.Battlefield);
         _commands.Show(battle, _state.Selection.CommanderStepMode);
+        Refreshed?.Invoke(session);
     }
 
     /// <summary>Drops what the player aims, and shows the battle without it.</summary>

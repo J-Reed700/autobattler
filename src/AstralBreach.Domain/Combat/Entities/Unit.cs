@@ -275,40 +275,45 @@ public sealed class Unit
 
     public void CleanseNegativeStatuses() => _statuses.CleanseNegative();
 
-    public int AddShield(int rawAmount)
+    public int AddShield(int rawAmount) => AddShieldDetailed(rawAmount).Applied;
+
+    internal SupportResolution AddShieldDetailed(int rawAmount)
     {
         if (!IsAlive || rawAmount <= 0)
         {
-            return 0;
+            return default;
         }
 
         int effective = ApplyBlightReduction(rawAmount);
+        int denied = rawAmount - effective;
         if (effective <= 0)
         {
-            return 0;
+            return new SupportResolution(0, 0, denied);
         }
 
         Shield += effective;
-        return effective;
+        return new SupportResolution(effective, 0, denied);
     }
 
-    public int Heal(int rawAmount)
+    public int Heal(int rawAmount) => HealDetailed(rawAmount).Applied;
+
+    internal SupportResolution HealDetailed(int rawAmount)
     {
         if (!IsAlive || rawAmount <= 0)
         {
-            return 0;
+            return default;
         }
 
         int effective = ApplyBlightReduction(rawAmount);
+        int denied = rawAmount - effective;
         if (effective <= 0)
         {
-            return 0;
+            return new SupportResolution(0, 0, denied);
         }
 
-        int missing = Stats.MaxHp - CurrentHp;
-        int healed = Math.Min(missing, effective);
+        int healed = Math.Min(Stats.MaxHp - CurrentHp, effective);
         CurrentHp += healed;
-        return healed;
+        return new SupportResolution(healed, effective - healed, denied);
     }
 
     private int ApplyBlightReduction(int rawAmount) => Statuses.GetStacks(StatusType.Blight) > 0
@@ -360,37 +365,19 @@ public sealed class Unit
     /// Takes a hit of <paramref name="rawAmount"/> through armor, Overload and shield, and reports how it landed. Whether
     /// the hit was critical is for the caller, who rolled it, to say.
     /// </summary>
-    public DamageResult ApplyDamage(int rawAmount, DamageType damageType)
+    public DamageResult ApplyDamage(int rawAmount, DamageType damageType) => ApplyDamageDetailed(rawAmount, damageType).Result;
+
+    internal (DamageResult Result, DamageBreakdown Breakdown) ApplyDamageDetailed(int rawAmount, DamageType damageType)
     {
         if (!IsAlive || rawAmount <= 0)
         {
-            return new DamageResult(rawAmount, 0, 0, 0, false, false, false);
+            return (new DamageResult(rawAmount, 0, 0, 0, false, false, false), default);
         }
 
-        double amount = rawAmount;
-
-        // Armor mitigates Kinetic damage.
-        if (damageType == DamageType.Kinetic && Stats.Armor > 0)
-        {
-            amount = Math.Max(1.0, amount - Stats.Armor);
-        }
-
-        // Overload amplifies all non-true damage taken by +20%.
-        if (damageType != DamageType.True && Statuses.GetStacks(StatusType.Overload) > 0)
-        {
-            amount *= OverloadDamageMultiplier;
-        }
-
-        int finalDamage = Math.Max(1, (int)Math.Round(amount));
-        int shieldAbsorbed = Math.Min(Shield, finalDamage);
-        Shield -= shieldAbsorbed;
-
-        int remaining = finalDamage - shieldAbsorbed;
-        int hpDamage = Math.Min(CurrentHp, remaining);
-        CurrentHp -= hpDamage;
-
-        bool brokeShield = shieldAbsorbed > 0 && Shield == 0;
-        bool killed = CurrentHp <= 0;
-        return new DamageResult(rawAmount, finalDamage, shieldAbsorbed, hpDamage, false, brokeShield, killed);
+        (DamageResult result, DamageBreakdown breakdown, int nextShield, int nextHp) = UnitDamageMath.Resolve(
+            rawAmount, damageType, Stats.Armor, Statuses.GetStacks(StatusType.Overload) > 0, Shield, CurrentHp);
+        Shield = nextShield;
+        CurrentHp = nextHp;
+        return (result, breakdown);
     }
 }

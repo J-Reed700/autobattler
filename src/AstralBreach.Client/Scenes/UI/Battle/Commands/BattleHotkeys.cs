@@ -15,17 +15,25 @@ internal sealed class BattleHotkeys
     private readonly BattleRefresh _refresh;
     private readonly ClashControl _clash;
     private readonly CommanderStepping _commander;
+    private readonly Action _toggleRecount;
 
     /// <param name="reward">The reward modal, which takes the shortcuts away while it is open.</param>
     /// <param name="refresh">Drops the aim.</param>
     /// <param name="clash">Starts a clash.</param>
     /// <param name="commander">Aims the commander's step.</param>
-    public BattleHotkeys(RewardModal reward, BattleRefresh refresh, ClashControl clash, CommanderStepping commander)
+    /// <param name="toggleRecount">Toggles the live Astral Recount causal telemetry drawer.</param>
+    public BattleHotkeys(
+        RewardModal reward,
+        BattleRefresh refresh,
+        ClashControl clash,
+        CommanderStepping commander,
+        Action toggleRecount)
     {
         _reward = reward;
         _refresh = refresh;
         _clash = clash;
         _commander = commander;
+        _toggleRecount = toggleRecount;
     }
 
     /// <summary>Acts on <paramref name="input"/>, which nothing else handled. The input is left unhandled either way.</summary>
@@ -58,6 +66,9 @@ internal sealed class BattleHotkeys
                 break;
             case Key.M:
                 _commander.Toggle();
+                break;
+            case Key.Tab:
+                _toggleRecount();
                 break;
         }
     }

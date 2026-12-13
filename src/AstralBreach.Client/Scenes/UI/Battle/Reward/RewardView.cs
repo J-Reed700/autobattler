@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Battle.Telemetry;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -44,6 +45,11 @@ internal sealed class RewardView
         _modal.Clear();
         VBoxContainer content = _modal.Content;
         RewardRows.AddHeader(content, RewardText.Summary(reward, run));
+        if (_state.LastBattleTelemetry is { } telemetry)
+        {
+            RewardDebriefSection.AddTo(content, telemetry);
+        }
+
         if (SpoilsHeading.For(reward.MajorSpoils) is { } heading)
         {
             RewardRows.AddHeading(content, heading.Text, BattleScreenPalette.Of(heading.Tone));

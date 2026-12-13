@@ -104,6 +104,12 @@ internal sealed class UnitDefinitionBuilder
         return this;
     }
 
+    public UnitDefinitionBuilder WithCrit(double critChance, double critMultiplier)
+    {
+        _stats = _stats with { Offense = _stats.Offense with { CritChance = critChance, CritMultiplier = critMultiplier } };
+        return this;
+    }
+
     public UnitDefinitionBuilder WithArmor(int armor)
     {
         _stats = _stats with { Armor = armor };
