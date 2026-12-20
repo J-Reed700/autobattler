@@ -187,9 +187,13 @@ public sealed class CombatTickService : ICombatTickService
         for (int i = 0; i < eligible.Count; i++)
         {
             PositionedUnit candidate = eligible[i];
+            if (!actor.CanReach(candidate))
+            {
+                continue;
+            }
+
             int dist = actor.DistanceTo(candidate);
-            if (dist <= actor.Unit.Stats.Range &&
-                (!best.HasValue || dist < bestDist || (dist == bestDist && candidate.Unit.Id < best.Value.Unit.Id)))
+            if (!best.HasValue || dist < bestDist || (dist == bestDist && candidate.Unit.Id < best.Value.Unit.Id))
             {
                 best = candidate;
                 bestDist = dist;

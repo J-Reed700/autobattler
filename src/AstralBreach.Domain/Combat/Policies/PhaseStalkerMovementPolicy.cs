@@ -71,6 +71,7 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         IReadOnlyList<PositionedUnit> enemies,
         IHexGridReadOnly grid)
     {
+        List<PositionedUnit> bulwarks = Bulwarks(enemies);
         IEnumerable<HexCoord> candidates = grid.GetUnitPosition(anchor.Unit.Id).HasValue
             ? grid.NeighborsOf(anchor.Unit.Id)
             : grid.GetValidNeighbors(anchor.Pos);
@@ -84,7 +85,8 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
                 continue;
             }
 
-            int minBulwarkDist = MinBulwarkDistance(hex, enemies);
+            // With no Bulwark on the field every hex is unguarded and equally far from one.
+            int minBulwarkDist = bulwarks.Count == 0 ? int.MaxValue : NearestUnitDistance.From(hex, bulwarks);
             int tauntRank = minBulwarkDist > ThreatTuning.BulwarkTauntRadius ? 0 : 1;
             var key = (tauntRank, -minBulwarkDist, -actor.Unit.Faction.ForwardColumn(hex), hex);
             if (!best.HasValue || key.CompareTo(bestKey) < 0)
@@ -97,21 +99,17 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         return best;
     }
 
-    private static int MinBulwarkDistance(HexCoord hex, IReadOnlyList<PositionedUnit> enemies)
+    private static List<PositionedUnit> Bulwarks(IReadOnlyList<PositionedUnit> enemies)
     {
-        int min = int.MaxValue;
+        var bulwarks = new List<PositionedUnit>(enemies.Count);
         for (int i = 0; i < enemies.Count; i++)
         {
             if (enemies[i].Unit.MovementArchetype == MovementArchetype.Bulwark)
             {
-                int dist = enemies[i].DistanceTo(hex);
-                if (dist < min)
-                {
-                    min = dist;
-                }
+                bulwarks.Add(enemies[i]);
             }
         }
 
-        return min;
+        return bulwarks;
     }
 }

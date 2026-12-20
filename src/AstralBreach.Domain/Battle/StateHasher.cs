@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Primitives;
 
@@ -11,8 +10,6 @@ namespace AstralBreach.Domain.Battle;
 /// </summary>
 public static class StateHasher
 {
-    private static readonly ImmutableArray<StatusType> AllStatuses = [.. Enum.GetValues<StatusType>()];
-
     public static ulong ComputeHash(BattleAggregate battle)
     {
         ArgumentNullException.ThrowIfNull(battle);
@@ -79,9 +76,9 @@ public static class StateHasher
         }
 
         Mix(ref hash, (ulong)unit.Statuses.FreezeRemainingTicks);
-        for (int i = 0; i < AllStatuses.Length; i++)
+        for (int i = 0; i < StatusTypes.All.Length; i++)
         {
-            Mix(ref hash, (ulong)unit.Statuses.GetStacks(AllStatuses[i]));
+            Mix(ref hash, (ulong)unit.Statuses.GetStacks(StatusTypes.All[i]));
         }
     }
 

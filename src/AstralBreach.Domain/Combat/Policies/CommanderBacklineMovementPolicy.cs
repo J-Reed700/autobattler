@@ -19,7 +19,7 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
     {
         PositionedUnit actor = situation.Actor;
 
-        int nearestEnemyDist = MinDistanceToEnemies(actor, situation.Enemies);
+        int nearestEnemyDist = NearestUnitDistance.From(actor, situation.Enemies);
 
         // Step 1 — Self-Preservation Kiting (Threatened)
         bool wounded = actor.Unit.CurrentHp * 100 <= actor.Unit.Stats.MaxHp * WoundedHpPercent;
@@ -54,7 +54,7 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
                 continue;
             }
 
-            int minDist = MinDistanceToEnemies(hex, situation.Enemies);
+            int minDist = NearestUnitDistance.From(hex, situation.Enemies);
             var key = (-minDist, actor.Unit.Faction.ForwardColumn(hex), hex);
             if (!bestHex.HasValue || key.CompareTo(bestKey) < 0)
             {
@@ -90,41 +90,11 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
         int range = actor.Unit.Stats.Range;
 
         HexCoord? next = pathfinder.FindNextStep(situation.Grid, actor.Pos, situation.Target.Pos, situation.Target.Footprint, range);
-        if (next.HasValue && MinDistanceToEnemies(next.Value, situation.Enemies) >= Math.Max(MinEdgeDistanceFromEnemies, range))
+        if (next.HasValue && NearestUnitDistance.From(next.Value, situation.Enemies) >= Math.Max(MinEdgeDistanceFromEnemies, range))
         {
             return MovementDecision.StepTo(next.Value);
         }
 
         return MovementDecision.Stay;
-    }
-
-    private static int MinDistanceToEnemies(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
-    {
-        int min = int.MaxValue;
-        for (int i = 0; i < enemies.Count; i++)
-        {
-            int dist = actor.DistanceTo(enemies[i]);
-            if (dist < min)
-            {
-                min = dist;
-            }
-        }
-
-        return min;
-    }
-
-    private static int MinDistanceToEnemies(HexCoord hex, IReadOnlyList<PositionedUnit> enemies)
-    {
-        int min = int.MaxValue;
-        for (int i = 0; i < enemies.Count; i++)
-        {
-            int dist = enemies[i].DistanceTo(hex);
-            if (dist < min)
-            {
-                min = dist;
-            }
-        }
-
-        return min;
     }
 }

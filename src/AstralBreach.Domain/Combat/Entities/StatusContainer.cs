@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Entities;
@@ -22,8 +21,6 @@ public sealed class StatusContainer : IStatusReadout
 
     /// <summary>How long a freeze lasts, in ticks.</summary>
     public static readonly int StasisFreezeDurationTicks = BattleTempo.Ticks(1.5);
-
-    private static readonly ImmutableArray<StatusType> AllStatuses = [.. Enum.GetValues<StatusType>()];
 
     private readonly Dictionary<StatusType, int> _stacks = [];
 
@@ -101,9 +98,9 @@ public sealed class StatusContainer : IStatusReadout
 
     internal void CleanseNegative()
     {
-        for (int i = 0; i < AllStatuses.Length; i++)
+        for (int i = 0; i < StatusTypes.All.Length; i++)
         {
-            StatusType status = AllStatuses[i];
+            StatusType status = StatusTypes.All[i];
             if (IsNegative(status))
             {
                 _stacks.Remove(status);

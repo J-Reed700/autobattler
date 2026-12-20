@@ -46,20 +46,19 @@ internal static class BulwarkInterception
 
         PositionedUnit? bodyguard = null;
         int bestDist = int.MaxValue;
-        int actorRange = actor.Unit.Stats.Range;
         for (int i = 0; i < allEnemies.Count; i++)
         {
             PositionedUnit enemy = allEnemies[i];
             if (!IsBulwark(enemy) ||
                 enemy.Unit.Id == chosen.Target.Unit.Id ||
-                chosen.Target.DistanceTo(enemy) > ThreatTuning.BulwarkGuardRadius)
+                chosen.Target.DistanceTo(enemy) > ThreatTuning.BulwarkGuardRadius ||
+                !actor.CanReach(enemy))
             {
                 continue;
             }
 
             int dist = actor.DistanceTo(enemy);
-            if (dist <= actorRange &&
-                (!bodyguard.HasValue || dist < bestDist || (dist == bestDist && enemy.Unit.Id < bodyguard.Value.Unit.Id)))
+            if (!bodyguard.HasValue || dist < bestDist || (dist == bestDist && enemy.Unit.Id < bodyguard.Value.Unit.Id))
             {
                 bodyguard = enemy;
                 bestDist = dist;

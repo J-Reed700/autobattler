@@ -29,13 +29,10 @@ internal sealed class PlayerDeployZone(BattleRoster roster)
             return true;
         }
 
-        for (int i = 0; i < HexCoord.Directions.Length; i++)
+        IReadOnlyList<Unit> neighbours = roster.LivingNeighbours(coord, Faction.Player);
+        for (int i = 0; i < neighbours.Count; i++)
         {
-            HexCoord neighbor = coord.Add(HexCoord.Directions[i]);
-            if (roster.Grid.IsInBounds(neighbor) &&
-                roster.Grid.GetOccupant(neighbor) is { } neighbourId &&
-                neighbourId != ignoringUnitId &&
-                IsAnchor(roster.FindLiving(neighbourId)))
+            if (neighbours[i].Id != ignoringUnitId && IsAnchor(neighbours[i]))
             {
                 return true;
             }
@@ -69,6 +66,6 @@ internal sealed class PlayerDeployZone(BattleRoster roster)
         return best;
     }
 
-    private static bool IsAnchor(Unit? unit) =>
-        unit is not null && unit.Faction == Faction.Player && (unit.IsCommander || unit.Definition.Profile.UnitClass == UnitClass.Banner);
+    private static bool IsAnchor(Unit playerUnit) =>
+        playerUnit.IsCommander || playerUnit.Definition.Profile.UnitClass == UnitClass.Banner;
 }

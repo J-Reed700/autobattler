@@ -66,6 +66,9 @@ public sealed class TargetingBoundaryTests
 
         HexCoord midPos = HexCoord.FromOffset(3, 2);
         Assert.Equal(3, Select(TargetingPriority.HighestMana, midPos, new(Enemy(5), HexCoord.FromOffset(3, 0)), new(Enemy(3), HexCoord.FromOffset(3, 4))));
+
+        // Neither is in reach, so the choice is not narrowed and distance alone separates them.
+        Assert.Equal(2, Select(TargetingPriority.HighestMana, actorPos, new(Enemy(1), HexCoord.FromOffset(4, 2)), new(Enemy(2), HexCoord.FromOffset(3, 2))));
     }
 
     [Fact]
@@ -78,6 +81,29 @@ public sealed class TargetingBoundaryTests
 
         HexCoord midPos = HexCoord.FromOffset(3, 2);
         Assert.Equal(3, Select(TargetingPriority.LowestHp, midPos, new(Enemy(5), HexCoord.FromOffset(3, 0)), new(Enemy(3), HexCoord.FromOffset(3, 4))));
+
+        // Neither is in reach, so the choice is not narrowed and distance alone separates them.
+        Assert.Equal(2, Select(TargetingPriority.LowestHp, actorPos, new(Enemy(1), HexCoord.FromOffset(4, 2)), new(Enemy(2), HexCoord.FromOffset(3, 2))));
+    }
+
+    /// <summary>
+    /// Both enemies are in reach; the one a basic attack kills (20 attack against 18 HP) is chosen over one nearer, or
+    /// with less HP, that the attack only wounds.
+    /// </summary>
+    [Theory]
+    [InlineData(TargetingPriority.Nearest)]
+    [InlineData(TargetingPriority.LowestHp)]
+    public void AnEnemyOneAttackKillsIsChosenFirst(TargetingPriority priority)
+    {
+        Unit armoured = NewUnit(1, Faction.Enemy).WithHp(100, 15).WithArmor(10).Build();
+        Unit killable = NewUnit(2, Faction.Enemy).WithHp(100, 18).Build();
+        Unit actor = NewUnit(99, Faction.Player).Targeting(priority).WithRange(2).WithAttack(20).Build();
+
+        TargetSelection? selected = new TargetingPolicyResolver().SelectTarget(TargetingContext.WithoutThreat(
+            new PositionedUnit(actor, HexCoord.FromOffset(0, 2)),
+            [new PositionedUnit(armoured, HexCoord.FromOffset(1, 2)), new PositionedUnit(killable, HexCoord.FromOffset(2, 2))]));
+
+        Assert.Equal(killable.Id, selected?.Target.Unit.Id);
     }
 
     [Fact]

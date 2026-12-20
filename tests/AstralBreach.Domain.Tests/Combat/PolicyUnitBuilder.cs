@@ -87,5 +87,11 @@ internal sealed class PolicyUnitBuilder
         return this;
     }
 
+    public PolicyUnitBuilder WithFootprint(UnitFootprint footprint)
+    {
+        _definition.WithFootprint(footprint);
+        return this;
+    }
+
     public Unit Build() => new(new UnitId(_id), _definition.Build(), _faction, startingHp: _startingHp);
 }

@@ -59,7 +59,7 @@ public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMoveme
                 continue;
             }
 
-            int minEnemyDist = MinDistanceToEnemies(hex, enemies);
+            int minEnemyDist = NearestUnitDistance.From(hex, enemies);
             if (minEnemyDist <= 1)
             {
                 continue;
@@ -74,20 +74,5 @@ public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMoveme
         }
 
         return best;
-    }
-
-    private static int MinDistanceToEnemies(HexCoord hex, IReadOnlyList<PositionedUnit> enemies)
-    {
-        int min = int.MaxValue;
-        for (int i = 0; i < enemies.Count; i++)
-        {
-            int dist = enemies[i].DistanceTo(hex);
-            if (dist < min)
-            {
-                min = dist;
-            }
-        }
-
-        return min;
     }
 }

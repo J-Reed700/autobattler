@@ -233,12 +233,21 @@ public static class AbilityTactics
         return count;
     }
 
+    /// <summary>
+    /// The candidate scoring highest, then the default target, then the nearest, then the lowest id. The candidates are
+    /// never empty: a cast target is chosen only while an enemy stands, so an empty list is a fault.
+    /// </summary>
     private static PositionedUnit PickBestScoredTarget(
         PositionedUnit caster,
         IReadOnlyList<PositionedUnit> candidates,
         PositionedUnit defaultTarget,
         Func<PositionedUnit, int> scoreOf)
     {
+        if (candidates.Count == 0)
+        {
+            throw new ArgumentException("A cast target is chosen from at least one candidate.", nameof(candidates));
+        }
+
         PositionedUnit best = default;
         (int NegScore, int DefaultRank, int Distance, UnitId Id) bestKey = default;
         for (int i = 0; i < candidates.Count; i++)
