@@ -49,12 +49,11 @@ public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMoveme
         IHexGridReadOnly grid)
     {
         int range = actor.Unit.Stats.Range;
-        IEnumerable<HexCoord> candidates = DashHexes == 1 ? grid.GetValidNeighbors(actor.Pos) : grid.AllHexes;
         HexCoord? best = null;
         (int RangeRank, int NegMinEnemyDist, HexCoord Hex) bestKey = default;
-        foreach (HexCoord hex in candidates)
+        foreach (HexCoord hex in grid.GetValidNeighbors(actor.Pos))
         {
-            if ((DashHexes != 1 && actor.Pos.DistanceTo(hex) != DashHexes) || grid.IsOccupied(hex))
+            if (grid.IsOccupied(hex))
             {
                 continue;
             }

@@ -177,4 +177,63 @@ public sealed class SimEventBusTests
 
         Assert.Equal(budget, recorded.Events.Count);
     }
+
+    [Fact]
+    public void ListenerRegisteredMidFlushSkipsCurrentEventAndReceivesNextQueuedEvent()
+    {
+        var bus = new SynchronousDomainEventBus();
+        var log = new List<string>();
+        var late = new RecordingListener("Late", TriggerPriority.Relic, log);
+
+        var registrar = new RecordingListener("Registrar", TriggerPriority.Innate, log, onEvent: evt =>
+        {
+            if (evt is PulseStartedEvent)
+            {
+                bus.RegisterListener(late);
+            }
+        });
+        bus.RegisterListener(registrar);
+
+        // Warm the listener snapshot before the mid-flush registration.
+        bus.Publish(new HealAppliedEvent(0, null, new UnitId(1), 5));
+        bus.Flush();
+        log.Clear();
+
+        bus.Publish(new PulseStartedEvent(1, 1));
+        bus.Publish(new PulseEndedEvent(2, 1));
+        bus.Flush();
+
+        Assert.Equal(["Registrar:PulseStarted", "Registrar:PulseEnded", "Late:PulseEnded"], log);
+    }
+
+    [Fact]
+    public void ListenerUnregisteredMidFlushAfterWarmupIsSkippedForNextQueuedEvent()
+    {
+        var bus = new SynchronousDomainEventBus();
+        var log = new List<string>();
+        var removed = new RecordingListener("Removed", TriggerPriority.Relic, log);
+
+        var remover = new RecordingListener("Remover", TriggerPriority.Innate, log, onEvent: evt =>
+        {
+            if (evt is ShieldGainedEvent)
+            {
+                bus.UnregisterListener(removed);
+            }
+        });
+        bus.RegisterListener(remover);
+        bus.RegisterListener(removed);
+
+        // Warm the listener snapshot with an initial flush.
+        bus.Publish(new PulseStartedEvent(0, 1));
+        bus.Flush();
+        Assert.Equal(["Remover:PulseStarted", "Removed:PulseStarted"], log);
+        log.Clear();
+
+        bus.Publish(new ShieldGainedEvent(1, null, new UnitId(1), 10));
+        bus.Publish(new HealAppliedEvent(2, null, new UnitId(1), 5));
+        bus.Flush();
+
+        // Snapshot isolates the in-flight ShieldGained dispatch, then invalidates before HealApplied.
+        Assert.Equal(["Remover:ShieldGained", "Removed:ShieldGained", "Remover:HealApplied"], log);
+    }
 }
