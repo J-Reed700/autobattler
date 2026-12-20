@@ -42,6 +42,8 @@ public sealed class Unit
             ? Math.Clamp(startingHp.Value, 1, Stats.MaxHp)
             : Stats.MaxHp;
         Tier = PromotionTiers.Base;
+        AttachedAugments = _attachedAugments.AsReadOnly();
+        EquippedItems = _equippedItems.AsReadOnly();
     }
 
     public UnitId Id { get; }
@@ -67,8 +69,8 @@ public sealed class Unit
     public double EscalationMultiplier { get; private set; } = 1.0;
 
     public IStatusReadout Statuses => _statuses;
-    public IReadOnlyList<TriggerDefinition> AttachedAugments => _attachedAugments.AsReadOnly();
-    public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems.AsReadOnly();
+    public IReadOnlyList<TriggerDefinition> AttachedAugments { get; }
+    public IReadOnlyList<ItemDefinition> EquippedItems { get; }
     public int ThornsDamage { get; private set; }
     public double ExecuteThresholdPercent { get; private set; }
     public double ApexAbilityMultiplier => UnitTierBonus.AbilityMultiplierAt(Tier);

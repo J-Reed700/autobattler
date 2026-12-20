@@ -24,16 +24,40 @@ public sealed class StatusContainer : IStatusReadout
 
     private readonly Dictionary<StatusType, int> _stacks = [];
 
+    public StatusContainer()
+    {
+        AllStacks = _stacks.AsReadOnly();
+    }
+
     public int FreezeRemainingTicks { get; private set; }
 
     public bool IsFrozen => FreezeRemainingTicks > 0;
 
-    public bool HasNegativeStatus => IsFrozen || _stacks.Any(pair => pair.Value > 0 && IsNegative(pair.Key));
+    public bool HasNegativeStatus
+    {
+        get
+        {
+            if (IsFrozen)
+            {
+                return true;
+            }
+
+            foreach (KeyValuePair<StatusType, int> pair in _stacks)
+            {
+                if (pair.Value > 0 && IsNegative(pair.Key))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
 
     public int GetStacks(StatusType status) =>
         _stacks.TryGetValue(status, out int count) ? count : 0;
 
-    public IReadOnlyDictionary<StatusType, int> AllStacks => _stacks.AsReadOnly();
+    public IReadOnlyDictionary<StatusType, int> AllStacks { get; }
 
     public double StasisSlowFactor => 1.0 - (GetStacks(StatusType.Stasis) * StasisSlowPerStack);
 
@@ -74,8 +98,9 @@ public sealed class StatusContainer : IStatusReadout
 
     internal void CleanseNegative()
     {
-        foreach (StatusType status in Enum.GetValues<StatusType>())
+        for (int i = 0; i < StatusTypes.All.Length; i++)
         {
+            StatusType status = StatusTypes.All[i];
             if (IsNegative(status))
             {
                 _stacks.Remove(status);

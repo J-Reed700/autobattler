@@ -4,7 +4,7 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Battle;
 
-/// <summary>Looking up a unit the battle holds, and its neighbours.</summary>
+/// <summary>Looking up a unit the battle holds, its neighbours, and the list of every unit it has placed.</summary>
 public sealed class RosterLookupTests
 {
     [Fact]
@@ -39,6 +39,24 @@ public sealed class RosterLookupTests
         Assert.Equal(
             [battle.PlayerCommanderId],
             battle.LivingNeighbours(foeHex, Faction.Player).Select(unit => unit.Id));
+    }
+
+    [Fact]
+    public void AllUnitsIsACopyInIdOrderThatALaterArrivalLeavesAsItWas()
+    {
+        UnitDefId allyId = new("unit_net_listed");
+        BattleAggregate battle = new BattleBuilder()
+            .WithUnit(new Combat.UnitDefinitionBuilder().Named(allyId, "Net Listed").Build())
+            .Build();
+        IReadOnlyList<Unit> before = battle.GetAllUnits();
+        HexCoord freeHex = battle.Grid.AllHexes.First(hex => battle.Grid.IsInStartingZone(Faction.Player, hex) && !battle.Grid.IsOccupied(hex));
+
+        Unit later = battle.TryDeployUnitFromCard(allyId, Faction.Player, freeHex, new CardInstanceId(1), DeployedCardLoadouts.Plain)!;
+
+        Assert.Equal(2, before.Count);
+        Assert.DoesNotContain(later, before);
+        Assert.Equal(before.Select(unit => unit.Id).Order(), before.Select(unit => unit.Id));
+        Assert.Equal(before.Select(unit => unit.Id).Append(later.Id), battle.GetAllUnits().Select(unit => unit.Id));
     }
 
     [Fact]

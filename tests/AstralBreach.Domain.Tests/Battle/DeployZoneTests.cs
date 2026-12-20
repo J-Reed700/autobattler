@@ -19,6 +19,36 @@ public sealed class DeployZoneTests
         Assert.False(battle.IsValidPlayerDeployZoneHex(HexCoord.FromOffset(column - 1, row)));
     }
 
+    /// <summary>The commander widens the zone to the hexes beside it wherever it stands, past the starting columns too.</summary>
+    [Fact]
+    public void TheCommanderWidensTheZoneToTheHexesBesideItAfterLeavingTheStartingColumns()
+    {
+        var builder = new BattleBuilder();
+        BattleAggregate battle = builder.Build();
+        HexCoord besideTheCommander = HexCoord.FromOffset(3, 2);
+        Assert.False(battle.IsValidPlayerDeployZoneHex(besideTheCommander));
+
+        builder.Grid.RelocateUnit(battle.PlayerCommanderId, HexCoord.FromOffset(2, 2));
+
+        Assert.True(battle.IsValidPlayerDeployZoneHex(besideTheCommander));
+    }
+
+    /// <summary>A player Banner widens the zone to the hexes beside it, past the starting columns.</summary>
+    [Fact]
+    public void APlayerBannerWidensTheZoneToTheHexesBesideIt()
+    {
+        UnitDefId bannerId = new("unit_net_player_banner");
+        BattleAggregate battle = new BattleBuilder()
+            .WithUnit(new UnitDefinitionBuilder().Named(bannerId, "Net Player Banner").OfClass(UnitClass.Banner).Build())
+            .Build();
+        HexCoord besideTheBanner = HexCoord.FromOffset(3, 0);
+        Assert.False(battle.IsValidPlayerDeployZoneHex(besideTheBanner));
+
+        Assert.NotNull(battle.TryDeployUnitFromCard(bannerId, Faction.Player, HexCoord.FromOffset(2, 0), new CardInstanceId(1), DeployedCardLoadouts.Plain));
+
+        Assert.True(battle.IsValidPlayerDeployZoneHex(besideTheBanner));
+    }
+
     /// <summary>Only the player's own Banners widen the zone: a hex past the starting columns beside an enemy Banner stays outside it.</summary>
     [Fact]
     public void AnEnemyBannerWidensNoZone()

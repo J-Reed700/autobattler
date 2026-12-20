@@ -45,15 +45,15 @@ public sealed class CombatTickService : ICombatTickService
 
         battle.AdvanceTickCounters();
 
-        // Deterministic unit iteration order (by UnitId).
-        var aliveUnits = battle.GetAliveUnits().OrderBy(u => u.Id).ToList();
+        // GetAliveUnits returns a fresh snapshot in arrival (UnitId) order.
+        IReadOnlyList<Unit> aliveUnits = battle.GetAliveUnits();
 
         TickTimersAndMana(battle, aliveUnits);
         BlightBurn.OnInterval(battle);
 
-        foreach (Unit unit in aliveUnits)
+        for (int i = 0; i < aliveUnits.Count; i++)
         {
-            ActUnit(battle, unit);
+            ActUnit(battle, aliveUnits[i]);
         }
 
         battle.EvaluateOutcome();
@@ -110,15 +110,13 @@ public sealed class CombatTickService : ICombatTickService
         }
 
         Faction enemyFaction = unit.Faction.Opposing();
-        var enemies = GetPositionedAliveUnits(battle, enemyFaction);
+        List<PositionedUnit> enemies = battle.GetPositionedAliveUnits(enemyFaction);
         if (enemies.Count == 0)
         {
             return;
         }
 
-        List<PositionedUnit> allies = GetPositionedAliveUnits(battle, unit.Faction)
-            .Where(a => a.Unit.Id != unit.Id)
-            .ToList();
+        List<PositionedUnit> allies = battle.GetPositionedAliveUnits(unit.Faction, excluding: unit.Id);
         var actor = new PositionedUnit(unit, unitPos.Value);
         if (_targeting.SelectTarget(new TargetingContext(actor, enemies, allies, battle.Threat)) is not { } selection)
         {
@@ -183,13 +181,26 @@ public sealed class CombatTickService : ICombatTickService
             return selection.Target;
         }
 
-        PositionedUnit? reachableFallback = CommanderScreening.Filter(actor.Unit, enemies)
-            .Where(actor.CanReach)
-            .OrderBy(e => actor.DistanceTo(e))
-            .ThenBy(e => e.Unit.Id)
-            .Cast<PositionedUnit?>()
-            .FirstOrDefault();
-        return reachableFallback ?? selection.Target;
+        IReadOnlyList<PositionedUnit> eligible = CommanderScreening.Filter(actor.Unit, enemies);
+        PositionedUnit? best = null;
+        int bestDist = int.MaxValue;
+        for (int i = 0; i < eligible.Count; i++)
+        {
+            PositionedUnit candidate = eligible[i];
+            if (!actor.CanReach(candidate))
+            {
+                continue;
+            }
+
+            int dist = actor.DistanceTo(candidate);
+            if (!best.HasValue || dist < bestDist || (dist == bestDist && candidate.Unit.Id < best.Value.Unit.Id))
+            {
+                best = candidate;
+                bestDist = dist;
+            }
+        }
+
+        return best ?? selection.Target;
     }
 
     /// <summary>Movement / Opening Blink / Skirmish Dash. Returns true when the unit moved, which ends its turn.</summary>
@@ -299,11 +310,4 @@ public sealed class CombatTickService : ICombatTickService
             dmg.FinalAmount,
             dmg.WasCritical));
     }
-
-    private static List<PositionedUnit> GetPositionedAliveUnits(BattleAggregate battle, Faction faction) =>
-        battle.GetAliveUnits(faction)
-            .Select(u => (Unit: u, Pos: battle.Grid.GetUnitPosition(u.Id)))
-            .Where(pair => pair.Pos.HasValue)
-            .Select(pair => new PositionedUnit(pair.Unit, pair.Pos!.Value))
-            .ToList();
 }

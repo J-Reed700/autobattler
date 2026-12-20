@@ -45,6 +45,20 @@ public sealed class StateHasherTests
         Assert.NotEqual(afterAugment, afterBlinkRecovery);
     }
 
+    public static TheoryData<StatusType> EveryStatus => [.. Enum.GetValues<StatusType>()];
+
+    [Theory]
+    [MemberData(nameof(EveryStatus))]
+    public void HashChangesWhenAUnitGainsAStackOfAnyStatus(StatusType status)
+    {
+        BattleAggregate battle = new BattleBuilder().Build();
+        ulong baseline = StateHasher.ComputeHash(battle);
+
+        battle.PlayerCommander.AddStatusStacks(status, 1);
+
+        Assert.NotEqual(baseline, StateHasher.ComputeHash(battle));
+    }
+
     [Fact]
     public void HashChangesWhenCommanderThreatDiffersAtSameTick()
     {

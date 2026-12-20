@@ -19,7 +19,7 @@ public static class StateHasher
         MixDeck(ref hash, battle);
         MixThreat(ref hash, battle);
 
-        foreach (Unit unit in battle.GetAliveUnits().OrderBy(u => u.Id))
+        foreach (Unit unit in battle.GetAliveUnits())
         {
             MixUnit(ref hash, unit, battle.Grid.GetUnitPosition(unit.Id));
         }
@@ -76,9 +76,9 @@ public static class StateHasher
         }
 
         Mix(ref hash, (ulong)unit.Statuses.FreezeRemainingTicks);
-        foreach (StatusType st in Enum.GetValues<StatusType>())
+        for (int i = 0; i < StatusTypes.All.Length; i++)
         {
-            Mix(ref hash, (ulong)unit.Statuses.GetStacks(st));
+            Mix(ref hash, (ulong)unit.Statuses.GetStacks(StatusTypes.All[i]));
         }
     }
 

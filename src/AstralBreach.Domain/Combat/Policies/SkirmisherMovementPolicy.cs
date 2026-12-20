@@ -17,29 +17,61 @@ public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMoveme
     {
         PositionedUnit actor = situation.Actor;
         IReadOnlyList<PositionedUnit> enemies = situation.Enemies;
-        IHexGridReadOnly grid = situation.Grid;
 
-        bool threatenedInMelee = enemies.Any(e => actor.DistanceTo(e) == 1);
-        if (threatenedInMelee && actor.Unit.SkirmishDashCooldownTicks <= 0)
+        if (actor.Unit.SkirmishDashCooldownTicks <= 0 && IsThreatenedInMelee(actor, enemies))
         {
-            PositionedUnit target = situation.Target;
-            int range = actor.Unit.Stats.Range;
-            HexCoord? retreatHex = grid.AllHexes
-                .Where(h => actor.Pos.DistanceTo(h) == DashHexes &&
-                            !grid.IsOccupied(h) &&
-                            enemies.Min(e => e.DistanceTo(h)) > 1)
-                .OrderByDescending(h => target.DistanceTo(h) <= range ? 1 : 0)
-                .ThenByDescending(h => enemies.Min(e => e.DistanceTo(h)))
-                .ThenBy(h => h)
-                .Cast<HexCoord?>()
-                .FirstOrDefault();
-
-            if (retreatHex.HasValue)
+            if (ChooseRetreatHex(actor, situation.Target, enemies, situation.Grid) is { } retreatHex)
             {
-                return MovementDecision.RetreatTo(retreatHex.Value);
+                return MovementDecision.RetreatTo(retreatHex);
             }
         }
 
         return approach.DecideMove(situation);
+    }
+
+    private static bool IsThreatenedInMelee(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
+    {
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (actor.DistanceTo(enemies[i]) == 1)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static HexCoord? ChooseRetreatHex(
+        PositionedUnit actor,
+        PositionedUnit target,
+        IReadOnlyList<PositionedUnit> enemies,
+        IHexGridReadOnly grid)
+    {
+        int range = actor.Unit.Stats.Range;
+        HexCoord? best = null;
+        (int RangeRank, int NegMinEnemyDist, HexCoord Hex) bestKey = default;
+        foreach (HexCoord hex in grid.GetValidNeighbors(actor.Pos))
+        {
+            if (grid.IsOccupied(hex))
+            {
+                continue;
+            }
+
+            int minEnemyDist = NearestUnitDistance.From(hex, enemies);
+            if (minEnemyDist <= 1)
+            {
+                continue;
+            }
+
+            var key = (target.DistanceTo(hex) <= range ? 0 : 1, -minEnemyDist, hex);
+            if (!best.HasValue || key.CompareTo(bestKey) < 0)
+            {
+                best = hex;
+                bestKey = key;
+            }
+        }
+
+        return best;
     }
 }

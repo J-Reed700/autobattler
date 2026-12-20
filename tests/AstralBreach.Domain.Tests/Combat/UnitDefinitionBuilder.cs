@@ -48,6 +48,7 @@ internal sealed class UnitDefinitionBuilder
     private IReadOnlyList<TriggerDefinition> _innateTriggers = [];
     private AugmentDefId? _tier2Unlock;
     private Faction? _swarmSummonFor;
+    private UnitFootprint _footprint = UnitFootprint.Single;
 
     public UnitDefinitionBuilder Named(UnitDefId id, string name)
     {
@@ -146,6 +147,12 @@ internal sealed class UnitDefinitionBuilder
         return this;
     }
 
+    public UnitDefinitionBuilder WithFootprint(UnitFootprint footprint)
+    {
+        _footprint = footprint;
+        return this;
+    }
+
     /// <summary>Makes the unit the one <paramref name="side"/>'s Swarm synergy summons.</summary>
     public UnitDefinitionBuilder SummonedBySwarmOf(Faction side)
     {
@@ -156,7 +163,7 @@ internal sealed class UnitDefinitionBuilder
     public UnitDefinition Build() => new(
         _id,
         _name,
-        new UnitProfile(_unitClass, _movement, _targeting, [.. _traits ?? []], SwarmSummonFor: _swarmSummonFor, Footprint: UnitFootprint.Single),
+        new UnitProfile(_unitClass, _movement, _targeting, [.. _traits ?? []], SwarmSummonFor: _swarmSummonFor, Footprint: _footprint),
         _stats,
         Reforming: false,
         new UnitKit(_innateTriggers, _ability),

@@ -132,11 +132,7 @@ internal sealed class UnitEffects(
             return;
         }
 
-        List<PositionedUnit> opponents = roster.GetAlive(source.Faction.Opposing())
-            .Select(opp => (Unit: opp, Pos: roster.PositionOf(opp.Id)))
-            .Where(pair => pair.Pos.HasValue)
-            .Select(pair => new PositionedUnit(pair.Unit, pair.Pos!.Value))
-            .ToList();
+        List<PositionedUnit> opponents = roster.GetPositionedAlive(source.Faction.Opposing());
         threat.RecordSupport(source, beneficiaryPos, amount, opponents);
     }
 }

@@ -7,13 +7,26 @@ public sealed class FurthestTargetingPolicy : ITargetingPolicy
 {
     public TargetSelection? SelectTarget(TargetingContext context)
     {
-        PositionedUnit actor = context.Actor;
-        PositionedUnit? chosen = context.Enemies
-            .OrderByDescending(e => actor.DistanceTo(e))
-            .ThenBy(e => e.Unit.Id)
-            .Cast<PositionedUnit?>()
-            .FirstOrDefault();
+        IReadOnlyList<PositionedUnit> enemies = context.Enemies;
+        if (enemies.Count == 0)
+        {
+            return null;
+        }
 
-        return chosen.HasValue ? new TargetSelection(chosen.Value, TargetReason.Role) : null;
+        PositionedUnit actor = context.Actor;
+        PositionedUnit best = default;
+        (int NegDistance, UnitId Id) bestKey = default;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            PositionedUnit enemy = enemies[i];
+            var key = (-actor.DistanceTo(enemy), enemy.Unit.Id);
+            if (i == 0 || key.CompareTo(bestKey) < 0)
+            {
+                best = enemy;
+                bestKey = key;
+            }
+        }
+
+        return new TargetSelection(best, TargetReason.Role);
     }
 }

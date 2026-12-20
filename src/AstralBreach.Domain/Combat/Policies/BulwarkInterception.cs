@@ -12,12 +12,24 @@ internal static class BulwarkInterception
 {
     public static TargetSelection? FindDirectTaunt(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
     {
-        PositionedUnit? taunter = enemies
-            .Where(e => IsBulwark(e) && actor.DistanceTo(e) <= ThreatTuning.BulwarkTauntRadius)
-            .OrderBy(e => actor.DistanceTo(e))
-            .ThenBy(e => e.Unit.Id)
-            .Cast<PositionedUnit?>()
-            .FirstOrDefault();
+        PositionedUnit? taunter = null;
+        int bestDist = int.MaxValue;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            PositionedUnit enemy = enemies[i];
+            if (!IsBulwark(enemy))
+            {
+                continue;
+            }
+
+            int dist = actor.DistanceTo(enemy);
+            if (dist <= ThreatTuning.BulwarkTauntRadius &&
+                (!taunter.HasValue || dist < bestDist || (dist == bestDist && enemy.Unit.Id < taunter.Value.Unit.Id)))
+            {
+                taunter = enemy;
+                bestDist = dist;
+            }
+        }
 
         return taunter.HasValue ? new TargetSelection(taunter.Value, TargetReason.Taunted) : null;
     }
@@ -32,15 +44,26 @@ internal static class BulwarkInterception
             return chosen;
         }
 
-        PositionedUnit? bodyguard = allEnemies
-            .Where(e => IsBulwark(e) &&
-                        e.Unit.Id != chosen.Target.Unit.Id &&
-                        chosen.Target.DistanceTo(e) <= ThreatTuning.BulwarkGuardRadius &&
-                        actor.CanReach(e))
-            .OrderBy(e => actor.DistanceTo(e))
-            .ThenBy(e => e.Unit.Id)
-            .Cast<PositionedUnit?>()
-            .FirstOrDefault();
+        PositionedUnit? bodyguard = null;
+        int bestDist = int.MaxValue;
+        for (int i = 0; i < allEnemies.Count; i++)
+        {
+            PositionedUnit enemy = allEnemies[i];
+            if (!IsBulwark(enemy) ||
+                enemy.Unit.Id == chosen.Target.Unit.Id ||
+                chosen.Target.DistanceTo(enemy) > ThreatTuning.BulwarkGuardRadius ||
+                !actor.CanReach(enemy))
+            {
+                continue;
+            }
+
+            int dist = actor.DistanceTo(enemy);
+            if (!bodyguard.HasValue || dist < bestDist || (dist == bestDist && enemy.Unit.Id < bodyguard.Value.Unit.Id))
+            {
+                bodyguard = enemy;
+                bestDist = dist;
+            }
+        }
 
         return bodyguard.HasValue ? new TargetSelection(bodyguard.Value, TargetReason.Guarded) : chosen;
     }

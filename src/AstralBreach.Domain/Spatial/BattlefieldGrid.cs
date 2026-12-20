@@ -11,7 +11,6 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
     public const int DefaultColumns = BattlefieldLayouts.StandardColumns;
     public const int DefaultRows = BattlefieldLayouts.StandardRows;
 
-    private readonly HashSet<HexCoord> _validHexes = [];
     private readonly List<HexCoord> _orderedHexes = [];
     private readonly Dictionary<HexCoord, UnitId> _occupants = [];
     private readonly Dictionary<UnitId, HexCoord> _unitPositions = [];
@@ -38,24 +37,28 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         _playerDeployColumns = playerDeployColumns;
         _enemyMinColumn = enemyMinColumn;
 
+        _orderedHexes.Capacity = columns * rows;
         for (int row = 0; row < rows; row++)
         {
             for (int col = 0; col < columns; col++)
             {
-                var coord = HexCoord.FromOffset(col, row);
-                _validHexes.Add(coord);
-                _orderedHexes.Add(coord);
+                _orderedHexes.Add(HexCoord.FromOffset(col, row));
             }
         }
 
         _orderedHexes.Sort();
+        AllHexes = _orderedHexes.AsReadOnly();
     }
 
     public int Columns { get; }
     public int Rows { get; }
-    public IReadOnlyCollection<HexCoord> AllHexes => _orderedHexes.AsReadOnly();
+    public IReadOnlyCollection<HexCoord> AllHexes { get; }
 
-    public bool IsInBounds(HexCoord coord) => _validHexes.Contains(coord);
+    public bool IsInBounds(HexCoord coord)
+    {
+        (int col, int row) = coord.ToOffset();
+        return (uint)col < (uint)Columns && (uint)row < (uint)Rows;
+    }
 
     public bool IsOccupied(HexCoord coord) => _occupants.ContainsKey(coord);
 
@@ -93,13 +96,16 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
 
     public IReadOnlyList<HexCoord> NeighborsOf(UnitId unit)
     {
-        ImmutableArray<HexCoord> occupied = OccupiedHexesOf(unit);
+        (HexCoord anchor, UnitFootprint footprint) = PlacementOf(unit);
+        ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(footprint);
         var neighbors = new HashSet<HexCoord>();
-        for (int i = 0; i < occupied.Length; i++)
+        for (int i = 0; i < offsets.Length; i++)
         {
-            foreach (HexCoord neighbor in GetValidNeighbors(occupied[i]))
+            HexCoord occupied = anchor.Add(offsets[i]);
+            for (int d = 0; d < HexCoord.Directions.Length; d++)
             {
-                if (!UnitFootprints.ContainsHex(_unitFootprints[unit], _unitPositions[unit], neighbor))
+                HexCoord neighbor = occupied.Add(HexCoord.Directions[d]);
+                if (IsInBounds(neighbor) && !UnitFootprints.ContainsHex(footprint, anchor, neighbor))
                 {
                     neighbors.Add(neighbor);
                 }
@@ -113,8 +119,9 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
 
     public IEnumerable<HexCoord> GetValidNeighbors(HexCoord coord)
     {
-        foreach (HexCoord neighbor in coord.GetNeighbors())
+        for (int i = 0; i < HexCoord.Directions.Length; i++)
         {
+            HexCoord neighbor = coord.Add(HexCoord.Directions[i]);
             if (IsInBounds(neighbor))
             {
                 yield return neighbor;
@@ -271,37 +278,6 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         return best;
     }
 
-    public IReadOnlyList<UnitId> GetAdjacentUnitIds(HexCoord origin)
-    {
-        var seen = new HashSet<UnitId>();
-        var list = new List<UnitId>(6);
-        foreach (HexCoord neighbor in GetValidNeighbors(origin))
-        {
-            if (_occupants.TryGetValue(neighbor, out UnitId unitId) && seen.Add(unitId))
-            {
-                list.Add(unitId);
-            }
-        }
-
-        list.Sort();
-        return list;
-    }
-
-    public IReadOnlyList<UnitId> GetUnitsWithinRange(HexCoord origin, int range)
-    {
-        var list = new List<UnitId>();
-        foreach (KeyValuePair<UnitId, HexCoord> kvp in _unitPositions)
-        {
-            if (UnitFootprints.DistanceToHex(_unitFootprints[kvp.Key], kvp.Value, origin) <= range)
-            {
-                list.Add(kvp.Key);
-            }
-        }
-
-        list.Sort();
-        return list;
-    }
-
     private (HexCoord Anchor, UnitFootprint Footprint) PlacementOf(UnitId unitId) =>
         _unitPositions.TryGetValue(unitId, out HexCoord anchor)
             ? (anchor, _unitFootprints[unitId])
@@ -320,10 +296,10 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
 
     private PlacementFailure TryFindPlacementFailure(HexCoord anchor, UnitFootprint footprint, UnitId? ignoringUnit, out HexCoord failingHex, out UnitId? overlappingUnit)
     {
-        ImmutableArray<HexCoord> hexes = UnitFootprints.OccupiedHexes(footprint, anchor);
-        for (int i = 0; i < hexes.Length; i++)
+        ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(footprint);
+        for (int i = 0; i < offsets.Length; i++)
         {
-            HexCoord hex = hexes[i];
+            HexCoord hex = anchor.Add(offsets[i]);
             if (!IsInBounds(hex))
             {
                 failingHex = hex;
@@ -362,10 +338,10 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
 
     private void WriteFootprint(UnitId unitId, HexCoord anchor, UnitFootprint footprint)
     {
-        ImmutableArray<HexCoord> hexes = UnitFootprints.OccupiedHexes(footprint, anchor);
-        for (int i = 0; i < hexes.Length; i++)
+        ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(footprint);
+        for (int i = 0; i < offsets.Length; i++)
         {
-            _occupants[hexes[i]] = unitId;
+            _occupants[anchor.Add(offsets[i])] = unitId;
         }
 
         _unitPositions[unitId] = anchor;
@@ -374,10 +350,10 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
 
     private void ClearFootprint(HexCoord anchor, UnitFootprint footprint)
     {
-        ImmutableArray<HexCoord> hexes = UnitFootprints.OccupiedHexes(footprint, anchor);
-        for (int i = 0; i < hexes.Length; i++)
+        ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(footprint);
+        for (int i = 0; i < offsets.Length; i++)
         {
-            _occupants.Remove(hexes[i]);
+            _occupants.Remove(anchor.Add(offsets[i]));
         }
     }
 

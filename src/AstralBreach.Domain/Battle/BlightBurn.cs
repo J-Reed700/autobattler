@@ -26,7 +26,7 @@ internal static class BlightBurn
             return;
         }
 
-        foreach (Unit unit in battle.GetAliveUnits(burning).OrderBy(u => u.Id))
+        foreach (Unit unit in battle.GetAliveUnits(burning))
         {
             int stacks = unit.Statuses.GetStacks(StatusType.Blight);
             if (stacks > 0)

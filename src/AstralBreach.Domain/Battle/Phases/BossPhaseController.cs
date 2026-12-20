@@ -109,7 +109,7 @@ internal sealed class BossPhaseController(
 
     private Unit? ResolveOrderTarget(BossSquadOrder order, Unit boss, Unit? aggressor)
     {
-        List<PositionedUnit> foes = PositionedLiving(boss.Faction.Opposing());
+        List<PositionedUnit> foes = roster.GetPlacedAlive(boss.Faction.Opposing());
         if (foes.Count == 0)
         {
             return null;
@@ -169,9 +169,4 @@ internal sealed class BossPhaseController(
             .ThenBy(f => f.Unit.Id)
             .First()
             .Unit;
-
-    private List<PositionedUnit> PositionedLiving(Faction faction) =>
-        roster.GetAlive(faction)
-            .Select(unit => new PositionedUnit(unit, roster.PositionOfPlaced(unit)))
-            .ToList();
 }

@@ -58,6 +58,21 @@ public sealed class PolicyBoundaryTests
         Assert.Equal(MovementActionType.Stay, board.Decide(skirmisher, enemy, allies: []).Action);
     }
 
+    // Axial hexes. Of the free hexes beside the skirmisher and not beside an enemy, (2,1) comes first in hex order, but only
+    // (1,2) and (1,3) keep its target at (-1,4) in range, so it retreats to the lower of those two.
+    [Fact]
+    public void SkirmisherRetreatsToAHexThatKeepsItsTargetInRange()
+    {
+        var board = new MovementScenario();
+        var skirmisher = board.Place(NewUnit(1, Faction.Player).Moving(MovementArchetype.Skirmisher).WithRange(2).Build(), new HexCoord(2, 2));
+        var beside = board.Place(NewUnit(2, Faction.Enemy).Build(), new HexCoord(3, 2));
+        var target = board.Place(NewUnit(3, Faction.Enemy).Build(), new HexCoord(-1, 4));
+
+        MovementDecision decision = board.DecideAmong(skirmisher, target, [beside, target], allies: []);
+
+        Assert.Equal(MovementDecision.RetreatTo(new HexCoord(1, 2)), decision);
+    }
+
     [Fact]
     public void SkirmisherHoldsWhenEveryOpenRetreatHexStaysNextToAnEnemy()
     {

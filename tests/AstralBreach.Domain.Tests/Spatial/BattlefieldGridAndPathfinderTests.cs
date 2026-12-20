@@ -230,4 +230,42 @@ public sealed class BattlefieldGridAndPathfinderTests
 
         Assert.Null(pathfinder.FindNextStep(grid, start, goal, desiredRange: 1));
     }
+
+    [Theory]
+    [InlineData(BattlefieldLayout.Standard7x6)]
+    [InlineData(BattlefieldLayout.Colossal9x7)]
+    [InlineData(BattlefieldLayout.Leviathan11x8)]
+    public void IsInBoundsMatchesAllHexesAcrossBorderInteriorAndExtremeCoords(BattlefieldLayout layout)
+    {
+        var grid = new BattlefieldGrid(layout);
+        var allHexes = new HashSet<HexCoord>(grid.AllHexes);
+
+        for (int row = -1; row <= grid.Rows; row++)
+        {
+            for (int col = -1; col <= grid.Columns; col++)
+            {
+                HexCoord hex = HexCoord.FromOffset(col, row);
+                Assert.Equal(allHexes.Contains(hex), grid.IsInBounds(hex));
+            }
+        }
+
+        HexCoord[] extremes =
+        [
+            HexCoord.FromOffset(-100, 0),
+            HexCoord.FromOffset(100, 0),
+            HexCoord.FromOffset(0, -100),
+            HexCoord.FromOffset(0, 100),
+            HexCoord.FromOffset(-100, -100),
+            HexCoord.FromOffset(100, 100),
+            new HexCoord(int.MinValue, 0),
+            new HexCoord(int.MaxValue, 0),
+            new HexCoord(0, int.MinValue),
+            new HexCoord(0, int.MaxValue),
+        ];
+        foreach (HexCoord hex in extremes)
+        {
+            Assert.False(grid.IsInBounds(hex));
+            Assert.DoesNotContain(hex, allHexes);
+        }
+    }
 }

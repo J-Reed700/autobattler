@@ -83,7 +83,7 @@ internal sealed class BattleSnapshotBuilder
 
     private BattlefieldSnapshot BuildBattlefield() =>
         new(
-            Units: _battle.GetAliveUnits().OrderBy(u => u.Id).Select(BuildUnit).ToList(),
+            Units: _battle.GetAliveUnits().Select(BuildUnit).ToList(),
             ActiveTraits: BuildActiveTraits(Faction.Player),
             EnemyActiveTraits: BuildActiveTraits(Faction.Enemy));
 
@@ -193,7 +193,7 @@ internal sealed class BattleSnapshotBuilder
         List<PositionedUnit> playerTargets =
             _battle.GetAliveUnits(Faction.Player).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
         List<PositionedUnit> enemyUnits =
-            _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
+            _battle.GetAliveUnits(Faction.Enemy).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
 
         TraitSynergies enemySynergies = _battle.SynergiesOf(Faction.Enemy);
         var intents = new List<EnemyIntentSnapshot>();

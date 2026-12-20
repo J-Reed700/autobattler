@@ -72,20 +72,32 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
 
         foreach (PositionedUnit vip in vips)
         {
-            PositionedUnit? threat = situation.Enemies
-                .Where(e => vip.DistanceTo(e) <= VipThreatRadius)
-                .OrderBy(e => vip.DistanceTo(e))
-                .ThenBy(e => e.Unit.Id)
-                .Cast<PositionedUnit?>()
-                .FirstOrDefault();
-
-            if (threat.HasValue)
+            if (FindClosestThreat(vip, situation.Enemies) is { } threat)
             {
-                return (vip, threat.Value);
+                return (vip, threat);
             }
         }
 
         return null;
+    }
+
+    private static PositionedUnit? FindClosestThreat(PositionedUnit vip, IReadOnlyList<PositionedUnit> enemies)
+    {
+        PositionedUnit? best = null;
+        int bestDist = int.MaxValue;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            PositionedUnit enemy = enemies[i];
+            int dist = vip.DistanceTo(enemy);
+            if (dist <= VipThreatRadius &&
+                (!best.HasValue || dist < bestDist || (dist == bestDist && enemy.Unit.Id < best.Value.Unit.Id)))
+            {
+                best = enemy;
+                bestDist = dist;
+            }
+        }
+
+        return best;
     }
 
     private static bool IsWoundedProtectee(Unit unit) =>
@@ -97,12 +109,24 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
         IEnumerable<HexCoord> neighbors = grid.GetUnitPosition(vip.Unit.Id).HasValue
             ? grid.NeighborsOf(vip.Unit.Id)
             : grid.GetValidNeighbors(vip.Pos);
-        return neighbors
-            .Where(h => !grid.IsOccupied(h))
-            .OrderBy(h => threat.DistanceTo(h))
-            .ThenBy(h => actorPos.DistanceTo(h))
-            .ThenBy(h => h)
-            .Cast<HexCoord?>()
-            .FirstOrDefault();
+
+        HexCoord? best = null;
+        (int ThreatDist, int ActorDist, HexCoord Hex) bestKey = default;
+        foreach (HexCoord hex in neighbors)
+        {
+            if (grid.IsOccupied(hex))
+            {
+                continue;
+            }
+
+            var key = (threat.DistanceTo(hex), actorPos.DistanceTo(hex), hex);
+            if (!best.HasValue || key.CompareTo(bestKey) < 0)
+            {
+                best = hex;
+                bestKey = key;
+            }
+        }
+
+        return best;
     }
 }

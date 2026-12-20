@@ -13,6 +13,9 @@ public sealed class ThreatTable : IReadOnlyThreatTable
     private readonly Dictionary<(UnitId ActorId, UnitId OpponentId), double> _threat = [];
     private readonly Dictionary<UnitId, UnitId> _locks = [];
     private readonly Dictionary<(Faction CommanderFaction, UnitId AttackerId), double> _commanderThreats = [];
+    private readonly List<(UnitId ActorId, UnitId OpponentId)> _threatKeyBuffer = [];
+    private readonly List<(Faction CommanderFaction, UnitId AttackerId)> _commanderKeyBuffer = [];
+    private readonly List<UnitId> _lockKeyBuffer = [];
 
     public double ThreatOf(UnitId actorId, UnitId opponentId) =>
         _threat.TryGetValue((actorId, opponentId), out double value) ? value : 0.0;
@@ -92,10 +95,16 @@ public sealed class ThreatTable : IReadOnlyThreatTable
     public void ClearActor(UnitId actorId)
     {
         _locks.Remove(actorId);
-        foreach ((UnitId ActorId, UnitId OpponentId) key in _threat.Keys.Where(k => k.ActorId == actorId).ToList())
+        _threatKeyBuffer.Clear();
+        foreach ((UnitId ActorId, UnitId OpponentId) key in _threat.Keys)
         {
-            _threat.Remove(key);
+            if (key.ActorId == actorId)
+            {
+                _threatKeyBuffer.Add(key);
+            }
         }
+
+        RemoveBuffered(_threat, _threatKeyBuffer);
     }
 
     public void SeedSquadThreat(IEnumerable<Unit> actors, UnitId targetId, double amount)
@@ -122,34 +131,61 @@ public sealed class ThreatTable : IReadOnlyThreatTable
 
     public void DecayTick()
     {
-        DecayMap(_threat, ThreatTuning.ThreatRetentionPerTick, static k => k.ActorId, static k => k.OpponentId);
-        DecayMap(_commanderThreats, ThreatTuning.CommanderThreatRetentionPerTick, static k => k.CommanderFaction, static k => k.AttackerId);
+        DecayMap(_threat, _threatKeyBuffer, ThreatTuning.ThreatRetentionPerTick);
+        DecayMap(_commanderThreats, _commanderKeyBuffer, ThreatTuning.CommanderThreatRetentionPerTick);
     }
 
     public void Forget(UnitId unitId)
     {
         _locks.Remove(unitId);
-        foreach (UnitId actorId in _locks.Where(kv => kv.Value == unitId).Select(kv => kv.Key).ToList())
-        {
-            _locks.Remove(actorId);
-        }
-
-        foreach ((UnitId ActorId, UnitId OpponentId) key in _threat.Keys.Where(k => k.ActorId == unitId || k.OpponentId == unitId).ToList())
-        {
-            _threat.Remove(key);
-        }
-
-        foreach ((Faction CommanderFaction, UnitId AttackerId) key in _commanderThreats.Keys.Where(k => k.AttackerId == unitId).ToList())
-        {
-            _commanderThreats.Remove(key);
-        }
+        RemoveLocksTargeting(unitId);
+        RemoveThreatInvolving(unitId);
+        RemoveCommanderThreatsFrom(unitId);
     }
 
-    private static void DecayMap<TKey, TFirst, TSecond>(
-        Dictionary<TKey, double> map,
-        double retentionPerTick,
-        Func<TKey, TFirst> firstOrder,
-        Func<TKey, TSecond> secondOrder)
+    private void RemoveLocksTargeting(UnitId targetId)
+    {
+        _lockKeyBuffer.Clear();
+        foreach (KeyValuePair<UnitId, UnitId> pair in _locks)
+        {
+            if (pair.Value == targetId)
+            {
+                _lockKeyBuffer.Add(pair.Key);
+            }
+        }
+
+        RemoveBuffered(_locks, _lockKeyBuffer);
+    }
+
+    private void RemoveThreatInvolving(UnitId unitId)
+    {
+        _threatKeyBuffer.Clear();
+        foreach ((UnitId ActorId, UnitId OpponentId) key in _threat.Keys)
+        {
+            if (key.ActorId == unitId || key.OpponentId == unitId)
+            {
+                _threatKeyBuffer.Add(key);
+            }
+        }
+
+        RemoveBuffered(_threat, _threatKeyBuffer);
+    }
+
+    private void RemoveCommanderThreatsFrom(UnitId attackerId)
+    {
+        _commanderKeyBuffer.Clear();
+        foreach ((Faction CommanderFaction, UnitId AttackerId) key in _commanderThreats.Keys)
+        {
+            if (key.AttackerId == attackerId)
+            {
+                _commanderKeyBuffer.Add(key);
+            }
+        }
+
+        RemoveBuffered(_commanderThreats, _commanderKeyBuffer);
+    }
+
+    private static void DecayMap<TKey>(Dictionary<TKey, double> map, List<TKey> keyBuffer, double retentionPerTick)
         where TKey : notnull
     {
         if (map.Count == 0)
@@ -157,9 +193,15 @@ public sealed class ThreatTable : IReadOnlyThreatTable
             return;
         }
 
-        List<TKey> keys = [.. map.Keys.OrderBy(firstOrder).ThenBy(secondOrder)];
-        foreach (TKey key in keys)
+        keyBuffer.Clear();
+        foreach (TKey key in map.Keys)
         {
+            keyBuffer.Add(key);
+        }
+
+        for (int i = 0; i < keyBuffer.Count; i++)
+        {
+            TKey key = keyBuffer[i];
             double decayed = map[key] * retentionPerTick;
             if (decayed < ThreatTuning.PruneThreshold)
             {
@@ -170,6 +212,19 @@ public sealed class ThreatTable : IReadOnlyThreatTable
                 map[key] = decayed;
             }
         }
+
+        keyBuffer.Clear();
+    }
+
+    private static void RemoveBuffered<TKey, TValue>(Dictionary<TKey, TValue> map, List<TKey> keyBuffer)
+        where TKey : notnull
+    {
+        for (int i = 0; i < keyBuffer.Count; i++)
+        {
+            map.Remove(keyBuffer[i]);
+        }
+
+        keyBuffer.Clear();
     }
 
     private void AddPassiveThreat(Unit actor, UnitId opponentId, double amount)

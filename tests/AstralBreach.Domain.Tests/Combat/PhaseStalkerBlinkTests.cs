@@ -78,6 +78,41 @@ public sealed class PhaseStalkerBlinkTests
         Assert.True(highPos.DistanceTo(blink.Destination.Value) > 1);
     }
 
+    /// <summary>
+    /// A LowestHp stalker blinks beside the enemy with the least health plus shield: the shielded one has the least HP
+    /// but more in all. Of the two left as low, the lower ID, listed last, is the anchor.
+    /// </summary>
+    [Fact]
+    public void LowestHpAnchorIsTheLeastHealthPlusShieldThenTheLowerId()
+    {
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
+        var policy = new PhaseStalkerMovementPolicy(new ApproachTargetMovementPolicy(new AStarHexPathfinder()));
+        Unit stalker = NewUnit(1, Faction.Enemy).Moving(MovementArchetype.PhaseStalker).Targeting(TargetingPriority.LowestHp).Build();
+        Unit shielded = NewUnit(2, Faction.Player).WithHp(100, 30).Build();
+        _ = shielded.AddShield(40);
+        Unit higherId = NewUnit(5, Faction.Player).WithHp(100, 50).Build();
+        Unit lowerId = NewUnit(4, Faction.Player).WithHp(100, 50).Build();
+        HexCoord stalkerPos = HexCoord.FromOffset(6, 2);
+        PositionedUnit[] foes =
+        [
+            new(shielded, HexCoord.FromOffset(0, 0)),
+            new(higherId, HexCoord.FromOffset(0, 5)),
+            new(lowerId, HexCoord.FromOffset(3, 2)),
+        ];
+        Assert.True(shielded.CurrentHp < lowerId.CurrentHp);
+        grid.TryPlace(stalker.Id, stalkerPos, UnitFootprint.Single);
+        foreach (PositionedUnit foe in foes)
+        {
+            grid.TryPlace(foe.Unit.Id, foe.Pos, UnitFootprint.Single);
+        }
+
+        MovementDecision blink = policy.DecideMove(new MovementSituation(
+            new(stalker, stalkerPos), foes[0], foes, [], grid, EmptyThreatTable.Instance));
+
+        Assert.Equal(MovementActionType.Blink, blink.Action);
+        Assert.Equal([2, 2, 1], foes.Select(foe => Math.Min(2, foe.Pos.DistanceTo(blink.Destination!.Value))));
+    }
+
     [Fact]
     public void CommanderHunterBlinkThrowsWhenMultipleEnemyCommandersExist()
     {

@@ -11,8 +11,18 @@ namespace AstralBreach.Domain.Combat.Policies;
 /// </summary>
 internal static class BulwarkCommanderDefense
 {
-    public static bool IsEngaged(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies) =>
-        enemies.Any(actor.CanReach);
+    public static bool IsEngaged(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
+    {
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (actor.CanReach(enemies[i]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     public static bool IsCloseAttacker(
         PositionedUnit leader,
@@ -57,8 +67,24 @@ internal static class BulwarkCommanderDefense
             ? leader
             : null;
 
-    private static PositionedUnit? FindLeader(IReadOnlyList<PositionedUnit> allies) =>
-        allies.Where(a => a.Unit.IsLeader).Cast<PositionedUnit?>().SingleOrDefault();
+    private static PositionedUnit? FindLeader(IReadOnlyList<PositionedUnit> allies)
+    {
+        PositionedUnit? found = null;
+        for (int i = 0; i < allies.Count; i++)
+        {
+            if (allies[i].Unit.IsLeader)
+            {
+                if (found.HasValue)
+                {
+                    throw new InvalidOperationException("More than one allied leader is present.");
+                }
+
+                found = allies[i];
+            }
+        }
+
+        return found;
+    }
 
     private static PositionedUnit? PickTopAttacker(
         IEnumerable<PositionedUnit> candidates,
