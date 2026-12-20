@@ -11,6 +11,7 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
 
     private readonly List<ListenerRegistration> _listeners = [];
     private readonly Queue<IDomainEvent> _queue = new();
+    private ListenerRegistration[]? _listenerSnapshot;
     private long _nextSequence;
     private bool _isFlushing;
 
@@ -36,11 +37,15 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
             int prio = a.Listener.Priority.CompareTo(b.Listener.Priority);
             return prio != 0 ? prio : a.Sequence.CompareTo(b.Sequence);
         });
+        _listenerSnapshot = null;
     }
 
     public void UnregisterListener(IDomainEventListener listener)
     {
-        _listeners.RemoveAll(r => ReferenceEquals(r.Listener, listener));
+        if (_listeners.RemoveAll(r => ReferenceEquals(r.Listener, listener)) > 0)
+        {
+            _listenerSnapshot = null;
+        }
     }
 
     public void Publish(IDomainEvent domainEvent)
@@ -70,8 +75,8 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
                 IDomainEvent current = _queue.Dequeue();
                 processedCount++;
 
-                // Snapshot active listeners to safely tolerate mid-flush registrations/removals.
-                var snapshot = _listeners.ToArray();
+                // Reuse the listener snapshot until registrations change so mid-flush edits never affect the active dispatch.
+                ListenerRegistration[] snapshot = _listenerSnapshot ??= [.. _listeners];
                 for (int i = 0; i < snapshot.Length; i++)
                 {
                     if (snapshot[i].Listener.IsActive)

@@ -38,31 +38,51 @@ internal sealed class UnitRelocation(
 
     private HexCoord? ChooseDensestEnemyRow(Unit target)
     {
-        List<PositionedUnit> enemies = LivingEnemiesOf(target);
+        List<PositionedUnit> enemies = roster.GetPositionedAlive(target.Faction.Opposing());
         HexCoord current = roster.PositionOfPlaced(target);
         UnitFootprint footprint = target.Definition.Profile.Footprint;
 
-        return CandidateAnchorsOnOwnSide(target)
-            .OrderByDescending(anchor => EnemyRowOverlapCount(footprint, anchor, enemies))
-            .ThenBy(anchor => TotalDistanceToEnemies(footprint, anchor, enemies))
-            .ThenBy(anchor => anchor == current ? 1 : 0)
-            .ThenBy(anchor => anchor)
-            .Cast<HexCoord?>()
-            .FirstOrDefault();
+        HexCoord? best = null;
+        (int NegOverlap, int TotalDist, int CurrentRank, HexCoord Anchor) bestKey = default;
+        foreach (HexCoord anchor in CandidateAnchorsOnOwnSide(target))
+        {
+            var key = (
+                -EnemyRowOverlapCount(footprint, anchor, enemies),
+                TotalDistanceToEnemies(footprint, anchor, enemies),
+                anchor == current ? 1 : 0,
+                anchor);
+            if (!best.HasValue || key.CompareTo(bestKey) < 0)
+            {
+                best = anchor;
+                bestKey = key;
+            }
+        }
+
+        return best;
     }
 
     private HexCoord? ChooseFurthestFromEnemies(Unit target)
     {
-        List<PositionedUnit> enemies = LivingEnemiesOf(target);
+        List<PositionedUnit> enemies = roster.GetPositionedAlive(target.Faction.Opposing());
         HexCoord current = roster.PositionOfPlaced(target);
         UnitFootprint footprint = target.Definition.Profile.Footprint;
 
-        return CandidateAnchorsOnOwnSide(target)
-            .OrderByDescending(anchor => DistanceToNearestEnemy(footprint, anchor, enemies))
-            .ThenBy(anchor => anchor == current ? 1 : 0)
-            .ThenBy(anchor => anchor)
-            .Cast<HexCoord?>()
-            .FirstOrDefault();
+        HexCoord? best = null;
+        (int NegNearest, int CurrentRank, HexCoord Anchor) bestKey = default;
+        foreach (HexCoord anchor in CandidateAnchorsOnOwnSide(target))
+        {
+            var key = (
+                -DistanceToNearestEnemy(footprint, anchor, enemies),
+                anchor == current ? 1 : 0,
+                anchor);
+            if (!best.HasValue || key.CompareTo(bestKey) < 0)
+            {
+                best = anchor;
+                bestKey = key;
+            }
+        }
+
+        return best;
     }
 
     private IEnumerable<HexCoord> CandidateAnchorsOnOwnSide(Unit target) =>
@@ -111,10 +131,10 @@ internal sealed class UnitRelocation(
 
     private bool CanOccupyWithoutImmovable(Unit target, HexCoord anchor)
     {
-        ImmutableArray<HexCoord> hexes = UnitFootprints.OccupiedHexes(target.Definition.Profile.Footprint, anchor);
-        for (int i = 0; i < hexes.Length; i++)
+        ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(target.Definition.Profile.Footprint);
+        for (int i = 0; i < offsets.Length; i++)
         {
-            HexCoord hex = hexes[i];
+            HexCoord hex = anchor.Add(offsets[i]);
             if (!roster.Grid.IsInBounds(hex))
             {
                 return false;
@@ -201,22 +221,39 @@ internal sealed class UnitRelocation(
         return best;
     }
 
-    private List<PositionedUnit> LivingEnemiesOf(Unit target) =>
-        roster.GetAlive(target.Faction.Opposing())
-            .Select(unit => (Unit: unit, Pos: roster.PositionOf(unit.Id)))
-            .Where(pair => pair.Pos.HasValue)
-            .Select(pair => new PositionedUnit(pair.Unit, pair.Pos!.Value))
-            .ToList();
-
     private static int EnemyRowOverlapCount(UnitFootprint footprint, HexCoord anchor, List<PositionedUnit> enemies)
     {
         var rows = new HashSet<int>();
-        foreach (HexCoord hex in UnitFootprints.OccupiedHexes(footprint, anchor))
+        ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(footprint);
+        for (int i = 0; i < offsets.Length; i++)
         {
-            rows.Add(hex.ToOffset().Row);
+            rows.Add(anchor.Add(offsets[i]).ToOffset().Row);
         }
 
-        return enemies.Count(enemy => enemy.OccupiedHexes.Any(hex => rows.Contains(hex.ToOffset().Row)));
+        int count = 0;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (TouchesAnyRow(enemies[i], rows))
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private static bool TouchesAnyRow(PositionedUnit enemy, HashSet<int> rows)
+    {
+        ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(enemy.Footprint);
+        for (int i = 0; i < offsets.Length; i++)
+        {
+            if (rows.Contains(enemy.Pos.Add(offsets[i]).ToOffset().Row))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static int TotalDistanceToEnemies(UnitFootprint footprint, HexCoord anchor, List<PositionedUnit> enemies)

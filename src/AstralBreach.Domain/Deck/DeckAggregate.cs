@@ -23,14 +23,20 @@ public sealed class DeckAggregate : IDeckView
 
         _drawPile.AddRange(startingCards);
         rng.Shuffle(_drawPile);
+        DrawPile = _drawPile.AsReadOnly();
+        Hand = _hand.AsReadOnly();
+        DiscardPile = _discardPile.AsReadOnly();
+        DeployedPile = _deployedPile.AsReadOnly();
+        ExhaustedPile = _exhaustedPile.AsReadOnly();
+        FracturedPile = _fracturedPile.AsReadOnly();
     }
 
-    public IReadOnlyList<CardInstance> DrawPile => _drawPile.AsReadOnly();
-    public IReadOnlyList<CardInstance> Hand => _hand.AsReadOnly();
-    public IReadOnlyList<CardInstance> DiscardPile => _discardPile.AsReadOnly();
-    public IReadOnlyList<CardInstance> DeployedPile => _deployedPile.AsReadOnly();
-    public IReadOnlyList<CardInstance> ExhaustedPile => _exhaustedPile.AsReadOnly();
-    public IReadOnlyList<CardInstance> FracturedPile => _fracturedPile.AsReadOnly();
+    public IReadOnlyList<CardInstance> DrawPile { get; }
+    public IReadOnlyList<CardInstance> Hand { get; }
+    public IReadOnlyList<CardInstance> DiscardPile { get; }
+    public IReadOnlyList<CardInstance> DeployedPile { get; }
+    public IReadOnlyList<CardInstance> ExhaustedPile { get; }
+    public IReadOnlyList<CardInstance> FracturedPile { get; }
 
     public CardInstance? FindInHand(CardInstanceId id)
     {

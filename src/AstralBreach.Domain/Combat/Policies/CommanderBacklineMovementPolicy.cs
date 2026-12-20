@@ -19,7 +19,7 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
     {
         PositionedUnit actor = situation.Actor;
 
-        int nearestEnemyDist = situation.Enemies.Min(e => actor.DistanceTo(e));
+        int nearestEnemyDist = MinDistanceToEnemies(actor, situation.Enemies);
 
         // Step 1 — Self-Preservation Kiting (Threatened)
         bool wounded = actor.Unit.CurrentHp * 100 <= actor.Unit.Stats.MaxHp * WoundedHpPercent;
@@ -44,24 +44,45 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
         PositionedUnit actor = situation.Actor;
         IHexGridReadOnly grid = situation.Grid;
 
-        var openNeighbors = grid.GetValidNeighbors(actor.Pos)
-            .Where(h => !grid.IsOccupied(h))
-            .Select(h => (Hex: h, MinDist: situation.Enemies.Min(e => e.DistanceTo(h))))
-            .OrderByDescending(candidate => candidate.MinDist)
-            .ThenBy(candidate => actor.Unit.Faction.ForwardColumn(candidate.Hex))
-            .ThenBy(candidate => candidate.Hex)
-            .ToList();
-
-        if (openNeighbors.Count > 0 && openNeighbors[0].MinDist > nearestEnemyDist)
+        HexCoord? bestHex = null;
+        int bestMinDist = -1;
+        (int NegMinDist, int ForwardCol, HexCoord Hex) bestKey = default;
+        foreach (HexCoord hex in grid.GetValidNeighbors(actor.Pos))
         {
-            return MovementDecision.StepTo(openNeighbors[0].Hex);
+            if (grid.IsOccupied(hex))
+            {
+                continue;
+            }
+
+            int minDist = MinDistanceToEnemies(hex, situation.Enemies);
+            var key = (-minDist, actor.Unit.Faction.ForwardColumn(hex), hex);
+            if (!bestHex.HasValue || key.CompareTo(bestKey) < 0)
+            {
+                bestHex = hex;
+                bestMinDist = minDist;
+                bestKey = key;
+            }
         }
 
-        return null;
+        return bestHex.HasValue && bestMinDist > nearestEnemyDist
+            ? MovementDecision.StepTo(bestHex.Value)
+            : null;
     }
 
-    private static bool HasAlliedFrontline(MovementSituation situation) =>
-        situation.Allies.Any(a => a.Unit.IsAlive && a.Unit.Definition.Profile.UnitClass != UnitClass.Banner);
+    private static bool HasAlliedFrontline(MovementSituation situation)
+    {
+        IReadOnlyList<PositionedUnit> allies = situation.Allies;
+        for (int i = 0; i < allies.Count; i++)
+        {
+            Unit unit = allies[i].Unit;
+            if (unit.IsAlive && unit.Definition.Profile.UnitClass != UnitClass.Banner)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private MovementDecision EdgeTowardTarget(MovementSituation situation)
     {
@@ -69,11 +90,41 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
         int range = actor.Unit.Stats.Range;
 
         HexCoord? next = pathfinder.FindNextStep(situation.Grid, actor.Pos, situation.Target.Pos, situation.Target.Footprint, range);
-        if (next.HasValue && situation.Enemies.Min(e => e.DistanceTo(next.Value)) >= Math.Max(MinEdgeDistanceFromEnemies, range))
+        if (next.HasValue && MinDistanceToEnemies(next.Value, situation.Enemies) >= Math.Max(MinEdgeDistanceFromEnemies, range))
         {
             return MovementDecision.StepTo(next.Value);
         }
 
         return MovementDecision.Stay;
+    }
+
+    private static int MinDistanceToEnemies(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
+    {
+        int min = int.MaxValue;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            int dist = actor.DistanceTo(enemies[i]);
+            if (dist < min)
+            {
+                min = dist;
+            }
+        }
+
+        return min;
+    }
+
+    private static int MinDistanceToEnemies(HexCoord hex, IReadOnlyList<PositionedUnit> enemies)
+    {
+        int min = int.MaxValue;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            int dist = enemies[i].DistanceTo(hex);
+            if (dist < min)
+            {
+                min = dist;
+            }
+        }
+
+        return min;
     }
 }

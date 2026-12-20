@@ -8,7 +8,16 @@ internal static class ReachPreference
     /// <summary>The enemies <paramref name="inReach"/> accepts, or every one of them when it accepts none.</summary>
     public static IReadOnlyList<PositionedUnit> InReachOrAll(IReadOnlyList<PositionedUnit> enemies, Func<PositionedUnit, bool> inReach)
     {
-        List<PositionedUnit> reachable = enemies.Where(inReach).ToList();
-        return reachable.Count > 0 ? reachable : enemies;
+        List<PositionedUnit>? reachable = null;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (inReach(enemies[i]))
+            {
+                reachable ??= new List<PositionedUnit>(enemies.Count);
+                reachable.Add(enemies[i]);
+            }
+        }
+
+        return reachable is { Count: > 0 } ? reachable : enemies;
     }
 }

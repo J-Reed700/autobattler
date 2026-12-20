@@ -23,10 +23,20 @@ namespace AstralBreach.Application.Services;
 public sealed class BattleFactory
 {
     private readonly IContentCatalog _catalog;
+    private readonly IReadOnlyList<IStatusEffectHandler> _statusHandlers;
+    private readonly EffectExecutor _effectExecutor;
+    private readonly TargetingPolicyResolver _targetingResolver;
+    private readonly CardPlayService _cardPlayService;
+    private readonly CombatTickService _tickService;
 
     public BattleFactory(IContentCatalog catalog)
     {
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+        _statusHandlers = CreateStatusHandlers();
+        _effectExecutor = new EffectExecutor();
+        _targetingResolver = new TargetingPolicyResolver();
+        _cardPlayService = new CardPlayService(_effectExecutor);
+        _tickService = new CombatTickService(_targetingResolver, new MovementPolicyResolver(new AStarHexPathfinder()), _effectExecutor);
     }
 
     /// <summary>
@@ -44,21 +54,17 @@ public sealed class BattleFactory
         var rng = new DeterministicRng(config.Seed);
         BattleSetup setup = CreateSetup(config);
         BattlefieldGrid grid = CreateGrid(setup.Encounter.BoardLayout);
-        var pathfinder = new AStarHexPathfinder();
         var eventBus = new SynchronousDomainEventBus();
         // Registered before the aggregate exists so the setup events its constructor flushes are recorded too.
         var eventRecorder = new BattleEventRecorder();
         eventBus.RegisterListener(eventRecorder);
-        var effectExecutor = new EffectExecutor();
 
         var battle = new BattleAggregate(
-            new BattleServices(grid, new DeckAggregate(BuildCardInstances(config.Deck), rng), eventBus, rng, effectExecutor, CreateStatusHandlers()),
+            new BattleServices(grid, new DeckAggregate(BuildCardInstances(config.Deck), rng), eventBus, rng, _effectExecutor, _statusHandlers),
             setup);
 
-        var targetingResolver = new TargetingPolicyResolver();
-        IBattleModeController modeController = CreateModeController(config, effectExecutor, targetingResolver, pathfinder);
-
-        var snapshotBuilder = new BattleSnapshotBuilder(battle, targetingResolver, _catalog.Units, _catalog.Augments);
+        IBattleModeController modeController = CreateModeController(config);
+        var snapshotBuilder = new BattleSnapshotBuilder(battle, _targetingResolver, _catalog.Units, _catalog.Augments);
         return new BattleSession(battle, modeController, snapshotBuilder, eventRecorder);
     }
 
@@ -99,23 +105,12 @@ public sealed class BattleFactory
         new BlightHandler()
     ];
 
-    private static IBattleModeController CreateModeController(
-        BattleSetupConfig config,
-        IEffectExecutor effectExecutor,
-        TargetingPolicyResolver targetingResolver,
-        AStarHexPathfinder pathfinder)
+    private IBattleModeController CreateModeController(BattleSetupConfig config) => config.Mode switch
     {
-        var cardPlayService = new CardPlayService(effectExecutor);
-        var movementResolver = new MovementPolicyResolver(pathfinder);
-        var tickService = new CombatTickService(targetingResolver, movementResolver, effectExecutor);
-
-        return config.Mode switch
-        {
-            BattleModeKind.TacticalClash => new TacticalPulseModeController(cardPlayService, tickService, config.PulseDurationTicks),
-            BattleModeKind.RealtimeBlitz => new RealtimeBlitzModeController(cardPlayService, tickService, config.PulseDurationTicks),
-            _ => throw new ArgumentOutOfRangeException(nameof(config), $"Unsupported BattleModeKind: {config.Mode}")
-        };
-    }
+        BattleModeKind.TacticalClash => new TacticalPulseModeController(_cardPlayService, _tickService, config.PulseDurationTicks),
+        BattleModeKind.RealtimeBlitz => new RealtimeBlitzModeController(_cardPlayService, _tickService, config.PulseDurationTicks),
+        _ => throw new ArgumentOutOfRangeException(nameof(config), $"Unsupported BattleModeKind: {config.Mode}")
+    };
 
     // Card instances are numbered from 1 in deck order, so a deck always deals the same ids.
     private List<CardInstance> BuildCardInstances(IReadOnlyList<BattleDeckCard> deck) =>

@@ -29,9 +29,13 @@ internal sealed class PlayerDeployZone(BattleRoster roster)
             return true;
         }
 
-        foreach (UnitId neighbourId in roster.Grid.GetAdjacentUnitIds(coord))
+        for (int i = 0; i < HexCoord.Directions.Length; i++)
         {
-            if (neighbourId != ignoringUnitId && IsAnchor(roster.FindLiving(neighbourId)))
+            HexCoord neighbor = coord.Add(HexCoord.Directions[i]);
+            if (roster.Grid.IsInBounds(neighbor) &&
+                roster.Grid.GetOccupant(neighbor) is { } neighbourId &&
+                neighbourId != ignoringUnitId &&
+                IsAnchor(roster.FindLiving(neighbourId)))
             {
                 return true;
             }

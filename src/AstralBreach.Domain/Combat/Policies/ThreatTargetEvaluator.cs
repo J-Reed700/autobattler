@@ -16,7 +16,7 @@ internal static class ThreatTargetEvaluator
         TargetingPriority priority = actor.Unit.TargetingPriority;
         double threshold = ThresholdFor(priority);
         IReadOnlyList<PositionedUnit> pool = priority == TargetingPriority.CommanderHunter
-            ? eligible.Where(e => !e.Unit.IsCommander).ToList()
+            ? ExcludeCommanders(eligible)
             : eligible;
 
         (PositionedUnit Challenger, double Effective)? best = FindTopThreat(actor, pool, context.Threat);
@@ -58,7 +58,7 @@ internal static class ThreatTargetEvaluator
             return top.Challenger;
         }
 
-        PositionedUnit? locked = eligible.Where(e => e.Unit.Id == lockedId).Cast<PositionedUnit?>().FirstOrDefault();
+        PositionedUnit? locked = FindById(eligible, lockedId);
         if (locked is null)
         {
             return top.Challenger;
@@ -90,5 +90,43 @@ internal static class ThreatTargetEvaluator
                 ? ThreatTuning.MidRangeThreatScale
                 : ThreatTuning.FarRangeThreatScale;
         return raw * proximityScale;
+    }
+
+    private static IReadOnlyList<PositionedUnit> ExcludeCommanders(IReadOnlyList<PositionedUnit> eligible)
+    {
+        List<PositionedUnit>? filtered = null;
+        for (int i = 0; i < eligible.Count; i++)
+        {
+            if (eligible[i].Unit.IsCommander)
+            {
+                if (filtered is null)
+                {
+                    filtered = new List<PositionedUnit>(eligible.Count - 1);
+                    for (int j = 0; j < i; j++)
+                    {
+                        filtered.Add(eligible[j]);
+                    }
+                }
+            }
+            else
+            {
+                filtered?.Add(eligible[i]);
+            }
+        }
+
+        return filtered ?? eligible;
+    }
+
+    private static PositionedUnit? FindById(IReadOnlyList<PositionedUnit> eligible, UnitId targetId)
+    {
+        for (int i = 0; i < eligible.Count; i++)
+        {
+            if (eligible[i].Unit.Id == targetId)
+            {
+                return eligible[i];
+            }
+        }
+
+        return null;
     }
 }

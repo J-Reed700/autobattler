@@ -41,12 +41,14 @@ public sealed class ActMap
         {
             throw new ArgumentException($"Boss node ID '{bossNodeId}' does not exist in nodes.", nameof(bossNodeId));
         }
+
+        Nodes = _nodes.AsReadOnly();
     }
 
     public int ActNumber { get; }
     public int TotalFloors { get; }
     public int LanesPerFloor { get; }
-    public IReadOnlyList<MapNode> Nodes => _nodes.AsReadOnly();
+    public IReadOnlyList<MapNode> Nodes { get; }
     public MapNodeId BossNodeId { get; }
 
     public MapNode GetNode(MapNodeId id)

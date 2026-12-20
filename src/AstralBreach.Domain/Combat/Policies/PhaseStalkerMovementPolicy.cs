@@ -37,15 +37,32 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         if (priority == TargetingPriority.CommanderHunter &&
             CommanderScreening.FindCommander(enemies) is { } commander)
         {
-            return pool
-                .OrderBy(e => e.DistanceTo(commander))
-                .ThenBy(e => e.Unit.Id)
-                .First();
+            return PickMinAnchor(pool, e => (e.DistanceTo(commander), e.Unit.Id));
         }
 
         return priority == TargetingPriority.LowestHp
-            ? pool.OrderBy(e => e.Unit.CurrentHp + e.Unit.Shield).ThenBy(e => e.Unit.Id).First()
-            : pool.OrderByDescending(e => actor.DistanceTo(e)).ThenBy(e => e.Unit.Id).First();
+            ? PickMinAnchor(pool, static e => (e.Unit.CurrentHp + e.Unit.Shield, e.Unit.Id))
+            : PickMinAnchor(pool, e => (-actor.DistanceTo(e), e.Unit.Id));
+    }
+
+    private static PositionedUnit PickMinAnchor(
+        IReadOnlyList<PositionedUnit> pool,
+        Func<PositionedUnit, (int Score, UnitId Id)> keyOf)
+    {
+        PositionedUnit best = pool[0];
+        (int Score, UnitId Id) bestKey = keyOf(best);
+        for (int i = 1; i < pool.Count; i++)
+        {
+            PositionedUnit candidate = pool[i];
+            (int Score, UnitId Id) key = keyOf(candidate);
+            if (key.CompareTo(bestKey) < 0)
+            {
+                best = candidate;
+                bestKey = key;
+            }
+        }
+
+        return best;
     }
 
     private static HexCoord? ChooseBlinkHex(
@@ -54,27 +71,47 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         IReadOnlyList<PositionedUnit> enemies,
         IHexGridReadOnly grid)
     {
-        List<PositionedUnit> bulwarks = enemies
-            .Where(e => e.Unit.MovementArchetype == MovementArchetype.Bulwark)
-            .ToList();
-
         IEnumerable<HexCoord> candidates = grid.GetUnitPosition(anchor.Unit.Id).HasValue
             ? grid.NeighborsOf(anchor.Unit.Id)
             : grid.GetValidNeighbors(anchor.Pos);
 
-        return candidates
-            .Where(h => !grid.IsOccupied(h))
-            .OrderByDescending(h => IsOutsideBulwarkTaunt(h, bulwarks) ? 1 : 0)
-            .ThenByDescending(h => MinBulwarkDistance(h, bulwarks))
-            .ThenByDescending(h => actor.Unit.Faction.ForwardColumn(h))
-            .ThenBy(h => h)
-            .Cast<HexCoord?>()
-            .FirstOrDefault();
+        HexCoord? best = null;
+        (int TauntRank, int NegBulwarkDist, int NegForwardCol, HexCoord Hex) bestKey = default;
+        foreach (HexCoord hex in candidates)
+        {
+            if (grid.IsOccupied(hex))
+            {
+                continue;
+            }
+
+            int minBulwarkDist = MinBulwarkDistance(hex, enemies);
+            int tauntRank = minBulwarkDist > ThreatTuning.BulwarkTauntRadius ? 0 : 1;
+            var key = (tauntRank, -minBulwarkDist, -actor.Unit.Faction.ForwardColumn(hex), hex);
+            if (!best.HasValue || key.CompareTo(bestKey) < 0)
+            {
+                best = hex;
+                bestKey = key;
+            }
+        }
+
+        return best;
     }
 
-    private static bool IsOutsideBulwarkTaunt(HexCoord hex, List<PositionedUnit> bulwarks) =>
-        bulwarks.All(b => b.DistanceTo(hex) > ThreatTuning.BulwarkTauntRadius);
+    private static int MinBulwarkDistance(HexCoord hex, IReadOnlyList<PositionedUnit> enemies)
+    {
+        int min = int.MaxValue;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (enemies[i].Unit.MovementArchetype == MovementArchetype.Bulwark)
+            {
+                int dist = enemies[i].DistanceTo(hex);
+                if (dist < min)
+                {
+                    min = dist;
+                }
+            }
+        }
 
-    private static int MinBulwarkDistance(HexCoord hex, List<PositionedUnit> bulwarks) =>
-        bulwarks.Count == 0 ? int.MaxValue : bulwarks.Min(b => b.DistanceTo(hex));
+        return min;
+    }
 }

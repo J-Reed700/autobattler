@@ -118,10 +118,13 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     public IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction) => _a.Roster.LivingNeighbours(hex, faction);
 
-    /// <summary>Every unit placed, alive or dead, in id order; <see cref="GetAliveUnits"/> drops the fallen and keeps arrival order.</summary>
+    /// <summary>Every unit placed, alive or dead, in id order; <see cref="GetAliveUnits"/> drops the fallen and keeps arrival (id) order.</summary>
     public IReadOnlyList<Unit> GetAllUnits() => _a.Roster.GetAll();
 
     public IReadOnlyList<Unit> GetAliveUnits(Faction? faction = null) => _a.Roster.GetAlive(faction);
+
+    internal List<PositionedUnit> GetPositionedAliveUnits(Faction faction, UnitId? excluding = null) =>
+        _a.Roster.GetPositionedAlive(faction, excluding);
 
     /// <summary>The player's commander while it lives; the enemy's is its first living boss or commander.</summary>
     public Unit? GetCommander(Faction faction) => faction switch

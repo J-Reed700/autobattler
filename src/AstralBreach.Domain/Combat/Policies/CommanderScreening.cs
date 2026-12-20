@@ -22,13 +22,51 @@ internal static class CommanderScreening
     /// <summary>Returns non-Commander units from <paramref name="enemies"/> when any exist, falling back to <paramref name="enemies"/> only when none remain.</summary>
     public static IReadOnlyList<PositionedUnit> FilterNonCommanders(IReadOnlyList<PositionedUnit> enemies)
     {
-        List<PositionedUnit> nonCommanders = enemies.Where(e => !e.Unit.IsCommander).ToList();
-        return nonCommanders.Count > 0 ? nonCommanders : enemies;
+        int commanderCount = 0;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (enemies[i].Unit.IsCommander)
+            {
+                commanderCount++;
+            }
+        }
+
+        if (commanderCount == 0 || commanderCount == enemies.Count)
+        {
+            return enemies;
+        }
+
+        var nonCommanders = new List<PositionedUnit>(enemies.Count - commanderCount);
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (!enemies[i].Unit.IsCommander)
+            {
+                nonCommanders.Add(enemies[i]);
+            }
+        }
+
+        return nonCommanders;
     }
 
     /// <summary>Returns the single Commander in <paramref name="units"/>, or <see langword="null"/> if none is present.</summary>
-    public static PositionedUnit? FindCommander(IReadOnlyList<PositionedUnit> units) =>
-        units.Where(u => u.Unit.IsCommander).Cast<PositionedUnit?>().SingleOrDefault();
+    public static PositionedUnit? FindCommander(IReadOnlyList<PositionedUnit> units)
+    {
+        PositionedUnit? found = null;
+        for (int i = 0; i < units.Count; i++)
+        {
+            if (units[i].Unit.IsCommander)
+            {
+                if (found.HasValue)
+                {
+                    throw new InvalidOperationException("More than one Commander is present.");
+                }
+
+                found = units[i];
+            }
+        }
+
+        return found;
+    }
 
     public static IReadOnlyList<Unit> FilterUnits(Unit? actor, IReadOnlyList<Unit> enemies)
     {
@@ -37,7 +75,29 @@ internal static class CommanderScreening
             return enemies;
         }
 
-        List<Unit> nonCommanders = enemies.Where(e => !e.IsCommander).ToList();
-        return nonCommanders.Count > 0 ? nonCommanders : enemies;
+        int commanderCount = 0;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (enemies[i].IsCommander)
+            {
+                commanderCount++;
+            }
+        }
+
+        if (commanderCount == 0 || commanderCount == enemies.Count)
+        {
+            return enemies;
+        }
+
+        var nonCommanders = new List<Unit>(enemies.Count - commanderCount);
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (!enemies[i].IsCommander)
+            {
+                nonCommanders.Add(enemies[i]);
+            }
+        }
+
+        return nonCommanders;
     }
 }

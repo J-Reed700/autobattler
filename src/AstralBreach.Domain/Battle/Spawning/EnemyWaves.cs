@@ -34,16 +34,18 @@ internal sealed class EnemyWaves
         _roster = roster;
         _spawner = spawner;
         _pending = [.. ReinforcementWaves.Of(spawns, depth.Enemies)];
+        Pending = _pending.AsReadOnly();
+        Skipped = _skipped.AsReadOnly();
         TotalWaves = ReinforcementWaves.Total(_pending);
     }
 
     /// <summary>The pulse of the last wave, counted when the battle opens; the opening pulse when no wave is to come.</summary>
     public int TotalWaves { get; }
 
-    public IReadOnlyList<EnemySpawnSpec> Pending => _pending.AsReadOnly();
+    public IReadOnlyList<EnemySpawnSpec> Pending { get; }
 
     /// <summary>The spawns that never arrived, each with its reason, in the order they were due.</summary>
-    public IReadOnlyList<SkippedSpawn> Skipped => _skipped.AsReadOnly();
+    public IReadOnlyList<SkippedSpawn> Skipped { get; }
 
     public bool AnyPending => _pending.Count > 0;
 
