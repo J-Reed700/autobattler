@@ -20,10 +20,10 @@ internal static class RunEndDebriefs
         string commendation =
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"Commander {run.Commander.Definition.Name} completed all {run.Progress.TotalActs} sectors at {BreachDepthText.Named(depth)}, ") +
+                $"{run.Commander.Definition.Name} cleared all {run.Progress.TotalActs} acts at {BreachDepthText.Named(depth)} ") +
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"surviving with {hull} HP across {run.Progress.BattlesWon} engagements and {run.Progress.ElitesDefeated} elite eliminations.");
+                $"with {hull} HP ({run.Progress.BattlesWon} battles, {run.Progress.ElitesDefeated} elites).");
         return new RunEndDebriefModel(
             true,
             "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE",
@@ -43,7 +43,7 @@ internal static class RunEndDebriefs
             ? fatalSummary
             : string.Create(
                 CultureInfo.InvariantCulture,
-                $"Commander fell during Act {run.Progress.ActNumber} of {run.Progress.TotalActs}. Telemetry archive sealed.");
+                $"Commander fell in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}.");
         string? events = fatalLog.Count > 0
             ? string.Join("\n", fatalLog.TakeLast(FatalLogEntriesShown).Select(entry => $"— {entry}"))
             : null;

@@ -13,7 +13,7 @@ public sealed class ForgeConfirmMapperTests
     public void TheUpgradeWaitsForACard()
     {
         Assert.Equal(
-            new ForgeConfirmModel(false, "Select an unupgraded schematic to upgrade."),
+            new ForgeConfirmModel(false, "Pick a card to upgrade."),
             ForgeConfirmMapper.Upgrade(Forge(), _selection));
     }
 
@@ -30,7 +30,7 @@ public sealed class ForgeConfirmMapperTests
     [Fact]
     public void TheEnchantmentWaitsForACardAndAnEnchantment()
     {
-        var waiting = new ForgeConfirmModel(false, "Select both a Unit/Banner card and a Foundry Enchantment.");
+        var waiting = new ForgeConfirmModel(false, "Pick a Unit/Banner card and an Enchantment.");
         Assert.Equal(waiting, ForgeConfirmMapper.Enchant(Forge(), _selection));
 
         _selection.PickEnchantCard(new RunCardId(7));

@@ -1030,7 +1030,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -1170,12 +1170,12 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 10
-  theme_override_font_sizes/bold_font_size = 10
-  theme_override_font_sizes/bold_italics_font_size = 10
-  theme_override_font_sizes/italics_font_size = 10
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  theme_override_font_sizes/bold_italics_font_size = 11
+  theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[288] #1f57c550005c703e
+  text = text[280] #0c4d5ce55c015620
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -1936,7 +1936,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[627] #f231225957feb33d
+  text = text[605] #cecbe900a0233ad1
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -2069,7 +2069,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[429] #de1aa200d1d1100e
+  text = text[421] #885f048d00ecff21
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -2197,12 +2197,12 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 10
-  theme_override_font_sizes/bold_font_size = 10
-  theme_override_font_sizes/bold_italics_font_size = 10
-  theme_override_font_sizes/italics_font_size = 10
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  theme_override_font_sizes/bold_italics_font_size = 11
+  theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[236] #eb3c7d5e60367952
+  text = text[227] #39fa3c6ac9600e85
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -2738,7 +2738,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[132] #259ed19303efee46
+  text = "Attach to an ally — on cast: grant 15 [url=shield][u][color=#dac08c]Shield[/color][/u][/url] to adjacent allies."
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -2957,7 +2957,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[354] #471cc591f6f9eea9
+  text = text[372] #bdacb62108a5ef1c
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -4066,7 +4066,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 == checkpoint 31 at frame 32: card_arm_starforged_glaive, no Energy left
@@ -4451,7 +4451,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 == checkpoint 34 at frame 35: synthesized: the banner fractured
@@ -4728,7 +4728,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible

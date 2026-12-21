@@ -40,7 +40,7 @@ public sealed class CommanderCardMapperTests
         Assert.Equal(
             new CommanderRelicModel(
                 "Vanguard Core",
-                "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allied units within radius 2 of your Commander."),
+                "Each Clash Pulse: grant Shield equal to 40% of your Commander's Flux to allied units within 2 hexes of Commander."),
             card.Relic);
     }
 

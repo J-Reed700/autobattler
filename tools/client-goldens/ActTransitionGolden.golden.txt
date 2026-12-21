@@ -391,13 +391,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   horizontal_alignment = 1
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]VoidPortalRiftBanner/[0]~/[1]~/[0]~/[1]~ Label visible
   position = (0.0000, 0.0000)
-  size = (554.0000, 17.0000)
-  minimum_size = (554.0000, 17.0000)
+  size = (324.0000, 17.0000)
+  minimum_size = (324.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 14
-  text = "A swirling chasm tears open beyond the Mythic Breach. Claim Mythic Victory or step inside."
+  text = "A Void rift opens. Claim Mythic Victory or enter Act V."
   horizontal_alignment = 1
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer visible
   position = (0.0000, 0.0000)
@@ -874,7 +874,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[0]
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 15
-  text = "Act 2 of 5 — Molten Obsidian Reactor. Systems repaired and tactical manifest synchronized for descent."
+  text = "Act 2 of 5 — Molten Obsidian Reactor. Hull repaired. Ready for the next sector."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer visible
@@ -1132,7 +1132,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[132] #ee8e52428c53025e
+  text = text[127] #50486c562d95ec1a
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -1285,14 +1285,14 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ VBoxContainer (CosmeticTrophyShowcase) visible
   position = (0.0000, 401.0000)
   size = (940.0000, 99.0000)
-  minimum_size = (783.0000, 99.0000)
+  minimum_size = (709.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (940.0000, 99.0000)
-  minimum_size = (783.0000, 99.0000)
+  minimum_size = (709.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -1300,7 +1300,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
   size = (938.0000, 97.0000)
-  minimum_size = (781.0000, 97.0000)
+  minimum_size = (707.0000, 97.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -1317,7 +1317,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (3.0000, 0.0000)
   size = (935.0000, 97.0000)
-  minimum_size = (778.0000, 97.0000)
+  minimum_size = (704.0000, 97.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 14
@@ -1327,7 +1327,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (14.0000, 10.0000)
   size = (907.0000, 77.0000)
-  minimum_size = (750.0000, 77.0000)
+  minimum_size = (676.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 12
@@ -1379,19 +1379,19 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~/[1]~/[0]~/[2]~ VBoxContainer visible
   position = (112.0000, 0.0000)
   size = (639.0000, 77.0000)
-  minimum_size = (482.0000, 77.0000)
+  minimum_size = (408.0000, 77.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (639.0000, 14.0000)
-  minimum_size = (482.0000, 14.0000)
+  minimum_size = (377.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 10
-  text = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)  ·  FRAME SLOT  ·  RARE"
+  text = "BOSS TROPHY UNLOCKED (0 STATS)  ·  FRAME SLOT  ·  RARE"
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~/[1]~/[0]~/[2]~/[1]~ Label visible
   position = (0.0000, 17.0000)
   size = (639.0000, 20.0000)
@@ -1660,7 +1660,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[5]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "ADVANCE TO NEXT ACT"
--- checkpoint 4 at frame 5: #923d25eeb422f322 over 108 blocks
+-- checkpoint 4 at frame 5: #1cf2ee89526d607b over 108 blocks
 == checkpoint 5 at frame 6: a click on the backdrop beside the dossiers
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -1702,7 +1702,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 6 at frame 7: #972af3a8e43d9b0d over 108 blocks
+-- checkpoint 6 at frame 7: #68a11bf278fe070d over 108 blocks
 event unhandled input: "Escape"
 == checkpoint 7 at frame 8: Escape, which the transition leaves alone
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1955,7 +1955,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 12 at frame 13: #3eaefac314394938 over 108 blocks
+-- checkpoint 12 at frame 13: #129207c7aab0473d over 108 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 13 at frame 14: EQUIP ON HERO: the trophy worn
@@ -2083,7 +2083,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (940.0000, 99.0000)
-  minimum_size = (783.0000, 99.0000)
+  minimum_size = (709.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -2117,7 +2117,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 14 at frame 15: #b05e298ab8b24e0c over 108 blocks
+-- checkpoint 14 at frame 15: #cc843fad18686cc4 over 108 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 15 at frame 16: EQUIPPED: the trophy taken off
@@ -2163,7 +2163,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (940.0000, 99.0000)
-  minimum_size = (783.0000, 99.0000)
+  minimum_size = (709.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -2197,7 +2197,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP ON HERO"
--- checkpoint 16 at frame 17: #54e17ae0b6753b5d over 108 blocks
+-- checkpoint 16 at frame 17: #8fca003e05f4b487 over 108 blocks
 event RelicSelected(nanite_hive)
 event unhandled input: Left release at (719.5000, 470.0000)
 == checkpoint 17 at frame 18: CLAIM RELIC on the second dossier: claimed, the others closed
@@ -2551,7 +2551,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #e42f0ce90ae8384d over 109 blocks
+-- checkpoint 19 at frame 20: #606c99577b17caab over 109 blocks
 == checkpoint 20 at frame 21: a closed dossier's disabled UNAVAILABLE button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2592,7 +2592,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 21 at frame 22: #5074ea94f3006124 over 109 blocks
+-- checkpoint 21 at frame 22: #84a73e38b05bd4e2 over 109 blocks
 == checkpoint 22 at frame 23: the claimed dossier's disabled RELIC CLAIMED button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -2633,7 +2633,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 23 at frame 24: #beb65cc4cfd6eee0 over 109 blocks
+-- checkpoint 23 at frame 24: #2de6431a2d0edf5b over 109 blocks
 event ProceedToNextActRequested()
 == checkpoint 24 at frame 25: ADVANCE TO NEXT ACT: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -2889,7 +2889,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM RELIC"
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
--- checkpoint 26 at frame 27: #ad65bf42b95b8c90 over 108 blocks
+-- checkpoint 26 at frame 27: #6aeddd5600586eec over 108 blocks
 event ProceedToNextActRequested()
 == checkpoint 27 at frame 28: ADVANCE TO NEXT ACT with no relic claimed: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -3497,7 +3497,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (940.0000, 99.0000)
-  minimum_size = (783.0000, 99.0000)
+  minimum_size = (709.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -3619,7 +3619,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[0]
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 15
-  text = "Act 3 of 5 — Event Horizon Throne. Systems repaired and tactical manifest synchronized for descent."
+  text = "Act 3 of 5 — Event Horizon Throne. Hull repaired. Ready for the next sector."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]~ PanelContainer visible
@@ -3802,7 +3802,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[0]
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 15
-  text = "Act 2 of 5 — Molten Obsidian Reactor. Systems repaired and tactical manifest synchronized for descent."
+  text = "Act 2 of 5 — Molten Obsidian Reactor. Hull repaired. Ready for the next sector."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]~ PanelContainer visible
@@ -4175,7 +4175,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~ VBo
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~ VBoxContainer visible
   position = (0.0000, 127.0000)
   size = (940.0000, 83.0000)
-  minimum_size = (431.0000, 83.0000)
+  minimum_size = (282.0000, 83.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ Label visible
@@ -4191,7 +4191,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~ HBoxContainer visible
   position = (0.0000, 28.0000)
   size = (940.0000, 55.0000)
-  minimum_size = (431.0000, 55.0000)
+  minimum_size = (244.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
@@ -4199,7 +4199,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (940.0000, 55.0000)
-  minimum_size = (431.0000, 55.0000)
+  minimum_size = (244.0000, 55.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -4207,7 +4207,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (938.0000, 53.0000)
-  minimum_size = (429.0000, 53.0000)
+  minimum_size = (242.0000, 53.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 20
   theme_override_constants/margin_top = 18
@@ -4216,17 +4216,17 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (20.0000, 18.0000)
   size = (898.0000, 17.0000)
-  minimum_size = (389.0000, 17.0000)
+  minimum_size = (202.0000, 17.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 14
-  text = "All Boss Relics in this Sanctum Vault have already been acquired."
+  text = "You already own every Boss Relic."
   horizontal_alignment = 1
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ VBoxContainer (CosmeticTrophyShowcase) visible
   position = (0.0000, 232.0000)
   size = (940.0000, 99.0000)
-  minimum_size = (783.0000, 99.0000)
+  minimum_size = (709.0000, 99.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -4691,7 +4691,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[132] #ee8e52428c53025e
+  text = text[127] #50486c562d95ec1a
   fit_content = true
   scroll_active = false
   meta_underlined = false

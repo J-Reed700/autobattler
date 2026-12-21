@@ -27,7 +27,7 @@ internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarit
         return new PillReading(
             EmberText.Pill(embers),
             BattleTone.ForgeMoltenGold,
-            CodexHint.AfterReading($"Persistent {EmberText.Unit(embers)}: {embers}\nCarries across Clash Pulses without decaying to pay Ember ({EmberText.Glyph}) costs on Forge cards."));
+            CodexHint.AfterReading($"{EmberText.Unit(embers)}: {embers}\nPersists between Clash Pulses to pay Forge Ember ({EmberText.Glyph}) costs."));
     }
 
     /// <summary>The Polarity pill, shown once the player has conduit or an Eclipse unit fields.</summary>
@@ -43,11 +43,11 @@ internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarit
             ? new PillReading(
                 $"☀ SOLAR · CONDUIT +{conduit}",
                 BattleTone.SolarAmber,
-                CodexHint.AfterReading($"Polarity: SOLAR · Conduit +{conduit}\nRadiant offensive alignment empowering Plasma Burn and Solar abilities."))
+                CodexHint.AfterReading($"SOLAR · Conduit +{conduit}\nBoosts Plasma Burn and Solar effects."))
             : new PillReading(
                 $"☾ UMBRAL · CONDUIT +{conduit}",
                 BattleTone.UmbralViolet,
-                CodexHint.AfterReading($"Polarity: UMBRAL · Conduit +{conduit}\nTwilight defensive alignment empowering Shields and Umbral abilities."));
+                CodexHint.AfterReading($"UMBRAL · Conduit +{conduit}\nBoosts Shields and Umbral effects."));
     }
 
     // A trait the player's side has active, or that one of its units on the board carries.

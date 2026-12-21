@@ -33,10 +33,10 @@ public sealed class HeroWardrobeMapperTests
     public void TheSubtitleNamesWhoIsBeingDressedAndTalliesTheirSlotsAndTheTrophies()
     {
         Assert.Equal(
-            "Customizing Kaelen, The Reef Symbiont — 0/4 slots equipped, 0/24 trophies unlocked (Battle Drops & Mastery).",
+            "Kaelen, The Reef Symbiont — 0/4 equipped · 0/24 unlocked",
             HeroWardrobeMapper.Map(_catalog, HeroCosmeticsSnapshot.Empty, Kaelen).Subtitle);
         Assert.Equal(
-            "Customizing Kaelen, The Reef Symbiont — 1/4 slots equipped, 3/24 trophies unlocked (Battle Drops & Mastery).",
+            "Kaelen, The Reef Symbiont — 1/4 equipped · 3/24 unlocked",
             HeroWardrobeMapper.Map(_catalog, Owned(), Kaelen).Subtitle);
     }
 

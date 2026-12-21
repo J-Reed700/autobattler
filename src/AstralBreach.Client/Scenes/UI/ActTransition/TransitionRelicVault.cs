@@ -85,7 +85,7 @@ internal sealed class TransitionRelicVault
 
         var emptyLabel = new Label
         {
-            Text = "All Boss Relics in this Sanctum Vault have already been acquired.",
+            Text = "You already own every Boss Relic.",
             HorizontalAlignment = HorizontalAlignment.Center,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };

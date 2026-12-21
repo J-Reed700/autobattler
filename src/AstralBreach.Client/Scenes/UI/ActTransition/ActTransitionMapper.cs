@@ -44,10 +44,10 @@ internal static class ActTransitionMapper
         {
             ActTransitionKind.Standard => (
                 $"ACT {numeral} COMPLETE  ·  SECTOR BREACHED",
-                "Systems repaired and tactical manifest synchronized for descent."),
+                "Hull repaired. Ready for the next sector."),
             ActTransitionKind.BreachThreshold => (
                 $"ACT {numeral} COMPLETE  ·  BREACH THRESHOLD",
-                "Extract now to claim standard victory, or descend into the Mythic Breach."),
+                "Extract for victory, or descend into the Mythic Breach."),
             ActTransitionKind.VoidPortal => (
                 $"ACT {numeral} CONQUERED  ·  VOID PORTAL OPENED",
                 "BEYOND THE ASTRAL BREACH — STEP INTO THE VOID DIMENSION"),

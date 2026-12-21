@@ -27,7 +27,7 @@
     "activeAbility": {
       "id": "ab_vaelis_aegis_pulse",
       "name": "Aegis Overdrive",
-      "description": "Grant Vaelis and allies within radius 2 of her 8 (+75% Flux) Shield and deal 25% of her Flux as Flux damage to enemies within radius 1 of her target; then she and each ally within radius 1 of her slam the enemy nearest them for 15% of their Shield as Flux damage.",
+      "description": "Grant self and allies within 2 hexes 8 (+75% Flux) Shield; deal 25% Flux within 1 hex of target; then self and adjacent allies hit their nearest enemy for 15% of their Shield as Flux.",
       "effects": [
         {
           "kind": "targeted",
@@ -105,8 +105,8 @@
     "innateTriggerIds": [
       "vaelis_pulse_aegis"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "aegis_bulwark",
@@ -346,7 +346,7 @@
     "activeAbility": {
       "id": "ab_phase_rend",
       "name": "Rift Eviscerate",
-      "description": "Strike the target for 20 (+50% Flux) Kinetic damage and inflict 3 Rift Bleed.",
+      "description": "Strike the target for 20 (+50% Flux) Kinetic damage & 3 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -596,7 +596,7 @@
     "activeAbility": {
       "id": "ab_void_strike",
       "name": "Executioner's Cut",
-      "description": "Strike the target for 16 Kinetic damage and inflict 2 Rift Bleed.",
+      "description": "Strike the target for 16 Kinetic damage & 2 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -753,7 +753,7 @@
     "activeAbility": {
       "id": "ab_kaelen_blight_detonate",
       "name": "Spore Cascade",
-      "description": "Blast adjacent enemies for 10 (+45% Flux) Flux damage and 2 Blight, then burst Blight across all living enemies for 3 Flux damage per stack (consuming half, rounded up).",
+      "description": "Blast adjacent enemies for 10 (+45% Flux) Flux damage and 2 Blight, then burst Blight across all enemies (3 Flux/stack).",
       "effects": [
         {
           "kind": "targeted",
@@ -806,8 +806,8 @@
     "innateTriggerIds": [
       "ossuary_pulse_blight"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "chitin_reaver",
@@ -837,7 +837,7 @@
     "activeAbility": {
       "id": "ab_chitin_rend",
       "name": "Scythe Rend",
-      "description": "Strike the target with Kinetic claws for 13 damage and inflict 2 Blight.",
+      "description": "Strike the target with Kinetic claws for 13 damage & 2 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -1035,7 +1035,7 @@
     "activeAbility": {
       "id": "ab_behemoth_rupture",
       "name": "Reef Rupture",
-      "description": "Smash adjacent enemies for 18 (+45% Flux) Flux damage and 2 Blight, detonate all Blight on the primary target for 6 Flux damage per stack (splashing half within radius 1), and gain 30 (+40% Flux) Shield.",
+      "description": "Hit adjacent enemies for 18 (+45% Flux) Flux & 2 Blight, detonate target's Blight (6 Flux/stack; 50% splash within 1 hex), and gain 30 (+40% Flux) Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -1747,7 +1747,7 @@
     "activeAbility": {
       "id": "ab_seraphina_solar_aegis",
       "name": "Solar Aegis",
-      "description": "Grant 18 (+40% Flux) Shield to allies within radius 2 and sear adjacent enemies for 15 (+50% Flux) Flux damage and 2 Plasma Burn.",
+      "description": "Grant 18 (+40% Flux) Shield to allies within 2 hexes and sear adjacent enemies for 15 (+50% Flux) Flux damage and 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -1915,7 +1915,7 @@
     "activeAbility": {
       "id": "ab_morthos_cataclysm_of_bone",
       "name": "Abyssal Tide",
-      "description": "Burst Blight on all living enemies for 5 Flux damage per stack (consuming half, rounded up) and summon 2 Spore Skitterers.",
+      "description": "Burst Blight on all enemies (5 Flux/stack) and summon 2 Spore Skitterers.",
       "effects": [
         {
           "kind": "targeted",
@@ -1978,7 +1978,7 @@
     "activeAbility": {
       "id": "ab_chronos4_chrono_collapse",
       "name": "Chrono Collapse",
-      "description": "Inflict 2 Stasis on all enemies, blast enemies within radius 2 for 12 (+40% Flux) Flux damage, and bank 1 Energy.",
+      "description": "Inflict 2 Stasis on all enemies, blast enemies within 2 hexes for 12 (+40% Flux) Flux damage, and bank 1 Energy.",
       "effects": [
         {
           "kind": "targeted",
@@ -2172,7 +2172,7 @@
     "activeAbility": {
       "id": "ab_void_leech_soul_drain",
       "name": "Bio-Drain",
-      "description": "Drain the target for 20 (+50% Flux) Flux damage and inflict 3 Blight.",
+      "description": "Drain the target for 20 (+50% Flux) Flux damage & 3 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -2383,7 +2383,7 @@
     "activeAbility": {
       "id": "ab_forge_cataclysm",
       "name": "Molten Overdrive",
-      "description": "Erupt with molten Flux within radius 2 for 14 (+40% Flux) Flux damage and 2 Plasma Burn, gain 20 (+30% Flux) Shield, and summon a Breach Trooper.",
+      "description": "Erupt with molten Flux within 2 hexes for 14 (+40% Flux) Flux damage and 2 Plasma Burn, gain 20 (+30% Flux) Shield, and summon a Breach Trooper.",
       "effects": [
         {
           "kind": "targeted",
@@ -2655,8 +2655,8 @@
     "innateTriggerIds": [
       "vexia_pulse_chrono"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "temporal_executioner",
@@ -2762,7 +2762,7 @@
     "activeAbility": {
       "id": "ab_chrono_pierce",
       "name": "Chrono Lance",
-      "description": "Fire a piercing Flux beam along a hex line for 14 (+50% Flux) Flux damage and apply 2 Stasis to the target.",
+      "description": "Fire a piercing Flux beam along a hex line for 14 (+50% Flux) Flux damage & 2 Stasis to the target.",
       "effects": [
         {
           "kind": "targeted",
@@ -2857,7 +2857,7 @@
     "activeAbility": {
       "id": "ab_solar_mortar_shell",
       "name": "Solar Barrage",
-      "description": "Lob a solar shell at the furthest enemy, dealing 16 (+60% Flux) Flux damage and applying 3 Plasma Burn within radius 1.",
+      "description": "Lob a solar shell at the furthest enemy, dealing 16 (+60% Flux) Flux damage and applying 3 Plasma Burn within 1 hex.",
       "effects": [
         {
           "kind": "targeted",
@@ -2923,7 +2923,7 @@
     "activeAbility": {
       "id": "ab_bastion_strider_nova",
       "name": "Aegis Cataclysm",
-      "description": "Grant 24 (+50% Flux) Shield to allies within radius 1 and deal 18 (+60% Flux) Flux damage and 2 Overload to adjacent enemies.",
+      "description": "Grant 24 (+50% Flux) Shield to allies within 1 hex and deal 18 (+60% Flux) Flux damage and 2 Overload to adjacent enemies.",
       "effects": [
         {
           "kind": "targeted",
@@ -3277,7 +3277,7 @@
     "activeAbility": {
       "id": "ab_aion_stasis_wall",
       "name": "Temporal Ward",
-      "description": "Gain 26 (+40% Flux) Shield and apply 5 Stasis to adjacent enemies.",
+      "description": "Gain 26 (+40% Flux) Shield & 5 Stasis to adjacent enemies.",
       "effects": [
         {
           "kind": "targeted",
@@ -3655,7 +3655,7 @@
     "activeAbility": {
       "id": "ab_solarius_sovereign_decree",
       "name": "Sovereign Decree",
-      "description": "Temper your Sovereign Colossus (+2 Attack, +4 Max HP, +10 Shield), gain 1 Ember, and grant 10 (+35% Flux) Shield to adjacent allies.",
+      "description": "Temper Colossus (+2 Attack, +4 Max HP, +10 Shield), gain 1 Ember, and grant 10 (+35% Flux) Shield to adjacent allies.",
       "effects": [
         {
           "kind": "forgeConstruct",
@@ -3696,8 +3696,8 @@
     "innateTriggerIds": [
       "solarius_pulse_forge"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_colossus_construct",
@@ -4087,7 +4087,7 @@
     "activeAbility": {
       "id": "ab_forge_starforge_zenith",
       "name": "Starforge Zenith",
-      "description": "Deal 8 (+3 per Ember) Flux damage to ALL enemies without consuming Embers, gain 22 Shield, and gain 1 Ember.",
+      "description": "Deal 8 (+3 per Ember) Flux damage to ALL enemies (keeps Embers), gain 22 Shield, and gain 1 Ember.",
       "effects": [
         {
           "kind": "targeted",
@@ -4163,7 +4163,7 @@
     "activeAbility": {
       "id": "ab_selene_celestial_alignment",
       "name": "Celestial Alignment",
-      "description": "Shift Polarity (+1 Conduit), then unleash an Eclipse Nova (7 + 30% Flux + Conduit): Solar blasts all enemies (+1 Plasma Burn); Umbral shields all allies (+10 Mana).",
+      "description": "Shift Polarity (+1 Conduit), then Eclipse Nova (7 + 30% Flux + Conduit): Solar blasts all enemies (+1 Plasma Burn); Umbral shields all allies (+10 Mana).",
       "effects": [
         {
           "kind": "shiftPolarity",
@@ -4231,8 +4231,8 @@
     "innateTriggerIds": [
       "selene_pulse_conduit"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_sun_acolyte",
@@ -4585,7 +4585,7 @@
     "activeAbility": {
       "id": "ab_eclipse_twin_syzygy",
       "name": "Twin Syzygy",
-      "description": "Unleash an Eclipse Nova (9 + Conduit: Solar blasts all enemies + 2 Plasma Burn; Umbral shields all allies + 16 Mana), Shift Polarity (+1 Conduit), and unleash a second Eclipse Nova (7 + Conduit; Umbral + 14 Mana).",
+      "description": "Eclipse Nova (9 + Conduit — Solar: blast all + 2 Plasma Burn; Umbral: shield all + 16 Mana), Shift Polarity (+1 Conduit), then a second Nova (7 + Conduit; Umbral +14 Mana).",
       "effects": [
         {
           "kind": "polarity",
@@ -4780,8 +4780,8 @@
     "innateTriggerIds": [
       "varek_pulse_momentum"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_ram_trooper",
@@ -4881,7 +4881,7 @@
     "activeAbility": {
       "id": "ab_kinetic_grav_harpoon",
       "name": "Grav-Harpoon",
-      "description": "Pull the target enemy 2 hexes closer, deal 14 Kinetic damage, and inflict 2 Overload.",
+      "description": "Pull the target enemy 2 hexes closer, deal 14 Kinetic damage, & 2 Overload.",
       "effects": [
         {
           "kind": "targeted",
@@ -5229,7 +5229,7 @@
     "activeAbility": {
       "id": "ab_enemy_breacher_ram",
       "name": "Breacher Ram",
-      "description": "Dash 2 hexes toward the nearest foe, cleave within radius 1 for 16 Kinetic damage with 1-hex knockback, and gain 14 Shield.",
+      "description": "Dash 2 hexes toward the nearest foe, cleave within 1 hex for 16 Kinetic damage with 1-hex knockback, and gain 14 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -5804,7 +5804,7 @@
     "activeAbility": {
       "id": "ab_forge_sunblade_lunge",
       "name": "Starlight Lunge",
-      "description": "Strike the target for 14 (+40% Flux) Kinetic damage, gain +1 \u2739 Ember, and gain 12 Shield.",
+      "description": "Strike the target for 14 (+40% Flux) Kinetic damage, gain +1 ✹ Ember, and gain 12 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -5846,8 +5846,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_cinder_artificer",
@@ -5879,7 +5879,7 @@
     "activeAbility": {
       "id": "ab_forge_cinder_triage",
       "name": "Meltdown Salvo",
-      "description": "Blast the lowest-HP enemy for 16 (+65% Flux) Flux damage + 2 Plasma Burn and Temper your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
+      "description": "Blast the lowest-HP enemy for 16 (+65% Flux) Flux damage + 2 Plasma Burn and Temper Colossus (+3 Attack, +8 Max HP, +8 Shield).",
       "effects": [
         {
           "kind": "targeted",
@@ -5916,8 +5916,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_crucible_engineer",
@@ -5949,7 +5949,7 @@
     "activeAbility": {
       "id": "ab_forge_rivet_shield",
       "name": "Anvil Wall",
-      "description": "Grant all allies 8 (+3 per Temper stack) Shield and Temper your Sovereign Colossus (+2 Attack, +10 Max HP, +10 Shield).",
+      "description": "Grant all allies 8 (+3 per Temper stack) Shield and Temper Colossus (+2 Attack, +10 Max HP, +10 Shield).",
       "effects": [
         {
           "kind": "targeted",
@@ -5982,8 +5982,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_hyperion_dreadnought",
@@ -6015,7 +6015,7 @@
     "activeAbility": {
       "id": "ab_forge_hyperion_verdict",
       "name": "Solar Anvil Verdict",
-      "description": "Meteor-blast all enemies for 12 (+50% Flux, +4 per \u2739 Ember) Flux damage without consuming Embers, Temper your Sovereign Colossus (+6 Attack, +16 Max HP, +16 Shield), and gain 28 Shield.",
+      "description": "Deal 12 (+50% Flux, +4/✹ Ember) Flux to all enemies (keeps Embers), Temper Colossus (+6 Attack, +16 Max HP, +16 Shield), and gain 28 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -6065,8 +6065,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_anvil_foundry_banner",
@@ -6161,7 +6161,7 @@
     "activeAbility": {
       "id": "ab_eclipse_penumbra_cut",
       "name": "Dusk Backstab",
-      "description": "Solar: Strike the target or lowest-HP enemy for 16 (+60% Flux, +1 per Conduit) Flux damage and 2 Rift Bleed. Umbral: Grant the lowest-HP ally 16 (+60% Flux, +1 per Conduit) Shield.",
+      "description": "Solar: 16 (+60% Flux, +1/Conduit) Flux & 2 Rift Bleed to target or lowest-HP enemy. Umbral: 16 (+60% Flux, +1/Conduit) Shield to lowest-HP ally.",
       "effects": [
         {
           "kind": "polarity",
@@ -6219,8 +6219,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +15% Execute Threshold",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_dawn_templar",
@@ -6281,8 +6281,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_ember_chantress",
@@ -6314,7 +6314,7 @@
     "activeAbility": {
       "id": "ab_eclipse_ember_detonate",
       "name": "Corona Ignition",
-      "description": "Detonate Plasma Burn (6/stack + Conduit/2) and apply 2 Plasma Burn to adjacent foes.",
+      "description": "Detonate Plasma Burn (6/stack + Conduit/2) & 2 Plasma Burn to adjacent foes.",
       "effects": [
         {
           "kind": "targeted",
@@ -6356,8 +6356,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_aphelion_archon",
@@ -6427,8 +6427,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_twin_moon_totem",
@@ -6563,8 +6563,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_gravity_anchor",
@@ -6668,8 +6668,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_recoil_gunner",
@@ -6749,8 +6749,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_mach9_juggernaut",
@@ -6871,8 +6871,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_repulsor_pylon",
@@ -7016,8 +7016,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +15% Execute Threshold",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "chrono_chronarch_weaver",
@@ -7098,8 +7098,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "chrono_dilation_spire",
@@ -7199,8 +7199,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +0.15 Haste",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +0.15 Haste",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "ossuary_blight_ravager",
@@ -7276,8 +7276,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "ossuary_brood_hive",
@@ -7375,8 +7375,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "aegis_arc_dragoon",
@@ -7455,8 +7455,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "aegis_bastion_relay",
@@ -7557,8 +7557,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_flux_mechanic",
@@ -7635,8 +7635,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_void_ronin",
@@ -7700,8 +7700,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +15% Execute Threshold",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_tactician_standard",
@@ -7820,7 +7820,7 @@
     "activeAbility": {
       "id": "ab_enemy_spitter_lob",
       "name": "Corrosive Lob",
-      "description": "Hit the target for 12 (+30% Flux) Flux damage and, if it survives, apply 4 Blight to it. Then apply 2 Blight to every enemy adjacent to the target.",
+      "description": "Hit the target for 12 (+30% Flux) Flux damage and apply 4 Blight to it. Then apply 2 Blight to every enemy adjacent to the target.",
       "effects": [
         {
           "kind": "targeted",
@@ -7977,7 +7977,7 @@
     "activeAbility": {
       "id": "ab_enemy_phantom_shatter",
       "name": "Shatter Cut",
-      "description": "Strip all Shield from the target, then hit it for 16 Kinetic damage and, if it survives, apply 2 Rift Bleed.",
+      "description": "Strip all Shield from the target, then hit it for 16 Kinetic damage and apply 2 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -8245,7 +8245,7 @@
     "activeAbility": {
       "id": "ab_boss_brood_surge",
       "name": "Brood Surge",
-      "description": "Summon 2 Chitin Scuttlers on the open hexes nearest the Brood Mother and apply 2 Blight to every enemy.",
+      "description": "Summon 2 Chitin Scuttlers on the open hexes nearest the Brood Mother & 2 Blight to every enemy.",
       "effects": [
         {
           "kind": "summon",
@@ -8408,7 +8408,7 @@
     "activeAbility": {
       "id": "ab_enemy_pylon_field",
       "name": "Static Field",
-      "description": "Hit every enemy within 3 hexes of the Pylon for 10 (+30% Flux) Flux damage and apply 2 Overload to each that survives.",
+      "description": "Hit every enemy within 3 hexes of the Pylon for 10 (+30% Flux) Flux damage & 2 Overload to each that survives.",
       "effects": [
         {
           "kind": "targeted",
@@ -8475,7 +8475,7 @@
     "activeAbility": {
       "id": "ab_enemy_sniper_spike",
       "name": "Rail Spike",
-      "description": "Hit the target for 24 Kinetic damage, then knock it back up to 2 hexes away from the Sniper; running into something deals 14 damage.",
+      "description": "Hit the target for 24 Kinetic damage, then knock it back up to 2 hexes away from the Sniper; collision deals 14 damage.",
       "effects": [
         {
           "kind": "targeted",
@@ -8542,7 +8542,7 @@
     "activeAbility": {
       "id": "ab_enemy_oracle_dawn",
       "name": "Twilight Verdict",
-      "description": "In Solar polarity, heal every ally within 2 hexes, the Oracle included, for 18 (+50% Flux). In Umbral polarity, hit every enemy within 2 hexes of the target for 14 (+50% Flux) Flux damage.",
+      "description": "Solar: heal self and allies within 2 hexes for 18 (+50% Flux). Umbral: deal 14 (+50% Flux) Flux within 2 hexes of target.",
       "effects": [
         {
           "kind": "polarity",
@@ -8782,7 +8782,7 @@
     "activeAbility": {
       "id": "ab_enemy_stalker_slip",
       "name": "Temporal Ambush",
-      "description": "Hit the target for 15 Kinetic damage and, if it survives, apply 2 Rift Bleed. Then gain +0.1 Haste for the rest of the battle.",
+      "description": "Hit the target for 15 Kinetic damage and apply 2 Rift Bleed. Then gain +0.1 Haste for the rest of the battle.",
       "effects": [
         {
           "kind": "targeted",
@@ -8856,7 +8856,7 @@
     "activeAbility": {
       "id": "ab_boss_dreadnought_broadside",
       "name": "Full Broadside",
-      "description": "Hit every enemy for 11 Kinetic damage, then knock every enemy within 2 hexes of the Dreadnought back 2 hexes away from it; running into something deals 12 damage.",
+      "description": "Hit every enemy for 11 Kinetic damage, then knock every enemy within 2 hexes of the Dreadnought back 2 hexes away from it; collision deals 12 damage.",
       "effects": [
         {
           "kind": "targeted",
@@ -9156,7 +9156,7 @@
     "activeAbility": {
       "id": "ab_enemy_reaper_rot",
       "name": "Rot Detonation",
-      "description": "Apply 3 Blight to the target, then consume all its Blight to hit it for 5 Flux damage per stack; every other enemy within 1 hex of it takes half of that (at least 1).",
+      "description": "Inflict 3 Blight on target, then detonate all its Blight (5 Flux/stack; adjacent enemies take half, min 1).",
       "effects": [
         {
           "kind": "targeted",
@@ -9465,7 +9465,7 @@
     "activeAbility": {
       "id": "ab_boss_harvester_reap",
       "name": "Reaping Sweep",
-      "description": "Drag the lowest-health enemy up to 3 hexes toward the Harvester, hit every enemy within 1 hex of the Harvester for 18 True damage and, if it survives, 3 Rift Bleed, then heal the Harvester for 20.",
+      "description": "Pull lowest-HP enemy up to 3 hexes, hit enemies within 1 hex for 18 True Damage & 3 Rift Bleed, and heal self 20 HP.",
       "effects": [
         {
           "kind": "targeted",
@@ -9664,7 +9664,7 @@
     "activeAbility": {
       "id": "ab_boss_sol_maw_furnace_breath",
       "name": "Solar Furnace Breath",
-      "description": "Sweeps a 6-hex solar beam for 12 (+40% Flux) Flux damage and 3 Plasma Burn, scorching all enemies within 2 hexes for 8 (+25% Flux) Flux damage and 2 Plasma Burn.",
+      "description": "Sweep a 6-hex solar beam for 12 (+40% Flux) Flux & 3 Plasma Burn, scorching enemies within 2 hexes for 8 (+25% Flux) Flux & 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -9933,7 +9933,7 @@
         "phaseAbility": {
           "id": "ab_boss_sol_maw_supernova_extinction",
           "name": "Supernova Extinction",
-          "description": "Engulfs every enemy on the battlefield for 10 (+35% Flux) Flux damage and 2 Plasma Burn, and blasts a 6-hex solar beam for 14 (+45% Flux) Flux damage, 2 Plasma Burn, and 1 Overload.",
+          "description": "Engulfs all enemies for 10 (+35% Flux) Flux damage and 2 Plasma Burn, and blasts a 6-hex solar beam for 14 (+45% Flux) Flux damage, 2 Plasma Burn, and 1 Overload.",
           "effects": [
             {
               "kind": "targeted",
@@ -10025,7 +10025,7 @@
     "activeAbility": {
       "id": "ab_boss_malakor_soul_harvest",
       "name": "Soul Harvest",
-      "description": "Shatters the lowest-health enemy's Shield, strikes them for 16 (+50% Flux) Flux damage and 2 Blight, lashes the target (or most Blighted foe) for 10 (+35% Flux) Flux damage and 1 Blight, and heals Malakor for 18 (+40% Flux).",
+      "description": "Strip lowest-HP enemy's Shield, deal 16 (+50% Flux) Flux & 2 Blight; lash target (or most Blighted) for 10 (+35% Flux) Flux & 1 Blight; heal self 18 (+40% Flux).",
       "effects": [
         {
           "kind": "targeted",
@@ -10354,7 +10354,7 @@
     "activeAbility": {
       "id": "ab_boss_charybdis_crushing_maelstrom",
       "name": "Crushing Maelstrom",
-      "description": "Drags its target 2 hexes, shatters their Shield, pulls all foes 1 hex toward Charybdis, then cleaves every enemy within 2 hexes for 18 (+35% Flux) Kinetic damage and 2 Rift Bleed.",
+      "description": "Pull target 2 hexes, strip its Shield, pull all enemies 1 hex inward, then cleave within 2 hexes for 18 (+35% Flux) Kinetic & 2 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -11362,8 +11362,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_field_medic",
@@ -11394,7 +11394,7 @@
     "activeAbility": {
       "id": "ab_neutral_field_medic",
       "name": "Triage Pulse",
-      "description": "Heal allies within radius 2 for 14 (+60% Flux) HP, then cleanse and heal the most hurt ally for 10 (+35% Flux) HP.",
+      "description": "Heal allies within 2 hexes for 14 (+60% Flux) HP, then cleanse and heal the most hurt ally for 10 (+35% Flux) HP.",
       "effects": [
         {
           "kind": "targeted",
@@ -11443,8 +11443,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_shred_sapper",
@@ -11522,8 +11522,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_drill_sergeant",
@@ -11593,8 +11593,8 @@
     "innateTriggerIds": [
       "innate_drill_sergeant_promote"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_mana_siphon_adept",
@@ -11660,8 +11660,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_siege_ballista",
@@ -11724,8 +11724,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +25 Max HP",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +25 Max HP",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_aether_duelist",
@@ -11757,7 +11757,7 @@
     "activeAbility": {
       "id": "ab_neutral_aether_duelist",
       "name": "Phase Riposte",
-      "description": "Strip all Shield from target, deal 18 (+50% Flux) Kinetic damage, and inflict 3 Rift Bleed.",
+      "description": "Strip all Shield from target, deal 18 (+50% Flux) Kinetic damage, & 3 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -11789,8 +11789,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +15% Execute Threshold",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "neutral_astral_paragon",
@@ -11889,8 +11889,8 @@
     "innateTriggerIds": [
       "innate_astral_paragon_pulse"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "aegis_bastion_cleric",
@@ -11922,7 +11922,7 @@
     "activeAbility": {
       "id": "ab_aegis_bastion_cleric",
       "name": "Sanctuary Ward",
-      "description": "Cleanse and heal the most hurt ally for 14 (+40% Flux) HP, then grant 14 (+35% Flux) Shield to allies within radius 2.",
+      "description": "Cleanse and heal the most hurt ally for 14 (+40% Flux) HP, then grant 14 (+35% Flux) Shield to allies within 2 hexes.",
       "effects": [
         {
           "kind": "targeted",
@@ -11971,8 +11971,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "aegis_solaris_colossus",
@@ -12004,7 +12004,7 @@
     "activeAbility": {
       "id": "ab_aegis_solaris_colossus",
       "name": "Solar Aegis Slam",
-      "description": "Gain 26 (+50% Flux) Shield, then slam target for 12 + 45% of Shield as Flux damage and inflict 2 Plasma Burn.",
+      "description": "Gain 26 (+50% Flux) Shield, then slam target for 12 + 45% of Shield as Flux damage & 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -12049,8 +12049,8 @@
       "innate_solaris_colossus_thorns",
       "innate_solaris_colossus_fortify"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "ossuary_rot_alchemist",
@@ -12082,7 +12082,7 @@
     "activeAbility": {
       "id": "ab_ossuary_rot_alchemist",
       "name": "Corrosive Vial",
-      "description": "Deal 16 (+50% Flux) Flux damage and inflict 3 Blight and 1 Overload in radius 1 of target, then heal the most hurt ally for 16 (+40% Flux) and grant it +5% Leech.",
+      "description": "Deal 16 (+50% Flux) Flux damage & 3 Blight and 1 Overload in radius 1 of target, then heal the most hurt ally for 16 (+40% Flux) and grant it +5% Leech.",
       "effects": [
         {
           "kind": "targeted",
@@ -12146,8 +12146,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "ossuary_plague_tyrant",
@@ -12179,7 +12179,7 @@
     "activeAbility": {
       "id": "ab_ossuary_plague_tyrant",
       "name": "Pestilent Decree",
-      "description": "Deal 12 (+30% Flux) Flux damage and inflict 3 Blight to enemies within radius 2, heal self for 24 (+45% Flux), then burst Blight on target for 6 Flux damage per stack (consuming half, rounded up).",
+      "description": "Deal 12 (+30% Flux) Flux damage & 3 Blight to enemies within 2 hexes, heal self for 24 (+45% Flux), then burst Blight on target (6 Flux/stack).",
       "effects": [
         {
           "kind": "targeted",
@@ -12245,8 +12245,8 @@
     "innateTriggerIds": [
       "innate_plague_tyrant_miasma"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "chrono_rift_warden",
@@ -12322,8 +12322,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "chrono_aeon_sentinel",
@@ -12355,7 +12355,7 @@
     "activeAbility": {
       "id": "ab_chrono_aeon_sentinel",
       "name": "Aeon Sundial",
-      "description": "Deal 20 (+55% Flux) Flux damage and inflict 4 Rift Bleed, siphon 28 Mana (minimum 14) to 2 nearest allies, and grant allies within radius 2 +0.08 Haste.",
+      "description": "Deal 20 (+55% Flux) Flux damage & 4 Rift Bleed, siphon 28 Mana (minimum 14) to 2 nearest allies, and grant allies within 2 hexes +0.08 Haste.",
       "effects": [
         {
           "kind": "targeted",
@@ -12418,8 +12418,8 @@
     "innateTriggerIds": [
       "innate_aeon_sentinel_tempo"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_slag_artificer",
@@ -12451,7 +12451,7 @@
     "activeAbility": {
       "id": "ab_forge_slag_artificer",
       "name": "Crucible Blast",
-      "description": "Gain 1 Ember, deal 22 (+55% Flux) Flux damage with 3 Plasma Burn and 1 Overload to enemies within radius 1 of target, and shield self for 28 (+45% Flux).",
+      "description": "Gain 1 Ember, deal 22 (+55% Flux) Flux damage with 3 Plasma Burn and 1 Overload to enemies within 1 hex of target, and shield self for 28 (+45% Flux).",
       "effects": [
         {
           "kind": "gainStars",
@@ -12511,8 +12511,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_starfire_behemoth",
@@ -12544,7 +12544,7 @@
     "activeAbility": {
       "id": "ab_forge_starfire_behemoth",
       "name": "Starfire Crucible",
-      "description": "Gain 1 Ember, deal 18 (+45% Flux, +4 per Ember) Flux damage and 3 Plasma Burn to enemies within radius 1 of target, and gain 22 (+40% Flux) Shield and +1 Armor.",
+      "description": "Gain 1 Ember, deal 18 (+45% Flux, +4 per Ember) Flux damage and 3 Plasma Burn to enemies within 1 hex of target, and gain 22 (+40% Flux) Shield and +1 Armor.",
       "effects": [
         {
           "kind": "gainStars",
@@ -12614,8 +12614,8 @@
     "innateTriggerIds": [
       "innate_starfire_behemoth_forge"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +6 Thorns",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_penumbra_lancer",
@@ -12647,7 +12647,7 @@
     "activeAbility": {
       "id": "ab_eclipse_penumbra_lancer",
       "name": "Twin-Phase Thrust",
-      "description": "Gain 1 Conduit. In Solar Polarity, deal 18 (+50% Flux) Flux damage with 3 Plasma Burn and 1 Overload. In Umbral Polarity, strip Shield, deal 18 (+50% Flux) Flux damage, and inflict 3 Rift Bleed.",
+      "description": "Gain 1 Conduit. Solar: 18 (+50% Flux) Flux, 3 Plasma Burn & 1 Overload. Umbral: strip Shield, 18 (+50% Flux) Flux & 3 Rift Bleed.",
       "effects": [
         {
           "kind": "gainConduit",
@@ -12711,8 +12711,8 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_celestial_seraph",
@@ -12744,7 +12744,7 @@
     "activeAbility": {
       "id": "ab_eclipse_celestial_seraph",
       "name": "Equinox Choir",
-      "description": "Solar: grant allies within radius 2 10 (+30% Flux, +1 per Conduit) Shield and burn enemies near target for 10 (+30% Flux) Flux + 2 Plasma Burn. Umbral: strike target for 15 (+40% Flux, +2 per Conduit) Flux damage and grant adjacent allies 12 Mana. Then shift Polarity (+1 Conduit).",
+      "description": "Solar: 10 (+30% Flux, +1/Conduit) Shield to allies within 2 hexes; 10 (+30% Flux) Flux & 2 Plasma Burn near target. Umbral: 15 (+40% Flux, +2/Conduit) Flux to target & 12 Mana to adjacent allies. Shift Polarity (+1 Conduit).",
       "effects": [
         {
           "kind": "polarity",
@@ -12860,8 +12860,8 @@
     "innateTriggerIds": [
       "innate_celestial_seraph_conduit"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +1 Range",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_shock_lancer",
@@ -12893,7 +12893,7 @@
     "activeAbility": {
       "id": "ab_kinetic_shock_lancer",
       "name": "Kinetic Impale",
-      "description": "Dash up to 2 hexes toward the nearest enemy, cleave enemies within radius 1 for 20 (+45% Flux) Kinetic damage with 2 Rift Bleed, and knock back with 2 Overload on collision.",
+      "description": "Dash up to 2 hexes toward nearest enemy, cleave within 1 hex for 20 (+45% Flux) Kinetic & 2 Rift Bleed, and Knockback (+2 Overload on collision).",
       "effects": [
         {
           "kind": "targeted",
@@ -12931,8 +12931,8 @@
     "innateTriggerIds": [
       "innate_shock_lancer_shift"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_orbital_vanguard",
@@ -12964,7 +12964,7 @@
     "activeAbility": {
       "id": "ab_kinetic_orbital_vanguard",
       "name": "Orbital Breach",
-      "description": "Strip Shield and apply 2 Overload to target, dash and cleave for 18 (+40% Flux) Kinetic damage with 3 Rift Bleed collision, and gain +2 Attack and +0.06 Haste.",
+      "description": "Strip Shield & 2 Overload to target, dash and cleave for 18 (+40% Flux) Kinetic damage with 3 Rift Bleed collision, and gain +2 Attack and +0.06 Haste.",
       "effects": [
         {
           "kind": "targeted",
@@ -13018,8 +13018,8 @@
     "innateTriggerIds": [
       "innate_orbital_vanguard_momentum"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "tier2BonusSummary": "★★ Veteran: +12% Leech",
+    "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "enemy_ironclad_bulwark",
@@ -13265,7 +13265,7 @@
     "activeAbility": {
       "id": "ab_enemy_ironclad_mortar",
       "name": "Slag Barrage",
-      "description": "Bombard enemies within radius 1 of target for 16 (+45% Flux) Flux damage and 2 Plasma Burn.",
+      "description": "Bombard enemies within 1 hex of target for 16 (+45% Flux) Flux damage and 2 Plasma Burn.",
       "effects": [
         {
           "kind": "targeted",
@@ -13402,7 +13402,7 @@
     "activeAbility": {
       "id": "ab_enemy_blight_acolyte",
       "name": "Umbral Spore",
-      "description": "Deal 12 (+45% Flux) Flux damage and inflict 2 Blight on target.",
+      "description": "Deal 12 (+45% Flux) Flux damage & 2 Blight on target.",
       "effects": [
         {
           "kind": "targeted",
@@ -13460,7 +13460,7 @@
     "activeAbility": {
       "id": "ab_enemy_blight_stalker",
       "name": "Spore Blink",
-      "description": "Blink to target hex, deal 14 (+40% Flux) Flux damage, and inflict 2 Blight.",
+      "description": "Blink to target hex, deal 14 (+40% Flux) Flux damage, & 2 Blight.",
       "effects": [
         {
           "kind": "targeted",
@@ -13529,7 +13529,7 @@
     "activeAbility": {
       "id": "ab_enemy_blight_censor",
       "name": "Eclipse Purge",
-      "description": "Cleanse and heal the most hurt ally for 20 (+45% Flux) HP, and inflict 2 Blight on target.",
+      "description": "Cleanse and heal the most hurt ally for 20 (+45% Flux) HP, & 2 Blight on target.",
       "effects": [
         {
           "kind": "targeted",
@@ -13598,7 +13598,7 @@
     "activeAbility": {
       "id": "ab_enemy_blight_harbinger",
       "name": "Blight Eclipse",
-      "description": "Deal 14 (+45% Flux) Flux damage and inflict 2 Blight in radius 1 of target, then burst Blight on target for 5 Flux damage per stack (consuming half, rounded up).",
+      "description": "Deal 14 (+45% Flux) Flux damage & 2 Blight in radius 1 of target, then burst Blight on target (5 Flux/stack).",
       "effects": [
         {
           "kind": "targeted",
@@ -13678,7 +13678,7 @@
     "activeAbility": {
       "id": "ab_enemy_blight_archon",
       "name": "Penumbra Rot",
-      "description": "Inflict 3 Blight on enemies within radius 2 of target, heal self 22 (+40% Flux), and burst Blight on target for 6 Flux damage per stack (consuming half, rounded up).",
+      "description": "Inflict 3 Blight on enemies within 2 hexes of target, heal self 22 (+40% Flux), and burst Blight on target (6 Flux/stack).",
       "effects": [
         {
           "kind": "targeted",
@@ -13767,7 +13767,7 @@
     "activeAbility": {
       "id": "ab_enemy_vector_skirmisher",
       "name": "Slip Cut",
-      "description": "Deal 13 (+35% Flux) Kinetic damage and inflict 2 Rift Bleed.",
+      "description": "Deal 13 (+35% Flux) Kinetic damage & 2 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",
@@ -13903,7 +13903,7 @@
     "activeAbility": {
       "id": "ab_enemy_vector_lancer",
       "name": "Vector Charge",
-      "description": "Dash up to 2 hexes, cleave enemies within radius 1 for 16 (+35% Flux) Kinetic damage, and knock back with 2 Rift Bleed on collision.",
+      "description": "Dash up to 2 hexes, cleave enemies within 1 hex for 16 (+35% Flux) Kinetic damage, and knock back with 2 Rift Bleed on collision.",
       "effects": [
         {
           "kind": "targeted",
@@ -14095,7 +14095,7 @@
     "activeAbility": {
       "id": "ab_enemy_brood_spark",
       "name": "Static Discharge",
-      "description": "Deal 8 (+40% Flux) Flux damage and inflict 2 Overload on target.",
+      "description": "Deal 8 (+40% Flux) Flux damage & 2 Overload on target.",
       "effects": [
         {
           "kind": "targeted",
@@ -14379,7 +14379,7 @@
     "activeAbility": {
       "id": "ab_enemy_brood_overmind",
       "name": "Synaptic Storm",
-      "description": "Grant allies within radius 2 20 Mana, and blast enemies within radius 2 of target for 18 (+50% Flux) Flux damage and 2 Overload.",
+      "description": "Grant allies within 2 hexes 20 Mana, and blast enemies within 2 hexes of target for 18 (+50% Flux) Flux damage and 2 Overload.",
       "effects": [
         {
           "kind": "targeted",
@@ -14734,7 +14734,7 @@
     "activeAbility": {
       "id": "ab_enemy_null_inquisitor",
       "name": "Null Sentence",
-      "description": "Strip target's Shield, deal 24 (+55% Flux) Flux damage, and inflict 3 Stasis and 3 Rift Bleed.",
+      "description": "Strip target's Shield, deal 24 (+55% Flux) Flux damage, & 3 Stasis and 3 Rift Bleed.",
       "effects": [
         {
           "kind": "targeted",

@@ -67,16 +67,15 @@ public static class BreachDepthText
 
     private static string Sentence(BreachDepthRuleKind rule, BreachDepthModifiers depth) => rule switch
     {
-        BreachDepthRuleKind.ReinforcedVanguard => $"Enemies gain +{PercentOver(depth.Enemies.HpMultiplier)}% Max HP.",
-        BreachDepthRuleKind.HardenedOrdnance => $"Enemies gain +{PercentOver(depth.Enemies.DamageMultiplier)}% Attack & Flux.",
+        BreachDepthRuleKind.ReinforcedVanguard => $"Enemies +{PercentOver(depth.Enemies.HpMultiplier)}% HP.",
+        BreachDepthRuleKind.HardenedOrdnance => $"Enemies +{PercentOver(depth.Enemies.DamageMultiplier)}% ATK & Flux.",
         BreachDepthRuleKind.VolatileEconomy =>
-            $"Void Market prices +{PercentOver(depth.ShopPriceMultiplier)}%; start with {Amount(depth.Start.SalvageDelta)} Salvage.",
+            $"Market prices +{PercentOver(depth.ShopPriceMultiplier)}%; start {Amount(depth.Start.SalvageDelta)} Salvage.",
         BreachDepthRuleKind.AcceleratedWaves =>
-            $"Reinforcement waves (Pulse {Amount(ReinforcementWaves.FirstHastenedPulse)}+) arrive " +
-            $"{Amount(depth.Enemies.WavePulseReduction)} Pulse sooner.",
+            $"Waves (Pulse {Amount(ReinforcementWaves.FirstHastenedPulse)}+) arrive {Amount(depth.Enemies.WavePulseReduction)} Pulse sooner.",
         BreachDepthRuleKind.AstralSingularity =>
-            $"Elites & Bosses gain +{PercentOver(depth.Enemies.EliteBossHpBonusMultiplier)}% HP & " +
-            $"{PercentUnder(depth.Enemies.EliteBossCooldownMultiplier)}% shorter attack cooldowns; " +
+            $"Elites & Bosses +{PercentOver(depth.Enemies.EliteBossHpBonusMultiplier)}% HP & " +
+            $"{PercentUnder(depth.Enemies.EliteBossCooldownMultiplier)}% faster attacks; " +
             $"Commander {Amount(depth.Start.CommanderMaxHpDelta)} Max HP.",
         _ => throw new ArgumentOutOfRangeException(nameof(rule), rule, "Not a breach depth rule.")
     };

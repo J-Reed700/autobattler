@@ -768,7 +768,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   minimum_size = (100.0000, 20.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Your relics take 0% off all Void Market and Chassis Purge prices."
+  tooltip_text = "Relics cut Market and Purge prices by 0%."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ MarginContainer visible
@@ -800,7 +800,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (952.0000, 8.0000)
@@ -965,7 +965,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -1400,7 +1400,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[198] #216ac83bc392ee47
+  text = text[197] #bbaf4082eaaa6c83
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -1623,7 +1623,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[266] #60886d6977d78bba
+  text = text[263] #cf3074ef9ae3f0b2
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2192,7 +2192,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Black-market cross-faction schematic."
+  tooltip_text = "Cross-faction card."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~ MarginContainer visible
@@ -2351,7 +2351,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[295] #920b4c1600ff21a8
+  text = text[292] #2cc3fa0c868b3f6a
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -2894,7 +2894,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (475.0000, 172.0000)
-  minimum_size = (180.0000, 141.0000)
+  minimum_size = (180.0000, 126.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
@@ -2911,7 +2911,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (475.0000, 170.0000)
-  minimum_size = (180.0000, 139.0000)
+  minimum_size = (180.0000, 124.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2922,7 +2922,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (451.0000, 150.0000)
-  minimum_size = (156.0000, 119.0000)
+  minimum_size = (156.0000, 104.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3029,7 +3029,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 48.0000)
   size = (451.0000, 61.0000)
-  minimum_size = (1.0000, 30.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3044,7 +3044,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[139] #f3a125000524fa25
+  text = "On ally cast: grant 10 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to allies adjacent to Commander."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3245,7 +3245,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Whenever any unit dies, deal 8 [url=flux][u][color=#dac08c]Flux[/color][/u][/url] damage to the lowest-HP enemy."
+  text = "On any death: deal 8 [url=flux][u][color=#dac08c]Flux[/color][/u][/url] damage to the lowest-HP enemy."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3354,7 +3354,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = text[64] #6c527c3cf2f482b5
+  text = text[44] #cec5a2e2d7d949b2
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -3616,7 +3616,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -3660,7 +3660,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -3681,7 +3681,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -3717,7 +3717,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
 node /VoidMarketGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #bf14d3bd63a5b99a over 306 blocks
+-- checkpoint 2 at frame 3: #8d345cf4ae681569 over 306 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -3759,7 +3759,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #b336416ecf3107a1 over 306 blocks
+-- checkpoint 4 at frame 5: #02776eb889883830 over 306 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the market leaves alone
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3801,13 +3801,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #71e42e5179e029dc over 306 blocks
+-- checkpoint 6 at frame 7: #be920745d5ba9df5 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 7 at frame 8: #8b0168d4d7f222a8 over 306 blocks
+-- checkpoint 7 at frame 8: #f4c8a08877cc8428 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 8 at frame 9: #9ddce0c72aa39c27 over 306 blocks
+-- checkpoint 8 at frame 9: #f9f562a26ad255a3 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 9 at frame 10: #bd85d262a87d7943 over 306 blocks
+-- checkpoint 9 at frame 10: #b5338c98ebb65416 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 10 at frame 11: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3865,7 +3865,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 11 at frame 12: #afbf74cc62c471a0 over 306 blocks
+-- checkpoint 11 at frame 12: #bc1b5c28d7bb4721 over 306 blocks
 == checkpoint 12 at frame 13: PURGE CARD: the deck picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9950, 0.0000)
@@ -4154,7 +4154,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -4198,7 +4198,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -4219,7 +4219,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -4254,7 +4254,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
--- checkpoint 13 at frame 14: #0b37945bd704af80 over 306 blocks
+-- checkpoint 13 at frame 14: #4fd3f20d7d3b96ea over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 14 at frame 15: scrolled down to the deck picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4312,7 +4312,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 15 at frame 16: #ea1f27608780b9a4 over 306 blocks
+-- checkpoint 15 at frame 16: #0c9c5961768b3f85 over 306 blocks
 == checkpoint 16 at frame 17: CANCEL: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -4376,7 +4376,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 17 at frame 18: #a5110d7edb2a0668 over 306 blocks
+-- checkpoint 17 at frame 18: #7455961116ac2589 over 306 blocks
 == checkpoint 18 at frame 19: PURGE CARD again: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -4431,7 +4431,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 19 at frame 20: #8d99697c88c34ba5 over 306 blocks
+-- checkpoint 19 at frame 20: #e141f93e580939f9 over 306 blocks
 == checkpoint 20 at frame 21: PURGE CARD once more: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -4486,7 +4486,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 21 at frame 22: #9f1e8ed5f5d4850c over 306 blocks
+-- checkpoint 21 at frame 22: #86aeac08a32bb01a over 306 blocks
 == checkpoint 22 at frame 23: PURGE CARD: the picker open to pick from
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -4541,13 +4541,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 23 at frame 24: #73f200c682be6915 over 306 blocks
+-- checkpoint 23 at frame 24: #c602f2939bb70963 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 24 at frame 25: #0c417f5b1b323f71 over 306 blocks
+-- checkpoint 24 at frame 25: #29da045ba109bb60 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 25 at frame 26: #3ab49e96751b524b over 306 blocks
+-- checkpoint 25 at frame 26: #3fb3c4d4b0eb5c8b over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 26 at frame 27: #a22b6c359af288ad over 306 blocks
+-- checkpoint 26 at frame 27: #79495f6a0968545e over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 27 at frame 28: scrolled down to the whole picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4605,7 +4605,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 28 at frame 29: #28da60cbf445e296 over 306 blocks
+-- checkpoint 28 at frame 29: #e836542dc4e4d126 over 306 blocks
 event unhandled input: WheelDown release at (717.0000, 742.0000)
 == checkpoint 29 at frame 30: the deck picker a notch down
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4666,7 +4666,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 8
   columns = 4
--- checkpoint 30 at frame 31: #ee28d8d76d3482e1 over 306 blocks
+-- checkpoint 30 at frame 31: #e4042959d7a57c44 over 306 blocks
 event RemoveCardRequested(6)
 event unhandled input: Left release at (555.0000, 730.0000)
 == checkpoint 31 at frame 32: a deck card picked: purged, the picker closed and the purge used
@@ -4744,7 +4744,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (318.0000, 166.0000)
-  minimum_size = (139.0000, 107.0000)
+  minimum_size = (139.0000, 88.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 14
   theme_override_constants/margin_top = 12
@@ -4753,19 +4753,19 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
   size = (290.0000, 142.0000)
-  minimum_size = (111.0000, 83.0000)
+  minimum_size = (111.0000, 64.0000)
   layout_mode = 2
   theme_override_constants/separation = 10
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (290.0000, 94.0000)
-  minimum_size = (1.0000, 35.0000)
+  minimum_size = (1.0000, 16.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = "Chassis purge already performed at this Void Market."
+  text = "Already purged a card at this shop."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -4973,7 +4973,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -5017,7 +5017,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -5038,7 +5038,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -5114,7 +5114,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 33 at frame 34: #c7a65f5dc50c90b6 over 305 blocks
+-- checkpoint 33 at frame 34: #3ea6aea3cf8c6995 over 305 blocks
 event BuyCardRequested(3)
 event unhandled input: Left release at (302.0000, 369.0000)
 == checkpoint 34 at frame 35: ACQUIRE a schematic: sold
@@ -5306,7 +5306,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #8f897f58865c85de
--- checkpoint 35 at frame 36: #03e044b3ac656a61 over 306 blocks
+-- checkpoint 35 at frame 36: #56f7d371a9a0a82d over 306 blocks
 == checkpoint 36 at frame 37: its SOLD button, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9548, 0.0000)
@@ -5387,7 +5387,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 38 at frame 39: #a42d3edfbb543516 over 306 blocks
+-- checkpoint 38 at frame 39: #c66743b6f2b0270e over 306 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1069.5000, 603.0000)
 == checkpoint 39 at frame 40: ACQUIRE a gear module: sold
@@ -5535,7 +5535,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 41 at frame 42: #6dd360e2ba1b23ac over 306 blocks
+-- checkpoint 41 at frame 42: #07e483a67cdb199b over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 827.0000)
 == checkpoint 42 at frame 43: ACQUIRE the Merchant's Cipher: sold, and its badge shows
@@ -5611,7 +5611,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (964.0000, 8.0000)
@@ -5862,13 +5862,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 43 at frame 44: #c2f512b560571821 over 306 blocks
+-- checkpoint 43 at frame 44: #f6062376e2ef2638 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 44 at frame 45: #64240fb3be5d4d7d over 306 blocks
+-- checkpoint 44 at frame 45: #c8ee767545bb1f79 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 45 at frame 46: #9f27c5e9c862057a over 306 blocks
+-- checkpoint 45 at frame 46: #3e5fcbb9c23d53ec over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 46 at frame 47: #dde9f786953c95e3 over 306 blocks
+-- checkpoint 46 at frame 47: #78404ab589fc98ed over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 47 at frame 48: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -5925,7 +5925,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 48 at frame 49: #d34ef10b701bb4a4 over 306 blocks
+-- checkpoint 48 at frame 49: #a716198c787a1bf7 over 306 blocks
 event RerollShopRequested()
 == checkpoint 49 at frame 50: RESTOCK: a fresh stock, the first relic restocked out of reach
 resource Image#73b5f86b091367e3
@@ -6091,7 +6091,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -6859,7 +6859,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Black-market cross-faction schematic."
+  tooltip_text = "Cross-faction card."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
@@ -7286,7 +7286,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[175] #fb2c12513860fa2c
+  text = text[150] #57f4c8f035f34ce5
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -7300,13 +7300,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "167 ◈"
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #c652218ef6dac40c over 306 blocks
+-- checkpoint 50 at frame 51: #6e9889f2ca532bf4 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 51 at frame 52: #56b44c5b9e62671b over 306 blocks
+-- checkpoint 51 at frame 52: #254f142d6aecb995 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 52 at frame 53: #5f9dde115ab01aef over 306 blocks
+-- checkpoint 52 at frame 53: #8f54a75396c341c6 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 53 at frame 54: #aad8e9684a04bb44 over 306 blocks
+-- checkpoint 53 at frame 54: #4bb20e2460a35c8e over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 54 at frame 55: scrolled down to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -7364,7 +7364,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 55 at frame 56: #1432008697c20804 over 306 blocks
+-- checkpoint 55 at frame 56: #c76ddd0cc984b5be over 306 blocks
 == checkpoint 56 at frame 57: a LOCKED relic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8907, 0.0000)
@@ -7405,7 +7405,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 57 at frame 58: #91df3f69e6b52d34 over 306 blocks
+-- checkpoint 57 at frame 58: #c0178e23ad2d3e15 over 306 blocks
 event LeaveShopRequested()
 == checkpoint 58 at frame 59: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -7561,7 +7561,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (952.0000, 8.0000)
@@ -7642,7 +7642,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -7881,7 +7881,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[198] #216ac83bc392ee47
+  text = text[197] #bbaf4082eaaa6c83
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8025,7 +8025,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[266] #60886d6977d78bba
+  text = text[263] #cf3074ef9ae3f0b2
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8450,7 +8450,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Black-market cross-faction schematic."
+  tooltip_text = "Cross-faction card."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
@@ -8536,7 +8536,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[295] #920b4c1600ff21a8
+  text = text[292] #2cc3fa0c868b3f6a
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8727,7 +8727,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (475.0000, 172.0000)
-  minimum_size = (180.0000, 141.0000)
+  minimum_size = (180.0000, 126.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
@@ -8744,7 +8744,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (475.0000, 170.0000)
-  minimum_size = (180.0000, 139.0000)
+  minimum_size = (180.0000, 124.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -8755,7 +8755,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (451.0000, 150.0000)
-  minimum_size = (156.0000, 119.0000)
+  minimum_size = (156.0000, 104.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -8841,7 +8841,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 48.0000)
   size = (451.0000, 61.0000)
-  minimum_size = (1.0000, 30.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -8856,7 +8856,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[139] #f3a125000524fa25
+  text = "On ally cast: grant 10 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to allies adjacent to Commander."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8981,7 +8981,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = text[64] #6c527c3cf2f482b5
+  text = text[44] #cec5a2e2d7d949b2
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -9094,7 +9094,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -9138,7 +9138,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -9159,7 +9159,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -9234,7 +9234,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 61 at frame 62: #71d5c32f1c2da589 over 306 blocks
+-- checkpoint 61 at frame 62: #c276cd71a3e1825d over 306 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.0000, 827.0000)
 == checkpoint 62 at frame 63: ACQUIRE the first relic
@@ -9342,7 +9342,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 63 at frame 64: #91c84cf3d3a685d0 over 306 blocks
+-- checkpoint 63 at frame 64: #f9fccd4145860adf over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 827.0000)
 == checkpoint 64 at frame 65: ACQUIRE the Merchant's Cipher
@@ -9490,7 +9490,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 66 at frame 67: #08b311a9639bbe1a over 306 blocks
+-- checkpoint 66 at frame 67: #6531c6b9c2ef04e0 over 306 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (411.5000, 603.0000)
 == checkpoint 67 at frame 68: ACQUIRE the first gear module
@@ -9566,7 +9566,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (964.0000, 8.0000)
@@ -9933,7 +9933,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 68 at frame 69: #53890f9e4989a719 over 306 blocks
+-- checkpoint 68 at frame 69: #051403b18da1c5b7 over 306 blocks
 == checkpoint 69 at frame 70: ACQUIRE the second: the schematics and the purge out of reach
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8344, 0.0000)
@@ -9974,7 +9974,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 70 at frame 71: #c81ca6d6a51c5e74 over 306 blocks
+-- checkpoint 70 at frame 71: #b7ad40276832108a over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 71 at frame 72: scrolled up to the schematics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10032,7 +10032,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 72 at frame 73: #cc3342d48b9c2f03 over 306 blocks
+-- checkpoint 72 at frame 73: #b3ee4eb21b177fd4 over 306 blocks
 == checkpoint 73 at frame 74: a LOCKED schematic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8148, 0.0000)
@@ -10073,7 +10073,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 74 at frame 75: #7d53ee3d6f3a37bb over 306 blocks
+-- checkpoint 74 at frame 75: #b9b911aa66760885 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 75 at frame 76: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10131,7 +10131,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 76 at frame 77: #acf7c56945441e0f over 306 blocks
+-- checkpoint 76 at frame 77: #8384319004813ff2 over 306 blocks
 == checkpoint 77 at frame 78: the purge out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7941, 0.0000)
@@ -10172,13 +10172,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 78 at frame 79: #d0374e8781844522 over 306 blocks
+-- checkpoint 78 at frame 79: #6e5695156b3f8b6a over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 79 at frame 80: #4114ee00afd5e31c over 306 blocks
+-- checkpoint 79 at frame 80: #07926ed7cf42ae07 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 80 at frame 81: #5c86b050786bebf1 over 306 blocks
+-- checkpoint 80 at frame 81: #516f3f63cac82d76 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 81 at frame 82: #8bb09f5297884205 over 306 blocks
+-- checkpoint 81 at frame 82: #a7687934c4b70396 over 306 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 82 at frame 83: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10235,7 +10235,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 83 at frame 84: #cb8582efe3a8a296 over 306 blocks
+-- checkpoint 83 at frame 84: #bfe889dd1c6a9410 over 306 blocks
 event RerollShopRequested()
 == checkpoint 84 at frame 85: RESTOCK with the last of the salvage: every new offer out of reach
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10346,7 +10346,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -11079,7 +11079,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Black-market cross-faction schematic."
+  tooltip_text = "Cross-faction card."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
@@ -11320,7 +11320,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "58 ◈"
   vertical_alignment = 1
--- checkpoint 85 at frame 86: #508f3a0df0a0ac4b over 306 blocks
+-- checkpoint 85 at frame 86: #135f25c003b0af50 over 306 blocks
 == checkpoint 86 at frame 87: RESTOCK out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7436, 0.0000)
@@ -11361,7 +11361,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 87 at frame 88: #9ec169ddf1a8938a over 306 blocks
+-- checkpoint 87 at frame 88: #c5f556f2f11d16e0 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 88 at frame 89: scrolled down to the gear
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -11419,7 +11419,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 89 at frame 90: #66d2d893df16f40f over 306 blocks
+-- checkpoint 89 at frame 90: #e6f954be0771a16f over 306 blocks
 == checkpoint 90 at frame 91: a LOCKED gear module, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7194, 0.0000)
@@ -11460,7 +11460,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 91 at frame 92: #5ba2bdab2da79768 over 306 blocks
+-- checkpoint 91 at frame 92: #d8f3186051d61600 over 306 blocks
 event LeaveShopRequested()
 == checkpoint 92 at frame 93: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -11616,7 +11616,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (952.0000, 8.0000)
@@ -11697,7 +11697,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -11936,7 +11936,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[198] #216ac83bc392ee47
+  text = text[197] #bbaf4082eaaa6c83
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -12080,7 +12080,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[266] #60886d6977d78bba
+  text = text[263] #cf3074ef9ae3f0b2
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -12505,7 +12505,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Black-market cross-faction schematic."
+  tooltip_text = "Cross-faction card."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
@@ -12591,7 +12591,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[295] #920b4c1600ff21a8
+  text = text[292] #2cc3fa0c868b3f6a
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -12928,11 +12928,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "PURGE CARD — 60 ◈"
--- checkpoint 94 at frame 95: #d255635396407529 over 306 blocks
+-- checkpoint 94 at frame 95: #60ee31c2fb5405f2 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 95 at frame 96: #b6bb772e23a52337 over 306 blocks
+-- checkpoint 95 at frame 96: #28f4f395d23e4eb2 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 96 at frame 97: #ced1516f52d340cf over 306 blocks
+-- checkpoint 96 at frame 97: #7c008bc2f1d6c7b0 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 97 at frame 98: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -12990,7 +12990,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 98 at frame 99: #f3691e3de792f71a over 306 blocks
+-- checkpoint 98 at frame 99: #922c6777255fb6f4 over 306 blocks
 == checkpoint 99 at frame 100: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6612, 0.0000)
@@ -13211,7 +13211,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -13255,7 +13255,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -13276,7 +13276,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -13311,7 +13311,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
--- checkpoint 100 at frame 101: #430c4f75d0329ffc over 306 blocks
+-- checkpoint 100 at frame 101: #7c96c6fdfd9f37d7 over 306 blocks
 event LeaveShopRequested()
 == checkpoint 101 at frame 102: LEAVE MARKET with the picker open: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -13587,7 +13587,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -13631,7 +13631,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -13652,7 +13652,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -13727,7 +13727,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 104 at frame 105: #44e7bb754e457da4 over 306 blocks
+-- checkpoint 104 at frame 105: #66c0c80b1843af7a over 306 blocks
 == checkpoint 105 at frame 106: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6194, 0.0000)
@@ -13948,7 +13948,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -13992,7 +13992,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14013,7 +14013,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14323,7 +14323,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14367,7 +14367,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14388,7 +14388,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14463,7 +14463,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 109 at frame 110: #4a13bc8a539bac7b over 306 blocks
+-- checkpoint 109 at frame 110: #e21dbb6068b7acd9 over 306 blocks
 == checkpoint 110 at frame 111: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5828, 0.0000)
@@ -14684,7 +14684,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14728,7 +14728,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14749,7 +14749,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14841,7 +14841,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (318.0000, 166.0000)
-  minimum_size = (139.0000, 107.0000)
+  minimum_size = (139.0000, 88.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 14
   theme_override_constants/margin_top = 12
@@ -14850,19 +14850,19 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
   size = (290.0000, 142.0000)
-  minimum_size = (111.0000, 83.0000)
+  minimum_size = (111.0000, 64.0000)
   layout_mode = 2
   theme_override_constants/separation = 10
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (290.0000, 94.0000)
-  minimum_size = (1.0000, 35.0000)
+  minimum_size = (1.0000, 16.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = "Chassis purge already performed at this Void Market."
+  text = "Already purged a card at this shop."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -15057,7 +15057,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -15101,7 +15101,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -15122,7 +15122,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -15271,7 +15271,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = text[64] #6c527c3cf2f482b5
+  text = text[44] #cec5a2e2d7d949b2
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -15355,7 +15355,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 114 at frame 115: #2a22013fe5b107c8 over 306 blocks
+-- checkpoint 114 at frame 115: #d66adefd8e54a778 over 306 blocks
 == checkpoint 115 at frame 116: PURGE CARD: the picker shows the enchanted card
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5446, 0.0000)
@@ -15576,7 +15576,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -15620,7 +15620,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -15641,7 +15641,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -15749,7 +15749,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (964.0000, 8.0000)
@@ -15803,7 +15803,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -16110,7 +16110,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (952.0000, 8.0000)
@@ -16164,7 +16164,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -16352,7 +16352,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (318.0000, 166.0000)
-  minimum_size = (173.0000, 107.0000)
+  minimum_size = (173.0000, 88.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 14
   theme_override_constants/margin_top = 12
@@ -16361,19 +16361,19 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
   size = (290.0000, 142.0000)
-  minimum_size = (145.0000, 83.0000)
+  minimum_size = (145.0000, 64.0000)
   layout_mode = 2
   theme_override_constants/separation = 10
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (290.0000, 94.0000)
-  minimum_size = (1.0000, 35.0000)
+  minimum_size = (1.0000, 16.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = "Deck is at minimum size (4 cards). Cannot purge further."
+  text = "Deck at minimum (4 cards). Can't purge more."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -16636,7 +16636,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = text[64] #6c527c3cf2f482b5
+  text = text[44] #cec5a2e2d7d949b2
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -16863,7 +16863,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -16907,7 +16907,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -16928,7 +16928,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -17125,7 +17125,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -17546,7 +17546,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -17590,7 +17590,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -17611,7 +17611,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -17947,7 +17947,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (180.0000, 30.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Restock Void Market cards, gear, and relics. Cost increases each restock."
+  tooltip_text = "Refresh shop stock. Cost rises each restock."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -18382,7 +18382,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[198] #216ac83bc392ee47
+  text = text[197] #bbaf4082eaaa6c83
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -18605,7 +18605,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[266] #60886d6977d78bba
+  text = text[263] #cf3074ef9ae3f0b2
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -19174,7 +19174,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "Black-market cross-faction schematic."
+  tooltip_text = "Cross-faction card."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~ MarginContainer visible
@@ -19333,7 +19333,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[295] #920b4c1600ff21a8
+  text = text[292] #2cc3fa0c868b3f6a
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -19876,7 +19876,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (475.0000, 172.0000)
-  minimum_size = (180.0000, 141.0000)
+  minimum_size = (180.0000, 126.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
@@ -19893,7 +19893,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (475.0000, 170.0000)
-  minimum_size = (180.0000, 139.0000)
+  minimum_size = (180.0000, 124.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19904,7 +19904,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (451.0000, 150.0000)
-  minimum_size = (156.0000, 119.0000)
+  minimum_size = (156.0000, 104.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20011,7 +20011,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 48.0000)
   size = (451.0000, 61.0000)
-  minimum_size = (1.0000, 30.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20026,7 +20026,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[139] #f3a125000524fa25
+  text = "On ally cast: grant 10 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to allies adjacent to Commander."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20227,7 +20227,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Whenever any unit dies, deal 8 [url=flux][u][color=#dac08c]Flux[/color][/u][/url] damage to the lowest-HP enemy."
+  text = "On any death: deal 8 [url=flux][u][color=#dac08c]Flux[/color][/u][/url] damage to the lowest-HP enemy."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -20305,7 +20305,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = text[64] #6c527c3cf2f482b5
+  text = text[44] #cec5a2e2d7d949b2
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[1]~/[1]~/[0]~/[0]~/[1]~ Button visible
   position = (0.0000, 104.0000)
@@ -20567,7 +20567,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  tooltip_text = "Grant 18 Mana to all allies and draw 1 card."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -20611,7 +20611,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  tooltip_text = "Attach to an ally — on cast: grant 15 Shield to adjacent allies."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -20632,7 +20632,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex."
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -20667,13 +20667,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
--- checkpoint 121 at frame 122: #a367c3e9d5566584 over 306 blocks
+-- checkpoint 121 at frame 122: #e234e5927eb33f79 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 122 at frame 123: #0d64f3ca1f0a1f80 over 306 blocks
+-- checkpoint 122 at frame 123: #4abecbaf91ac01ca over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 123 at frame 124: #de8b7b9c5a58a711 over 306 blocks
+-- checkpoint 123 at frame 124: #01b36c3f823abefd over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 124 at frame 125: #2539872911f1a753 over 306 blocks
+-- checkpoint 124 at frame 125: #7f31f4ecde2cddc3 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 125 at frame 126: scrolled to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -20731,7 +20731,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 126 at frame 127: #b6e287d10baf9690 over 306 blocks
+-- checkpoint 126 at frame 127: #89bd22c1f95cdd8c over 306 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.0000, 769.0000)
 == checkpoint 127 at frame 128: ACQUIRE the first relic
@@ -20839,7 +20839,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 128 at frame 129: #4d9cff4d9f19c475 over 306 blocks
+-- checkpoint 128 at frame 129: #5daede76f4733e36 over 306 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.0000, 769.0000)
 == checkpoint 129 at frame 130: ACQUIRE the Merchant's Cipher
@@ -20987,7 +20987,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 131 at frame 132: #c00d46ecae599fc4 over 306 blocks
+-- checkpoint 131 at frame 132: #5eca064214775b44 over 306 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (411.5000, 545.0000)
 == checkpoint 132 at frame 133: ACQUIRE the first gear module
@@ -21063,7 +21063,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
+  text = "Buy cards, gear, Relics, or purge a card."
   autowrap_mode = 3
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (964.0000, 8.0000)
@@ -21430,7 +21430,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 133 at frame 134: #2d16497de23b0d36 over 306 blocks
+-- checkpoint 133 at frame 134: #3b6490cccfcdbf64 over 306 blocks
 == checkpoint 134 at frame 135: ACQUIRE the second: the purge out of reach, the picker still open
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3851, 0.0000)
@@ -21471,11 +21471,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 135 at frame 136: #5788f996be7df4f4 over 306 blocks
+-- checkpoint 135 at frame 136: #3e0724918c5c37d1 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 136 at frame 137: #1728b8bfa68e8824 over 306 blocks
+-- checkpoint 136 at frame 137: #b4b53fc82ade9b9d over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 137 at frame 138: #e810e64d5ad0ae7a over 306 blocks
+-- checkpoint 137 at frame 138: #d8021ab00d3bf981 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 138 at frame 139: scrolled down to the picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -21573,7 +21573,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 140 at frame 141: #7d414f2fcea5bbea over 306 blocks
+-- checkpoint 140 at frame 141: #96d68fc0b4fbc5b8 over 306 blocks
 event RemoveCardRequested(1)
 == checkpoint 141 at frame 142: a deck card picked with the purge out of reach: refused, the picker closed
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible

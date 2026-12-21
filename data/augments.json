@@ -2,7 +2,7 @@
   {
     "id": "vaelis_pulse_aegis",
     "name": "Aegis Resonance",
-    "description": "At the start of each Clash Pulse, grant Shield equal to 20% of Vaelis's Flux and 10 Mana to adjacent allies.",
+    "description": "Each Clash Pulse: grant Shield equal to 20% of Vaelis's Flux and 10 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -55,7 +55,7 @@
   {
     "id": "pylon_pulse_shield",
     "name": "Hardlight Bastion",
-    "description": "At the start of each Clash Pulse, grant 12 Shield to adjacent allies.",
+    "description": "Each Clash Pulse: grant 12 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -89,7 +89,7 @@
   {
     "id": "relay_pulse_mana",
     "name": "Astral Conduit",
-    "description": "At the start of each Clash Pulse, grant 25 Mana to adjacent allies.",
+    "description": "Each Clash Pulse: grant 25 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -119,7 +119,7 @@
   {
     "id": "aug_hardlight_link",
     "name": "Hardlight Link",
-    "description": "Whenever the augmented unit casts its ability, grant 15 Shield to adjacent allies.",
+    "description": "Whenever this unit casts its ability, grant 15 Shield to adjacent allies.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -153,7 +153,7 @@
   {
     "id": "aug_shield_reflect",
     "name": "Shield Reflect",
-    "description": "Whenever the augmented unit gains Shield, deal 8 Flux damage to adjacent enemies.",
+    "description": "Whenever this unit gains Shield, deal 8 Flux damage to adjacent enemies.",
     "eventKind": "ShieldGained",
     "priority": "Augment",
     "scope": "Owner",
@@ -189,7 +189,7 @@
   {
     "id": "aug_overclock_protocol",
     "name": "Overclock Protocol",
-    "description": "Whenever an allied unit casts an ability, deal 12 Flux damage and apply 1 Overload to the lowest-HP enemy.",
+    "description": "On ally cast: deal 12 Flux damage & 1 Overload to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Allied",
@@ -225,7 +225,7 @@
   {
     "id": "aug_blight_capacitor",
     "name": "Blight Capacitor",
-    "description": "Whenever an allied unit dies, deal 6 Flux damage and apply 2 Blight to the lowest-HP enemy.",
+    "description": "On ally death: deal 6 Flux damage & 2 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Augment",
     "scope": "Allied",
@@ -261,7 +261,7 @@
   {
     "id": "relic_vanguard_core",
     "name": "Vanguard Core Trigger",
-    "description": "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allies within radius 2 of your Commander.",
+    "description": "Each Clash Pulse: grant Shield equal to 40% of your Commander's Flux to allies within 2 hexes of Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -296,7 +296,7 @@
   {
     "id": "relic_astral_capacitor",
     "name": "Astral Capacitor Trigger",
-    "description": "Whenever an allied unit casts an ability, grant 10 Mana to allies adjacent to your Commander.",
+    "description": "On ally cast: grant 10 Mana to allies adjacent to Commander.",
     "eventKind": "AbilityCast",
     "priority": "Relic",
     "scope": "Allied",
@@ -326,7 +326,7 @@
   {
     "id": "relic_void_reaper",
     "name": "Void Reaper Trigger",
-    "description": "Whenever any unit dies, deal 8 Flux damage to the lowest-HP enemy.",
+    "description": "On any death: deal 8 Flux damage to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Relic",
     "scope": "Any",
@@ -355,7 +355,7 @@
   {
     "id": "ossuary_pulse_blight",
     "name": "Abyssal Spore Miasma",
-    "description": "At the start of each Clash Pulse, apply 2 Blight to all living enemies and heal your Commander for 2 HP.",
+    "description": "Each Clash Pulse: apply 2 Blight to all enemies and heal your Commander for 2 HP.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -396,7 +396,7 @@
   {
     "id": "soul_furnace_death_trigger",
     "name": "Spore Bloom Ignition",
-    "description": "Whenever an allied unit dies, grant 8 Shield to adjacent allies and deal 4 Flux damage with 1 Blight to the lowest-HP enemy.",
+    "description": "On ally death: grant 8 Shield to adjacent allies and deal 4 Flux damage with 1 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Innate",
     "scope": "Allied",
@@ -455,7 +455,7 @@
   {
     "id": "aug_volatile_death",
     "name": "Volatile Core",
-    "description": "When the augmented unit dies, deal 20 Flux damage and apply 2 Plasma Burn to adjacent enemies.",
+    "description": "When this unit dies, deal 20 Flux damage & 2 Plasma Burn to adjacent enemies.",
     "eventKind": "UnitDied",
     "priority": "Augment",
     "scope": "Owner",
@@ -498,7 +498,7 @@
   {
     "id": "aug_blight_on_attack",
     "name": "Blighted Edge",
-    "description": "Whenever the augmented unit attacks, apply 2 Blight to the target.",
+    "description": "On attack: apply 2 Blight to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -522,7 +522,7 @@
   {
     "id": "aug_sanguine_harvest",
     "name": "Bio-Siphon",
-    "description": "Whenever an allied unit dies, heal all living allies for 6 HP.",
+    "description": "On ally death: heal all living allies for 6 HP.",
     "eventKind": "UnitDied",
     "priority": "Augment",
     "scope": "Allied",
@@ -550,7 +550,7 @@
   {
     "id": "aug_necrotic_surge",
     "name": "Mycelial Bloom",
-    "description": "Whenever an allied unit deploys, deal 4 Flux damage and apply 2 Blight to the lowest-HP enemy.",
+    "description": "Whenever an allied unit deploys, deal 4 Flux damage & 2 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDeployed",
     "priority": "Augment",
     "scope": "Allied",
@@ -586,7 +586,7 @@
   {
     "id": "relic_ossuary_sigil",
     "name": "Symbiont Core Trigger",
-    "description": "Whenever an allied unit dies, deal 5 Flux damage and apply 1 Blight to the lowest-HP enemy.",
+    "description": "On ally death: deal 5 Flux damage & 1 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Relic",
     "scope": "Allied",
@@ -622,7 +622,7 @@
   {
     "id": "relic_chrono_prism",
     "name": "Chrono Prism Trigger",
-    "description": "At the start of each Clash Pulse, apply 3 Stasis to all enemies and grant 15 Mana to allies adjacent to your Commander.",
+    "description": "Each Clash Pulse: apply 3 Stasis to all enemies and grant 15 Mana to allies adjacent to Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -666,7 +666,7 @@
   {
     "id": "relic_blood_furnace",
     "name": "Nectar Siphon Trigger",
-    "description": "Whenever any unit dies, heal your Commander for 2 HP.",
+    "description": "On any death: heal your Commander for 2 HP.",
     "eventKind": "UnitDied",
     "priority": "Relic",
     "scope": "Any",
@@ -693,7 +693,7 @@
   {
     "id": "relic_plasma_inductor",
     "name": "Plasma Inductor Trigger",
-    "description": "Whenever an allied unit casts an ability, deal 6 Flux damage and apply 2 Plasma Burn to the lowest-HP enemy.",
+    "description": "On ally cast: deal 6 Flux damage & 2 Plasma Burn to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Relic",
     "scope": "Allied",
@@ -729,7 +729,7 @@
   {
     "id": "relic_aegis_overdrive",
     "name": "Aegis Overdrive Trigger",
-    "description": "Whenever an allied unit gains Shield, deal 5 Flux damage to the lowest-HP enemy.",
+    "description": "On ally Shield: deal 5 Flux damage to the lowest-HP enemy.",
     "eventKind": "ShieldGained",
     "priority": "Relic",
     "scope": "Allied",
@@ -758,7 +758,7 @@
   {
     "id": "relic_nanite_hive",
     "name": "Nanite Hive Trigger",
-    "description": "At the start of each Clash Pulse, summon 1 Spore Skitterer near your Commander.",
+    "description": "Each Clash Pulse: summon 1 Spore Skitterer near Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -780,7 +780,7 @@
   {
     "id": "item_trig_blight_reactor",
     "name": "Blight Reactor",
-    "description": "Whenever the equipped unit attacks, apply 2 Blight to the target.",
+    "description": "On attack: apply 2 Blight to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -804,7 +804,7 @@
   {
     "id": "item_trig_energy_harvester",
     "name": "Energy Harvester Rig",
-    "description": "Whenever the equipped unit casts its ability, bank 1 Energy for the next Command Phase.",
+    "description": "On cast: bank 1 Energy.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -819,7 +819,7 @@
   {
     "id": "item_trig_phase_cloak",
     "name": "Phase Cloak",
-    "description": "Whenever the equipped unit attacks, grant 8 Shield to self.",
+    "description": "On attack: grant 8 Shield to self.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -846,7 +846,7 @@
   {
     "id": "item_trig_stasis_emitter",
     "name": "Stasis Emitter",
-    "description": "Whenever the equipped unit attacks, apply 2 Stasis to the target.",
+    "description": "On attack: apply 2 Stasis to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -870,7 +870,7 @@
   {
     "id": "innate_seraphina_radiance",
     "name": "Solar Radiance",
-    "description": "At the start of each Clash Pulse, grant 14 Shield to allied units within radius 2.",
+    "description": "Each Clash Pulse: grant 14 Shield to allied units within 2 hexes.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -936,7 +936,7 @@
   {
     "id": "innate_morthos_necropolis",
     "name": "Reef Sovereign Surge",
-    "description": "At the start of each Clash Pulse, summon 1 Spore Skitterer and apply 2 Blight to all living enemies.",
+    "description": "Each Clash Pulse: summon 1 Spore Skitterer & 2 Blight to all enemies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -972,7 +972,7 @@
   {
     "id": "innate_chronos4_dilation",
     "name": "Temporal Dilation",
-    "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 12 Mana to all allied units.",
+    "description": "Each Clash Pulse: apply 1 Stasis to all enemies and grant 12 Mana to all allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1010,7 +1010,7 @@
   {
     "id": "innate_aether_extractor_pulse",
     "name": "Aether Extraction",
-    "description": "At the start of each Clash Pulse, grant 15 Mana to adjacent allied units.",
+    "description": "Each Clash Pulse: grant 15 Mana to adjacent allied units.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1040,7 +1040,7 @@
   {
     "id": "innate_flux_siphon_cast",
     "name": "Flux Recovery",
-    "description": "Whenever Flux Siphon casts Siphon Overload, bank 1 Energy for the next Command Phase.",
+    "description": "Whenever Flux Siphon casts Siphon Overload, bank 1 Energy.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
     "scope": "Owner",
@@ -1086,7 +1086,7 @@
   {
     "id": "aug_aether_conduit",
     "name": "Aether Conduit",
-    "description": "+8 Flux. Whenever the augmented unit casts its ability, bank 1 Energy for the next Command Phase and grant it 10 Shield.",
+    "description": "+8 Flux. Whenever this unit casts its ability, bank 1 Energy and grant it 10 Shield.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -1117,7 +1117,7 @@
   {
     "id": "aug_scavengers_mark",
     "name": "Scavenger's Mark",
-    "description": "Whenever the augmented unit attacks, grant 8 Mana to adjacent allies and apply 1 Overload to the target.",
+    "description": "On attack: grant 8 Mana to adjacent allies & 1 Overload to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -1160,7 +1160,7 @@
   {
     "id": "vexia_pulse_chrono",
     "name": "Chrono-Weaver Pulse",
-    "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 6 Mana to adjacent allies.",
+    "description": "Each Clash Pulse: apply 1 Stasis to all enemies and grant 6 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1204,7 +1204,7 @@
   {
     "id": "relic_chronos_pendulum",
     "name": "Chronos Pendulum Trigger",
-    "description": "Whenever any unit dies, grant 15 Mana to allies adjacent to your Commander, deal 5 Flux damage, and apply 2 Rift Bleed to the lowest-HP enemy.",
+    "description": "On any death: grant 15 Mana to allies adjacent to Commander, deal 5 Flux damage, & 2 Rift Bleed to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Relic",
     "scope": "Any",
@@ -1259,7 +1259,7 @@
   {
     "id": "obelisk_pulse_reap",
     "name": "Rift Reaping",
-    "description": "At the start of each Clash Pulse, deal 7 Flux damage and apply 2 Rift Bleed to the lowest-HP enemy.",
+    "description": "Each Clash Pulse: deal 7 Flux damage & 2 Rift Bleed to the lowest-HP enemy.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1295,7 +1295,7 @@
   {
     "id": "aug_chrono_reaper_edge",
     "name": "Chrono-Reaper Edge",
-    "description": "Whenever the augmented unit attacks, apply 2 Rift Bleed and 1 Stasis to the target.",
+    "description": "On attack: apply 2 Rift Bleed and 1 Stasis to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -1332,7 +1332,7 @@
   {
     "id": "ion_amplifier_pulse_buff",
     "name": "Ion Overdrive",
-    "description": "At the start of each Clash Pulse, grant adjacent allies +3 Attack, +4 Flux, and 8 Shield.",
+    "description": "Each Clash Pulse: grant adjacent allies +3 Attack, +4 Flux, and 8 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1372,7 +1372,7 @@
   {
     "id": "venom_totem_pulse_blight",
     "name": "Mire Pulse",
-    "description": "At the start of each Clash Pulse, deal 4 Flux damage and apply 2 Blight to all living enemies.",
+    "description": "Each Clash Pulse: deal 4 Flux damage & 2 Blight to all enemies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1408,7 +1408,7 @@
   {
     "id": "nyx0_kill_tempo",
     "name": "Chrono Tempo",
-    "description": "Whenever NYX-0 casts an ability, gain 20 Shield and bank 1 Energy for the next Command Phase.",
+    "description": "Whenever NYX-0 casts an ability, gain 20 Shield and bank 1 Energy.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
     "scope": "Owner",
@@ -1439,7 +1439,7 @@
   {
     "id": "gauss_turret_pulse_volley",
     "name": "Gauss Volley",
-    "description": "At the start of each Clash Pulse, deal 12 Flux damage and apply 1 Overload to the lowest-HP enemy.",
+    "description": "Each Clash Pulse: deal 12 Flux damage & 1 Overload to the lowest-HP enemy.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1475,7 +1475,7 @@
   {
     "id": "aug_kinetic_core",
     "name": "Kinetic Core",
-    "description": "Whenever the augmented unit attacks, it gains 5 Shield and grants 6 Mana to adjacent allies.",
+    "description": "On attack: it gains 5 Shield and grants 6 Mana to adjacent allies.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -1521,7 +1521,7 @@
   {
     "id": "aug_plasma_capacitors",
     "name": "Plasma Capacitors",
-    "description": "Whenever the augmented unit casts an ability, deal 18 (+40% Flux) Flux damage and 3 Plasma Burn to adjacent enemies, and grant +4 Flux.",
+    "description": "On cast: deal 18 (+40% Flux) Flux damage and 3 Plasma Burn to adjacent enemies, and grant +4 Flux.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -1578,7 +1578,7 @@
   {
     "id": "aug_venom_glands",
     "name": "Venom Glands",
-    "description": "Whenever the augmented unit attacks, apply 2 Blight to the target and heal your Commander for 2 HP.",
+    "description": "On attack: apply 2 Blight to the target and heal your Commander for 2 HP.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -1618,7 +1618,7 @@
   {
     "id": "aug_spore_reincarnation",
     "name": "Spore Reincarnation",
-    "description": "Whenever an allied unit dies, summon a Spore Skitterer and grant all allies +2 Attack.",
+    "description": "On ally death: summon a Spore Skitterer and grant all allies +2 Attack.",
     "eventKind": "UnitDied",
     "priority": "Augment",
     "scope": "Allied",
@@ -1658,7 +1658,7 @@
   {
     "id": "aug_chrono_capacitor",
     "name": "Chrono Capacitor",
-    "description": "At the start of each Clash Pulse, grant 25 Mana to adjacent allies and +0.12 Haste to the augmented unit.",
+    "description": "Each Clash Pulse: grant 25 Mana to adjacent allies and +0.12 Haste to self.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
@@ -1702,7 +1702,7 @@
   {
     "id": "aug_execution_matrix",
     "name": "Execution Matrix",
-    "description": "Whenever the augmented unit casts an ability, deal 18 (+40% Flux) Flux damage and apply 3 Rift Bleed to the lowest-HP enemy.",
+    "description": "On cast: deal 18 (+40% Flux) Flux damage & 3 Rift Bleed to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -1738,7 +1738,7 @@
   {
     "id": "aug_phase_reactor",
     "name": "Phase Reactor",
-    "description": "Whenever the augmented unit attacks, siphon 14 Mana from the target to nearby allies and gain 10 Shield.",
+    "description": "On attack: siphon 14 Mana from the target to nearby allies and gain 10 Shield.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -1785,7 +1785,7 @@
   {
     "id": "aug_tactical_uplink",
     "name": "Tactical Uplink",
-    "description": "Whenever the augmented unit casts an ability, draw 1 card and bank 1 Energy for the next Command Phase.",
+    "description": "On cast: draw 1 card and bank 1 Energy.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -1804,7 +1804,7 @@
   {
     "id": "aug_aegis_plating",
     "name": "Aegis Plating",
-    "description": "At the start of each Clash Pulse, the augmented unit gains 20 Shield and +2 Armor.",
+    "description": "Each Clash Pulse: this unit gains 20 Shield and +2 Armor.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
@@ -1845,7 +1845,7 @@
   {
     "id": "aug_vampiric_siphon",
     "name": "Vampiric Siphon",
-    "description": "Whenever the augmented unit attacks, deal 8 Flux damage to the lowest-HP enemy and heal your Commander for 3 HP.",
+    "description": "On attack: deal 8 Flux damage to the lowest-HP enemy and heal your Commander for 3 HP.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -1890,7 +1890,7 @@
   {
     "id": "tier2_bulwark_bastion",
     "name": "Tier II: Bulwark Bastion",
-    "description": "At the start of each Clash Pulse, gain 22 Shield and +1 Armor.",
+    "description": "Each Clash Pulse: gain 22 Shield and +1 Armor.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -1935,7 +1935,7 @@
   {
     "id": "tier2_vanguard_cleave",
     "name": "Tier II: Vanguard Cleave",
-    "description": "Whenever this unit attacks, deal 8 Flux damage to adjacent enemies.",
+    "description": "On attack: deal 8 Flux damage to adjacent enemies.",
     "eventKind": "AttackExecuted",
     "priority": "Innate",
     "scope": "Owner",
@@ -1975,7 +1975,7 @@
   {
     "id": "tier2_skirmisher_volley",
     "name": "Tier II: Skirmisher Volley",
-    "description": "Whenever this unit casts its ability, grant 18 Mana to adjacent allies.",
+    "description": "On cast: grant 18 Mana to adjacent allies.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
     "scope": "Owner",
@@ -2009,7 +2009,7 @@
   {
     "id": "tier2_stalker_ambush",
     "name": "Tier II: Stalker Ambush",
-    "description": "Whenever this unit attacks, apply 2 Rift Bleed to the target and gain 6 Shield.",
+    "description": "On attack: apply 2 Rift Bleed to the target and gain 6 Shield.",
     "eventKind": "AttackExecuted",
     "priority": "Innate",
     "scope": "Owner",
@@ -2093,7 +2093,7 @@
   {
     "id": "tier2_banner_overdrive",
     "name": "Tier II: Banner Overdrive",
-    "description": "At the start of each Clash Pulse, grant 12 Shield and +2 Attack to adjacent allies.",
+    "description": "Each Clash Pulse: grant 12 Shield and +2 Attack to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -2152,7 +2152,7 @@
   {
     "id": "tier3_apex_surge",
     "name": "Tier III: Apex Surge",
-    "description": "At the start of each Clash Pulse, gain 18 Shield and grant 15 Mana to adjacent allies.",
+    "description": "Each Clash Pulse: gain 18 Shield and grant 15 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -2232,7 +2232,7 @@
   {
     "id": "relic_celestial_crucible",
     "name": "Celestial Crucible Trigger",
-    "description": "Whenever an allied unit is promoted, gain 2 Embers and grant that ally 20 Shield.",
+    "description": "On ally Promote: gain 2 Embers and grant that ally 20 Shield.",
     "eventKind": "UnitPromoted",
     "priority": "Relic",
     "scope": "Allied",
@@ -2303,7 +2303,7 @@
   {
     "id": "innate_world_anvil_pulse",
     "name": "Foundry Resonance",
-    "description": "At the start of each Clash Pulse, gain 1 Ember and grant adjacent allies 8 Shield and +1 Attack.",
+    "description": "Each Clash Pulse: gain 1 Ember and grant adjacent allies 8 Shield and +1 Attack.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -2467,7 +2467,7 @@
   {
     "id": "relic_lunar_astrolabe",
     "name": "Lunar Astrolabe Trigger",
-    "description": "Whenever Polarity shifts, grant your Commander 6 Shield.",
+    "description": "On Polarity Shift: grant your Commander 6 Shield.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
     "scope": "Any",
@@ -2494,7 +2494,7 @@
   {
     "id": "relic_eclipse_diadem",
     "name": "Eclipse Diadem Trigger",
-    "description": "Whenever Polarity shifts, grant 12 Mana to all allied units.",
+    "description": "On Polarity Shift: grant 12 Mana to all allies.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
     "scope": "Any",
@@ -2554,7 +2554,7 @@
   {
     "id": "innate_lunar_obelisk_pulse",
     "name": "Sundial Resonance",
-    "description": "At the start of each Clash Pulse, gain +1 Conduit and grant 10 Mana to adjacent allies.",
+    "description": "Each Clash Pulse: gain +1 Conduit and grant 10 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -2619,7 +2619,7 @@
   {
     "id": "aug_arm_corona_rod",
     "name": "Corona Rod",
-    "description": "Weapon: +4 Attack, +12 Flux. Whenever the equipped unit casts its ability, deal 12 Flux damage and apply 3 Plasma Burn to adjacent enemies.",
+    "description": "Weapon: +4 Attack, +12 Flux. On cast: deal 12 Flux damage & 3 Plasma Burn to adjacent enemies.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -2664,7 +2664,7 @@
   {
     "id": "relic_vector_thrusters",
     "name": "Vector Thrusters Trigger",
-    "description": "Whenever an allied unit Hex-Shifts, it gains 7 Shield.",
+    "description": "On ally Hex-Shift: it gains 7 Shield.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "scope": "Allied",
@@ -2691,7 +2691,7 @@
   {
     "id": "relic_seismic_gyroscope",
     "name": "Seismic Gyroscope Trigger",
-    "description": "Whenever an allied unit Hex-Shifts, deal 12 Kinetic damage to adjacent enemies.",
+    "description": "On ally Hex-Shift: deal 12 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "scope": "Allied",
@@ -2727,7 +2727,7 @@
   {
     "id": "innate_repulsor_pulse",
     "name": "Repulsor Wave",
-    "description": "At the start of each Clash Pulse, knock back enemies within radius 2 for 7 collision damage (6 Kinetic base) and grant 8 Shield to adjacent allies.",
+    "description": "Each Clash Pulse: knock back enemies within 2 hexes for 7 collision damage (6 Kinetic base) and grant 8 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -2805,7 +2805,7 @@
   {
     "id": "aug_arm_piston_gauntlets",
     "name": "Piston Gauntlets",
-    "description": "Weapon: +4 Attack, +1 Armor. Whenever this unit Hex-Shifts, deal 5 Kinetic damage to adjacent enemies.",
+    "description": "Weapon: +4 Attack, +1 Armor. On Hex-Shift: deal 5 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
@@ -2893,7 +2893,7 @@
   {
     "id": "aug_arm_war_banner_aura",
     "name": "War Banner Aura",
-    "description": "Module: +24 Max HP, +2 Armor. At the start of each Clash Pulse, grant adjacent allies +3 Attack and 12 Shield.",
+    "description": "Module: +24 Max HP, +2 Armor. Each Clash Pulse: grant adjacent allies +3 Attack and 12 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
@@ -2950,7 +2950,7 @@
   {
     "id": "aug_arm_siphon_blade",
     "name": "Siphon Blade",
-    "description": "Weapon: +9 Attack, +20% Leech. Whenever this unit attacks, heal your Commander for 2 HP.",
+    "description": "Weapon: +9 Attack, +20% Leech. On attack: heal your Commander for 2 HP.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -2979,7 +2979,7 @@
   {
     "id": "aug_arm_flux_reactor",
     "name": "Flux Reactor",
-    "description": "Module: +10 Flux. Whenever this unit casts its ability, grant 14 Mana to adjacent allies.",
+    "description": "Module: +10 Flux. On cast: grant 14 Mana to adjacent allies.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -3127,7 +3127,7 @@
   {
     "id": "innate_praetorian_bulwark",
     "name": "Molten Shieldwall",
-    "description": "Each Clash Pulse, shields self and adjacent allies for 10.",
+    "description": "Each Clash Pulse: shields self and adjacent allies for 10.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3177,7 +3177,7 @@
   {
     "id": "aug_arm_crucible_sledge",
     "name": "Crucible Sledge",
-    "description": "Weapon: +8 Attack, +15 Max HP. Each Clash Pulse generates +1 \u2739 Ember.",
+    "description": "Weapon: +8 Attack, +15 Max HP. Each Clash Pulse generates +1 ✹ Ember.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
@@ -3204,7 +3204,7 @@
   {
     "id": "aug_arm_forge_beacon_core",
     "name": "Starforge Relay Core",
-    "description": "Module: +12 Max HP, +8 Flux. Whenever this unit casts its ability, Temper your Sovereign Colossus (+3 Attack, +7 Max HP, +8 Shield).",
+    "description": "Module: +12 Max HP, +8 Flux. On cast: Temper Colossus (+3 Attack, +7 Max HP, +8 Shield).",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -3280,7 +3280,7 @@
   {
     "id": "aug_arm_conduit_crown",
     "name": "Astral Conduit Band",
-    "description": "Module: +10 Flux, +0.10 Haste. Whenever Polarity shifts, gain +1 Conduit.",
+    "description": "Module: +10 Flux, +0.10 Haste. On Polarity Shift: gain +1 Conduit.",
     "eventKind": "PolarityShifted",
     "priority": "Augment",
     "scope": "Any",
@@ -3297,7 +3297,7 @@
   {
     "id": "aug_arm_pile_driver_fist",
     "name": "Hydraulic Piledriver",
-    "description": "Weapon: +6 Attack, +10 Max HP. Whenever this unit Hex-Shifts, gain +7 Shield.",
+    "description": "Weapon: +6 Attack, +10 Max HP. On Hex-Shift: gain +7 Shield.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
@@ -3326,7 +3326,7 @@
   {
     "id": "aug_arm_vector_thrusters",
     "name": "Mach-6 Jet Harness",
-    "description": "Plating: +16 Max HP, +0.12 Haste. Whenever this unit Hex-Shifts, gain +1 Attack.",
+    "description": "Plating: +16 Max HP, +0.12 Haste. On Hex-Shift: gain +1 Attack.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
@@ -3619,7 +3619,7 @@
   {
     "id": "innate_banner_forge_foundry",
     "name": "Foundry Bellows",
-    "description": "Each Clash Pulse, generates +1 \u2739 Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
+    "description": "Each Clash Pulse: generates +1 ✹ Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3641,7 +3641,7 @@
   {
     "id": "innate_banner_forge_beacon",
     "name": "Starlight Beacon",
-    "description": "Each Clash Pulse, grants all allies 8 (+3 per Temper stack) Shield and +1 Attack.",
+    "description": "Each Clash Pulse: grants all allies 8 (+3 per Temper stack) Shield and +1 Attack.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3679,7 +3679,7 @@
   {
     "id": "innate_banner_eclipse_totem",
     "name": "Twin-Moon Resonance",
-    "description": "Whenever Polarity shifts, gains +1 Conduit and shields self for 10.",
+    "description": "On Polarity Shift: gains +1 Conduit and shields self for 10.",
     "eventKind": "PolarityShifted",
     "priority": "Innate",
     "scope": "Any",
@@ -3710,7 +3710,7 @@
   {
     "id": "innate_banner_eclipse_prism",
     "name": "Solstice Prism",
-    "description": "Each Clash Pulse, Solar deals 8 (+40% Flux, +1 per Conduit) Flux damage to the lowest-HP enemy; Umbral grants 8 (+40% Flux, +1 per Conduit) Shield to the lowest-HP ally.",
+    "description": "Each Clash Pulse: Solar deals 8 (+40% Flux, +1 per Conduit) Flux damage to the lowest-HP enemy; Umbral grants 8 (+40% Flux, +1 per Conduit) Shield to the lowest-HP ally.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3767,7 +3767,7 @@
   {
     "id": "innate_banner_kinetic_pylon",
     "name": "Repulsor Field",
-    "description": "Whenever an ally Hex-Shifts, shields the shifted unit for 6.",
+    "description": "On ally Hex-Shift: shields the shifted unit for 6.",
     "eventKind": "UnitShifted",
     "priority": "Innate",
     "scope": "Allied",
@@ -3794,7 +3794,7 @@
   {
     "id": "innate_banner_kinetic_beacon",
     "name": "Slipstream Anchor",
-    "description": "Each Clash Pulse, grants all allies +0.05 Haste and +8 Mana.",
+    "description": "Each Clash Pulse: grants all allies +0.05 Haste and +8 Mana.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3824,7 +3824,7 @@
   {
     "id": "innate_banner_chrono_dilation",
     "name": "Timepiece Spire",
-    "description": "Each Clash Pulse, grants adjacent allies +20 Mana and +0.05 Haste.",
+    "description": "Each Clash Pulse: grants adjacent allies +20 Mana and +0.05 Haste.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3869,7 +3869,7 @@
   {
     "id": "innate_banner_ossuary_hive",
     "name": "Brood Nest",
-    "description": "Each Clash Pulse, deploys a Spore Skitterer and inflicts 1 Blight on all enemies.",
+    "description": "Each Clash Pulse: deploys a Spore Skitterer and inflicts 1 Blight on all enemies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3905,7 +3905,7 @@
   {
     "id": "innate_banner_aegis_relay",
     "name": "Bastion Telemetry",
-    "description": "Each Clash Pulse, grants +2 Armor and 12 Shield to adjacent allies.",
+    "description": "Each Clash Pulse: grants +2 Armor and 12 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -3964,7 +3964,7 @@
   {
     "id": "innate_banner_tactician",
     "name": "Command Guidon",
-    "description": "Each Clash Pulse, grants +2 Attack and +10 Shield to adjacent allies.",
+    "description": "Each Clash Pulse: grants +2 Attack and +10 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -4003,7 +4003,7 @@
   {
     "id": "relic_blight_chalice",
     "name": "Blight Chalice",
-    "description": "Whenever any unit dies, inflict 2 Blight on all surviving enemies.",
+    "description": "On any death: inflict 2 Blight on all enemies.",
     "eventKind": "UnitDied",
     "priority": "Relic",
     "scope": "Any",
@@ -4028,7 +4028,7 @@
   {
     "id": "relic_brood_catalyst",
     "name": "Brood Catalyst",
-    "description": "Whenever an allied unit dies, restore 4 HP to your Commander.",
+    "description": "On ally death: restore 4 HP to your Commander.",
     "eventKind": "UnitDied",
     "priority": "Relic",
     "scope": "Allied",
@@ -4055,7 +4055,7 @@
   {
     "id": "relic_paradox_lens",
     "name": "Paradox Lens",
-    "description": "Whenever an ally casts an ability, deal 5 Flux damage and apply 1 Stasis to the lowest-HP enemy.",
+    "description": "On ally cast: deal 5 Flux damage & 1 Stasis to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Relic",
     "scope": "Allied",
@@ -4091,7 +4091,7 @@
   {
     "id": "relic_temporal_compass",
     "name": "Temporal Compass",
-    "description": "Each Clash Pulse, grant all allies +10 Mana.",
+    "description": "Each Clash Pulse: grant all allies +10 Mana.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -4115,7 +4115,7 @@
   {
     "id": "relic_molten_tongs",
     "name": "Molten Tongs",
-    "description": "Each Clash Pulse, Temper your Sovereign Colossus (+3 Attack, +8 Max HP, +10 Shield).",
+    "description": "Each Clash Pulse: Temper Colossus (+3 Attack, +8 Max HP, +10 Shield).",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -4133,7 +4133,7 @@
   {
     "id": "relic_eclipse_orrery",
     "name": "Eclipse Orrery",
-    "description": "Whenever Polarity shifts, restore 4 HP to your Commander and deal 7 Flux damage to the lowest-HP enemy.",
+    "description": "On Polarity Shift: restore 4 HP to your Commander and deal 7 Flux damage to the lowest-HP enemy.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
     "scope": "Any",
@@ -4178,7 +4178,7 @@
   {
     "id": "relic_thruster_manifold",
     "name": "Thruster Manifold",
-    "description": "Whenever an ally Hex-Shifts, grant them +6 Shield and +1 Attack.",
+    "description": "On ally Hex-Shift: grant them +6 Shield and +1 Attack.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "scope": "Allied",
@@ -4219,7 +4219,7 @@
   {
     "id": "relic_scrap_magnet",
     "name": "Scrap Magnet",
-    "description": "Each Clash Pulse, shield your frontline cluster for 12.",
+    "description": "Each Clash Pulse: shield your frontline cluster for 12.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -4253,7 +4253,7 @@
   {
     "id": "relic_blood_vat_trigger",
     "name": "Emergency Med-Pod",
-    "description": "Each Clash Pulse, restore 4 HP to all allies.",
+    "description": "Each Clash Pulse: restore 4 HP to all allies.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "scope": "Any",
@@ -4281,7 +4281,7 @@
   {
     "id": "item_trig_star_core",
     "name": "Star-Core Matrix",
-    "description": "Each Clash Pulse, grants +1 \u2739 Ember.",
+    "description": "Each Clash Pulse: grants +1 ✹ Ember.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
@@ -4409,7 +4409,7 @@
   {
     "id": "ench_trig_star_tempered",
     "name": "Ember-Bound Pulse",
-    "description": "Each Clash Pulse, grants +1 \u2739 Ember.",
+    "description": "Each Clash Pulse: grants +1 ✹ Ember.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
@@ -4424,7 +4424,7 @@
   {
     "id": "doctrine_shield_wall_pulse",
     "name": "Shield Wall",
-    "description": "At the start of each Clash Pulse, every ally gains 6 Shield plus 25% of the bearer's Flux.",
+    "description": "Each Clash Pulse: every ally gains 6 Shield plus 25% of the bearer's Flux.",
     "eventKind": "PulseStarted",
     "priority": "Doctrine",
     "scope": "Any",
@@ -4478,7 +4478,7 @@
   {
     "id": "doctrine_field_triage_cast",
     "name": "Field Triage",
-    "description": "Whenever an ally casts an ability, the most hurt ally heals for 8 plus 50% of the bearer's Flux.",
+    "description": "On ally cast: the most hurt ally heals for 8 plus 50% of the bearer's Flux.",
     "eventKind": "AbilityCast",
     "priority": "Doctrine",
     "scope": "Allied",
@@ -4581,7 +4581,7 @@
   {
     "id": "innate_boss_brood_feast",
     "name": "Brood Feast",
-    "description": "Whenever an allied unit dies, the Brood Mother heals for 4.",
+    "description": "On ally death: the Brood Mother heals for 4.",
     "eventKind": "UnitDied",
     "priority": "Innate",
     "scope": "Allied",
@@ -4637,7 +4637,7 @@
   {
     "id": "innate_boss_harvester_feast",
     "name": "Harvest of Souls",
-    "description": "Whenever any unit dies, the Harvester heals for 6.",
+    "description": "On any death: the Harvester heals for 6.",
     "eventKind": "UnitDied",
     "priority": "Innate",
     "scope": "Any",
@@ -4664,7 +4664,7 @@
   {
     "id": "doctrine_slow_burn_pulse",
     "name": "Slow Burn",
-    "description": "At the start of each Clash Pulse, apply 1 Plasma Burn to every enemy.",
+    "description": "Each Clash Pulse: apply 1 Plasma Burn to every enemy.",
     "eventKind": "PulseStarted",
     "priority": "Doctrine",
     "scope": "Any",
@@ -4815,7 +4815,7 @@
   {
     "id": "doctrine_static_surge_cast",
     "name": "Static Surge",
-    "description": "Whenever an ally casts an ability, apply 1 Overload to every enemy.",
+    "description": "On ally cast: apply 1 Overload to every enemy.",
     "eventKind": "AbilityCast",
     "priority": "Doctrine",
     "scope": "Allied",
@@ -4982,7 +4982,7 @@
   {
     "id": "doctrine_cull_the_weak_pulse",
     "name": "Cull the Weak",
-    "description": "At the start of each Clash Pulse, the lowest-health enemy takes 6 True damage.",
+    "description": "Each Clash Pulse: the lowest-health enemy takes 6 True damage.",
     "eventKind": "PulseStarted",
     "priority": "Doctrine",
     "scope": "Any",
@@ -5036,7 +5036,7 @@
   {
     "id": "doctrine_battle_hymn_cast",
     "name": "Battle Hymn",
-    "description": "Whenever an ally casts an ability, every ally gains 6 Mana.",
+    "description": "On ally cast: every ally gains 6 Mana.",
     "eventKind": "AbilityCast",
     "priority": "Doctrine",
     "scope": "Allied",
@@ -5060,7 +5060,7 @@
   {
     "id": "innate_boss_sol_maw_furnace",
     "name": "Solar Furnace Aura",
-    "description": "At the start of each Clash Pulse, inflicts 1 Plasma Burn on every enemy within 2 hexes of Sol-Maw.",
+    "description": "Each Clash Pulse: inflicts 1 Plasma Burn on every enemy within 2 hexes of Sol-Maw.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -5091,7 +5091,7 @@
   {
     "id": "innate_boss_malakor_ossuary_tithe",
     "name": "Ossuary Tithe",
-    "description": "Whenever an allied unit dies, Malakor gains 8 Mana and heals for 6.",
+    "description": "On ally death: Malakor gains 8 Mana and heals for 6.",
     "eventKind": "UnitDied",
     "priority": "Innate",
     "scope": "Allied",
@@ -5409,7 +5409,7 @@
   {
     "id": "aug_neutral_drill_banner",
     "name": "Drill Banner",
-    "description": "Module: +12 Max HP, +3 Attack. Promotes target 1 Tier on attach. Whenever this unit casts its ability, grant allies within radius 1 10 Shield.",
+    "description": "Module: +12 Max HP, +3 Attack. Promotes target 1 Tier on attach. On cast: grant allies within 1 hex 10 Shield.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -5510,7 +5510,7 @@
   {
     "id": "aug_forge_slag_furnace_coil",
     "name": "Slag-Furnace Coil",
-    "description": "Module: +12 Max HP, +2 Armor. Whenever this unit attacks, inflict 2 Plasma Burn on its target and gain 6 Shield.",
+    "description": "Module: +12 Max HP, +2 Armor. On attack: inflict 2 Plasma Burn on its target and gain 6 Shield.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
@@ -5551,7 +5551,7 @@
   {
     "id": "aug_eclipse_twilight_prism",
     "name": "Twilight Prism",
-    "description": "Module: +10 Max HP, +5 Flux. Whenever this unit casts its ability, gain 1 Conduit and grant adjacent allies 12 Mana.",
+    "description": "Module: +10 Max HP, +5 Flux. On cast: gain 1 Conduit and grant adjacent allies 12 Mana.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
@@ -5587,7 +5587,7 @@
   {
     "id": "aug_kinetic_momentum_coil",
     "name": "Momentum Coil",
-    "description": "Module: +12 Max HP, +0.10 Haste. Whenever this unit Hex-Shifts, grant it 15 Mana and +0.06 Haste.",
+    "description": "Module: +12 Max HP, +0.10 Haste. On Hex-Shift: grant it 15 Mana and +0.06 Haste.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
@@ -5618,7 +5618,7 @@
   {
     "id": "innate_drill_sergeant_promote",
     "name": "Battlefield Promotion",
-    "description": "Whenever an allied unit is promoted, grant that ally 12 Shield and 12 Mana.",
+    "description": "On ally Promote: grant that ally 12 Shield and 12 Mana.",
     "eventKind": "UnitPromoted",
     "priority": "Innate",
     "scope": "Allied",
@@ -5648,7 +5648,7 @@
   {
     "id": "innate_astral_paragon_pulse",
     "name": "Paragon Resolve",
-    "description": "At the start of each Clash Pulse, gain +2 Attack, +2 Flux, and 14 Shield.",
+    "description": "Each Clash Pulse: gain +2 Attack, +2 Flux, and 14 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -5717,7 +5717,7 @@
   {
     "id": "innate_solaris_colossus_fortify",
     "name": "Solaris Bastion",
-    "description": "At the start of each Clash Pulse, gain +1 Armor and 12 Shield.",
+    "description": "Each Clash Pulse: gain +1 Armor and 12 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -5749,7 +5749,7 @@
   {
     "id": "innate_plague_tyrant_miasma",
     "name": "Tyrant's Miasma",
-    "description": "At the start of each Clash Pulse, inflict 2 Blight on enemies within radius 2 and gain +10 Max HP.",
+    "description": "Each Clash Pulse: inflict 2 Blight on enemies within 2 hexes and gain +10 Max HP.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -5795,7 +5795,7 @@
   {
     "id": "innate_aeon_sentinel_tempo",
     "name": "Temporal Cadence",
-    "description": "Whenever Aeon Sentinel casts its ability, grant adjacent allies 12 Mana and inflict 2 Rift Bleed on adjacent enemies.",
+    "description": "Whenever Aeon Sentinel casts its ability, grant adjacent allies 12 Mana & 2 Rift Bleed on adjacent enemies.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
     "scope": "Owner",
@@ -5846,7 +5846,7 @@
   {
     "id": "innate_starfire_behemoth_forge",
     "name": "Starfire Furnace",
-    "description": "At the start of each Clash Pulse, gain 1 Ember and 14 Shield.",
+    "description": "Each Clash Pulse: gain 1 Ember and 14 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -5876,7 +5876,7 @@
   {
     "id": "innate_celestial_seraph_conduit",
     "name": "Equinox Grace",
-    "description": "Whenever Polarity shifts, gain +2 Flux and heal the most hurt ally for 8 HP.",
+    "description": "On Polarity Shift: gain +2 Flux and heal the most hurt ally for 8 HP.",
     "eventKind": "PolarityShifted",
     "priority": "Innate",
     "scope": "Any",
@@ -6028,7 +6028,7 @@
   {
     "id": "innate_blight_archon_miasma",
     "name": "Eclipse Blight Aura",
-    "description": "At the start of each Clash Pulse, inflict 1 Blight on enemies within radius 2.",
+    "description": "Each Clash Pulse: inflict 1 Blight on enemies within 2 hexes.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -6092,7 +6092,7 @@
   {
     "id": "innate_brood_matron_pulse",
     "name": "Brood Carapace",
-    "description": "At the start of each Clash Pulse, grant 12 Shield to adjacent allies.",
+    "description": "Each Clash Pulse: grant 12 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -6182,7 +6182,7 @@
   {
     "id": "innate_null_inquisitor_edict",
     "name": "Concord Edict",
-    "description": "Whenever Null Inquisitor casts its ability, drain 18 Mana and apply 2 Stasis to enemies within radius 1 of its target.",
+    "description": "Whenever Null Inquisitor casts its ability, drain 18 Mana & 2 Stasis to enemies within 1 hex of target.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
     "scope": "Owner",
@@ -6218,7 +6218,7 @@
   {
     "id": "solarius_pulse_forge",
     "name": "Crucible Ward",
-    "description": "At the start of each Clash Pulse, grant your Commander and adjacent allies 10 Shield and +1 Attack.",
+    "description": "Each Clash Pulse: grant your Commander and adjacent allies 10 Shield and +1 Attack.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -6258,7 +6258,7 @@
   {
     "id": "selene_pulse_conduit",
     "name": "Lunar Attunement",
-    "description": "At the start of each Clash Pulse, gain +1 Conduit and grant your Commander 4 Shield.",
+    "description": "Each Clash Pulse: gain +1 Conduit and grant your Commander 4 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
@@ -6288,7 +6288,7 @@
   {
     "id": "varek_pulse_momentum",
     "name": "Vanguard Momentum",
-    "description": "At the start of each Clash Pulse, grant Varek and adjacent allies 8 Shield and +1 Attack.",
+    "description": "Each Clash Pulse: grant Varek and adjacent allies 8 Shield and +1 Attack.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",

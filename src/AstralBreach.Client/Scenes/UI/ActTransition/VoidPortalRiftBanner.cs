@@ -80,7 +80,7 @@ internal sealed class VoidPortalRiftBanner
 
         var caption = new Label
         {
-            Text = "A swirling chasm tears open beyond the Mythic Breach. Claim Mythic Victory or step inside.",
+            Text = "A Void rift opens. Claim Mythic Victory or enter Act V.",
             HorizontalAlignment = HorizontalAlignment.Center,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };

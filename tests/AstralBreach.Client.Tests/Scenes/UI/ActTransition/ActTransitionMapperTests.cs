@@ -46,7 +46,7 @@ public sealed class ActTransitionMapperTests
         Assert.Equal("ACT I COMPLETE  ·  SECTOR BREACHED", header.Eyebrow);
         Assert.Equal(StarChartTheme.GetActTitle(2), header.Title);
         Assert.Equal(
-            $"Act 2 of 3 — {StarChartTheme.GetActSubtitle(2)}. Systems repaired and tactical manifest synchronized for descent.",
+            $"Act 2 of 3 — {StarChartTheme.GetActSubtitle(2)}. Hull repaired. Ready for the next sector.",
             header.Subtitle);
     }
 
@@ -70,7 +70,7 @@ public sealed class ActTransitionMapperTests
         Assert.Equal("bg_act4_mythic_breach", model.BackdropKey);
         Assert.Equal("ACT III COMPLETE  ·  BREACH THRESHOLD", model.Header.Eyebrow);
         Assert.Equal(StarChartTheme.GetActTitle(4), model.Header.Title);
-        Assert.Contains("Extract now", model.Header.Subtitle);
+        Assert.Contains("Extract for victory", model.Header.Subtitle);
     }
 
     [Fact]

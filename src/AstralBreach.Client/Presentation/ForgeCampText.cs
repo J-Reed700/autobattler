@@ -20,8 +20,8 @@ public static class ForgeCampText
         int gain = Math.Max(0, rest.HpAfter - commander.CurrentHp);
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"Foundry drones mend your Commander's hull for {Repair(rest)} (+{rest.Heal} HP).\n" +
-            $"Projected Hull: {commander.CurrentHp} → {rest.HpAfter} / {commander.MaxHp} (+{gain} HP)");
+            $"Restore {Repair(rest)} (+{rest.Heal} HP).\n" +
+            $"Hull: {commander.CurrentHp} → {rest.HpAfter} / {commander.MaxHp} (+{gain} HP)");
     }
 
     /// <summary>The forge as the map's preview offers it: rest, upgrade (while eligible), enchant, or ascend a unit.</summary>

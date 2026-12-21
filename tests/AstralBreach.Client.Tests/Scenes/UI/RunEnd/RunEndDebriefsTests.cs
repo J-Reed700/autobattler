@@ -21,8 +21,8 @@ public sealed class RunEndDebriefsTests
             new RunEndDebriefModel(
                 true,
                 "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE",
-                $"Commander {_runs.Content.Commander.Name} completed all {RunActs.Total} sectors at Breach Depth 0 (Standard Breach), " +
-                "surviving with 60/75 HP across 7 engagements and 2 elite eliminations.",
+                $"{_runs.Content.Commander.Name} cleared all {RunActs.Total} acts at Breach Depth 0 (Standard Breach) " +
+                "with 60/75 HP (7 battles, 2 elites).",
                 BreachDepthText.ActiveModifiers(depth)),
             debrief);
     }
@@ -55,7 +55,7 @@ public sealed class RunEndDebriefsTests
     {
         RunEndDebriefModel debrief = RunEndDebriefs.PostMortem(_runs.Ended(RunPhase.Defeat, 2), fatalSummary, []);
 
-        Assert.Equal($"Commander fell during Act 2 of {RunActs.Total}. Telemetry archive sealed.", debrief.Summary);
+        Assert.Equal($"Commander fell in Act 2 of {RunActs.Total}.", debrief.Summary);
         Assert.Null(debrief.Events);
     }
 

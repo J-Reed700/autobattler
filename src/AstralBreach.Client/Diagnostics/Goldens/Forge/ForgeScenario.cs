@@ -15,8 +15,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Forge;
 internal sealed class ForgeScenario
 {
     private const string RestTab = "REPAIR HULL";
-    private const string UpgradeTab = "UPGRADE SCHEMATIC";
-    private const string EnchantTab = "ENCHANT CHASSIS";
+    private const string UpgradeTab = "UPGRADE CARD";
+    private const string EnchantTab = "ENCHANT UNIT";
     private const string ApplyEnchantment = "APPLY ENCHANTMENT";
 
     // Left of the forge's panel, which the screen centres at its natural width: only the screen itself lies there.
@@ -52,13 +52,13 @@ internal sealed class ForgeScenario
     private IEnumerable<GoldenCue> Upgrade() => RoomSteps.InOrder(
         () => _steps.Enter("entered again, still on the rest tab"),
         () => _pointer.Click(Button(UpgradeTab, 0), "the upgrade tab"),
-        () => _pointer.Click(Button(UpgradeTab, 1), "UPGRADE SCHEMATIC with nothing selected: disabled"),
+        () => _pointer.Click(Button(UpgradeTab, 1), "UPGRADE CARD with nothing selected: disabled"),
         () => _pointer.Click(Pick(1), "the second card selected"),
         () => _pointer.Click(Pick(3), "the fourth card selected instead"),
         () => _pointer.Wheel(RoomControls.Scroll(_view, 0), MouseButton.WheelDown, 1, "the schematics a notch down"),
         () => _pointer.Wheel(RoomControls.Scroll(_view, 0), MouseButton.WheelDown, 7, "the schematics a row down"),
         () => _pointer.Click(Pick(5), "the sixth card selected"),
-        () => _pointer.Click(Button(UpgradeTab, 1), "UPGRADE SCHEMATIC: upgraded and back on the map"));
+        () => _pointer.Click(Button(UpgradeTab, 1), "UPGRADE CARD: upgraded and back on the map"));
 
     private IEnumerable<GoldenCue> Enchant() => RoomSteps.InOrder(
         () => _steps.Enter("entered a third time, on the upgrade tab"),

@@ -64,44 +64,44 @@ public static class TraitBonusText
     }
 
     private static string GlossaryAegis(AegisBonuses aegis, string t1, string t2) =>
-        $"({t1}) +{PercentOver(aegis.Shielding.Tier1)}% Shielding, ({t2}) +{PercentOver(aegis.Shielding.Tier2)}% Shielding & " +
-        $"+{Amount(aegis.PulseTeamShield.Tier2)} Team Shield at the start of every Clash Pulse.";
+        $"({t1}) +{PercentOver(aegis.Shielding.Tier1)}% Shielding. ({t2}) +{PercentOver(aegis.Shielding.Tier2)}% Shielding & " +
+        $"+{Amount(aegis.PulseTeamShield.Tier2)} Team Shield each Clash Pulse.";
 
     private static string GlossaryFlux(FluxBonuses flux, string t1, string t2) =>
-        $"({t1}) +{PercentOver(flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier1)}% ability Flux damage, " +
-        $"({t2}) +{PercentOver(flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier2)}% ability Flux damage across your squad.";
+        $"({t1}) +{PercentOver(flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier1)}% Flux damage. " +
+        $"({t2}) +{PercentOver(flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier2)}% Flux damage.";
 
     private static string GlossarySwarm(SwarmBonuses swarm, TraitSynergyFigures figures, string t1, string t2) =>
-        $"({t1}) +{Amount(swarm.Attack.Tier1)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier1)} {Plural(figures.SwarmSummonName, swarm.DeathSummonsPerPulse.Tier1)}/pulse, " +
-        $"({t2}) +{Amount(swarm.Attack.Tier2)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier2)} {Plural(figures.SwarmSummonName, swarm.DeathSummonsPerPulse.Tier2)}/pulse with Reforming reef hive pressure.";
+        $"({t1}) +{Amount(swarm.Attack.Tier1)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier1)} {Plural(figures.SwarmSummonName, swarm.DeathSummonsPerPulse.Tier1)}/pulse. " +
+        $"({t2}) +{Amount(swarm.Attack.Tier2)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier2)} {Plural(figures.SwarmSummonName, swarm.DeathSummonsPerPulse.Tier2)}/pulse.";
 
     private static string GlossaryBlight(BlightBonuses blight, TraitSynergyFigures figures, string t1, string t2)
     {
         string interval = Seconds(figures.BlightBurnIntervalSeconds);
-        return $"({t1}) Enemy Blight bio-spores burn for {Amount(blight.DamagePerStack.Tier1)} Flux/stack every {interval}s, " +
-               $"({t2}) Burns for {Amount(blight.DamagePerStack.Tier2)} Flux/stack every {interval}s.";
+        return $"({t1}) Enemy Blight burns for {Amount(blight.DamagePerStack.Tier1)} Flux/stack every {interval}s. " +
+               $"({t2}) {Amount(blight.DamagePerStack.Tier2)} Flux/stack every {interval}s.";
     }
 
     private static string GlossaryChrono(ChronoBonuses chrono, string t1, string t2) =>
-        $"({t1}) +{PercentOver(chrono.Haste.Tier1)}% Team Haste, ({t2}) +{PercentOver(chrono.Haste.Tier2)}% Team Haste & " +
-        $"inflicts {Amount(chrono.PulseFoeStasis.Tier2)} Stasis on all enemies at the start of each Clash Pulse.";
+        $"({t1}) +{PercentOver(chrono.Haste.Tier1)}% Team Haste. ({t2}) +{PercentOver(chrono.Haste.Tier2)}% Team Haste & " +
+        $"{Amount(chrono.PulseFoeStasis.Tier2)} Stasis to all enemies each Clash Pulse.";
 
     private static string GlossaryReaper(ReaperBonuses reaper, string t1, string t2) =>
-        $"({t1}) +{Percent(reaper.CritChance.Tier1)}% Crit Chance & +{Percent(reaper.CritMultiplier.Tier1)}% Crit Damage, " +
-        $"({t2}) +{Percent(reaper.CritChance.Tier2)}% Crit Chance & +{Percent(reaper.CritMultiplier.Tier2)}% Crit Damage to pair lethally with Execute.";
+        $"({t1}) +{Percent(reaper.CritChance.Tier1)}% Crit & +{Percent(reaper.CritMultiplier.Tier1)}% Crit DMG. " +
+        $"({t2}) +{Percent(reaper.CritChance.Tier2)}% Crit & +{Percent(reaper.CritMultiplier.Tier2)}% Crit DMG.";
 
     private static string GlossaryForge(ForgeBonuses forge, string t1, string t2) =>
-        $"({t1}) +{Amount(forge.ArmamentShield.Tier1)} Shield on attaching an Armament or Tempering & +{Amount(forge.PulseGiftAmount.Tier1)} {EmberText.Unit(forge.PulseGiftAmount.Tier1)} per Clash Pulse, " +
-        $"({t2}) +{Amount(forge.ArmamentShield.Tier2)} Forge Shield, +{Amount(forge.PulseGiftAmount.Tier2)} {EmberText.Unit(forge.PulseGiftAmount.Tier2)} per Clash Pulse & " +
+        $"({t1}) +{Amount(forge.ArmamentShield.Tier1)} Shield on Armament/Temper & +{Amount(forge.PulseGiftAmount.Tier1)} {EmberText.Unit(forge.PulseGiftAmount.Tier1)}/Pulse. " +
+        $"({t2}) +{Amount(forge.ArmamentShield.Tier2)} Shield, +{Amount(forge.PulseGiftAmount.Tier2)} {EmberText.Unit(forge.PulseGiftAmount.Tier2)}/Pulse & " +
         $"+{PercentOver(forge.Offense.Tier2)}% ATK/Flux for Tier {Amount(forge.OffenseFromUnitTier)}+ allies.";
 
     private static string GlossaryEclipse(EclipseBonuses eclipse, string t1, string t2) =>
-        $"({t1}) Gain +{Amount(eclipse.ShiftConduit.Tier1)} Conduit on Polarity Shift, ({t2}) Gain +{Amount(eclipse.ShiftConduit.Tier2)} Conduit on Polarity Shift " +
-        $"plus +{Amount(eclipse.SolarBurn.Tier2)} Solar Plasma Burn or +{Amount(eclipse.UmbralShield.Tier2)} Umbral Shield.";
+        $"({t1}) +{Amount(eclipse.ShiftConduit.Tier1)} Conduit on Polarity Shift. ({t2}) +{Amount(eclipse.ShiftConduit.Tier2)} Conduit on Polarity Shift " +
+        $"& +{Amount(eclipse.SolarBurn.Tier2)} Solar Plasma Burn or +{Amount(eclipse.UmbralShield.Tier2)} Umbral Shield.";
 
     private static string GlossaryKinetic(KineticBonuses kinetic, string t1, string t2) =>
-        $"({t1}) +{Amount(kinetic.ShiftShield.Tier1)} Shield & +{Amount(kinetic.ShiftAttack.Tier1)} ATK whenever an ally Hex-Shifts, " +
-        $"({t2}) +{Amount(kinetic.ShiftShield.Tier2)} Shield & +{Amount(kinetic.ShiftAttack.Tier2)} ATK on Hex-Shift plus +{PercentOver(kinetic.CollisionDamage.Tier2)}% Knockback collision damage.";
+        $"({t1}) +{Amount(kinetic.ShiftShield.Tier1)} Shield & +{Amount(kinetic.ShiftAttack.Tier1)} ATK on Hex-Shift. " +
+        $"({t2}) +{Amount(kinetic.ShiftShield.Tier2)} Shield & +{Amount(kinetic.ShiftAttack.Tier2)} ATK on Hex-Shift, plus +{PercentOver(kinetic.CollisionDamage.Tier2)}% Knockback collision damage.";
 
     /// <summary>The text for a trait below its first tier: what each tier grants, after the unit count that reaches it.</summary>
     private static string Preview(TraitSynergyFigures figures, string tier1, string tier2) =>

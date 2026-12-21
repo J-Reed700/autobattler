@@ -31,7 +31,7 @@ internal sealed class ForgeCampHeader
         headerRow.AddChild(titleCol);
         titleCol.AddChild(AstralUiKit.CreateSectionHeader("ORBITAL SMITHY", "ASTRAL FOUNDRY", AstralPalette.AccentBrass));
 
-        var subtitleLbl = new Label { Text = "Choose one foundry operation before charting your next sector jump.", AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        var subtitleLbl = new Label { Text = "Pick one Foundry action before continuing.", AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleBodyLabel(subtitleLbl, 12, AstralPalette.TextMuted);
         titleCol.AddChild(subtitleLbl);
     }

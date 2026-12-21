@@ -14,12 +14,12 @@ public static class ForgeAscensionText
     public const string AscendButtonLabel = "ASCEND UNIT";
     public const string TargetStepHeader = "STEP 2: PICK A UNIT CARD TO ASCEND";
     public const string DefaultSacrificeStepHeader = "STEP 3: CHOOSE TRIBUTE SACRIFICE";
-    public const string PickUnitToAscend = "Pick a Unit card in Step 2 to permanently ascend its starting deployment tier.";
-    public const string PickUnitForSacrifices = "Pick a Unit card in Step 2 to view eligible sacrifices.";
-    public const string NoEligibleSacrifice = "No eligible sacrifice available for this tribute.";
+    public const string PickUnitToAscend = "Pick a Unit card in Step 2 to ascend.";
+    public const string PickUnitForSacrifices = "Pick a Unit card in Step 2 to see sacrifices.";
+    public const string NoEligibleSacrifice = "No eligible sacrifice for this tribute.";
 
     /// <summary>What the target list says when every Unit card already sits at the top starting tier.</summary>
-    public static string NoUnitToAscend => $"Every Unit card in your deck is already at {PromotionStageText.Named(PromotionTiers.Apex)}.";
+    public static string NoUnitToAscend => $"All Unit cards are already at {PromotionStageText.Named(PromotionTiers.Apex)}.";
 
     private const string StashGearLocation = "STASH";
     private const string CommanderGearLocation = "COMMANDER";
@@ -27,15 +27,15 @@ public static class ForgeAscensionText
     /// <summary>The tab's tooltip, for a foundry that offers <paramref name="offerCount"/> tributes.</summary>
     public static string AscendTabTooltip(int offerCount) => string.Create(
         CultureInfo.InvariantCulture,
-        $"Permanently ascend a Unit card's deployment tier by picking 1 of {offerCount} Foundry tributes");
+        $"Raise a Unit card's starting tier using 1 of {offerCount} tributes");
 
     /// <summary>The header over the tribute cards, for a foundry that offers <paramref name="offerCount"/> tributes.</summary>
     public static string TributeStepHeader(int offerCount) => string.Create(
-        CultureInfo.InvariantCulture, $"STEP 1: PICK 1 OF {offerCount} FOUNDRY TRIBUTE OPTIONS");
+        CultureInfo.InvariantCulture, $"STEP 1: PICK 1 OF {offerCount} TRIBUTES");
 
     /// <summary>What the confirm bar asks before a tribute is picked, for a foundry that offers <paramref name="offerCount"/> tributes.</summary>
     public static string ChooseTribute(int offerCount) => string.Create(
-        CultureInfo.InvariantCulture, $"Choose 1 of the {offerCount} Foundry tribute options above.");
+        CultureInfo.InvariantCulture, $"Pick 1 of the {offerCount} tributes above.");
 
     public static string OptionEyebrow(int optionNumber) => string.Create(CultureInfo.InvariantCulture, $"OPTION {optionNumber}");
 
@@ -116,11 +116,11 @@ public static class ForgeAscensionText
     /// <summary>What the confirm bar asks of a tribute that destroys an asset, once a unit is picked.</summary>
     public static string WaitingForSacrifice(ForgeAscensionTributeKind kind) => kind switch
     {
-        ForgeAscensionTributeKind.UnitCannibalize => "Select another Unit card in Step 3 to destroy as tribute.",
-        ForgeAscensionTributeKind.GearSmelt => "Select a Cybernetic Gear item in Step 3 to permanently smelt.",
-        ForgeAscensionTributeKind.RelicOffering => "Select a non-starter Relic in Step 3 to permanently dismantle.",
-        ForgeAscensionTributeKind.OverclockedPurge => "Select another +1 Upgraded card in Step 3 to burn as tribute.",
-        ForgeAscensionTributeKind.TacticalLiquidation => "Select an Order, Augment, or Banner card in Step 3 to burn as tribute.",
+        ForgeAscensionTributeKind.UnitCannibalize => "Pick another Unit card in Step 3 to destroy.",
+        ForgeAscensionTributeKind.GearSmelt => "Pick a Gear item in Step 3 to smelt.",
+        ForgeAscensionTributeKind.RelicOffering => "Pick a non-starter Relic in Step 3 to dismantle.",
+        ForgeAscensionTributeKind.OverclockedPurge => "Pick another +1 card in Step 3 to burn.",
+        ForgeAscensionTributeKind.TacticalLiquidation => "Pick an Order, Augment, or Banner in Step 3 to burn.",
         ForgeAscensionTributeKind.AstralBullion
             or ForgeAscensionTributeKind.BloodTithe => throw new ArgumentOutOfRangeException(
                 nameof(kind), kind, "This tribute waits for no sacrifice pick."),
@@ -129,13 +129,13 @@ public static class ForgeAscensionText
 
     public static string CannotAfford(ForgeAscensionTributeKind kind) => kind switch
     {
-        ForgeAscensionTributeKind.AstralBullion => "Not enough Salvage to pay this Astral Bullion Vault fee.",
-        ForgeAscensionTributeKind.BloodTithe => "Not enough Hull HP or Salvage to pay this Blood Reactor Tithe.",
+        ForgeAscensionTributeKind.AstralBullion => "Not enough Salvage.",
+        ForgeAscensionTributeKind.BloodTithe => "Not enough Hull HP or Salvage.",
         ForgeAscensionTributeKind.UnitCannibalize
             or ForgeAscensionTributeKind.GearSmelt
             or ForgeAscensionTributeKind.RelicOffering
             or ForgeAscensionTributeKind.OverclockedPurge
-            or ForgeAscensionTributeKind.TacticalLiquidation => "Not enough Salvage or eligible sacrifice to pay this tribute.",
+            or ForgeAscensionTributeKind.TacticalLiquidation => "Not enough Salvage or eligible sacrifice.",
         _ => throw UnknownTribute(kind)
     };
 
@@ -156,7 +156,7 @@ public static class ForgeAscensionText
         ArgumentNullException.ThrowIfNull(card);
         string description = card.Definition.Description;
         return card.Loadout.Gear.EquippedItemIds.Count > 0
-            ? $"{description}\n(Equipped gear returns to your Armory Stash.)"
+            ? $"{description}\n(Equipped gear returns to Stash.)"
             : description;
     }
 
@@ -169,10 +169,10 @@ public static class ForgeAscensionText
         {
             ForgeAscensionTributeKind.AstralBullion => string.Create(
                 CultureInfo.InvariantCulture,
-                $"Current Salvage: {salvage}\nPick a Unit card in Step 2 to inspect its exact Vault fee."),
+                $"Salvage: {salvage}\nPick a Unit card in Step 2 to see its cost."),
             ForgeAscensionTributeKind.BloodTithe => string.Create(
                 CultureInfo.InvariantCulture,
-                $"Current Hull: {commander.CurrentHp}/{commander.MaxHp}  ·  Salvage: {salvage}\nPick a Unit card in Step 2 to inspect its exact Blood Tithe."),
+                $"Hull: {commander.CurrentHp}/{commander.MaxHp}  ·  Salvage: {salvage}\nPick a Unit card in Step 2 to see its cost."),
             ForgeAscensionTributeKind.UnitCannibalize
                 or ForgeAscensionTributeKind.GearSmelt
                 or ForgeAscensionTributeKind.RelicOffering
@@ -192,7 +192,7 @@ public static class ForgeAscensionText
         {
             ForgeAscensionTributeKind.AstralBullion => string.Create(
                 CultureInfo.InvariantCulture,
-                $"Vault Fee: -{price.SalvageCost} Salvage\nProjected Salvage: {salvage} → {price.ResourcesAfter.Salvage}"),
+                $"Cost: -{price.SalvageCost} Salvage\nSalvage: {salvage} → {price.ResourcesAfter.Salvage}"),
             ForgeAscensionTributeKind.BloodTithe => BloodTitheLedger(commander, price, salvage),
             ForgeAscensionTributeKind.UnitCannibalize
                 or ForgeAscensionTributeKind.GearSmelt
@@ -211,7 +211,7 @@ public static class ForgeAscensionText
         ForgeAscensionResourcesSnapshot after = price.ResourcesAfter;
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"Blood Tithe: -{price.HullHpCost} Hull HP, -{price.MaxHpCost} Max HP (permanent) + {price.SalvageCost} Salvage\nProjected Hull: {commander.CurrentHp}/{commander.MaxHp} → {after.HullHp}/{after.MaxHp}  ·  Salvage: {salvage} → {after.Salvage}");
+            $"Cost: -{price.HullHpCost} HP, -{price.MaxHpCost} Max HP (permanent) + {price.SalvageCost} Salvage\nHull: {commander.CurrentHp}/{commander.MaxHp} → {after.HullHp}/{after.MaxHp}  ·  Salvage: {salvage} → {after.Salvage}");
     }
 
     private static ArgumentOutOfRangeException UnknownTribute(ForgeAscensionTributeKind kind) =>

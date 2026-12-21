@@ -2,7 +2,7 @@
   {
     "id": "vanguard_core",
     "name": "Vanguard Core",
-    "description": "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allied units within radius 2 of your Commander.",
+    "description": "Each Clash Pulse: grant Shield equal to 40% of your Commander's Flux to allied units within 2 hexes of Commander.",
     "triggerId": "relic_vanguard_core",
     "rarity": "Starter",
     "factionTag": "aegis"
@@ -10,7 +10,7 @@
   {
     "id": "astral_capacitor",
     "name": "Astral Capacitor",
-    "description": "Whenever an allied unit casts an ability, grant 10 Mana to allies adjacent to your Commander.",
+    "description": "On ally cast: grant 10 Mana to allies adjacent to Commander.",
     "triggerId": "relic_astral_capacitor",
     "rarity": "Common",
     "factionTag": "aegis"
@@ -18,7 +18,7 @@
   {
     "id": "void_reaper",
     "name": "Void Reaper",
-    "description": "Whenever any unit dies, deal 8 Flux damage to the lowest-HP enemy.",
+    "description": "On any death: deal 8 Flux damage to the lowest-HP enemy.",
     "triggerId": "relic_void_reaper",
     "rarity": "Rare",
     "factionTag": "neutral"
@@ -26,7 +26,7 @@
   {
     "id": "ossuary_sigil",
     "name": "Symbiont Core",
-    "description": "Whenever an allied unit dies, deal 5 Flux damage and apply 1 Blight to the lowest-HP enemy.",
+    "description": "On ally death: deal 5 Flux damage & 1 Blight to the lowest-HP enemy.",
     "triggerId": "relic_ossuary_sigil",
     "rarity": "Starter",
     "factionTag": "ossuary"
@@ -34,7 +34,7 @@
   {
     "id": "chrono_prism",
     "name": "Chrono Prism",
-    "description": "At the start of each Clash Pulse, apply 3 Stasis to all enemies and grant 15 Mana to allies adjacent to your Commander.",
+    "description": "Each Clash Pulse: apply 3 Stasis to all enemies and grant 15 Mana to allies adjacent to Commander.",
     "triggerId": "relic_chrono_prism",
     "rarity": "Rare",
     "factionTag": "neutral"
@@ -42,7 +42,7 @@
   {
     "id": "blood_furnace",
     "name": "Nectar Siphon",
-    "description": "Whenever any unit dies, heal your Commander for 2 HP.",
+    "description": "On any death: heal your Commander for 2 HP.",
     "triggerId": "relic_blood_furnace",
     "rarity": "Common",
     "factionTag": "ossuary"
@@ -50,7 +50,7 @@
   {
     "id": "plasma_inductor",
     "name": "Plasma Inductor",
-    "description": "Whenever an allied unit casts an ability, deal 6 Flux damage and apply 2 Plasma Burn to the lowest-HP enemy.",
+    "description": "On ally cast: deal 6 Flux damage & 2 Plasma Burn to the lowest-HP enemy.",
     "triggerId": "relic_plasma_inductor",
     "rarity": "Common",
     "factionTag": "aegis"
@@ -58,7 +58,7 @@
   {
     "id": "aegis_overdrive",
     "name": "Aegis Overdrive",
-    "description": "Whenever an allied unit gains Shield, deal 5 Flux damage to the lowest-HP enemy.",
+    "description": "On ally Shield: deal 5 Flux damage to the lowest-HP enemy.",
     "triggerId": "relic_aegis_overdrive",
     "rarity": "Rare",
     "factionTag": "aegis"
@@ -66,7 +66,7 @@
   {
     "id": "nanite_hive",
     "name": "Nanite Hive",
-    "description": "At the start of each Clash Pulse, summon 1 Spore Skitterer near your Commander.",
+    "description": "At the start of each Clash Pulse: summon 1 Spore Skitterer near Commander.",
     "triggerId": "relic_nanite_hive",
     "rarity": "Boss",
     "factionTag": "neutral"
@@ -74,7 +74,7 @@
   {
     "id": "astral_reactor",
     "name": "Astral Reactor",
-    "description": "Gain +1 Energy at the start of every Command Phase and begin every battle with 20 Commander Shield.",
+    "description": "Gain +1 Energy at the start of every Command Phase and start battle with +20 Commander Shield.",
     "triggerId": null,
     "rarity": "Boss",
     "factionTag": "neutral",
@@ -86,7 +86,7 @@
   {
     "id": "cryo_capacitor",
     "name": "Cryo-Capacitor",
-    "description": "Unspent Energy carries over between Command Phases. +2 Max Energy.",
+    "description": "Unspent Energy carries over. +2 Max Energy.",
     "triggerId": null,
     "rarity": "Rare",
     "factionTag": "neutral",
@@ -98,7 +98,7 @@
   {
     "id": "tactical_uplink",
     "name": "Tactical Uplink",
-    "description": "Draw +1 additional card every Command Phase and +1 Max Energy.",
+    "description": "+1 card draw each Command Phase and +1 Max Energy.",
     "triggerId": null,
     "rarity": "Rare",
     "factionTag": "neutral",
@@ -110,7 +110,7 @@
   {
     "id": "execution_dynamo",
     "name": "Execution Dynamo",
-    "description": "The first enemy killed during each Clash Pulse banks +1 Energy for the next phase.",
+    "description": "First kill each Pulse banks +1 Energy.",
     "triggerId": null,
     "rarity": "Common",
     "factionTag": "neutral",
@@ -132,7 +132,7 @@
   {
     "id": "prismatic_lens",
     "name": "Prismatic Lens",
-    "description": "The first Augment card you play each battle refunds 1 Energy and draws 1 card.",
+    "description": "First Augment each battle refunds 1 Energy & draws 1.",
     "triggerId": null,
     "rarity": "Rare",
     "factionTag": "aegis",
@@ -154,7 +154,7 @@
   {
     "id": "forge_hammer",
     "name": "Forge Hammer",
-    "description": "All newly drafted Unit and Banner cards enter your deck Upgraded (+1), plus +16 Starting Commander Shield.",
+    "description": "Drafted Units & Banners enter Upgraded (+1), plus +16 Starting Commander Shield.",
     "triggerId": null,
     "rarity": "Rare",
     "factionTag": "neutral",
@@ -178,7 +178,7 @@
   {
     "id": "crucible_heart",
     "name": "Crucible Heart",
-    "description": "Draw +1 additional card each Command Phase and begin every battle with 24 Commander Shield.",
+    "description": "+1 card draw each Command Phase. Begin battle with +24 Commander Shield.",
     "triggerId": null,
     "rarity": "Boss",
     "factionTag": "neutral",
@@ -190,7 +190,7 @@
   {
     "id": "singularity_prism",
     "name": "Singularity Prism",
-    "description": "Unspent Energy carries over between Command Phases, your first Augment each battle refunds 1 Energy and draws 1 card, and your first kill each Clash Pulse banks +1 Energy.",
+    "description": "Unspent Energy carries over, first Augment each battle refunds 1 Energy & draws 1, and first kill each Pulse banks +1 Energy.",
     "triggerId": null,
     "rarity": "Boss",
     "factionTag": "neutral",
@@ -203,7 +203,7 @@
   {
     "id": "chronos_pendulum",
     "name": "Chronos Pendulum",
-    "description": "Whenever any unit dies, grant 15 Mana to allies adjacent to your Commander, deal 5 Flux damage, and apply 2 Rift Bleed to the lowest-HP enemy.",
+    "description": "On any death: grant 15 Mana to allies adjacent to Commander, deal 5 Flux damage, & 2 Rift Bleed to the lowest-HP enemy.",
     "triggerId": "relic_chronos_pendulum",
     "rarity": "Starter",
     "factionTag": "chrono"
@@ -211,7 +211,7 @@
   {
     "id": "hourglass_scythe",
     "name": "Hourglass Scythe",
-    "description": "Draw +1 additional card every Command Phase, and your first enemy kill each Clash Pulse banks +1 Energy for the next phase.",
+    "description": "+1 card draw each Command Phase, and first kill each Pulse banks +1 Energy.",
     "triggerId": null,
     "rarity": "Rare",
     "factionTag": "chrono",
@@ -223,7 +223,7 @@
   {
     "id": "starlight_anvil",
     "name": "Starlight Anvil",
-    "description": "Start battle with 1 Ember. Whenever you attach an Armament or Augment, gain 1 Ember and grant that unit 6 Shield.",
+    "description": "Start battle with 1 Ember. On Armament/Augment attach: gain 1 Ember and grant that unit 6 Shield.",
     "triggerId": "relic_starlight_anvil",
     "rarity": "Starter",
     "factionTag": "forge",
@@ -234,7 +234,7 @@
   {
     "id": "celestial_crucible",
     "name": "Celestial Crucible",
-    "description": "Begin each battle with 2 Embers. Whenever an allied unit is promoted, gain 2 Embers and grant it 20 Shield.",
+    "description": "Begin battle with 2 Embers. On ally Promote: gain 2 Embers and 20 Shield.",
     "triggerId": "relic_celestial_crucible",
     "rarity": "Rare",
     "factionTag": "forge",
@@ -245,7 +245,7 @@
   {
     "id": "lunar_astrolabe",
     "name": "Lunar Astrolabe",
-    "description": "Start battle with +2 Conduit. Whenever Polarity shifts, gain +1 Conduit and grant your Commander 6 Shield.",
+    "description": "Start battle with +2 Conduit. On Polarity Shift: gain +1 Conduit and grant your Commander 6 Shield.",
     "triggerId": "relic_lunar_astrolabe",
     "rarity": "Starter",
     "factionTag": "eclipse",
@@ -257,7 +257,7 @@
   {
     "id": "eclipse_diadem",
     "name": "Eclipse Diadem",
-    "description": "Begin each battle with +3 Conduit and gain +1 Conduit whenever Polarity shifts. Shifting Polarity also grants 12 Mana to all allies.",
+    "description": "Begin battle with +3 Conduit. On Polarity Shift: +1 Conduit & 12 Mana to all allies.",
     "triggerId": "relic_eclipse_diadem",
     "rarity": "Rare",
     "factionTag": "eclipse",
@@ -269,7 +269,7 @@
   {
     "id": "vector_thrusters",
     "name": "Vector Thrusters",
-    "description": "Whenever an allied unit Hex-Shifts, it gains 7 Shield.",
+    "description": "On ally Hex-Shift: it gains 7 Shield.",
     "triggerId": "relic_vector_thrusters",
     "rarity": "Starter",
     "factionTag": "kinetic"
@@ -277,7 +277,7 @@
   {
     "id": "seismic_gyroscope",
     "name": "Seismic Gyroscope",
-    "description": "Whenever an allied unit Hex-Shifts, deal 12 Kinetic damage to adjacent enemies.",
+    "description": "On ally Hex-Shift: deal 12 Kinetic damage to adjacent enemies.",
     "triggerId": "relic_seismic_gyroscope",
     "rarity": "Rare",
     "factionTag": "kinetic"
@@ -285,7 +285,7 @@
   {
     "id": "blight_chalice",
     "name": "Blight Chalice",
-    "description": "Whenever any unit dies, inflict 2 Blight on all surviving enemies.",
+    "description": "On any death: inflict 2 Blight on all enemies.",
     "triggerId": "relic_blight_chalice",
     "rarity": "Common",
     "factionTag": "ossuary"
@@ -293,7 +293,7 @@
   {
     "id": "brood_catalyst",
     "name": "Brood Catalyst",
-    "description": "Whenever an allied unit dies, restore 4 HP to your Commander.",
+    "description": "On ally death: restore 4 HP to your Commander.",
     "triggerId": "relic_brood_catalyst",
     "rarity": "Rare",
     "factionTag": "ossuary"
@@ -301,7 +301,7 @@
   {
     "id": "paradox_lens",
     "name": "Paradox Lens",
-    "description": "Whenever an ally casts an ability, deal 5 Flux damage and apply 1 Stasis to the lowest-HP enemy.",
+    "description": "On ally cast: deal 5 Flux damage & 1 Stasis to the lowest-HP enemy.",
     "triggerId": "relic_paradox_lens",
     "rarity": "Common",
     "factionTag": "chrono"
@@ -309,7 +309,7 @@
   {
     "id": "temporal_compass",
     "name": "Temporal Compass",
-    "description": "Each Clash Pulse, grant all allied units +10 Mana.",
+    "description": "Each Clash Pulse: grant all allies +10 Mana.",
     "triggerId": "relic_temporal_compass",
     "rarity": "Common",
     "factionTag": "chrono"
@@ -317,7 +317,7 @@
   {
     "id": "molten_tongs",
     "name": "Molten Tongs",
-    "description": "Each Clash Pulse, Temper your Sovereign Colossus (+3 Attack, +8 Max HP, +10 Shield).",
+    "description": "Each Clash Pulse: Temper Colossus (+3 Attack, +8 Max HP, +10 Shield).",
     "triggerId": "relic_molten_tongs",
     "rarity": "Rare",
     "factionTag": "forge"
@@ -325,7 +325,7 @@
   {
     "id": "astral_forge_cell",
     "name": "Ember Crucible Cell",
-    "description": "Start every battle with +2 \u2739 Embers and +10 Commander Shield.",
+    "description": "Start battle with +2 ✹ Embers and +10 Commander Shield.",
     "rarity": "Common",
     "factionTag": "forge",
     "modifiers": {
@@ -337,7 +337,7 @@
   {
     "id": "eclipse_orrery",
     "name": "Eclipse Orrery",
-    "description": "Whenever Polarity shifts, restore 4 HP to your Commander and blast the weakest enemy for 7 Flux.",
+    "description": "On Polarity Shift: restore 4 HP to your Commander and blast the weakest enemy for 7 Flux.",
     "triggerId": "relic_eclipse_orrery",
     "rarity": "Common",
     "factionTag": "eclipse"
@@ -356,7 +356,7 @@
   {
     "id": "thruster_manifold",
     "name": "Thruster Manifold",
-    "description": "Whenever an ally Hex-Shifts, grant it +6 Shield and +1 Attack.",
+    "description": "On ally Hex-Shift: grant it +6 Shield and +1 Attack.",
     "triggerId": "relic_thruster_manifold",
     "rarity": "Common",
     "factionTag": "kinetic"
@@ -364,7 +364,7 @@
   {
     "id": "vector_stabilizer",
     "name": "Vector Stabilizer",
-    "description": "The first Augment played each battle refunds 1 Energy and draws 1 card, plus +12 Starting Commander Shield.",
+    "description": "First Augment each battle refunds 1 Energy & draws 1, plus +12 Starting Commander Shield.",
     "rarity": "Common",
     "factionTag": "kinetic",
     "modifiers": {
@@ -375,7 +375,7 @@
   {
     "id": "scrap_magnet",
     "name": "Scrapyard Magnet",
-    "description": "Each Clash Pulse, shield your frontline cluster for 12.",
+    "description": "Each Clash Pulse: shield your frontline cluster for 12.",
     "triggerId": "relic_scrap_magnet",
     "rarity": "Common",
     "factionTag": "neutral"
@@ -383,7 +383,7 @@
   {
     "id": "medpod_injector",
     "name": "Med-Pod Injector",
-    "description": "Each Clash Pulse, restore 4 HP to all living allied units.",
+    "description": "Each Clash Pulse: restore 4 HP to all allies.",
     "triggerId": "relic_blood_vat_trigger",
     "rarity": "Common",
     "factionTag": "neutral"
@@ -391,7 +391,7 @@
   {
     "id": "reinforced_command_seal",
     "name": "Commander's Seal",
-    "description": "Start every battle with +18 Commander Shield and +1 Max Energy.",
+    "description": "Start battle with +18 Commander Shield and +1 Max Energy.",
     "rarity": "Common",
     "factionTag": "neutral",
     "modifiers": {
@@ -402,7 +402,7 @@
   {
     "id": "salvager_manifest",
     "name": "Salvager's Ledger",
-    "description": "15% Void Market discount and all newly drafted Unit and Banner cards enter your deck Upgraded (+1).",
+    "description": "15% Void Market discount and drafted Units & Banners enter Upgraded (+1).",
     "rarity": "Rare",
     "factionTag": "neutral",
     "modifiers": {
@@ -436,7 +436,7 @@
   {
     "id": "astral_chronometer",
     "name": "Astral Chronometer",
-    "description": "+1 Energy/Phase, +1 Max Energy, +2 \u2739 Starting Embers, and +2 Starting Conduit.",
+    "description": "+1 Energy/Phase, +1 Max Energy, +2 ✹ Starting Embers, and +2 Starting Conduit.",
     "rarity": "Boss",
     "factionTag": "neutral",
     "modifiers": {

@@ -93,7 +93,7 @@
   {
     "id": "card_hardlight_link",
     "name": "Hardlight Link",
-    "description": "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies.",
+    "description": "Attach to an ally — on cast: grant 15 Shield to adjacent allies.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -119,7 +119,7 @@
   {
     "id": "card_overclock_protocol",
     "name": "Overclock Protocol",
-    "description": "Attach to an ally: whenever any ally casts an ability, deal 12 Flux damage and apply 1 Overload to the lowest-HP enemy.",
+    "description": "Attach to an ally: whenever any ally casts an ability, deal 12 Flux damage & 1 Overload to the lowest-HP enemy.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -132,7 +132,7 @@
   {
     "id": "card_blight_capacitor",
     "name": "Blight Capacitor",
-    "description": "Attach to an ally: whenever an allied unit dies, deal 6 Flux damage and apply 2 Blight to the lowest-HP enemy.",
+    "description": "Attach to an ally: whenever an allied unit dies, deal 6 Flux damage & 2 Blight to the lowest-HP enemy.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -145,7 +145,7 @@
   {
     "id": "card_aegis_dome",
     "name": "Aegis Dome",
-    "description": "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex.",
+    "description": "Grant 24 (+50% Flux) Shield and +2 Armor to all allies within 1 hex of the target hex.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyHex",
@@ -339,7 +339,7 @@
   {
     "id": "card_orbital_lance",
     "name": "Orbital Lance",
-    "description": "Fire a piercing Flux beam from your Commander through the target enemy, dealing 36 (+100% Flux) damage, applying 3 Overload, and refunding 1 Energy on kill.",
+    "description": "Piercing Flux beam from Commander through target: 36 (+100% Flux) damage, 3 Overload, refunds 1 Energy on kill.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -474,7 +474,7 @@
   {
     "id": "card_necrotic_surge",
     "name": "Mycelial Bloom",
-    "description": "Attach to an ally: whenever an allied unit deploys, deal 4 Flux damage and apply 2 Blight to the lowest-HP enemy.",
+    "description": "Attach to an ally: whenever an allied unit deploys, deal 4 Flux damage & 2 Blight to the lowest-HP enemy.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -558,7 +558,7 @@
   {
     "id": "card_plague_miasma",
     "name": "Spore Miasma",
-    "description": "Deal 12 (+40% Flux) Flux damage and inflict 3 Blight to all living enemies, and heal your Commander for 5 HP.",
+    "description": "Deal 12 (+40% Flux) Flux damage & 3 Blight to all enemies, and heal your Commander for 5 HP.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -939,7 +939,7 @@
   {
     "id": "card_astral_nova",
     "name": "Astral Nova",
-    "description": "Spend all Energy (X): Deal 18xX (+80% Flux) Flux damage and apply 3 Plasma Burn to ALL enemies.",
+    "description": "Spend all Energy (X): Deal 18xX (+80% Flux) Flux damage & 3 Plasma Burn to ALL enemies.",
     "cardType": "Order",
     "energyCost": 0,
     "isXCost": true,
@@ -1037,7 +1037,7 @@
   {
     "id": "card_overclocked_relay",
     "name": "Overclocked Relay",
-    "description": "Grant 18 Mana to all allied units and draw 1 card.",
+    "description": "Grant 18 Mana to all allies and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -1081,7 +1081,7 @@
   {
     "id": "card_scavengers_mark",
     "name": "Scavenger's Mark",
-    "description": "Attach to an ally: Attacks grant +8 Mana to adjacent allies and apply 1 Overload.",
+    "description": "Attach to an ally: Attacks grant +8 Mana to adjacent allies & 1 Overload.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1205,7 +1205,7 @@
   {
     "id": "card_chrono_reaper_edge",
     "name": "Chrono-Reaper Edge",
-    "description": "Attach to an ally: whenever it attacks, apply 2 Rift Bleed and 1 Stasis to the target.",
+    "description": "Attach to an ally — on attack: apply 2 Rift Bleed and 1 Stasis to the target.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1218,7 +1218,7 @@
   {
     "id": "card_reapers_toll",
     "name": "Reaper's Toll",
-    "description": "Deal 28 (+80% Flux) Flux damage and apply 4 Rift Bleed to an enemy, then execute if below 30% HP, refunding 1 Energy and drawing 1 card on execute.",
+    "description": "Deal 28 (+80% Flux) Flux damage & 4 Rift Bleed to an enemy, then execute if below 30% HP, refunding 1 Energy and drawing 1 card on execute.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -1275,7 +1275,7 @@
   {
     "id": "card_time_fracture",
     "name": "Time Fracture",
-    "description": "Apply 5 Stasis to all living enemies, grant 35 Mana to all allied units, and grant all allies +0.15 Haste.",
+    "description": "Apply 5 Stasis to all enemies, grant 35 Mana to all allies, and grant all allies +0.15 Haste.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -1331,7 +1331,7 @@
   {
     "id": "card_aegis_siege_mortar",
     "name": "Solar Mortar",
-    "description": "Deploy a long-range Skirmisher whose shells deal cluster Flux damage and inflict Plasma Burn.",
+    "description": "Deploy a long-range Skirmisher whose shells deal cluster Flux damage & Plasma Burn.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -1487,7 +1487,7 @@
   {
     "id": "card_aug_kinetic_core",
     "name": "Kinetic Core",
-    "description": "Attach to an ally: whenever it attacks, it gains 5 Shield and grants 6 Mana to adjacent allies.",
+    "description": "Attach to an ally — on attack: it gains 5 Shield and grants 6 Mana to adjacent allies.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1500,7 +1500,7 @@
   {
     "id": "card_aug_plasma_capacitors",
     "name": "Plasma Capacitors",
-    "description": "Attach to an ally: whenever it casts an ability, deal 18 (+40% Flux) Flux damage and 3 Plasma Burn to adjacent enemies and grant +4 Flux.",
+    "description": "Attach to an ally — on cast: deal 18 (+40% Flux) Flux damage and 3 Plasma Burn to adjacent enemies and grant +4 Flux.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1513,7 +1513,7 @@
   {
     "id": "card_aug_venom_glands",
     "name": "Venom Glands",
-    "description": "Attach to an ally: whenever it attacks, apply 2 Blight to the target and heal your Commander for 2 HP.",
+    "description": "Attach to an ally — on attack: apply 2 Blight to the target and heal your Commander for 2 HP.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1539,7 +1539,7 @@
   {
     "id": "card_aug_chrono_capacitor",
     "name": "Chrono Capacitor",
-    "description": "Attach to an ally: at the start of each Clash Pulse, grant 25 Mana to adjacent allies and +0.12 Haste to this unit.",
+    "description": "Attach to an ally — each Clash Pulse: grant 25 Mana to adjacent allies and +0.12 Haste to this unit.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1552,7 +1552,7 @@
   {
     "id": "card_aug_execution_matrix",
     "name": "Execution Matrix",
-    "description": "Attach to an ally: whenever it casts an ability, deal 18 (+40% Flux) Flux damage and apply 3 Rift Bleed to the lowest-HP enemy.",
+    "description": "Attach to an ally — on cast: deal 18 (+40% Flux) Flux damage & 3 Rift Bleed to the lowest-HP enemy.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1565,7 +1565,7 @@
   {
     "id": "card_aug_phase_reactor",
     "name": "Phase Reactor",
-    "description": "Attach to an ally: whenever it attacks, siphon 14 Mana from the target to nearby allies and gain 10 Shield.",
+    "description": "Attach to an ally — on attack: siphon 14 Mana from the target to nearby allies and gain 10 Shield.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1578,7 +1578,7 @@
   {
     "id": "card_aug_tactical_uplink",
     "name": "Tactical Uplink",
-    "description": "Attach to an ally: whenever it casts an ability, draw 1 card and bank 1 Energy for the next Command Phase.",
+    "description": "Attach to an ally — on cast: draw 1 card and bank 1 Energy.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -1591,7 +1591,7 @@
   {
     "id": "card_aug_aegis_plating",
     "name": "Aegis Plating",
-    "description": "Attach to an ally: at the start of each Clash Pulse, it gains 20 Shield and +2 Armor.",
+    "description": "Attach to an ally — each Clash Pulse: it gains 20 Shield and +2 Armor.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1604,7 +1604,7 @@
   {
     "id": "card_aug_vampiric_siphon",
     "name": "Vampiric Siphon",
-    "description": "Attach to an ally: whenever it attacks, deal 8 Flux damage to the lowest-HP enemy and heal your Commander for 3 HP.",
+    "description": "Attach to an ally — on attack: deal 8 Flux damage to the lowest-HP enemy and heal your Commander for 3 HP.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -1617,7 +1617,7 @@
   {
     "id": "card_command_overdrive",
     "name": "Command Overdrive",
-    "description": "Grant all allied units +4 Attack and +0.15 Haste, and draw 1 card.",
+    "description": "Grant all allies +4 Attack and +0.15 Haste, and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -1668,7 +1668,7 @@
   {
     "id": "card_emp_barrage",
     "name": "EMP Barrage",
-    "description": "Strip all Shield from ALL enemies, then deal 18 (+60% Flux) Flux damage and apply 3 Overload.",
+    "description": "Strip all Shield from ALL enemies, then deal 18 (+60% Flux) Flux damage & 3 Overload.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -1743,7 +1743,7 @@
   {
     "id": "card_orbital_barrage",
     "name": "Solar Cataclysm",
-    "description": "Deal 34 (+90% Flux) Flux damage and apply 3 Plasma Burn to ALL enemies, grant all allies +2 Armor, and restore 20 Mana to all allies. Exhaust.",
+    "description": "Deal 34 (+90% Flux) Flux damage & 3 Plasma Burn to ALL enemies, grant all allies +2 Armor, and restore 20 Mana to all allies. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -1814,7 +1814,7 @@
   {
     "id": "card_symbiotic_frenzy",
     "name": "Symbiotic Frenzy",
-    "description": "Grant all allied units +5 Attack and +0.15 Haste, and heal all living allies for 12 HP.",
+    "description": "Grant all allies +5 Attack and +0.15 Haste, and heal all living allies for 12 HP.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -1878,7 +1878,7 @@
   {
     "id": "card_virulent_burst",
     "name": "Virulent Burst",
-    "description": "Deal 10 (+40% Flux) Flux damage and apply 2 Blight to all enemies within radius 1 of the target hex, and draw 1 card.",
+    "description": "Deal 10 (+40% Flux) Flux damage & 2 Blight to all enemies within 1 hex of the target hex, and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyHex",
@@ -1928,7 +1928,7 @@
   {
     "id": "card_hive_surge",
     "name": "Hive Convergence",
-    "description": "Summon 2 Spore Skitterers near the target hex and grant all allied units +3 Attack and +3 Flux.",
+    "description": "Summon 2 Spore Skitterers near the target hex and grant all allies +3 Attack and +3 Flux.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyHex",
@@ -1989,7 +1989,7 @@
   {
     "id": "card_abyssal_bloom",
     "name": "Abyssal Cataclysm",
-    "description": "Apply 4 Blight to all living enemies, burst Blight on every enemy for 6 Flux damage per stack (consuming half, rounded up), and heal your Commander for 8 HP.",
+    "description": "Apply 4 Blight to all enemies, burst Blight on every enemy (6 Flux/stack), and heal your Commander for 8 HP.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2092,7 +2092,7 @@
   {
     "id": "card_stasis_field",
     "name": "Stasis Field",
-    "description": "Deal 16 (+50% Flux) Flux damage and apply 5 Stasis to all enemies within radius 1 of the target hex, and draw 1 card.",
+    "description": "Deal 16 (+50% Flux) Flux damage & 5 Stasis to all enemies within 1 hex of the target hex, and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyHex",
@@ -2142,7 +2142,7 @@
   {
     "id": "card_temporal_shift",
     "name": "Temporal Shift",
-    "description": "Grant 25 Mana to all allied units, bank +1 Energy for your next Command Phase, and draw 1 card.",
+    "description": "Grant 25 Mana to all allies, bank +1 Energy for your next Command Phase, and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -2177,7 +2177,7 @@
   {
     "id": "card_crimson_harvest",
     "name": "Crimson Harvest",
-    "description": "Deal 20 (+60% Flux) Flux damage and apply 4 Rift Bleed to ALL enemies. Refund 1 Energy if any enemy dies.",
+    "description": "Deal 20 (+60% Flux) Flux damage & 4 Rift Bleed to ALL enemies. Refund 1 Energy if any enemy dies.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -2221,7 +2221,7 @@
   {
     "id": "card_singularity_collapse",
     "name": "Zero-Hour Singularity",
-    "description": "Freeze all enemies with 10 Stasis, deal 32 (+100% Flux) Flux damage to ALL enemies, and grant 40 Mana to all allied units.",
+    "description": "Freeze all enemies with 10 Stasis, deal 32 (+100% Flux) Flux damage to ALL enemies, and grant 40 Mana to all allies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2280,7 +2280,7 @@
   {
     "id": "card_tactical_salvo",
     "name": "Tactical Salvo",
-    "description": "Deal 18 (+60% Flux) Flux damage and apply 2 Overload to an enemy. On kill, refund 1 Energy and draw 1 card.",
+    "description": "Deal 18 (+60% Flux) Flux damage & 2 Overload to an enemy. On kill, refund 1 Energy and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -2323,7 +2323,7 @@
   {
     "id": "card_aegis_cleanse",
     "name": "Purge Protocol",
-    "description": "Cleanse all negative statuses from all allied units, heal them for 18 (+30% Flux) HP, grant 14 Shield, and draw 1 card.",
+    "description": "Cleanse all negative statuses from all allies, heal them for 18 (+30% Flux) HP, grant 14 Shield, and draw 1 card.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2433,7 +2433,7 @@
   {
     "id": "card_forge_solar_titan",
     "name": "Aurelion, The Starforged",
-    "description": "Deploy a Heroic Legendary Forge Vanguard (+1 Command Phase Energy while alive) whose Zenith scales with every Ember without spending them.",
+    "description": "Deploy a Heroic Legendary Forge Vanguard (+1 Command Phase Energy while alive) whose Zenith scales with every Ember (keeps Embers).",
     "cardType": "Unit",
     "energyCost": 4,
     "targetRule": "DeployOrPromoteHex",
@@ -2485,7 +2485,7 @@
   {
     "id": "card_stoke_the_forge",
     "name": "Stoke the Forge",
-    "description": "Gain 1 Ember. Temper your Sovereign Colossus (+3 Attack, +7 Max HP, +10 Shield; promotes every 2nd Temper).",
+    "description": "Gain 1 Ember. Temper Colossus (+3 Attack, +7 Max HP, +10 Shield; promotes every 2nd Temper).",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2527,7 +2527,7 @@
   {
     "id": "card_hammer_of_dawn",
     "name": "Hammer of Dawn",
-    "description": "Spend 2 Embers. Deal 16 Flux damage to an enemy and Temper your Sovereign Colossus (+3 Attack, +6 Max HP, +8 Shield).",
+    "description": "Spend 2 Embers. Deal 16 Flux damage to an enemy and Temper Colossus (+3 Attack, +6 Max HP, +8 Shield).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -2566,7 +2566,7 @@
   {
     "id": "card_astral_ascension",
     "name": "Astral Ascension",
-    "description": "Costs 2 Embers. Promote an allied unit to the next Tier, grant it +4 Attack, +4 Flux, and 30 Shield, and Temper your Sovereign Colossus (+4 Attack, +10 Max HP, +12 Shield). Exhaust.",
+    "description": "Costs 2 Embers. Promote an ally (+4 ATK, +4 Flux, 30 Shield) and Temper Colossus (+4 Attack, +10 Max HP, +12 Shield). Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -2615,7 +2615,7 @@
   {
     "id": "card_starfall_barrage",
     "name": "Starfall Barrage",
-    "description": "Spend 2 Embers and consume all remaining Embers to deal 16 (+7 per Ember) Flux damage and inflict 2 Plasma Burn on all enemies.",
+    "description": "Spend 2 Embers and consume all remaining Embers to deal 16 (+7 per Ember) Flux damage & 2 Plasma Burn on all enemies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2753,7 +2753,7 @@
   {
     "id": "card_arm_corona_rod",
     "name": "Corona Rod",
-    "description": "Equip Weapon: +4 Attack, +12 Flux. On ability cast, deal 12 Flux damage and apply 3 Plasma Burn to adjacent enemies.",
+    "description": "Equip Weapon: +4 Attack, +12 Flux. On ability cast, deal 12 Flux damage & 3 Plasma Burn to adjacent enemies.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -2784,7 +2784,7 @@
   {
     "id": "card_solar_flare",
     "name": "Solar Flare",
-    "description": "Solar: Deal 16 (+40% Flux + Conduit) Flux damage and 2 Plasma Burn to an enemy. Umbral: Grant 16 (+40% Flux + Conduit) Shield and 16 Mana to an ally.",
+    "description": "Solar: 16 (+40% Flux + Conduit) Flux & 2 Plasma Burn to an enemy. Umbral: 16 (+40% Flux + Conduit) Shield & 16 Mana to an ally.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyUnit",
@@ -2855,7 +2855,7 @@
   {
     "id": "card_eclipse_convergence",
     "name": "Eclipse Convergence",
-    "description": "Solar: Deal 14 (+35% Flux + Conduit) Flux damage and 2 Plasma Burn to ALL enemies. Umbral: Grant 14 (+35% Flux + Conduit) Shield and 14 Mana to ALL allies.",
+    "description": "Solar: 14 (+35% Flux + Conduit) Flux & 2 Plasma Burn to all enemies. Umbral: 14 (+35% Flux + Conduit) Shield & 14 Mana to all allies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2926,7 +2926,7 @@
   {
     "id": "card_corona_detonation",
     "name": "Corona Detonation",
-    "description": "Inflict 2 Plasma Burn on target enemy, then detonate all Plasma Burn stacks for 6 (+50% Conduit) Flux damage per stack, splashing 50% damage within radius 1.",
+    "description": "Inflict 2 Plasma Burn on target, then detonate all Plasma Burn (6 + 50% Conduit Flux/stack; 50% splash within 1 hex).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -3108,7 +3108,7 @@
   {
     "id": "card_arm_piston_gauntlets",
     "name": "Piston Gauntlets",
-    "description": "Weapon: +4 Attack, +1 Armor. Whenever this unit Hex-Shifts, deal 5 Kinetic damage to adjacent enemies.",
+    "description": "Weapon: +4 Attack, +1 Armor. On Hex-Shift: deal 5 Kinetic damage to adjacent enemies.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3277,7 +3277,7 @@
   {
     "id": "card_gravity_hook",
     "name": "Gravity Hook",
-    "description": "Pull an enemy 2 hexes toward your frontline, deal 16 Kinetic damage, and inflict 2 Overload.",
+    "description": "Pull an enemy 2 hexes toward your frontline, deal 16 Kinetic damage, & 2 Overload.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -3329,7 +3329,7 @@
   {
     "id": "card_momentum_overdrive",
     "name": "Momentum Overdrive",
-    "description": "Promote an allied unit to the next Tier, grant it 28 Shield, and permanently grant +0.25 Haste. Exhaust.",
+    "description": "Promote an ally, grant it 28 Shield, and permanently grant +0.25 Haste. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3369,7 +3369,7 @@
   {
     "id": "card_orbital_impact",
     "name": "Orbital Impact",
-    "description": "Blast enemies within radius 2 of the target hex away for 34 Kinetic collision damage and 2 Stasis.",
+    "description": "Blast enemies within 2 hexes of the target hex away for 34 Kinetic collision damage and 2 Stasis.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyHex",
@@ -3524,7 +3524,7 @@
   {
     "id": "card_arm_flux_reactor",
     "name": "Flux Reactor",
-    "description": "Equip Module: +10 Flux. Whenever the equipped unit casts its ability, grant 14 Mana to adjacent allies.",
+    "description": "Equip Module: +10 Flux. On cast: grant 14 Mana to adjacent allies.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3537,7 +3537,7 @@
   {
     "id": "card_forge_sunblade_duelist",
     "name": "Deploy Sunblade Duelist",
-    "description": "Deploy Sunblade Duelist (94 HP, 11 ATK) and gain +1 \u2739 Ember. Lunge strikes a single target, builds +1 \u2739 Ember, and grants 12 Shield.",
+    "description": "Deploy Sunblade Duelist (94 HP, 11 ATK) and gain +1 ✹ Ember. Lunge strikes a single target, builds +1 ✹ Ember, and grants 12 Shield.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -3577,7 +3577,7 @@
   {
     "id": "card_forge_hyperion_dreadnought",
     "name": "Summon Hyperion, Star-Titan",
-    "description": "Costs 2 \u2739 Embers. Heroic Champion (184 HP, +1 Energy/Phase). Meteor-blasts all enemies scaled by \u2739 Embers without spending them and Tempers your Sovereign Colossus.",
+    "description": "Costs 2 ✹ Embers. Heroic Champion (184 HP, +1 Energy/Phase). Blasts all enemies scaled by ✹ Embers (keeps Embers) and Tempers Colossus.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
@@ -3591,7 +3591,7 @@
   {
     "id": "card_forge_anvil_foundry_banner",
     "name": "Plant Foundry Bellows",
-    "description": "Banner: Each Clash Pulse generates +1 \u2739 Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
+    "description": "Banner: Each Clash Pulse generates +1 ✹ Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
@@ -3617,7 +3617,7 @@
   {
     "id": "card_forge_arm_crucible_sledge",
     "name": "Crucible Sledge",
-    "description": "Equip Weapon: +8 Attack, +15 Max HP. Generates +1 \u2739 Ember each Clash Pulse.",
+    "description": "Equip Weapon: +8 Attack, +15 Max HP. Generates +1 ✹ Ember each Clash Pulse.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3656,7 +3656,7 @@
   {
     "id": "card_forge_slag_shielding",
     "name": "Slag-Tempered Wall",
-    "description": "Grant all allies 10 Shield + 3 per Temper stack. Gain +1 \u2739 Ember.",
+    "description": "Grant all allies 10 Shield + 3 per Temper stack. Gain +1 ✹ Ember.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -3692,7 +3692,7 @@
   {
     "id": "card_forge_star_barrage",
     "name": "Starfall Anvil",
-    "description": "Spend 2 \u2739 Embers: Deal 14 (+4 per \u2739 Ember) Flux damage to all enemies without consuming remaining Embers.",
+    "description": "Spend 2 ✹ Embers: Deal 14 (+4 per ✹ Ember) Flux damage to all enemies without consuming remaining Embers.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -3729,7 +3729,7 @@
   {
     "id": "card_forge_masterwork_temper",
     "name": "Masterwork Promotion",
-    "description": "Costs 1 \u2739 Ember. Promote target ally (+1 Tier) and grant +26 Shield. Draw 1 card. Exhaust.",
+    "description": "Costs 1 ✹ Ember. Promote target ally (+1 Tier) and grant +26 Shield. Draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3768,7 +3768,7 @@
   {
     "id": "card_forge_stoke_bellows",
     "name": "Stoke the Bellows",
-    "description": "Gain +2 \u2739 Embers and bank +1 Energy for next Command Phase. Exhaust.",
+    "description": "Gain +2 ✹ Embers and bank +1 Energy for next Command Phase. Exhaust.",
     "cardType": "Order",
     "energyCost": 0,
     "targetRule": "None",
@@ -3788,7 +3788,7 @@
   {
     "id": "card_forge_molten_quench",
     "name": "Molten Quench",
-    "description": "Temper your Sovereign Colossus (+5 Attack, +16 Max HP, +20 Shield) and grant all allies +2 Armor and 16 Shield.",
+    "description": "Temper Colossus (+5 Attack, +16 Max HP, +20 Shield) and grant all allies +2 Armor and 16 Shield.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -3998,7 +3998,7 @@
   {
     "id": "card_eclipse_solar_scourge",
     "name": "Solar Scourge",
-    "description": "Deal 8 (+30% Flux) Flux damage and inflict 3 Plasma Burn on ALL enemies, then shift Polarity (+1 Conduit).",
+    "description": "Deal 8 (+30% Flux) Flux damage & 3 Plasma Burn on ALL enemies, then shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -4088,7 +4088,7 @@
   {
     "id": "card_eclipse_twin_alignment",
     "name": "Equinox Strike",
-    "description": "Solar: Deal 18 (+40% Flux + Conduit) Flux damage and 2 Plasma Burn to an enemy. Umbral: Grant 18 (+40% Flux + Conduit) Shield and 16 Mana to an ally. Then shift Polarity (+1 Conduit).",
+    "description": "Solar: 18 (+40% Flux + Conduit) Flux & 2 Plasma Burn to an enemy. Umbral: 18 (+40% Flux + Conduit) Shield & 16 Mana to an ally. Shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyUnit",
@@ -4163,7 +4163,7 @@
   {
     "id": "card_eclipse_corona_detonation",
     "name": "Corona Blast",
-    "description": "Inflict 2 Plasma Burn on target enemy, detonate all stacks for 8 (+50% Conduit) Flux damage per stack (50% splash radius 1), and shift Polarity (+1 Conduit).",
+    "description": "Inflict 2 Plasma Burn, detonate all stacks (8 + 50% Conduit Flux/stack; 50% splash within 1 hex), and Shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -4783,7 +4783,7 @@
   {
     "id": "card_chrono_stasis_needle",
     "name": "Chrono Spike",
-    "description": "Deal 16 Flux damage and apply 2 Stasis to target enemy. Refund 1 Energy on kill.",
+    "description": "Deal 16 Flux damage & 2 Stasis to target enemy. Refund 1 Energy on kill.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -5459,7 +5459,7 @@
   {
     "id": "card_neutral_field_chevron",
     "name": "Field Chevron",
-    "description": "Promote target ally to the next Tier. Exhaust.",
+    "description": "Promote an ally. Exhaust.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -5485,7 +5485,7 @@
   {
     "id": "card_neutral_battlefield_drill",
     "name": "Battlefield Drill",
-    "description": "Promote target ally to the next Tier and grant it 18 Mana. Exhaust.",
+    "description": "Promote an ally and grant it 18 Mana. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5515,7 +5515,7 @@
   {
     "id": "card_neutral_vanguard_commendation",
     "name": "Vanguard Commendation",
-    "description": "Promote target ally to the next Tier, heal it for 18 HP, and cleanse negative statuses. Exhaust.",
+    "description": "Promote an ally, heal it for 18 HP, and cleanse negative statuses. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5551,7 +5551,7 @@
   {
     "id": "card_neutral_bastion_medallion",
     "name": "Bastion Medallion",
-    "description": "Promote target ally to the next Tier, grant it 18 Shield, and permanently grant it +2 Armor. Exhaust.",
+    "description": "Promote an ally, grant it 18 Shield, and permanently grant it +2 Armor. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5590,7 +5590,7 @@
   {
     "id": "card_neutral_tactical_redeploy",
     "name": "Tactical Redeploy",
-    "description": "Promote target ally to the next Tier and draw 1 card. Exhaust.",
+    "description": "Promote an ally and draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5620,7 +5620,7 @@
   {
     "id": "card_neutral_veteran_surge",
     "name": "Veteran Surge",
-    "description": "Promote target ally to the next Tier and permanently grant it +4 Attack, +4 Flux, and +10% Leech. Exhaust.",
+    "description": "Promote an ally and permanently grant it +4 Attack, +4 Flux, and +10% Leech. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5654,7 +5654,7 @@
   {
     "id": "card_neutral_frontline_uplift",
     "name": "Frontline Uplift",
-    "description": "Promote target ally with 20 Shield, and grant allies within radius 1 of it 14 Shield and 12 Mana. Exhaust.",
+    "description": "Promote target ally with 20 Shield, and grant allies within 1 hex of it 14 Shield and 12 Mana. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5714,7 +5714,7 @@
   {
     "id": "card_neutral_blood_oath_rank",
     "name": "Blood-Oath Promotion",
-    "description": "Lose 4 Commander HP. Promote target ally to the next Tier, heal it for 24 HP, and grant it 25 Mana. Exhaust.",
+    "description": "Lose 4 Commander HP. Promote an ally, heal it for 24 HP, and grant it 25 Mana. Exhaust.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -5755,7 +5755,7 @@
   {
     "id": "card_neutral_breach_commission",
     "name": "Breach Commission",
-    "description": "Promote target ally to the next Tier, fill its Mana to maximum, and bank 1 Energy for your next Command Phase. Exhaust.",
+    "description": "Promote an ally, fill its Mana to maximum, and bank 1 Energy for your next Command Phase. Exhaust.",
     "cardType": "Order",
     "energyCost": 3,
     "targetRule": "AnyAlly",
@@ -5788,7 +5788,7 @@
   {
     "id": "card_neutral_grand_convocation",
     "name": "Grand Convocation",
-    "description": "Promote all allies within radius 1 of target ally (including target) to the next Tier and grant them 22 Shield. Exhaust.",
+    "description": "Promote all allies within 1 hex of target ally (including target) to the next Tier and grant them 22 Shield. Exhaust.",
     "cardType": "Order",
     "energyCost": 4,
     "targetRule": "AnyAlly",
@@ -5868,7 +5868,7 @@
   {
     "id": "card_neutral_aug_drill_banner",
     "name": "Drill Banner",
-    "description": "Equip Module: +12 Max HP, +3 Attack, promotes target 1 Tier on attach, and grants allies within radius 1 10 Shield whenever it casts.",
+    "description": "Equip Module: +12 Max HP, +3 Attack, promotes target 1 Tier on attach, and grants allies within 1 hex 10 Shield whenever it casts.",
     "cardType": "Augment",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5907,7 +5907,7 @@
   {
     "id": "card_aegis_phalanx_citation",
     "name": "Phalanx Citation",
-    "description": "Promote target ally to the next Tier, grant it 18 Shield, and bash the nearest enemy for 25% of its Shield as Flux damage. Exhaust.",
+    "description": "Promote an ally, grant it 18 Shield, and bash the nearest enemy for 25% of its Shield as Flux damage. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -5959,7 +5959,7 @@
   {
     "id": "card_ossuary_marrow_evolution",
     "name": "Marrow Evolution",
-    "description": "Promote target ally to the next Tier, grant it 16 Shield and +10% Leech, and inflict 2 Blight on enemies within radius 1 of it. Exhaust.",
+    "description": "Promote an ally, grant it 16 Shield and +10% Leech, & 2 Blight on enemies within 1 hex of it. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6019,7 +6019,7 @@
   {
     "id": "card_ossuary_blight_apotheosis",
     "name": "Blight Apotheosis",
-    "description": "Promote target ally to the next Tier, heal it for 22 HP and grant 16 Shield, then inflict 2 Blight and burst Blight on enemies within radius 2 of it for 6 Flux damage per stack (consuming half, rounded up). Exhaust.",
+    "description": "Promote an ally, heal 22 HP & 16 Shield; inflict 2 Blight and burst Blight (6 Flux/stack) within 2 hexes. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6085,7 +6085,7 @@
   {
     "id": "card_chrono_temporal_fast_forward",
     "name": "Temporal Fast-Forward",
-    "description": "Promote target ally to the next Tier, permanently grant it +0.20 Haste, and grant it 20 Mana. Exhaust.",
+    "description": "Promote an ally, permanently grant it +0.20 Haste, and grant it 20 Mana. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6121,7 +6121,7 @@
   {
     "id": "card_chrono_paradox_promotion",
     "name": "Paradox Promotion",
-    "description": "Promote target ally to the next Tier, grant it 20 Shield, inflict 3 Rift Bleed on enemies within radius 1 of it, and draw 1 card. Exhaust.",
+    "description": "Promote an ally, grant it 20 Shield, inflict 3 Rift Bleed on enemies within 1 hex of it, and draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6179,7 +6179,7 @@
   {
     "id": "card_forge_anvil_tempering",
     "name": "Anvil Promotion",
-    "description": "Gain 1 Ember. Promote target ally to the next Tier, permanently grant it +2 Armor, and grant it 14 Shield. Exhaust.",
+    "description": "Gain 1 Ember. Promote an ally, permanently grant it +2 Armor, and grant it 14 Shield. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6318,7 +6318,7 @@
   {
     "id": "card_kinetic_impact_promotion",
     "name": "Impact Promotion",
-    "description": "Promote target ally to the next Tier, permanently grant it +0.18 Haste, and knock enemies within radius 1 back 1 hex, dealing 12 Kinetic damage (plus 12 on collision). Exhaust.",
+    "description": "Promote an ally (+0.18 Haste) and knock enemies within 1 hex back 1 hex for 12 Kinetic damage (+12 on collision). Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6401,7 +6401,7 @@
   {
     "id": "card_forge_slag_cinder_burst",
     "name": "Slag Cinder Burst",
-    "description": "Gain 1 Ember. Deal 12 (+4 per Temper stack) Flux damage and inflict 2 Plasma Burn on enemies within radius 1 of the target enemy.",
+    "description": "Gain 1 Ember. Deal 12 (+4 per Temper stack) Flux damage & 2 Plasma Burn on enemies within 1 hex of the target enemy.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -6451,7 +6451,7 @@
   {
     "id": "card_forge_tempering_hammer",
     "name": "Tempering Hammer",
-    "description": "Temper your Sovereign Colossus (+2 Attack, +6 Max HP, +10 Shield), grant target ally +3 Attack and 18 Shield.",
+    "description": "Temper Colossus (+2 Attack, +6 Max HP, +10 Shield), grant target ally +3 Attack and 18 Shield.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -6493,7 +6493,7 @@
   {
     "id": "card_forge_aug_slag_furnace_coil",
     "name": "Slag-Furnace Coil",
-    "description": "Equip Module: +12 Max HP, +2 Armor. Whenever this unit attacks, inflict 2 Plasma Burn on its target and gain 6 Shield.",
+    "description": "Equip Module: +12 Max HP, +2 Armor. On attack: inflict 2 Plasma Burn on its target and gain 6 Shield.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -6506,7 +6506,7 @@
   {
     "id": "card_forge_solar_crucible",
     "name": "Solar Crucible",
-    "description": "Costs 1 Ember. Temper your Sovereign Colossus (+6 Attack, +18 Max HP, +24 Shield), deal 22 (+60% Flux + 5 per Temper stack) Flux damage and 3 Plasma Burn to ALL enemies, and grant all allies 20 Shield, +2 Armor, and +3 Attack. Exhaust.",
+    "description": "Costs 1 Ember. Temper Colossus (+6 Attack, +18 Max HP, +24 Shield); deal 22 (+60% Flux, +5/Temper) Flux & 3 Plasma Burn to all enemies; grant all allies 20 Shield, +2 Armor, +3 ATK. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -6581,7 +6581,7 @@
   {
     "id": "card_eclipse_penumbra_rend",
     "name": "Penumbra Rend",
-    "description": "Deal 14 (+30% Flux + Conduit) Flux damage and apply 3 Rift Bleed to target enemy, then shift Polarity (+1 Conduit).",
+    "description": "Deal 14 (+30% Flux + Conduit) Flux damage & 3 Rift Bleed to target enemy, then shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -6667,7 +6667,7 @@
   {
     "id": "card_eclipse_aug_twilight_prism",
     "name": "Twilight Prism",
-    "description": "Equip Module: +10 Max HP, +5 Flux. Whenever this unit casts its ability, gain 1 Conduit and grant adjacent allies 12 Mana.",
+    "description": "Equip Module: +10 Max HP, +5 Flux. On cast: gain 1 Conduit and grant adjacent allies 12 Mana.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -6680,7 +6680,7 @@
   {
     "id": "card_eclipse_total_syzygy",
     "name": "Total Syzygy",
-    "description": "Shift Polarity (+3 Conduit). Deal 22 (+65% Flux + 2 per Conduit) Flux damage with 2 Plasma Burn and 2 Rift Bleed to ALL enemies, and grant all allies 18 (+35% Flux) Shield and 18 Mana. Exhaust.",
+    "description": "Shift Polarity (+3 Conduit). Deal 22 (+65% Flux, +2/Conduit) Flux, 2 Plasma Burn & 2 Rift Bleed to all enemies; grant all allies 18 (+35% Flux) Shield & 18 Mana. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -6797,7 +6797,7 @@
   {
     "id": "card_kinetic_repulsor_slam",
     "name": "Repulsor Slam",
-    "description": "Knock enemies within radius 1 of the target hex back 2 hexes, dealing 8 Kinetic damage (plus 14 Kinetic collision damage and 1 Overload on impact).",
+    "description": "Knock enemies within 1 hex of the target hex back 2 hexes, dealing 8 Kinetic damage (plus 14 Kinetic collision damage and 1 Overload on impact).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyHex",
@@ -6853,7 +6853,7 @@
   {
     "id": "card_kinetic_aug_momentum_coil",
     "name": "Momentum Coil",
-    "description": "Equip Module: +12 Max HP, +0.10 Haste. Whenever this unit Hex-Shifts, grant it 15 Mana and +0.06 Haste.",
+    "description": "Equip Module: +12 Max HP, +0.10 Haste. On Hex-Shift: grant it 15 Mana and +0.06 Haste.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -6866,7 +6866,7 @@
   {
     "id": "card_kinetic_hypervelocity_blitz",
     "name": "Hypervelocity Blitz",
-    "description": "Target ally dashes up to 3 hexes, cleaving enemies within radius 2 for 32 Kinetic damage and knocking back 2 hexes (+2 Stasis on collision); all allies gain +0.25 Haste and 18 Shield, and you bank 1 Energy.",
+    "description": "Ally dashes up to 3 hexes, cleaving within 2 hexes for 32 Kinetic & 2-hex Knockback (+2 Stasis on collision); all allies gain +0.25 Haste & 18 Shield; bank 1 Energy.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -6942,7 +6942,7 @@
   {
     "id": "card_neutral_field_medic",
     "name": "Deploy Field Medic",
-    "description": "Deploy Field Medic (90 HP, 16 Flux, Range 3). Heals wounded allies within radius 2 and cleanses debuffs.",
+    "description": "Deploy Field Medic (90 HP, 16 Flux, Range 3). Heals wounded allies within 2 hexes and cleanses debuffs.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
@@ -7137,7 +7137,7 @@
   {
     "id": "card_eclipse_penumbra_lancer",
     "name": "Deploy Penumbra Lancer",
-    "description": "Deploy Penumbra Lancer (124 HP, 15 ATK, 17 Flux, Range 2). Polarity-adaptive lancer: Solar burns and overloads; Umbral strips Shield and inflicts Rift Bleed.",
+    "description": "Deploy Penumbra Lancer (124 HP, 15 ATK, 17 Flux, Range 2). Solar burns & overloads; Umbral strips Shield & inflicts Rift Bleed.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",

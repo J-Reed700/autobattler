@@ -1696,7 +1696,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (88.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[124] #9d3935389ee6d620
+  tooltip_text = text[89] #a3291d806788cc54
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -1769,7 +1769,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[139] #21ccf82514ae0a59
+  tooltip_text = text[123] #1643b51607d8be4f
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -2744,8 +2744,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 52.0000)
-  minimum_size = (126.0000, 52.0000)
+  size = (282.0000, 35.0000)
+  minimum_size = (126.0000, 35.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -2760,13 +2760,13 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   text = "TACTICAL DOSSIER"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 21.0000)
-  size = (282.0000, 31.0000)
-  minimum_size = (1.0000, 31.0000)
+  size = (282.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Hover any unit on the hex battlefield or card in hand to inspect combat telemetry and keywords."
+  text = "Hover any unit or card to inspect stats and keywords."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[1]~ PanelContainer (CombatLogPanel) visible
   position = (0.0000, 345.0000)
@@ -2832,7 +2832,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Show all combat telemetry events"
+  tooltip_text = "Show all combat events"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -2851,7 +2851,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Show ability casts, promotions, and boss phases"
+  tooltip_text = "Show casts, promotions, and boss phases"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -2870,7 +2870,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Show heals and shields granted"
+  tooltip_text = "Show heals and shields"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -4674,7 +4674,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -5303,14 +5303,14 @@ overlay draw calls of the battle board: 118
   string FontFile "" (740.6173, 247.6349) "52" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((740.6173, 263.1349) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((740.6173, 263.1349) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 2 at frame 7: #1b25316139d171c7 over 473 blocks
--- checkpoint 3 at frame 12: #b1998a6c0d3290f5 over 473 blocks
--- checkpoint 4 at frame 17: #ca41b1c47a603e02 over 473 blocks
--- checkpoint 5 at frame 22: #c09706fad70fd621 over 473 blocks
--- checkpoint 6 at frame 27: #4604f70d863abea2 over 473 blocks
--- checkpoint 7 at frame 32: #4ed3b6fade60f0f8 over 473 blocks
--- checkpoint 8 at frame 37: #f0ef21d26c97ef90 over 473 blocks
--- checkpoint 9 at frame 40: #b98292aa34ae0c80 over 473 blocks
+-- checkpoint 2 at frame 7: #dca2c6d5bda09a23 over 473 blocks
+-- checkpoint 3 at frame 12: #1764ba8ac292c9ab over 473 blocks
+-- checkpoint 4 at frame 17: #1d074ed2573d6f3c over 473 blocks
+-- checkpoint 5 at frame 22: #0a543000e0358919 over 473 blocks
+-- checkpoint 6 at frame 27: #ca0788403c3a9e1d over 473 blocks
+-- checkpoint 7 at frame 32: #8c45e60adfcce7ce over 473 blocks
+-- checkpoint 8 at frame 37: #2e9abb97843c75f6 over 473 blocks
+-- checkpoint 9 at frame 40: #fd3a903f4d5ddb40 over 473 blocks
 == checkpoint 10 at frame 41: the first battle bound, frame 40
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0019) y:(-0.0014, 0.6479, -0.7617) z:(0.0012, 0.7617, 0.6479) o:(0.0159, 9.6341, 8.8000)]
@@ -6421,7 +6421,7 @@ overlay draw calls of the battle board: 118
   rect rect((740.2294, 263.6416) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((740.2294, 263.6416) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx CardSelect
--- checkpoint 12 at frame 43: #878dd22c4ad06b70 over 496 blocks
+-- checkpoint 12 at frame 43: #ac5c1a9ac06d4e9e over 496 blocks
 == checkpoint 13 at frame 44: the ember drone selected
 resource ShaderMaterial#920d6bf1999ca5a6
   shader = Shader#a4895c1e0a34cd5a
@@ -7913,7 +7913,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[4]~
--- checkpoint 15 at frame 46: #f46c50d888349e6a over 540 blocks
+-- checkpoint 15 at frame 46: #e8047082f1b9ac48 over 540 blocks
 == checkpoint 16 at frame 47: the drone aimed at an empty hex beyond the deploy zone
 resource ShaderMaterial#21bb285d927a971d
   shader = Shader#a4895c1e0a34cd5a
@@ -7985,7 +7985,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Hex (3,0) is outside your valid deployment zone."
+  text = "Hex (3,0) is outside your deploy zone."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (5.8323, 17.0000)
@@ -8193,7 +8193,7 @@ overlay draw calls of the battle board: 121
   polyline [(353.5849, 597.4002), (357.9276, 572.4582), (362.2703, 547.9677), (366.6131, 523.9285), (370.9557, 500.3407), (375.2985, 477.2044), (379.6412, 454.5194), (383.9839, 432.2858), (388.3266, 410.5035), (392.6693, 389.1727), (397.0121, 368.2933), (401.3547, 347.8652), (405.6975, 327.8885), (410.0402, 308.3633), (414.3829, 289.2894), (418.7256, 270.6669), (423.0683, 252.4958), (427.4110, 234.7760), (431.7538, 217.5077), (436.0965, 200.6908), (440.4392, 184.3252), (444.7819, 168.4110), (449.1246, 152.9482), (453.4673, 137.9369), (457.8101, 123.3769)] rgba(0.4350, 0.6450, 0.7750, 0.3500) width=7.0000 antialiased=True
   polyline [(353.5849, 597.4002), (357.9276, 572.4582), (362.2703, 547.9677), (366.6131, 523.9285), (370.9557, 500.3407), (375.2985, 477.2044), (379.6412, 454.5194), (383.9839, 432.2858), (388.3266, 410.5035), (392.6693, 389.1727), (397.0121, 368.2933), (401.3547, 347.8652), (405.6975, 327.8885), (410.0402, 308.3633), (414.3829, 289.2894), (418.7256, 270.6669), (423.0683, 252.4958), (427.4110, 234.7760), (431.7538, 217.5077), (436.0965, 200.6908), (440.4392, 184.3252), (444.7819, 168.4110), (449.1246, 152.9482), (453.4673, 137.9369), (457.8101, 123.3769)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (457.8101, 123.3769) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
--- checkpoint 17 at frame 48: #baf9f133894ee3f6 over 551 blocks
+-- checkpoint 17 at frame 48: #3a977226bccae773 over 551 blocks
 == checkpoint 18 at frame 49: the drone aimed at the commander
 resource ShaderMaterial#dd6fc148b0e42dad
   shader = Shader#a4895c1e0a34cd5a
@@ -8322,8 +8322,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 519.0000)
-  minimum_size = (196.0000, 519.0000)
+  size = (276.0000, 505.0000)
+  minimum_size = (196.0000, 505.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -8751,21 +8751,21 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[369] #945d09c6b03cf790
+  text = text[354] #2548faca1f1c8b51
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~ PanelContainer visible
   position = (0.0000, 449.0000)
-  size = (276.0000, 70.0000)
-  minimum_size = (20.0000, 70.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#ea79fbb4a3fde24d
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 68.0000)
-  minimum_size = (17.0000, 68.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -8773,8 +8773,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 58.0000)
-  minimum_size = (1.0000, 58.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~ Label visible
@@ -8789,8 +8789,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
-  size = (257.0000, 42.0000)
-  minimum_size = (1.0000, 42.0000)
+  size = (257.0000, 28.0000)
+  minimum_size = (1.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -8804,7 +8804,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[200] #99683e5bc6fc423a
+  text = text[184] #b5cfbe5d65f5c633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -8816,7 +8816,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Target hex is occupied by a non-matching unit."
+  text = "Hex is occupied by a different unit."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (4.3441, 17.0000)
@@ -9025,7 +9025,7 @@ overlay draw calls of the battle board: 121
   polyline [(353.5849, 597.4002), (346.2657, 579.9402), (338.9464, 562.9318), (331.6272, 546.3746), (324.3080, 530.2689), (316.9887, 514.6146), (309.6695, 499.4116), (302.3503, 484.6600), (295.0309, 470.3598), (287.7117, 456.5110), (280.3925, 443.1137), (273.0732, 430.1676), (265.7540, 417.6730), (258.4348, 405.6298), (251.1156, 394.0379), (243.7963, 382.8975), (236.4771, 372.2084), (229.1578, 361.9707), (221.8386, 352.1844), (214.5193, 342.8495), (207.2001, 333.9660), (199.8809, 325.5338), (192.5616, 317.5531), (185.2424, 310.0238), (177.9232, 302.9458)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (177.9232, 302.9458) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 19 at frame 50: #7b8096f9bfdaeaf8 over 542 blocks
+-- checkpoint 19 at frame 50: #e622b9b694ffc783 over 542 blocks
 == checkpoint 20 at frame 51: the drone deployed
 resource StyleBoxFlat#bf35cbaae6fbe252
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -9976,7 +9976,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -10425,12 +10425,12 @@ overlay draw calls of the battle board: 128
   rect rect((132.4471, 86.6280) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
   rect rect((132.4471, 86.6280) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (132.4471, 100.6280) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
--- checkpoint 22 at frame 57: #ee831cabd7b41f03 over 542 blocks
--- checkpoint 23 at frame 62: #c3ef1ed35aed31dc over 542 blocks
--- checkpoint 24 at frame 67: #b297257d6329fd9a over 542 blocks
--- checkpoint 25 at frame 72: #b09b0a15bd03d1e0 over 541 blocks
--- checkpoint 26 at frame 77: #3ad686d35e969835 over 541 blocks
--- checkpoint 27 at frame 80: #5a650e6e5858d7a9 over 541 blocks
+-- checkpoint 22 at frame 57: #c633d64909dcf320 over 542 blocks
+-- checkpoint 23 at frame 62: #c0dddfdf19f39689 over 542 blocks
+-- checkpoint 24 at frame 67: #d96b2df2c6c5a3f0 over 542 blocks
+-- checkpoint 25 at frame 72: #19b168d9113885ba over 541 blocks
+-- checkpoint 26 at frame 77: #008c83359c4f21cc over 541 blocks
+-- checkpoint 27 at frame 80: #2a29fd5f4852ebde over 541 blocks
 == checkpoint 28 at frame 81: the drone landing, frame 30
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0036) y:(-0.0028, 0.6480, -0.7616) z:(0.0024, 0.7616, 0.6480) o:(0.0307, 9.6313, 8.8000)]
@@ -10678,7 +10678,7 @@ overlay draw calls of the battle board: 128
   string FontFile "" (132.7848, 100.3921) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 event sfx CardSelect
--- checkpoint 29 at frame 82: #f4c4d835ef3d343b over 485 blocks
+-- checkpoint 29 at frame 82: #e197cb751f36a4ce over 485 blocks
 == checkpoint 30 at frame 83: the anvil smith selected
 resource StyleBoxFlat#408f16f650803830
   content_margin_left = 6.0000
@@ -11455,7 +11455,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
--- checkpoint 31 at frame 84: #531278d9208252a9 over 528 blocks
+-- checkpoint 31 at frame 84: #9f7d2b6c9a3ef5f4 over 528 blocks
 == checkpoint 32 at frame 85: the smith aimed at the drone
 resource Image#6108acb13b992b71
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #b679207dd70dd32e}
@@ -12220,7 +12220,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Target hex is occupied by a non-matching unit."
+  text = "Hex is occupied by a different unit."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (76.0000, -20.9620)
@@ -12428,7 +12428,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
--- checkpoint 33 at frame 86: #f59093a4420a9879 over 528 blocks
+-- checkpoint 33 at frame 86: #917e6a0691f59355 over 528 blocks
 == checkpoint 34 at frame 87: a right press over the board, smith still selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0039) y:(-0.0030, 0.6480, -0.7616) z:(0.0025, 0.7616, 0.6480) o:(0.0327, 9.6308, 8.8000)]
@@ -12675,7 +12675,7 @@ overlay draw calls of the battle board: 128
   polyline [(260.5444, 616.3963), (257.4646, 590.6347), (254.3849, 565.3246), (251.3051, 540.4658), (248.2253, 516.0584), (245.1455, 492.1024), (242.0658, 468.5978), (238.9860, 445.5446), (235.9062, 422.9427), (232.8264, 400.7923), (229.7467, 379.0933), (226.6669, 357.8456), (223.5871, 337.0493), (220.5073, 316.7044), (217.4276, 296.8109), (214.3478, 277.3688), (211.2680, 258.3781), (208.1882, 239.8388), (205.1085, 221.7508), (202.0287, 204.1143), (198.9489, 186.9291), (195.8691, 170.1953), (192.7894, 153.9130), (189.7096, 138.0820), (186.6298, 122.7024)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (186.6298, 122.7024) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event unhandled input: "Escape"
--- checkpoint 35 at frame 88: #e3f1b1db10ed5dac over 528 blocks
+-- checkpoint 35 at frame 88: #7e9092694652134a over 528 blocks
 event unhandled input: "Escape"
 == checkpoint 36 at frame 89: Escape clears the selection
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -13013,7 +13013,7 @@ overlay draw calls of the battle board: 128
   rect rect((132.8680, 86.3318) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (132.8680, 100.3318) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
 event sfx CardSelect
--- checkpoint 37 at frame 90: #6f4ffa823e56c01b over 484 blocks
+-- checkpoint 37 at frame 90: #31fccc1ce431f4fa over 484 blocks
 == checkpoint 38 at frame 91: the world anvil selected
 resource ShaderMaterial#cc13f3f426759101
   shader = Shader#034ec07f8c19c6d1
@@ -13736,7 +13736,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
--- checkpoint 39 at frame 92: #002c496c4a631ffd over 528 blocks
+-- checkpoint 39 at frame 92: #9a307375a674ebdd over 528 blocks
 == checkpoint 40 at frame 93: the anvil aimed at the drone's hex
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0041) y:(-0.0031, 0.6481, -0.7616) z:(0.0027, 0.7616, 0.6481) o:(0.0347, 9.6302, 8.8000)]
@@ -14498,7 +14498,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Hex (0,0) is not a valid open deployment hex."
+  text = "Hex (0,0) is not an open deploy hex."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (71.3109, 7.6138)
@@ -14706,7 +14706,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
 event sfx Deploy
--- checkpoint 41 at frame 94: #effd9371f75a6106 over 514 blocks
+-- checkpoint 41 at frame 94: #a8e0740365a0e4ea over 514 blocks
 == checkpoint 42 at frame 95: the anvil raised
 resource Image#b8f280ae41e75310
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #8b91e37c8a18f425}
@@ -15147,7 +15147,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -15603,12 +15603,12 @@ overlay draw calls of the battle board: 138
   rect rect((225.7983, 86.5208) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
   rect rect((225.7983, 86.5208) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (225.7983, 100.5208) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
--- checkpoint 44 at frame 101: #e5b17810ef61576b over 514 blocks
--- checkpoint 45 at frame 106: #6d3743baaa260a1f over 514 blocks
--- checkpoint 46 at frame 111: #41d37bf85c52c2d1 over 514 blocks
--- checkpoint 47 at frame 116: #aa4da078c147af54 over 513 blocks
--- checkpoint 48 at frame 121: #3bcd31cf7c361249 over 513 blocks
--- checkpoint 49 at frame 124: #661f580baedb5cb3 over 513 blocks
+-- checkpoint 44 at frame 101: #30e5269f6d227344 over 514 blocks
+-- checkpoint 45 at frame 106: #c0287af0ec3a835e over 514 blocks
+-- checkpoint 46 at frame 111: #e3751ac247552109 over 514 blocks
+-- checkpoint 47 at frame 116: #77e831e38daade5f over 513 blocks
+-- checkpoint 48 at frame 121: #be9f955c32cee0cf over 513 blocks
+-- checkpoint 49 at frame 124: #5d363b47ff9a6884 over 513 blocks
 == checkpoint 50 at frame 125: the anvil landing, frame 30
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0052) y:(-0.0040, 0.6482, -0.7614) z:(0.0034, 0.7615, 0.6482) o:(0.0438, 9.6264, 8.8000)]
@@ -15858,7 +15858,7 @@ overlay draw calls of the battle board: 138
   string FontFile "" (226.0173, 100.3890) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 event sfx CardSelect
--- checkpoint 51 at frame 126: #28ab7e8a699fdfbf over 466 blocks
+-- checkpoint 51 at frame 126: #684d8cf5e93f86b6 over 466 blocks
 == checkpoint 52 at frame 127: the gilded plate selected
 resource StyleBoxFlat#9d73b4267c788e8b
   content_margin_left = 6.0000
@@ -16522,7 +16522,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
--- checkpoint 53 at frame 128: #64037fa3e9e220f9 over 466 blocks
+-- checkpoint 53 at frame 128: #844fef80f8a311f4 over 466 blocks
 == checkpoint 54 at frame 129: the plate aimed at an empty deploy hex
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0053) y:(-0.0040, 0.6482, -0.7614) z:(0.0034, 0.7614, 0.6482) o:(0.0448, 9.6258, 8.8000)]
@@ -16587,7 +16587,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Augment must target a living allied unit."
+  text = "Must target a living allied unit."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (140.3641, 17.0000)
@@ -16784,7 +16784,7 @@ overlay draw calls of the battle board: 138
   polyline [(494.8448, 605.3774), (489.5565, 580.0885), (484.2681, 555.2512), (478.9798, 530.8651), (473.6914, 506.9304), (468.4031, 483.4471), (463.1147, 460.4152), (457.8263, 437.8347), (452.5379, 415.7055), (447.2496, 394.0278), (441.9613, 372.8015), (436.6729, 352.0265), (431.3845, 331.7029), (426.0962, 311.8307), (420.8078, 292.4100), (415.5194, 273.4406), (410.2311, 254.9225), (404.9427, 236.8559), (399.6544, 219.2407), (394.3660, 202.0768), (389.0776, 185.3644), (383.7893, 169.1033), (378.5009, 153.2936), (373.2126, 137.9353), (367.9242, 123.0284)] rgba(0.8050, 0.6400, 0.3650, 0.3500) width=7.0000 antialiased=True
   polyline [(494.8448, 605.3774), (489.5565, 580.0885), (484.2681, 555.2512), (478.9798, 530.8651), (473.6914, 506.9304), (468.4031, 483.4471), (463.1147, 460.4152), (457.8263, 437.8347), (452.5379, 415.7055), (447.2496, 394.0278), (441.9613, 372.8015), (436.6729, 352.0265), (431.3845, 331.7029), (426.0962, 311.8307), (420.8078, 292.4100), (415.5194, 273.4406), (410.2311, 254.9225), (404.9427, 236.8559), (399.6544, 219.2407), (394.3660, 202.0768), (389.0776, 185.3644), (383.7893, 169.1033), (378.5009, 153.2936), (373.2126, 137.9353), (367.9242, 123.0284)] rgba(0.8050, 0.6400, 0.3650, 1.0000) width=3.0000 antialiased=True
   circle (367.9242, 123.0284) radius=6.5000 rgba(0.8050, 0.6400, 0.3650, 1.0000)
--- checkpoint 55 at frame 130: #f569f9d23bf773de over 515 blocks
+-- checkpoint 55 at frame 130: #04a41a8d1ba9d15f over 515 blocks
 == checkpoint 56 at frame 131: the plate aimed at an enemy
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0054) y:(-0.0041, 0.6482, -0.7614) z:(0.0035, 0.7614, 0.6482) o:(0.0453, 9.6255, 8.8000)]
@@ -17728,7 +17728,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 57 at frame 132: #0bc45136388c7ab4 over 497 blocks
+-- checkpoint 57 at frame 132: #a2e2291ca3cb0537 over 497 blocks
 == checkpoint 58 at frame 133: the plate fitted to the drone
 resource ShaderMaterial#59c1077ce1f9baca
   shader = Shader#547a779e7d865657
@@ -17993,7 +17993,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #2eae684b10a45bf1
+  tooltip_text = text[90] #2523c90b25e78016
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -18915,7 +18915,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -19417,10 +19417,10 @@ overlay draw calls of the battle board: 147
   string FontFile "" (38.1312, 32.0631) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9444)
   string FontFile "" (39.1312, 33.0631) "+6 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8500)
   string FontFile "" (38.1312, 32.0631) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9444)
--- checkpoint 60 at frame 139: #2b2940cd7c5e4d9a over 497 blocks
--- checkpoint 61 at frame 144: #6924b57f85048b04 over 497 blocks
--- checkpoint 62 at frame 149: #b00dd9a7c6e064a4 over 497 blocks
--- checkpoint 63 at frame 152: #8090a6c3b91f5d44 over 491 blocks
+-- checkpoint 60 at frame 139: #d908e6375d721017 over 497 blocks
+-- checkpoint 61 at frame 144: #a6b8a0aef2d77941 over 497 blocks
+-- checkpoint 62 at frame 149: #0da7aaef4cffc8a7 over 497 blocks
+-- checkpoint 63 at frame 152: #cfa74d1ff1dc18f6 over 491 blocks
 == checkpoint 64 at frame 153: the plate fitting, frame 20
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0059) y:(-0.0045, 0.6484, -0.7613) z:(0.0038, 0.7613, 0.6484) o:(0.0498, 9.6223, 8.8000)]
@@ -19669,7 +19669,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[3]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[4]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[5]~
--- checkpoint 65 at frame 154: #97549a22f2d84dba over 442 blocks
+-- checkpoint 65 at frame 154: #fd6727b6ddb9b6dc over 442 blocks
 == checkpoint 66 at frame 155: field promotion clicked with too little energy
 resource StyleBoxFlat#db76072abce12598
   content_margin_left = 6.0000
@@ -20585,7 +20585,7 @@ overlay draw calls of the battle board: 144
   string FontFile "" (31.3290, 10.2866) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.5370)
 event sfx UiClick
 event GlossaryRequested("trait_forge")
--- checkpoint 68 at frame 157: #5b342f197f21c78b over 442 blocks
+-- checkpoint 68 at frame 157: #2c151820152398d6 over 442 blocks
 == checkpoint 69 at frame 158: the first trait row clicked
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0060) y:(-0.0046, 0.6484, -0.7613) z:(0.0039, 0.7613, 0.6484) o:(0.0506, 9.6215, 8.8000)]
@@ -21076,7 +21076,7 @@ overlay draw calls of the battle board: 144
   string FontFile "" (30.3744, 7.2459) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.4815)
 event sfx UiClick
 event GlossaryRequested("ember")
--- checkpoint 71 at frame 160: #2506ce5a2188ae31 over 442 blocks
+-- checkpoint 71 at frame 160: #c10a51b4de53128b over 442 blocks
 == checkpoint 72 at frame 161: the stars pill clicked
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0060) y:(-0.0046, 0.6484, -0.7613) z:(0.0039, 0.7613, 0.6484) o:(0.0511, 9.6210, 8.8000)]
@@ -21319,7 +21319,7 @@ overlay draw calls of the battle board: 144
   string FontFile "" (29.7343, 5.2089) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.4444)
 event unhandled input: "M"
 event sfx UiClick
--- checkpoint 73 at frame 162: #ebe70d874558929a over 442 blocks
+-- checkpoint 73 at frame 162: #3ee2d07a578eb0c1 over 442 blocks
 event unhandled input: "M"
 == checkpoint 74 at frame 163: M toggles the commander step
 resource ShaderMaterial#2a82629712045d2f
@@ -21700,7 +21700,7 @@ overlay draw calls of the battle board: 144
   string FontFile "" (29.0913, 3.1641) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.4074)
   string FontFile "" (30.0913, 4.1641) "+6 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.3667)
   string FontFile "" (29.0913, 3.1641) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.4074)
--- checkpoint 75 at frame 164: #a7a36bee1ee37f97 over 442 blocks
+-- checkpoint 75 at frame 164: #70e03dc07c9e0e1e over 442 blocks
 == checkpoint 76 at frame 165: the commander sent to a far hex
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0061) y:(-0.0047, 0.6484, -0.7612) z:(0.0040, 0.7613, 0.6484) o:(0.0517, 9.6203, 8.8000)]
@@ -21757,54 +21757,15 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   material_override = ShaderMaterial#80d9633b8df9e92f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~ HBoxContainer visible
-  position = (0.0000, 1.0000)
-  size = (1440.0000, 243.0000)
-  minimum_size = (520.0000, 196.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~ MarginContainer visible
-  position = (0.0000, 0.0000)
-  size = (274.0000, 243.0000)
-  minimum_size = (274.0000, 196.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_bottom = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer (BattleEnergyCoreWidget) visible
-  position = (16.0000, 12.0000)
-  size = (258.0000, 219.0000)
-  minimum_size = (258.0000, 172.0000)
-  custom_minimum_size = (258.0000, 0.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 8
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 112.0000)
-  size = (258.0000, 60.0000)
-  minimum_size = (23.0000, 60.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 8
-  theme_override_styles/panel = StyleBoxFlat#3235a9201bac5c1c
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (256.0000, 58.0000)
-  minimum_size = (21.0000, 58.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 10
-  theme_override_constants/margin_top = 5
-  theme_override_constants/margin_right = 10
-  theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (10.0000, 5.0000)
-  size = (236.0000, 48.0000)
-  minimum_size = (1.0000, 48.0000)
+  size = (236.0000, 31.0000)
+  minimum_size = (1.0000, 31.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Commander cannot step to that hex (must be Command Phase, adjacent open hex, unused step)."
+  text = "Can only step to an adjacent open hex once per Command Phase."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (227.4859, 17.0000)
@@ -21997,7 +21958,7 @@ overlay draw calls of the battle board: 144
   string FontFile "" (28.4451, 1.1113) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.3704)
 event unhandled input: "M"
 event sfx UiClick
--- checkpoint 77 at frame 166: #14f14aa1ec66b0ea over 442 blocks
+-- checkpoint 77 at frame 166: #9e2ed7b0ffbc0f5c over 442 blocks
 event unhandled input: "M"
 == checkpoint 78 at frame 167: M cancels the commander step
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -22333,7 +22294,7 @@ overlay draw calls of the battle board: 144
   string FontFile "" (28.7961, 0.0507) "+6 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.3000)
   string FontFile "" (27.7961, -0.9493) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.3333)
 event sfx UiClick
--- checkpoint 79 at frame 168: #30daf7695534e7db over 504 blocks
+-- checkpoint 79 at frame 168: #a8f4a68a20e8df87 over 504 blocks
 == checkpoint 80 at frame 169: the commander clicked, stepping again
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6485, -0.7612) z:(0.0040, 0.7612, 0.6485) o:(0.0522, 9.6197, 8.8000)]
@@ -22459,8 +22420,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 519.0000)
-  minimum_size = (196.0000, 519.0000)
+  size = (276.0000, 505.0000)
+  minimum_size = (196.0000, 505.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -23187,21 +23148,21 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[369] #945d09c6b03cf790
+  text = text[354] #2548faca1f1c8b51
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~ PanelContainer visible
   position = (0.0000, 449.0000)
-  size = (276.0000, 70.0000)
-  minimum_size = (20.0000, 70.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#ea79fbb4a3fde24d
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 68.0000)
-  minimum_size = (17.0000, 68.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -23209,8 +23170,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 58.0000)
-  minimum_size = (1.0000, 58.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~ Label visible
@@ -23225,8 +23186,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
-  size = (257.0000, 42.0000)
-  minimum_size = (1.0000, 42.0000)
+  size = (257.0000, 28.0000)
+  minimum_size = (1.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -23240,7 +23201,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[200] #99683e5bc6fc423a
+  text = text[184] #b5cfbe5d65f5c633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -23476,7 +23437,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 event sfx Deploy
--- checkpoint 81 at frame 170: #cc0e6bf9931e8aac over 504 blocks
+-- checkpoint 81 at frame 170: #d90b1cc29fdb0388 over 504 blocks
 == checkpoint 82 at frame 171: the commander stepped
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6485, -0.7612) z:(0.0040, 0.7612, 0.6485) o:(0.0525, 9.6193, 8.8000)]
@@ -24046,12 +24007,12 @@ overlay draw calls of the battle board: 144
   string FontFile "" (26.1599, -6.1361) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.2407)
   string FontFile "" (27.1599, -5.1361) "+6 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.2167)
   string FontFile "" (26.1599, -6.1361) "+6 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.2407)
--- checkpoint 84 at frame 177: #6ddc5a5229e2165a over 504 blocks
--- checkpoint 85 at frame 182: #41dd9e7a2ab70da9 over 504 blocks
--- checkpoint 86 at frame 187: #a3bf6fa6e6412a3c over 504 blocks
--- checkpoint 87 at frame 192: #9e3f09652a290b16 over 504 blocks
--- checkpoint 88 at frame 197: #5b50da78d0f75b7d over 504 blocks
--- checkpoint 89 at frame 200: #67d53e3b6d9a8c2d over 504 blocks
+-- checkpoint 84 at frame 177: #b2612d1fd7366f24 over 504 blocks
+-- checkpoint 85 at frame 182: #c0fef99606b1c73c over 504 blocks
+-- checkpoint 86 at frame 187: #3501b63339bfddfe over 504 blocks
+-- checkpoint 87 at frame 192: #eda259286fc996d8 over 504 blocks
+-- checkpoint 88 at frame 197: #0a1b8e7247395a14 over 504 blocks
+-- checkpoint 89 at frame 200: #80592c43db474a5c over 504 blocks
 == checkpoint 90 at frame 201: the commander moving, frame 30
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0065) y:(-0.0049, 0.6487, -0.7610) z:(0.0042, 0.7611, 0.6487) o:(0.0548, 9.6140, 8.8000)]
@@ -24280,7 +24241,7 @@ overlay draw calls of the battle board: 138
   line (297.6987, 132.5656) (297.6987, 141.0656) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (236.8806, 129.0656) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (235.8806, 128.0656) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 91 at frame 202: #5db5b3d7c0fc960f over 506 blocks
+-- checkpoint 91 at frame 202: #ab310bfd678534fb over 506 blocks
 event sfx CardSelect
 == checkpoint 92 at frame 203: the drone picked up
 resource ShaderMaterial#6d38729e12c89185
@@ -25289,7 +25250,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Picked up Crucible Drone — click a highlighted hex to move or swap (Right-click / ESC to cancel)."
+  text = "Moving Crucible Drone — click a lit hex to move or swap (RMB / ESC to cancel)."
   autowrap_mode = 3
 overlay draw calls of the battle board: 157
   rect rect((604.1999, 102.4879) (76.0000, 18.0000)) rgba(0.1800, 0.0600, 0.0400, 0.8600)
@@ -25489,7 +25450,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
--- checkpoint 93 at frame 204: #23685686a7d498d0 over 506 blocks
+-- checkpoint 93 at frame 204: #45d3e8c59978a60f over 506 blocks
 == checkpoint 94 at frame 205: the drone put back where it stood
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0065) y:(-0.0049, 0.6487, -0.7610) z:(0.0042, 0.7610, 0.6487) o:(0.0549, 9.6132, 8.8000)]
@@ -25814,7 +25775,7 @@ overlay draw calls of the battle board: 141
   rect rect((133.4039, 85.8202) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
   rect rect((133.4039, 85.8202) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (133.4039, 99.8202) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
--- checkpoint 95 at frame 206: #31ec7cfad350c82f over 506 blocks
+-- checkpoint 95 at frame 206: #9290ee8c803c0aa6 over 506 blocks
 event sfx CardSelect
 == checkpoint 96 at frame 207: the drone picked up again
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -25996,7 +25957,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Picked up Crucible Drone — click a highlighted hex to move or swap (Right-click / ESC to cancel)."
+  text = "Moving Crucible Drone — click a lit hex to move or swap (RMB / ESC to cancel)."
   autowrap_mode = 3
 overlay draw calls of the battle board: 157
   rect rect((604.2070, 102.4876) (76.0000, 18.0000)) rgba(0.1800, 0.0600, 0.0400, 0.8600)
@@ -26156,7 +26117,7 @@ overlay draw calls of the battle board: 157
   line (186.5545, 113.0708) (186.8053, 116.5479) rgba(0.8240, 0.6510, 0.3530, 1.0000) width=2.5000 antialiased=True
   line (186.9869, 119.1903) (187.1852, 122.1932) rgba(0.8240, 0.6510, 0.3530, 1.0000) width=2.5000 antialiased=True
   circle (187.1852, 122.1932) radius=5.5000 rgba(0.8240, 0.6510, 0.3530, 1.0000)
--- checkpoint 97 at frame 208: #d785ad3f28d520f7 over 506 blocks
+-- checkpoint 97 at frame 208: #46e7e8d45a048d32 over 506 blocks
 == checkpoint 98 at frame 209: the drone sent beyond the deploy zone
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0065) y:(-0.0050, 0.6487, -0.7610) z:(0.0042, 0.7610, 0.6487) o:(0.0550, 9.6124, 8.8000)]
@@ -26300,54 +26261,15 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   material_override = ShaderMaterial#80d9633b8df9e92f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~ HBoxContainer visible
-  position = (0.0000, 1.0000)
-  size = (1440.0000, 243.0000)
-  minimum_size = (520.0000, 196.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~ MarginContainer visible
-  position = (0.0000, 0.0000)
-  size = (274.0000, 243.0000)
-  minimum_size = (274.0000, 196.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_bottom = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer (BattleEnergyCoreWidget) visible
-  position = (16.0000, 12.0000)
-  size = (258.0000, 219.0000)
-  minimum_size = (258.0000, 172.0000)
-  custom_minimum_size = (258.0000, 0.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 8
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 112.0000)
-  size = (258.0000, 60.0000)
-  minimum_size = (23.0000, 60.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 8
-  theme_override_styles/panel = StyleBoxFlat#3235a9201bac5c1c
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (256.0000, 58.0000)
-  minimum_size = (21.0000, 58.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 10
-  theme_override_constants/margin_top = 5
-  theme_override_constants/margin_right = 10
-  theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (10.0000, 5.0000)
-  size = (236.0000, 48.0000)
-  minimum_size = (1.0000, 48.0000)
+  size = (236.0000, 31.0000)
+  minimum_size = (1.0000, 31.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Unit can only be moved to an open deploy hex or swapped with another unit placed this Command Phase."
+  text = "Move to an open deploy hex, or swap with a unit placed this phase."
   autowrap_mode = 3
 overlay draw calls of the battle board: 138
   rect rect((604.2100, 102.4872) (76.0000, 18.0000)) rgba(0.1800, 0.0600, 0.0400, 0.8600)
@@ -26488,7 +26410,7 @@ overlay draw calls of the battle board: 138
   line (297.6895, 132.5603) (297.6895, 141.0603) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (236.8713, 129.0603) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (235.8713, 128.0603) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 99 at frame 210: #230de748131459a3 over 506 blocks
+-- checkpoint 99 at frame 210: #2e3c1b1bc4baeece over 506 blocks
 == checkpoint 100 at frame 211: pressed on the drone, moved less than a drag
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0065) y:(-0.0050, 0.6488, -0.7610) z:(0.0042, 0.7610, 0.6487) o:(0.0550, 9.6121, 8.8000)]
@@ -26845,45 +26767,6 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
   material_override = ShaderMaterial#80d9633b8df9e92f
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~ HBoxContainer visible
-  position = (0.0000, 1.0000)
-  size = (1440.0000, 243.0000)
-  minimum_size = (520.0000, 179.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~ MarginContainer visible
-  position = (0.0000, 0.0000)
-  size = (274.0000, 243.0000)
-  minimum_size = (274.0000, 179.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_bottom = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer (BattleEnergyCoreWidget) visible
-  position = (16.0000, 12.0000)
-  size = (258.0000, 219.0000)
-  minimum_size = (258.0000, 155.0000)
-  custom_minimum_size = (258.0000, 0.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 8
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 112.0000)
-  size = (258.0000, 43.0000)
-  minimum_size = (23.0000, 43.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 8
-  theme_override_styles/panel = StyleBoxFlat#3235a9201bac5c1c
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (256.0000, 41.0000)
-  minimum_size = (21.0000, 41.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 10
-  theme_override_constants/margin_top = 5
-  theme_override_constants/margin_right = 10
-  theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (10.0000, 5.0000)
   size = (236.0000, 31.0000)
@@ -26892,7 +26775,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Moving Crucible Drone — drop on any highlighted deploy hex or swap with another placed unit."
+  text = "Moving Crucible Drone — drop on a lit hex or swap with a placed unit."
   autowrap_mode = 3
 overlay draw calls of the battle board: 160
   rect rect((604.2140, 102.4865) (76.0000, 18.0000)) rgba(0.1800, 0.0600, 0.0400, 0.8600)
@@ -27380,12 +27263,12 @@ overlay draw calls of the battle board: 141
   rect rect((319.1638, 86.5545) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
   rect rect((319.1638, 86.5545) (92.0000, 20.0000)) rgba(0.8240, 0.6510, 0.3530, 1.0000) filled=False width=1.0000
   string FontFile "" (319.1638, 100.5545) "DRAG / MOVE" Center width=92.0000 size=10 rgba(0.8240, 0.6510, 0.3530, 1.0000)
--- checkpoint 103 at frame 218: #0a5b2a233054cd15 over 506 blocks
--- checkpoint 104 at frame 223: #c91689aff491a274 over 506 blocks
--- checkpoint 105 at frame 228: #36c8d84b6abc3600 over 506 blocks
--- checkpoint 106 at frame 233: #a125215d22fc78ec over 506 blocks
--- checkpoint 107 at frame 238: #7c3194f559f67224 over 506 blocks
--- checkpoint 108 at frame 241: #d4b2969b230552ed over 506 blocks
+-- checkpoint 103 at frame 218: #8b1f9eef722731fc over 506 blocks
+-- checkpoint 104 at frame 223: #00ef1bbfa1c9c98f over 506 blocks
+-- checkpoint 105 at frame 228: #af94ac83e2015074 over 506 blocks
+-- checkpoint 106 at frame 233: #89fc35f0d7a0434c over 506 blocks
+-- checkpoint 107 at frame 238: #31cde14e2c6f9917 over 506 blocks
+-- checkpoint 108 at frame 241: #18e900bdbe3210f1 over 506 blocks
 == checkpoint 109 at frame 242: the drone dropped on the free hex, frame 30
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0063) y:(-0.0048, 0.6490, -0.7608) z:(0.0041, 0.7608, 0.6490) o:(0.0536, 9.6059, 8.8000)]
@@ -27584,7 +27467,7 @@ overlay draw calls of the battle board: 141
 event unhandled input: "Space"
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 110 at frame 243: #9a5fc88ee5992f77 over 510 blocks
+-- checkpoint 110 at frame 243: #73c827e69045b4b1 over 510 blocks
 event unhandled input: "Space"
 == checkpoint 111 at frame 244: Space starts the clash
 resource ShaderMaterial#9421b3d6f0e3b804
@@ -27812,7 +27695,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #090071c4ef710ffd
+  tooltip_text = text[90] #961e0e7a7cf9c0e4
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -28107,7 +27990,7 @@ overlay draw calls of the battle board: 141
   string FontFile "" (-16.3970, 128.8552) "+10 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
   string FontFile "" (238.1399, 34.4237) "+8 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string FontFile "" (237.1399, 33.4237) "+8 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 112 at frame 245: #b11e04795703771f over 452 blocks
+-- checkpoint 112 at frame 245: #057a905956497e78 over 452 blocks
 == checkpoint 113 at frame 246: a card clicked while the clash runs
 resource StandardMaterial3D#301e406ea22c6abf
   transparency = 1
@@ -28544,54 +28427,15 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#408f16f650803830
   text = "SHIELD"
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~ HBoxContainer visible
-  position = (0.0000, 1.0000)
-  size = (1440.0000, 243.0000)
-  minimum_size = (520.0000, 179.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~ MarginContainer visible
-  position = (0.0000, 0.0000)
-  size = (274.0000, 243.0000)
-  minimum_size = (274.0000, 179.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_bottom = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer (BattleEnergyCoreWidget) visible
-  position = (16.0000, 12.0000)
-  size = (258.0000, 219.0000)
-  minimum_size = (258.0000, 155.0000)
-  custom_minimum_size = (258.0000, 0.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 8
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 112.0000)
-  size = (258.0000, 43.0000)
-  minimum_size = (23.0000, 43.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 8
-  theme_override_styles/panel = StyleBoxFlat#3235a9201bac5c1c
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (256.0000, 41.0000)
-  minimum_size = (21.0000, 41.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 10
-  theme_override_constants/margin_top = 5
-  theme_override_constants/margin_right = 10
-  theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (10.0000, 5.0000)
-  size = (236.0000, 31.0000)
-  minimum_size = (1.0000, 31.0000)
+  size = (236.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Cards can only be played during Command Phase in Tactical Clash mode."
+  text = "Only playable during Command Phase."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (228.0000, -2.7867)
@@ -28776,64 +28620,64 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[2]~
--- checkpoint 114 at frame 256: #87d6430a895e370b over 452 blocks
--- checkpoint 115 at frame 266: #5bb9ad6bf174e23c over 448 blocks
+-- checkpoint 114 at frame 256: #e7a04071c5a259e6 over 452 blocks
+-- checkpoint 115 at frame 266: #cb9540ece99d9010 over 448 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 116 at frame 276: #4fc322d64bdf5f0d over 462 blocks
+-- checkpoint 116 at frame 276: #0056f27b325aa94c over 462 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 117 at frame 286: #e99e0da64653bb11 over 478 blocks
--- checkpoint 118 at frame 296: #a779a15d59017e14 over 464 blocks
--- checkpoint 119 at frame 306: #6d9f1f927fecdde4 over 458 blocks
--- checkpoint 120 at frame 316: #373fbb317c8e9736 over 448 blocks
--- checkpoint 121 at frame 326: #44202f5536fffa15 over 448 blocks
--- checkpoint 122 at frame 336: #7e63f63622593a61 over 448 blocks
+-- checkpoint 117 at frame 286: #5169dcfd17763022 over 478 blocks
+-- checkpoint 118 at frame 296: #744d66da16ae67fe over 464 blocks
+-- checkpoint 119 at frame 306: #4105dc8f38eb53bc over 458 blocks
+-- checkpoint 120 at frame 316: #69184279452a7d1a over 448 blocks
+-- checkpoint 121 at frame 326: #99cdeaed3a8d3b93 over 448 blocks
+-- checkpoint 122 at frame 336: #6c69db86d50cfd60 over 448 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 123 at frame 346: #205726f0773e9865 over 455 blocks
+-- checkpoint 123 at frame 346: #716c30d1ca313c43 over 455 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 124 at frame 356: #174dc19359cb102f over 466 blocks
+-- checkpoint 124 at frame 356: #ce9f074c47475bd9 over 466 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx CriticalHit
--- checkpoint 125 at frame 366: #1588ef09627f4365 over 503 blocks
--- checkpoint 126 at frame 376: #2b71e5dbd25df925 over 488 blocks
--- checkpoint 127 at frame 386: #bfcb19fe154624fe over 465 blocks
--- checkpoint 128 at frame 396: #0b384da796c2805e over 448 blocks
--- checkpoint 129 at frame 406: #406779e6681b344f over 448 blocks
+-- checkpoint 125 at frame 366: #043f61993b50517d over 503 blocks
+-- checkpoint 126 at frame 376: #0018b178e5ff5a68 over 488 blocks
+-- checkpoint 127 at frame 386: #cd827377f5b5fc26 over 465 blocks
+-- checkpoint 128 at frame 396: #2a1769c1d7cf8538 over 448 blocks
+-- checkpoint 129 at frame 406: #76216fc212676667 over 448 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 130 at frame 416: #412fa08034017de3 over 455 blocks
--- checkpoint 131 at frame 426: #6af1738031fd6980 over 452 blocks
--- checkpoint 132 at frame 436: #5abb5db77c40de52 over 448 blocks
+-- checkpoint 130 at frame 416: #8ecb53606c7c62c2 over 455 blocks
+-- checkpoint 131 at frame 426: #f5388478de8d256f over 452 blocks
+-- checkpoint 132 at frame 436: #51b3af38f4cc0e10 over 448 blocks
 event sfx Attack
 event sfx Damage
 event sfx CriticalHit
--- checkpoint 133 at frame 446: #176153834be0f526 over 494 blocks
--- checkpoint 134 at frame 456: #ebbe05b1ffabfb54 over 479 blocks
--- checkpoint 135 at frame 466: #9fb9dd0c65716080 over 457 blocks
+-- checkpoint 133 at frame 446: #73dbfe831e1eae50 over 494 blocks
+-- checkpoint 134 at frame 456: #4c7a78385340555c over 479 blocks
+-- checkpoint 135 at frame 466: #1fff54d2a9368348 over 457 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 136 at frame 476: #60db3b596b9904bf over 455 blocks
--- checkpoint 137 at frame 486: #9e97718b5c69a44e over 452 blocks
--- checkpoint 138 at frame 496: #f133de0f44209938 over 450 blocks
--- checkpoint 139 at frame 506: #a4b06ac2b2aa68f1 over 448 blocks
--- checkpoint 140 at frame 516: #6dcfeadfd0928da5 over 448 blocks
+-- checkpoint 136 at frame 476: #0acadb1de788cfe9 over 455 blocks
+-- checkpoint 137 at frame 486: #d92526382f7d9677 over 452 blocks
+-- checkpoint 138 at frame 496: #d7a333ec4a60fcb6 over 450 blocks
+-- checkpoint 139 at frame 506: #aaec63c1a43ab707 over 448 blocks
+-- checkpoint 140 at frame 516: #268274691c8f04a6 over 448 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 141 at frame 526: #0803da2b37cef9b8 over 488 blocks
+-- checkpoint 141 at frame 526: #a51e6319d151bb34 over 488 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 142 at frame 536: #1a78c868d50d6563 over 481 blocks
--- checkpoint 143 at frame 546: #2caa1d0c3215409a over 461 blocks
--- checkpoint 144 at frame 556: #9fbe0d28ae4ccfae over 494 blocks
+-- checkpoint 142 at frame 536: #d63ef191df347d05 over 481 blocks
+-- checkpoint 143 at frame 546: #281021c79cedd485 over 461 blocks
+-- checkpoint 144 at frame 556: #30ef1abe074ad8a4 over 494 blocks
 == checkpoint 145 at frame 557: the first pulse over
 resource StandardMaterial3D#0e683d39a09d6241
   transparency = 1
@@ -29443,7 +29287,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -29631,7 +29475,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -30316,8 +30160,8 @@ overlay draw calls of the battle board: 154
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[3]~
--- checkpoint 146 at frame 597: #96e98dcc0193f9a0 over 492 blocks
--- checkpoint 147 at frame 598: #53d8849d788c1e21 over 492 blocks
+-- checkpoint 146 at frame 597: #7b665b0cc3343511 over 492 blocks
+-- checkpoint 147 at frame 598: #5baeab6bd55981d9 over 492 blocks
 event sfx UiClick
 == checkpoint 148 at frame 599: the speed button: double speed
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[0]~ Button visible
@@ -30599,7 +30443,7 @@ overlay draw calls of the battle board: 140
   string FontFile "" (233.6210, 130.7137) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6210, 129.7137) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
--- checkpoint 149 at frame 600: #33f9e48ac494bccc over 492 blocks
+-- checkpoint 149 at frame 600: #1d96e4ef7e77d65a over 492 blocks
 == checkpoint 150 at frame 601: the sound button: muted
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
@@ -31002,7 +30846,7 @@ overlay draw calls of the battle board: 140
   line (294.4356, 134.2169) (294.4356, 142.7169) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (233.6174, 130.7169) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6174, 129.7169) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 151 at frame 602: #893fd8fbb80c332d over 492 blocks
+-- checkpoint 151 at frame 602: #234df26d659d8fdd over 492 blocks
 event sfx UiClick
 == checkpoint 152 at frame 603: the sound button: unmuted
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -31406,7 +31250,7 @@ overlay draw calls of the battle board: 140
   line (294.4324, 134.2200) (294.4324, 142.7200) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (233.6142, 130.7200) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6142, 129.7200) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 153 at frame 604: #a7ba002387c02d87 over 492 blocks
+-- checkpoint 153 at frame 604: #a4bdcac49a7f5fff over 492 blocks
 event sfx UiClick
 event ViewDeckRequested()
 == checkpoint 154 at frame 605: the deck button
@@ -31601,7 +31445,7 @@ overlay draw calls of the battle board: 140
   line (294.4295, 134.2231) (294.4295, 142.7231) rgba(0.0100, 0.0200, 0.0400, 0.8800) width=1.4000 antialiased=False
   string FontFile "" (233.6113, 130.7231) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6113, 129.7231) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
--- checkpoint 155 at frame 606: #42235a013d929d86 over 492 blocks
+-- checkpoint 155 at frame 606: #0fd6e639315f675f over 492 blocks
 event sfx UiClick
 event SaveAndMenuRequested()
 == checkpoint 156 at frame 607: the menu button
@@ -31797,7 +31641,7 @@ overlay draw calls of the battle board: 140
   string FontFile "" (233.6088, 130.7257) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6088, 129.7257) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event unhandled input: "Escape"
--- checkpoint 157 at frame 608: #3fef1f5ae32d1eaf over 492 blocks
+-- checkpoint 157 at frame 608: #cc0fc7b6ff137542 over 492 blocks
 event unhandled input: "Escape"
 == checkpoint 158 at frame 609: Escape with nothing selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -32001,7 +31845,7 @@ overlay draw calls of the battle board: 140
   string FontFile "" (233.6066, 130.7282) "110" Center width=68.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (232.6066, 129.7282) "110" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event sfx CardSelect
--- checkpoint 159 at frame 610: #42814fec2cac53ab over 489 blocks
+-- checkpoint 159 at frame 610: #19775bffdcb60af7 over 489 blocks
 == checkpoint 160 at frame 611: the hammer of dawn selected
 resource ShaderMaterial#2880334841f7f62c
   shader = Shader#a4895c1e0a34cd5a
@@ -32131,8 +31975,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 172.0000)
-  minimum_size = (106.0000, 172.0000)
+  size = (282.0000, 157.0000)
+  minimum_size = (106.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -32249,8 +32093,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 75.0000)
-  size = (282.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (282.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -32264,12 +32108,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 127.0000)
+  position = (0.0000, 112.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -32277,7 +32121,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 135.0000)
+  position = (0.0000, 120.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -32286,7 +32130,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 155.0000)
+  position = (0.0000, 140.0000)
   size = (282.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -32368,45 +32212,6 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_styles/hover = StyleBoxFlat#50cc52a2aa0eb6b7
   theme_override_styles/focus = StyleBoxFlat#408f16f650803830
   text = "SHIELD"
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~ HBoxContainer visible
-  position = (0.0000, 1.0000)
-  size = (1440.0000, 243.0000)
-  minimum_size = (520.0000, 162.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~ MarginContainer visible
-  position = (0.0000, 0.0000)
-  size = (274.0000, 243.0000)
-  minimum_size = (274.0000, 162.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_bottom = 12
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~ VBoxContainer (BattleEnergyCoreWidget) visible
-  position = (16.0000, 12.0000)
-  size = (258.0000, 219.0000)
-  minimum_size = (258.0000, 138.0000)
-  custom_minimum_size = (258.0000, 0.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 8
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (0.0000, 112.0000)
-  size = (258.0000, 26.0000)
-  minimum_size = (23.0000, 26.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 8
-  theme_override_styles/panel = StyleBoxFlat#3235a9201bac5c1c
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (256.0000, 24.0000)
-  minimum_size = (21.0000, 24.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 10
-  theme_override_constants/margin_top = 5
-  theme_override_constants/margin_right = 10
-  theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (10.0000, 5.0000)
   size = (236.0000, 14.0000)
@@ -32653,7 +32458,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
--- checkpoint 161 at frame 612: #78fe650c41e0b672 over 489 blocks
+-- checkpoint 161 at frame 612: #3e74cf374bde2fa1 over 489 blocks
 == checkpoint 162 at frame 613: the hammer aimed at an empty hex
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0065) y:(0.0049, 0.6504, -0.7596) z:(-0.0042, 0.7596, 0.6504) o:(-0.0545, 9.5681, 8.8000)]
@@ -32718,7 +32523,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Order requires a living enemy unit target."
+  text = "Must target a living enemy."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (69.3156, 17.0000)
@@ -32936,7 +32741,7 @@ overlay draw calls of the battle board: 143
 event sfx AbilityCast
 event sfx Damage
 event sfx Shield
--- checkpoint 163 at frame 614: #df9ecda494e42407 over 531 blocks
+-- checkpoint 163 at frame 614: #eaff574b49e0baf4 over 531 blocks
 == checkpoint 164 at frame 615: the hammer cast on an enemy
 resource StyleBoxFlat#cb97795cd5228a8b
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -33036,7 +32841,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #2eae684b10a45bf1
+  tooltip_text = text[90] #2523c90b25e78016
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -34937,12 +34742,12 @@ overlay draw calls of the battle board: 154
   string FontFile "" (430.8687, 58.1151) "-16" Center width=240.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.9444)
   string FontFile "" (40.1215, 4.4850) "+20 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8500)
   string FontFile "" (39.1215, 3.4850) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9444)
--- checkpoint 166 at frame 621: #cdd536a73faa53d9 over 531 blocks
--- checkpoint 167 at frame 626: #197a08db9a113a42 over 529 blocks
--- checkpoint 168 at frame 631: #25ac38548d519e85 over 529 blocks
--- checkpoint 169 at frame 636: #02b6c9ab9b15b959 over 523 blocks
--- checkpoint 170 at frame 641: #3cdd75ad482eb14d over 523 blocks
--- checkpoint 171 at frame 644: #d0fdb215dc363d83 over 522 blocks
+-- checkpoint 166 at frame 621: #2ef1faacd4811556 over 531 blocks
+-- checkpoint 167 at frame 626: #8a2992c08e97a4b3 over 529 blocks
+-- checkpoint 168 at frame 631: #b3a60f67f1d8ad09 over 529 blocks
+-- checkpoint 169 at frame 636: #1e42da0d4d16922d over 523 blocks
+-- checkpoint 170 at frame 641: #e1de90b6ede2758c over 523 blocks
+-- checkpoint 171 at frame 644: #9ca3ed40f4fceed5 over 522 blocks
 == checkpoint 172 at frame 645: the hammer striking, frame 30
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0065) y:(0.0049, 0.6503, -0.7597) z:(-0.0042, 0.7597, 0.6503) o:(-0.0547, 9.5713, 8.8000)]
@@ -35223,7 +35028,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[7]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[8]~
 event sfx CardSelect
--- checkpoint 173 at frame 646: #54009b45ee034283 over 473 blocks
+-- checkpoint 173 at frame 646: #16cfd76f32b94bd9 over 473 blocks
 == checkpoint 174 at frame 647: stoke the forge selected
 resource ShaderMaterial#ff29a701999bdb74
   shader = Shader#a4895c1e0a34cd5a
@@ -35553,8 +35358,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 172.0000)
-  minimum_size = (89.0000, 172.0000)
+  size = (282.0000, 157.0000)
+  minimum_size = (89.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -35679,8 +35484,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 75.0000)
-  size = (282.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (282.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -35694,12 +35499,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 127.0000)
+  position = (0.0000, 112.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -35707,7 +35512,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 135.0000)
+  position = (0.0000, 120.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -35716,7 +35521,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 155.0000)
+  position = (0.0000, 140.0000)
   size = (282.0000, 17.0000)
   minimum_size = (56.0000, 17.0000)
   layout_mode = 2
@@ -36140,7 +35945,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 175 at frame 648: #5520a629542add05 over 453 blocks
+-- checkpoint 175 at frame 648: #d8e66fa76d8f7c4a over 453 blocks
 event unhandled input: Left release at (670.0000, 756.8215)
 == checkpoint 176 at frame 649: stoke the forge clicked again: cast
 resource ShaderMaterial#e543faf5a2e4525a
@@ -36171,7 +35976,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #ebfa166ca905cf2f
+  tooltip_text = text[90] #04b05c9b026eba02
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -37475,10 +37280,10 @@ overlay draw calls of the battle board: 164
   string FontFile "" (27.2196, -37.6722) "+20 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.3148)
   string FontFile "" (66.1821, 86.5277) "+30 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8500)
   string FontFile "" (65.1821, 85.5277) "+30 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9444)
--- checkpoint 178 at frame 655: #4f7cbd75771c2294 over 453 blocks
--- checkpoint 179 at frame 660: #780ebfea2c48e878 over 453 blocks
--- checkpoint 180 at frame 665: #96e65dcef3708a24 over 453 blocks
--- checkpoint 181 at frame 668: #b2953dece0d34464 over 451 blocks
+-- checkpoint 178 at frame 655: #c0647167f4813a8f over 453 blocks
+-- checkpoint 179 at frame 660: #97432742a003f631 over 453 blocks
+-- checkpoint 180 at frame 665: #b9083873dfec99b2 over 453 blocks
+-- checkpoint 181 at frame 668: #683b064c80c65ba8 over 451 blocks
 == checkpoint 182 at frame 669: the forge stoked, frame 20
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0062) y:(0.0047, 0.6502, -0.7598) z:(-0.0041, 0.7598, 0.6502) o:(-0.0527, 9.5744, 8.8000)]
@@ -37741,7 +37546,7 @@ overlay draw calls of the battle board: 160
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[1]~
 event sfx CardSelect
--- checkpoint 183 at frame 670: #79515ee69313a595 over 450 blocks
+-- checkpoint 183 at frame 670: #1cdfa1e317fd51bd over 450 blocks
 == checkpoint 184 at frame 671: the second command phase: Starforged Glaive selected
 resource StyleBoxFlat#a3311f7e1a29aeb7
   content_margin_left = 6.0000
@@ -38065,30 +37870,6 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   fit_content = true
   scroll_active = false
   meta_underlined = false
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 112.0000)
-  size = (282.0000, 1.0000)
-  minimum_size = (0.0000, 1.0000)
-  custom_minimum_size = (0.0000, 1.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 120.0000)
-  size = (282.0000, 13.0000)
-  minimum_size = (89.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "CODEX KEYWORDS"
-node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 140.0000)
-  size = (282.0000, 17.0000)
-  minimum_size = (56.0000, 17.0000)
-  layout_mode = 2
-  theme_override_constants/h_separation = 4
-  theme_override_constants/v_separation = 4
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~ Button visible
   position = (0.0000, 0.0000)
   size = (50.0000, 17.0000)
@@ -38395,7 +38176,7 @@ overlay draw calls of the battle board: 163
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 185 at frame 672: #bcee211bfb843af6 over 490 blocks
+-- checkpoint 185 at frame 672: #0eaf6f05cf0ba352 over 490 blocks
 == checkpoint 186 at frame 673: the second command phase: Starforged Glaive played at (3,0)
 resource ShaderMaterial#5bf86aa755612eff
   shader = Shader#547a779e7d865657
@@ -38425,7 +38206,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #090071c4ef710ffd
+  tooltip_text = text[90] #961e0e7a7cf9c0e4
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -39800,7 +39581,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 187 at frame 674: #e5adc56ebe3af0cc over 490 blocks
+-- checkpoint 187 at frame 674: #d5475b5fc774ed7d over 490 blocks
 event sfx UiClick
 == checkpoint 188 at frame 675: the step button toggles the commander step
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
@@ -40158,7 +39939,7 @@ event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
 event sfx Shield
--- checkpoint 189 at frame 676: #d31012fe5ed8dc71 over 519 blocks
+-- checkpoint 189 at frame 676: #eec9edc68ea1085f over 519 blocks
 event unhandled input: "Space"
 == checkpoint 190 at frame 677: Space with the step aimed: the clash starts and drops the aim
 resource ShaderMaterial#cefd14174d0c42a9
@@ -40472,7 +40253,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #87ab450889f742f2
+  tooltip_text = text[90] #8bb37de5e6cf903d
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -41179,61 +40960,61 @@ overlay draw calls of the battle board: 114
   string FontFile "" (65.1215, 86.1386) "+10 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
 event sfx Attack
 event sfx Damage
--- checkpoint 191 at frame 687: #272a091b30faaa8f over 526 blocks
+-- checkpoint 191 at frame 687: #0b5d9d84df46a070 over 526 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 192 at frame 697: #8d0d626b8f5f2440 over 546 blocks
+-- checkpoint 192 at frame 697: #2e2aca48a7b2e3c5 over 546 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 193 at frame 707: #cb3144286b1f851b over 558 blocks
--- checkpoint 194 at frame 717: #d294cfa8e75e6058 over 529 blocks
+-- checkpoint 193 at frame 707: #c40ae468d1ccf9f7 over 558 blocks
+-- checkpoint 194 at frame 717: #bfd76bae7b06f283 over 529 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 195 at frame 727: #52a2f468d7b48cb3 over 531 blocks
+-- checkpoint 195 at frame 727: #23bbc077336483c0 over 531 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx AbilityCast
--- checkpoint 196 at frame 737: #bbd6c694c3aa8dfc over 558 blocks
+-- checkpoint 196 at frame 737: #53ae56290e7bc1e3 over 558 blocks
 event sfx Attack
 event sfx Damage
 event sfx Damage
 event sfx AbilityCast
 event sfx UnitDeath
 event sfx CriticalHit
--- checkpoint 197 at frame 747: #d556a57a4ab98bc0 over 559 blocks
--- checkpoint 198 at frame 757: #6f86492d7232485b over 516 blocks
+-- checkpoint 197 at frame 747: #ef3c7229ac032528 over 559 blocks
+-- checkpoint 198 at frame 757: #3f42f7a2e8e881ad over 516 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 199 at frame 767: #7f68246a69db7eea over 492 blocks
+-- checkpoint 199 at frame 767: #36cf9bc8c67ffdf8 over 492 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 200 at frame 777: #258da092ff044e6f over 498 blocks
--- checkpoint 201 at frame 787: #fb89e894b96582ac over 489 blocks
+-- checkpoint 200 at frame 777: #f1b86a02c372ee5f over 498 blocks
+-- checkpoint 201 at frame 787: #d08c7459afa672a2 over 489 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 202 at frame 797: #da014a1571afba9d over 489 blocks
+-- checkpoint 202 at frame 797: #2c36c49c3fcbb003 over 489 blocks
 event sfx Attack
 event sfx Damage
 event sfx CriticalHit
--- checkpoint 203 at frame 807: #0e724bb1c913a7a1 over 504 blocks
+-- checkpoint 203 at frame 807: #91c46549c827a4d8 over 504 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 204 at frame 817: #e8210cc18644cfaf over 509 blocks
--- checkpoint 205 at frame 827: #03445666c3394b91 over 496 blocks
+-- checkpoint 204 at frame 817: #32af4789af4cdd5a over 509 blocks
+-- checkpoint 205 at frame 827: #226a427a7c8580cc over 496 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 206 at frame 837: #563fe33d9fa0ca7a over 565 blocks
+-- checkpoint 206 at frame 837: #9e24b2497fa5a4ce over 565 blocks
 == checkpoint 207 at frame 838: the second pulse over
 resource ShaderMaterial#61a1c619253aeede
   shader = Shader#547a779e7d865657
@@ -41578,7 +41359,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #815cff7bc5b7758f
+  tooltip_text = text[90] #17c9290b5b249127
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -42668,7 +42449,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -43241,9 +43022,9 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_9/[3]ApexHaloRing
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_9/[4]StandeeCard
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_9/[5]HeroAuraLight
--- checkpoint 208 at frame 878: #8c7742d8a61a062e over 545 blocks
+-- checkpoint 208 at frame 878: #e13ab59e3b01aaf4 over 545 blocks
 event sfx CardSelect
--- checkpoint 209 at frame 879: #c0d9170b060401ad over 492 blocks
+-- checkpoint 209 at frame 879: #2ece3d4b129ec0f4 over 492 blocks
 == checkpoint 210 at frame 880: the third command phase: Starlight Artificer selected
 resource ShaderMaterial#2a398e21e53ed40a
   shader = Shader#547a779e7d865657
@@ -44055,7 +43836,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[2]~
 event sfx Deploy
--- checkpoint 211 at frame 881: #0143a4c8deae7879 over 483 blocks
+-- checkpoint 211 at frame 881: #4b492ebb5f71fa5d over 483 blocks
 == checkpoint 212 at frame 882: the third command phase: Starlight Artificer played at (2,0)
 resource Image#693fe0d4c9a2fa55
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #e117b62758b4ce5e}
@@ -44526,7 +44307,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -44856,7 +44637,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 213 at frame 883: #49219f4f1ac380db over 479 blocks
+-- checkpoint 213 at frame 883: #9c4c6ab36b4a0fff over 479 blocks
 == checkpoint 214 at frame 884: the third command phase: Stoke the Forge selected
 resource StandardMaterial3D#d9a89b1bed74711f
   transparency = 1
@@ -45174,8 +44955,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 172.0000)
-  minimum_size = (89.0000, 172.0000)
+  size = (282.0000, 157.0000)
+  minimum_size = (89.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -45280,8 +45061,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 75.0000)
-  size = (282.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (282.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -45295,12 +45076,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 127.0000)
+  position = (0.0000, 112.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -45308,7 +45089,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 135.0000)
+  position = (0.0000, 120.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -45317,7 +45098,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 155.0000)
+  position = (0.0000, 140.0000)
   size = (282.0000, 17.0000)
   minimum_size = (56.0000, 17.0000)
   layout_mode = 2
@@ -45688,7 +45469,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 event sfx AbilityCast
 event sfx Promote
 event sfx Shield
--- checkpoint 215 at frame 885: #1d27fee618790a62 over 538 blocks
+-- checkpoint 215 at frame 885: #ddac19eadadec834 over 538 blocks
 == checkpoint 216 at frame 886: the third command phase: Stoke the Forge played at (-1,2)
 resource StandardMaterial3D#5679aa8674218d8e
   albedo_color = rgba(0.6175, 0.4680, 0.1430, 1.0000)
@@ -45812,7 +45593,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #45a712d890350504
+  tooltip_text = text[90] #a705b0959236def1
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -46222,8 +46003,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 550.0000)
-  minimum_size = (196.0000, 550.0000)
+  size = (276.0000, 536.0000)
+  minimum_size = (196.0000, 536.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -46996,21 +46777,21 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[369] #945d09c6b03cf790
+  text = text[354] #2548faca1f1c8b51
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~ PanelContainer visible
   position = (0.0000, 480.0000)
-  size = (276.0000, 70.0000)
-  minimum_size = (20.0000, 70.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#ea79fbb4a3fde24d
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 68.0000)
-  minimum_size = (17.0000, 68.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -47018,8 +46799,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 58.0000)
-  minimum_size = (1.0000, 58.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~ Label visible
@@ -47034,8 +46815,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
-  size = (257.0000, 42.0000)
-  minimum_size = (1.0000, 42.0000)
+  size = (257.0000, 28.0000)
+  minimum_size = (1.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -47049,7 +46830,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[200] #99683e5bc6fc423a
+  text = text[184] #b5cfbe5d65f5c633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -47770,7 +47551,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 217 at frame 887: #3998c03e441c182b over 538 blocks
+-- checkpoint 217 at frame 887: #e6b485593cd1cbe5 over 538 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -48164,7 +47945,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #71ad3e9acb53a9d7
+  tooltip_text = text[91] #936ccf3fa5b02816
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -48780,7 +48561,7 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 219 at frame 898: #4ef627b332a0233c over 577 blocks
+-- checkpoint 219 at frame 898: #c50c80b7ad45a2fb over 577 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -48790,41 +48571,41 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 220 at frame 908: #322faef9ba47a8b1 over 587 blocks
--- checkpoint 221 at frame 918: #bcd2d7c262a86423 over 552 blocks
+-- checkpoint 220 at frame 908: #42598dad2730fa30 over 587 blocks
+-- checkpoint 221 at frame 918: #917ecbaf0595f237 over 552 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 222 at frame 928: #ed4279b6e1ea0c20 over 532 blocks
+-- checkpoint 222 at frame 928: #61a13a073d009340 over 532 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 223 at frame 938: #ebd4d79fa1f3ffcb over 536 blocks
--- checkpoint 224 at frame 948: #5648a8696d5d98ad over 521 blocks
--- checkpoint 225 at frame 958: #9e72cfdaf4a12cf2 over 508 blocks
+-- checkpoint 223 at frame 938: #3c8afe67ac389ee8 over 536 blocks
+-- checkpoint 224 at frame 948: #96ceb5785efe104e over 521 blocks
+-- checkpoint 225 at frame 958: #2d72297e1491a318 over 508 blocks
 event sfx CriticalHit
--- checkpoint 226 at frame 968: #17e2c275016bb810 over 524 blocks
+-- checkpoint 226 at frame 968: #f1c15922d3b2499d over 524 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 227 at frame 978: #84fb37850352f0f1 over 549 blocks
--- checkpoint 228 at frame 988: #3dc78b2c1f41ad38 over 536 blocks
--- checkpoint 229 at frame 998: #c73177f14e45e782 over 512 blocks
--- checkpoint 230 at frame 1008: #e1be782fba7144f4 over 497 blocks
+-- checkpoint 227 at frame 978: #d6428f94830270a5 over 549 blocks
+-- checkpoint 228 at frame 988: #5c6d708ac342e4dd over 536 blocks
+-- checkpoint 229 at frame 998: #9a3b3e7a7a5467fa over 512 blocks
+-- checkpoint 230 at frame 1008: #f9abfcd39adfb9f0 over 497 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 231 at frame 1018: #150572e860424246 over 518 blocks
--- checkpoint 232 at frame 1028: #05cf0681bd1519d9 over 509 blocks
--- checkpoint 233 at frame 1038: #7e535545f41ff4fa over 501 blocks
+-- checkpoint 231 at frame 1018: #17f19d5a0b9cfe72 over 518 blocks
+-- checkpoint 232 at frame 1028: #3596a2ea796447a8 over 509 blocks
+-- checkpoint 233 at frame 1038: #4044ed0e56cfa0d1 over 501 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 234 at frame 1048: #fa2dad75bd2627ca over 556 blocks
+-- checkpoint 234 at frame 1048: #9f830d5fe7a8259b over 556 blocks
 == checkpoint 235 at frame 1049: the third pulse over
 resource ShaderMaterial#bd2a3874fbd3ed65
   shader = Shader#547a779e7d865657
@@ -49133,7 +48914,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #886f7eaf552e524a
+  tooltip_text = text[91] #324c8ba6eff21d21
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -49786,7 +49567,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -49914,7 +49695,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -50362,7 +50143,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -50715,9 +50496,9 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[27]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[28]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[29]~
--- checkpoint 236 at frame 1089: #f6ea0998005ba2d1 over 541 blocks
+-- checkpoint 236 at frame 1089: #048213cfe2d0093a over 541 blocks
 event sfx CardSelect
--- checkpoint 237 at frame 1090: #0459a1e072e85140 over 476 blocks
+-- checkpoint 237 at frame 1090: #4b4c32c3393ddc17 over 476 blocks
 == checkpoint 238 at frame 1091: the first battle, command phase 4: Stoke the Forge selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6479, -0.7617) z:(0.0040, 0.7617, 0.6479) o:(0.0523, 9.6349, 8.8000)]
@@ -51019,8 +50800,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 172.0000)
-  minimum_size = (89.0000, 172.0000)
+  size = (282.0000, 157.0000)
+  minimum_size = (89.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -51145,8 +50926,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 75.0000)
-  size = (282.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (282.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -51160,12 +50941,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 127.0000)
+  position = (0.0000, 112.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -51173,7 +50954,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 135.0000)
+  position = (0.0000, 120.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -51182,7 +50963,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 155.0000)
+  position = (0.0000, 140.0000)
   size = (282.0000, 17.0000)
   minimum_size = (56.0000, 17.0000)
   layout_mode = 2
@@ -51583,7 +51364,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 event sfx AbilityCast
 event sfx Promote
 event sfx Shield
--- checkpoint 239 at frame 1092: #f3e9a51492e8c191 over 535 blocks
+-- checkpoint 239 at frame 1092: #6f6f8efe61906ae6 over 535 blocks
 == checkpoint 240 at frame 1093: the first battle, command phase 4: Stoke the Forge played at (-1,2)
 resource StandardMaterial3D#aa6046ed607def06
   albedo_color = rgba(0.6354, 0.5109, 0.1859, 1.0000)
@@ -51699,7 +51480,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #52aa2714d46fa144
+  tooltip_text = text[91] #709fdced5a220ff2
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -52112,8 +51893,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 550.0000)
-  minimum_size = (196.0000, 550.0000)
+  size = (276.0000, 536.0000)
+  minimum_size = (196.0000, 536.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -52886,21 +52667,21 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[369] #945d09c6b03cf790
+  text = text[354] #2548faca1f1c8b51
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~ PanelContainer visible
   position = (0.0000, 480.0000)
-  size = (276.0000, 70.0000)
-  minimum_size = (20.0000, 70.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#ea79fbb4a3fde24d
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 68.0000)
-  minimum_size = (17.0000, 68.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -52908,8 +52689,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 58.0000)
-  minimum_size = (1.0000, 58.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~ Label visible
@@ -52924,8 +52705,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
-  size = (257.0000, 42.0000)
-  minimum_size = (1.0000, 42.0000)
+  size = (257.0000, 28.0000)
+  minimum_size = (1.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -52939,7 +52720,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[200] #99683e5bc6fc423a
+  text = text[184] #b5cfbe5d65f5c633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -53353,7 +53134,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -53571,7 +53352,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 241 at frame 1094: #70107dabc064d6f2 over 474 blocks
+-- checkpoint 241 at frame 1094: #d4ed90b4f0c49b2d over 474 blocks
 == checkpoint 242 at frame 1095: the first battle, command phase 4: Deploy Sunblade Duelist selected
 resource StandardMaterial3D#f84004a4716a933c
   transparency = 1
@@ -54435,7 +54216,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 243 at frame 1096: #474952052245292b over 465 blocks
+-- checkpoint 243 at frame 1096: #1d327fd2369e4d05 over 465 blocks
 == checkpoint 244 at frame 1097: the first battle, command phase 4: Deploy Sunblade Duelist played at (0,0)
 resource Image#d281c09e1010bff3
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #7ce33d8b49cd3936}
@@ -54534,7 +54315,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #4ea5c51e08e88c25
+  tooltip_text = text[91] #8951a081f99003b6
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -55114,7 +54895,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -55268,7 +55049,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -55432,7 +55213,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 245 at frame 1098: #bd11901a97a672f9 over 465 blocks
+-- checkpoint 245 at frame 1098: #405615f6bdb602bc over 465 blocks
 event sfx AbilityCast
 event sfx PolarityShift
 event sfx Shield
@@ -55767,7 +55548,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #d5d27f9d1170ac9d
+  tooltip_text = text[91] #fe801a9ccf5000dd
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -56298,13 +56079,13 @@ overlay draw calls of the battle board: 97
   string FontFile "" (495.2838, 81.0511) "+30 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
 event sfx Attack
 event sfx Damage
--- checkpoint 247 at frame 1109: #6293d42d2c373430 over 489 blocks
--- checkpoint 248 at frame 1119: #b7b6549434f143fb over 461 blocks
+-- checkpoint 247 at frame 1109: #9ae5d1286dd051c7 over 489 blocks
+-- checkpoint 248 at frame 1119: #a9ae195849dbe0e0 over 461 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx Victory
--- checkpoint 249 at frame 1129: #c7c4867e38325c07 over 534 blocks
+-- checkpoint 249 at frame 1129: #a96c21ea1f628876 over 534 blocks
 == checkpoint 250 at frame 1130: the first battle, command phase 4: pulse over
 resource ShaderMaterial#0dc1ebbf210612b8
   shader = Shader#547a779e7d865657
@@ -57610,7 +57391,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[366] #c2294ed6c69aaff4
+  text = text[345] #448d7745cd3a7629
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -59272,7 +59053,7 @@ overlay draw calls of the battle board: 91
   string FontFile "" (670.3044, 162.4894) "-58" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6667)
   string FontFile "" (669.3044, 161.4894) "-58" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7407)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[26]~
--- checkpoint 254 at frame 1134: #5809bb6add30accc over 528 blocks
+-- checkpoint 254 at frame 1134: #86f5b718effd1268 over 528 blocks
 event sfx Promote
 event unhandled input: Left release at (1001.0000, 341.0000)
 == checkpoint 255 at frame 1135: the gear claimed
@@ -60128,7 +59909,7 @@ overlay draw calls of the battle board: 91
   string FontFile "" (670.3026, 158.6156) "-58" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6852)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[23]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[24]~
--- checkpoint 257 at frame 1137: #63e801aee1f70e43 over 525 blocks
+-- checkpoint 257 at frame 1137: #36153c0c943aaaf2 over 525 blocks
 event sfx Purchase
 event ReturnToMapRequested()
 == checkpoint 258 at frame 1138: the card drafted, spoils done
@@ -60898,7 +60679,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (88.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[124] #9d3935389ee6d620
+  tooltip_text = text[89] #a3291d806788cc54
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -61412,8 +61193,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 52.0000)
-  minimum_size = (126.0000, 52.0000)
+  size = (282.0000, 35.0000)
+  minimum_size = (126.0000, 35.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -61428,13 +61209,13 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   text = "TACTICAL DOSSIER"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 21.0000)
-  size = (282.0000, 31.0000)
-  minimum_size = (1.0000, 31.0000)
+  size = (282.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Hover any unit on the hex battlefield or card in hand to inspect combat telemetry and keywords."
+  text = "Hover any unit or card to inspect stats and keywords."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
@@ -61732,7 +61513,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -62734,7 +62515,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -63061,14 +62842,14 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
--- checkpoint 260 at frame 1144: #6b89426110e87189 over 544 blocks
--- checkpoint 261 at frame 1149: #10f32900a7e2d0ea over 544 blocks
--- checkpoint 262 at frame 1154: #6cdee9530a483c01 over 544 blocks
--- checkpoint 263 at frame 1159: #06c1bf27624eb9a7 over 544 blocks
--- checkpoint 264 at frame 1164: #400be3929a01a0ca over 544 blocks
--- checkpoint 265 at frame 1169: #d9fc0ea98a2007cd over 544 blocks
--- checkpoint 266 at frame 1174: #86442942bc177f62 over 544 blocks
--- checkpoint 267 at frame 1177: #48a5fe21795b0dfe over 544 blocks
+-- checkpoint 260 at frame 1144: #b6d3e0cd249d4edd over 544 blocks
+-- checkpoint 261 at frame 1149: #549ee3b24f0980c2 over 544 blocks
+-- checkpoint 262 at frame 1154: #490ac2237147fc5a over 544 blocks
+-- checkpoint 263 at frame 1159: #508216b9b3ffd7f2 over 544 blocks
+-- checkpoint 264 at frame 1164: #f3b8dc8a19d7ae66 over 544 blocks
+-- checkpoint 265 at frame 1169: #cdd550406aa60e1f over 544 blocks
+-- checkpoint 266 at frame 1174: #3d1893b6e3cdb3fe over 544 blocks
+-- checkpoint 267 at frame 1177: #b2f3a4452e949fcf over 544 blocks
 == checkpoint 268 at frame 1178: the second battle bound, frame 40
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0037) y:(-0.0028, 0.6481, -0.7616) z:(0.0024, 0.7616, 0.6481) o:(0.0316, 9.6294, 8.8000)]
@@ -63332,7 +63113,7 @@ overlay draw calls of the battle board: 117
   string FontFile "" (819.5476, 321.4134) "53" Center width=68.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((819.5476, 336.9134) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((819.5476, 336.9134) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 269 at frame 1179: #cf75945070a346cd over 563 blocks
+-- checkpoint 269 at frame 1179: #85554b8cf7ec5a2f over 563 blocks
 == checkpoint 270 at frame 1180: the second battle: Hammer of Dawn clicked without the stars
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0037) y:(-0.0028, 0.6481, -0.7615) z:(0.0024, 0.7616, 0.6481) o:(0.0309, 9.6292, 8.8000)]
@@ -63413,8 +63194,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 172.0000)
-  minimum_size = (106.0000, 172.0000)
+  size = (282.0000, 157.0000)
+  minimum_size = (106.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -63540,8 +63321,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 75.0000)
-  size = (282.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (282.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -63555,12 +63336,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 127.0000)
+  position = (0.0000, 112.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -63568,7 +63349,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 135.0000)
+  position = (0.0000, 120.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -63577,7 +63358,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 155.0000)
+  position = (0.0000, 140.0000)
   size = (282.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -63882,7 +63663,7 @@ overlay draw calls of the battle board: 117
   rect rect((819.5504, 336.8895) (68.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((819.5504, 336.8895) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx CardSelect
--- checkpoint 271 at frame 1181: #7ceee31f6451213b over 566 blocks
+-- checkpoint 271 at frame 1181: #8db198492eca2bd4 over 566 blocks
 == checkpoint 272 at frame 1182: the second battle, command phase 1: Starlight Artificer selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0036) y:(-0.0027, 0.6481, -0.7615) z:(0.0023, 0.7615, 0.6481) o:(0.0302, 9.6290, 8.8000)]
@@ -64576,7 +64357,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 event sfx Deploy
--- checkpoint 273 at frame 1183: #006c476fcc7dbb5b over 557 blocks
+-- checkpoint 273 at frame 1183: #f4adaf13c0cfcaea over 557 blocks
 == checkpoint 274 at frame 1184: the second battle, command phase 1: Starlight Artificer played at (0,0)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~ ColorRect visible
   position = (1.0000, 1.0000)
@@ -65371,7 +65152,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -65568,7 +65349,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 275 at frame 1185: #03fdc4ce04e397a4 over 557 blocks
+-- checkpoint 275 at frame 1185: #ed4f306feb95c596 over 557 blocks
 == checkpoint 276 at frame 1186: the second battle, command phase 1: Starlight Artificer selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0034) y:(-0.0026, 0.6481, -0.7615) z:(0.0022, 0.7615, 0.6481) o:(0.0289, 9.6285, 8.8000)]
@@ -65944,7 +65725,7 @@ overlay draw calls of the battle board: 131
   circle (186.5332, 122.7482) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Promote
 event sfx Promote
--- checkpoint 277 at frame 1187: #5cedf57f585307d9 over 595 blocks
+-- checkpoint 277 at frame 1187: #0be42ef9b070cb55 over 595 blocks
 == checkpoint 278 at frame 1188: the second battle, command phase 1: Starlight Artificer played at (0,0)
 resource Image#42871e8af27d4091
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #3e33c7818e12f06c}
@@ -67481,7 +67262,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -67768,7 +67549,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 279 at frame 1189: #59561d3819dece25 over 545 blocks
+-- checkpoint 279 at frame 1189: #24f1f5b2baa9a185 over 545 blocks
 == checkpoint 280 at frame 1190: the second battle, command phase 1: Stoke the Bellows selected
 resource StandardMaterial3D#15af713e28b57686
   transparency = 1
@@ -68775,7 +68556,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
--- checkpoint 281 at frame 1191: #04aac496e4c43f7c over 583 blocks
+-- checkpoint 281 at frame 1191: #e5544c9babf40204 over 583 blocks
 == checkpoint 282 at frame 1192: the second battle, command phase 1: Stoke the Bellows played at (-1,3)
 resource StandardMaterial3D#83d607c159fdfbae
   transparency = 1
@@ -69014,7 +68795,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #ebfa166ca905cf2f
+  tooltip_text = text[90] #04b05c9b026eba02
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -69416,8 +69197,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 519.0000)
-  minimum_size = (196.0000, 519.0000)
+  size = (276.0000, 505.0000)
+  minimum_size = (196.0000, 505.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -70144,21 +69925,21 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[369] #945d09c6b03cf790
+  text = text[354] #2548faca1f1c8b51
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~ PanelContainer visible
   position = (0.0000, 449.0000)
-  size = (276.0000, 70.0000)
-  minimum_size = (20.0000, 70.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#ea79fbb4a3fde24d
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 68.0000)
-  minimum_size = (17.0000, 68.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -70166,8 +69947,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 58.0000)
-  minimum_size = (1.0000, 58.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~ Label visible
@@ -70182,8 +69963,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
-  size = (257.0000, 42.0000)
-  minimum_size = (1.0000, 42.0000)
+  size = (257.0000, 28.0000)
+  minimum_size = (1.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -70197,7 +69978,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[200] #99683e5bc6fc423a
+  text = text[184] #b5cfbe5d65f5c633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -70340,7 +70121,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -70581,7 +70362,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -70795,7 +70576,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 283 at frame 1193: #003c19c2bafb2cf2 over 524 blocks
+-- checkpoint 283 at frame 1193: #c4b52249b9db7fee over 524 blocks
 == checkpoint 284 at frame 1194: the second battle, command phase 1: Hammer of Dawn selected
 resource StandardMaterial3D#7bfea1a40c54f742
   transparency = 1
@@ -71043,8 +70824,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 172.0000)
-  minimum_size = (106.0000, 172.0000)
+  size = (282.0000, 157.0000)
+  minimum_size = (106.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -71170,8 +70951,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 75.0000)
-  size = (282.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (282.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -71185,12 +70966,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 127.0000)
+  position = (0.0000, 112.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -71198,7 +70979,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 135.0000)
+  position = (0.0000, 120.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -71207,7 +70988,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 155.0000)
+  position = (0.0000, 140.0000)
   size = (282.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -71570,7 +71351,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 event sfx AbilityCast
 event sfx Damage
 event sfx Shield
--- checkpoint 285 at frame 1195: #4a3379276594f4ce over 567 blocks
+-- checkpoint 285 at frame 1195: #8d0454edc89f395a over 567 blocks
 == checkpoint 286 at frame 1196: the second battle, command phase 1: Hammer of Dawn played at (3,2)
 resource ShaderMaterial#2141ed7a270d0045
   shader = Shader#547a779e7d865657
@@ -71865,7 +71646,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (88.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[124] #9d3935389ee6d620
+  tooltip_text = text[89] #a3291d806788cc54
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -73193,7 +72974,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -73411,7 +73192,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 287 at frame 1197: #46cc3abecb990c04 over 567 blocks
+-- checkpoint 287 at frame 1197: #1b98d088f5350e81 over 567 blocks
 event sfx AbilityCast
 event sfx Shield
 == checkpoint 288 at frame 1198: the second battle, command phase 1: clash started
@@ -73791,7 +73572,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #2eae684b10a45bf1
+  tooltip_text = text[90] #2523c90b25e78016
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -74269,44 +74050,44 @@ overlay draw calls of the battle board: 97
   string FontFile "" (15.5624, 200.2281) "+12 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string FontFile "" (-35.2291, 84.2305) "+12 SHD" Center width=240.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string FontFile "" (-36.2291, 83.2305) "+12 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 289 at frame 1208: #4a0439d4754cbfea over 567 blocks
+-- checkpoint 289 at frame 1208: #0cd1f4ce712eb5d9 over 567 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 290 at frame 1218: #b98c3ed0c3f8d5f3 over 565 blocks
--- checkpoint 291 at frame 1228: #468260eb7752aacf over 557 blocks
+-- checkpoint 290 at frame 1218: #f42ecf6369be16a5 over 565 blocks
+-- checkpoint 291 at frame 1228: #301f5562ba1dce7f over 557 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 292 at frame 1238: #f4c841e737796350 over 559 blocks
-event sfx Attack
-event sfx Damage
-event sfx Attack
-event sfx Damage
--- checkpoint 293 at frame 1248: #3e7465567e43cebd over 570 blocks
--- checkpoint 294 at frame 1258: #6591d692aca7a2be over 560 blocks
--- checkpoint 295 at frame 1268: #0670f2be075f3e9a over 547 blocks
--- checkpoint 296 at frame 1278: #4dfa8f8af110bf8f over 543 blocks
+-- checkpoint 292 at frame 1238: #6816ab5b4ac1e20b over 559 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
+-- checkpoint 293 at frame 1248: #a2d3632b610b3304 over 570 blocks
+-- checkpoint 294 at frame 1258: #d9b83c67e363fcf9 over 560 blocks
+-- checkpoint 295 at frame 1268: #c8d07ceae3a13cf6 over 547 blocks
+-- checkpoint 296 at frame 1278: #2b0e860c2fd5c5c7 over 543 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 297 at frame 1288: #542db512de24daaf over 569 blocks
--- checkpoint 298 at frame 1298: #d05cd2d5a93b7403 over 557 blocks
--- checkpoint 299 at frame 1308: #ef9409946a4a51da over 548 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 300 at frame 1318: #671709d21cb8348b over 550 blocks
+event sfx Attack
+event sfx Damage
+-- checkpoint 297 at frame 1288: #0a3a3fbbd351c7f5 over 569 blocks
+-- checkpoint 298 at frame 1298: #d8f91d0ce2468f59 over 557 blocks
+-- checkpoint 299 at frame 1308: #e2ef91ae40b7235e over 548 blocks
+event sfx Attack
+event sfx Damage
+-- checkpoint 300 at frame 1318: #dd7847f464f113b8 over 550 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 301 at frame 1328: #f2d4ccdad39a9f64 over 570 blocks
+-- checkpoint 301 at frame 1328: #dd268c1a1e039a28 over 570 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 302 at frame 1338: #b33daed3aaf3a0ef over 566 blocks
+-- checkpoint 302 at frame 1338: #c6d402d842b31353 over 566 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 303 at frame 1348: #d85167ded6bfacf4 over 628 blocks
+-- checkpoint 303 at frame 1348: #d2b27059ebd5422a over 628 blocks
 == checkpoint 304 at frame 1349: the second battle, command phase 1: pulse over
 resource ShaderMaterial#277c7decde4853ff
   shader = Shader#547a779e7d865657
@@ -74633,7 +74414,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #ebfa166ca905cf2f
+  tooltip_text = text[90] #04b05c9b026eba02
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -75651,7 +75432,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -76166,9 +75947,9 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[29]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[30]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[31]~
--- checkpoint 305 at frame 1389: #dca0723fb9c4db2f over 609 blocks
+-- checkpoint 305 at frame 1389: #15176855321c1d9f over 609 blocks
 event sfx CardSelect
--- checkpoint 306 at frame 1390: #124477585d0cddfc over 559 blocks
+-- checkpoint 306 at frame 1390: #cf0c8cd669d37a31 over 559 blocks
 == checkpoint 307 at frame 1391: the second battle, command phase 2: Stoke the Forge selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0054) y:(0.0041, 0.6495, -0.7603) z:(-0.0035, 0.7603, 0.6495) o:(-0.0458, 9.5916, 8.8000)]
@@ -76473,8 +76254,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 172.0000)
-  minimum_size = (89.0000, 172.0000)
+  size = (282.0000, 157.0000)
+  minimum_size = (89.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -76599,8 +76380,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 75.0000)
-  size = (282.0000, 45.0000)
-  minimum_size = (1.0000, 45.0000)
+  size = (282.0000, 30.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -76614,12 +76395,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[347] #7b31c5fb8deeebc7
+  text = text[332] #84fa67ff3dc59f8e
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 127.0000)
+  position = (0.0000, 112.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -76627,7 +76408,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ Label visible
-  position = (0.0000, 135.0000)
+  position = (0.0000, 120.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -76636,7 +76417,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ HFlowContainer visible
-  position = (0.0000, 155.0000)
+  position = (0.0000, 140.0000)
   size = (282.0000, 17.0000)
   minimum_size = (56.0000, 17.0000)
   layout_mode = 2
@@ -77079,7 +76860,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 308 at frame 1392: #87a73db8d30420e9 over 604 blocks
+-- checkpoint 308 at frame 1392: #39cbf974040ec646 over 604 blocks
 == checkpoint 309 at frame 1393: the second battle, command phase 2: Stoke the Forge played at (-1,3)
 resource ShaderMaterial#37c58a5ae0a099ab
   shader = Shader#547a779e7d865657
@@ -77109,7 +76890,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #090071c4ef710ffd
+  tooltip_text = text[90] #961e0e7a7cf9c0e4
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -77432,8 +77213,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 550.0000)
-  minimum_size = (196.0000, 550.0000)
+  size = (276.0000, 536.0000)
+  minimum_size = (196.0000, 536.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -78206,21 +77987,21 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[369] #945d09c6b03cf790
+  text = text[354] #2548faca1f1c8b51
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~ PanelContainer visible
   position = (0.0000, 480.0000)
-  size = (276.0000, 70.0000)
-  minimum_size = (20.0000, 70.0000)
+  size = (276.0000, 56.0000)
+  minimum_size = (20.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#ea79fbb4a3fde24d
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 68.0000)
-  minimum_size = (17.0000, 68.0000)
+  size = (273.0000, 54.0000)
+  minimum_size = (17.0000, 54.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -78228,8 +78009,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 58.0000)
-  minimum_size = (1.0000, 58.0000)
+  size = (257.0000, 44.0000)
+  minimum_size = (1.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~ Label visible
@@ -78244,8 +78025,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 16.0000)
-  size = (257.0000, 42.0000)
-  minimum_size = (1.0000, 42.0000)
+  size = (257.0000, 28.0000)
+  minimum_size = (1.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -78259,7 +78040,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = text[200] #99683e5bc6fc423a
+  text = text[184] #b5cfbe5d65f5c633
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -78757,7 +78538,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 310 at frame 1394: #c6aa19d036ad9446 over 542 blocks
+-- checkpoint 310 at frame 1394: #706a205adb066cc1 over 542 blocks
 == checkpoint 311 at frame 1395: the second battle, command phase 2: Starforged Anvil selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0055) y:(0.0042, 0.6496, -0.7603) z:(-0.0036, 0.7603, 0.6496) o:(-0.0467, 9.5908, 8.8000)]
@@ -79508,7 +79289,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 312 at frame 1396: #518346bb264c0f2b over 528 blocks
+-- checkpoint 312 at frame 1396: #161bed9b8777c8ac over 528 blocks
 == checkpoint 313 at frame 1397: the second battle, command phase 2: Starforged Anvil played at (1,0)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
@@ -80015,7 +79796,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 314 at frame 1398: #7f950bff166d88fc over 524 blocks
+-- checkpoint 314 at frame 1398: #47fe62907e0ac187 over 524 blocks
 == checkpoint 315 at frame 1399: the second battle, command phase 2: Starforged Glaive selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0056) y:(0.0043, 0.6496, -0.7603) z:(-0.0037, 0.7603, 0.6496) o:(-0.0476, 9.5900, 8.8000)]
@@ -80624,7 +80405,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[3]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 316 at frame 1400: #6d3fe7454d06e993 over 570 blocks
+-- checkpoint 316 at frame 1400: #56aea54efd3c638f over 570 blocks
 == checkpoint 317 at frame 1401: the second battle, command phase 2: Starforged Glaive played at (0,0)
 resource ShaderMaterial#22a12ad90540bf18
   shader = Shader#547a779e7d865657
@@ -80744,7 +80525,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #10eb87856b02a297
+  tooltip_text = text[90] #0ead83c473ee6a6f
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -80909,8 +80690,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 475.0000)
-  minimum_size = (196.0000, 475.0000)
+  size = (276.0000, 461.0000)
+  minimum_size = (196.0000, 461.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -81643,15 +81424,15 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   text = "ARMAMENTS & AUGMENTS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~ PanelContainer visible
   position = (0.0000, 415.0000)
-  size = (276.0000, 60.0000)
-  minimum_size = (94.0000, 60.0000)
+  size = (276.0000, 46.0000)
+  minimum_size = (94.0000, 46.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#7453b01a206fa35e
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 58.0000)
-  minimum_size = (91.0000, 58.0000)
+  size = (273.0000, 44.0000)
+  minimum_size = (91.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -81659,8 +81440,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 48.0000)
-  minimum_size = (75.0000, 48.0000)
+  size = (257.0000, 34.0000)
+  minimum_size = (75.0000, 34.0000)
   layout_mode = 2
   theme_override_constants/separation = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~ HBoxContainer visible
@@ -81701,8 +81482,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 20.0000)
-  size = (257.0000, 28.0000)
-  minimum_size = (1.0000, 28.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -81716,7 +81497,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = "Whenever this unit casts its ability, grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to adjacent allies."
+  text = "On cast: grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -82277,7 +82058,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 318 at frame 1402: #5529dff94273424a over 570 blocks
+-- checkpoint 318 at frame 1402: #4ccc8f09d87afcc1 over 570 blocks
 event sfx AbilityCast
 event sfx WaveHorn
 event sfx PolarityShift
@@ -82634,7 +82415,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #815cff7bc5b7758f
+  tooltip_text = text[90] #17c9290b5b249127
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -83410,10 +83191,10 @@ event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 320 at frame 1413: #574687caf3fea03a over 641 blocks
+-- checkpoint 320 at frame 1413: #7c925ed0ed4b153f over 641 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 321 at frame 1423: #c869d1321ae62f05 over 623 blocks
+-- checkpoint 321 at frame 1423: #b51ee0a71909da0b over 623 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -83423,12 +83204,12 @@ event sfx Shield
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 322 at frame 1433: #8631e98ad0721a8c over 661 blocks
+-- checkpoint 322 at frame 1433: #666f542cdd30ef03 over 661 blocks
 event sfx CriticalHit
--- checkpoint 323 at frame 1443: #da692ba41175a41b over 643 blocks
+-- checkpoint 323 at frame 1443: #205bce550d630794 over 643 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 324 at frame 1453: #07e329fe9b32373b over 624 blocks
+-- checkpoint 324 at frame 1453: #2560f623e5e8f80c over 624 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -83436,46 +83217,46 @@ event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 325 at frame 1463: #06ab0850247792eb over 627 blocks
--- checkpoint 326 at frame 1473: #e4f00e80d87cbfea over 611 blocks
+-- checkpoint 325 at frame 1463: #43c8cd87e2894b2c over 627 blocks
+-- checkpoint 326 at frame 1473: #d0e937aed9ca6b02 over 611 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 327 at frame 1483: #f609c4220cc84405 over 615 blocks
+-- checkpoint 327 at frame 1483: #3f9758b499dd2ffd over 615 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 328 at frame 1493: #0767fcf664073a1d over 634 blocks
+-- checkpoint 328 at frame 1493: #3012acd5d8bfd681 over 634 blocks
 event sfx Attack
 event sfx Damage
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 329 at frame 1503: #14f733a78456c409 over 639 blocks
+-- checkpoint 329 at frame 1503: #3d367597af596dc4 over 639 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 330 at frame 1513: #99855731776d89b7 over 612 blocks
+-- checkpoint 330 at frame 1513: #3ccb3bfd8a27b61a over 612 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 331 at frame 1523: #f5ea3e65c50a5715 over 589 blocks
+-- checkpoint 331 at frame 1523: #0ed9ba5ade85a7be over 589 blocks
 event sfx Attack
 event sfx Damage
 event sfx Damage
--- checkpoint 332 at frame 1533: #505dc1dae9dbcf2b over 592 blocks
+-- checkpoint 332 at frame 1533: #262d91bbce7e61d4 over 592 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 333 at frame 1543: #0d2b604e36766b69 over 611 blocks
+-- checkpoint 333 at frame 1543: #b8da3b4043412fbd over 611 blocks
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 334 at frame 1553: #456ae38361041b3b over 609 blocks
--- checkpoint 335 at frame 1563: #81cd96fe9d0451a8 over 655 blocks
+-- checkpoint 334 at frame 1553: #655c6fe810448743 over 609 blocks
+-- checkpoint 335 at frame 1563: #3c8595d66ac0950e over 655 blocks
 == checkpoint 336 at frame 1564: the second battle, command phase 2: pulse over
 resource ShaderMaterial#bbb803ded38bd382
   shader = Shader#547a779e7d865657
@@ -83758,7 +83539,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (95.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[125] #45a712d890350504
+  tooltip_text = text[90] #a705b0959236def1
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -84724,7 +84505,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -85276,9 +85057,9 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpor
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[18]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[19]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[20]~
--- checkpoint 337 at frame 1604: #008fc9bc0318aeb0 over 641 blocks
+-- checkpoint 337 at frame 1604: #fb45a553b55715da over 641 blocks
 event sfx CardSelect
--- checkpoint 338 at frame 1605: #e00385849058189f over 582 blocks
+-- checkpoint 338 at frame 1605: #37396be3fbdefb61 over 582 blocks
 == checkpoint 339 at frame 1606: the second battle, command phase 3: Deploy Sunblade Duelist selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0034) y:(0.0026, 0.6505, -0.7595) z:(-0.0022, 0.7595, 0.6505) o:(-0.0285, 9.5651, 8.8000)]
@@ -86110,7 +85891,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 340 at frame 1607: #ad558fe97e45cd52 over 573 blocks
+-- checkpoint 340 at frame 1607: #488f58c597703e53 over 573 blocks
 == checkpoint 341 at frame 1608: the second battle, command phase 3: Deploy Sunblade Duelist played at (2,0)
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
@@ -86284,7 +86065,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #4f226b76a02bf9c2
+  tooltip_text = text[91] #dd73bd8d8bb6edd7
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~ MarginContainer visible
@@ -86804,7 +86585,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
@@ -87203,7 +86984,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 342 at frame 1609: #e4389ed6ff49fad4 over 567 blocks
+-- checkpoint 342 at frame 1609: #aabf17b97e8ed1af over 567 blocks
 == checkpoint 343 at frame 1610: the second battle, command phase 3: Field Promotion selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0032) y:(0.0024, 0.6505, -0.7595) z:(-0.0021, 0.7595, 0.6505) o:(-0.0270, 9.5650, 8.8000)]
@@ -87824,7 +87605,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 event sfx AbilityCast
 event sfx Promote
 event sfx Shield
--- checkpoint 344 at frame 1611: #de80a02af92a0d9c over 639 blocks
+-- checkpoint 344 at frame 1611: #00908bd6788c4ac5 over 639 blocks
 == checkpoint 345 at frame 1612: the second battle, command phase 3: Field Promotion played at (0,0)
 resource Image#1f7d482937eafd09
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #328bd805e2402807}
@@ -88161,8 +87942,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   horizontal_scroll_mode = 0
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 589.0000)
-  minimum_size = (196.0000, 589.0000)
+  size = (276.0000, 575.0000)
+  minimum_size = (196.0000, 575.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -88950,15 +88731,15 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   text = "ARMAMENTS & AUGMENTS"
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[12]~ PanelContainer visible
   position = (0.0000, 446.0000)
-  size = (276.0000, 60.0000)
-  minimum_size = (94.0000, 60.0000)
+  size = (276.0000, 46.0000)
+  minimum_size = (94.0000, 46.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#7453b01a206fa35e
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (273.0000, 58.0000)
-  minimum_size = (91.0000, 58.0000)
+  size = (273.0000, 44.0000)
+  minimum_size = (91.0000, 44.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 8
   theme_override_constants/margin_top = 5
@@ -88966,8 +88747,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_constants/margin_bottom = 5
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
-  size = (257.0000, 48.0000)
-  minimum_size = (75.0000, 48.0000)
+  size = (257.0000, 34.0000)
+  minimum_size = (75.0000, 34.0000)
   layout_mode = 2
   theme_override_constants/separation = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~/[0]~/[0]~ HBoxContainer visible
@@ -89008,8 +88789,8 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 20.0000)
-  size = (257.0000, 28.0000)
-  minimum_size = (1.0000, 28.0000)
+  size = (257.0000, 14.0000)
+  minimum_size = (1.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 1
@@ -89023,12 +88804,12 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
   theme_override_font_sizes/bold_italics_font_size = 11
   theme_override_font_sizes/italics_font_size = 11
   bbcode_enabled = true
-  text = "Whenever this unit casts its ability, grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to adjacent allies."
+  text = "On cast: grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[13]~ PanelContainer visible
-  position = (0.0000, 513.0000)
+  position = (0.0000, 499.0000)
   size = (276.0000, 76.0000)
   minimum_size = (88.0000, 76.0000)
   layout_mode = 2
@@ -89445,7 +89226,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/
   theme_override_font_sizes/bold_italics_font_size = 10
   theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
-  text = text[306] #466c3c4c571bea0e
+  text = text[291] #d50cc0659faaadf1
   scroll_active = false
   meta_underlined = false
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
@@ -89806,7 +89587,7 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
--- checkpoint 346 at frame 1613: #808a4e460db84b74 over 639 blocks
+-- checkpoint 346 at frame 1613: #b0749fe55343e5f3 over 639 blocks
 event sfx AbilityCast
 event sfx PolarityShift
 event sfx Shield
@@ -90144,7 +89925,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #a9535de18d8fe99e
+  tooltip_text = text[91] #5ecbe46816fa59ce
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible
@@ -90778,12 +90559,12 @@ overlay draw calls of the battle board: 133
   string FontFile "" (27.0789, 23.4445) "+30 SHD" Center width=240.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
 event sfx Attack
 event sfx Damage
--- checkpoint 348 at frame 1624: #1161a41bb1c42652 over 663 blocks
+-- checkpoint 348 at frame 1624: #098fe42b81f4820c over 663 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx CriticalHit
--- checkpoint 349 at frame 1634: #fabf50c22c814601 over 665 blocks
+-- checkpoint 349 at frame 1634: #a4d06a1049bd6335 over 665 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
@@ -90791,19 +90572,19 @@ event sfx AbilityCast
 event sfx Shield
 event sfx Attack
 event sfx Damage
--- checkpoint 350 at frame 1644: #239744853076a1d5 over 682 blocks
+-- checkpoint 350 at frame 1644: #ef43892672802b76 over 682 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 351 at frame 1654: #0a36e33d3b62ceb3 over 652 blocks
+-- checkpoint 351 at frame 1654: #904ff93fff3ffa06 over 652 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 352 at frame 1664: #cd720cfdbfc25acf over 655 blocks
--- checkpoint 353 at frame 1674: #a7ed468dfc88e5d8 over 642 blocks
+-- checkpoint 352 at frame 1664: #908ad956386582de over 655 blocks
+-- checkpoint 353 at frame 1674: #3cb04bb916b4f075 over 642 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 354 at frame 1684: #9b84339277570607 over 643 blocks
+-- checkpoint 354 at frame 1684: #d94d0e59533e2673 over 643 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Attack
@@ -90811,36 +90592,36 @@ event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 355 at frame 1694: #5daa7a0b4209e3aa over 649 blocks
+-- checkpoint 355 at frame 1694: #6fb35e682a9d4144 over 649 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 356 at frame 1704: #83e2918b1bd832c8 over 638 blocks
+-- checkpoint 356 at frame 1704: #3d746570a4ecfee6 over 638 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 357 at frame 1714: #9f11dea488dc5a6b over 621 blocks
+-- checkpoint 357 at frame 1714: #37611df444c4d5bb over 621 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 358 at frame 1724: #7d495f43c85db0ad over 627 blocks
+-- checkpoint 358 at frame 1724: #138bc0501adc86aa over 627 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 359 at frame 1734: #f34a25bd6b5b494d over 623 blocks
--- checkpoint 360 at frame 1744: #e59864c1447f6289 over 599 blocks
+-- checkpoint 359 at frame 1734: #7c5d878159b4e789 over 623 blocks
+-- checkpoint 360 at frame 1744: #d75195c10d70dadd over 599 blocks
 event sfx ShieldBreak
 event sfx CriticalHit
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 361 at frame 1754: #fefb8b0621021bde over 625 blocks
+-- checkpoint 361 at frame 1754: #2ddb38a87271166b over 625 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 362 at frame 1764: #efd176aa68bd6043 over 621 blocks
+-- checkpoint 362 at frame 1764: #e9e739de5372ca3c over 621 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 363 at frame 1774: #96b3e0700f9c8080 over 617 blocks
+-- checkpoint 363 at frame 1774: #80aea1fee8f4fa00 over 617 blocks
 event sfx Victory
 == checkpoint 364 at frame 1775: the second battle, command phase 3: pulse over
 resource StandardMaterial3D#61b9c41971f12f58
@@ -91084,7 +90865,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~ Pane
   minimum_size = (103.0000, 24.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[126] #886f7eaf552e524a
+  tooltip_text = text[91] #324c8ba6eff21d21
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#d629784f07484d9b
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[0]~/[0]~/[0]~ Label visible

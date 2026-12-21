@@ -27,7 +27,7 @@ public sealed class DoctrineContentTests
         DoctrineDefinition doctrine = catalog.GetDoctrine(new DoctrineDefId("doctrine_shield_wall"));
 
         Assert.Equal("Shield Wall", doctrine.Name);
-        Assert.Contains("6 Shield plus 25% of the bearer's Flux", doctrine.Description, StringComparison.Ordinal);
+        Assert.Contains("6 (+25% bearer's Flux) Shield", doctrine.Description, StringComparison.Ordinal);
         Assert.Same(catalog.GetAugment(new AugmentDefId(ShieldWallPulse)), Assert.Single(doctrine.Triggers));
     }
 

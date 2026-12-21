@@ -22,7 +22,7 @@ public sealed class RunEndMapperTests
         Assert.Equal("bg_title_citadel", model.BackdropKey);
         Assert.Equal(RunEndTone.AccentBrass, model.Outcome.Accent);
         Assert.Equal("BREACH CONQUERED", model.Outcome.Title);
-        Assert.Equal($"Act 3 of {RunActs.Total} cleared. The Singularity Citadel core falls silent beneath your command.", model.Outcome.Subtitle);
+        Assert.Equal($"Act 3 of {RunActs.Total} cleared. The Singularity Core is down.", model.Outcome.Subtitle);
         Assert.True(model.Debrief.Victory);
         Assert.True(model.Telemetry.Score.IsNewTopRecord);
         Assert.Equal("NEW #1 RECORD", model.Telemetry.Score.RankText);
@@ -36,7 +36,7 @@ public sealed class RunEndMapperTests
 
         Assert.Equal(RunEndTone.EnemyAccent, model.Outcome.Accent);
         Assert.Equal("EXPEDITION TERMINATED", model.Outcome.Title);
-        Assert.Equal($"Expedition signal lost in Act 2 of {RunActs.Total}. Telemetry archive sealed.", model.Outcome.Subtitle);
+        Assert.Equal($"Defeated in Act 2 of {RunActs.Total}.", model.Outcome.Subtitle);
         Assert.False(model.Debrief.Victory);
         Assert.False(model.Telemetry.Score.IsNewTopRecord);
         Assert.Equal("RANK #4", model.Telemetry.Score.RankText);

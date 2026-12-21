@@ -59,9 +59,9 @@ public sealed class ForgeAscensionTextTests
     [Fact]
     public void AResourceTributeShowsItsCurrentFiguresBeforeAUnitIsPicked()
     {
-        Assert.Contains("Current Salvage: 500", ForgeAscensionText.LedgerBeforePick(ForgeAscensionTributeKind.AstralBullion, Commander, 500), StringComparison.Ordinal);
+        Assert.Contains("Salvage: 500", ForgeAscensionText.LedgerBeforePick(ForgeAscensionTributeKind.AstralBullion, Commander, 500), StringComparison.Ordinal);
         string tithe = ForgeAscensionText.LedgerBeforePick(ForgeAscensionTributeKind.BloodTithe, Commander, 500);
-        Assert.Contains("Current Hull: 62/88", tithe, StringComparison.Ordinal);
+        Assert.Contains("Hull: 62/88", tithe, StringComparison.Ordinal);
         Assert.Contains("Salvage: 500", tithe, StringComparison.Ordinal);
     }
 
@@ -100,9 +100,9 @@ public sealed class ForgeAscensionTextTests
     [Fact]
     public void ThePageNamesHowManyTributesTheForgeOffers()
     {
-        Assert.Equal("Permanently ascend a Unit card's deployment tier by picking 1 of 2 Foundry tributes", ForgeAscensionText.AscendTabTooltip(2));
-        Assert.Equal("STEP 1: PICK 1 OF 2 FOUNDRY TRIBUTE OPTIONS", ForgeAscensionText.TributeStepHeader(2));
-        Assert.Equal("Choose 1 of the 2 Foundry tribute options above.", ForgeAscensionText.ChooseTribute(2));
+        Assert.Equal("Raise a Unit card's starting tier using 1 of 2 tributes", ForgeAscensionText.AscendTabTooltip(2));
+        Assert.Equal("STEP 1: PICK 1 OF 2 TRIBUTES", ForgeAscensionText.TributeStepHeader(2));
+        Assert.Equal("Pick 1 of the 2 tributes above.", ForgeAscensionText.ChooseTribute(2));
         Assert.Equal("OPTION 2", ForgeAscensionText.OptionEyebrow(2));
     }
 
@@ -121,9 +121,9 @@ public sealed class ForgeAscensionTextTests
         var bullion = new ForgeAscensionTierPriceSnapshot(PromotionTiers.Veteran, 280, 0, 0, true, After(salvage: 9001, hullHp: 0, maxHp: 0));
         var blood = new ForgeAscensionTierPriceSnapshot(PromotionTiers.Veteran, 80, 20, 7, true, After(salvage: 1234, hullHp: 41, maxHp: 81));
 
-        Assert.Contains("Projected Salvage: 500 → 9001", ForgeAscensionText.LedgerNote(ForgeAscensionTributeKind.AstralBullion, bullion, Commander, 500), StringComparison.Ordinal);
+        Assert.Contains("Salvage: 500 → 9001", ForgeAscensionText.LedgerNote(ForgeAscensionTributeKind.AstralBullion, bullion, Commander, 500), StringComparison.Ordinal);
         string tithe = ForgeAscensionText.LedgerNote(ForgeAscensionTributeKind.BloodTithe, blood, Commander, 500);
-        Assert.Contains("Projected Hull: 62/88 → 41/81", tithe, StringComparison.Ordinal);
+        Assert.Contains("Hull: 62/88 → 41/81", tithe, StringComparison.Ordinal);
         Assert.Contains("Salvage: 500 → 1234", tithe, StringComparison.Ordinal);
     }
 
@@ -135,7 +135,7 @@ public sealed class ForgeAscensionTextTests
         RunCardSnapshot geared = DeckSamples.Carrying(bare, new ItemDefId("item_vampiric_fang"));
 
         Assert.Equal(decks.Unit.Description, ForgeAscensionText.CardSacrificeNote(bare));
-        Assert.Equal($"{decks.Unit.Description}\n(Equipped gear returns to your Armory Stash.)", ForgeAscensionText.CardSacrificeNote(geared));
+        Assert.Equal($"{decks.Unit.Description}\n(Equipped gear returns to Stash.)", ForgeAscensionText.CardSacrificeNote(geared));
     }
 
     private static ForgeAscensionTierPriceSnapshot Price(int targetTier) =>

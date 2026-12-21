@@ -25,6 +25,6 @@ public static class SalvageCacheText
     /// <summary>What claiming the cache does, with the cost changes the upgrade could make.</summary>
     public static string Description(int salvage, IEnumerable<RunCardSnapshot> deck) =>
         CardUpgradeText.CostChanges(deck) is { } changes
-            ? $"Inject +{salvage} Salvage into your operational reserves and calibrate 1 random unupgraded schematic in your deck ({changes})."
-            : $"Inject +{salvage} Salvage into your operational reserves. Every schematic in your deck is already upgraded.";
+            ? $"Gain +{salvage} Salvage and upgrade 1 random card ({changes})."
+            : $"Gain +{salvage} Salvage. All cards are already upgraded.";
 }

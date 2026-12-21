@@ -57,7 +57,7 @@ internal static class ForgeEnchantCardRow
                 enchantment,
                 AstralPalette.FluxViolet,
                 9,
-                "Applying a new Foundry Enchantment will overwrite the current enchantment."));
+                "Replaces the current enchantment."));
         }
     }
 }

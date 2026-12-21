@@ -82,7 +82,7 @@ internal static class RunEndMapper
                 "EXPEDITION TERMINATED",
                 string.Create(
                     CultureInfo.InvariantCulture,
-                    $"Expedition signal lost in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}. Telemetry archive sealed."));
+                    $"Defeated in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}."));
 
         return new RunEndOutcomeModel(accent, eyebrow, title, subtitle);
     }
@@ -93,17 +93,17 @@ internal static class RunEndMapper
             "VOID DIMENSION CONQUERED · VOID ASCENDANT",
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Void Leviathan lies shattered beyond the Astral Horizon.")),
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Void Leviathan is down.")),
         RunVictoryTier.Mythic => (
             "MYTHIC BREACH CONQUERED",
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Mythic Colossal Sovereign lies shattered within the Breach.")),
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Mythic Sovereign is down.")),
         RunVictoryTier.Standard => (
             "BREACH CONQUERED",
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command.")),
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Singularity Core is down.")),
         RunVictoryTier.None => throw new InvalidOperationException("A victory run snapshot must carry a non-None VictoryTier."),
         _ => throw new ArgumentOutOfRangeException(nameof(run), run.Progress.VictoryTier, "Unknown run victory tier."),
     };

@@ -8,13 +8,13 @@ namespace AstralBreach.Client.Tests.Presentation;
 public sealed class SectorModifierInfoTests
 {
     [Theory]
-    [InlineData(SectorModifier.None, "STANDARD SECTOR", "No environmental anomalies detected.", "Standard sector salvage and draft rewards.")]
-    [InlineData(SectorModifier.Overclocked, "OVERCLOCKED SECTOR", "Hostiles gain +20% HP, +15% Attack, and start with bonus Shield.", "+50% Salvage, guaranteed Heroic card draft & boosted Mythic gear/Relic spoils.")]
-    [InlineData(SectorModifier.IonStorm, "ION STORM", "All units gain +20 Mana at the start of every Clash Pulse.", "+15% Bonus Salvage on victory.")]
-    [InlineData(SectorModifier.ReinforcedPerimeter, "FORTIFIED SECTOR", "Hostiles open battle with +18% Max HP as Shield.", "+25% Bonus Salvage on victory.")]
-    [InlineData(SectorModifier.FluxSurge, "FLUX SURGE", "High-lethality sector: all units deal +15% Attack & Flux damage.", "All drafted reward cards drop pre-upgraded (+1).")]
-    [InlineData(SectorModifier.BountySignal, "HIGH-VALUE BOUNTY", "Hostiles reinforced with +12% Max HP.", "+45 Bonus Salvage & guaranteed Cybernetic Gear drop.")]
-    [InlineData(SectorModifier.GravityWell, "GRAVITY WELL", "Frontline units start Pulse 1 afflicted with 2 Stasis.", "+20% Bonus Salvage on victory.")]
+    [InlineData(SectorModifier.None, "STANDARD SECTOR", "No sector modifier.", "Standard sector salvage and draft rewards.")]
+    [InlineData(SectorModifier.Overclocked, "OVERCLOCKED SECTOR", "Enemies gain +20% HP, +15% ATK, and starting Shield.", "+50% Salvage, guaranteed Heroic card draft & boosted Mythic gear/Relic spoils.")]
+    [InlineData(SectorModifier.IonStorm, "ION STORM", "All units gain +20 Mana each Clash Pulse.", "+15% Bonus Salvage on victory.")]
+    [InlineData(SectorModifier.ReinforcedPerimeter, "FORTIFIED SECTOR", "Enemies start with +18% Max HP as Shield.", "+25% Bonus Salvage on victory.")]
+    [InlineData(SectorModifier.FluxSurge, "FLUX SURGE", "All units deal +15% Attack & Flux damage.", "All drafted reward cards drop pre-upgraded (+1).")]
+    [InlineData(SectorModifier.BountySignal, "HIGH-VALUE BOUNTY", "Enemies gain +12% Max HP.", "+45 Bonus Salvage & guaranteed Cybernetic Gear drop.")]
+    [InlineData(SectorModifier.GravityWell, "GRAVITY WELL", "Frontline units start Pulse 1 with 2 Stasis.", "+20% Bonus Salvage on victory.")]
     public void EachModifierIsDescribedAsItAlwaysHasBeen(SectorModifier modifier, string title, string rule, string reward)
     {
         SectorModifierInfo info = SectorModifierInfo.For(SectorModifierRules.For(modifier));

@@ -41,14 +41,14 @@ public sealed record SectorModifierInfo(
         SectorCombatEffect combat = rule.Combat;
         return rule.Modifier switch
         {
-            SectorModifier.None => "No environmental anomalies detected.",
+            SectorModifier.None => "No sector modifier.",
             SectorModifier.Overclocked =>
-                $"Hostiles gain +{PercentOver(combat.HpMultiplier)}% HP, +{PercentOver(combat.DamageMultiplier)}% Attack, and start with bonus Shield.",
-            SectorModifier.IonStorm => $"All units gain +{Amount(combat.PulseManaBonus)} Mana at the start of every Clash Pulse.",
-            SectorModifier.ReinforcedPerimeter => $"Hostiles open battle with +{Percent(combat.EnemyShield.MaxHpFraction)}% Max HP as Shield.",
+                $"Enemies gain +{PercentOver(combat.HpMultiplier)}% HP, +{PercentOver(combat.DamageMultiplier)}% ATK, and starting Shield.",
+            SectorModifier.IonStorm => $"All units gain +{Amount(combat.PulseManaBonus)} Mana each Clash Pulse.",
+            SectorModifier.ReinforcedPerimeter => $"Enemies start with +{Percent(combat.EnemyShield.MaxHpFraction)}% Max HP as Shield.",
             SectorModifier.FluxSurge => FluxSurgeRule(combat),
-            SectorModifier.BountySignal => $"Hostiles reinforced with +{PercentOver(combat.HpMultiplier)}% Max HP.",
-            SectorModifier.GravityWell => $"Frontline units start Pulse 1 afflicted with {Amount(combat.OpeningStasis)} Stasis.",
+            SectorModifier.BountySignal => $"Enemies gain +{PercentOver(combat.HpMultiplier)}% Max HP.",
+            SectorModifier.GravityWell => $"Frontline units start Pulse 1 with {Amount(combat.OpeningStasis)} Stasis.",
             _ => throw new ArgumentOutOfRangeException(nameof(rule), rule.Modifier, "Undefined sector modifier.")
         };
     }
@@ -58,7 +58,7 @@ public sealed record SectorModifierInfo(
         combat.DamageMultiplier != combat.PlayerOffenseMultiplier
             ? throw new InvalidOperationException(
                 $"Flux Surge's enemies deal x{combat.DamageMultiplier} and its player x{combat.PlayerOffenseMultiplier}, so its text cannot say 'all units' with one figure.")
-            : $"High-lethality sector: all units deal +{PercentOver(combat.DamageMultiplier)}% Attack & Flux damage.";
+            : $"All units deal +{PercentOver(combat.DamageMultiplier)}% Attack & Flux damage.";
 
     /// <summary>
     /// The reward text, one clause for each thing the rule's flags and figures give; a sector that gives nothing is the

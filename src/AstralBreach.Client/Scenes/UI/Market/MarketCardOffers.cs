@@ -25,7 +25,7 @@ internal sealed class MarketCardOffers
         _reroll = AstralUiKit.CreateSecondaryButton(string.Empty, minHeight: 30f, fontSize: 11);
         _reroll.CustomMinimumSize = new Vector2(180f, 30f);
         _reroll.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
-        _reroll.TooltipText = "Restock Void Market cards, gear, and relics. Cost increases each restock.";
+        _reroll.TooltipText = "Refresh shop stock. Cost rises each restock.";
         _reroll.Pressed += reroll;
         body.AddChild(MarketSectionHeader.WithAction("SCHEMATIC OFFERS", _reroll));
 

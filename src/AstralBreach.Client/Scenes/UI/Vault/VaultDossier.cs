@@ -104,7 +104,7 @@ internal static class VaultDossier
 
         var subtitleLbl = new Label
         {
-            Text = "Sealed pre-Breach vault unlocked. Choose ONE spoil to secure before advancing.",
+            Text = "Choose one reward before moving on.",
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         AstralUiKit.StyleBodyLabel(subtitleLbl, 14, AstralPalette.TextSecondary);

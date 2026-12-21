@@ -23,12 +23,12 @@ public static class BattleCommandErrorText
         PlayerResourcesSnapshot resources) => error switch
     {
         BattleCommandError.BattleEnded => "Battle has already ended.",
-        BattleCommandError.CardsOnlyInCommandPhase => "Cards can only be played during Command Phase in Tactical Clash mode.",
+        BattleCommandError.CardsOnlyInCommandPhase => "Only playable during Command Phase.",
         BattleCommandError.CardNotInHand => $"Card {card} is not in hand.",
-        BattleCommandError.XCostNeedsEnergy => "X-Cost card requires at least 1 Energy.",
+        BattleCommandError.XCostNeedsEnergy => "X-Cost card needs at least 1 Energy.",
         BattleCommandError.NotEnoughEnergy => $"Not enough Energy (need {cost.Energy.EffectiveCost}, have {resources.ShownEnergy:F1}).",
         BattleCommandError.NotEnoughStars => $"Not enough Ember (need {cost.StarCost}, have {resources.Stars}).",
-        BattleCommandError.CommanderHpTooLow => "Commander HP too low to pay self-damage cost.",
+        BattleCommandError.CommanderHpTooLow => "Not enough Commander HP.",
         _ => PlacementText(error, card, targetHex),
     };
 
@@ -36,7 +36,7 @@ public static class BattleCommandErrorText
     public static string ForCommanderStep(BattleCommandError error) => error switch
     {
         BattleCommandError.CommanderStepNotAllowed =>
-            "Commander cannot step to that hex (must be Command Phase, adjacent open hex, unused step).",
+            "Can only step to an adjacent open hex once per Command Phase.",
         _ => throw Unworded(error, "a Commander step"),
     };
 
@@ -44,30 +44,30 @@ public static class BattleCommandErrorText
     public static string ForReposition(BattleCommandError error) => error switch
     {
         BattleCommandError.RepositionNotAllowed =>
-            "Unit can only be moved to an open deploy hex or swapped with another unit placed this Command Phase.",
+            "Move to an open deploy hex, or swap with a unit placed this phase.",
         _ => throw Unworded(error, "a unit reposition"),
     };
 
     private static string PlacementText(BattleCommandError error, CardInstanceId card, HexCoord? targetHex) => error switch
     {
-        BattleCommandError.UnitCardNeedsTargetHex => "Unit card requires a target hex and unit definition.",
-        BattleCommandError.HexHeldByOtherUnit => "Target hex is occupied by a non-matching unit.",
-        BattleCommandError.HexOutsideDeployZone => $"Hex {TargetOf(card, targetHex)} is outside your valid deployment zone.",
-        BattleCommandError.BannerNeedsTargetHex => "Banner card requires an open target hex.",
-        BattleCommandError.HexNotOpenDeployHex => $"Hex {TargetOf(card, targetHex)} is not a valid open deployment hex.",
-        BattleCommandError.AugmentNeedsTarget => "Augment card requires a target allied unit.",
-        BattleCommandError.AugmentNeedsLivingAlly => "Augment must target a living allied unit.",
+        BattleCommandError.UnitCardNeedsTargetHex => "Pick a target hex to deploy this unit.",
+        BattleCommandError.HexHeldByOtherUnit => "Hex is occupied by a different unit.",
+        BattleCommandError.HexOutsideDeployZone => $"Hex {TargetOf(card, targetHex)} is outside your deploy zone.",
+        BattleCommandError.BannerNeedsTargetHex => "Pick an open hex for this Banner.",
+        BattleCommandError.HexNotOpenDeployHex => $"Hex {TargetOf(card, targetHex)} is not an open deploy hex.",
+        BattleCommandError.AugmentNeedsTarget => "Pick an allied unit to attach this Augment.",
+        BattleCommandError.AugmentNeedsLivingAlly => "Must target a living allied unit.",
         _ => OrderTargetText(error),
     };
 
     private static string OrderTargetText(BattleCommandError error) => error switch
     {
-        BattleCommandError.OrderNeedsLivingAlly => "Order requires a living allied unit target.",
+        BattleCommandError.OrderNeedsLivingAlly => "Must target a living ally.",
         BattleCommandError.CannotSacrificeCommander => "Cannot sacrifice your Commander.",
-        BattleCommandError.OrderNeedsLivingEnemy => "Order requires a living enemy unit target.",
-        BattleCommandError.OrderNeedsLivingUnit => "Order requires a living unit target.",
-        BattleCommandError.OrderNeedsBoardHex => "Order requires a valid hex on the board.",
-        BattleCommandError.OrderNeedsOpenHexForCommander => "Order requires an open hex to blink the Commander.",
+        BattleCommandError.OrderNeedsLivingEnemy => "Must target a living enemy.",
+        BattleCommandError.OrderNeedsLivingUnit => "Must target a living unit.",
+        BattleCommandError.OrderNeedsBoardHex => "Must target a hex on the board.",
+        BattleCommandError.OrderNeedsOpenHexForCommander => "Must target an open hex for your Commander.",
         _ => throw Unworded(error, "a card play"),
     };
 

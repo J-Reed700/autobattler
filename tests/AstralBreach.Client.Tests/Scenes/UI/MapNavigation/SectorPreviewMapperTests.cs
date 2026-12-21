@@ -161,8 +161,8 @@ public sealed class SectorPreviewMapperTests
     }
 
     [Theory]
-    [InlineData(MapNodeType.VoidMarket, "Void Market Outpost", "Spend Salvage on Cards, Relics, or Card Purging.")]
-    [InlineData(MapNodeType.ArmoryRelay, "Armory Relay Outpost", "Tactical Logistics — Draft 1 of 2 Cybernetic Gear, Requisition a High-Tier Schematic, or Replicate a Card from your Deck.")]
+    [InlineData(MapNodeType.VoidMarket, "Void Market", "Buy cards, gear, Relics, or purge a card.")]
+    [InlineData(MapNodeType.ArmoryRelay, "Armory Relay", "Choose 1: draft Gear, draft a Card, or duplicate a Deck card.")]
     public void ARoomIsDescribedByWhatItOffers(MapNodeType type, string headline, string detail)
     {
         SectorPreview preview = Preview(Node(1, 0, type));

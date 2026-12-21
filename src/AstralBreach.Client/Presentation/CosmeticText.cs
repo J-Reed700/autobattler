@@ -92,7 +92,7 @@ public static class CosmeticText
     public static string WardrobeSubtitle(string commanderName, int equippedCount, int slotCount, int unlockedCount, int totalCosmetics) =>
         string.Create(
             CultureInfo.InvariantCulture,
-            $"Customizing {commanderName} — {equippedCount}/{slotCount} slots equipped, {unlockedCount}/{totalCosmetics} trophies unlocked (Battle Drops & Mastery).");
+            $"{commanderName} — {equippedCount}/{slotCount} equipped · {unlockedCount}/{totalCosmetics} unlocked");
 
     public static string PreviewTag(HeroCosmeticDefinition cosmetic, bool unlocked)
     {
@@ -110,7 +110,7 @@ public static class CosmeticText
 
     /// <summary>What the deck viewer's wardrobe says its cosmetics are.</summary>
     public const string WardrobeBlurb =
-        "Pure visual trophies earned from Battle Drops & Mastery. Zero combat stats — updates your 3D Commander standee live.";
+        "Visual trophies from drops & mastery. No combat stats — previews live.";
 
     /// <summary>How the wardrobe's turntable is used.</summary>
     public const string PreviewControlsHint = "DRAG TO ROTATE · HOVER CARDS TO TRY ON";
@@ -119,16 +119,16 @@ public static class CosmeticText
     public const string HeroicCardEyebrow = "HEROIC CARD";
 
     /// <summary>The caption over the cosmetic a battle's reward adds to the commander.</summary>
-    public const string BonusDropHeader = "BONUS HERO COSMETIC (0 STATS · ADDED ON TOP)";
+    public const string BonusDropHeader = "BONUS COSMETIC (0 STATS)";
 
     /// <summary>The caption over the cosmetic an act's boss adds to the commander.</summary>
-    public const string ActBossDropHeader = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)";
+    public const string ActBossDropHeader = "BOSS TROPHY UNLOCKED (0 STATS)";
 
     /// <summary>The caption over the cosmetic a run's final boss adds to the commander.</summary>
-    public const string FinalBossDropHeader = "FINAL BOSS COSMETIC TROPHY (0 STATS · ADDED ON TOP)";
+    public const string FinalBossDropHeader = "FINAL BOSS TROPHY (0 STATS)";
 
     /// <summary>The caption over the cosmetics a run's prestige mastery adds to the commander.</summary>
-    public const string MasteryDropHeader = "PRESTIGE MASTERY UNLOCKED (0 STATS · ADDED ON TOP)";
+    public const string MasteryDropHeader = "MASTERY TROPHY UNLOCKED (0 STATS)";
 
     /// <summary>The caption of a drop showcase: <paramref name="header"/>, then the slot and the rarity of <paramref name="cosmetic"/>.</summary>
     public static string ShowcaseCaption(string header, HeroCosmeticDefinition cosmetic)

@@ -17,7 +17,7 @@ internal sealed class ForgeUpgradePage
 
     /// <summary>
     /// Builds the page into <paramref name="workspace"/> as the upgrade tab's. A tile's SELECT calls
-    /// <paramref name="pick"/> with its card's run card id, and UPGRADE SCHEMATIC calls <paramref name="apply"/>.
+    /// <paramref name="pick"/> with its card's run card id, and UPGRADE CARD calls <paramref name="apply"/>.
     /// </summary>
     public ForgeUpgradePage(ArtLibrary art, Control workspace, SegmentedTabs<ForgeTab> tabs, Action<RunCardId> pick, Action apply)
     {
@@ -34,7 +34,7 @@ internal sealed class ForgeUpgradePage
 
         var hdr = new Label
         {
-            Text = "SELECT AN UNUPGRADED SCHEMATIC TO UPGRADE",
+            Text = "PICK A CARD TO UPGRADE",
             HorizontalAlignment = HorizontalAlignment.Left
         };
         AstralUiKit.StyleEyebrowLabel(hdr, AstralPalette.TextSecondary, 10);
@@ -50,7 +50,7 @@ internal sealed class ForgeUpgradePage
         col.AddChild(_empty);
 
         _grid = AddGrid(col);
-        _confirm = new ForgeConfirmBar(col, ForgeSelectionText.UpgradeWaiting, "UPGRADE SCHEMATIC", apply);
+        _confirm = new ForgeConfirmBar(col, ForgeSelectionText.UpgradeWaiting, "UPGRADE CARD", apply);
     }
 
     /// <summary>Lists <paramref name="tiles"/>, none of them picked yet.</summary>

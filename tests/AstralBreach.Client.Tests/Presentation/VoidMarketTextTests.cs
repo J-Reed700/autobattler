@@ -31,7 +31,7 @@ public sealed class VoidMarketTextTests
     {
         Assert.Equal("DISCOUNT -25%", VoidMarketText.DiscountBadge(0.25));
         Assert.Equal("DISCOUNT -40%", VoidMarketText.DiscountBadge(0.25 + 0.15));
-        Assert.Equal("Your relics take 25% off all Void Market and Chassis Purge prices.", VoidMarketText.DiscountTooltip(0.25));
-        Assert.Equal("Your relics take 13% off all Void Market and Chassis Purge prices.", VoidMarketText.DiscountTooltip(0.125));
+        Assert.Equal("Relics cut Market and Purge prices by 25%.", VoidMarketText.DiscountTooltip(0.25));
+        Assert.Equal("Relics cut Market and Purge prices by 13%.", VoidMarketText.DiscountTooltip(0.125));
     }
 }

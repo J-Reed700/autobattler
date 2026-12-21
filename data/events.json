@@ -5,7 +5,7 @@
     "description": "A half-melted Directorate turret is still guarding an empty cargo bay. Its targeting laser wobbles, though its welding arm still works.",
     "choices": [
       {
-        "label": "Rip Out Its Flux Cell (+75 Salvage, Lose 10 HP)",
+        "label": "Rip Out Its Flux Cell",
         "resultText": "It lands one angry parting shot in your shin before going dark. Worth it—the cell is still half-full.",
         "salvageDelta": 75,
         "hpDelta": -10,
@@ -16,7 +16,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Patch Its Cracked Weld (Upgrade a Random Card)",
+        "label": "Patch Its Cracked Weld",
         "resultText": "It beeps twice in stiff gratitude, grabs one of your schematics, and tunes the tolerances down to the millimeter.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -27,7 +27,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Borrow Its Repair Torch (+12 HP)",
+        "label": "Borrow Its Repair Torch",
         "resultText": "You sit quietly in its blind spot while it dutifully seals the dents in your hull. Nobody mentions the bay is empty.",
         "salvageDelta": 0,
         "hpDelta": 12,
@@ -45,7 +45,7 @@
     "description": "A dented orbital supply dispenser sits jammed half-open in a frozen bulkhead, sparks popping from its coin slot. Something pricey is wedged behind the blast door.",
     "choices": [
       {
-        "label": "Reach Past the Blast Door (Gain a Random Relic, Lose 14 HP)",
+        "label": "Reach Past the Blast Door",
         "resultText": "The blast door slams onto your forearm twice before you wrench the prize free. Your knuckles are numb, and the screen cheerfully reads THANK YOU.",
         "salvageDelta": 0,
         "hpDelta": -14,
@@ -56,7 +56,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Kick the Side Panel (Gain a Random Card, +25 Salvage)",
+        "label": "Kick the Side Panel",
         "resultText": "A solid boot to the casing shakes loose a handful of salvage chits and a dusty deployment card from slot B4.",
         "salvageDelta": 25,
         "hpDelta": 0,
@@ -67,7 +67,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Siphon the Chiller Tank (+8 Max HP, +8 HP)",
+        "label": "Siphon the Chiller Tank",
         "resultText": "You leave the prize alone and pipe the dispenser's industrial coolant straight into your frame. Runs cold, shrugs off hits.",
         "salvageDelta": 0,
         "hpDelta": 8,
@@ -85,7 +85,7 @@
     "description": "A barnacle-crusted reef symbiote waves you down from a coral skiff, staring hungrily at your armor plating. 'Just one strip off the shoulder, friend—freshly coughed-up relic in trade.'",
     "choices": [
       {
-        "label": "Let It Chew Off a Strip (Lose 8 Max HP, Gain a Random Relic)",
+        "label": "Let It Chew Off a Strip",
         "resultText": "It snaps off a chunk of your hull with alarming enthusiasm and hacks up a clean, intact relic onto your boot.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -96,7 +96,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Feed It a Spare Schematic (Remove a Random Card, +45 Salvage)",
+        "label": "Feed It a Spare Schematic",
         "resultText": "It chews through one of your old deck chips, grimaces at the taste, and flicks a pouch of salvage at you for the fiber.",
         "salvageDelta": 45,
         "hpDelta": 0,
@@ -107,7 +107,7 @@
         "removeRandomCard": true
       },
       {
-        "label": "Wave It Off and Patch Your Hull (+10 HP)",
+        "label": "Wave It Off and Patch Your Hull",
         "resultText": "You keep your plating and your deck intact, pausing by the mooring line to seal a few hairline cracks before moving on.",
         "salvageDelta": 0,
         "hpDelta": 10,
@@ -125,7 +125,7 @@
     "description": "A bone-tired salvage broker sits on a crate eating gray ration paste out of an upside-down helmet. 'Black-market hardware, no questions asked—make it quick, my paste is getting cold.'",
     "choices": [
       {
-        "label": "Buy the Unmarked Crate (-45 Salvage, Gain a Random Card & Upgrade a Random Card)",
+        "label": "Buy the Unmarked Crate",
         "resultText": "They toss you a taped-up schematic and spend thirty seconds tightening bolts on one of your active rigs with a butter knife. Somehow it runs better now.",
         "salvageDelta": -45,
         "hpDelta": 0,
@@ -136,7 +136,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Fence an Old Schematic (+55 Salvage, Remove a Random Card)",
+        "label": "Fence an Old Schematic",
         "resultText": "They wipe a card straight off your deck without looking up from the helmet, then kick a heavy bag of salvage across the floor.",
         "salvageDelta": 55,
         "hpDelta": 0,
@@ -147,7 +147,7 @@
         "removeRandomCard": true
       },
       {
-        "label": "Split a Tube of Patch-Gel (+15 HP)",
+        "label": "Split a Tube of Patch-Gel",
         "resultText": "You trade patrol-route gossip for a tube of surplus field salve. Smells like burnt rubber, seals hull cracks fast.",
         "salvageDelta": 0,
         "hpDelta": 15,
@@ -165,7 +165,7 @@
     "description": "A glitching crew locker flickers in an empty corridor, stamped with your callsign. Inside sits a sticky note in your handwriting: 'Don't touch the latch, idiot.'",
     "choices": [
       {
-        "label": "Grab What's Inside Anyway (Upgrade a Random Card, +35 Salvage, Lose 8 HP)",
+        "label": "Grab What's Inside Anyway",
         "resultText": "The latch shocks you hard enough to taste copper, and you pull out an already-upgraded version of a card you haven't lost yet.",
         "salvageDelta": 35,
         "hpDelta": -8,
@@ -176,7 +176,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Sweep Up the Loose Change (+50 Salvage)",
+        "label": "Sweep Up the Loose Change",
         "resultText": "You take your own advice for once and pocket the pile of salvage bolts that fell out of tomorrow's jacket.",
         "salvageDelta": 50,
         "hpDelta": 0,
@@ -194,7 +194,7 @@
     "description": "Someone bolted a fist-sized purple reef-heart into a dead generator with heavy jumper cables. A cardboard sign taped to the housing warns: 'DO NOT LICK—HIGH VOLTAGE.'",
     "choices": [
       {
-        "label": "Feed It Scrap for Plating (+12 Max HP, +12 HP, Lose 40 Salvage)",
+        "label": "Feed It Scrap for Plating",
         "resultText": "You dump salvage into the intake hopper; the rig burps out warm bio-ceramic and slaps a thick extra layer onto your hull.",
         "salvageDelta": -40,
         "hpDelta": 12,
@@ -205,7 +205,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Yank the Copper Coils (+60 Salvage, Lose 12 HP)",
+        "label": "Yank the Copper Coils",
         "resultText": "It jolts you hard enough to rattle your molars, then pops its casing open and spills a small fortune in salvageable coils.",
         "salvageDelta": 60,
         "hpDelta": -12,
@@ -216,7 +216,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Copy the Wiring Diagram (Gain a Random Card)",
+        "label": "Copy the Wiring Diagram",
         "resultText": "Whoever rigged this was either a genius or completely unhinged. You snap a quick scan and fold the trick into your deck.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -234,7 +234,7 @@
     "description": "A severed cruiser armory drifts past on a tether, its terminal blinking 'UNAUTHORIZED PERSONNEL' in polite blue letters. Live cybernetic gear sits right behind the wire mesh.",
     "choices": [
       {
-        "label": "Crowbar the Mesh (Gain Random Cybernetic Gear, +25 Salvage, Lose 8 HP)",
+        "label": "Crowbar the Mesh",
         "resultText": "The anti-theft zappers fry your gloves twice before the lock snaps. You walk off with military-grade hardware and smoking fingertips.",
         "salvageDelta": 25,
         "hpDelta": -8,
@@ -246,7 +246,7 @@
         "grantRandomItem": true
       },
       {
-        "label": "Pay the Overdue Fine (-55 Salvage, Gain Random Cybernetic Gear)",
+        "label": "Pay the Overdue Fine",
         "resultText": "You feed salvage into the meter; the terminal prints a receipt dated forty years ago and slides out a pristine cybernetic kit.",
         "salvageDelta": -55,
         "hpDelta": 0,
@@ -258,7 +258,7 @@
         "grantRandomItem": true
       },
       {
-        "label": "Unbolt the Outer Shutters (+45 Salvage)",
+        "label": "Unbolt the Outer Shutters",
         "resultText": "The security system only guards what's inside the cage, so you casually strip the titanium plating off the outside instead.",
         "salvageDelta": 45,
         "hpDelta": 0,
@@ -276,7 +276,7 @@
     "description": "A dented auction drone orbits a miniature sinkhole, shouting rapid-fire bids to nobody. 'Going once, going twice—please somebody bid, my battery is at four percent!'",
     "choices": [
       {
-        "label": "Buy the Mystery Lot (-115 Salvage, Gain a Random Relic)",
+        "label": "Buy the Mystery Lot",
         "resultText": "Confetti bursts out of a thruster port as the drone launches a sealed pre-Breach relic straight into your lap.",
         "salvageDelta": -115,
         "hpDelta": 0,
@@ -287,7 +287,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Sell a Card Into the Sinkhole (+55 Salvage, Remove a Random Card)",
+        "label": "Sell a Card Into the Sinkhole",
         "resultText": "The bot buys one of your spare schematics on the spot, wires you top-dollar salvage, and immediately drops the blueprint into the gravity well.",
         "salvageDelta": 55,
         "hpDelta": 0,
@@ -298,7 +298,7 @@
         "removeRandomCard": true
       },
       {
-        "label": "Borrow Its Targeting Laser (Upgrade a Random Card)",
+        "label": "Borrow Its Targeting Laser",
         "resultText": "While the drone argues with itself over reserve prices, you piggyback on its calibration beam to sharpen one of your cards.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -316,7 +316,7 @@
     "description": "A cracked hydroponics bay is completely choked with spongy blue coral that smells faintly of peppermint and ozone. A faded safety poster warns against adopting the moss.",
     "choices": [
       {
-        "label": "Pack Scrap Into the Coral (+14 Max HP, +14 HP, Lose 50 Salvage)",
+        "label": "Pack Scrap Into the Coral",
         "resultText": "You feed it fifty salvage worth of scrap iron; it knits a dense, springy shell right over your chassis. Looks weird, stops railgun slugs.",
         "salvageDelta": -50,
         "hpDelta": 14,
@@ -327,7 +327,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Slather On the Minty Sap (+22 HP)",
+        "label": "Slather On the Minty Sap",
         "resultText": "You scoop handfuls of cold sap into your worst hull cracks. It tingles for a minute, then sets harder than factory weld.",
         "salvageDelta": 0,
         "hpDelta": 22,
@@ -338,7 +338,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Let It Bud a Combat Graft (Gain Random Cybernetic Gear, Lose 6 Max HP)",
+        "label": "Let It Bud a Combat Graft",
         "resultText": "The coral borrows a chunk of your frame to sprout a twitchy, battle-ready cybernetic rig. Heavy, weird, and definitely yours now.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -357,7 +357,7 @@
     "description": "You fish out a scorched flight recorder with your exact dent pattern on the casing. The audio log is just you bragging about how cleanly you cleared this sector.",
     "choices": [
       {
-        "label": "Jack In and Copy Your Notes (Upgrade a Random Card, Gain a Random Card, Lose 10 HP)",
+        "label": "Jack In and Copy Your Notes",
         "resultText": "The playback hits your visor like a splitting migraine, yet you walk away with a sharper rig and a tactic you hadn't invented yet.",
         "salvageDelta": 0,
         "hpDelta": -10,
@@ -368,7 +368,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Delete the Embarrassing Part (Remove a Random Card, +10 HP)",
+        "label": "Delete the Embarrassing Part",
         "resultText": "You scrub one clumsy play straight out of the timeline. Somehow your old bruises fade right along with it.",
         "salvageDelta": 0,
         "hpDelta": 10,
@@ -379,7 +379,7 @@
         "removeRandomCard": true
       },
       {
-        "label": "Pocket the Spare Battery (+25 Salvage)",
+        "label": "Pocket the Spare Battery",
         "resultText": "You leave the timeline alone, pop the auxiliary cell out of the casing, and move on with a clean conscience.",
         "salvageDelta": 25,
         "hpDelta": 0,
@@ -397,7 +397,7 @@
     "description": "An automated forge press clanks away in an empty maintenance shaft, stubbornly clearing a work order from three years ago. The safety guard is missing and the belt smells like burnt pennies.",
     "choices": [
       {
-        "label": "Slide a Card Under the Die (Upgrade a Random Card)",
+        "label": "Slide a Card Under the Die",
         "resultText": "You time the drop, shove a schematic in, and yank it back before the hammer falls. Clean bevels, zero missing fingers.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -408,7 +408,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Shovel Out the Slag Tray (+95 Salvage, Lose 14 HP)",
+        "label": "Shovel Out the Slag Tray",
         "resultText": "White-hot spatter blisters your paint as you scoop a mountain of prime alloy ingots straight off the belt.",
         "salvageDelta": 95,
         "hpDelta": -14,
@@ -419,7 +419,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Queue a Custom Print (-60 Salvage, Gain Random Cybernetic Gear)",
+        "label": "Queue a Custom Print",
         "resultText": "You dump salvage into the hopper and punch in a priority code. Two loud bangs later, fresh cybernetic gear slides down the chute.",
         "salvageDelta": -60,
         "hpDelta": 0,
@@ -438,7 +438,7 @@
     "description": "A lone Directorate med-pod drifts along the corridor, broadcasting a cheerful hold jingle. Its intake screen asks for your insurance tier before it will open the good bandages.",
     "choices": [
       {
-        "label": "Pay the Out-of-Network Fee (+28 HP, -35 Salvage)",
+        "label": "Pay the Out-of-Network Fee",
         "resultText": "It swallows your salvage with a smug chime, then deploys four surgical arms that leave your hull looking fresh off the drydock.",
         "salvageDelta": -35,
         "hpDelta": 28,
@@ -449,7 +449,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Take the Free Sample Kit (+14 HP)",
+        "label": "Take the Free Sample Kit",
         "resultText": "You decline the deluxe package and pocket the complimentary patch-foam and two expired antiseptic wipes. Better than nothing.",
         "salvageDelta": 0,
         "hpDelta": 14,
@@ -460,7 +460,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Strip Its Battery Pack (+55 Salvage)",
+        "label": "Strip Its Battery Pack",
         "resultText": "Who needs healthcare when the backup capacitors are worth fifty-five salvage? The hold jingle dies mid-note as you pry them loose.",
         "salvageDelta": 55,
         "hpDelta": 0,
@@ -478,7 +478,7 @@
     "description": "Your scanner trips over a half-cloaked smuggler pod wedged between two rocks, spray-painted with 'JUST ROCKS INSIDE, MOVE ALONG.' A red tripwire glints under the hatch.",
     "choices": [
       {
-        "label": "Pop the Hatch and Tank the Blast (Gain Random Cybernetic Gear, +30 Salvage, Lose 8 HP)",
+        "label": "Pop the Hatch and Tank the Blast",
         "resultText": "The paint-can mine singes your eyebrows, but inside sits a pile of salvage and a slick piece of contraband cybernetic gear.",
         "salvageDelta": 30,
         "hpDelta": -8,
@@ -490,7 +490,7 @@
         "grantRandomItem": true
       },
       {
-        "label": "Snip the Wire and Check the Side Pouch (Gain a Random Card, +20 Salvage)",
+        "label": "Snip the Wire and Check the Side Pouch",
         "resultText": "You disarm the outer latch cleanly and swipe a dry-bag holding a fresh schematic and twenty salvage in pocket change.",
         "salvageDelta": 20,
         "hpDelta": 0,
@@ -508,7 +508,7 @@
     "description": "A cracked brass telescope sits bolted to a tilting platform aimed dead-center at the Breach. Someone scratched 'IT BLINKED FIRST' into the eyepiece rim.",
     "choices": [
       {
-        "label": "Take a Long Look Through the Lens (Gain a Random Relic, Lose 10 Max HP)",
+        "label": "Take a Long Look Through the Lens",
         "resultText": "Something on the other side of the glass peels a layer straight off your hull—and leaves a cold, impossible relic sitting on the tripod.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -519,7 +519,7 @@
         "removeRandomCard": false
       },
       {
-        "label": "Rewire the Targeting Console (Upgrade a Random Card, Remove a Random Card)",
+        "label": "Rewire the Targeting Console",
         "resultText": "You gut one bloated card for parts and feed its clean logic straight into another. Lighter deck, sharper teeth.",
         "salvageDelta": 0,
         "hpDelta": 0,
@@ -530,7 +530,7 @@
         "removeRandomCard": true
       },
       {
-        "label": "Rip Out the Star Charts (+60 Salvage)",
+        "label": "Rip Out the Star Charts",
         "resultText": "You don't look through the lens at all. You just yank the navigation hard drive—scouts pay good salvage for fresh Breach maps.",
         "salvageDelta": 60,
         "hpDelta": 0,

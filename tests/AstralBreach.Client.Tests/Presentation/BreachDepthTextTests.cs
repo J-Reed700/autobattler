@@ -41,11 +41,11 @@ public sealed class BreachDepthTextTests
     [Fact]
     public void EachDeeperDepthAddsItsRuleWordedFromItsFigures()
     {
-        Assert.Equal("Enemies gain +12% Max HP.", BreachDepthText.Rules(BreachDepthModifiers.ForDepth(1)));
+        Assert.Equal("Enemies +12% HP.", BreachDepthText.Rules(BreachDepthModifiers.ForDepth(1)));
         Assert.Equal(
-            "Enemies gain +12% Max HP. Enemies gain +12% Attack & Flux. Void Market prices +15%; start with -15 Salvage. "
-            + "Reinforcement waves (Pulse 2+) arrive 1 Pulse sooner. "
-            + "Elites & Bosses gain +15% HP & 15% shorter attack cooldowns; Commander -10 Max HP.",
+            "Enemies +12% HP. Enemies +12% ATK & Flux. Market prices +15%; start -15 Salvage. "
+            + "Waves (Pulse 2+) arrive 1 Pulse sooner. "
+            + "Elites & Bosses +15% HP & 15% faster attacks; Commander -10 Max HP.",
             BreachDepthText.Rules(BreachDepthModifiers.ForDepth(5)));
     }
 
@@ -73,8 +73,8 @@ public sealed class BreachDepthTextTests
     {
         BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(1);
 
-        Assert.Equal("Reinforced Vanguard: Enemies gain +12% Max HP.", BreachDepthText.Tooltip(depth));
-        Assert.Equal("Breach Depth 1: Enemies gain +12% Max HP.", BreachDepthText.SetupRules(depth));
-        Assert.Equal("Active Depth Modifiers: Enemies gain +12% Max HP.", BreachDepthText.ActiveModifiers(depth));
+        Assert.Equal("Reinforced Vanguard: Enemies +12% HP.", BreachDepthText.Tooltip(depth));
+        Assert.Equal("Breach Depth 1: Enemies +12% HP.", BreachDepthText.SetupRules(depth));
+        Assert.Equal("Active Depth Modifiers: Enemies +12% HP.", BreachDepthText.ActiveModifiers(depth));
     }
 }

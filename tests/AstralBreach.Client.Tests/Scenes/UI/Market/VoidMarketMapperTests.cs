@@ -15,7 +15,7 @@ public sealed class VoidMarketMapperTests
     [Fact]
     public void TheHeaderShowsTheSalvageAndTheDiscountBadgeOnlyWhileTheMarketIsDiscounted()
     {
-        var discounted = new MarketDiscountModel("DISCOUNT -25%", "Your relics take 25% off all Void Market and Chassis Purge prices.");
+        var discounted = new MarketDiscountModel("DISCOUNT -25%", "Relics cut Market and Purge prices by 25%.");
 
         Assert.Equal(new VoidMarketHeaderModel(null, Readout), Map(Inventory(80, [], [_samples.Cipher]), EmptyShop).Header);
         Assert.Equal(new VoidMarketHeaderModel(discounted, Readout), Map(Inventory(80, [], []), EmptyShop with { Discount = 0.25 }).Header);
@@ -28,10 +28,10 @@ public sealed class VoidMarketMapperTests
     /// made up.
     /// </summary>
     [Theory]
-    [InlineData(0.25, "DISCOUNT -25%", "Your relics take 25% off all Void Market and Chassis Purge prices.", "merchants_cipher")]
-    [InlineData(0.15, "DISCOUNT -15%", "Your relics take 15% off all Void Market and Chassis Purge prices.", "salvager_manifest")]
-    [InlineData(0.4, "DISCOUNT -40%", "Your relics take 40% off all Void Market and Chassis Purge prices.", "merchants_cipher", "salvager_manifest")]
-    [InlineData(0.5, "DISCOUNT -50%", "Your relics take 50% off all Void Market and Chassis Purge prices.", "merchants_cipher", "salvager_manifest")]
+    [InlineData(0.25, "DISCOUNT -25%", "Relics cut Market and Purge prices by 25%.", "merchants_cipher")]
+    [InlineData(0.15, "DISCOUNT -15%", "Relics cut Market and Purge prices by 15%.", "salvager_manifest")]
+    [InlineData(0.4, "DISCOUNT -40%", "Relics cut Market and Purge prices by 40%.", "merchants_cipher", "salvager_manifest")]
+    [InlineData(0.5, "DISCOUNT -50%", "Relics cut Market and Purge prices by 50%.", "merchants_cipher", "salvager_manifest")]
     public void TheDiscountBadgeShowsTheHeldRelicsDiscountTogether(double discount, string badge, string tooltip, params string[] relicIds)
     {
         RunInventorySnapshot inventory = Inventory(80, [], [.. relicIds.Select(id => _samples.Catalog.GetRelic(new RelicDefId(id)))]);
