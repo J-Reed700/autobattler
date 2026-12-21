@@ -8,13 +8,13 @@ public sealed class ChassisPurgeTextTests
     [Fact]
     public void TheStatusNamesTheMinimumTheDeckIsAt()
     {
-        Assert.Equal("Deck is at minimum size (10 cards). Cannot purge further.", ChassisPurgeText.AtMinimumStatus(10));
+        Assert.Equal("Deck at minimum (10 cards). Can't purge more.", ChassisPurgeText.AtMinimumStatus(10));
     }
 
     [Fact]
     public void TheOfferedStatusWeighsTheDeckAgainstItsMinimum()
     {
-        Assert.Equal("Permanently purge 1 card from your deck.\nDeck: 14 cards (Min 10).", ChassisPurgeText.OfferedStatus(14, 10));
+        Assert.Equal("Remove 1 card permanently.\nDeck: 14 (Min 10).", ChassisPurgeText.OfferedStatus(14, 10));
     }
 
     [Fact]

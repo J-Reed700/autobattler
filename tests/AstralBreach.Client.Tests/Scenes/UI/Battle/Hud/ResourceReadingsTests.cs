@@ -30,7 +30,7 @@ public sealed class ResourceReadingsTests
             new PillReading(
                 "✹ 2 EMBERS",
                 BattleTone.ForgeMoltenGold,
-                "Persistent Embers: 2\nCarries across Clash Pulses without decaying to pay Ember (✹) costs on Forge cards.\n\nClick to open Codex"),
+                "Embers: 2\nPersists between Clash Pulses to pay Forge Ember (✹) costs.\n\nClick to open Codex"),
             ResourceReadings.For(battle).Stars);
     }
 
@@ -76,7 +76,7 @@ public sealed class ResourceReadingsTests
             new PillReading(
                 "☀ SOLAR · CONDUIT +2",
                 BattleTone.SolarAmber,
-                "Polarity: SOLAR · Conduit +2\nRadiant offensive alignment empowering Plasma Burn and Solar abilities.\n\nClick to open Codex"),
+                "SOLAR · Conduit +2\nBoosts Plasma Burn and Solar effects.\n\nClick to open Codex"),
             ResourceReadings.For(WithConduit(2, BattlePolarity.Solar)).Polarity);
     }
 
@@ -87,7 +87,7 @@ public sealed class ResourceReadingsTests
             new PillReading(
                 "☾ UMBRAL · CONDUIT +2",
                 BattleTone.UmbralViolet,
-                "Polarity: UMBRAL · Conduit +2\nTwilight defensive alignment empowering Shields and Umbral abilities.\n\nClick to open Codex"),
+                "UMBRAL · Conduit +2\nBoosts Shields and Umbral effects.\n\nClick to open Codex"),
             ResourceReadings.For(WithConduit(2, BattlePolarity.Umbral)).Polarity);
     }
 

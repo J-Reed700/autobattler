@@ -100,7 +100,7 @@ internal static class ArmoryDossier
 
         var subtitleLbl = new Label
         {
-            Text = "Select ONE logistics operation: Draft Cybernetic Gear, Requisition a High-Tier Schematic, or Replicate a Card in your Deck.",
+            Text = "Choose one: draft Gear, draft a Card, or copy a Deck card.",
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         AstralUiKit.StyleBodyLabel(subtitleLbl, 13, AstralPalette.TextSecondary);
@@ -113,15 +113,15 @@ internal static class ArmoryDossier
         tabRow.AddThemeConstantOverride("separation", 6);
         rootCol.AddChild(tabRow);
 
-        Button gearTabBtn = TabButton.Create("DRAFT GEAR", "Draft 1 Cybernetic Gear module into your Armory Stash", 40f);
+        Button gearTabBtn = TabButton.Create("DRAFT GEAR", "Draft 1 Gear item to your Stash", 40f);
         tabs.AddButton(ArmoryTab.DraftGear, gearTabBtn);
         tabRow.AddChild(gearTabBtn);
 
-        Button cardTabBtn = TabButton.Create("REQUISITION CARD", "Draft 1 high-tier tactical schematic into your Deck", 40f);
+        Button cardTabBtn = TabButton.Create("REQUISITION CARD", "Draft 1 rare card into your Deck", 40f);
         tabs.AddButton(ArmoryTab.RequisitionCard, cardTabBtn);
         tabRow.AddChild(cardTabBtn);
 
-        Button replicateTabBtn = TabButton.Create("REPLICATE CARD", "Duplicate an existing schematic from your Deck", 40f);
+        Button replicateTabBtn = TabButton.Create("REPLICATE CARD", "Copy a card in your Deck", 40f);
         tabs.AddButton(ArmoryTab.ReplicateCard, replicateTabBtn);
         tabRow.AddChild(replicateTabBtn);
     }

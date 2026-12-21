@@ -7,11 +7,11 @@ namespace AstralBreach.Client.Tests.Scenes.UI.MapNavigation;
 public sealed class RoomOutcomeTextTests
 {
     [Theory]
-    [InlineData(RoomOutcomeKind.VaultGear, "Recovered Cybernetic Gear from the Reliquary Vault.")]
-    [InlineData(RoomOutcomeKind.VaultRelic, "Secured an ancient Relic from the Reliquary Vault.")]
-    [InlineData(RoomOutcomeKind.ArmoryGear, "Requisitioned Cybernetic Gear module from Armory Relay.")]
-    [InlineData(RoomOutcomeKind.ArmoryDraft, "Drafted high-tier tactical schematic at Armory Relay.")]
-    [InlineData(RoomOutcomeKind.ArmoryReplicate, "Replicated a combat schematic at the Armory Relay.")]
+    [InlineData(RoomOutcomeKind.VaultGear, "Claimed gear from the Vault.")]
+    [InlineData(RoomOutcomeKind.VaultRelic, "Claimed a Relic from the Vault.")]
+    [InlineData(RoomOutcomeKind.ArmoryGear, "Claimed gear at the Armory.")]
+    [InlineData(RoomOutcomeKind.ArmoryDraft, "Drafted a card at the Armory.")]
+    [InlineData(RoomOutcomeKind.ArmoryReplicate, "Duplicated a card at the Armory.")]
     public void EachOutcomeWithNoAmountIsToldInItsOwnWords(RoomOutcomeKind kind, string words)
     {
         Assert.Equal(words, RoomOutcomeText.Of(new RoomOutcomeSnapshot(kind, Salvage: 0, ResultText: "")));
@@ -22,7 +22,7 @@ public sealed class RoomOutcomeTextTests
     {
         var outcome = new RoomOutcomeSnapshot(RoomOutcomeKind.VaultSalvageCache, Salvage: 17, ResultText: "");
 
-        Assert.Equal("Extracted +17 Salvage & calibrated a random deck schematic.", RoomOutcomeText.Of(outcome));
+        Assert.Equal("+17 Salvage & upgraded a random card.", RoomOutcomeText.Of(outcome));
     }
 
     [Fact]

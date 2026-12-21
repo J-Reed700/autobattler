@@ -16,7 +16,7 @@ public static class ChassisPurgeText
     public const string UnavailableToggle = "UNAVAILABLE";
 
     /// <summary>The tray's status once this market's purge is used.</summary>
-    public const string UsedStatus = "Chassis purge already performed at this Void Market.";
+    public const string UsedStatus = "Already purged a card at this shop.";
 
     /// <summary>The tray's toggle once this market's purge is used.</summary>
     public const string UsedToggle = "PURGE USED";
@@ -26,13 +26,13 @@ public static class ChassisPurgeText
 
     /// <summary>The tray's status while the deck is at its minimum size.</summary>
     public static string AtMinimumStatus(int minimumDeckSize) =>
-        string.Create(CultureInfo.InvariantCulture, $"Deck is at minimum size ({minimumDeckSize} cards). Cannot purge further.");
+        string.Create(CultureInfo.InvariantCulture, $"Deck at minimum ({minimumDeckSize} cards). Can't purge more.");
 
     /// <summary>The tray's status while the purge is on offer: what it does, and the deck's size against its minimum.</summary>
     public static string OfferedStatus(int deckSize, int minimumDeckSize) =>
         string.Create(
             CultureInfo.InvariantCulture,
-            $"Permanently purge 1 card from your deck.\nDeck: {deckSize} cards (Min {minimumDeckSize}).");
+            $"Remove 1 card permanently.\nDeck: {deckSize} (Min {minimumDeckSize}).");
 
     /// <summary>The tray's toggle while the purge is on offer: its price, or the Salvage it needs when out of reach.</summary>
     public static string OfferedToggle(int price, bool affordable) =>

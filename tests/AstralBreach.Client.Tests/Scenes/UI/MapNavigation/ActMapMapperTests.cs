@@ -92,7 +92,7 @@ public sealed class ActMapMapperTests
         state.DismissToast();
         state.Show(_samples.Reporting(new RoomOutcomeSnapshot(RoomOutcomeKind.VaultGear, Salvage: 0, ResultText: "")));
 
-        Assert.Equal("Recovered Cybernetic Gear from the Reliquary Vault.", ActMapMapper.Map(state).Toast);
+        Assert.Equal("Claimed gear from the Vault.", ActMapMapper.Map(state).Toast);
     }
 
     [Fact]
@@ -103,7 +103,7 @@ public sealed class ActMapMapperTests
         state.DismissToast();
         state.Show(_samples.Reporting(new RoomOutcomeSnapshot(RoomOutcomeKind.VaultSalvageCache, Salvage: 12, ResultText: "")));
 
-        Assert.Equal("Extracted +12 Salvage & calibrated a random deck schematic.", ActMapMapper.Map(state).Toast);
+        Assert.Equal("+12 Salvage & upgraded a random card.", ActMapMapper.Map(state).Toast);
     }
 
     [Theory]

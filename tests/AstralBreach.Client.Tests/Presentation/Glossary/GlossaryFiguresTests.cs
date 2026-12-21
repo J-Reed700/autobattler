@@ -29,28 +29,28 @@ public sealed class GlossaryFiguresTests
     [Fact]
     public void PlasmaBurnStatesItsDamageIntervalAndDecay() =>
         Assert.Contains(
-            string.Create(CultureInfo.InvariantCulture, $"Deals {PlasmaBurnHandler.DamagePerStack} Flux damage per stack every {(double)PlasmaBurnHandler.TickInterval / BattleTempo.TicksPerSecond:0.0}s, then decays by {PlasmaBurnHandler.StacksShedPerTick} stack"),
+            string.Create(CultureInfo.InvariantCulture, $"Deals {PlasmaBurnHandler.DamagePerStack} Flux per stack every {(double)PlasmaBurnHandler.TickInterval / BattleTempo.TicksPerSecond:0.0}s, then loses {PlasmaBurnHandler.StacksShedPerTick} stack"),
             BodyOf("plasma_burn"),
             StringComparison.Ordinal);
 
     [Fact]
     public void RiftBleedStatesWhatItDealsAndSheds() =>
         Assert.Contains(
-            $"Deals {RiftBleedHandler.DamagePerStack} True Damage per stack whenever the afflicted unit moves or attacks, then sheds {RiftBleedHandler.StacksShedPerTrigger} stack",
+            $"Deals {RiftBleedHandler.DamagePerStack} True Damage per stack when the unit moves or attacks, then loses {RiftBleedHandler.StacksShedPerTrigger} stack",
             BodyOf("rift_bleed"),
             StringComparison.Ordinal);
 
     [Fact]
     public void OverloadStatesItsAmplificationAndItsArc() =>
         Assert.Contains(
-            $"taken by {Over(Unit.OverloadDamageMultiplier)}%. The next ability hit consumes all stacks to arc {OverloadHandler.ArcDamagePerStack} Flux damage per stack to up to {OverloadHandler.MaxArcTargets} adjacent units on the target's side",
+            $"taken by {Over(Unit.OverloadDamageMultiplier)}%. Next ability hit consumes all stacks to arc {OverloadHandler.ArcDamagePerStack} Flux/stack to up to {OverloadHandler.MaxArcTargets} adjacent allies",
             BodyOf("overload"),
             StringComparison.Ordinal);
 
     [Fact]
     public void BlightStatesItsHealingCutAndItsDetonation() =>
         Assert.Contains(
-            $"gains by {Under(Unit.BlightHealingMultiplier)}%. On death, detonates for {BlightHandler.DetonationDamagePerStack} Flux damage per stack",
+            $"gains by {Under(Unit.BlightHealingMultiplier)}%. On death, deals {BlightHandler.DetonationDamagePerStack} Flux/stack",
             BodyOf("blight"),
             StringComparison.Ordinal);
 
@@ -68,8 +68,8 @@ public sealed class GlossaryFiguresTests
         string veteranStars = PromotionStageText.Stars(PromotionTiers.Veteran);
         string apexStars = PromotionStageText.Stars(PromotionTiers.Apex);
 
-        Assert.Contains("transfers its upgrades, Enchantment, and equipped gear", body, StringComparison.Ordinal);
-        Assert.Contains($"{veteranStars} Veteran or {apexStars} Apex", body, StringComparison.Ordinal);
+        Assert.Contains("transfer upgrades, Enchantment, and gear", body, StringComparison.Ordinal);
+        Assert.Contains($"{veteranStars} Veteran and {apexStars} Apex", body, StringComparison.Ordinal);
         Assert.Contains($"up to {apexStars} Apex", body, StringComparison.Ordinal);
     }
 
@@ -80,15 +80,15 @@ public sealed class GlossaryFiguresTests
         Assert.Contains($"{ThreatTuning.BulwarkTauntRadius}-HEX AURA", MetaOf("taunt"), StringComparison.Ordinal);
         Assert.Contains($"within {ThreatTuning.BulwarkTauntRadius} hexes", BodyOf("bulwark"), StringComparison.Ordinal);
         Assert.Contains($"within {ThreatTuning.BulwarkGuardRadius}", BodyOf("bulwark"), StringComparison.Ordinal);
-        Assert.Contains($"{ThreatTuning.BulwarkThreatMultiplier:0.##}× combat threat", BodyOf("bulwark"), StringComparison.Ordinal);
+        Assert.Contains($"{ThreatTuning.BulwarkThreatMultiplier:0.##}× threat", BodyOf("bulwark"), StringComparison.Ordinal);
     }
 
     [Fact]
     public void ThreatEntryStatesItsBulwarkAndHysteresisMultipliers()
     {
         string body = BodyOf("threat");
-        Assert.Contains($"{ThreatTuning.BulwarkThreatMultiplier:0.##}× threat", body, StringComparison.Ordinal);
-        Assert.Contains($"+{Over(ThreatTuning.MeleePullMultiplier)}% more threat in melee", body, StringComparison.Ordinal);
+        Assert.Contains($"Bulwarks build {ThreatTuning.BulwarkThreatMultiplier:0.##}×", body, StringComparison.Ordinal);
+        Assert.Contains($"+{Over(ThreatTuning.MeleePullMultiplier)}% threat in melee", body, StringComparison.Ordinal);
         Assert.Contains($"+{Over(ThreatTuning.RangedPullMultiplier)}% at range", body, StringComparison.Ordinal);
     }
 
@@ -104,7 +104,7 @@ public sealed class GlossaryFiguresTests
         BlightBonuses blight = TraitBonusTable.For(Faction.Player).Blight;
 
         Assert.Contains(
-            $"burn for {blight.DamagePerStack.Tier1} Flux/stack every {BlightBonuses.BurnIntervalSeconds}.0s, ({TraitSynergyService.Tier2Threshold}) Burns for {blight.DamagePerStack.Tier2} Flux/stack every {BlightBonuses.BurnIntervalSeconds}.0s",
+            $"burns for {blight.DamagePerStack.Tier1} Flux/stack every {BlightBonuses.BurnIntervalSeconds}.0s. ({TraitSynergyService.Tier2Threshold}) {blight.DamagePerStack.Tier2} Flux/stack every {BlightBonuses.BurnIntervalSeconds}.0s",
             BodyOf("trait_blight"),
             StringComparison.Ordinal);
     }
@@ -124,7 +124,7 @@ public sealed class GlossaryFiguresTests
         AegisBonuses aegis = TraitBonusTable.For(Faction.Player).Aegis;
 
         Assert.Contains($"+{Over(aegis.Shielding.Tier1)}% Shielding", BodyOf("trait_aegis"), StringComparison.Ordinal);
-        Assert.Contains($"+{aegis.PulseTeamShield.Tier2} Team Shield at the start of every Clash Pulse", BodyOf("trait_aegis"), StringComparison.Ordinal);
+        Assert.Contains($"+{aegis.PulseTeamShield.Tier2} Team Shield each Clash Pulse", BodyOf("trait_aegis"), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -132,8 +132,8 @@ public sealed class GlossaryFiguresTests
     {
         ReaperBonuses reaper = TraitBonusTable.For(Faction.Player).Reaper;
 
-        Assert.Contains($"+{(int)Math.Round(reaper.CritChance.Tier1 * 100.0)}% Crit Chance", BodyOf("trait_reaper"), StringComparison.Ordinal);
-        Assert.Contains($"+{Over(1.0 + reaper.CritMultiplier.Tier2)}% Crit Damage", BodyOf("trait_reaper"), StringComparison.Ordinal);
+        Assert.Contains($"+{(int)Math.Round(reaper.CritChance.Tier1 * 100.0)}% Crit", BodyOf("trait_reaper"), StringComparison.Ordinal);
+        Assert.Contains($"+{Over(1.0 + reaper.CritMultiplier.Tier2)}% Crit DMG", BodyOf("trait_reaper"), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -141,7 +141,7 @@ public sealed class GlossaryFiguresTests
     {
         ForgeBonuses forge = TraitBonusTable.For(Faction.Player).Forge;
 
-        Assert.Contains($"+{forge.ArmamentShield.Tier2} Forge Shield", BodyOf("trait_forge"), StringComparison.Ordinal);
+        Assert.Contains($"+{forge.ArmamentShield.Tier2} Shield", BodyOf("trait_forge"), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -150,7 +150,7 @@ public sealed class GlossaryFiguresTests
         string body = BodyOf("breach_depth");
 
         Assert.Contains($"({BreachDepthModifiers.MinBreachDepth}–{BreachDepthModifiers.MaxBreachDepth}) across Acts {RunActs.First}–{RunActs.Total}", body, StringComparison.Ordinal);
-        Assert.Contains($"by {BreachDepthModifiers.ForDepth(BreachDepthModifiers.MaxBreachDepth).Enemies.WavePulseReduction} Clash Pulse", body, StringComparison.Ordinal);
+        Assert.Contains($"waves {BreachDepthModifiers.ForDepth(BreachDepthModifiers.MaxBreachDepth).Enemies.WavePulseReduction} Pulse sooner", body, StringComparison.Ordinal);
         Assert.Contains($"DEPTH {BreachDepthModifiers.MinBreachDepth}–{BreachDepthModifiers.MaxBreachDepth}", MetaOf("breach_depth"), StringComparison.Ordinal);
     }
 
@@ -159,7 +159,7 @@ public sealed class GlossaryFiguresTests
     {
         double price = BreachDepthModifiers.ForDepth(BreachDepthModifiers.MaxBreachDepth).ShopPriceMultiplier;
 
-        Assert.Contains($"raises market prices by {(int)Math.Round((price - 1.0) * 100.0)}%", BodyOf("void_market"), StringComparison.Ordinal);
+        Assert.Contains($"raises prices by {(int)Math.Round((price - 1.0) * 100.0)}%", BodyOf("void_market"), StringComparison.Ordinal);
     }
 
     [Theory]
@@ -181,7 +181,7 @@ public sealed class GlossaryFiguresTests
         string body = BodyOf("boss");
 
         Assert.Contains($"Acts {RunActs.First}–{RunActs.Total}", body, StringComparison.Ordinal);
-        Assert.Contains("Execute thresholds are halved against Bosses", body, StringComparison.Ordinal);
+        Assert.Contains("Execute is halved vs Bosses", body, StringComparison.Ordinal);
         Assert.Equal(ExecuteRule.BossThresholdShare, RuleFigures.Current.Combat.ExecuteBossThresholdShare);
         Assert.Contains("(halved vs Bosses)", BodyOf("execute"), StringComparison.Ordinal);
     }
@@ -192,7 +192,7 @@ public sealed class GlossaryFiguresTests
         string body = BodyOf("stasis");
 
         Assert.Contains($"by {Math.Round(StatusContainer.StasisSlowPerStack * 100)}% per stack", body, StringComparison.Ordinal);
-        Assert.Contains($"up to {Math.Round(StatusContainer.StasisDeepestSlow * 100)}%", body, StringComparison.Ordinal);
+        Assert.Contains($"max {Math.Round(StatusContainer.StasisDeepestSlow * 100)}%", body, StringComparison.Ordinal);
         Assert.Contains($"At {StatusContainer.StasisFreezeThreshold} stacks", body, StringComparison.Ordinal);
         Assert.Contains(
             string.Create(CultureInfo.InvariantCulture, $"for {(double)StatusContainer.StasisFreezeDurationTicks / BattleTempo.TicksPerSecond:0.0}s"),
@@ -202,7 +202,7 @@ public sealed class GlossaryFiguresTests
 
     [Fact]
     public void TheSkirmisherStatesItsDashFromTheMovementPolicy() =>
-        Assert.Contains($"dashes {SkirmisherMovementPolicy.DashHexes} hex away", BodyOf("skirmisher"), StringComparison.Ordinal);
+        Assert.Contains($"Dashes {SkirmisherMovementPolicy.DashHexes} hex away", BodyOf("skirmisher"), StringComparison.Ordinal);
 
     [Fact]
     public void TemperStatesItsPromotionCadenceFromForgeConstructTuning() =>

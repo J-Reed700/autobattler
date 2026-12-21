@@ -1721,7 +1721,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "No completed expeditions recorded yet. Finish a campaign to populate the Breach Leaderboard."
+  text = "No runs yet. Finish a run to appear here."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~ PanelContainer visible
@@ -1743,8 +1743,8 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   horizontal_scroll_mode = 0
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (428.0000, 57.0000)
-  minimum_size = (29.0000, 57.0000)
+  size = (428.0000, 39.0000)
+  minimum_size = (29.0000, 39.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 14
@@ -1753,20 +1753,20 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_constants/margin_bottom = 12
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
-  size = (400.0000, 33.0000)
-  minimum_size = (1.0000, 33.0000)
+  size = (400.0000, 15.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (400.0000, 33.0000)
-  minimum_size = (1.0000, 33.0000)
+  size = (400.0000, 15.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
-  text = "Select an expedition to inspect its itemized score ledger, earned tactical feats, recovered relics, and final deck."
+  text = "Select a run to inspect its score, feats, Relics, and deck."
   horizontal_alignment = 1
   autowrap_mode = 3
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ VBoxContainer hidden
@@ -1905,7 +1905,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 5
--- checkpoint 2 at frame 3: #c8f18ba54fcced35 over 128 blocks
+-- checkpoint 2 at frame 3: #c397ced06e6ef4b2 over 128 blocks
 == checkpoint 3 at frame 4: empty commanders tab
 resource StyleBoxFlat#0dc279ab8768df9c
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -2221,7 +2221,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   horizontal_scroll_mode = 0
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (428.0000, 57.0000)
+  size = (428.0000, 39.0000)
   minimum_size = (28.0000, 24.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2231,7 +2231,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_constants/margin_bottom = 12
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
-  size = (400.0000, 33.0000)
+  size = (400.0000, 15.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3850,7 +3850,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~
--- checkpoint 4 at frame 5: #44fa8966efc04838 over 254 blocks
+-- checkpoint 4 at frame 5: #9dc22fac6e116973 over 254 blocks
 == checkpoint 5 at frame 6: empty records and matrix tab
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
@@ -5816,7 +5816,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[4]~
--- checkpoint 6 at frame 7: #9646381358cdb750 over 265 blocks
+-- checkpoint 6 at frame 7: #fa6ab4dd52b5f0f9 over 265 blocks
 == checkpoint 7 at frame 8: empty history and scoring guide tab
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
@@ -7106,7 +7106,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~
--- checkpoint 8 at frame 9: #d20f438a147bbcb6 over 189 blocks
+-- checkpoint 8 at frame 9: #8591e964fef0f3ae over 189 blocks
 event CloseRequested()
 == checkpoint 9 at frame 10: closed via CLOSE button
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverlay) hidden
@@ -10232,7 +10232,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[132] #02c741f83015fb55
+  tooltip_text = text[125] #a496b4c4ac30c641
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -10320,7 +10320,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[103] #a5bd24b75c946297
+  tooltip_text = text[81] #d0768b9030fa66fc
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[2]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -10949,7 +10949,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[2]~
--- checkpoint 11 at frame 12: #91ec2e6ab2d30be1 over 382 blocks
+-- checkpoint 11 at frame 12: #7fc9d1090c9dba4a over 382 blocks
 == checkpoint 12 at frame 13: inspected #1 vaelis run dossier
 resource StyleBoxFlat#e6b457f673d95fa5
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -12908,7 +12908,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (97.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[159] #646cd2c805b0edcd
+  tooltip_text = text[137] #e4ee04be6416390d
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -12950,7 +12950,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[103] #a5bd24b75c946297
+  tooltip_text = text[81] #d0768b9030fa66fc
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[3]~ PanelContainer visible
   position = (345.0000, 0.0000)
@@ -12966,7 +12966,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (115.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[119] #3bee8a60cdee88e1
+  tooltip_text = text[86] #6474936a1d8f6c27
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[4]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -13347,7 +13347,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "LOAD SEED 5005 ON TITLE"
--- checkpoint 13 at frame 14: #e03f78c1402415cc over 417 blocks
+-- checkpoint 13 at frame 14: #c908a36abed67d07 over 417 blocks
 == checkpoint 14 at frame 15: filtered by commander Selene
 resource StyleBoxFlat#cef48edbf4721ca9
   content_margin_left = 14.0000
@@ -15132,7 +15132,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[132] #02c741f83015fb55
+  tooltip_text = text[125] #a496b4c4ac30c641
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -15174,7 +15174,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[103] #a5bd24b75c946297
+  tooltip_text = text[81] #d0768b9030fa66fc
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[3]~ PanelContainer visible
   position = (357.0000, 0.0000)
@@ -15544,7 +15544,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[11]~/[0]~/[0]~/[9]~/[2]~
--- checkpoint 15 at frame 16: #39ce0fa561089607 over 317 blocks
+-- checkpoint 15 at frame 16: #4780db357d34a9f6 over 317 blocks
 == checkpoint 16 at frame 17: restored all commanders
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -16456,7 +16456,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "INSPECT"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 17 at frame 18: #628a66b2850ec928 over 382 blocks
+-- checkpoint 17 at frame 18: #f917f1e59ce35e59 over 382 blocks
 == checkpoint 18 at frame 19: filtered to Real-Time Blitz
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -18623,7 +18623,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (97.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[159] #646cd2c805b0edcd
+  tooltip_text = text[137] #e4ee04be6416390d
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -18665,7 +18665,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[103] #a5bd24b75c946297
+  tooltip_text = text[81] #d0768b9030fa66fc
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[3]~ PanelContainer visible
   position = (345.0000, 0.0000)
@@ -18681,7 +18681,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (115.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[119] #3bee8a60cdee88e1
+  tooltip_text = text[86] #6474936a1d8f6c27
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[4]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -19106,7 +19106,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[7]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[8]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[9]~
--- checkpoint 19 at frame 20: #d40887ced721516c over 374 blocks
+-- checkpoint 19 at frame 20: #e2495a4849a30c05 over 374 blocks
 == checkpoint 20 at frame 21: filtered to Victories
 resource StyleBoxFlat#92bbb2bedb1004e0
   content_margin_left = 14.0000
@@ -19180,7 +19180,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#6d9b349f1af0aba6
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "VICTORIES"
--- checkpoint 21 at frame 22: #8a4ba5fb9bfdf4f6 over 374 blocks
+-- checkpoint 21 at frame 22: #55800a2f07cf5524 over 374 blocks
 == checkpoint 22 at frame 23: filtered to Breach Depth 5
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[8]~ Button visible
   position = (534.0000, 0.0000)
@@ -19261,7 +19261,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[7]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[8]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[9]~
--- checkpoint 23 at frame 24: #5d2ae94b5e98780a over 352 blocks
+-- checkpoint 23 at frame 24: #c7f7fc0e997e469c over 352 blocks
 == checkpoint 24 at frame 25: filters reset to default
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
@@ -20073,7 +20073,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "INSPECT"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 25 at frame 26: #5585438fda63bff7 over 417 blocks
+-- checkpoint 25 at frame 26: #b09a47e18ede7940 over 417 blocks
 == checkpoint 26 at frame 27: sorted by remaining hull percentage
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -20113,7 +20113,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#bebdb932ced7f824
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "HULL %"
--- checkpoint 27 at frame 28: #d0a68fa10eb10065 over 417 blocks
+-- checkpoint 27 at frame 28: #03a1342a2699dda4 over 417 blocks
 == checkpoint 28 at frame 29: sorted by completion time
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[4]~ Button visible
   position = (293.0000, 0.0000)
@@ -20153,7 +20153,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#bebdb932ced7f824
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "RECENT"
--- checkpoint 29 at frame 30: #0dec3f65d6e34c36 over 417 blocks
+-- checkpoint 29 at frame 30: #7947d56c8ffccb43 over 417 blocks
 == checkpoint 30 at frame 31: restored score sort
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -20193,7 +20193,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "RECENT"
--- checkpoint 31 at frame 32: #64237874779f6933 over 417 blocks
+-- checkpoint 31 at frame 32: #cecad37785c859a1 over 417 blocks
 == checkpoint 32 at frame 33: commanders standings tab
 resource StyleBoxFlat#eef8edae1a4c2b33
   bg_color = rgba(0.1055, 0.0981, 0.0890, 0.8820)
@@ -24927,7 +24927,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (115.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[169] #9b62ad851c9fdfa8
+  tooltip_text = text[146] #99fcc59f7cf92b12
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -25670,7 +25670,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[3]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[1]~/[0]~/[5]~/[0]~/[0]~/[4]~
--- checkpoint 37 at frame 38: #0eb723005399b5c7 over 296 blocks
+-- checkpoint 37 at frame 38: #e16d2fa8abf62b24 over 296 blocks
 == checkpoint 38 at frame 39: cleared commander filter
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (82.0000, 0.0000)
@@ -26611,7 +26611,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "VIEWING"
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[2]~/[7]~
--- checkpoint 39 at frame 40: #b2c343c41656ccc9 over 361 blocks
+-- checkpoint 39 at frame 40: #ed74b38cee235a63 over 361 blocks
 == checkpoint 40 at frame 41: records, conquest matrix, grade distribution, mode split
 resource StyleBoxFlat#3420488bc83ed6b2
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -32463,7 +32463,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (97.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[159] #646cd2c805b0edcd
+  tooltip_text = text[137] #e4ee04be6416390d
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -32551,7 +32551,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[103] #a5bd24b75c946297
+  tooltip_text = text[81] #d0768b9030fa66fc
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[2]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -32639,7 +32639,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (115.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[119] #3bee8a60cdee88e1
+  tooltip_text = text[86] #6474936a1d8f6c27
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[4]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -33368,7 +33368,7 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[4]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~
--- checkpoint 43 at frame 44: #ba518853956fb17b over 417 blocks
+-- checkpoint 43 at frame 44: #4363ab395c75fc05 over 417 blocks
 == checkpoint 44 at frame 45: chronological recent history and scoring rubric
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -38771,7 +38771,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (97.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[115] #65f29366e7f8964d
+  tooltip_text = text[92] #6abb67dcbb794d35
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -38859,7 +38859,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[103] #a5bd24b75c946297
+  tooltip_text = text[81] #d0768b9030fa66fc
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[2]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -39488,29 +39488,29 @@ gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[0]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[1]~
 gone /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[3]~/[1]~/[1]~/[0]~/[2]~/[0]~/[0]~/[6]~/[2]~
--- checkpoint 47 at frame 48: #2feef95e27422fa9 over 380 blocks
+-- checkpoint 47 at frame 48: #9fe83ca031059fca over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 48 at frame 49: #2ba832630e033cae over 380 blocks
+-- checkpoint 48 at frame 49: #a8446c9f577d2f0b over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 49 at frame 50: #b92e21e5b71398ff over 380 blocks
+-- checkpoint 49 at frame 50: #3ba4fee52f2d4c38 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 50 at frame 51: #3ea191e3fc08f495 over 380 blocks
+-- checkpoint 50 at frame 51: #0a4e88f6d0e18479 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 51 at frame 52: #fbfd4b2ff679f4ce over 380 blocks
+-- checkpoint 51 at frame 52: #612ed472f845eab5 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 52 at frame 53: #d042622b95ca5b26 over 380 blocks
+-- checkpoint 52 at frame 53: #3bbe020d999106ce over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 53 at frame 54: #6af60049ed2099c2 over 380 blocks
+-- checkpoint 53 at frame 54: #ee77698468e137a2 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 54 at frame 55: #67d9100c32aebfe3 over 380 blocks
+-- checkpoint 54 at frame 55: #5cbc0fae7e32aea1 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 55 at frame 56: #c2bb2493d282251c over 380 blocks
+-- checkpoint 55 at frame 56: #4a487efd16ed5e80 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 56 at frame 57: #5d2b4f25e810d698 over 380 blocks
+-- checkpoint 56 at frame 57: #26018ef2d01c022e over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 57 at frame 58: #3820501d005037d3 over 380 blocks
+-- checkpoint 57 at frame 58: #1cecbc4e178cffc8 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
--- checkpoint 58 at frame 59: #339eefc16ae93e2b over 380 blocks
+-- checkpoint 58 at frame 59: #515b7654d04e1bc6 over 380 blocks
 event unhandled input: WheelDown release at (1062.0000, 596.5000)
 == checkpoint 59 at frame 60: scrolled into view for: loaded selected run seed onto title screen
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~ ScrollContainer visible
@@ -39532,7 +39532,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_constants/margin_top = 12
   theme_override_constants/margin_right = 14
   theme_override_constants/margin_bottom = 12
--- checkpoint 60 at frame 61: #12b8ec3b216c9645 over 380 blocks
+-- checkpoint 60 at frame 61: #de43fdee3fac7761 over 380 blocks
 event ReplaySeedRequested(kaelen, RealtimeBlitz, 2002, 2)
 == checkpoint 61 at frame 62: loaded selected run seed onto title screen
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverlay) hidden
@@ -41727,7 +41727,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (97.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[159] #646cd2c805b0edcd
+  tooltip_text = text[137] #e4ee04be6416390d
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (7.0000, 3.0000)
@@ -41788,7 +41788,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   minimum_size = (115.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[119] #3bee8a60cdee88e1
+  tooltip_text = text[86] #6474936a1d8f6c27
   theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~/[9]~/[0]~/[0]~/[4]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
@@ -42159,7 +42159,7 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "LOAD SEED 5005 ON TITLE"
 event CloseRequested()
--- checkpoint 63 at frame 64: #2f89907e8ea924fb over 417 blocks
+-- checkpoint 63 at frame 64: #83ebebd750af0929 over 417 blocks
 event unhandled input: "Escape"
 == checkpoint 64 at frame 65: closed leaderboard via Escape
 node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverlay) hidden
@@ -42170,6 +42170,6 @@ node /LeaderboardGolden/[1]Main/[0]LeaderboardOverlay Control (LeaderboardOverla
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 event unhandled input: "Escape"
--- checkpoint 65 at frame 66: #2f89907e8ea924fb over 417 blocks
+-- checkpoint 65 at frame 66: #83ebebd750af0929 over 417 blocks
 event unhandled input: "Escape"
 == checkpoint 66 at frame 67: Escape after closing falls through to unhandled sentinel

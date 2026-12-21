@@ -44,7 +44,7 @@ public sealed class ForgeAscendTests
         ForgeAscendOfferModel cannibalize = Offer(ascension, ForgeAscensionTributeKind.UnitCannibalize);
 
         Assert.False(bullion.RequiresSacrificePick);
-        Assert.Contains("Current Salvage: 80", bullion.LedgerFor(target: null), StringComparison.Ordinal);
+        Assert.Contains("Salvage: 80", bullion.LedgerFor(target: null), StringComparison.Ordinal);
         Assert.Contains(
             $"{80} → {80 - ForgeDecks.BullionSalvage}",
             bullion.LedgerFor(bullion.Choices.Targets[0]),

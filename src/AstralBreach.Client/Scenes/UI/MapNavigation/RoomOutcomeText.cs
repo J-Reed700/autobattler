@@ -12,12 +12,12 @@ internal static class RoomOutcomeText
         ArgumentNullException.ThrowIfNull(outcome);
         return outcome.Kind switch
         {
-            RoomOutcomeKind.VaultGear => "Recovered Cybernetic Gear from the Reliquary Vault.",
-            RoomOutcomeKind.VaultRelic => "Secured an ancient Relic from the Reliquary Vault.",
-            RoomOutcomeKind.VaultSalvageCache => $"Extracted +{outcome.Salvage} Salvage & calibrated a random deck schematic.",
-            RoomOutcomeKind.ArmoryGear => "Requisitioned Cybernetic Gear module from Armory Relay.",
-            RoomOutcomeKind.ArmoryDraft => "Drafted high-tier tactical schematic at Armory Relay.",
-            RoomOutcomeKind.ArmoryReplicate => "Replicated a combat schematic at the Armory Relay.",
+            RoomOutcomeKind.VaultGear => "Claimed gear from the Vault.",
+            RoomOutcomeKind.VaultRelic => "Claimed a Relic from the Vault.",
+            RoomOutcomeKind.VaultSalvageCache => $"+{outcome.Salvage} Salvage & upgraded a random card.",
+            RoomOutcomeKind.ArmoryGear => "Claimed gear at the Armory.",
+            RoomOutcomeKind.ArmoryDraft => "Drafted a card at the Armory.",
+            RoomOutcomeKind.ArmoryReplicate => "Duplicated a card at the Armory.",
             RoomOutcomeKind.ShrineChoice => outcome.ResultText,
             _ => throw new ArgumentOutOfRangeException(nameof(outcome), outcome.Kind, "No words for this room outcome.")
         };

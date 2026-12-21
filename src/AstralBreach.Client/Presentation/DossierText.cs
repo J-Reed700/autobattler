@@ -13,7 +13,7 @@ public static class DossierText
 
     /// <summary>The hint under the title while nothing is hovered.</summary>
     public const string PlaceholderHint =
-        "Hover any unit on the hex battlefield or card in hand to inspect combat telemetry and keywords.";
+        "Hover any unit or card to inspect stats and keywords.";
 
     /// <summary>The heading over the items a unit or card carries.</summary>
     public const string GearHeader = "CYBERNETIC GEAR";

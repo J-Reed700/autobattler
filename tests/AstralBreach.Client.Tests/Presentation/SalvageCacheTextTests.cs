@@ -16,7 +16,7 @@ public sealed class SalvageCacheTextTests
         Assert.Equal("Heavy Salvage Cache + Card Upgrade", SalvageCacheText.MapPreviewName(deck));
         Assert.Equal("+40 ◈ SALVAGE + UPGRADE 1 RANDOM CARD", SalvageCacheText.Headline(40, deck));
         Assert.Equal(
-            "Inject +40 Salvage into your operational reserves and calibrate 1 random unupgraded schematic in your deck (-1 ⚡ or cost stays 0 ⚡ or X+1 ⚡).",
+            "Gain +40 Salvage and upgrade 1 random card (-1 ⚡ or cost stays 0 ⚡ or X+1 ⚡).",
             SalvageCacheText.Description(40, deck));
     }
 
@@ -29,7 +29,7 @@ public sealed class SalvageCacheTextTests
         Assert.Equal("Heavy Salvage Cache", SalvageCacheText.MapPreviewName(deck));
         Assert.Equal("+40 ◈ SALVAGE", SalvageCacheText.Headline(40, deck));
         Assert.Equal(
-            "Inject +40 Salvage into your operational reserves. Every schematic in your deck is already upgraded.",
+            "Gain +40 Salvage. All cards are already upgraded.",
             SalvageCacheText.Description(40, deck));
     }
 }

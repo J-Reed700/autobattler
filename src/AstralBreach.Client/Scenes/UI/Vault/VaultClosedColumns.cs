@@ -8,7 +8,7 @@ internal static class VaultClosedColumns
         "CYBERNETIC GEAR",
         "UNAVAILABLE",
         "UNAVAILABLE",
-        "No Cybernetic Gear module was recovered in this vault chamber.",
+        "No gear in this vault.",
         "UNAVAILABLE");
 
     /// <summary>The relic column of a vault whose every relic the commander already holds.</summary>
@@ -16,6 +16,6 @@ internal static class VaultClosedColumns
         "ANCIENT RELIC",
         "DEPLETED",
         "ALL RELICS OWNED",
-        "All recoverable Astral Relics in this sector are already bound to your Commander.",
+        "You already own every Relic.",
         "ALL RELICS OWNED");
 }

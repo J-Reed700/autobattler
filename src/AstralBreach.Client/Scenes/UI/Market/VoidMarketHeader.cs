@@ -73,7 +73,7 @@ internal sealed class VoidMarketHeader
 
         var subtitleLbl = new Label
         {
-            Text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services.",
+            Text = "Buy cards, gear, Relics, or purge a card.",
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         AstralUiKit.StyleBodyLabel(subtitleLbl, 12, AstralPalette.TextMuted);

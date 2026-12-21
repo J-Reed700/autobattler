@@ -71,13 +71,13 @@ internal static class SectorPreviewMapper
     private static SectorPreview Room(MapNodeType nodeType, RunSnapshot run) => nodeType switch
     {
         MapNodeType.ForgeCamp => new("Astral Foundry", ForgeCampText.MapPreview(run.Commander.ForgeRest, run.Inventory.Deck)),
-        MapNodeType.VoidMarket => new("Void Market Outpost", "Spend Salvage on Cards, Relics, or Card Purging."),
+        MapNodeType.VoidMarket => new("Void Market", "Buy cards, gear, Relics, or purge a card."),
         MapNodeType.TreasureVault => new(
             "Reliquary Vault",
-            $"Guaranteed Mid-Act Spoils — Choose 1: Cybernetic Gear, an Ancient Relic, or a {SalvageCacheText.MapPreviewName(run.Inventory.Deck)}."),
+            $"Choose 1: Gear, a Relic, or {SalvageCacheText.MapPreviewName(run.Inventory.Deck)}."),
         MapNodeType.ArmoryRelay => new(
-            "Armory Relay Outpost",
-            "Tactical Logistics — Draft 1 of 2 Cybernetic Gear, Requisition a High-Tier Schematic, or Replicate a Card from your Deck."),
+            "Armory Relay",
+            "Choose 1: draft Gear, draft a Card, or duplicate a Deck card."),
         _ => throw new ArgumentOutOfRangeException(nameof(nodeType), nodeType, "Not a node type with a room to preview.")
     };
 

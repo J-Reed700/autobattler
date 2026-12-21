@@ -6,7 +6,7 @@
     "name": "Vaelis, The Aegis-Conduit",
     "title": "Hardlight Bastion & Orbital Mechs",
     "factionTag": "aegis",
-    "description": "Commands Aegis Directorate hardlight mechs, reinforced shields, and cascading Flux relays.",
+    "description": "Hardlight mechs, heavy Shields, and cascading Flux relays.",
     "startingRelicId": "vanguard_core",
     "starterDeckCardIds": [
       "card_aegis_bulwark",
@@ -30,7 +30,7 @@
     "name": "Kaelen, The Reef Symbiont",
     "title": "Bioluminescent Swarm & Spore Symbiosis",
     "factionTag": "ossuary",
-    "description": "Commands adaptive Abyssal Verdance bio-swarms, virulent Blight spores, and symbiotic reef leviathans.",
+    "description": "Bio-swarms, virulent Blight spores, and Reforming units.",
     "startingRelicId": "ossuary_sigil",
     "starterDeckCardIds": [
       "card_plague_harvester",
@@ -54,7 +54,7 @@
     "name": "Vexia, The Chrono-Weaver",
     "title": "Temporal Stasis & Precision Execution",
     "factionTag": "chrono",
-    "description": "Commands Chrono-Syndicate temporal operatives and cybernetic Reaper assassins that freeze foes with Stasis and cull weakened targets with Rift Bleed.",
+    "description": "Temporal Stasis freezes and Rift Bleed executions.",
     "startingRelicId": "chronos_pendulum",
     "starterDeckCardIds": [
       "card_temporal_executioner",
@@ -78,7 +78,7 @@
     "name": "Solarius, The Astral Forgemaster",
     "title": "Persistent Embers & Tempered Constructs",
     "factionTag": "forge",
-    "description": "Commands Astral Forge artificers, persistent Ember economies, armaments, and a relentlessly Tempered Sovereign Colossus construct.",
+    "description": "Persistent Embers, Armaments, and a Tempered Colossus.",
     "startingRelicId": "starlight_anvil",
     "starterDeckCardIds": [
       "card_forge_sunblade_duelist",
@@ -102,7 +102,7 @@
     "name": "Selene, The Eclipse Weaver",
     "title": "Solar-Umbral Polarity & Conduit",
     "factionTag": "eclipse",
-    "description": "Commands Eclipse Order channelers who shift between scorching Solar fire and shielding Umbral tides scaled by Conduit.",
+    "description": "Alternating Solar burn and Umbral shields scaled by Conduit.",
     "startingRelicId": "lunar_astrolabe",
     "starterDeckCardIds": [
       "card_eclipse_moon_sentinel",
@@ -126,7 +126,7 @@
     "name": "Varek, The Kinetic Vanguard",
     "title": "Hex-Shift Momentum & Collisions",
     "factionTag": "kinetic",
-    "description": "Commands Kinetic Vanguard breachers who swap formations, dash through enemy lines, and slam foes into devastating collisions.",
+    "description": "Dashes, swaps, and Knockback collisions.",
     "startingRelicId": "vector_thrusters",
     "starterDeckCardIds": [
       "card_kinetic_impact_warden",

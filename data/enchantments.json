@@ -41,7 +41,7 @@
   {
     "id": "ench_volatile",
     "name": "Volatile Core",
-    "description": "+8 Attack and grants Volatile Core (explodes on death for 20 Flux + 2 Plasma Burn).",
+    "description": "+8 Attack — explodes on death for 20 Flux & 2 Plasma Burn.",
     "bonusMaxHp": 0,
     "bonusAttack": 8,
     "bonusFlux": 0,
@@ -54,7 +54,7 @@
   {
     "id": "ench_blight_edge",
     "name": "Blighted Edge",
-    "description": "+4 Attack, +4 Flux, and grants Blighted Edge (applies 2 Blight on attack).",
+    "description": "+4 Attack, +4 Flux, — attacks inflict 2 Blight.",
     "bonusMaxHp": 0,
     "bonusAttack": 4,
     "bonusFlux": 4,
@@ -67,7 +67,7 @@
   {
     "id": "ench_capacitor",
     "name": "Hardlight Capacitor",
-    "description": "+10 Flux and grants Hardlight Link (shields adjacent allies on ability cast).",
+    "description": "+10 Flux — shields adjacent allies on cast.",
     "bonusMaxHp": 0,
     "bonusAttack": 0,
     "bonusFlux": 10,
@@ -80,7 +80,7 @@
   {
     "id": "ench_star_tempered",
     "name": "Ember-Bound",
-    "description": "+20 Max HP, +6 Attack, and generates +1 \u2739 Ember each Clash Pulse.",
+    "description": "+20 Max HP, +6 Attack, and generates +1 ✹ Ember each Clash Pulse.",
     "bonusMaxHp": 20,
     "bonusAttack": 6,
     "grantedAugmentId": "ench_trig_star_tempered"

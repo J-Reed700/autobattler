@@ -56,8 +56,8 @@ internal sealed class LeaderboardRankingsPage
         if (entries.Count == 0)
         {
             AddEmptyMessage(state.Meta.Leaderboard.Count == 0
-                ? "No completed expeditions recorded yet. Finish a campaign to populate the Breach Leaderboard."
-                : "No ranked expeditions match the active filters.");
+                ? "No runs yet. Finish a run to appear here."
+                : "No runs match the active filters.");
         }
         else
         {

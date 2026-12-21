@@ -1020,7 +1020,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 13
-  text = text[123] #9f93d69c963de21c
+  text = "Choose one: draft Gear, draft a Card, or copy a Deck card."
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ HBoxContainer visible
   position = (0.0000, 87.0000)
@@ -1035,7 +1035,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 Cybernetic Gear module into your Armory Stash"
+  tooltip_text = "Draft 1 Gear item to your Stash"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -1054,7 +1054,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 high-tier tactical schematic into your Deck"
+  tooltip_text = "Draft 1 rare card into your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -1073,7 +1073,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Duplicate an existing schematic from your Deck"
+  tooltip_text = "Copy a card in your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -2200,8 +2200,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   horizontal_scroll_mode = 0
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~ GridContainer visible
   position = (0.0000, 0.0000)
-  size = (527.0000, 6154.0000)
-  minimum_size = (527.0000, 6154.0000)
+  size = (527.0000, 6034.0000)
+  minimum_size = (527.0000, 6034.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -3351,16 +3351,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (184.0000, 1106.0000)
-  minimum_size = (184.0000, 1106.0000)
+  size = (184.0000, 1031.0000)
+  minimum_size = (184.0000, 1031.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (182.0000, 1104.0000)
-  minimum_size = (182.0000, 1104.0000)
+  size = (182.0000, 1029.0000)
+  minimum_size = (182.0000, 1029.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3377,8 +3377,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (182.0000, 1102.0000)
-  minimum_size = (182.0000, 1102.0000)
+  size = (182.0000, 1027.0000)
+  minimum_size = (182.0000, 1027.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3388,8 +3388,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (154.0000, 1076.0000)
-  minimum_size = (154.0000, 1076.0000)
+  size = (154.0000, 1001.0000)
+  minimum_size = (154.0000, 1001.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3497,8 +3497,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 615.0000)
-  minimum_size = (1.0000, 615.0000)
+  size = (1.0000, 540.0000)
+  minimum_size = (1.0000, 540.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3513,7 +3513,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allies and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3698,16 +3698,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (135.0000, 1490.0000)
-  minimum_size = (135.0000, 1490.0000)
+  size = (135.0000, 1220.0000)
+  minimum_size = (135.0000, 1220.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (133.0000, 1488.0000)
-  minimum_size = (133.0000, 1488.0000)
+  size = (133.0000, 1218.0000)
+  minimum_size = (133.0000, 1218.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3724,8 +3724,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (133.0000, 1486.0000)
-  minimum_size = (133.0000, 1486.0000)
+  size = (133.0000, 1216.0000)
+  minimum_size = (133.0000, 1216.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3735,8 +3735,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (105.0000, 1460.0000)
-  minimum_size = (105.0000, 1460.0000)
+  size = (105.0000, 1190.0000)
+  minimum_size = (105.0000, 1190.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3815,8 +3815,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1065.0000)
-  minimum_size = (1.0000, 1065.0000)
+  size = (1.0000, 795.0000)
+  minimum_size = (1.0000, 795.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3831,7 +3831,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[132] #259ed19303efee46
+  text = "Attach to an ally — on cast: grant 15 [url=shield][u][color=#dac08c]Shield[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -3857,16 +3857,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (123.0000, 1507.0000)
-  minimum_size = (123.0000, 1507.0000)
+  size = (123.0000, 1387.0000)
+  minimum_size = (123.0000, 1387.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (121.0000, 1505.0000)
-  minimum_size = (121.0000, 1505.0000)
+  size = (121.0000, 1385.0000)
+  minimum_size = (121.0000, 1385.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3883,8 +3883,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (121.0000, 1503.0000)
-  minimum_size = (121.0000, 1503.0000)
+  size = (121.0000, 1383.0000)
+  minimum_size = (121.0000, 1383.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3894,8 +3894,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (93.0000, 1477.0000)
-  minimum_size = (93.0000, 1477.0000)
+  size = (93.0000, 1357.0000)
+  minimum_size = (93.0000, 1357.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3974,8 +3974,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1170.0000)
-  minimum_size = (1.0000, 1170.0000)
+  size = (1.0000, 1050.0000)
+  minimum_size = (1.0000, 1050.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3990,7 +3990,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[236] #eb3c7d5e60367952
+  text = text[227] #39fa3c6ac9600e85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -4174,7 +4174,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
 node /ArmoryRelayGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #aa53179e08d8633b over 345 blocks
+-- checkpoint 2 at frame 3: #d58fab6e1dce97ae over 345 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the dossier
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -4216,7 +4216,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #b106ec58939c4a24 over 345 blocks
+-- checkpoint 4 at frame 5: #a42465476c292b9f over 345 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the armory leaves alone
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4258,7 +4258,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #137f75238922d759 over 345 blocks
+-- checkpoint 6 at frame 7: #4a5da72edcbfc458 over 345 blocks
 == checkpoint 7 at frame 8: the requisition tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -4306,7 +4306,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 Cybernetic Gear module into your Armory Stash"
+  tooltip_text = "Draft 1 Gear item to your Stash"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -4325,7 +4325,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 high-tier tactical schematic into your Deck"
+  tooltip_text = "Draft 1 rare card into your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -4966,7 +4966,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 8 at frame 9: #8823f82522de3025 over 345 blocks
+-- checkpoint 8 at frame 9: #1f19a6c3e0c55988 over 345 blocks
 == checkpoint 9 at frame 10: the replicate tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -5014,7 +5014,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 high-tier tactical schematic into your Deck"
+  tooltip_text = "Draft 1 rare card into your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -5033,7 +5033,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Duplicate an existing schematic from your Deck"
+  tooltip_text = "Copy a card in your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -6321,7 +6321,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allies and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -6506,7 +6506,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (419.0000, 194.0000)
-  minimum_size = (133.0000, 167.0000)
+  minimum_size = (133.0000, 152.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6524,7 +6524,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (419.0000, 192.0000)
-  minimum_size = (133.0000, 165.0000)
+  minimum_size = (133.0000, 150.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6535,7 +6535,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
   size = (391.0000, 166.0000)
-  minimum_size = (105.0000, 139.0000)
+  minimum_size = (105.0000, 124.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6606,7 +6606,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 67.0000)
   size = (391.0000, 57.0000)
-  minimum_size = (1.0000, 30.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6621,7 +6621,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[132] #259ed19303efee46
+  text = "Attach to an ally — on cast: grant 15 [url=shield][u][color=#dac08c]Shield[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -6771,7 +6771,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[236] #eb3c7d5e60367952
+  text = text[227] #39fa3c6ac9600e85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -6945,7 +6945,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 10 at frame 11: #8f9036bab31b467d over 345 blocks
+-- checkpoint 10 at frame 11: #ce47aba8c9f7f0ee over 345 blocks
 event unhandled input: WheelDown release at (720.0000, 560.5000)
 == checkpoint 11 at frame 12: the deck a notch down
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
@@ -7005,7 +7005,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 12
   columns = 3
--- checkpoint 12 at frame 13: #196e2a9cdbd7431c over 345 blocks
+-- checkpoint 12 at frame 13: #83f14de4610e2eda over 345 blocks
 == checkpoint 13 at frame 14: back to the gear tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -7053,7 +7053,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 Cybernetic Gear module into your Armory Stash"
+  tooltip_text = "Draft 1 Gear item to your Stash"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -7072,7 +7072,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Duplicate an existing schematic from your Deck"
+  tooltip_text = "Copy a card in your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -7100,7 +7100,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   theme_override_constants/separation = 12
--- checkpoint 14 at frame 15: #305c5322e08342be over 345 blocks
+-- checkpoint 14 at frame 15: #827b53664959a8af over 345 blocks
 event ClaimGearRequested(item_stasis_emitter)
 == checkpoint 15 at frame 16: CLAIM MODULE on the second module: claimed and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -7811,7 +7811,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~ GridContainer visible
   position = (0.0000, -70.0000)
   size = (1286.0000, 820.0000)
-  minimum_size = (527.0000, 6154.0000)
+  minimum_size = (527.0000, 6034.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -8898,16 +8898,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (184.0000, 1106.0000)
-  minimum_size = (184.0000, 1106.0000)
+  size = (184.0000, 1031.0000)
+  minimum_size = (184.0000, 1031.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (182.0000, 1104.0000)
-  minimum_size = (182.0000, 1104.0000)
+  size = (182.0000, 1029.0000)
+  minimum_size = (182.0000, 1029.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -8924,8 +8924,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (182.0000, 1102.0000)
-  minimum_size = (182.0000, 1102.0000)
+  size = (182.0000, 1027.0000)
+  minimum_size = (182.0000, 1027.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -8935,8 +8935,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (154.0000, 1076.0000)
-  minimum_size = (154.0000, 1076.0000)
+  size = (154.0000, 1001.0000)
+  minimum_size = (154.0000, 1001.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9035,8 +9035,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 615.0000)
-  minimum_size = (1.0000, 615.0000)
+  size = (1.0000, 540.0000)
+  minimum_size = (1.0000, 540.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9051,7 +9051,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allies and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -9227,16 +9227,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (135.0000, 1490.0000)
-  minimum_size = (135.0000, 1490.0000)
+  size = (135.0000, 1220.0000)
+  minimum_size = (135.0000, 1220.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (133.0000, 1488.0000)
-  minimum_size = (133.0000, 1488.0000)
+  size = (133.0000, 1218.0000)
+  minimum_size = (133.0000, 1218.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9253,8 +9253,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (133.0000, 1486.0000)
-  minimum_size = (133.0000, 1486.0000)
+  size = (133.0000, 1216.0000)
+  minimum_size = (133.0000, 1216.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9264,8 +9264,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (105.0000, 1460.0000)
-  minimum_size = (105.0000, 1460.0000)
+  size = (105.0000, 1190.0000)
+  minimum_size = (105.0000, 1190.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9335,8 +9335,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1065.0000)
-  minimum_size = (1.0000, 1065.0000)
+  size = (1.0000, 795.0000)
+  minimum_size = (1.0000, 795.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9351,7 +9351,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[132] #259ed19303efee46
+  text = "Attach to an ally — on cast: grant 15 [url=shield][u][color=#dac08c]Shield[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -9377,16 +9377,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (123.0000, 1507.0000)
-  minimum_size = (123.0000, 1507.0000)
+  size = (123.0000, 1387.0000)
+  minimum_size = (123.0000, 1387.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (121.0000, 1505.0000)
-  minimum_size = (121.0000, 1505.0000)
+  size = (121.0000, 1385.0000)
+  minimum_size = (121.0000, 1385.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9403,8 +9403,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (121.0000, 1503.0000)
-  minimum_size = (121.0000, 1503.0000)
+  size = (121.0000, 1383.0000)
+  minimum_size = (121.0000, 1383.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9414,8 +9414,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (93.0000, 1477.0000)
-  minimum_size = (93.0000, 1477.0000)
+  size = (93.0000, 1357.0000)
+  minimum_size = (93.0000, 1357.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9485,8 +9485,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1170.0000)
-  minimum_size = (1.0000, 1170.0000)
+  size = (1.0000, 1050.0000)
+  minimum_size = (1.0000, 1050.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9501,7 +9501,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[236] #eb3c7d5e60367952
+  text = text[227] #39fa3c6ac9600e85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -9675,7 +9675,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 17 at frame 18: #881a65bcfe6752d4 over 345 blocks
+-- checkpoint 17 at frame 18: #b60710c3f06a3b33 over 345 blocks
 == checkpoint 18 at frame 19: the requisition tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -9723,7 +9723,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 Cybernetic Gear module into your Armory Stash"
+  tooltip_text = "Draft 1 Gear item to your Stash"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -9742,7 +9742,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 high-tier tactical schematic into your Deck"
+  tooltip_text = "Draft 1 rare card into your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -10374,7 +10374,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 19 at frame 20: #6038a13aeed69cf3 over 345 blocks
+-- checkpoint 19 at frame 20: #6f1059bdc5be3e65 over 345 blocks
 event ClaimCardRequested(card_bastion_protocol)
 == checkpoint 20 at frame 21: DRAFT SCHEMATIC on the third schematic: drafted and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -10821,7 +10821,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM MODULE"
--- checkpoint 22 at frame 23: #5297d199acd0a3d1 over 345 blocks
+-- checkpoint 22 at frame 23: #97ccac42deb39427 over 345 blocks
 == checkpoint 23 at frame 24: the replicate tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -10869,7 +10869,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 high-tier tactical schematic into your Deck"
+  tooltip_text = "Draft 1 rare card into your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -10888,7 +10888,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Duplicate an existing schematic from your Deck"
+  tooltip_text = "Copy a card in your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -12159,7 +12159,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allies and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -12344,7 +12344,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (419.0000, 194.0000)
-  minimum_size = (133.0000, 167.0000)
+  minimum_size = (133.0000, 152.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -12362,7 +12362,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (419.0000, 192.0000)
-  minimum_size = (133.0000, 165.0000)
+  minimum_size = (133.0000, 150.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -12373,7 +12373,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
   size = (391.0000, 166.0000)
-  minimum_size = (105.0000, 139.0000)
+  minimum_size = (105.0000, 124.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -12444,7 +12444,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 67.0000)
   size = (391.0000, 57.0000)
-  minimum_size = (1.0000, 30.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -12459,7 +12459,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[132] #259ed19303efee46
+  text = "Attach to an ally — on cast: grant 15 [url=shield][u][color=#dac08c]Shield[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -12609,7 +12609,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[236] #eb3c7d5e60367952
+  text = text[227] #39fa3c6ac9600e85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -12823,7 +12823,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   texture = ImageTexture#2d35c87a78138c93
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 25 at frame 26: #13925e018832e130 over 345 blocks
+-- checkpoint 25 at frame 26: #a43929f2cc43ed42 over 345 blocks
 event ReplicateDeckCardRequested(8)
 == checkpoint 26 at frame 27: REPLICATE on the eighth card: replicated and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -13531,7 +13531,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 28 at frame 29: #0abfc4f14f5deeb7 over 345 blocks
+-- checkpoint 28 at frame 29: #71f60b449b079e23 over 345 blocks
 event LeaveRequested()
 == checkpoint 29 at frame 30: SKIP & DEPART: back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -14038,7 +14038,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 34 at frame 35: #7c8515d37f748b42 over 353 blocks
+-- checkpoint 34 at frame 35: #13db63653303a9a8 over 353 blocks
 == checkpoint 35 at frame 36: the requisition tab, showing the upgrade
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9572, 0.0000)
@@ -14086,7 +14086,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 high-tier tactical schematic into your Deck"
+  tooltip_text = "Draft 1 rare card into your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -14105,7 +14105,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Duplicate an existing schematic from your Deck"
+  tooltip_text = "Copy a card in your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -14894,7 +14894,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~ GridContainer visible
   position = (0.0000, -70.0000)
   size = (1286.0000, 820.0000)
-  minimum_size = (527.0000, 6154.0000)
+  minimum_size = (527.0000, 6034.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -15988,16 +15988,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (184.0000, 1106.0000)
-  minimum_size = (184.0000, 1106.0000)
+  size = (184.0000, 1031.0000)
+  minimum_size = (184.0000, 1031.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (182.0000, 1104.0000)
-  minimum_size = (182.0000, 1104.0000)
+  size = (182.0000, 1029.0000)
+  minimum_size = (182.0000, 1029.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16014,8 +16014,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (182.0000, 1102.0000)
-  minimum_size = (182.0000, 1102.0000)
+  size = (182.0000, 1027.0000)
+  minimum_size = (182.0000, 1027.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16025,8 +16025,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (154.0000, 1076.0000)
-  minimum_size = (154.0000, 1076.0000)
+  size = (154.0000, 1001.0000)
+  minimum_size = (154.0000, 1001.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16125,8 +16125,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[7]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 615.0000)
-  minimum_size = (1.0000, 615.0000)
+  size = (1.0000, 540.0000)
+  minimum_size = (1.0000, 540.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16141,7 +16141,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allies and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -16319,16 +16319,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (135.0000, 1490.0000)
-  minimum_size = (135.0000, 1490.0000)
+  size = (135.0000, 1220.0000)
+  minimum_size = (135.0000, 1220.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (133.0000, 1488.0000)
-  minimum_size = (133.0000, 1488.0000)
+  size = (133.0000, 1218.0000)
+  minimum_size = (133.0000, 1218.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16345,8 +16345,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (133.0000, 1486.0000)
-  minimum_size = (133.0000, 1486.0000)
+  size = (133.0000, 1216.0000)
+  minimum_size = (133.0000, 1216.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16356,8 +16356,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (105.0000, 1460.0000)
-  minimum_size = (105.0000, 1460.0000)
+  size = (105.0000, 1190.0000)
+  minimum_size = (105.0000, 1190.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16427,8 +16427,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1065.0000)
-  minimum_size = (1.0000, 1065.0000)
+  size = (1.0000, 795.0000)
+  minimum_size = (1.0000, 795.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16443,7 +16443,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[132] #259ed19303efee46
+  text = "Attach to an ally — on cast: grant 15 [url=shield][u][color=#dac08c]Shield[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -16470,16 +16470,16 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   text = "REPLICATE"
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (123.0000, 1507.0000)
-  minimum_size = (123.0000, 1507.0000)
+  size = (123.0000, 1387.0000)
+  minimum_size = (123.0000, 1387.0000)
   custom_minimum_size = (0.0000, 196.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (121.0000, 1505.0000)
-  minimum_size = (121.0000, 1505.0000)
+  size = (121.0000, 1385.0000)
+  minimum_size = (121.0000, 1385.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16496,8 +16496,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (121.0000, 1503.0000)
-  minimum_size = (121.0000, 1503.0000)
+  size = (121.0000, 1383.0000)
+  minimum_size = (121.0000, 1383.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16507,8 +16507,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/margin_bottom = 14
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (93.0000, 1477.0000)
-  minimum_size = (93.0000, 1477.0000)
+  size = (93.0000, 1357.0000)
+  minimum_size = (93.0000, 1357.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16578,8 +16578,8 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   autowrap_mode = 3
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[10]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 0.0000)
-  size = (1.0000, 1170.0000)
-  minimum_size = (1.0000, 1170.0000)
+  size = (1.0000, 1050.0000)
+  minimum_size = (1.0000, 1050.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16594,7 +16594,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[236] #eb3c7d5e60367952
+  text = text[227] #39fa3c6ac9600e85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -16871,7 +16871,7 @@ gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~
--- checkpoint 37 at frame 38: #f4e02012aef77981 over 252 blocks
+-- checkpoint 37 at frame 38: #64c334b0eb078b1a over 252 blocks
 == checkpoint 38 at frame 39: the replicate tab, with nothing to replicate with
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9496, 0.0000)
@@ -16919,7 +16919,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 high-tier tactical schematic into your Deck"
+  tooltip_text = "Draft 1 rare card into your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -16938,7 +16938,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Duplicate an existing schematic from your Deck"
+  tooltip_text = "Copy a card in your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -18216,7 +18216,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allied units and draw 1 card."
+  text = "Grant 18 [url=mana][u][color=#dac08c]Mana[/color][/u][/url] to all allies and draw 1 card."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -18403,7 +18403,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (419.0000, 194.0000)
-  minimum_size = (133.0000, 167.0000)
+  minimum_size = (133.0000, 152.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -18421,7 +18421,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (419.0000, 192.0000)
-  minimum_size = (133.0000, 165.0000)
+  minimum_size = (133.0000, 150.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -18432,7 +18432,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (14.0000, 12.0000)
   size = (391.0000, 166.0000)
-  minimum_size = (105.0000, 139.0000)
+  minimum_size = (105.0000, 124.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -18503,7 +18503,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[9]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 67.0000)
   size = (391.0000, 57.0000)
-  minimum_size = (1.0000, 30.0000)
+  minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -18518,7 +18518,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[132] #259ed19303efee46
+  text = "Attach to an ally — on cast: grant 15 [url=shield][u][color=#dac08c]Shield[/color][/u][/url] to adjacent allies."
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -18669,7 +18669,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 12
   theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
-  text = text[236] #eb3c7d5e60367952
+  text = text[227] #39fa3c6ac9600e85
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -18845,7 +18845,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "REPLICATE"
--- checkpoint 39 at frame 40: #1c7e34dd4a22e702 over 252 blocks
+-- checkpoint 39 at frame 40: #1d7c11af09813c7d over 252 blocks
 == checkpoint 40 at frame 41: a disabled REPLICATE, which does nothing
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9442, 0.0000)
@@ -20190,7 +20190,7 @@ gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[1]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[2]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[3]~
--- checkpoint 42 at frame 43: #9512a8b0346dcc67 over 159 blocks
+-- checkpoint 42 at frame 43: #e22a0ad154395abd over 159 blocks
 == checkpoint 43 at frame 44: the gear tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -20238,7 +20238,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Draft 1 Cybernetic Gear module into your Armory Stash"
+  tooltip_text = "Draft 1 Gear item to your Stash"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -20257,7 +20257,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   custom_minimum_size = (0.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  tooltip_text = "Duplicate an existing schematic from your Deck"
+  tooltip_text = "Copy a card in your Deck"
   focus_mode = 0
   mouse_default_cursor_shape = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)

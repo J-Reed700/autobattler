@@ -56,7 +56,7 @@ internal static class MarketCardOfferTile
                 "EXOTIC",
                 AstralPalette.AccentBrass,
                 9,
-                "Black-market cross-faction schematic."));
+                "Cross-faction card."));
 
             if (badges.Faction is MarketFactionBadgeModel faction)
             {

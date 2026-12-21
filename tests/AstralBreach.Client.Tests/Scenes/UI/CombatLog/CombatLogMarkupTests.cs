@@ -38,7 +38,7 @@ public sealed class CombatLogMarkupTests
 
     [Fact]
     public void SaysWhenTheCommanderHasNoLines() =>
-        Assert.Equal("[color=#636E80]No Commander-focus telemetry recorded yet.[/color]", CombatLogMarkup.NothingForTheCommander);
+        Assert.Equal("[color=#636E80]No Commander events yet.[/color]", CombatLogMarkup.NothingForTheCommander);
 
     [Fact]
     public void StripsBbCodeTagsAndRestoresEscapedBracketsForSearch()

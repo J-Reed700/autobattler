@@ -7,10 +7,10 @@ namespace AstralBreach.Client.Presentation;
 public static class ForgeSelectionText
 {
     /// <summary>What the upgrade tab's confirm bar says until a card is picked.</summary>
-    public const string UpgradeWaiting = "Select an unupgraded schematic to upgrade.";
+    public const string UpgradeWaiting = "Pick a card to upgrade.";
 
     /// <summary>What the enchant tab's confirm bar says until a card and an enchantment are both picked.</summary>
-    public const string EnchantWaiting = "Select both a Unit/Banner card and a Foundry Enchantment.";
+    public const string EnchantWaiting = "Pick a Unit/Banner card and an Enchantment.";
 
     /// <summary>A choice's SELECT button, which reads selected while its choice is the one picked.</summary>
     public static string Pick(bool picked) => picked ? "SELECTED ✓" : "SELECT";

@@ -9,21 +9,21 @@ public static class CombatLogText
     public const string SearchPlaceholder = "Search unit, ability, heal...";
 
     public const string AllLabel = "ALL";
-    public const string AllTooltip = "Show all combat telemetry events";
+    public const string AllTooltip = "Show all combat events";
     public const string CastLabel = "CAST";
-    public const string CastTooltip = "Show ability casts, promotions, and boss phases";
+    public const string CastTooltip = "Show casts, promotions, and boss phases";
     public const string HealLabel = "HEAL";
-    public const string HealTooltip = "Show heals and shields granted";
+    public const string HealTooltip = "Show heals and shields";
     public const string DamageLabel = "DMG";
     public const string DamageTooltip = "Show damage, crits, freezes, and kills";
     public const string CommanderLabel = "CMD";
     public const string CommanderTooltip = "Show Commander events, fatal hits, waves, and pulses";
 
-    public const string NothingYet = "No combat events recorded yet.";
-    public const string NothingForTheCommander = "No Commander-focus telemetry recorded yet.";
-    public const string NoCasts = "No ability casts recorded yet.";
-    public const string NoHeals = "No heals or shields recorded yet.";
-    public const string NoDamage = "No damage or kills recorded yet.";
+    public const string NothingYet = "No combat events yet.";
+    public const string NothingForTheCommander = "No Commander events yet.";
+    public const string NoCasts = "No casts yet.";
+    public const string NoHeals = "No heals or shields yet.";
+    public const string NoDamage = "No damage or kills yet.";
 
     /// <summary>The tag that opens a hit that costs a commander HP.</summary>
     public const string WarnTag = "WARN";

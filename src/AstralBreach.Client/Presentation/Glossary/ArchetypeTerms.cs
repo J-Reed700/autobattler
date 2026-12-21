@@ -16,7 +16,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • BACKLINE TELEPORTER", AstralPalette.FluxViolet),
             pattern: @"Phase[\s\-]+Stalker",
-            body: $"Teleports at the start of its first active Clash Pulse to ambush behind a priority non-Commander target (the furthest or lowest-HP enemy, or the defender closest to an enemy Commander for Commander Hunters), then recovers for {Figure(RuleFigures.Current.Combat.PhaseStalkerBlinkRecoverySeconds)}s before acting.",
+            body: $"Teleports on its first Clash Pulse behind a non-Commander target (furthest, lowest-HP, or the defender nearest an enemy Commander), then pauses {Figure(RuleFigures.Current.Combat.PhaseStalkerBlinkRecoverySeconds)}s before acting.",
             relatedIds: ["clash_pulse", "skirmisher", "trait_reaper"]),
 
         GlossaryTerm.Of(
@@ -25,7 +25,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • KITING RANGER", AstralPalette.PlayerAccent),
             pattern: @"Skirmisher",
-            body: $"Fights at range and dashes {Amount(RuleFigures.Current.Combat.SkirmisherDashHexes)} hex away when threatened in melee while dash is off cooldown.",
+            body: $"Ranged fighter. Dashes {Amount(RuleFigures.Current.Combat.SkirmisherDashHexes)} hex away when enemies close in.",
             relatedIds: ["phase_stalker", "vanguard", "haste"]),
 
         GlossaryTerm.Of(
@@ -34,7 +34,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • FRONTLINE TANK", AstralPalette.Gold),
             pattern: @"Bulwark",
-            body: $"Armored frontline defender with high Armor that projects Taunt on enemies within {Amount(RuleFigures.Current.Combat.TauntRadius)} hexes to target it first, guards allies within {Amount(RuleFigures.Current.Combat.Threat.GuardRadius)} {(RuleFigures.Current.Combat.Threat.GuardRadius == 1 ? "hex" : "hexes")}, peels to defend its Commander or Boss when struck, and builds {Figure(RuleFigures.Current.Combat.Threat.BulwarkThreatMultiplier)}× combat threat.",
+            body: $"Frontline tank. Taunts foes within {Amount(RuleFigures.Current.Combat.TauntRadius)} hexes, guards allies within {Amount(RuleFigures.Current.Combat.Threat.GuardRadius)} {(RuleFigures.Current.Combat.Threat.GuardRadius == 1 ? "hex" : "hexes")}, peels for its Commander or Boss, and builds {Figure(RuleFigures.Current.Combat.Threat.BulwarkThreatMultiplier)}× threat.",
             relatedIds: ["taunt", "threat", "armor", "shield", "trait_aegis"]),
 
         GlossaryTerm.Of(
@@ -43,7 +43,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • LINEBREAKER", AstralPalette.HpGreen),
             pattern: @"Vanguard",
-            body: "Steadfast melee brawler archetype that advances directly toward the nearest hostile unit to anchor the front line.",
+            body: "Melee fighter that pushes straight into the nearest enemy.",
             relatedIds: ["bulwark", "skirmisher", "deploy"]),
 
         GlossaryTerm.Of(
@@ -52,7 +52,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • IMMOBILE STRUCTURE", AstralPalette.ForCardType(CardType.Banner)),
             pattern: @"Anchor",
-            body: "Stationary Banner or construct archetype that holds its deployed hex permanently, radiating persistent team auras or pressure.",
+            body: "Immobile Banner or construct that holds its hex and projects team auras.",
             relatedIds: ["deploy", "fracture", "taunt"]),
     ];
 }

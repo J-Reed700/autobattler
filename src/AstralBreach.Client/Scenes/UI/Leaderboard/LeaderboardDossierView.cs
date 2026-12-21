@@ -77,7 +77,7 @@ internal sealed class LeaderboardDossierView
     {
         var label = new Label
         {
-            Text = "Select an expedition to inspect its itemized score ledger, earned tactical feats, recovered relics, and final deck.",
+            Text = "Select a run to inspect its score, feats, Relics, and deck.",
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             HorizontalAlignment = HorizontalAlignment.Center
         };

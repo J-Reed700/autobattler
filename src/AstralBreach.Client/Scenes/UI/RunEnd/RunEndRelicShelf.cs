@@ -90,7 +90,7 @@ internal sealed class RunEndRelicShelf
 
         var noneLbl = new Label
         {
-            Text = "No relics recovered during this expedition.",
+            Text = "No Relics collected.",
             VerticalAlignment = VerticalAlignment.Center
         };
         AstralUiKit.StyleBodyLabel(noneLbl, 13, AstralPalette.TextMuted);

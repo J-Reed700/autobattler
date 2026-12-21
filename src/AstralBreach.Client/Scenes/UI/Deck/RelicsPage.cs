@@ -14,7 +14,7 @@ internal static class RelicsPage
         ArgumentNullException.ThrowIfNull(relics);
         if (relics.Count == 0)
         {
-            host.AddChild(DeckEmptyTray.Build("No relics recovered yet during this expedition."));
+            host.AddChild(DeckEmptyTray.Build("No Relics collected yet."));
             return;
         }
 

@@ -35,7 +35,7 @@ public sealed class CardClickTests
         battle = battle with { Flow = battle.Flow with { Phase = BattlePhase.ClashPulse, CanPlayCards = false } };
 
         Assert.Equal(
-            new CardClick(CardClickKind.Refused, card, "Cards can only be played during Command Phase in Tactical Clash mode."),
+            new CardClick(CardClickKind.Refused, card, "Only playable during Command Phase."),
             CardClick.For(battle, card, _selection));
     }
 
@@ -74,7 +74,7 @@ public sealed class CardClickTests
     {
         CardSnapshot card = Costing(new EnergyCostSnapshot(0, true, 0), starCost: 0, hasEnergy: false, hasStars: true);
 
-        Assert.Equal("X-Cost card requires at least 1 Energy.", CardClick.For(Holding(card), card, _selection)?.Toast);
+        Assert.Equal("X-Cost card needs at least 1 Energy.", CardClick.For(Holding(card), card, _selection)?.Toast);
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public sealed class CardClickTests
             Cost = new CardCostSnapshot(new EnergyCostSnapshot(0, false, 0), 0, HasEnoughEnergy: true, HasEnoughStars: true, CanPayHealthCost: false)
         };
 
-        Assert.Equal("Commander HP too low to pay self-damage cost.", CardClick.For(Holding(card), card, _selection)?.Toast);
+        Assert.Equal("Not enough Commander HP.", CardClick.For(Holding(card), card, _selection)?.Toast);
     }
 
     [Fact]

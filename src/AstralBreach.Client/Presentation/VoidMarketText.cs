@@ -33,11 +33,10 @@ public static class VoidMarketText
         string.Create(CultureInfo.InvariantCulture, $"DISCOUNT -{Percent(discount)}%");
 
     /// <summary>
-    /// The badge's tooltip for the market's <paramref name="discount"/>, e.g. "Your relics take 25% off all Void Market
-    /// and Chassis Purge prices.".
+    /// The badge's tooltip for the market's <paramref name="discount"/>, e.g. "Relics cut Market and Purge prices by 25%.".
     /// </summary>
     public static string DiscountTooltip(double discount) =>
-        string.Create(CultureInfo.InvariantCulture, $"Your relics take {Percent(discount)}% off all Void Market and Chassis Purge prices.");
+        string.Create(CultureInfo.InvariantCulture, $"Relics cut Market and Purge prices by {Percent(discount)}%.");
 
     private static int Percent(double discount) => (int)Math.Round(discount * 100, MidpointRounding.AwayFromZero);
 }

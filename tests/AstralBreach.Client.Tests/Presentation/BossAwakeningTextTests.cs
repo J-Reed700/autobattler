@@ -15,7 +15,7 @@ public sealed class BossAwakeningTextTests
         string reward = BossAwakeningText.AwakenedReward(pact);
 
         Assert.Contains($"+{FigureText.PercentOver(pact.Sector.Combat.HpMultiplier)}% HP", tooltip);
-        Assert.Contains($"+{FigureText.PercentOver(pact.Sector.Combat.DamageMultiplier)}% Attack", tooltip);
+        Assert.Contains($"+{FigureText.PercentOver(pact.Sector.Combat.DamageMultiplier)}% ATK", tooltip);
         Assert.Contains($"+{FigureText.PercentOver(pact.Sector.Salvage.Multiplier)}% Salvage", reward);
         Assert.Contains(SalvageAmountText.For(pact.SalvageInPlaceOfRelic), reward);
         Assert.EndsWith(reward, tooltip);
@@ -33,7 +33,7 @@ public sealed class BossAwakeningTextTests
         string tooltip = BossAwakeningText.AwakenButtonTooltip(new BossPactTermsSnapshot(custom, SalvageInPlaceOfRelic: 321));
 
         Assert.Contains("+35% HP", tooltip);
-        Assert.Contains("+25% Attack", tooltip);
+        Assert.Contains("+25% ATK", tooltip);
         Assert.Contains("+75% Salvage", tooltip);
         Assert.Contains(SalvageAmountText.For(321), tooltip);
     }

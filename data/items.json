@@ -154,7 +154,7 @@
   {
     "id": "item_energy_harvester_rig",
     "name": "Energy Harvester Rig",
-    "description": "+20 Max HP and +3.0 Mana Regen. Casting an ability banks +1 Energy for the next Command Phase.",
+    "description": "+20 Max HP and +3.0 Mana Regen. Casting an ability banks +1 Energy.",
     "rarity": "Rare",
     "bonusMaxHp": 20,
     "bonusAttack": 0,
@@ -230,7 +230,7 @@
   {
     "id": "item_starlight_cell",
     "name": "Starlight Power Cell",
-    "description": "+20 Max HP, +7 Attack. Generates +1 \u2739 Ember each Clash Pulse.",
+    "description": "+20 Max HP, +7 Attack. Generates +1 ✹ Ember each Clash Pulse.",
     "rarity": "Common",
     "bonusMaxHp": 20,
     "bonusAttack": 7,

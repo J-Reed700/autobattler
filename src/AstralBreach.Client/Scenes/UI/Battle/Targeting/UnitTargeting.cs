@@ -60,7 +60,7 @@ internal sealed class UnitTargeting
         _state.Selection.PickUp(unit.Id);
         ShowInInspector(unit);
         _aim.ShowOnBoard();
-        _toast($"Picked up {unit.Profile.Name} — click a highlighted hex to move or swap (Right-click / ESC to cancel).");
+        _toast($"Moving {unit.Profile.Name} — click a lit hex to move or swap (RMB / ESC to cancel).");
     }
 
     /// <summary>Takes up the board's pickup: <paramref name="unitId"/>, picked up by a drag, or none when it is null.</summary>
@@ -77,7 +77,7 @@ internal sealed class UnitTargeting
         if (unit is not null)
         {
             ShowInInspector(unit);
-            _toast($"Moving {unit.Profile.Name} — drop on any highlighted deploy hex or swap with another placed unit.");
+            _toast($"Moving {unit.Profile.Name} — drop on a lit hex or swap with a placed unit.");
         }
     }
 

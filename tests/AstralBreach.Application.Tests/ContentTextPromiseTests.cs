@@ -161,7 +161,7 @@ public sealed class ContentTextPromiseTests
     }
 
     /// <summary>
-    /// Apex Surge: "At the start of each Clash Pulse, gain 18 Shield and grant 15 Mana to adjacent allies." Its text
+    /// Apex Surge: "Each Clash Pulse: gain 18 Shield and grant 15 Mana to adjacent allies." Its text
     /// states the figures its data grants; promotion fits it at tier 3.
     /// </summary>
     [Fact]
@@ -173,7 +173,7 @@ public sealed class ContentTextPromiseTests
         int mana = Assert.Single(steps.SelectMany(step => step.Actions).OfType<GrantManaAction>()).Mana;
 
         Assert.Equal(
-            $"At the start of each Clash Pulse, gain {shield} Shield and grant {mana} Mana to adjacent allies.",
+            $"Each Clash Pulse: gain {shield} Shield and grant {mana} Mana to adjacent allies.",
             surge.Description);
     }
 

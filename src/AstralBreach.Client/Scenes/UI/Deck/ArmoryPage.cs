@@ -56,7 +56,7 @@ internal static class ArmoryPage
 
         if (stash.Modules.Count == 0)
         {
-            host.AddChild(DeckEmptyTray.Build("No unequipped cybernetic gear in stash. Loot modules from Elite encounters and Void Markets."));
+            host.AddChild(DeckEmptyTray.Build("No gear in stash. Earn gear from Elites and Shops."));
             return;
         }
 
