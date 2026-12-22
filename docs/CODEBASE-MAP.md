@@ -55,23 +55,23 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
 
 - **`Primitives/`** — Strongly typed IDs, deterministic RNG (`DeterministicRng`), fixed-point / tick primitives, enums.
 - **`Content/`** — Immutable content definitions loaded from `data/*.json`:
-  - `Effects/` — Typed effect step AST (`Targeted`, `Summon`, `Shift`, `Channel`, etc.)
+  - `Effects/` — Typed effect step AST (`TargetedStep`, `SummonStep`, `ShiftPolarityStep`, `GainStarsStep`, etc.)
   - `Promotions/` — Tier promotion rules (`PromotionStages`: `Standard`, `Elite`, `Champion`, `HasReachedApex`, `Stars`)
   - `Stats/` — Stat blocks, modifiers, and scaling math
   - `Traits/` — Faction & class trait definitions and thresholds
 - **`Events/`** — Strongly typed battle and run domain events emitted during simulation.
-- **`Spatial/`** — Axial/offset hex coordinates, grid bounds for each board layout (standard 7×6, colossal 9×7), multi-hex footprints, pathing, line/radius queries.
+- **`Spatial/`** — Axial/offset hex coordinates, grid bounds for each board layout (standard 7×6, colossal 9×7, leviathan 11×8), multi-hex footprints, pathing, line/radius queries.
 - **`Deck/`** — Draw pile, hand, discard, exhaust, card play eligibility queries.
 - **`Combat/`** — Unit runtime state & rules:
   - `Abilities/` — Active ability & order execution
-  - `Entities/` — `BattleUnit` state
+  - `Entities/` — `Unit` state
   - `Policies/` — Target selection & movement policies
   - `Statuses/` — Status definitions, stacking, decay, triggers
   - `Traits/` — Active trait synergy evaluation
   - `ValueObjects/` — Damage packets, shields, mana transfers
 - **`Battle/`** — Full battle simulation loop broken into single-job folders:
   - `Augments/`, `Damage/`, `Deployment/`, `Economy/`, `Modes/`, `Movement/`, `Outcome/`, `Polarity/`, `Pulses/`, `Scaling/`, `Setup/`, `Spawning/`, `Timeline/`, `Triggers/`, `Units/`
-- **`Run/`** — Roguelike 3-act run loop:
+- **`Run/`** — Roguelike five-act run loop:
   - `MapGeneration/` — Star chart node graph & act generation
   - `Picking/` — Draft offers, shop/market rolls, relic/augment pools
 - **`Meta/`** — Cross-run unlocks, commander mastery, cosmetic selection.
@@ -117,7 +117,7 @@ Presentation only — reads Application snapshots, dispatches Commands, owns no 
   - `Standees/` — Unit token standees (256px mipmapped art), health/mana/status bars, promotion badges
   - `Vfx/` — Projectiles, beams, impacts, explosions, floating combat numbers
 - **`Scenes/UI/`** — All 2D screens & HUD views:
-  - `Title/`, `StarChart/` (`MapNavigation/`), `Battle/`, `HandFan/`, `CardFace/`, `Inspector/`, `CombatLog/`, `Deck/`, `Market/`, `Armory/`, `Forge/`, `Shrine/`, `Vault/`, `ActTransition/`, `RunEnd/`, `Glossary/`, `Barks/`, `Parts/`
+  - `Title/`, `MapNavigation/`, `Battle/`, `HandFan/`, `CardFace/`, `Inspector/`, `CombatLog/`, `Deck/`, `Market/`, `Armory/`, `Forge/`, `Shrine/`, `Vault/`, `ActTransition/`, `RunEnd/`, `Glossary/`, `Leaderboard/`, `Barks/`, `Parts/`
 - **`Shaders/`** — Custom Godot shaders for cards, standees, hexes, and screen effects.
 - **`Assets/Units/`** — Baked unit sprites (`<id>_standard.png`, `<id>_elite.png`, `<id>_champion.png`, `<id>_strip.png`, and `manifest.json`) exported from Unit Forge / PixelForge Studio.
 - **`Assets/Fonts/`** — Game & symbol fonts.

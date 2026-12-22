@@ -122,17 +122,18 @@ tools/pf-studio.sh export-godot
 # Export only units that have saved .pfo.json pixel overrides:
 tools/pf-studio.sh export-godot --only-overridden
 
-# Export a single unit to a custom output folder:
-tools/pf-studio.sh export-godot --unit aegis_bulwark --out /tmp/preview-export
+# Export a single unit to another folder, which must be inside art/unitforge or the game's Assets/Units:
+tools/pf-studio.sh export-godot --unit aegis_bulwark --out art/unitforge/renders/preview-export
 ```
 
-Each exported unit produces 4 PNGs in `src/AstralBreach.Client/Assets/Units/`:
-- `<unit_id>_standard.png` (`150×150` portrait token)
-- `<unit_id>_elite.png` (`150×150` portrait token)
-- `<unit_id>_champion.png` (`150×150` portrait token)
-- `<unit_id>_strip.png` (`160×80` wide card portrait strip)
+Each exported unit produces 7 PNGs in `src/AstralBreach.Client/Assets/Units/`:
+- `<unit_id>_standard.png` (`256×256` portrait token, `512×512` for a multi-hex unit)
+- `<unit_id>_elite.png` (`256×256` portrait token, `512×512` for a multi-hex unit)
+- `<unit_id>_champion.png` (`256×256` portrait token, `512×512` for a multi-hex unit)
+- `<unit_id>_cutout_standard.png`, `_cutout_elite.png` and `_cutout_champion.png` (the same tokens on a transparent background)
+- `<unit_id>_strip.png` (`320×160` wide card portrait strip)
 
-> **Warning on `--unit`:** Running `export-godot --unit <id>` directly against `src/AstralBreach.Client/Assets/Units` overwrites `manifest.json` with only that single unit. To update all units cleanly, run `tools/pf-studio.sh export-godot` without `--unit` (or export `--unit` to a temp directory, copy the PNGs, and keep the full `manifest.json`).
+> **Warning on `--unit`:** Running `export-godot --unit <id>` directly against `src/AstralBreach.Client/Assets/Units` overwrites `manifest.json` with only that single unit. To update all units cleanly, run `tools/pf-studio.sh export-godot` without `--unit` (or export `--unit` to a folder under `art/unitforge/renders/`, copy the PNGs, and keep the full `manifest.json`).
 
 ### Other Studio CLI Subcommands
 

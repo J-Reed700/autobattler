@@ -259,7 +259,7 @@ Available flags:
 --suite encounters|units|cards|drafts|all
 --trials N
 --mode tactical|blitz|both
---act 1|2|3|4|all
+--act 1|2|3|4|5|all
 --depth N
 ```
 

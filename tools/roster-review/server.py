@@ -2,8 +2,8 @@
 """
 UnitForge Roster Review Server (pure Python 3 stdlib, zero external deps).
 
-Serves a local pixel-perfect visual review & click-to-pin feedback web UI for all
-141 Astral Breach units on http://localhost:5188 (default).
+Serves a local visual review & click-to-pin feedback web UI for every unit in units.txt
+on http://localhost:5188 (default).
 
 Usage:
     python3 tools/roster-review/server.py [--port 5188] [--render] [--no-render]
