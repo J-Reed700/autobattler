@@ -2,7 +2,7 @@
 
 **Astral Breach** is a dark fantasy / sci-fi hex-grid deckbuilder auto-battler built with **C# (.NET 11)** and **Godot 4.7.2 (.NET)**.
 
-Command one of six factions across a 3-act roguelike run: draft units, orders, armaments, and relics; deploy and promote units on a hex battlefield (`Standard` → `Elite` → `Champion`); and battle in either **Tactical Clash** (pulse-based tactical pacing) or **Realtime Blitz** (continuous real-time action).
+Command one of six factions across a five-act roguelike run: draft units, orders, armaments, and relics; deploy and promote units on a hex battlefield (`Standard` → `Elite` → `Champion`); and battle in either **Tactical Clash** (pulse-based tactical pacing) or **Realtime Blitz** (continuous real-time action).
 
 All game art is rendered procedurally in C# by [PixelForge](external/PixelForge/README.md) (no image generators or external raster art), and all sound effects are synthesized from pure C# DSP recipes in `AstralBreach.Audio`.
 
