@@ -145,4 +145,61 @@ public sealed class AbilityTacticsTests
 
         Assert.Equal(worthCasting, AbilityTactics.ShouldCast(ability, new AbilityCastContext(Caster(1), [Enemy(2, 1, 2)], [], polarity)));
     }
+
+    [Fact]
+    public void ACommanderHealIsSkippedWhenOnlyANonCommanderAllyIsHurt()
+    {
+        PositionedUnit caster = Caster(1);
+        PositionedUnit healthyCommander = new(NewUnit(2, Faction.Player).OfClass(UnitClass.Commander).Build(), HexCoord.FromOffset(0, 1));
+        PositionedUnit hurtAlly = new(NewUnit(3, Faction.Player).WithHp(100, 20).Build(), HexCoord.FromOffset(1, 2));
+
+        Assert.False(AbilityTactics.ShouldCast(
+            Ability(new CommanderSelector(), new HealAction(new FlatAmount(10))),
+            new AbilityCastContext(caster, [], [healthyCommander, hurtAlly], BattlePolarity.Solar)));
+    }
+
+    [Fact]
+    public void AnAdjacentAllyHealAroundCasterIsSkippedWhenOnlyTheCasterIsHurt()
+    {
+        var hurtCaster = new PositionedUnit(NewUnit(1, Faction.Player).WithHp(100, 20).Build(), CasterHex);
+        PositionedUnit healthyAlly = new(NewUnit(2, Faction.Player).Build(), HexCoord.FromOffset(1, 2));
+        var aroundCaster = new AdjacentSelector(TargetSide.Allies, new HexPoint([HexAnchor.SourceHex], null));
+
+        Assert.False(AbilityTactics.ShouldCast(
+            Ability(aroundCaster, new HealAction(new FlatAmount(10))),
+            new AbilityCastContext(hurtCaster, [], [healthyAlly], BattlePolarity.Solar)));
+    }
+
+    [Fact]
+    public void ATargetOrLowestHealthAllyHealIsSkippedWhenAllAlliesAreFull()
+    {
+        PositionedUnit caster = Caster(1);
+        PositionedUnit healthyAlly = new(NewUnit(2, Faction.Player).Build(), HexCoord.FromOffset(1, 2));
+
+        Assert.False(AbilityTactics.ShouldCast(
+            Ability(new TargetOrLowestHealthSelector(TargetSide.Allies), new HealAction(new FlatAmount(10))),
+            new AbilityCastContext(caster, [], [healthyAlly], BattlePolarity.Solar)));
+    }
+
+    [Fact]
+    public void ATargetOrMostStacksAllyCleanseIsSkippedWhenNoAllyHasNegativeStatuses()
+    {
+        PositionedUnit caster = Caster(1);
+        PositionedUnit cleanAlly = new(NewUnit(2, Faction.Player).Build(), HexCoord.FromOffset(1, 2));
+
+        Assert.False(AbilityTactics.ShouldCast(
+            Ability(new TargetOrMostStacksSelector(TargetSide.Allies, StatusType.Blight), new CleanseAction()),
+            new AbilityCastContext(caster, [], [cleanAlly], BattlePolarity.Solar)));
+    }
+
+    [Fact]
+    public void ANonCommanderAllyHealIsSkippedWhenOnlyTheCommanderCasterIsHurt()
+    {
+        var hurtCommander = new PositionedUnit(NewUnit(1, Faction.Player).OfClass(UnitClass.Commander).WithHp(100, 20).Build(), CasterHex);
+        PositionedUnit healthyAlly = new(NewUnit(2, Faction.Player).Build(), HexCoord.FromOffset(1, 2));
+
+        Assert.False(AbilityTactics.ShouldCast(
+            Ability(new TargetNonCommanderAllySelector(), new HealAction(new FlatAmount(10))),
+            new AbilityCastContext(hurtCommander, [], [healthyAlly], BattlePolarity.Solar)));
+    }
 }

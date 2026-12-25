@@ -114,7 +114,9 @@ public sealed class Unit
     public bool IsImmovable => UnitFootprints.IsImmovable(Definition.Profile.Footprint);
     public bool IsImmobile => MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0 || IsImmovable;
 
-    public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
+    public int EffectiveAttack => Stats.Offense.Attack <= 0
+        ? 0
+        : (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
     public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Offense.Flux * EscalationMultiplier));
 
     public double EffectiveHaste =>
@@ -355,6 +357,12 @@ public sealed class Unit
         }
     }
 
+    /// <summary>The final damage a hit of <paramref name="rawAmount"/> would deal after Armor and Overload.</summary>
+    public int PreviewDamage(int rawAmount, DamageType damageType) =>
+        !IsAlive || rawAmount <= 0
+            ? 0
+            : UnitDamageCalculation.FinalDamage(rawAmount, damageType, Stats.Armor, Statuses.GetStacks(StatusType.Overload) > 0);
+
     /// <summary>
     /// Takes a hit of <paramref name="rawAmount"/> through armor, Overload and shield, and reports how it landed. Whether
     /// the hit was critical is for the caller, who rolled it, to say.
@@ -366,11 +374,7 @@ public sealed class Unit
             return new DamageResult(rawAmount, 0, 0, 0, false, false, false);
         }
 
-        int finalDamage = UnitDamageCalculation.FinalDamage(
-            rawAmount,
-            damageType,
-            Stats.Armor,
-            Statuses.GetStacks(StatusType.Overload) > 0);
+        int finalDamage = PreviewDamage(rawAmount, damageType);
         int shieldAbsorbed = Math.Min(Shield, finalDamage);
         Shield -= shieldAbsorbed;
 

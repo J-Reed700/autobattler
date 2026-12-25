@@ -2080,9 +2080,9 @@ battle solarius | act 1 | enc_03_obsidian_warden | TacticalClash | seed 1
   card card_hammer_of_dawn plays=3
   unit commander_solarius deployments=1 damageDealt=196 kills=2 casts=2 shield=406 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=21 deaths=0
   unit forge_colossus_construct deployments=2 damageDealt=1108 kills=7 casts=5 shield=363 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=751 deaths=1
-  unit forge_ember_drone deployments=5 damageDealt=172 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=301 deaths=4
+  unit forge_ember_drone deployments=5 damageDealt=172 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=309 deaths=4
   unit forge_sunblade_duelist deployments=1 damageDealt=64 kills=0 casts=1 shield=15 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=153 deaths=1
-  unit forge_anvil_smith deployments=2 damageDealt=141 kills=2 casts=4 shield=76 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=185 deaths=1
+  unit forge_anvil_smith deployments=2 damageDealt=141 kills=2 casts=4 shield=76 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=179 deaths=1
   unit forge_world_anvil deployments=1 damageDealt=0 kills=0 casts=0 shield=70 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=75 deaths=0
 battle solarius | act 1 | enc_03_obsidian_warden | TacticalClash | seed 2
   won=True hpLeft=80 maxHp=80 hpLeftPercent=100 pulses=5
@@ -8247,8 +8247,8 @@ battle vaelis | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_flux
   card card_overclocked_relay plays=1
   unit commander_vaelis deployments=1 damageDealt=155 kills=1 casts=2 shield=87 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=35 deaths=0
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=57 deaths=1
-  unit flux_battery deployments=1 damageDealt=790 kills=6 casts=7 shield=69 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=6 damageTaken=332 deaths=0
-  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=9 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=82 deaths=1
+  unit flux_battery deployments=1 damageDealt=790 kills=6 casts=7 shield=69 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=6 damageTaken=338 deaths=0
+  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=9 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=75 deaths=1
   unit aegis_bulwark deployments=1 damageDealt=649 kills=2 casts=3 shield=258 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=457 deaths=0
   unit railgunner deployments=1 damageDealt=92 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=2 overload=0 damageTaken=0 deaths=0
 battle vaelis | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_flux_siphon
@@ -10138,7 +10138,7 @@ battle varek | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_kinet
   unit kinetic_repulsor_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=180 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle varek | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_kinetic_orbital_vanguard
   won=True hpLeft=139 maxHp=139 hpLeftPercent=100 pulses=3
-  unattributedStatusDamage=58
+  unattributedStatusDamage=48
   card card_kinetic_orbital_vanguard plays=1
   card card_kinetic_ram_trooper plays=2
   card card_vector_swap plays=1
@@ -10146,11 +10146,11 @@ battle varek | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_kinet
   card card_kinetic_grav_lancer plays=2
   card card_kinetic_impact_warden plays=1
   card card_arm_piston_gauntlets plays=1
-  unit commander_varek deployments=1 damageDealt=231 kills=0 casts=1 shield=374 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 overload=0 damageTaken=57 deaths=0
-  unit kinetic_orbital_vanguard deployments=1 damageDealt=734 kills=6 casts=3 shield=213 heal=43 blight=0 stasis=0 riftBleed=3 burn=0 overload=6 damageTaken=392 deaths=0
-  unit kinetic_ram_trooper deployments=2 damageDealt=361 kills=3 casts=2 shield=128 heal=23 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=402 deaths=1
-  unit kinetic_grav_lancer deployments=2 damageDealt=53 kills=0 casts=0 shield=42 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=111 deaths=1
-  unit kinetic_impact_warden deployments=1 damageDealt=220 kills=1 casts=1 shield=123 heal=0 blight=0 stasis=1 riftBleed=0 burn=0 overload=0 damageTaken=137 deaths=0
+  unit commander_varek deployments=1 damageDealt=220 kills=1 casts=1 shield=419 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
+  unit kinetic_orbital_vanguard deployments=1 damageDealt=655 kills=5 casts=3 shield=273 heal=38 blight=0 stasis=0 riftBleed=0 burn=0 overload=6 damageTaken=370 deaths=0
+  unit kinetic_ram_trooper deployments=2 damageDealt=446 kills=3 casts=3 shield=131 heal=29 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=410 deaths=1
+  unit kinetic_grav_lancer deployments=2 damageDealt=71 kills=0 casts=0 shield=57 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=123 deaths=1
+  unit kinetic_impact_warden deployments=1 damageDealt=223 kills=1 casts=1 shield=123 heal=0 blight=0 stasis=1 riftBleed=0 burn=0 overload=0 damageTaken=204 deaths=0
 battle varek | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_kinetic_overboost_rig
   won=True hpLeft=139 maxHp=139 hpLeftPercent=100 pulses=3
   unattributedStatusDamage=16
@@ -10992,10 +10992,10 @@ battle vaelis | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_neut
   card card_aegis_dome plays=1
   unit commander_vaelis deployments=1 damageDealt=148 kills=1 casts=2 shield=167 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=45 deaths=0
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=57 deaths=1
-  unit flux_battery deployments=1 damageDealt=686 kills=4 casts=7 shield=99 heal=49 blight=0 stasis=0 riftBleed=0 burn=0 overload=6 damageTaken=335 deaths=0
-  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=9 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=79 deaths=1
-  unit aegis_bulwark deployments=1 damageDealt=682 kills=3 casts=3 shield=258 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=515 deaths=0
-  unit railgunner deployments=1 damageDealt=102 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=0
+  unit flux_battery deployments=1 damageDealt=677 kills=4 casts=7 shield=99 heal=50 blight=0 stasis=0 riftBleed=0 burn=0 overload=6 damageTaken=338 deaths=0
+  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=9 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=75 deaths=1
+  unit aegis_bulwark deployments=1 damageDealt=681 kills=3 casts=3 shield=258 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=483 deaths=0
+  unit railgunner deployments=1 damageDealt=92 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vaelis | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_neutral_aug_veteran_edge
   won=True hpLeft=123 maxHp=123 hpLeftPercent=100 pulses=3
   unattributedStatusDamage=40
@@ -11026,8 +11026,8 @@ battle vaelis | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_neut
   card card_railgunner plays=1
   unit commander_vaelis deployments=1 damageDealt=126 kills=0 casts=2 shield=120 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=35 deaths=0
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=57 deaths=1
-  unit flux_battery deployments=1 damageDealt=1136 kills=9 casts=7 shield=69 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=2 damageTaken=268 deaths=0
-  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=9 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=79 deaths=1
+  unit flux_battery deployments=1 damageDealt=1136 kills=9 casts=7 shield=69 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=2 damageTaken=271 deaths=0
+  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=9 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=75 deaths=1
   unit aegis_bulwark deployments=1 damageDealt=390 kills=0 casts=2 shield=197 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=365 deaths=0
   unit railgunner deployments=1 damageDealt=41 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=0
 battle vaelis | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_neutral_aug_warlord_crest
@@ -11964,11 +11964,11 @@ battle vaelis | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_neut
   card card_phase_step plays=1
   card card_neutral_emergency_shielding plays=1
   card card_bone_drone plays=1
-  unit commander_vaelis deployments=1 damageDealt=282 kills=0 casts=4 shield=586 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=470 deaths=1
-  unit neutral_tactician_standard deployments=2 damageDealt=0 kills=0 casts=0 shield=52 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=413 deaths=2
+  unit commander_vaelis deployments=1 damageDealt=278 kills=1 casts=4 shield=544 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=469 deaths=1
+  unit neutral_tactician_standard deployments=2 damageDealt=0 kills=0 casts=0 shield=52 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=415 deaths=2
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=59 deaths=1
   unit flux_battery deployments=2 damageDealt=45 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=2 damageTaken=223 deaths=2
-  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=15 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=198 deaths=1
+  unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=15 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=152 deaths=1
   unit aegis_bulwark deployments=1 damageDealt=532 kills=0 casts=2 shield=123 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=544 deaths=1
   unit railgunner deployments=1 damageDealt=11 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=110 deaths=1
   unit bone_drone deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=39 deaths=1

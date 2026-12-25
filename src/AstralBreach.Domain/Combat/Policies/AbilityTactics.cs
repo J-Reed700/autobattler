@@ -137,7 +137,7 @@ public static class AbilityTactics
             return false;
         }
 
-        if (NeedsRecovery(context.Caster.Unit, hasHeal, hasCleanse))
+        if (CanTargetCaster(step.Targets, context) && NeedsRecovery(context.Caster.Unit, hasHeal, hasCleanse))
         {
             return true;
         }
@@ -147,14 +147,13 @@ public static class AbilityTactics
             return false;
         }
 
-        int? maxRadius = step.Targets is WithinRadiusSelector { Side: TargetSide.Allies, Center.FirstOf: [HexAnchor.SourceHex, ..] } wr
-            ? wr.Radius
-            : null;
+        int? maxRadius = MaxCasterRadius(step.Targets);
         IReadOnlyList<PositionedUnit> allies = context.Allies;
         for (int i = 0; i < allies.Count; i++)
         {
             PositionedUnit ally = allies[i];
-            if ((!maxRadius.HasValue || context.Caster.DistanceTo(ally) <= maxRadius.Value) &&
+            if (AllyMatches(step.Targets, ally) &&
+                (!maxRadius.HasValue || context.Caster.DistanceTo(ally) <= maxRadius.Value) &&
                 NeedsRecovery(ally.Unit, hasHeal, hasCleanse))
             {
                 return true;
@@ -164,6 +163,45 @@ public static class AbilityTactics
         return false;
     }
 
+    private static int? MaxCasterRadius(TargetSelector selector) => selector switch
+    {
+        WithinRadiusSelector { Side: TargetSide.Allies, Center.FirstOf: [HexAnchor.SourceHex, ..] } wr => wr.Radius,
+        AdjacentSelector { Side: TargetSide.Allies, Center.FirstOf: [HexAnchor.SourceHex, ..] } => 1,
+        _ => null
+    };
+
+    private static bool AllyMatches(TargetSelector selector, PositionedUnit ally) => selector switch
+    {
+        CommanderSelector => ally.Unit.IsCommander,
+        TargetNonCommanderAllySelector => !ally.Unit.IsCommander,
+        _ => true
+    };
+
+    private static bool CanTargetCaster(TargetSelector selector, AbilityCastContext context) => selector switch
+    {
+        SelfSelector => true,
+        TargetAllyOrSelfSelector => true,
+        CommanderSelector => context.Caster.Unit.IsCommander,
+        TargetNonCommanderAllySelector => !context.Caster.Unit.IsCommander,
+        PrimaryTargetSelector => false,
+        PrimaryTargetOrCommanderSelector => false,
+        _ => CanSidedTargetCaster(selector)
+    };
+
+    private static bool CanSidedTargetCaster(TargetSelector selector) => selector switch
+    {
+        AdjacentSelector s => s.Center.FirstOf.Count == 0 || s.Center.FirstOf[0] != HexAnchor.SourceHex,
+        HexLineSelector => false,
+        AllSelector => true,
+        LowestHealthSelector => true,
+        LowestHealthRatioSelector => true,
+        NearestFirstSelector => true,
+        TargetOrLowestHealthSelector => true,
+        TargetOrMostStacksSelector => true,
+        WithinRadiusSelector => true,
+        _ => throw new ArgumentOutOfRangeException(nameof(selector), selector, "Unhandled target selector.")
+    };
+
     private static bool NeedsRecovery(Unit unit, bool hasHeal, bool hasCleanse) =>
         (hasHeal && unit.CurrentHp < unit.Stats.MaxHp) ||
         (hasCleanse && unit.Statuses.HasNegativeStatus);
@@ -171,14 +209,26 @@ public static class AbilityTactics
     private static bool IsAllySelector(TargetSelector selector) => selector switch
     {
         SelfSelector => true,
-        WithinRadiusSelector { Side: TargetSide.Allies } => true,
-        LowestHealthSelector { Side: TargetSide.Allies } => true,
-        LowestHealthRatioSelector { Side: TargetSide.Allies } => true,
-        AllSelector { Side: TargetSide.Allies } => true,
-        NearestFirstSelector { Side: TargetSide.Allies } => true,
+        CommanderSelector => true,
         TargetAllyOrSelfSelector => true,
         TargetNonCommanderAllySelector => true,
-        _ => false
+        PrimaryTargetSelector => false,
+        PrimaryTargetOrCommanderSelector => false,
+        _ => IsSidedAllySelector(selector)
+    };
+
+    private static bool IsSidedAllySelector(TargetSelector selector) => selector switch
+    {
+        WithinRadiusSelector s => s.Side == TargetSide.Allies,
+        LowestHealthSelector s => s.Side == TargetSide.Allies,
+        LowestHealthRatioSelector s => s.Side == TargetSide.Allies,
+        AllSelector s => s.Side == TargetSide.Allies,
+        NearestFirstSelector s => s.Side == TargetSide.Allies,
+        AdjacentSelector s => s.Side == TargetSide.Allies,
+        TargetOrLowestHealthSelector s => s.Side == TargetSide.Allies,
+        TargetOrMostStacksSelector s => s.Side == TargetSide.Allies,
+        HexLineSelector s => s.Side == TargetSide.Allies,
+        _ => throw new ArgumentOutOfRangeException(nameof(selector), selector, "Unhandled target selector.")
     };
 
     private static PositionedUnit BestLineTarget(

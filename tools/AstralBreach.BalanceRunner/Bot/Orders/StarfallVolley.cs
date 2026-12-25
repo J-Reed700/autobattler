@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Content;
 
 namespace AstralBreach.BalanceRunner.Bot.Orders;
@@ -29,8 +30,14 @@ internal sealed class StarfallVolley : IOrderTactic
 
         int stars = view.Snapshot.Resources.Embers;
         (int baseDamage, double fluxRatio, int perStar) = CardEffects.DamagePerStar(play.Order);
-        int fluxScaledBase = baseDamage + (int)Math.Round(view.Commander.Stats.Flux * fluxRatio);
-        int projectedDamage = fluxScaledBase + (perStar * Math.Max(0, stars - play.Card.Cost.EmberCost));
+        double apexMultiplier = view.Commander.Loadout.UnlockedTierBonuses.Apex?.AbilityMultiplier ?? 1.0;
+        int projectedDamage = OrderAmountPreview.FluxScaledPlusPerEmber(
+            baseDamage,
+            view.Commander.Stats.Flux,
+            fluxRatio,
+            apexMultiplier,
+            Math.Max(0, stars - play.Card.Cost.EmberCost),
+            perStar);
         bool killsEveryEnemy = view.Enemies.All(e => e.Condition.CurrentHp + e.Condition.Shield <= projectedDamage);
 
         return (stars >= StarsForSeveralEnemies && view.Enemies.Length >= SeveralEnemies) || killsEveryEnemy || stars >= StarsToFireAnyway
