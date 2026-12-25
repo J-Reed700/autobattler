@@ -52,7 +52,7 @@ public sealed record RunHistoryEntry(
             MaxHp: run.MaxHp,
             FinalSalvage: run.Salvage,
             DeckSize: deck.Count,
-            UpgradedCards: deck.Count(static card => !card.CanBeUpgraded),
+            UpgradedCards: deck.Count(static card => card.IsUpgraded),
             EnchantedCards: deck.Count(static card => card.EnchantmentId.HasValue),
             EquippedGearCount: run.CommanderEquippedItemIds.Count + deck.Sum(static card => card.EquippedItemIds.Count));
         var build = new RunBuildSummary([.. run.Relics], [.. deck.Select(static card => card.CardDefId)]);

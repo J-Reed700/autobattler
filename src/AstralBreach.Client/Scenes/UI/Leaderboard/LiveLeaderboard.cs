@@ -122,7 +122,7 @@ internal sealed class LiveLeaderboard
     {
         Button btn = AstralUiKit.CreateSecondaryButton(label, minHeight: 34.0f, fontSize: 11);
         btn.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
-        _tabs.AddButton(tab, btn);
+        _tabs.RegisterButton(tab, btn);
         btn.Pressed += () => _signals.Navigation.SelectTab(tab);
         strip.AddChild(btn);
     }

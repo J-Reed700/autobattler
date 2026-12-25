@@ -24,7 +24,7 @@ internal sealed class CardsSuite(
         var gauntlet = new GauntletRunner(catalog, profiles, GauntletEncounters.Resolve(catalog));
         List<CardDefinition> auditCards = catalog.Cards.Values
             .Where(OfferableCards.IsOffered)
-            .OrderBy(c => c.FactionTag, StringComparer.Ordinal)
+            .OrderBy(c => c.FactionTag.ToString(), StringComparer.Ordinal)
             .ThenBy(c => c.Id.Value, StringComparer.Ordinal)
             .ToList();
 
@@ -62,7 +62,7 @@ internal sealed class CardsSuite(
 
         return new MeasuredCard(
             commander,
-            new AuditedCard(card.Id.Value, card.FactionTag, card.Play.CardType, card.Rarity, costLabel),
+            new AuditedCard(card.Id.Value, card.FactionTag.ToString().ToLowerInvariant(), card.Play.CardType, card.Rarity, costLabel),
             new CardImpactMeasure(playRate, winDelta, hpPercentDelta, pulsesDelta, impactScore));
     }
 }

@@ -6,7 +6,7 @@ namespace AstralBreach.Client.Scenes.UI.Leaderboard;
 internal sealed record LeaderboardCommanderCardModel(
     CommanderDefId CommanderId,
     UnitDefId UnitId,
-    string FactionTag,
+    FactionTag FactionTag,
     string Name,
     RunGrade? BestGrade,
     LeaderboardCommanderMetricsModel Metrics,

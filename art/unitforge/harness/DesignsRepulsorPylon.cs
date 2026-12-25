@@ -29,7 +29,7 @@ public static partial class Designs
             .Style(MaterialSlot.Gunmetal, TwoTone.Of("#484c58", 0.08f, 0.05f))
             .Glow(Rgb.FromHex("#ff6a3a"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff5c24"), glow), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff5c24"), glow), 0f, true))
             .Backdropped(Rgb.FromHex("#2c1416"))
             .Scaled(1.0f * tier.Size());
 

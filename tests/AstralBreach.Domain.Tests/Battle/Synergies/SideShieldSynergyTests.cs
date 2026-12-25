@@ -47,24 +47,24 @@ public sealed class SideShieldSynergyTests
     {
         FieldedSquads squads = new SquadBattle().WithSquad(Faction.Enemy, UnitTrait.Forge, 2).Build();
         Dictionary<Unit, int> before = ShieldsOf(squads.Battle);
-        int stars = squads.Battle.Stars;
+        int stars = squads.Battle.Embers;
 
         squads.BeginPulse();
 
         Assert.All(squads.EnemySquad, forge => Assert.Equal(before[forge] + 5, forge.Shield));
         Assert.Equal(before[squads.PlainEnemy], squads.PlainEnemy.Shield);
-        Assert.Equal(stars, squads.Battle.Stars);
+        Assert.Equal(stars, squads.Battle.Embers);
     }
 
     [Fact]
     public void ThePlayersForgeBringsAStarAsAPulseOpensAndShieldsNoForgeUnit()
     {
         FieldedSquads squads = new SquadBattle().WithSquad(Faction.Player, UnitTrait.Forge, 2).Build();
-        int stars = squads.Battle.Stars;
+        int stars = squads.Battle.Embers;
 
         squads.BeginPulse();
 
-        Assert.Equal(stars + 1, squads.Battle.Stars);
+        Assert.Equal(stars + 1, squads.Battle.Embers);
         Assert.All(squads.PlayerSquad, forge => Assert.Equal(0, forge.Shield));
     }
 

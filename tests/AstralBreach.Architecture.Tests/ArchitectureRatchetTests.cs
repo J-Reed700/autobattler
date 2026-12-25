@@ -113,6 +113,8 @@ public sealed class ArchitectureRatchetTests : IClassFixture<ArchitectureScanFix
         Assert.NotEmpty(tree.FilesUnder("tools/"));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.TestsRoot));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.ArchitectureTestsRoot));
+        Assert.NotEmpty(tree.FilesUnder(SourceTree.PixelForgeRoot));
+        Assert.NotEmpty(tree.FilesUnder(SourceTree.PixelForgeTestsRoot));
         Assert.DoesNotContain(tree.Files, f => f.RelativePath.Contains("/obj/", StringComparison.Ordinal) || f.RelativePath.Contains("/bin/", StringComparison.Ordinal));
         Assert.All(tree.Files, f => Assert.True(f.Types.Count > 0 || f.HasTopLevelStatements, $"{f.RelativePath}: no declarations found"));
         Assert.True(tree.Files.Sum(f => f.Bodies.Count) > 1500, "suspiciously few method bodies found");

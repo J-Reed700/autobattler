@@ -1,3 +1,5 @@
+using AstralBreach.Domain.Primitives;
+
 namespace AstralBreach.Domain.Events;
 
 /// <summary>
@@ -31,10 +33,15 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
     public void RegisterListener(IDomainEventListener listener)
     {
         ArgumentNullException.ThrowIfNull(listener);
+        if (_listeners.Any(r => ReferenceEquals(r.Listener, listener)))
+        {
+            throw new InvalidOperationException("Listener is already registered on this event bus.");
+        }
+
         _listeners.Add(new ListenerRegistration(_nextSequence++, listener));
         _listeners.Sort(static (a, b) =>
         {
-            int prio = a.Listener.Priority.CompareTo(b.Listener.Priority);
+            int prio = TriggerPriorities.Rank(a.Listener.Priority).CompareTo(TriggerPriorities.Rank(b.Listener.Priority));
             return prio != 0 ? prio : a.Sequence.CompareTo(b.Sequence);
         });
         _listenerSnapshot = null;
@@ -42,6 +49,7 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
 
     public void UnregisterListener(IDomainEventListener listener)
     {
+        ArgumentNullException.ThrowIfNull(listener);
         if (_listeners.RemoveAll(r => ReferenceEquals(r.Listener, listener)) > 0)
         {
             _listenerSnapshot = null;

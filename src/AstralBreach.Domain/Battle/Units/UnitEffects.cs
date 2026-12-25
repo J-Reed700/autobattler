@@ -127,12 +127,13 @@ internal sealed class UnitEffects(
         }
 
         Unit? source = roster.FindLiving(sourceId.Value);
-        if (source is null || source.Faction != beneficiary.Faction || roster.PositionOf(beneficiary.Id) is not { } beneficiaryPos)
+        if (source is null || source.Faction != beneficiary.Faction)
         {
             return;
         }
 
-        List<PositionedUnit> opponents = roster.GetPositionedAlive(source.Faction.Opposing());
+        HexCoord beneficiaryPos = roster.PositionOfPlaced(beneficiary);
+        List<PositionedUnit> opponents = roster.GetPlacedAlive(source.Faction.Opposing());
         threat.RecordSupport(source, beneficiaryPos, amount, opponents);
     }
 }

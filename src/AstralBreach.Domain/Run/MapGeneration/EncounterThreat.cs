@@ -52,12 +52,14 @@ internal static class EncounterThreat
         SummonStep summon => SummonBodyThreat(summon.Unit, summon.Count, units),
         TargetedStep targeted => TargetedPotency(targeted),
         PolarityStep polarity => 0.5 * (StepPotency(polarity.Solar, units) + StepPotency(polarity.Umbral, units)),
-        // Forging, like the other player grants here, does nothing for an enemy caster (PlayerStepRunner).
+        // These steps are scored at zero because enemy-side threat ignores card/economy/polarity-side effects.
+        // BankEnergy, DrawCards, ForgeConstruct, GainEmbers and GrantEnergy inherit PlayerStepRunner (no-op for enemies);
+        // GainConduit, PayCommanderHealth and ShiftPolarity inherit StepRunner directly and can execute for enemy casters.
         BankEnergyStep
             or DrawCardsStep
             or ForgeConstructStep
             or GainConduitStep
-            or GainStarsStep
+            or GainEmbersStep
             or GrantEnergyStep
             or PayCommanderHealthStep
             or ShiftPolarityStep => 0.0,
@@ -134,7 +136,7 @@ internal static class EncounterThreat
         UnitStats stats,
         IReadOnlyDictionary<UnitDefId, UnitDefinition> units)
     {
-        if (ability is null || stats.Mana.Max <= 0)
+        if (ability is null || !stats.HasManaPool)
         {
             return 0.0;
         }

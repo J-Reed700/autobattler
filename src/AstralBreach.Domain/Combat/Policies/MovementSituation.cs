@@ -22,17 +22,56 @@ public sealed record MovementSituation(
 {
     public PositionedUnit Actor { get; } = Actor;
 
-    public PositionedUnit Target { get; } = Enemies is not null && !Enemies.Contains(Target)
-        ? throw new ArgumentException("The target must be one of the enemies.", nameof(Target))
-        : Target;
+    public PositionedUnit Target { get; } = Target;
 
-    public IReadOnlyList<PositionedUnit> Enemies { get; } = [.. Enemies ?? throw new ArgumentNullException(nameof(Enemies))];
+    public IReadOnlyList<PositionedUnit> Enemies { get; } =
+        CopyEnemies(Enemies ?? throw new ArgumentNullException(nameof(Enemies)), Target)
+        ?? throw new ArgumentException("The target must be one of the enemies.", nameof(Target));
 
-    public IReadOnlyList<PositionedUnit> Allies { get; } = Allies is not null && Allies.Any(a => a.Unit.Id == Actor.Unit.Id)
-        ? throw new ArgumentException("The allies must not include the actor.", nameof(Allies))
-        : [.. Allies ?? throw new ArgumentNullException(nameof(Allies))];
+    public IReadOnlyList<PositionedUnit> Allies { get; } =
+        CopyAllies(Allies ?? throw new ArgumentNullException(nameof(Allies)), Actor.Unit.Id)
+        ?? throw new ArgumentException("The allies must not include the actor.", nameof(Allies));
 
     public IHexGridReadOnly Grid { get; } = Grid ?? throw new ArgumentNullException(nameof(Grid));
 
     public IReadOnlyThreatTable Threat { get; } = Threat ?? throw new ArgumentNullException(nameof(Threat));
+
+    private static PositionedUnit[]? CopyEnemies(IReadOnlyList<PositionedUnit> enemies, PositionedUnit target)
+    {
+        var copy = new PositionedUnit[enemies.Count];
+        bool found = false;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            PositionedUnit enemy = enemies[i];
+            copy[i] = enemy;
+            if (enemy == target)
+            {
+                found = true;
+            }
+        }
+
+        return found ? copy : null;
+    }
+
+    private static PositionedUnit[]? CopyAllies(IReadOnlyList<PositionedUnit> allies, Primitives.UnitId actorId)
+    {
+        if (allies.Count == 0)
+        {
+            return [];
+        }
+
+        var copy = new PositionedUnit[allies.Count];
+        for (int i = 0; i < allies.Count; i++)
+        {
+            PositionedUnit ally = allies[i];
+            if (ally.Unit.Id == actorId)
+            {
+                return null;
+            }
+
+            copy[i] = ally;
+        }
+
+        return copy;
+    }
 }

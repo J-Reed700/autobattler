@@ -72,10 +72,10 @@ internal sealed class DamageDealtEffect : BoardEventEffect<DamageDealtEvent>
     private static void ShowAmount(LandedDamage damage, Vector3 hit, Color color, bool isCritical, ICollection<IBoardCue> cues)
     {
         string label = isCritical
-            ? $"CRIT! -{damage.FinalAmount}"
+            ? BoardOverlayText.CriticalDamage(damage.FinalAmount)
             : damage.ShieldAbsorbed > 0 && damage.HpDamage == 0
-                ? $"(-{damage.ShieldAbsorbed} SHD)"
-                : $"-{damage.FinalAmount}";
+                ? BoardOverlayText.ShieldAbsorbed(damage.ShieldAbsorbed)
+                : BoardOverlayText.Damage(damage.FinalAmount);
         int fontSize = isCritical ? 20 : (damage.IsAbilityDamage ? 17 : 15);
         cues.Add(new FloatingTextCue(Above(hit, 0.35f), label, color, fontSize, FloatingTextCue.CalloutDuration));
         cues.Add(new FlashCue(hit, color, isCritical ? 3.6f : (damage.IsAbilityDamage ? 3.2f : 1.8f), isCritical ? 0.24f : 0.18f));
@@ -100,7 +100,7 @@ internal sealed class DamageDealtEffect : BoardEventEffect<DamageDealtEvent>
         cues.Add(new RingCue(hit - new Vector3(0.0f, 0.65f, 0.0f), AstralPalette.ShieldCyan, 0.40f, 1.35f, 0.34f));
         cues.Add(new ImpactBurstCue(hit, AstralPalette.ShieldCyan, ImpactBurstStyle.ShieldRipple, 1.65f, 0.30f));
         cues.Add(new SparkBurstCue(hit, AstralPalette.ShieldCyan, 8, 1.15f));
-        cues.Add(new FloatingTextCue(Above(hit, 0.72f), "SHIELD BROKEN!", AstralPalette.ShieldCyan, 15, 1.0f));
+        cues.Add(new FloatingTextCue(Above(hit, 0.72f), BoardOverlayText.ShieldBroken, AstralPalette.ShieldCyan, 15, 1.0f));
     }
 
     private static void ShowCameraKick(LandedDamage damage, bool isCritical, ICollection<IBoardCue> cues)

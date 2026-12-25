@@ -30,9 +30,9 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#dce0ec")))
             .Style(MaterialSlot.Trim, SurfaceStyle.Satin(Rgb.FromHex("#e8ecf6")))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#c81e5a"), deepCrimsonRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#c81e5a"), deepCrimsonRamp), 0f, true))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff2e7a"), crimsonRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff2e7a"), crimsonRamp), 0f, true))
             .Glow(Rgb.FromHex("#ff2e7a"))
             .Backdropped(Rgb.FromHex("#140a1a"));
     }

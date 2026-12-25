@@ -11658,111 +11658,111 @@ overlay draw calls of the battle board: 58
   rect rect((883.8755, 521.6093) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 56 at frame 184: #19fbb73ede0f833b over 503 blocks
--- checkpoint 57 at frame 194: #dd3037a2bf1fbc3b over 499 blocks
--- checkpoint 58 at frame 204: #4cdb6c51dc8588f8 over 497 blocks
+-- checkpoint 56 at frame 184: #c992fb4f8fdd55bf over 503 blocks
+-- checkpoint 57 at frame 194: #a7e8451a6be825ed over 499 blocks
+-- checkpoint 58 at frame 204: #03bb2c3e12acfc73 over 496 blocks
 -- checkpoint 59 at frame 214: #8641da5be401f198 over 495 blocks
 -- checkpoint 60 at frame 224: #36932cfd92cf9bbe over 495 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 61 at frame 234: #30e4ebfe92653019 over 519 blocks
--- checkpoint 62 at frame 244: #516ae8fbd1fb9f46 over 512 blocks
+-- checkpoint 61 at frame 234: #3cbc7a0dd685e170 over 519 blocks
+-- checkpoint 62 at frame 244: #701218466e3500d5 over 512 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 63 at frame 254: #2b428d1fae93d877 over 507 blocks
--- checkpoint 64 at frame 264: #188d2fd2e50e12f7 over 499 blocks
--- checkpoint 65 at frame 274: #6c6d4db64ec1af2a over 496 blocks
+-- checkpoint 63 at frame 254: #0363fa4ed9fccbc7 over 506 blocks
+-- checkpoint 64 at frame 264: #c0af4639e5469865 over 499 blocks
+-- checkpoint 65 at frame 274: #72ac34e721ab0468 over 497 blocks
 -- checkpoint 66 at frame 284: #e3839f1453bed35e over 495 blocks
 -- checkpoint 67 at frame 294: #eb431ed01cfe8029 over 495 blocks
 -- checkpoint 68 at frame 304: #c2ef6e7382cdc16e over 495 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 69 at frame 314: #410cbf296b2e4c5d over 503 blocks
+-- checkpoint 69 at frame 314: #68cb7435184986b9 over 503 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 70 at frame 324: #176763177807bd80 over 515 blocks
--- checkpoint 71 at frame 334: #b6e04d2ec720d3a2 over 507 blocks
--- checkpoint 72 at frame 344: #7bf1c9a39267f86c over 501 blocks
+-- checkpoint 70 at frame 324: #da16b1d3efbc437f over 515 blocks
+-- checkpoint 71 at frame 334: #367b9246393aeaf0 over 506 blocks
+-- checkpoint 72 at frame 344: #2955e9b8ba4dbcd3 over 499 blocks
 -- checkpoint 73 at frame 354: #751f7b0b03186579 over 495 blocks
 event sfx CriticalHit
--- checkpoint 74 at frame 364: #bb552ed48905ab57 over 509 blocks
--- checkpoint 75 at frame 374: #7727b6725c4739f9 over 506 blocks
--- checkpoint 76 at frame 384: #593f300e66e6d504 over 501 blocks
+-- checkpoint 74 at frame 364: #5ded5adb871fa087 over 509 blocks
+-- checkpoint 75 at frame 374: #713282e1343f301f over 506 blocks
+-- checkpoint 76 at frame 384: #1ae743389876fd38 over 501 blocks
 event sfx CriticalHit
--- checkpoint 77 at frame 394: #e0342a7387f4336a over 509 blocks
+-- checkpoint 77 at frame 394: #ad8e44d58cf663a4 over 509 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 78 at frame 404: #be3b10d0dd882757 over 515 blocks
+-- checkpoint 78 at frame 404: #8c01ec0426b470f6 over 515 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 79 at frame 414: #3dee74597feea689 over 517 blocks
--- checkpoint 80 at frame 424: #347c966124458981 over 501 blocks
--- checkpoint 81 at frame 434: #b7159daec94f2104 over 499 blocks
+-- checkpoint 79 at frame 414: #adcd9b5ca35b51ef over 517 blocks
+-- checkpoint 80 at frame 424: #7a04f0aaac95d193 over 502 blocks
+-- checkpoint 81 at frame 434: #8bb1a00655e3ecb2 over 497 blocks
 -- checkpoint 82 at frame 444: #55fe89769a2661aa over 495 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 83 at frame 454: #d7bdd0a413122904 over 502 blocks
+-- checkpoint 83 at frame 454: #8680044ea74c393f over 502 blocks
 event sfx CriticalHit
--- checkpoint 84 at frame 464: #44d327fbaee45dc8 over 510 blocks
--- checkpoint 85 at frame 474: #6455df4a5839aff5 over 505 blocks
+-- checkpoint 84 at frame 464: #5feb4d01ae661043 over 511 blocks
+-- checkpoint 85 at frame 474: #e9a19b8a8428211f over 505 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 86 at frame 484: #4af5faeff568201f over 529 blocks
+-- checkpoint 86 at frame 484: #5dd9089bbe530aad over 530 blocks
 event sfx WaveHorn
 event sfx Attack
 event sfx Damage
 event sfx PolarityShift
 event sfx Shield
--- checkpoint 87 at frame 494: #ced7e70e3cd3c8c2 over 551 blocks
+-- checkpoint 87 at frame 494: #3b85830c35f1eb9d over 551 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 88 at frame 504: #c5fcb6236805382f over 540 blocks
--- checkpoint 89 at frame 514: #e19bea8ef43322d8 over 524 blocks
--- checkpoint 90 at frame 524: #78e2da22c16360fe over 520 blocks
+-- checkpoint 88 at frame 504: #316564ccf887aee1 over 537 blocks
+-- checkpoint 89 at frame 514: #bdf01e75751d4575 over 524 blocks
+-- checkpoint 90 at frame 524: #f71e4f1e20f898fe over 520 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 91 at frame 534: #dc042e5a49efa1c4 over 526 blocks
+-- checkpoint 91 at frame 534: #0ae19bacec006495 over 526 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 92 at frame 544: #f3c7e7143c48374a over 529 blocks
+-- checkpoint 92 at frame 544: #4b33d3d040c8ab20 over 529 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 93 at frame 554: #ce57471968eaad6c over 531 blocks
+-- checkpoint 93 at frame 554: #2a9c645325fdef42 over 530 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 94 at frame 564: #a18ac695f20fda28 over 539 blocks
--- checkpoint 95 at frame 574: #1d6ca35b3f657653 over 533 blocks
+-- checkpoint 94 at frame 564: #ff4b3524b62f5631 over 539 blocks
+-- checkpoint 95 at frame 574: #743365965a3038fa over 532 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 96 at frame 584: #1faa3f9daa270b06 over 531 blocks
--- checkpoint 97 at frame 594: #54cfc04f84d280fc over 523 blocks
--- checkpoint 98 at frame 604: #fa43a22455cf84aa over 520 blocks
+-- checkpoint 96 at frame 584: #f40caad4b098371c over 533 blocks
+-- checkpoint 97 at frame 594: #fa1b50d7efcb79e9 over 523 blocks
+-- checkpoint 98 at frame 604: #96c98ff4ac165fee over 520 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx Attack
 event sfx Damage
--- checkpoint 99 at frame 614: #9fc57e2aaefd2e27 over 544 blocks
+-- checkpoint 99 at frame 614: #4dcdf9d1271a3f84 over 544 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 100 at frame 624: #4a8e4d4950af5ea6 over 540 blocks
--- checkpoint 101 at frame 634: #3a8cf23dd5ca5dc8 over 529 blocks
+-- checkpoint 100 at frame 624: #31dfb09264198b3c over 541 blocks
+-- checkpoint 101 at frame 634: #752b603dffae7914 over 526 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 102 at frame 644: #7a37d3a548d88e83 over 542 blocks
+-- checkpoint 102 at frame 644: #43bf900569b21335 over 544 blocks
 event sfx UnitDeath
 event sfx ShieldBreak
 event sfx AbilityCast
 event sfx Defeat
 event RunEndedRequested()
--- checkpoint 103 at frame 654: #2fc15ef63f5a4aed over 592 blocks
+-- checkpoint 103 at frame 654: #f1936c2dae31f404 over 593 blocks
 == checkpoint 104 at frame 655: the battle lost in real time
 resource ShaderMaterial#a5870748b4ff12a4
   shader = Shader#547a779e7d865657
@@ -11838,26 +11838,41 @@ resource ShaderMaterial#9c64842f502567e1
   shader_parameter/frame_secondary: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/set_resonance: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool false
-resource StandardMaterial3D#43c7e84d15580620
+resource StandardMaterial3D#494623bcb2fbd4a6
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.3215)
-resource StandardMaterial3D#08db7f064ca08f64
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.1885)
+resource StandardMaterial3D#bef2451f1cf0917f
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.4478)
-resource StandardMaterial3D#029d0f0425ddc8df
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.1292)
+resource StandardMaterial3D#152a17b6250cfaca
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.5287)
-resource StandardMaterial3D#37209f32657ce543
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.0426)
+resource StandardMaterial3D#84360b13dc0286ee
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.4912)
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.5579)
+resource StandardMaterial3D#b04225bbff27de3e
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.4128)
+resource StandardMaterial3D#429bf34ffc57d7f7
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.4899)
+resource StandardMaterial3D#47debfb28f9cc307
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.5558)
 resource Shader#7b087b5eee0e3b74
   code = text[4390] #d14d180a8e621262
 resource ShaderMaterial#d6571934e0a40235
@@ -11870,26 +11885,26 @@ resource ShaderMaterial#d6571934e0a40235
   shader_parameter/burst_style: Float = Float 0.0000
 resource QuadMesh#c71396fd5f3005ad
   size = (1.0800, 1.0800)
-resource StandardMaterial3D#46a4c7b3b8b101bc
+resource StandardMaterial3D#97e744ffd50e9e3d
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.7476)
-resource StandardMaterial3D#7badca4b38344db2
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.6409)
+resource StandardMaterial3D#52c4f9fced994726
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.6223)
-resource StandardMaterial3D#3119719de2def180
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.7095)
+resource StandardMaterial3D#41f03b15c468d432
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.7482)
-resource StandardMaterial3D#37c2d922eb5badd0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.6484)
+resource StandardMaterial3D#dcc20b0da5d1eb67
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.7602)
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.6251)
 resource Shader#aedd3c38307a6eaa
   code = text[1893] #1aa1cdf173151104
 resource ShaderMaterial#75b67bd247a74baf
@@ -11910,26 +11925,26 @@ resource ShaderMaterial#d8b509daa2f2da50
   shader_parameter/burst_color: Color = Color rgba(0.7650, 0.3100, 0.3550, 1.0000)
   shader_parameter/core_color: Color = Color rgba(0.9178, 0.7585, 0.7742, 1.0000)
   shader_parameter/burst_style: Float = Float 0.0000
-resource StandardMaterial3D#f1e1695fd2409e5a
+resource StandardMaterial3D#732d838fd9d2c5c5
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.7840)
-resource StandardMaterial3D#8b86cff354006588
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.7912)
+resource StandardMaterial3D#7a3a549b2f05dc64
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.7899)
-resource StandardMaterial3D#d88dc4b6b8539cfc
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.8301)
+resource StandardMaterial3D#6bf76d329d273db6
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.8689)
-resource StandardMaterial3D#3322f0278c4530b4
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.8550)
+resource StandardMaterial3D#26d10d5a5a25630e
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.8237)
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.8435)
 resource ShaderMaterial#77295bd8e92695fd
   shader = Shader#7b087b5eee0e3b74
   render_priority = 12
@@ -12009,21 +12024,26 @@ resource ShaderMaterial#36e4cc0dd77e5e89
   shader_parameter/burst_style: Float = Float 0.0000
 resource QuadMesh#7c18f0de1434a3c4
   size = (1.4000, 1.4000)
-resource StandardMaterial3D#8ec41cbdf644b5d6
+resource StandardMaterial3D#bb95567faa17c16a
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9590)
-resource StandardMaterial3D#faeae8a77469c345
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9639)
+resource StandardMaterial3D#4edcdcc8afd74bda
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9628)
-resource StandardMaterial3D#bae7548bc99f458b
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9460)
+resource StandardMaterial3D#346e0d7f1ece8982
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9666)
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9640)
+resource StandardMaterial3D#0c93cfed97a838e6
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9657)
 resource StandardMaterial3D#8f73c25594da54b5
   transparency = 1
   blend_mode = 1
@@ -12039,91 +12059,126 @@ resource ShaderMaterial#fdc1791f664cabfe
   shader_parameter/burst_style: Float = Float 2.0000
 resource QuadMesh#d3fcb8f8df5b7791
   size = (1.6500, 1.6500)
-resource StandardMaterial3D#081d73b4312f1788
+resource StandardMaterial3D#ea0922889036adff
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9651)
-resource StandardMaterial3D#d30f9501d7b7470b
+  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9460)
+resource StandardMaterial3D#930b8f886f55f859
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9490)
-resource StandardMaterial3D#f7c6848aa7918c36
+  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9475)
+resource StandardMaterial3D#d87427586a1b6fa1
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9630)
-resource StandardMaterial3D#8fbd6f55417298ff
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9512)
-resource StandardMaterial3D#e64fae0678e7352f
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9648)
+  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9672)
 resource StandardMaterial3D#0fdbb9d66a2a06c9
   transparency = 1
   blend_mode = 1
   shading_mode = 0
   albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9559)
-resource StandardMaterial3D#fc2fe9d83464bf57
+resource StandardMaterial3D#895d8abde42e2dc1
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9464)
-resource StandardMaterial3D#fff82674ffecd1cc
+  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9590)
+resource StandardMaterial3D#9ab4d4c3bddd302a
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9543)
-resource StandardMaterial3D#3e4e148a5024a09f
+  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9628)
+resource StandardMaterial3D#4ca2702dd77cd4d5
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9511)
-resource StandardMaterial3D#996c9d634374ba9e
+  albedo_color = rgba(0.4850, 0.7100, 0.8200, 0.9666)
+resource StandardMaterial3D#c2f11c5e502a145e
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9459)
-resource StandardMaterial3D#c4c50016b9f760bb
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9651)
+resource StandardMaterial3D#cfc95209fe7c0c90
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9557)
-resource StandardMaterial3D#acabb55f051b6733
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9490)
+resource StandardMaterial3D#c84c00ab5213d11b
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9678)
-resource StandardMaterial3D#80d35ac0c02b9f7b
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9630)
+resource StandardMaterial3D#62805bd91ccdc0e9
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9566)
-resource StandardMaterial3D#1a11e0b0d3226490
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9512)
+resource StandardMaterial3D#0606866230f16697
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9653)
-resource StandardMaterial3D#bb3951f1893aa223
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9648)
+resource StandardMaterial3D#7f751384657b767a
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9671)
-resource StandardMaterial3D#03745efbd1384f3e
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9559)
+resource StandardMaterial3D#c56fe78173e9621f
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9504)
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9464)
+resource StandardMaterial3D#af39a6a5c6ab55f9
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9543)
 resource StandardMaterial3D#17efc083a6414c93
   transparency = 1
   blend_mode = 1
   shading_mode = 0
   albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.8667)
+resource StandardMaterial3D#cfc9bbbff1ab2442
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9511)
+resource StandardMaterial3D#d9a987caaf1ca760
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9459)
+resource StandardMaterial3D#5253ed7ae6104c06
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9557)
+resource StandardMaterial3D#980f851c564d51c5
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9678)
+resource StandardMaterial3D#9eb25de6acd3e26a
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9566)
+resource StandardMaterial3D#5ed0a527611abc4a
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9653)
+resource StandardMaterial3D#f5864b5d1a573e36
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9671)
+resource StandardMaterial3D#95569ec1ef4f84e1
+  transparency = 1
+  blend_mode = 1
+  shading_mode = 0
+  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9504)
 resource StandardMaterial3D#75e7054f52fbcee6
   transparency = 1
   blend_mode = 1
@@ -12144,61 +12199,11 @@ resource StandardMaterial3D#eaa59c162a82f1f5
   blend_mode = 1
   shading_mode = 0
   albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9461)
-resource StandardMaterial3D#fdbb386eb2f0caad
+resource StandardMaterial3D#0bf99220ac2bb805
   transparency = 1
   blend_mode = 1
   shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9513)
-resource StandardMaterial3D#6c415ee4067abd03
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9599)
-resource StandardMaterial3D#bbdcc2b0be975d71
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9541)
-resource StandardMaterial3D#abffdd169e674f0c
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9515)
-resource StandardMaterial3D#eb09f3441635b609
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9531)
-resource StandardMaterial3D#49f40792e57dce79
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9630)
-resource StandardMaterial3D#cf9b43e454c30d6c
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9600)
-resource StandardMaterial3D#e062c403c3063f24
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.7650, 0.3100, 0.3550, 0.9658)
-resource StandardMaterial3D#d3ffa744a193b1c9
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9669)
-resource StandardMaterial3D#1bac0830d2be8365
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9634)
-resource StandardMaterial3D#6917134346408f43
-  transparency = 1
-  blend_mode = 1
-  shading_mode = 0
-  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9447)
+  albedo_color = rgba(0.5850, 0.4950, 0.7350, 0.9513)
 resource ShaderMaterial#4418af42669befcb
   shader = Shader#e424e8af4ed8b0ef
   render_priority = 10
@@ -12218,6 +12223,37 @@ resource ShaderMaterial#3cd6940ff6966dd9
   shader_parameter/burst_color: Color = Color rgba(0.5850, 0.4950, 0.7350, 1.0000)
   shader_parameter/core_color: Color = Color rgba(0.8547, 0.8232, 0.9072, 1.0000)
   shader_parameter/burst_style: Float = Float 0.0000
+resource StyleBoxFlat#35e6226b2375a69b
+  content_margin_left = 1.0000
+  content_margin_top = 1.0000
+  content_margin_right = 1.0000
+  content_margin_bottom = 1.0000
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.2450, 0.2880, 0.3650, 1.0000)
+  corner_radius_top_left = 4
+  corner_radius_top_right = 4
+  corner_radius_bottom_right = 4
+  corner_radius_bottom_left = 4
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 7
+  shadow_offset = (0.0000, 3.0000)
+resource ShaderMaterial#0fa85a54a940cb3b
+  shader = Shader#034ec07f8c19c6d1
+  render_priority = 0
+  next_pass = null
+  shader_parameter/fade_color: Color = Color rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  shader_parameter/accent_color: Color = Color rgba(0.5950, 0.5050, 0.7250, 1.0000)
+  shader_parameter/desaturate: Float = Float 0.7200
+  shader_parameter/bottom_fade: Float = never set, shader default 0.42
+  shader_parameter/foil_primary: Color = never set, shader default vec4(0.824, 0.651, 0.353, 1.0)
+  shader_parameter/foil_secondary: Color = never set, shader default vec4(0.435, 0.675, 0.812, 1.0)
+  shader_parameter/foil_strength: Float = Float 0.0000
+  shader_parameter/shimmer_speed: Float = never set, shader default 1.1
 resource StyleBoxFlat#9e7d1f957b408112
   content_margin_left = 0.0000
   content_margin_top = 0.0000
@@ -12914,401 +12950,406 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   light_energy = 0.8500
   omni_range = 3.2000
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ MeshInstance3D visible
-  transform = [x:(-0.5028, -0.0014, -0.2254) y:(0.2253, -0.0200, -0.5025) z:(-0.0069, -0.5507, 0.0188) o:(-4.8368, 0.9990, -1.9851)]
-  material_override = StandardMaterial3D#43c7e84d15580620
+  transform = [x:(0.3574, -0.1009, 0.0895) y:(0.0909, 0.3675, 0.0515) z:(-0.0997, -0.0269, 0.3678) o:(-2.9260, 0.7228, -3.3010)]
+  material_override = StandardMaterial3D#494623bcb2fbd4a6
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[1]~ MeshInstance3D visible
-  transform = [x:(0.4245, 0.1477, 0.3317) y:(-0.3505, 0.3002, 0.3149) z:(-0.0950, -0.4474, 0.3208) o:(-4.6032, 1.3722, -2.5675)]
-  material_override = StandardMaterial3D#08db7f064ca08f64
+  transform = [x:(-0.2787, 0.2189, 0.1082) y:(0.0564, -0.1021, 0.3517) z:(0.2376, 0.2810, 0.0435) o:(-4.3385, 1.4208, -3.0584)]
+  material_override = StandardMaterial3D#bef2451f1cf0917f
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[2]~ MeshInstance3D visible
-  transform = [x:(-0.3162, -0.0101, 0.3934) y:(-0.3934, 0.0240, -0.3155) z:(-0.0124, -0.5042, -0.0228) o:(-3.8680, 1.0093, -2.2001)]
-  material_override = StandardMaterial3D#029d0f0425ddc8df
+  transform = [x:(-0.2704, -0.0328, 0.1895) y:(-0.0641, -0.2929, -0.1421) z:(0.1813, -0.1524, 0.2324) o:(-2.9852, 1.0125, -3.4382)]
+  material_override = StandardMaterial3D#152a17b6250cfaca
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[3]~ MeshInstance3D visible
-  transform = [x:(-0.1576, 0.5613, -0.4490) y:(0.6949, 0.2366, 0.0519) z:(0.1840, -0.4129, -0.5807) o:(-4.1355, 1.2822, -2.3630)]
-  material_override = StandardMaterial3D#37209f32657ce543
+  transform = [x:(0.7861, -0.1333, 0.2379) y:(0.2726, 0.3667, -0.6953) z:(0.0065, 0.7349, 0.3901) o:(-4.3294, 1.2083, -2.3970)]
+  material_override = StandardMaterial3D#84360b13dc0286ee
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[4]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[4]~ MeshInstance3D visible
+  transform = [x:(0.1210, -0.6878, -0.2839) y:(-0.3023, -0.3083, 0.6181) z:(-0.6800, 0.0147, -0.3252) o:(-4.4589, 1.3151, -2.4763)]
+  material_override = StandardMaterial3D#b04225bbff27de3e
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[5]~ MeshInstance3D visible
+  transform = [x:(-0.0159, -0.0551, 0.6220) y:(-0.6200, 0.0752, -0.0092) z:(-0.0741, -0.6176, -0.0566) o:(-3.7897, 1.4338, -2.0917)]
+  material_override = StandardMaterial3D#429bf34ffc57d7f7
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[6]~ MeshInstance3D visible
+  transform = [x:(0.0777, -0.5349, -0.1913) y:(0.5398, 0.1297, -0.1435) z:(0.1772, -0.1606, 0.5212) o:(-4.7324, 1.0919, -2.3583)]
+  material_override = StandardMaterial3D#47debfb28f9cc307
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[7]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-3.5853, 0.9200, -3.4500)]
   light_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
   light_energy = 0.6333
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[5]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[8]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-3.5853, 0.9200, -3.4500)]
   material_override = ShaderMaterial#d6571934e0a40235
   mesh = QuadMesh#c71396fd5f3005ad
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[6]~ MeshInstance3D visible
-  transform = [x:(0.1087, -0.2402, -1.0381) y:(0.3145, -0.9898, 0.2620) z:(-1.0181, -0.3314, -0.0299) o:(-3.6422, 1.2668, -3.1105)]
-  material_override = StandardMaterial3D#46a4c7b3b8b101bc
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[7]~ MeshInstance3D visible
-  transform = [x:(0.5140, 0.4904, 0.3357) y:(-0.5810, 0.3213, 0.4202) z:(0.1250, -0.5232, 0.5728) o:(-3.4686, 1.0935, -3.7050)]
-  material_override = StandardMaterial3D#7badca4b38344db2
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[8]~ MeshInstance3D visible
-  transform = [x:(-0.0586, 0.6390, -0.7085) y:(0.9521, -0.0071, -0.0851) z:(-0.0621, -0.7109, -0.6361) o:(-3.2838, 1.1529, -3.2709)]
-  material_override = StandardMaterial3D#3119719de2def180
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[9]~ MeshInstance3D visible
-  transform = [x:(0.2467, -0.0027, -0.6173) y:(0.6172, -0.0108, 0.2467) z:(-0.0110, -0.6647, -0.0015) o:(-3.4833, 1.0612, -3.6778)]
-  material_override = StandardMaterial3D#37c2d922eb5badd0
+  transform = [x:(0.5724, -0.5488, -0.0159) y:(0.5454, 0.5657, 0.1078) z:(-0.0633, -0.0888, 0.7856) o:(-3.6915, 1.1919, -3.2676)]
+  material_override = StandardMaterial3D#97e744ffd50e9e3d
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[10]~ MeshInstance3D visible
+  transform = [x:(-0.8768, 0.0019, 0.4281) y:(-0.4275, 0.0483, -0.8758) z:(-0.0229, -0.9746, -0.0425) o:(-3.3917, 1.1735, -3.4786)]
+  material_override = StandardMaterial3D#52c4f9fced994726
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[11]~ MeshInstance3D visible
+  transform = [x:(-0.8694, -0.0068, -0.1600) y:(0.1408, 0.3883, -0.7815) z:(0.0763, -0.7941, -0.3808) o:(-3.9142, 1.0709, -3.4779)]
+  material_override = StandardMaterial3D#41f03b15c468d432
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[12]~ MeshInstance3D visible
+  transform = [x:(0.5570, 0.2973, 0.6170) y:(-0.6753, 0.3713, 0.4307) z:(-0.1145, -0.7437, 0.4617) o:(-3.8572, 1.2052, -3.4203)]
+  material_override = StandardMaterial3D#dcc20b0da5d1eb67
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[13]~ MeshInstance3D visible
   transform = [x:(0.1212, 0.8714, -0.4857) y:(-0.9895, 0.1674, 0.0535) z:(0.1272, 0.4718, 0.8782) o:(-3.6779, 1.0200, -3.2956)]
   material_override = ShaderMaterial#75b67bd247a74baf
   mesh = QuadMesh#7faa1d9919f47833
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[11]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[14]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-4.4620, 0.9200, -1.9519)]
   light_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
   light_energy = 1.1333
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[12]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[15]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-4.4620, 0.9200, -1.9519)]
   material_override = ShaderMaterial#d8b509daa2f2da50
   mesh = QuadMesh#c71396fd5f3005ad
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[13]~ MeshInstance3D visible
-  transform = [x:(0.3592, -0.6761, -0.3443) y:(-0.2962, -0.4757, 0.6250) z:(-0.6985, -0.1460, -0.4421) o:(-4.4375, 1.0048, -2.1086)]
-  material_override = StandardMaterial3D#f1e1695fd2409e5a
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[14]~ MeshInstance3D visible
-  transform = [x:(0.1737, 0.7542, -0.2991) y:(-0.1055, 0.3243, 0.7564) z:(0.8044, -0.1203, 0.1637) o:(-4.5160, 1.0026, -2.1385)]
-  material_override = StandardMaterial3D#8b86cff354006588
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[15]~ MeshInstance3D visible
-  transform = [x:(-0.5606, -0.1454, -0.6775) y:(0.6247, -0.4829, -0.4134) z:(-0.2996, -0.7349, 0.4056) o:(-4.3813, 1.1253, -2.1261)]
-  material_override = StandardMaterial3D#d88dc4b6b8539cfc
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[16]~ MeshInstance3D visible
-  transform = [x:(0.8656, 0.2341, 0.4086) y:(0.1732, -0.9533, 0.1795) z:(0.4380, -0.0858, -0.8785) o:(-4.3562, 1.1497, -1.9442)]
-  material_override = StandardMaterial3D#3322f0278c4530b4
+  transform = [x:(0.1183, 0.3706, -0.8627) y:(0.7762, 0.4507, 0.3000) z:(0.5283, -0.7451, -0.2476) o:(-4.6215, 0.9971, -1.9221)]
+  material_override = StandardMaterial3D#732d838fd9d2c5c5
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[17]~ MeshInstance3D visible
+  transform = [x:(0.7115, 0.0628, 0.4269) y:(-0.3878, 0.4541, 0.5795) z:(-0.1892, -0.6944, 0.4175) o:(-4.5396, 1.1280, -2.1265)]
+  material_override = StandardMaterial3D#7a3a549b2f05dc64
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[18]~ MeshInstance3D visible
+  transform = [x:(-0.4876, 0.1977, 0.4555) y:(-0.4910, -0.2870, -0.4010) z:(0.0739, -0.6024, 0.3405) o:(-4.2817, 1.0007, -1.9975)]
+  material_override = StandardMaterial3D#6bf76d329d273db6
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[19]~ MeshInstance3D visible
+  transform = [x:(0.4130, 0.9647, 0.0436) y:(0.7539, -0.3518, 0.6411) z:(0.6034, -0.2208, -0.8308) o:(-4.3755, 1.0964, -2.0547)]
+  material_override = StandardMaterial3D#26d10d5a5a25630e
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[20]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.8568, 0.9482, -3.3604)]
   material_override = ShaderMaterial#77295bd8e92695fd
   mesh = QuadMesh#da43af7da69c512f
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[18]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[21]~ MeshInstance3D visible
   transform = [x:(-0.9667, -0.0051, 0.2560) y:(0.1576, -0.7999, 0.5790) z:(0.2018, 0.6001, 0.7741) o:(-1.6335, 0.9350, -2.7010)]
   material_override = ShaderMaterial#2b76d59698f1bc48
   mesh = QuadMesh#7c30f500aca18842
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[19]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[22]~ MeshInstance3D visible
   transform = [x:(0.5417, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 0.5417) o:(-3.5718, 0.2700, -3.4727)]
   material_override = StandardMaterial3D#ea52cb527fb62ee7
   mesh = TorusMesh#3dcb3ed45135b00d
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[20]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[23]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-3.5718, 1.0200, -3.4727)]
   light_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   light_energy = 3.3857
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[21]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[24]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-3.5718, 1.0500, -3.4727)]
   material_override = ShaderMaterial#32edbc07fca2d3ae
   mesh = QuadMesh#ba07b7d52d679db6
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[22]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[25]~ MeshInstance3D visible
   transform = [x:(-0.2540, -0.7865, 0.3846) y:(0.8672, -0.1711, 0.2228) z:(-0.1201, 0.4279, 0.7958) o:(-4.1178, 1.0200, -2.6098)]
   material_override = ShaderMaterial#3c3be3f1f7e5826d
   mesh = QuadMesh#2c7342f27ff28fe5
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[23]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[26]~ MeshInstance3D visible
   transform = [x:(-0.8669, -0.2810, 0.0203) y:(0.2548, -0.7542, 0.4440) z:(-0.1201, 0.4279, 0.7958) o:(-4.1178, 1.0200, -2.6098)]
   material_override = ShaderMaterial#d6b25addb6f063f2
   mesh = QuadMesh#2c7342f27ff28fe5
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[24]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[27]~ MeshInstance3D visible
   transform = [x:(0.4865, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 0.4865) o:(-3.5718, 0.2500, -3.4727)]
   material_override = StandardMaterial3D#d1db149c30c3a920
   mesh = TorusMesh#3dcb3ed45135b00d
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[25]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[28]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-3.5718, 0.9900, -3.4727)]
   material_override = ShaderMaterial#d4d9c59dd9054497
   mesh = QuadMesh#ba07b7d52d679db6
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[26]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[29]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.9200, -3.4500)]
   light_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   light_energy = 2.9037
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[27]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[30]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-5.1788, 0.9200, -3.4500)]
   material_override = ShaderMaterial#36e4cc0dd77e5e89
   mesh = QuadMesh#7c18f0de1434a3c4
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[28]~ MeshInstance3D visible
-  transform = [x:(-0.5624, 0.0594, 0.4973) y:(-0.4893, -0.2251, -0.5264) z:(0.1071, -0.7162, 0.2066) o:(-5.1721, 0.9589, -3.4988)]
-  material_override = StandardMaterial3D#8ec41cbdf644b5d6
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[29]~ MeshInstance3D visible
-  transform = [x:(0.3577, 0.9223, 0.4214) y:(0.5249, -0.5508, 0.7598) z:(0.8676, -0.0470, -0.6335) o:(-5.2220, 0.9556, -3.4706)]
-  material_override = StandardMaterial3D#faeae8a77469c345
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[30]~ MeshInstance3D visible
-  transform = [x:(0.3587, -0.5488, 0.6973) y:(-0.7529, 0.2098, 0.5524) z:(-0.4696, -0.7556, -0.3531) o:(-5.1375, 0.9812, -3.4211)]
-  material_override = StandardMaterial3D#8ec41cbdf644b5d6
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[31]~ MeshInstance3D visible
-  transform = [x:(-0.4233, 0.4437, 1.2118) y:(-0.7591, -1.1170, 0.1438) z:(1.0436, -0.6325, 0.5961) o:(-5.2295, 0.9474, -3.4214)]
-  material_override = StandardMaterial3D#bae7548bc99f458b
+  transform = [x:(0.5486, -0.7964, -0.8468) y:(0.4033, -0.7478, 0.9646) z:(-1.0903, -0.6773, -0.0693) o:(-5.1877, 0.9824, -3.3970)]
+  material_override = StandardMaterial3D#bb95567faa17c16a
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[32]~ MeshInstance3D visible
+  transform = [x:(1.0315, 0.1777, 0.1055) y:(-0.1305, 0.1436, 1.0339) z:(0.1602, -1.0269, 0.1628) o:(-5.1606, 0.9554, -3.4898)]
+  material_override = StandardMaterial3D#4edcdcc8afd74bda
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[33]~ MeshInstance3D visible
+  transform = [x:(-0.5115, 0.8147, -0.6241) y:(0.9234, 0.6696, 0.1173) z:(0.4477, -0.4503, -0.9548) o:(-5.1317, 0.9646, -3.4220)]
+  material_override = StandardMaterial3D#346e0d7f1ece8982
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[34]~ MeshInstance3D visible
+  transform = [x:(0.7882, -0.0235, 0.0430) y:(-0.0436, -0.0208, 0.7883) z:(-0.0223, -0.7891, -0.0220) o:(-5.1629, 0.9503, -3.4856)]
+  material_override = StandardMaterial3D#0c93cfed97a838e6
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[35]~ MeshInstance3D visible
   transform = [x:(0.4466, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 0.4466) o:(-5.1788, 0.2700, -3.4500)]
   material_override = StandardMaterial3D#8f73c25594da54b5
   mesh = TorusMesh#3dcb3ed45135b00d
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[33]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[36]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-5.1788, 0.9200, -3.4500)]
   material_override = ShaderMaterial#fdc1791f664cabfe
   mesh = QuadMesh#d3fcb8f8df5b7791
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[34]~ MeshInstance3D visible
-  transform = [x:(-0.0882, 0.2023, -0.8922) y:(0.9026, 0.1654, -0.0518) z:(0.1492, -0.8812, -0.2145) o:(-5.2105, 0.9661, -3.4945)]
-  material_override = StandardMaterial3D#081d73b4312f1788
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[35]~ MeshInstance3D visible
-  transform = [x:(0.0650, -0.7543, 0.2421) y:(-0.2612, 0.2089, 0.7211) z:(-0.7479, -0.1385, -0.2308) o:(-5.2107, 0.9821, -3.4007)]
-  material_override = StandardMaterial3D#d30f9501d7b7470b
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[36]~ MeshInstance3D visible
-  transform = [x:(0.3189, 0.8766, -0.4022) y:(0.1662, 0.3673, 0.9324) z:(0.9500, -0.3586, -0.0281) o:(-5.1549, 0.9662, -3.4850)]
-  material_override = StandardMaterial3D#f7c6848aa7918c36
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[37]~ MeshInstance3D visible
-  transform = [x:(0.6062, -0.4688, -0.0391) y:(0.4386, 0.5403, 0.3232) z:(-0.1699, -0.2777, 0.6948) o:(-5.1439, 0.9699, -3.4446)]
-  material_override = StandardMaterial3D#8fbd6f55417298ff
+  transform = [x:(0.2451, -0.9144, -0.1666) y:(-0.5199, -0.2776, 0.7593) z:(-0.7704, -0.1035, -0.5653) o:(-5.1706, 0.9543, -3.5024)]
+  material_override = StandardMaterial3D#ea0922889036adff
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[38]~ MeshInstance3D visible
-  transform = [x:(0.0502, 0.9567, -0.1867) y:(-0.4322, 0.1894, 0.8544) z:(0.8737, 0.0387, 0.4333) o:(-5.1407, 0.9741, -3.4952)]
-  material_override = StandardMaterial3D#e64fae0678e7352f
+  transform = [x:(0.2338, 0.9097, -0.1135) y:(-0.2842, 0.1833, 0.8836) z:(0.8716, -0.1843, 0.3185) o:(-5.1969, 0.9535, -3.5124)]
+  material_override = StandardMaterial3D#930b8f886f55f859
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[39]~ MeshInstance3D visible
-  transform = [x:(0.6499, -0.3148, 0.0816) y:(0.0553, 0.2869, 0.6654) z:(-0.3205, -0.5889, 0.2805) o:(-5.2197, 0.9513, -3.4960)]
-  material_override = StandardMaterial3D#0fdbb9d66a2a06c9
+  transform = [x:(-0.5859, -0.0853, -0.7610) y:(0.7201, -0.3871, -0.5111) z:(-0.2603, -0.8789, 0.2989) o:(-5.1519, 0.9945, -3.5082)]
+  material_override = StandardMaterial3D#d87427586a1b6fa1
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[40]~ MeshInstance3D visible
-  transform = [x:(0.7457, -0.7305, 0.5678) y:(-0.2663, 0.5289, 1.0303) z:(-0.8861, -0.7738, 0.1682) o:(-5.2364, 0.9756, -3.4502)]
-  material_override = StandardMaterial3D#fc2fe9d83464bf57
+  transform = [x:(0.9898, 0.1845, 0.4381) y:(0.0863, -1.0648, 0.2535) z:(0.4674, -0.1941, -0.9744) o:(-5.1435, 1.0027, -3.4474)]
+  material_override = StandardMaterial3D#0fdbb9d66a2a06c9
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[41]~ MeshInstance3D visible
-  transform = [x:(0.1692, 0.0158, 0.7087) y:(-0.6456, -0.2975, 0.1608) z:(0.2928, -0.6652, -0.0551) o:(-5.1802, 0.9840, -3.4014)]
-  material_override = StandardMaterial3D#fff82674ffecd1cc
+  transform = [x:(-0.5624, 0.0594, 0.4973) y:(-0.4893, -0.2251, -0.5264) z:(0.1071, -0.7162, 0.2066) o:(-5.1702, 0.9705, -3.5124)]
+  material_override = StandardMaterial3D#895d8abde42e2dc1
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[42]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[42]~ MeshInstance3D visible
+  transform = [x:(0.3577, 0.9223, 0.4214) y:(0.5249, -0.5508, 0.7598) z:(0.8676, -0.0470, -0.6335) o:(-5.2340, 0.9662, -3.4763)]
+  material_override = StandardMaterial3D#9ab4d4c3bddd302a
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[43]~ MeshInstance3D visible
+  transform = [x:(0.3587, -0.5488, 0.6973) y:(-0.7529, 0.2098, 0.5524) z:(-0.4696, -0.7556, -0.3531) o:(-5.1261, 0.9989, -3.4131)]
+  material_override = StandardMaterial3D#895d8abde42e2dc1
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[44]~ MeshInstance3D visible
+  transform = [x:(-0.4233, 0.4437, 1.2118) y:(-0.7591, -1.1170, 0.1438) z:(1.0436, -0.6325, 0.5961) o:(-5.2435, 0.9557, -3.4134)]
+  material_override = StandardMaterial3D#4ca2702dd77cd4d5
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[45]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-4.2140, 0.9200, -2.4577)]
   light_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   light_energy = 2.9037
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[43]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[46]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-4.2140, 0.9200, -2.4577)]
   material_override = ShaderMaterial#36e4cc0dd77e5e89
   mesh = QuadMesh#7c18f0de1434a3c4
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[44]~ MeshInstance3D visible
-  transform = [x:(0.7178, -0.0287, -0.2516) y:(0.2452, -0.1106, 0.7121) z:(-0.0634, -0.7526, -0.0951) o:(-4.1737, 0.9702, -2.4545)]
-  material_override = StandardMaterial3D#3e4e148a5024a09f
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[45]~ MeshInstance3D visible
-  transform = [x:(0.4841, -0.3366, 1.1461) y:(-0.0249, 1.2335, 0.3728) z:(-1.1942, -0.1622, 0.4568) o:(-4.2269, 0.9771, -2.4319)]
-  material_override = StandardMaterial3D#996c9d634374ba9e
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[46]~ MeshInstance3D visible
-  transform = [x:(0.7706, 0.1708, -0.5364) y:(0.4984, 0.2157, 0.7848) z:(0.2617, -0.9138, 0.0850) o:(-4.2180, 0.9675, -2.4186)]
-  material_override = StandardMaterial3D#c4c50016b9f760bb
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[47]~ MeshInstance3D visible
-  transform = [x:(-0.0010, -0.2099, -0.7644) y:(0.7925, -0.0165, 0.0034) z:(-0.0168, -0.7642, 0.2098) o:(-4.1940, 0.9837, -2.4975)]
-  material_override = StandardMaterial3D#acabb55f051b6733
+  transform = [x:(-0.0882, 0.2023, -0.8922) y:(0.9026, 0.1654, -0.0518) z:(0.1492, -0.8812, -0.2145) o:(-4.2388, 0.9555, -2.4925)]
+  material_override = StandardMaterial3D#c2f11c5e502a145e
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[48]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[48]~ MeshInstance3D visible
+  transform = [x:(0.0650, -0.7543, 0.2421) y:(-0.2612, 0.2089, 0.7211) z:(-0.7479, -0.1385, -0.2308) o:(-4.2389, 0.9680, -2.4191)]
+  material_override = StandardMaterial3D#cfc95209fe7c0c90
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[49]~ MeshInstance3D visible
+  transform = [x:(0.3189, 0.8766, -0.4022) y:(0.1662, 0.3673, 0.9324) z:(0.9500, -0.3586, -0.0281) o:(-4.1953, 0.9556, -2.4851)]
+  material_override = StandardMaterial3D#c84c00ab5213d11b
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[50]~ MeshInstance3D visible
+  transform = [x:(0.6062, -0.4688, -0.0391) y:(0.4386, 0.5403, 0.3232) z:(-0.1699, -0.2777, 0.6948) o:(-4.1867, 0.9585, -2.4534)]
+  material_override = StandardMaterial3D#62805bd91ccdc0e9
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[51]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.9200, -3.4500)]
   light_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   light_energy = 2.9037
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[49]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[52]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-5.1788, 0.9200, -3.4500)]
   material_override = ShaderMaterial#36e4cc0dd77e5e89
   mesh = QuadMesh#7c18f0de1434a3c4
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[50]~ MeshInstance3D visible
-  transform = [x:(0.4328, 0.4970, -0.5230) y:(0.4465, 0.2946, 0.6495) z:(0.5668, -0.6117, -0.1122) o:(-5.1967, 0.9631, -3.4301)]
-  material_override = StandardMaterial3D#80d35ac0c02b9f7b
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[51]~ MeshInstance3D visible
-  transform = [x:(0.6561, 0.7731, -0.1872) y:(0.6446, -0.3746, 0.7123) z:(0.4661, -0.5703, -0.7216) o:(-5.1585, 0.9516, -3.4736)]
-  material_override = StandardMaterial3D#1a11e0b0d3226490
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[52]~ MeshInstance3D visible
-  transform = [x:(-1.2874, -0.0922, 0.2760) y:(-0.0821, 1.3161, 0.0564) z:(-0.2792, 0.0379, -1.2895) o:(-5.2069, 0.9522, -3.4707)]
-  material_override = StandardMaterial3D#bb3951f1893aa223
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[53]~ MeshInstance3D visible
-  transform = [x:(-0.4244, 1.1950, 0.1389) y:(-1.1314, -0.4466, 0.3846) z:(0.4089, 0.0048, 1.2084) o:(-5.1707, 0.9634, -3.4248)]
-  material_override = StandardMaterial3D#03745efbd1384f3e
+  transform = [x:(0.0502, 0.9567, -0.1867) y:(-0.4322, 0.1894, 0.8544) z:(0.8737, 0.0387, 0.4333) o:(-5.1490, 0.9617, -3.4854)]
+  material_override = StandardMaterial3D#0606866230f16697
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[54]~ MeshInstance3D visible
+  transform = [x:(0.6499, -0.3148, 0.0816) y:(0.0553, 0.2869, 0.6654) z:(-0.3205, -0.5889, 0.2805) o:(-5.2108, 0.9439, -3.4860)]
+  material_override = StandardMaterial3D#7f751384657b767a
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[55]~ MeshInstance3D visible
+  transform = [x:(0.7457, -0.7305, 0.5678) y:(-0.2663, 0.5289, 1.0303) z:(-0.8861, -0.7738, 0.1682) o:(-5.2239, 0.9629, -3.4502)]
+  material_override = StandardMaterial3D#c56fe78173e9621f
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[56]~ MeshInstance3D visible
+  transform = [x:(0.1692, 0.0158, 0.7087) y:(-0.6456, -0.2975, 0.1608) z:(0.2928, -0.6652, -0.0551) o:(-5.1799, 0.9695, -3.4120)]
+  material_override = StandardMaterial3D#af39a6a5c6ab55f9
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[57]~ MeshInstance3D visible
   transform = [x:(0.3907, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 0.3907) o:(-5.1788, 0.2500, -3.4500)]
   material_override = StandardMaterial3D#17efc083a6414c93
   mesh = TorusMesh#3dcb3ed45135b00d
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[55]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[58]~ MeshInstance3D visible
+  transform = [x:(0.7178, -0.0287, -0.2516) y:(0.2452, -0.1106, 0.7121) z:(-0.0634, -0.7526, -0.0951) o:(-5.1251, 0.9379, -3.4458)]
+  material_override = StandardMaterial3D#cfc9bbbff1ab2442
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[59]~ MeshInstance3D visible
+  transform = [x:(0.4841, -0.3366, 1.1461) y:(-0.0249, 1.2335, 0.3728) z:(-1.1942, -0.1622, 0.4568) o:(-5.1960, 0.9470, -3.4157)]
+  material_override = StandardMaterial3D#d9a987caaf1ca760
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[60]~ MeshInstance3D visible
+  transform = [x:(0.7706, 0.1708, -0.5364) y:(0.4984, 0.2157, 0.7848) z:(0.2617, -0.9138, 0.0850) o:(-5.1841, 0.9342, -3.3979)]
+  material_override = StandardMaterial3D#5253ed7ae6104c06
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[61]~ MeshInstance3D visible
+  transform = [x:(-0.0010, -0.2099, -0.7644) y:(0.7925, -0.0165, 0.0034) z:(-0.0168, -0.7642, 0.2098) o:(-5.1520, 0.9558, -3.5031)]
+  material_override = StandardMaterial3D#980f851c564d51c5
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[62]~ MeshInstance3D visible
+  transform = [x:(0.4328, 0.4970, -0.5230) y:(0.4465, 0.2946, 0.6495) z:(0.5668, -0.6117, -0.1122) o:(-5.2027, 0.9284, -3.4235)]
+  material_override = StandardMaterial3D#9eb25de6acd3e26a
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[63]~ MeshInstance3D visible
+  transform = [x:(0.6561, 0.7731, -0.1872) y:(0.6446, -0.3746, 0.7123) z:(0.4661, -0.5703, -0.7216) o:(-5.1517, 0.9130, -3.4814)]
+  material_override = StandardMaterial3D#5ed0a527611abc4a
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[64]~ MeshInstance3D visible
+  transform = [x:(-1.2874, -0.0922, 0.2760) y:(-0.0821, 1.3161, 0.0564) z:(-0.2792, 0.0379, -1.2895) o:(-5.2163, 0.9138, -3.4776)]
+  material_override = StandardMaterial3D#f5864b5d1a573e36
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[65]~ MeshInstance3D visible
+  transform = [x:(-0.4244, 1.1950, 0.1389) y:(-1.1314, -0.4466, 0.3846) z:(0.4089, 0.0048, 1.2084) o:(-5.1680, 0.9288, -3.4165)]
+  material_override = StandardMaterial3D#95569ec1ef4f84e1
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[66]~ MeshInstance3D visible
   transform = [x:(0.9842, -0.8366, 0.0637) y:(0.4298, 0.5870, 1.0692) z:(-0.7205, -0.7926, 0.7248) o:(-5.2165, 0.9436, -3.5040)]
   material_override = StandardMaterial3D#75e7054f52fbcee6
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[56]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[67]~ MeshInstance3D visible
   transform = [x:(0.6566, 0.5759, -1.0144) y:(0.9441, 0.4213, 0.8503) z:(0.6851, -1.1325, -0.1995) o:(-5.1699, 0.9103, -3.3965)]
   material_override = StandardMaterial3D#6392fdaa61589e7b
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[57]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[68]~ MeshInstance3D visible
   transform = [x:(0.3870, 1.3000, 0.0398) y:(0.9857, -0.3203, 0.8759) z:(0.8485, -0.2209, -1.0357) o:(-5.1543, 0.9081, -3.4291)]
   material_override = StandardMaterial3D#db92eec6540162b7
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[58]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[69]~ MeshInstance3D visible
   transform = [x:(0.7554, 0.0823, -0.3203) y:(0.3072, 0.1214, 0.7556) z:(0.1225, -0.8115, 0.0805) o:(-5.1592, 0.9275, -3.3904)]
   material_override = StandardMaterial3D#eaa59c162a82f1f5
   mesh = ArrayMesh#493cf4581854ae42
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[59]~ MeshInstance3D visible
-  transform = [x:(-0.8597, 0.0149, -0.8146) y:(0.7748, -0.3512, -0.8241) z:(-0.2519, -1.1311, 0.2452) o:(-5.1127, 0.9561, -3.4230)]
-  material_override = StandardMaterial3D#fdbb386eb2f0caad
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[60]~ MeshInstance3D visible
-  transform = [x:(0.8962, -0.1578, 0.8211) y:(-0.3704, 1.0043, 0.5972) z:(-0.7497, -0.6848, 0.6866) o:(-5.2227, 0.9422, -3.4082)]
-  material_override = StandardMaterial3D#6c415ee4067abd03
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[61]~ MeshInstance3D visible
-  transform = [x:(0.9991, 0.0335, -0.2954) y:(0.2430, 0.5045, 0.8792) z:(0.1712, -0.9116, 0.4757) o:(-5.1626, 0.9277, -3.4919)]
-  material_override = StandardMaterial3D#bbdcc2b0be975d71
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[62]~ MeshInstance3D visible
-  transform = [x:(-0.9978, -0.4897, 0.7604) y:(-0.7196, 1.1158, -0.2256) z:(-0.5480, -0.5735, -1.0884) o:(-5.2546, 0.9154, -3.4456)]
-  material_override = StandardMaterial3D#abffdd169e674f0c
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[63]~ MeshInstance3D visible
-  transform = [x:(0.2659, -0.9306, -0.2314) y:(-0.0367, -0.2498, 0.9626) z:(-0.9582, -0.2487, -0.1011) o:(-5.1482, 0.9474, -3.4170)]
-  material_override = StandardMaterial3D#eb09f3441635b609
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[64]~ MeshInstance3D visible
-  transform = [x:(0.2148, 0.2471, 0.8384) y:(-0.7147, -0.4473, 0.3149) z:(0.5031, -0.7409, 0.0894) o:(-5.1629, 0.9399, -3.4797)]
-  material_override = StandardMaterial3D#49f40792e57dce79
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[65]~ MeshInstance3D visible
-  transform = [x:(0.9445, -0.2757, -0.4301) y:(0.4988, 0.3026, 0.9014) z:(-0.1103, -0.9927, 0.3942) o:(-5.1442, 0.9442, -3.4351)]
-  material_override = StandardMaterial3D#cf9b43e454c30d6c
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[66]~ MeshInstance3D visible
-  transform = [x:(-0.1278, 1.0964, 0.3555) y:(-0.8756, -0.3250, 0.6874) z:(0.7496, -0.1927, 0.8637) o:(-5.1431, 0.9113, -3.4347)]
-  material_override = StandardMaterial3D#e062c403c3063f24
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[67]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[70]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.8700, -3.4500)]
   light_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
   light_energy = 3.5738
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[68]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[71]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-4.2140, 0.9200, -2.4577)]
   light_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   light_energy = 2.9037
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[69]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[72]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-4.2140, 0.9200, -2.4577)]
   material_override = ShaderMaterial#36e4cc0dd77e5e89
   mesh = QuadMesh#7c18f0de1434a3c4
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[70]~ MeshInstance3D visible
-  transform = [x:(0.0857, 0.7660, -0.5100) y:(0.8737, 0.0932, 0.2867) z:(0.2890, -0.5087, -0.7154) o:(-4.2307, 0.9510, -2.4352)]
-  material_override = StandardMaterial3D#d3ffa744a193b1c9
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[71]~ MeshInstance3D visible
-  transform = [x:(0.7446, 0.3343, -0.8059) y:(0.8506, -0.0427, 0.7682) z:(0.1939, -1.0963, -0.2757) o:(-4.1926, 0.9715, -2.4346)]
-  material_override = StandardMaterial3D#1bac0830d2be8365
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[72]~ MeshInstance3D visible
-  transform = [x:(0.4466, 0.1901, 0.6156) y:(-0.6154, -0.0961, 0.4761) z:(0.1909, -0.7545, 0.0945) o:(-4.1982, 0.9649, -2.5134)]
-  material_override = StandardMaterial3D#6917134346408f43
-  mesh = ArrayMesh#493cf4581854ae42
-  surface_material_override/0 = null
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[73]~ MeshInstance3D visible
+  transform = [x:(-0.8597, 0.0149, -0.8146) y:(0.7748, -0.3512, -0.8241) z:(-0.2519, -1.1311, 0.2452) o:(-4.1645, 0.9839, -2.4375)]
+  material_override = StandardMaterial3D#0bf99220ac2bb805
+  mesh = ArrayMesh#493cf4581854ae42
+  surface_material_override/0 = null
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[74]~ MeshInstance3D visible
   transform = [x:(0.5417, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 0.5417) o:(1.3284, 0.2700, -3.4853)]
   material_override = StandardMaterial3D#ea52cb527fb62ee7
   mesh = TorusMesh#3dcb3ed45135b00d
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[74]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[75]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.3284, 1.0200, -3.4853)]
   light_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   light_energy = 3.3857
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[75]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[76]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(1.3284, 1.0500, -3.4853)]
   material_override = ShaderMaterial#32edbc07fca2d3ae
   mesh = QuadMesh#ba07b7d52d679db6
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[76]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[77]~ MeshInstance3D visible
   transform = [x:(-0.9832, -0.0124, 0.1823) y:(0.1171, -0.8089, 0.5762) z:(0.1403, 0.5878, 0.7967) o:(-1.4428, 0.9850, -2.9715)]
   material_override = ShaderMaterial#4418af42669befcb
   mesh = QuadMesh#e62fa47a2380d3f6
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[77]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[78]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-4.2140, 0.9500, -2.4577)]
   material_override = ShaderMaterial#3cd6940ff6966dd9
   mesh = QuadMesh#ba07b7d52d679db6
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[78]~ OmniLight3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[79]~ OmniLight3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-4.2140, 0.9200, -2.4577)]
   light_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   light_energy = 2.9037
   omni_range = 3.8000
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[79]~ MeshInstance3D visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[80]~ MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(-4.2140, 0.9200, -2.4577)]
   material_override = ShaderMaterial#36e4cc0dd77e5e89
   mesh = QuadMesh#7c18f0de1434a3c4
@@ -13419,6 +13460,75 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~/[1
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#107245ae0850a6e2
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
+  position = (20.0000, 17.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
+  custom_minimum_size = (160.0000, 226.0000)
+  layout_mode = 0
+  offset_left = 20.0000
+  offset_top = 17.0000
+  offset_right = 180.0000
+  offset_bottom = 243.0000
+  rotation = -0.0838
+  pivot_offset = (80.0000, 113.0000)
+  theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (158.0000, 2.0000)
+  minimum_size = (0.0000, 2.0000)
+  custom_minimum_size = (0.0000, 2.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  mouse_filter = 2
+  color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
+  material = ShaderMaterial#0fa85a54a940cb3b
+  custom_minimum_size = (0.0000, 52.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#4317512428274764
+  expand_mode = 1
+  stretch_mode = 6
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
+  position = (0.0000, 117.0000)
+  size = (142.0000, 76.0000)
+  minimum_size = (1.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  mouse_filter = 2
+  theme_override_colors/default_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
+  bbcode_enabled = true
+  text = text[347] #7b31c5fb8deeebc7
+  scroll_active = false
+  meta_underlined = false
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
+  position = (0.0000, 1.0000)
+  size = (112.0000, 13.0000)
+  minimum_size = (1.0000, 13.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "HULL TOO LOW"
+  vertical_alignment = 1
+  clip_text = true
+  text_overrun_behavior = 3
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~ PanelContainer (CardWidget) visible
   position = (308.0000, 5.4800)
   size = (160.0000, 226.0000)
@@ -13433,28 +13543,6 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[5]~ PanelCo
   rotation = -0.0168
   pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[0]~ Control visible
-  position = (196.0000, 64.0000)
-  size = (348.0000, 74.0000)
-  minimum_size = (0.0000, 0.0000)
-  modulate = rgba(1.0000, 1.0000, 1.0000, 0.9473)
-  layout_mode = 0
-  offset_left = 196.0000
-  offset_top = 64.0000
-  offset_right = 544.0000
-  offset_bottom = 138.0000
-  mouse_filter = 2
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[0]~/[0]~ PanelContainer visible
-  position = (-1.4766, 0.0000)
-  size = (263.0000, 64.0000)
-  minimum_size = (263.0000, 64.0000)
-  custom_minimum_size = (260.0000, 62.0000)
-  layout_mode = 0
-  offset_left = -1.4766
-  offset_right = 261.5234
-  offset_bottom = 64.0000
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#d41422211a17150e
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 16.0000)
   size = (180.0000, 33.0000)
@@ -13734,25 +13822,3 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   material_override = ShaderMaterial#9c64842f502567e1
   mesh = QuadMesh#9606262e95b1408a
   surface_material_override/0 = null
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[0]~ Control visible
-  position = (196.0000, 64.0000)
-  size = (348.0000, 74.0000)
-  minimum_size = (0.0000, 0.0000)
-  modulate = rgba(1.0000, 1.0000, 1.0000, 0.9715)
-  layout_mode = 0
-  offset_left = 196.0000
-  offset_top = 64.0000
-  offset_right = 544.0000
-  offset_bottom = 138.0000
-  mouse_filter = 2
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[0]~/[0]~ PanelContainer visible
-  position = (-0.7988, 0.0000)
-  size = (263.0000, 64.0000)
-  minimum_size = (263.0000, 64.0000)
-  custom_minimum_size = (260.0000, 62.0000)
-  layout_mode = 0
-  offset_left = -0.7988
-  offset_right = 262.2012
-  offset_bottom = 64.0000
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#d41422211a17150e

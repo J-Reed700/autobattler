@@ -66,6 +66,7 @@ public sealed class SchedulerTests : IDisposable
     public async Task ABuildHoldsItsConfigurationsBuildOutputLock()
     {
         var unlocked = new List<BuildTarget>();
+        int heldCount = 0;
         var executor = new FakeExecutor
         {
             OnBuild = async target =>
@@ -78,7 +79,7 @@ public sealed class SchedulerTests : IDisposable
                 }
                 catch (OperationCanceledException)
                 {
-                    // Held by the build, as it must be.
+                    Interlocked.Increment(ref heldCount);
                 }
             },
         };
@@ -86,6 +87,42 @@ public sealed class SchedulerTests : IDisposable
         await RunAsync(executor, TestSteps.Test("test-app", App), Release("arch-Release", App));
 
         Assert.Empty(unlocked);
+        Assert.Equal(2, heldCount);
+    }
+
+    [Fact]
+    public async Task AllBuildsInAConfigurationFinishBeforeItsTestsStartAndLockStaysHeld()
+    {
+        var unlocked = new List<BuildTarget>();
+        int heldDuringTests = 0;
+        var executor = new FakeExecutor
+        {
+            OnTest = async target =>
+            {
+                using var brief = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));
+                try
+                {
+                    using Slot taken = await Slots(2).BuildOutput(target.Configuration).AcquireAsync(brief.Token);
+                    unlocked.Add(target);
+                }
+                catch (OperationCanceledException)
+                {
+                    Interlocked.Increment(ref heldDuringTests);
+                }
+            },
+        };
+
+        await RunAsync(executor, TestSteps.Test("test-app", App), TestSteps.Test("test-domain", Domain));
+
+        Assert.Empty(unlocked);
+        Assert.Equal(2, heldDuringTests);
+        int lastBuild = Math.Max(
+            executor.Commands.IndexOf($"build {App} (Debug)"),
+            executor.Commands.IndexOf($"build {Domain} (Debug)"));
+        int firstTest = Math.Min(
+            executor.Commands.IndexOf($"test {App} (Debug)"),
+            executor.Commands.IndexOf($"test {Domain} (Debug)"));
+        Assert.True(lastBuild < firstTest, $"Expected all builds before first test: {string.Join(", ", executor.Commands)}");
     }
 
     [Fact]

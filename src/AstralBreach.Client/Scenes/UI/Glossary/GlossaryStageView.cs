@@ -184,7 +184,7 @@ internal sealed class GlossaryStageView
             Visible = false,
             MouseFilter = Control.MouseFilterEnum.Stop
         };
-        bar.AddThemeStyleboxOverride("panel", AstralPalette.MakePanelStyle(GlossaryPalette.BreadcrumbBarBg, AstralPalette.PanelBorder, cornerRadius: 8, borderWidth: 1));
+        bar.AddThemeStyleboxOverride("panel", AstralUiKit.MakeTacticalPanel(GlossaryPalette.BreadcrumbBarBg, AstralPalette.PanelBorder, cornerRadius: 4, borderWidth: 1, shadowSize: 8));
         bar.GuiInput += onBackInput;
         stackStage.AddChild(bar);
 

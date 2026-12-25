@@ -36,6 +36,8 @@ public sealed class CardCostSnapshotTests
         CardSnapshot pact = TestHelpers.CreateBattle(_catalog, setup).GetSnapshot().Deck.Hand.Single();
 
         Assert.Equal(canPay, pact.Cost.CanPayHealthCost);
+        Assert.Equal(canPay, pact.Cost.IsAffordable);
+        Assert.Equal(canPay ? BattleCommandError.None : BattleCommandError.CommanderHpTooLow, pact.Cost.Refusal);
     }
 
     [Theory]
@@ -47,7 +49,10 @@ public sealed class CardCostSnapshotTests
     {
         var card = new CardDefId(cardId);
         var unupgraded = new EnergyCostSnapshot(cost, isXCost, XBonus: 0);
-        var upgraded = new EnergyCostSnapshot(upgradedCost, isXCost, upgradedXBonus);
+        var upgraded = new EnergyCostSnapshot(upgradedCost, isXCost, upgradedXBonus)
+        {
+            IsBelowPrintedCost = !isXCost && upgradedCost < cost
+        };
 
         RunSnapshot deck = ResumedWithBothLevelsInTheDeck(card);
         RunSnapshot reward = ResumedOnARewardOfferingBothLevels(card);

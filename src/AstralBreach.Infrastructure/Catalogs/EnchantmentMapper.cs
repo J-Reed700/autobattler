@@ -16,8 +16,8 @@ internal static class EnchantmentMapper
 
     private static CardEnchantmentDefinition ToDefinition(EnchantmentDto enchantment, EntryFields fields) => new(
         Id: new EnchantmentDefId(enchantment.Id),
-        Name: fields.StatedText(nameof(enchantment.Name), enchantment.Name),
-        Description: fields.StatedText(nameof(enchantment.Description), enchantment.Description),
+        Name: fields.NonBlankText(nameof(enchantment.Name), enchantment.Name),
+        Description: fields.NonBlankText(nameof(enchantment.Description), enchantment.Description),
         StatBonuses: new StatModifier
         {
             MaxHp = enchantment.BonusMaxHp,

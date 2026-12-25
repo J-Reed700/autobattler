@@ -1,7 +1,6 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Domain.Events;
-using AstralBreach.Domain.Primitives;
 using Godot;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
@@ -26,8 +25,7 @@ internal sealed class AttackExecutedEffect : BoardEventEffect<AttackExecutedEven
         Color attackColor = ev.IsCritical ? AstralPalette.Gold : (accent?.Primary ?? profile.PrimaryColor);
         Color burstColor = accent?.Secondary ?? profile.PrimaryColor;
 
-        HexCoord fromHex = attacker.Snapshot.Position;
-        if (fromHex.DistanceTo(target.Hex) <= 1)
+        if (BoardUnitQueries.AreAdjacent(attacker, target))
         {
             cues.Add(new MeleeAttackCue(ev.AttackerId, target.Position, ev.IsCritical));
             cues.Add(new SlashArcCue(attacker.Position, target.Position, attackColor, ev.IsCritical));

@@ -15,7 +15,12 @@ public static class Envelope
     /// <summary>Raised-cosine fade-in over the first <paramref name="attackSeconds"/>, then 1.</summary>
     public static double Attack(double t, double attackSeconds)
     {
-        if (attackSeconds <= 0.0 || t >= attackSeconds)
+        if (!double.IsFinite(attackSeconds) || attackSeconds < 0.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(attackSeconds), attackSeconds, "Attack duration must be finite and non-negative.");
+        }
+
+        if (attackSeconds == 0.0 || t >= attackSeconds)
         {
             return 1.0;
         }
@@ -27,26 +32,39 @@ public static class Envelope
     /// <summary>Raised-cosine rise until <paramref name="riseEnd"/>, 1 until <paramref name="fallStart"/>, then a raised-cosine fall to u = 1.</summary>
     public static double Window(double u, double riseEnd, double fallStart)
     {
+        if (!double.IsFinite(riseEnd) || riseEnd <= 0.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(riseEnd), riseEnd, "Window rise end must be positive.");
+        }
+
+        if (!double.IsFinite(fallStart) || fallStart >= 1.0 || fallStart < riseEnd)
+        {
+            throw new ArgumentOutOfRangeException(nameof(fallStart), fallStart, "Window fall start must lie in [riseEnd, 1).");
+        }
+
         double t = Math.Clamp(u, 0.0, 1.0);
         if (t < riseEnd)
         {
-            double x = t / Math.Max(1e-5, riseEnd);
-            return RaisedCosine.Rise(x);
+            return RaisedCosine.Rise(t / riseEnd);
         }
 
         if (t > fallStart)
         {
-            double x = (t - fallStart) / Math.Max(1e-5, 1.0 - fallStart);
-            return RaisedCosine.Fall(x);
+            return RaisedCosine.Fall((t - fallStart) / (1.0 - fallStart));
         }
 
         return 1.0;
     }
 
-    /// <summary>Raised-cosine fade-out over the last <paramref name="tailFraction"/> of u (clamped to 1%-50%).</summary>
+    /// <summary>Raised-cosine fade-out over the last <paramref name="tailFraction"/> of u (in [0.01, 0.5]).</summary>
     public static double EndFade(double u, double tailFraction)
     {
-        double start = 1.0 - Math.Clamp(tailFraction, 0.01, 0.5);
+        if (!double.IsFinite(tailFraction) || tailFraction is < 0.01 or > 0.5)
+        {
+            throw new ArgumentOutOfRangeException(nameof(tailFraction), tailFraction, "Tail fraction must be in [0.01, 0.5].");
+        }
+
+        double start = 1.0 - tailFraction;
         if (u <= start)
         {
             return 1.0;

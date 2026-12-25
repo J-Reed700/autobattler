@@ -38,7 +38,7 @@ public static partial class Designs
             .Style(MaterialSlot.Cloth, TwoTone.Of("#242228", 0.10f, 0.06f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0d0a0c")))
             .Style(MaterialSlot.Lava, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#ff6a14"),
-                new RampStyle(4, 0.25f, 0.08f, 10f, 1.2f)), 0f, 1f, true))
+                new RampStyle(4, 0.25f, 0.08f, 10f, 1.2f)), 0f, true))
             .Style(MaterialSlot.Energy, Kit.Ember("#ff8a2a"))
             .Glow(Rgb.FromHex("#ff7a1a"))
             .Backdropped(Rgb.FromHex("#24120c"))

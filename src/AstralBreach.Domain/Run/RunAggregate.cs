@@ -16,7 +16,7 @@ public sealed class RunAggregate
     private readonly RunContent _content;
     private RunState _state;
 
-    private RunAggregate(RunState state, RunContent content)
+    internal RunAggregate(RunState state, RunContent content)
     {
         _state = state;
         _content = content;
@@ -103,6 +103,12 @@ public sealed class RunAggregate
         ArgumentNullException.ThrowIfNull(commander);
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(content);
+        if (map.ActNumber != RunActs.First)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(map), map.ActNumber, $"A new run starts in Act {RunActs.First}, not Act {map.ActNumber}.");
+        }
+
         RunSetup setup = RunSetup.Starting(commander, mode, seed, breachDepth, runStamp);
         RunContentReferences.CheckStart(commander, map, content);
         var runContent = RunContent.From(content);

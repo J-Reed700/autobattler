@@ -36,6 +36,7 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
 
     private readonly IBoardUnits _units;
     private readonly BoardInteraction _interaction;
+    private readonly Vector2[] _arrowPoints = new Vector2[3];
 
     public EnemyIntentLayer(IBoardUnits units, BoardInteraction interaction)
     {
@@ -101,7 +102,7 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
         intent.TargetPosition == hovered ||
         (hoveredUnit is not null && (intent.EnemyUnitId == hoveredUnit.Id || intent.TargetUnitId == hoveredUnit.Id));
 
-    private static void PaintIntent(
+    private void PaintIntent(
         OverlayFrame frame,
         EnemyIntentSnapshot intent,
         Vector2 fromPx,
@@ -115,7 +116,7 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
         float dist = fromPx.DistanceTo(toPx);
         Vector2 mid = ((fromPx + toPx) * 0.5f) + new Vector2(0.0f, -(24.0f + (dist * 0.12f)));
         Color baseArcCol = ArcColorFor(intent);
-        Color arcCol = new(baseArcCol.R, baseArcCol.G, baseArcCol.B, baseArcCol.A * arcAlpha);
+        Color arcCol = AstralPalette.WithAlpha(baseArcCol, baseArcCol.A * arcAlpha);
 
         DashedBezier.Draw(frame, fromPx, mid, toPx, arcCol, arcWidth);
         DrawArrowhead(frame, mid, toPx, arcCol);
@@ -138,17 +139,14 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
             _ => throw new ArgumentOutOfRangeException(nameof(intent), intent.Reason, "Unhandled target reason.")
         };
 
-    private static void DrawArrowhead(OverlayFrame frame, Vector2 mid, Vector2 toPx, Color arcCol)
+    private void DrawArrowhead(OverlayFrame frame, Vector2 mid, Vector2 toPx, Color arcCol)
     {
         Vector2 dir = (toPx - mid).Normalized();
         Vector2 perp = new(-dir.Y, dir.X);
-        Vector2[] arrow =
-        [
-            toPx,
-            toPx - (dir * ArrowLength) + (perp * ArrowHalfWidth),
-            toPx - (dir * ArrowLength) - (perp * ArrowHalfWidth)
-        ];
-        frame.Canvas.DrawColoredPolygon(arrow, arcCol);
+        _arrowPoints[0] = toPx;
+        _arrowPoints[1] = toPx - (dir * ArrowLength) + (perp * ArrowHalfWidth);
+        _arrowPoints[2] = toPx - (dir * ArrowLength) - (perp * ArrowHalfWidth);
+        frame.Canvas.DrawColoredPolygon(_arrowPoints, arcCol);
     }
 
     private static void DrawBadge(
@@ -167,8 +165,8 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
             : intent.WillCastAbilitySoon ? AbilityReasonBadgeWidth : ReasonBadgeWidth;
         var pill = new Rect2(badgePos + new Vector2(-pillW * 0.5f, -BadgeRise), new Vector2(pillW, BadgeHeight));
         Color fill = BoardPalette.IntentBadgeFill;
-        frame.Canvas.DrawRect(pill, new Color(fill.R, fill.G, fill.B, fill.A * alpha));
-        frame.Canvas.DrawRect(pill, new Color(baseArcCol.R, baseArcCol.G, baseArcCol.B, alpha), false, 1.2f);
-        frame.Canvas.DrawString(frame.Font, badgePos + new Vector2(-pillW * 0.5f, BadgeTextDrop), badgeText, HorizontalAlignment.Center, pillW, 11, new Color(Colors.White.R, Colors.White.G, Colors.White.B, alpha));
+        frame.Canvas.DrawRect(pill, AstralPalette.WithAlpha(fill, fill.A * alpha));
+        frame.Canvas.DrawRect(pill, AstralPalette.WithAlpha(baseArcCol, alpha), false, 1.2f);
+        frame.Canvas.DrawString(frame.Font, badgePos + new Vector2(-pillW * 0.5f, BadgeTextDrop), badgeText, HorizontalAlignment.Center, pillW, 11, AstralPalette.WithAlpha(Colors.White, alpha));
     }
 }

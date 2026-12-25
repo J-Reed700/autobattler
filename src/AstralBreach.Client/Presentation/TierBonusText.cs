@@ -4,12 +4,15 @@ using static AstralBreach.Client.Presentation.FigureText;
 
 namespace AstralBreach.Client.Presentation;
 
-/// <summary>The standard words of the bonuses a promotion unlocks, for a unit whose data states none of its own.</summary>
+/// <summary>The standard words of the bonuses a promotion unlocks, derived directly from Domain promotion rules.</summary>
 public static class TierBonusText
 {
     /// <summary>The Veteran bonus <paramref name="bonus"/>, as the tier 2 summary.</summary>
+    public static string Veteran(VeteranBonus bonus) => $"{PromotionStageText.Named(PromotionStage.Veteran)}: {VeteranBody(bonus)}";
+
+    /// <summary>The gain text of <paramref name="bonus"/> without the tier prefix.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="bonus"/> is not a known kind of Veteran bonus.</exception>
-    public static string Veteran(VeteranBonus bonus) => $"{PromotionStageText.Named(PromotionStage.Veteran)}: " + bonus.Kind switch
+    public static string VeteranBody(VeteranBonus bonus) => bonus.Kind switch
     {
         VeteranBonusKind.Thorns => $"+{Amount(bonus.Whole)} Thorns",
         VeteranBonusKind.Leech => $"+{Percent(bonus.Fraction)}% Leech",
@@ -21,6 +24,9 @@ public static class TierBonusText
     };
 
     /// <summary>The Apex bonus <paramref name="bonus"/>, as the tier 3 summary: the Apex Surge trigger it unlocks is described under its own text.</summary>
-    public static string Apex(ApexBonus bonus) =>
-        $"{PromotionStageText.Named(PromotionStage.Apex)}: +{PercentOver(bonus.AbilityMultiplier)}% Ability Power, +{Percent(bonus.CritChance)}% Crit Chance & +{Amount(bonus.Armor)} Armor";
+    public static string Apex(ApexBonus bonus) => $"{PromotionStageText.Named(PromotionStage.Apex)}: {ApexBody(bonus)}";
+
+    /// <summary>The gain text of <paramref name="bonus"/> without the tier prefix.</summary>
+    public static string ApexBody(ApexBonus bonus) =>
+        $"+{PercentOver(bonus.AbilityMultiplier)}% Ability Power, +{Percent(bonus.CritChance)}% Crit Chance & +{Amount(bonus.Armor)} Armor";
 }

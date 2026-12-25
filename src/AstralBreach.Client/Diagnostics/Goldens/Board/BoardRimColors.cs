@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
@@ -14,6 +15,14 @@ internal sealed class BoardRimColors
     // Ids above the showcase's.
     private const int FirstId = 300;
 
+    private static readonly ImmutableArray<string> NamedUnitIds =
+    [
+        "forge_anvil_smith", "commander_solarius", "eclipse_sun_acolyte", "commander_selene", "seraphina_solar_vanguard",
+        "gallery_umbral_wraith", "kinetic_ram_trooper", "commander_varek", "gallery_vector_skiff", "chrono_warden",
+        "commander_vexia", "temporal_executioner", "rift_obelisk", "ossuary_behemoth", "blight_spitter",
+        "plague_harvester", "chitin_reaver", "void_leech", "nanite_wisp", "GALLERY_NANITE_HUSK",
+    ];
+
     private readonly BoardStage _stage;
 
     public BoardRimColors(BoardStage stage)
@@ -22,16 +31,7 @@ internal sealed class BoardRimColors
     }
 
     /// <summary>Synthetic traitless player champions verifying fallback to the player accent (and missing portraits on unknown ids).</summary>
-    public static IReadOnlyList<BoardGalleryUnit> Named() =>
-    [
-        .. new[]
-        {
-            "forge_anvil_smith", "commander_solarius", "eclipse_sun_acolyte", "commander_selene", "seraphina_solar_vanguard",
-            "gallery_umbral_wraith", "kinetic_ram_trooper", "commander_varek", "gallery_vector_skiff", "chrono_warden",
-            "commander_vexia", "temporal_executioner", "rift_obelisk", "ossuary_behemoth", "blight_spitter",
-            "plague_harvester", "chitin_reaver", "void_leech", "nanite_wisp", "GALLERY_NANITE_HUSK",
-        }.Select(BoardGalleryUnit.Named),
-    ];
+    public static IReadOnlyList<BoardGalleryUnit> Named() => [.. NamedUnitIds.Select(BoardGalleryUnit.Named)];
 
     public IEnumerable<GoldenCue> Play()
     {
@@ -59,7 +59,7 @@ internal sealed class BoardRimColors
         new("flux_battery", UnitClass.Champion, Faction.Player, [UnitTrait.Flux, UnitTrait.Chrono]),
         new("breach_trooper", UnitClass.Champion, Faction.Player, [UnitTrait.Eclipse, UnitTrait.Forge]),
         new("breach_trooper", UnitClass.Champion, Faction.Player, [UnitTrait.Aegis, UnitTrait.Flux, UnitTrait.Reaper]),
-        new("breach_trooper", UnitClass.Champion, Faction.Player, Traits: null),
+        new("breach_trooper", UnitClass.Champion, Faction.Player, Traits: []),
         new("rift_hound", UnitClass.Swarm, Faction.Player, []),
         new("forge_ember_drone", UnitClass.Swarm, Faction.Player, []),
         new("ossuary_mire_totem", UnitClass.Banner, Faction.Player, []),

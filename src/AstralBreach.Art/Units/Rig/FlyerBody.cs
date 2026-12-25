@@ -1,7 +1,6 @@
 using System.Numerics;
 using AstralBreach.Art.Units.Profile;
 using PixelForge.Anatomy;
-using PixelForge.Passes;
 using PixelForge.Rigging;
 using PixelForge.Sdf;
 
@@ -13,21 +12,16 @@ namespace AstralBreach.Art.Units.Rig;
 /// </summary>
 public static class FlyerBody
 {
-    public static void Build(ModelBuilder model, UnitArtProfile profile, FlyerRole role) =>
-        BuildDetailed(model, profile, role, UnitArtCatalog.For(string.Empty, profile), [], []);
-
     public static void BuildDetailed(
         ModelBuilder model,
         UnitArtProfile profile,
         FlyerRole role,
         UnitArtRecipe recipe,
-        List<PixelStamp> stamps,
         List<Vector3> joints)
     {
         ArgumentNullException.ThrowIfNull(model);
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(recipe);
-        ArgumentNullException.ThrowIfNull(stamps);
         ArgumentNullException.ThrowIfNull(joints);
         FlyerPose pose = role == FlyerRole.Drone
             ? (Math.Abs(recipe.PoseVariant) % 2 == 0 ? FlyerPose.BankedDive : FlyerPose.SweptClimb)
@@ -37,14 +31,14 @@ public static class FlyerBody
         SculptBuilder s = skeleton.CoreFrame(model).NewGroup();
         switch (role)
         {
+            case FlyerRole.Drone: Drone(s, profile.Seed, pattern); break;
             case FlyerRole.Moth: Moth(s, pattern); break;
             case FlyerRole.Wisp: Wisp(s); break;
             case FlyerRole.Sac: Sac(s, pattern); break;
-            default: Drone(s, profile.Seed, pattern); break;
+            default: throw new ArgumentOutOfRangeException(nameof(role), role, "Unsupported flyer role.");
         }
 
         joints.AddRange([skeleton.Core, skeleton.NoseSocket, skeleton.TailSocket]);
-        _ = stamps;
     }
 
     private static void Drone(SculptBuilder s, uint seed, SurfacePattern? pattern)

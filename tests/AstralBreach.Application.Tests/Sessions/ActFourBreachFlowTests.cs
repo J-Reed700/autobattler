@@ -21,7 +21,7 @@ public sealed class ActFourBreachFlowTests : IDisposable
     private static readonly Guid RunStamp = new("a4000000-0000-4000-8000-000000000004");
 
     private readonly TempSaveDirectory _directory = new();
-    private readonly SyntheticContentCatalog _catalog = CatalogWithActFourEncounters();
+    private readonly EditableContentCatalog _catalog = CatalogWithActFourEncounters();
     private readonly BattleFactory _battleFactory;
     private readonly SimpleBattlePlayer _battlePlayer;
 
@@ -141,9 +141,16 @@ public sealed class ActFourBreachFlowTests : IDisposable
             ContentOrder.ById(_catalog.AnomalyEvents.Values, static e => e.Id.Value),
             _catalog.Units);
 
+        ActMap act1Map = generator.Generate(
+            RunActs.First,
+            999UL,
+            ContentOrder.ById(_catalog.Encounters.Values, static e => e.Id.Value),
+            ContentOrder.ById(_catalog.AnomalyEvents.Values, static e => e.Id.Value),
+            _catalog.Units);
         CommanderDefinition commander = _catalog.GetCommander(new CommanderDefId("vaelis"));
-        RunAggregate act3Run = RunAggregate.StartNew(commander, BattleModeKind.TacticalClash, 999UL, 0, act3Map, _catalog, RunStamp);
-        repository.Save(new SavedRun(act3Run.ToMemento(), act3Map));
+        RunMemento act1Memento = RunAggregate.StartNew(commander, BattleModeKind.TacticalClash, 999UL, 0, act1Map, _catalog, RunStamp).ToMemento();
+        RunMemento act3Memento = act1Memento with { Position = act1Memento.Position with { ActNumber = 3 } };
+        repository.Save(new SavedRun(act3Memento, act3Map));
         SaveLoadResult<RunSession> loaded = SavedRunResumer.Resume(_catalog, _battleFactory, repository, MetaProgression.Unsaved(_catalog));
         Assert.True(loaded.IsLoaded, loaded.Diagnostic);
         RunSession session = loaded.Value;
@@ -197,9 +204,9 @@ public sealed class ActFourBreachFlowTests : IDisposable
         Assert.Equal(RunOperationError.None, session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics).Error);
     }
 
-    private static SyntheticContentCatalog CatalogWithActFourEncounters()
+    private static EditableContentCatalog CatalogWithActFourEncounters()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefinition templateUnit = catalog.Units.Values.First(static u => u.Profile.UnitClass != UnitClass.Boss);
         UnitDefinition weakEnemy = templateUnit with
         {

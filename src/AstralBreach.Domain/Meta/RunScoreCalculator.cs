@@ -38,8 +38,10 @@ public static class RunScoreCalculator
         ((baseAndMasteryPoints + featPoints) * depthMultiplierPercent) / PercentBase;
 
     /// <summary>Grade band awarded for <paramref name="totalScore"/>.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="totalScore"/> is negative.</exception>
     public static RunGrade GradeFor(int totalScore)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(totalScore);
         foreach ((RunGrade grade, int minScore) in RunScoreTuning.GradeThresholds)
         {
             if (totalScore >= minScore)

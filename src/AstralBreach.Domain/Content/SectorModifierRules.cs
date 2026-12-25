@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Content;
@@ -5,6 +6,16 @@ namespace AstralBreach.Domain.Content;
 /// <summary>The one table of what each sector modifier does, read by the scaling, the Salvage, the spoils and the map.</summary>
 public static class SectorModifierRules
 {
+    /// <summary>The non-apex sector hazards that can be rolled onto standard combat encounters, in deterministic draw order.</summary>
+    public static ImmutableArray<SectorModifier> Hazards { get; } =
+    [
+        SectorModifier.IonStorm,
+        SectorModifier.ReinforcedPerimeter,
+        SectorModifier.FluxSurge,
+        SectorModifier.BountySignal,
+        SectorModifier.GravityWell
+    ];
+
     /// <summary>The rule of <paramref name="modifier"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="modifier"/> is not a <see cref="SectorModifier"/> member.</exception>
     public static SectorModifierRule For(SectorModifier modifier) => modifier switch

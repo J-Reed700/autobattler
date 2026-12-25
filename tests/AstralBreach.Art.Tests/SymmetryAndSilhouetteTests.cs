@@ -2,8 +2,10 @@ using System.Numerics;
 using AstralBreach.Art.Units;
 using AstralBreach.Art.Units.Humans;
 using AstralBreach.Art.Units.Profile;
+using AstralBreach.Art.Units.Rig;
 using PixelForge.Anatomy;
 using PixelForge.Imaging;
+using PixelForge.Sdf;
 
 namespace AstralBreach.Art.Tests;
 
@@ -67,5 +69,23 @@ public sealed class SymmetryAndSilhouetteTests
         }
 
         Assert.True(bottomOpaque >= 20, $"{unitId} has only {bottomOpaque} opaque pixels in the bottom 15% of the sprite.");
+    }
+
+    [Fact]
+    public void SerpentSpineStaysAlignedWithHeadWithoutDoubleYaw()
+    {
+        UnitArtProfile profile = UnitProfileResolver.Resolve("boss_apex_leviathan");
+        UnitArtRecipe recipe = UnitArtCatalog.For("boss_apex_leviathan", profile) with { PoseVariant = 2 };
+        var model = new ModelBuilder();
+        var joints = new List<Vector3>();
+        SerpentBody.BuildDetailed(model, profile, recipe, [], joints);
+        SdfModel built = model.Build();
+
+        SerpentSkeleton expected = SerpentSkeleton.Solve(1.3f, SerpentPose.HoverCoil);
+        Assert.Equal(expected.HeadPosition, joints[^1]);
+        // Spine tail and mid-station must be solid inside the built SDF without double-rotating by YawDegrees.
+        Assert.True(built.Distance(expected.Stations[0].Position) < 0f);
+        Assert.True(built.Distance(expected.Stations[^1].Position) < 0f);
+        Assert.True(built.Distance(expected.HeadPosition) < 0f);
     }
 }

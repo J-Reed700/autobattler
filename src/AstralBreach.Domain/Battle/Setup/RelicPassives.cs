@@ -21,7 +21,7 @@ internal sealed class RelicPassives
 
     public int StartingCommanderShield { get; private set; }
 
-    public int StartingStars { get; private set; }
+    public int StartingEmbers { get; private set; }
 
     public int StartingConduit { get; private set; }
 
@@ -51,7 +51,7 @@ internal sealed class RelicPassives
         FirstKillEnergyBankPerPulse += m.Command.FirstKillEnergyBankPerPulse;
         RefundFirstAugmentPerBattle |= m.Command.RefundFirstAugmentPerBattle;
         StartingCommanderShield += m.Battle.StartingCommanderShield;
-        StartingStars += m.Battle.StartingStars;
+        StartingEmbers += m.Battle.StartingEmbers;
         StartingConduit += m.Battle.StartingConduit;
         ConduitOnPolarityShift += m.Battle.ConduitOnPolarityShift;
     }

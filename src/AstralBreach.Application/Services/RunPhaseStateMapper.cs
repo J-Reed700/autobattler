@@ -61,21 +61,13 @@ internal static class RunPhaseStateMapper
     private static ShopPriceSnapshot Price(int price, RunAggregate run) => new(price, run.CanAfford(price));
 
     private static MajorSpoilsSnapshot ToSnapshot(MajorSpoils spoils) => new(
-        spoils.Relic is { } relic ? new ClaimableRewardSnapshot<RelicDefId>(relic, spoils.RelicClaimed, IsForfeited(spoils.RelicRefusal)) : null,
-        spoils.Item is { } item ? new ClaimableRewardSnapshot<ItemDefId>(item, spoils.ItemClaimed, IsForfeited(spoils.ItemRefusal)) : null,
-        spoils.AllowBoth,
+        spoils.Relic is { } relic ? new ClaimableRewardSnapshot<RelicDefId>(relic, spoils.RelicClaimed, spoils.IsRelicForfeited) : null,
+        spoils.Item is { } item ? new ClaimableRewardSnapshot<ItemDefId>(item, spoils.ItemClaimed, spoils.IsItemForfeited) : null,
         OfferOf(spoils),
-        IsSettled(spoils));
-
-    /// <summary>A major spoil is forfeited when the one claim the battle allows went to the other.</summary>
-    private static bool IsForfeited(RunOperationError refusal) => refusal == RunOperationError.MajorSpoilAlreadyChosen;
-
-    /// <summary>The major spoils are settled once neither can be claimed any more, whatever the reason.</summary>
-    private static bool IsSettled(MajorSpoils spoils) =>
-        spoils.RelicRefusal != RunOperationError.None && spoils.ItemRefusal != RunOperationError.None;
+        spoils.IsSettled);
 
     private static MajorSpoilsOffer OfferOf(MajorSpoils spoils) =>
-        spoils.Relic is null || spoils.Item is null ? MajorSpoilsOffer.AtMostOne
+        !spoils.BothOffered ? MajorSpoilsOffer.AtMostOne
         : spoils.AllowBoth ? MajorSpoilsOffer.Both
         : MajorSpoilsOffer.EitherOne;
 

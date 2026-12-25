@@ -17,7 +17,7 @@ internal sealed class MarketRelicOffers
         ArgumentNullException.ThrowIfNull(bottomRow);
         ArgumentNullException.ThrowIfNull(buy);
         _buy = buy;
-        _tile = new MarketEmblemOfferTile(art, "RELIC", AstralPalette.AccentBrass, CardArtResolver.ResolveRelicKey);
+        _tile = new MarketEmblemOfferTile(art, "RELIC", AstralPalette.AccentBrass);
 
         var relicsCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         relicsCol.AddThemeConstantOverride("separation", 8);

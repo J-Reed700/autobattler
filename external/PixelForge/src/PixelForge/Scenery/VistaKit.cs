@@ -1,5 +1,4 @@
 using System.Numerics;
-using PixelForge.Sky;
 using PixelForge.Sdf;
 
 namespace PixelForge.Scenery;
@@ -60,10 +59,9 @@ public static class VistaKit
     }
 
     /// <summary>A symmetrical cluster of chunky faceted hexagonal crystals anchored in a beveled stone collar.</summary>
-    public static void Crystals(ModelBuilder model, Vector3 root, float scale, uint seed)
+    public static void Crystals(ModelBuilder model, Vector3 root, float scale)
     {
         ArgumentNullException.ThrowIfNull(model);
-        _ = seed;
         model.Add(new HexPrismShape(0.65f * scale, 0.16f * scale), root + new Vector3(0f, 0.16f * scale, 0f), MaterialSlot.Stone);
         HexCrystal(model, root + new Vector3(0f, 0.14f * scale, 0f), 0.28f * scale, 1.35f * scale, Quaternion.Identity);
         foreach (float side in new[] { -1f, 1f })
@@ -82,19 +80,5 @@ public static class VistaKit
         model.Add(new HexPrismShape(radius, shaft * 0.5f), foot + (up * (shaft * 0.5f)), tilt, MaterialSlot.Crystal)
              .Add(new TaperedBoxShape(new Vector3(radius * 0.88f, (height - shaft) * 0.5f, radius * 0.88f), 0.1f, 0.02f),
                  foot + (up * ((shaft + height) * 0.5f)), tilt * Rotations.AboutY(30f), MaterialSlot.Crystal);
-    }
-
-    /// <summary>A heap of tumbled boulders; <paramref name="spread"/> is the heap's half-width.</summary>
-    public static void Rocks(ModelBuilder model, Vector3 centre, float spread, uint seed)
-    {
-        ArgumentNullException.ThrowIfNull(model);
-        for (int i = 0; i < 5; i++)
-        {
-            float size = 0.25f + (0.45f * ValueNoise.Hash(i, 5, seed));
-            float x = (ValueNoise.Hash(i, 6, seed) - 0.5f) * 2f * spread;
-            float z = (ValueNoise.Hash(i, 7, seed) - 0.5f) * 1.2f;
-            var halfExtents = new Vector3(size, size * 0.7f, size * 0.85f);
-            model.Add(new RoundBoxShape(halfExtents, size * 0.3f), centre + new Vector3(x, size * 0.45f, z), Rotations.Euler(i * 23f, i * 61f, i * 17f), MaterialSlot.Stone, 0.05f);
-        }
     }
 }

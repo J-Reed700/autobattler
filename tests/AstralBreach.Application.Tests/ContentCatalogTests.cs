@@ -16,7 +16,7 @@ public sealed class ContentCatalogTests
 
         Assert.Equal(206, catalog.Units.Count);
         Assert.Equal(279, catalog.Cards.Count);
-        Assert.Equal(198, catalog.Augments.Count);
+        Assert.Equal(197, catalog.Augments.Count);
         Assert.Equal(46, catalog.Relics.Count);
         Assert.Equal(20, catalog.Items.Count);
         Assert.Equal(90, catalog.Encounters.Count);
@@ -59,11 +59,10 @@ public sealed class ContentCatalogTests
         JsonContentCatalog catalog = ShippedContent.Catalog;
 
         // Every Commander must have an abundant non-starter faction-specific + neutral draftable card pool.
-        foreach (string factionTag in new[] { "aegis", "ossuary", "chrono", "forge", "eclipse", "kinetic" })
+        foreach (FactionTag factionTag in new[] { FactionTag.Aegis, FactionTag.Ossuary, FactionTag.Chrono, FactionTag.Forge, FactionTag.Eclipse, FactionTag.Kinetic })
         {
             var factionDraftable = catalog.Cards.Values
-                .Where(c => c.Rarity != CardRarity.Starter &&
-                            string.Equals(c.FactionTag, factionTag, StringComparison.OrdinalIgnoreCase))
+                .Where(c => c.Rarity != CardRarity.Starter && c.FactionTag == factionTag)
                 .ToList();
             Assert.True(factionDraftable.Count >= 20, $"Faction '{factionTag}' faction-only draftable pool too small: {factionDraftable.Count}");
             Assert.True(factionDraftable.Any(c => c.Play.CardType == CardType.Banner), $"Faction '{factionTag}' missing draftable Banner.");
@@ -72,8 +71,7 @@ public sealed class ContentCatalogTests
 
             var draftable = catalog.Cards.Values
                 .Where(c => c.Rarity != CardRarity.Starter &&
-                            (string.Equals(c.FactionTag, factionTag, StringComparison.OrdinalIgnoreCase) ||
-                             FactionTags.IsNeutral(c.FactionTag)))
+                            (c.FactionTag == factionTag || FactionTags.IsNeutral(c.FactionTag)))
                 .ToList();
             Assert.True(draftable.Count >= 50, $"Faction '{factionTag}' combined draftable pool too small: {draftable.Count}");
         }
@@ -270,7 +268,7 @@ public sealed class ContentCatalogTests
 
         CommanderDefinition vexia = catalog.GetCommander(new CommanderDefId("vexia"));
         Assert.Equal(new UnitDefId("commander_vexia"), vexia.UnitDefId);
-        Assert.Equal("chrono", vexia.FactionTag);
+        Assert.Equal(FactionTag.Chrono, vexia.FactionTag);
         Assert.Equal(new RelicDefId("chronos_pendulum"), vexia.StartingKit.RelicId);
         Assert.Equal(12, vexia.StartingKit.DeckCardIds.Count);
 
@@ -289,13 +287,13 @@ public sealed class ContentCatalogTests
         CommanderDefinition vexia = catalog.GetCommander(new CommanderDefId("vexia"));
 
         RelicDefinition startingRelic = catalog.GetRelic(vexia.StartingKit.RelicId);
-        Assert.Equal("chrono", startingRelic.FactionTag);
+        Assert.Equal(FactionTag.Chrono, startingRelic.FactionTag);
         Assert.Equal(RelicRarity.Starter, startingRelic.Rarity);
         Assert.NotNull(startingRelic.Trigger);
         Assert.Equal(new AugmentDefId("relic_chronos_pendulum"), startingRelic.Trigger.Id);
 
         RelicDefinition hourglassScythe = catalog.GetRelic(new RelicDefId("hourglass_scythe"));
-        Assert.Equal("chrono", hourglassScythe.FactionTag);
+        Assert.Equal(FactionTag.Chrono, hourglassScythe.FactionTag);
         Assert.Equal(RelicRarity.Rare, hourglassScythe.Rarity);
         Assert.Equal(1, hourglassScythe.Modifiers.Command.FirstKillEnergyBankPerPulse);
         Assert.Equal(1, hourglassScythe.Modifiers.Command.BonusDrawPerPhase);
@@ -328,22 +326,22 @@ public sealed class ContentCatalogTests
         JsonContentCatalog catalog = ShippedContent.Catalog;
 
         CardDefinition timeFracture = catalog.GetCard(new CardDefId("card_time_fracture"));
-        Assert.Equal("chrono", timeFracture.FactionTag);
+        Assert.Equal(FactionTag.Chrono, timeFracture.FactionTag);
         Assert.Equal(CardRarity.Rare, timeFracture.Rarity);
         Assert.NotNull(timeFracture.Play.OrderEffects);
     }
 
     [Theory]
-    [InlineData("vaelis", "commander_vaelis", "aegis", "vanguard_core")]
-    [InlineData("kaelen", "commander_ossuary", "ossuary", "ossuary_sigil")]
-    [InlineData("vexia", "commander_vexia", "chrono", "chronos_pendulum")]
-    [InlineData("solarius", "commander_solarius", "forge", "starlight_anvil")]
-    [InlineData("selene", "commander_selene", "eclipse", "lunar_astrolabe")]
-    [InlineData("varek", "commander_varek", "kinetic", "vector_thrusters")]
+    [InlineData("vaelis", "commander_vaelis", FactionTag.Aegis, "vanguard_core")]
+    [InlineData("kaelen", "commander_ossuary", FactionTag.Ossuary, "ossuary_sigil")]
+    [InlineData("vexia", "commander_vexia", FactionTag.Chrono, "chronos_pendulum")]
+    [InlineData("solarius", "commander_solarius", FactionTag.Forge, "starlight_anvil")]
+    [InlineData("selene", "commander_selene", FactionTag.Eclipse, "lunar_astrolabe")]
+    [InlineData("varek", "commander_varek", FactionTag.Kinetic, "vector_thrusters")]
     public void AllSixCommandersLoadWithTwelveCardStarterDecksAndValidStartingRelics(
         string commanderIdValue,
         string expectedUnitDefId,
-        string expectedFactionTag,
+        FactionTag expectedFactionTag,
         string expectedStartingRelicId)
     {
         JsonContentCatalog catalog = ShippedContent.Catalog;

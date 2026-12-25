@@ -55,7 +55,7 @@ public sealed class ShrineCardAndUpgradeTests
             "Draft Upgrader",
             "Upgrades drafted units.",
             Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(UpgradeDraftedUnits: true)),
-            FactionTag: FactionTags.Neutral);
+            FactionTag: FactionTag.Neutral);
         CommanderDefinition commander = VanguardWorld.Commander() with
         {
             StartingKit = VanguardWorld.Commander().StartingKit with { RelicId = UpgradeUnitsRelicId }

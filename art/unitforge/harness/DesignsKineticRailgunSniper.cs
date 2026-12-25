@@ -17,7 +17,7 @@ public static partial class Designs
         var plasma = new SurfaceStyle(
             PaletteRamp.Create(Rgb.FromHex("#ff8844"),
                 new RampStyle(Steps: 2, ShadowDrop: 0.04f, HighlightLift: 0.03f, HueShiftDegrees: 0f, ChromaScale: 1f)),
-            0f, 1f, true);
+            0f, true);
         var u = new UnitBuild(Ual, UnitFaction.Kinetic)
             .Standing("Pistol_Aim_Neutral", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))

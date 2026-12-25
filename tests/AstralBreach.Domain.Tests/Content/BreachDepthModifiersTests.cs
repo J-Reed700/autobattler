@@ -71,4 +71,12 @@ public sealed class BreachDepthModifiersTests
 
         Assert.Equal(depth, thrown.ActualValue);
     }
+
+    [Fact]
+    public void AstralSingularityDepthMatchesFirstPresetWithRule()
+    {
+        Assert.Equal(5, BreachDepthModifiers.AstralSingularityDepth);
+        Assert.Equal(BreachDepthModifiers.AstralSingularityDepth, BreachDepthModifiers.DepthOf(Rule5));
+        Assert.Throws<ArgumentOutOfRangeException>(() => BreachDepthModifiers.DepthOf((BreachDepthRuleKind)99));
+    }
 }

@@ -32,9 +32,6 @@ public static class HumanFigure
         return new HumanRig(skeleton, stance, main, skeleton.Grip(skeleton.LeftArm, offHaft));
     }
 
-    public static void Build(ModelBuilder model, UnitArtProfile profile) =>
-        BuildDetailed(model, profile, UnitArtCatalog.For(string.Empty, profile), [], []);
-
     public static void BuildDetailed(
         ModelBuilder model,
         UnitArtProfile profile,
@@ -64,8 +61,8 @@ public static class HumanFigure
         }
 
         HumanoidArchetype helmed = armoured ? HumanoidArchetype.Bulwark : archetype;
-        bool hasFaceStamp = recipe.Expression != FaceExpression.None;
-        HumanHead.Build(model, skeleton, loadout.Head, (helmed, HumanLook.For(profile)), sculpt3DEyes: !hasFaceStamp);
+        EyeDetail eyes = UnitArtCatalog.HasFaceStamp(recipe.Expression) ? EyeDetail.RecessedForStamp : EyeDetail.Sculpted3D;
+        HumanHead.Build(model, skeleton, loadout.Head, (helmed, HumanLook.For(profile)), eyes);
         AddGearAndHooks(model, skeleton, rig, profile, recipe);
         CollectStampsAndJoints(model, skeleton, loadout.Head, helmed, recipe, stamps, joints);
     }
@@ -101,7 +98,7 @@ public static class HumanFigure
     {
         float hu = skeleton.Build.HeadUnit;
         float h = skeleton.Build.Height;
-        float faceDepth = headKind is HeadKind.Visor or HeadKind.Crested or HeadKind.Horned && archetype is HumanoidArchetype.Bulwark or HumanoidArchetype.Vanguard ? 0.132f : 0.116f;
+        float faceDepth = HumanHead.WearsClosedHelm(headKind, archetype) ? 0.132f : 0.116f;
         Vector3 faceAnchor = skeleton.HeadFrame(model).ToWorld(new Vector3(0f, -0.002f * hu, faceDepth * hu));
         if (UnitArtCatalog.ToFaceStamp(recipe.Expression, faceAnchor) is PixelStamp faceStamp)
         {
@@ -146,7 +143,8 @@ public static class HumanFigure
             HumanoidArchetype.ForgeSmith => 0.9f,
             HumanoidArchetype.Bulwark => 0.6f,
             HumanoidArchetype.Caster => 0.1f,
-            _ => 0.35f,
+            HumanoidArchetype.Vanguard or HumanoidArchetype.Assassin or HumanoidArchetype.Marksman => 0.35f,
+            _ => throw new ArgumentOutOfRangeException(nameof(archetype), archetype, "Unsupported humanoid archetype."),
         };
         float heft = Math.Clamp(profile.Bulk, 0f, 1f);
         return new BodyBuild(Math.Clamp(muscle + (heft * 0.2f), 0f, 1f), heft * 0.6f, height, Proportions.Heroic);
@@ -159,7 +157,8 @@ public static class HumanFigure
         HumanoidArchetype.Assassin => LeatherOutfit.Covering,
         HumanoidArchetype.Marksman => FatiguesOutfit.Covering,
         HumanoidArchetype.ForgeSmith => SmithOutfit.Covering,
-        _ => HalfPlateOutfit.Covering,
+        HumanoidArchetype.Vanguard => HalfPlateOutfit.Covering,
+        _ => throw new ArgumentOutOfRangeException(nameof(archetype), archetype, "Unsupported humanoid archetype."),
     };
 
     private static void Dress(ModelBuilder model, HumanSkeleton skeleton, HumanoidArchetype archetype, SurfacePattern? pattern)
@@ -171,7 +170,8 @@ public static class HumanFigure
             case HumanoidArchetype.Assassin: LeatherOutfit.Dress(model, skeleton, pattern); break;
             case HumanoidArchetype.Marksman: FatiguesOutfit.Dress(model, skeleton, pattern); break;
             case HumanoidArchetype.ForgeSmith: SmithOutfit.Dress(model, skeleton, pattern); break;
-            default: HalfPlateOutfit.Dress(model, skeleton, pattern); break;
+            case HumanoidArchetype.Vanguard: HalfPlateOutfit.Dress(model, skeleton, pattern); break;
+            default: throw new ArgumentOutOfRangeException(nameof(archetype), archetype, "Unsupported humanoid archetype.");
         }
     }
 }

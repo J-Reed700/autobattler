@@ -44,7 +44,7 @@ public static partial class Designs
         .Style(MaterialSlot.Hide, SurfaceStyle.Matte(Rgb.FromHex("#653a98")))
         .Style(MaterialSlot.Stone, new SurfaceStyle(
             PaletteRamp.Create(Rgb.FromHex("#96203a"), RampStyle.Material with { HighlightLift = 0.12f }),
-            0.08f, 8f, false))
+            0.08f, false))
         .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#3c3650")))
         .Style(MaterialSlot.Trim, Dulled("#f4c450", 0.14f))
         .Style(MaterialSlot.Gold, Dulled("#e6b23e", 0.14f))

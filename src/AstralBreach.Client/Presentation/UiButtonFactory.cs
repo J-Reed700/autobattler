@@ -2,7 +2,7 @@ using Godot;
 
 namespace AstralBreach.Client.Presentation;
 
-/// <summary>Builds Primary, Secondary, Ghost, and Segmented toggle buttons in the tactical studio style.</summary>
+/// <summary>Builds Primary, Danger, Tinted Primary, Secondary, Ghost, and Segmented toggle buttons in the tactical studio style.</summary>
 internal static class UiButtonFactory
 {
     public static Button CreateGhostButton(string text, float minHeight = 34.0f, int fontSize = 12)
@@ -10,16 +10,16 @@ internal static class UiButtonFactory
         Button btn = CreateBaseButton(text, minHeight);
         ApplyStateStyles(
             btn,
-            normal: FlatBox(new Color(0.07f, 0.085f, 0.11f, 0.45f), new Color(AstralPalette.Hairline.R, AstralPalette.Hairline.G, AstralPalette.Hairline.B, 0.72f)),
+            normal: FlatBox(AstralPalette.GhostButtonBg, AstralPalette.WithAlpha(AstralPalette.Hairline, 0.72f)),
             hover: FlatBox(AstralPalette.SurfaceHover, AstralPalette.HairlineStrong),
             pressed: FlatBox(AstralPalette.SurfaceInset, AstralPalette.HairlineStrong),
-            disabled: FlatBox(new Color(0.04f, 0.05f, 0.07f, 0.35f), new Color(AstralPalette.Hairline.R, AstralPalette.Hairline.G, AstralPalette.Hairline.B, 0.30f)));
+            disabled: FlatBox(AstralPalette.GhostButtonDisabledBg, AstralPalette.WithAlpha(AstralPalette.Hairline, 0.30f)));
 
         ApplyButtonTypography(btn, fontSize, mono: true);
         btn.AddThemeColorOverride("font_color", AstralPalette.TextSecondary);
         btn.AddThemeColorOverride("font_hover_color", AstralPalette.TextPrimary);
         btn.AddThemeColorOverride("font_pressed_color", AstralPalette.AccentBrassBright);
-        btn.AddThemeColorOverride("font_disabled_color", new Color(0.38f, 0.42f, 0.48f, 0.55f));
+        btn.AddThemeColorOverride("font_disabled_color", AstralPalette.GhostButtonDisabledText);
         return btn;
     }
 
@@ -37,20 +37,81 @@ internal static class UiButtonFactory
         btn.AddThemeColorOverride("font_pressed_color", accent);
     }
 
-    public static Button CreateActionButton(
-        string text,
-        Color accent,
-        float minHeight = 40.0f,
-        int fontSize = 13,
-        bool primary = false)
+    public static Button CreatePrimaryButton(string text, float minHeight = 44.0f, int fontSize = 14) =>
+        CreateFilledButton(
+            text,
+            AstralPalette.AccentBrass,
+            AstralPalette.AccentBrassBright,
+            AstralPalette.AccentBrass.Darkened(0.12f),
+            AstralPalette.TextOnBrass,
+            AstralPalette.TextOnBrass,
+            new Vector2(minHeight, fontSize));
+
+    public static Button CreateDangerButton(string text, float minHeight = 40.0f, int fontSize = 13) =>
+        CreateFilledButton(
+            text,
+            AstralPalette.EnemyAccent,
+            AstralPalette.EnemyAccent.Lightened(0.10f),
+            AstralPalette.EnemyAccent.Darkened(0.12f),
+            AstralPalette.TextPrimary,
+            Colors.White,
+            new Vector2(minHeight, fontSize));
+
+    public static Button CreateTintedPrimaryButton(string text, Color fill, float minHeight = 40.0f, int fontSize = 13) =>
+        CreateFilledButton(
+            text,
+            fill,
+            fill.Lightened(0.10f),
+            fill.Darkened(0.12f),
+            AstralPalette.TextPrimary,
+            Colors.White,
+            new Vector2(minHeight, fontSize));
+
+    public static Button CreateSecondaryButton(string text, float minHeight = 38.0f, int fontSize = 13)
     {
         Button btn = CreateBaseButton(text, minHeight);
-        bool isDanger = primary && accent.R > 0.65f && accent.G < 0.45f && accent.B < 0.48f;
-        ApplyActionStyles(btn, primary, isDanger);
-        ApplyButtonTypography(btn, fontSize, mono: false, bold: primary);
-        ApplyActionColors(btn, primary, isDanger);
+        ApplyStateStyles(
+            btn,
+            normal: ActionBox(AstralPalette.PanelBg, AstralPalette.HairlineStrong, 0, Colors.Transparent),
+            hover: ActionBox(AstralPalette.SurfaceHover, AstralPalette.TextDim, 4, AstralPalette.ShadowHover),
+            pressed: ActionBox(AstralPalette.SurfaceInset, AstralPalette.AccentBrass, 0, Colors.Transparent),
+            disabled: DisabledActionBox());
+        ApplyButtonTypography(btn, fontSize, mono: false, bold: false);
+        ApplyFontColors(btn, AstralPalette.TextPrimary, Colors.White, AstralPalette.AccentBrassBright);
         return btn;
     }
+
+    private static Button CreateFilledButton(
+        string text,
+        Color fill,
+        Color hover,
+        Color pressed,
+        Color textNormal,
+        Color textHover,
+        Vector2 sizeAndFont)
+    {
+        Button btn = CreateBaseButton(text, sizeAndFont.X);
+        ApplyStateStyles(
+            btn,
+            normal: ActionBox(fill, hover, 8, AstralPalette.ShadowSoft),
+            hover: ActionBox(hover, hover.Lightened(0.15f), 10, AstralPalette.ShadowHover),
+            pressed: ActionBox(pressed, fill, 0, Colors.Transparent),
+            disabled: DisabledActionBox());
+        ApplyButtonTypography(btn, (int)sizeAndFont.Y, mono: false, bold: true);
+        ApplyFontColors(btn, textNormal, textHover, textNormal);
+        return btn;
+    }
+
+    private static void ApplyFontColors(Button btn, Color normal, Color hover, Color pressed)
+    {
+        btn.AddThemeColorOverride("font_color", normal);
+        btn.AddThemeColorOverride("font_hover_color", hover);
+        btn.AddThemeColorOverride("font_pressed_color", pressed);
+        btn.AddThemeColorOverride("font_disabled_color", AstralPalette.ActionDisabledText);
+    }
+
+    private static StyleBoxFlat DisabledActionBox() =>
+        ActionBox(AstralPalette.ActionDisabledBg, AstralPalette.ActionDisabledBorder, 0, Colors.Transparent);
 
     private static Button CreateBaseButton(string? text, float minHeight) => new()
     {
@@ -59,41 +120,6 @@ internal static class UiButtonFactory
         FocusMode = Control.FocusModeEnum.None,
         MouseDefaultCursorShape = Control.CursorShape.PointingHand
     };
-
-    private static void ApplyActionStyles(Button btn, bool primary, bool isDanger)
-    {
-        Color primaryFill = isDanger ? AstralPalette.EnemyAccent : AstralPalette.AccentBrass;
-        Color primaryHover = isDanger ? AstralPalette.EnemyAccent.Lightened(0.10f) : AstralPalette.AccentBrassBright;
-        Color primaryPressed = isDanger ? AstralPalette.EnemyAccent.Darkened(0.12f) : AstralPalette.AccentBrass.Darkened(0.12f);
-
-        Color normalBorder = primary ? primaryHover : AstralPalette.HairlineStrong;
-        Color hoverBorder = primary ? primaryHover.Lightened(0.15f) : AstralPalette.TextDim;
-
-        ApplyStateStyles(
-            btn,
-            normal: ActionBox(primary ? primaryFill : AstralPalette.PanelBg, normalBorder, primary ? 8 : 0, primary ? new Color(0.0f, 0.0f, 0.0f, 0.45f) : Colors.Transparent),
-            hover: ActionBox(primary ? primaryHover : AstralPalette.SurfaceHover, hoverBorder, primary ? 10 : 4, new Color(0.0f, 0.0f, 0.0f, 0.48f)),
-            pressed: ActionBox(primary ? primaryPressed : AstralPalette.SurfaceInset, primary ? primaryFill : AstralPalette.AccentBrass, 0, Colors.Transparent),
-            disabled: ActionBox(new Color(0.055f, 0.064f, 0.082f, 0.72f), new Color(0.14f, 0.16f, 0.20f, 0.55f), 0, Colors.Transparent));
-    }
-
-    private static void ApplyActionColors(Button btn, bool primary, bool isDanger)
-    {
-        Color textNormal = primary
-            ? (isDanger ? AstralPalette.TextPrimary : AstralPalette.TextOnBrass)
-            : AstralPalette.TextPrimary;
-        Color textHover = primary
-            ? (isDanger ? Colors.White : AstralPalette.TextOnBrass)
-            : Colors.White;
-        Color textPressed = primary
-            ? (isDanger ? AstralPalette.TextPrimary : AstralPalette.TextOnBrass)
-            : AstralPalette.AccentBrassBright;
-
-        btn.AddThemeColorOverride("font_color", textNormal);
-        btn.AddThemeColorOverride("font_hover_color", textHover);
-        btn.AddThemeColorOverride("font_pressed_color", textPressed);
-        btn.AddThemeColorOverride("font_disabled_color", new Color(0.42f, 0.46f, 0.54f, 0.65f));
-    }
 
     private static StyleBoxFlat FlatBox(Color bg, Color border, int cornerRadius = 2, int topBorder = 1) =>
         new StyleBoxSpec(bg, border, cornerRadius) { BorderTop = topBorder }.Build();

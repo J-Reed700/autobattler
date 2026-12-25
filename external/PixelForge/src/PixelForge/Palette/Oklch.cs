@@ -21,6 +21,10 @@ public readonly record struct Oklch(float L, float C, float H)
         return new Oklch(labL, MathF.Sqrt((labA * labA) + (labB * labB)), hue < 0f ? hue + 360f : hue);
     }
 
+    /// <summary>Signed shortest angular delta in [-180, 180] from <paramref name="fromHue"/> to <paramref name="toHue"/>.</summary>
+    public static float ShortestHueDelta(float fromHue, float toHue) =>
+        ((toHue - fromHue + 540f) % 360f) - 180f;
+
     /// <summary>Converts to sRGB, reducing chroma until the colour fits the gamut so hues never clip into a different colour.</summary>
     public Rgb ToRgb()
     {

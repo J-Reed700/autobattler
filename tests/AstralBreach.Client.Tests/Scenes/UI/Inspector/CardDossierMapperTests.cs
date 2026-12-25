@@ -56,8 +56,8 @@ public sealed class CardDossierMapperTests
 
     [Fact]
     public void AnEmberCostShowsInGoldWhetherOrNotThePlayerHasTheEmber() => Assert.Equal(
-        new CardStarCost("✹2", AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill),
-        Map(Order.CostingStars(2, hasEnough: false)).Header.StarCost);
+        new CardEmberCost("✹2", AstralPalette.ForgeMoltenGold, CardFacePalette.EmberCostFill),
+        Map(Order.CostingStars(2, hasEnough: false)).Header.EmberCost);
 
     [Fact]
     public void ACardGrantingEmberIsBadgedSo()

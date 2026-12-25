@@ -22,6 +22,7 @@ public sealed partial class BattleScreen : Control
         ArgumentNullException.ThrowIfNull(art);
         _art = art;
         NewBoard = () => new HexBoard3DView(art);
+        NewBarks = () => new CommanderBarkOverlay(art);
     }
 
     private readonly CombatLogPanel _combatLogPanel = new()
@@ -43,6 +44,9 @@ public sealed partial class BattleScreen : Control
 
     /// <summary>Builds the board: the board of play, or the battle golden's, which records what its overlay draws.</summary>
     internal Func<HexBoard3DView> NewBoard { private get; init; }
+
+    /// <summary>Builds the commander bark overlay: unseeded in play, or seeded in battle goldens.</summary>
+    internal Func<CommanderBarkOverlay> NewBarks { private get; init; }
 
     private LiveBattle Live => _live ?? throw new InvalidOperationException("The battle screen has not been built yet.");
 
@@ -93,6 +97,7 @@ public sealed partial class BattleScreen : Control
         this,
         _combatLogPanel,
         NewBoard,
+        NewBarks,
         new BattleSignals(
             ViewDeckRequested: () => ViewDeckRequested?.Invoke(),
             ReturnToMapRequested: () => ReturnToMapRequested?.Invoke(),

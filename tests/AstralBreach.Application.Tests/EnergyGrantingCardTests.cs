@@ -44,7 +44,7 @@ public sealed class EnergyGrantingCardTests
 
         Assert.Equal(before.Resources.Energy, after.Resources.Energy, Precision);
         Assert.Equal(before.Resources.BankedEnergy + 1, after.Resources.BankedEnergy);
-        Assert.Equal(before.Resources.Stars + 2, after.Resources.Stars);
+        Assert.Equal(before.Resources.Embers + 2, after.Resources.Embers);
     }
 
     /// <summary>A Tactical battle in its opening Command Phase whose deck, and so whose hand, holds only <paramref name="cardId"/>.</summary>

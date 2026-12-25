@@ -14,6 +14,10 @@ public sealed record BattleCommander(
 {
     public UnitDefinition Definition { get; } = Definition ?? throw new ArgumentNullException(nameof(Definition));
 
+    public int StartingHp { get; } = StartingHp >= 1
+        ? StartingHp
+        : throw new ArgumentOutOfRangeException(nameof(StartingHp), StartingHp, "A commander's starting HP is at least 1.");
+
     /// <summary>The Max HP the run has given the commander, which is at least 1, as every unit's is.</summary>
     public int? RunMaxHp { get; } = RunMaxHp is null or >= 1
         ? RunMaxHp

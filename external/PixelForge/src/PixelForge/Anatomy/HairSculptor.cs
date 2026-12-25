@@ -34,8 +34,12 @@ public static class HairSculptor
             case HairStyle.Crest:
                 head.RoundBox(new Vector3(0f, 0.12f, -0.02f) * h, new Vector3(0.022f, 0.045f, 0.1f) * h, 0.015f * h, hair, null, 0.02f * h);
                 break;
-            default:
+            case HairStyle.Cropped:
                 break;
+            case HairStyle.Bald:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(style), style, "Unsupported hair style.");
         }
     }
 

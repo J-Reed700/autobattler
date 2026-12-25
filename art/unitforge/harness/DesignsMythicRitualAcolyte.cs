@@ -33,9 +33,9 @@ public static partial class Designs
             .Style(MaterialSlot.Gunmetal, TwoTone.Of("#464256", 0.09f, 0.04f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0a0812")))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#5eff72"), greenRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#5eff72"), greenRamp), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#b85cff"), violetRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#b85cff"), violetRamp), 0f, true))
             .Glow(Rgb.FromHex("#5eff72"))
             .Backdropped(Rgb.FromHex("#141a24"))
             .Scaled(1.02f * tier.Size());

@@ -57,7 +57,12 @@ internal sealed class StandeeCard
     /// <summary>Fades the card's hit flash over <paramref name="delta"/> seconds.</summary>
     public void FadeHitFlash(float delta)
     {
-        if (_flash.Fade(delta))
+        if (!_flash.IsActive)
+        {
+            return;
+        }
+
+        _flash.Fade(delta);
         {
             ShowHitFlash();
         }

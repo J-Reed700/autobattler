@@ -39,7 +39,7 @@ public sealed class BattleCardPlayer
             return false;
         }
 
-        foreach (CardSnapshot card in PlayOrder(battle.Deck.Hand))
+        foreach (CardSnapshot card in DiagnosticCardPlayOrder.Sort(battle.Deck.Hand))
         {
             if (TryPlay(card, battle))
             {
@@ -60,7 +60,9 @@ public sealed class BattleCardPlayer
             return false;
         }
 
-        foreach (HexCoord hex in TargetCandidates.For(card, before))
+        BattleBoardSnapshot board = _probe.BattleBoard
+            ?? throw new SmokeTestFailure("the active run has no battle board");
+        foreach (HexCoord hex in TargetCandidates.For(card, before, board))
         {
             _screen.SmokeClickHex(hex);
             if (WasPlayed(card, before))
@@ -81,17 +83,4 @@ public sealed class BattleCardPlayer
             || !now.Resources.Energy.Equals(before.Resources.Energy)
             || now.Deck.Hand.All(c => c.InstanceId != card.InstanceId);
     }
-
-    private static IEnumerable<CardSnapshot> PlayOrder(IReadOnlyList<CardSnapshot> hand) =>
-        hand.OrderBy(PlayPriority).ThenByDescending(c => c.Profile.Rarity).ThenByDescending(c => c.Cost.Energy.EffectiveCost);
-
-    // Free orders first (they tend to grant energy, stars or cards), then units, because bodies on the board carry
-    // the fight through the clash, then augments for those units, then everything else.
-    private static int PlayPriority(CardSnapshot card) => card.Profile.CardType switch
-    {
-        CardType.Order when card.Cost.Energy.EffectiveCost == 0 && !card.Cost.Energy.IsXCost => 0,
-        CardType.Unit or CardType.Banner => 1,
-        CardType.Augment => 2,
-        _ => 3
-    };
 }

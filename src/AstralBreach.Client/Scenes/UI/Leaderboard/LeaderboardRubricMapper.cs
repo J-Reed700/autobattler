@@ -1,7 +1,6 @@
 using System.Globalization;
 using AstralBreach.Application.Rules;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Leaderboard;
 
@@ -22,21 +21,8 @@ internal static class LeaderboardRubricMapper
         ];
     }
 
-    public static IReadOnlyList<LeaderboardRubricItemModel> FeatItems()
-    {
-        RunScoreFeatKind[] kinds =
-        [
-            RunScoreFeatKind.ApexDepthClear,
-            RunScoreFeatKind.UnbrokenHull,
-            RunScoreFeatKind.EliteHunter,
-            RunScoreFeatKind.LeanDoctrine,
-            RunScoreFeatKind.RelicSovereign,
-            RunScoreFeatKind.MasterForged,
-            RunScoreFeatKind.BlitzCommander,
-            RunScoreFeatKind.VaultTycoon
-        ];
-        return [.. kinds.Select(k => new LeaderboardRubricItemModel(RunScoreText.FeatName(k), "FEAT", RunScoreText.FeatDescription(k)))];
-    }
+    public static IReadOnlyList<LeaderboardRubricItemModel> FeatItems() =>
+        [.. RuleFigures.Current.Score.FeatOrder.Select(static k => new LeaderboardRubricItemModel(RunScoreText.FeatName(k), "FEAT", RunScoreText.FeatDescription(k)))];
 
     public static IReadOnlyList<LeaderboardRubricItemModel> GradeItems()
     {

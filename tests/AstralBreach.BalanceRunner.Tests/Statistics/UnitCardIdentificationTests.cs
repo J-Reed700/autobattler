@@ -27,7 +27,7 @@ public sealed class UnitCardIdentificationTests
         {
             UnitIdentity identity = units[card.Play.DeployUnitDefId!.Value];
             Assert.Equal(card.Play.DeployUnitDefId.Value.Value, identity.UnitDefId);
-            Assert.Equal(card.FactionTag, identity.Faction);
+            Assert.Equal(card.FactionTag.ToString().ToLowerInvariant(), identity.Faction);
             Assert.Equal(card.Cost.Energy, identity.Cost);
             Assert.Equal(ShippedContent.Catalog.GetUnit(card.Play.DeployUnitDefId.Value).Profile.UnitClass, identity.Class);
         }

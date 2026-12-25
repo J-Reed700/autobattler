@@ -10,6 +10,10 @@ namespace AstralBreach.Domain.Battle.Setup;
 /// </summary>
 public sealed record BattleSector(int ActNumber, int FloorIndex, int BreachDepth, SectorModifier Modifier)
 {
+    public int ActNumber { get; } = ActNumber >= 1
+        ? ActNumber
+        : throw new ArgumentOutOfRangeException(nameof(ActNumber), ActNumber, "An act number counts from 1.");
+
     public int FloorIndex { get; } = FloorIndex >= 0
         ? FloorIndex
         : throw new ArgumentOutOfRangeException(nameof(FloorIndex), FloorIndex, "A floor index counts from 0.");

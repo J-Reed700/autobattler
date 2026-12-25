@@ -21,7 +21,14 @@ internal sealed class BattleScene
     /// <param name="state">What the screen keeps; the views that play a click take its sounds.</param>
     /// <param name="combatLog">The combat log, which the screen made before it was built.</param>
     /// <param name="newBoard">Builds the board.</param>
-    public BattleScene(ArtLibrary art, Control screen, BattleScreenState state, CombatLogPanel combatLog, Func<HexBoard3DView> newBoard)
+    /// <param name="newBarks">Builds the commander bark overlay.</param>
+    public BattleScene(
+        ArtLibrary art,
+        Control screen,
+        BattleScreenState state,
+        CombatLogPanel combatLog,
+        Func<HexBoard3DView> newBoard,
+        Func<CommanderBarkOverlay> newBarks)
     {
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
 
@@ -35,7 +42,7 @@ internal sealed class BattleScene
         CombatLog = combatLog;
         Commands = new CommandDock(art, root);
 
-        Barks = new CommanderBarkOverlay(art);
+        Barks = newBarks();
         screen.AddChild(Barks);
         Callout = new MomentCallout(screen);
         Reward = new RewardModal(screen);

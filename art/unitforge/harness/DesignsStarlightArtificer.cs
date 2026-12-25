@@ -42,10 +42,10 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#6a6460")))
             .Style(MaterialSlot.Trim, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#f0b440"), RampStyle.Metal with { HighlightLift = 0.12f }),
-                0f, 8f, false))
+                0f, false))
             .Style(MaterialSlot.Gold, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#e0b040"), RampStyle.Metal with { HighlightLift = 0.14f }),
-                0f, 8f, false))
+                0f, false))
             .Style(MaterialSlot.Wood, SurfaceStyle.Matte(Rgb.FromHex("#7a5434")))
             .Style(MaterialSlot.Crystal, SurfaceStyle.Satin(Rgb.FromHex("#da8038")))
             .Style(MaterialSlot.Lava, Kit.Ember("#ff7a1a"))

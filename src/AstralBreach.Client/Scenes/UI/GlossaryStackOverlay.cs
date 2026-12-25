@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI.Glossary;
 using Godot;
@@ -192,7 +193,7 @@ public sealed partial class GlossaryStackOverlay : Control
 
         float scale = 1.0f - (0.045f * depthFromTop);
         card.Scale = new Vector2(scale, scale);
-        card.Modulate = new Color(1.0f, 1.0f, 1.0f, MathF.Max(0.15f, 1.0f - (0.22f * depthFromTop)));
+        card.Modulate = AstralPalette.WithAlpha(Colors.White, MathF.Max(0.15f, 1.0f - (0.22f * depthFromTop)));
         GlossaryWidgets.SetMouseFilterRecursive(card, MouseFilterEnum.Ignore);
     }
 
@@ -202,7 +203,7 @@ public sealed partial class GlossaryStackOverlay : Control
     {
         _pushTween?.Kill();
         topCard.Scale = new Vector2(0.94f, 0.94f);
-        topCard.Modulate = new Color(1.0f, 1.0f, 1.0f, 0.0f);
+        topCard.Modulate = AstralPalette.WithAlpha(Colors.White, 0.0f);
 
         _pushTween = CreateTween();
         _pushTween.SetParallel(true);

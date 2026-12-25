@@ -47,7 +47,7 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, TwoTone.Of("#dcd0b4", 0.10f, 0.04f))
             .Style(MaterialSlot.Bone, TwoTone.Of("#ece2c8", 0.09f, 0.04f))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#82ea38"), blight), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#82ea38"), blight), 0f, true))
             .Scaled(0.62f * tier.Size());
 
         u.With(new JointedLegs

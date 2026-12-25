@@ -172,59 +172,25 @@ public sealed class OverridePassTests
         canvas[2, 0] = new Rgba32(100, 200, 150, 255);
         canvas[3, 0] = Rgba32.Transparent;
 
-        var normalHalf = new RgbaOverrideLayer(
-            "rgba-1",
-            "Normal Half",
-            Visible: true,
-            Locked: false,
-            Opacity: 0.5f,
-            RgbaBlendMode.Normal,
-            [
-                new RgbaOverridePixel(0, 0, new Rgba32(200, 0, 100, 255)),
-                new RgbaOverridePixel(3, 0, new Rgba32(50, 100, 150, 255)),
-            ]);
-        var multiply = new RgbaOverrideLayer(
-            "rgba-2",
-            "Multiply",
-            Visible: true,
-            Locked: false,
-            Opacity: 1f,
-            RgbaBlendMode.Multiply,
+        var normalHalf = new RgbaOverrideLayer("rgba-1", "Normal Half", true, false, 0.5f, RgbaBlendMode.Normal,
+            [new RgbaOverridePixel(0, 0, new Rgba32(200, 0, 100, 255)), new RgbaOverridePixel(3, 0, new Rgba32(50, 100, 150, 255))]);
+        var multiply = new RgbaOverrideLayer("rgba-2", "Multiply", true, false, 1f, RgbaBlendMode.Multiply,
             [new RgbaOverridePixel(1, 0, new Rgba32(128, 255, 0, 255))]);
-        var add = new RgbaOverrideLayer(
-            "rgba-3",
-            "Add",
-            Visible: true,
-            Locked: false,
-            Opacity: 1f,
-            RgbaBlendMode.Add,
+        var add = new RgbaOverrideLayer("rgba-3", "Add", true, false, 1f, RgbaBlendMode.Add,
             [new RgbaOverridePixel(2, 0, new Rgba32(80, 100, 200, 255))]);
-        var hidden = new RgbaOverrideLayer(
-            "rgba-hidden",
-            "Hidden",
-            Visible: false,
-            Locked: false,
-            Opacity: 1f,
-            RgbaBlendMode.Normal,
+        var hidden = new RgbaOverrideLayer("rgba-hidden", "Hidden", false, false, 1f, RgbaBlendMode.Normal,
             [new RgbaOverridePixel(0, 0, new Rgba32(0, 0, 0, 255))]);
 
         var overrides = new PixelOverrideSet([], [normalHalf, multiply, add, hidden]);
         Assert.True(overrides.HasVisibleRgbaLayers);
-
         OverridePass.ApplyRgba(canvas, overrides);
 
         Assert.InRange(canvas[0, 0].R, 148, 152);
         Assert.InRange(canvas[0, 0].G, 48, 52);
         Assert.Equal(255, canvas[0, 0].A);
-
         Assert.InRange(canvas[1, 0].R, 99, 102);
-        Assert.Equal(100, canvas[1, 0].G);
-        Assert.Equal(0, canvas[1, 0].B);
-
-        Assert.Equal(180, canvas[2, 0].R);
-        Assert.Equal(255, canvas[2, 0].G);
-        Assert.Equal(255, canvas[2, 0].B);
-
+        Assert.Equal((100, 0), (canvas[1, 0].G, canvas[1, 0].B));
+        Assert.Equal((180, 255, 255), (canvas[2, 0].R, canvas[2, 0].G, canvas[2, 0].B));
         Assert.Equal(50, canvas[3, 0].R);
         Assert.InRange(canvas[3, 0].A, 126, 130);
     }
@@ -235,35 +201,19 @@ public sealed class OverridePassTests
         ScenePalette palette = TestPalette.Create();
         var tones = new ToneMap(4, 4);
         var sprite = new PixelCanvas(4, 4);
-
-        var overrides = new PixelOverrideSet(
-            [
-                new SemanticOverrideLayer(
-                    "sem-offset",
-                    "Offset Ops",
-                    OverrideStage.PreOutline,
-                    Visible: true,
-                    Locked: false,
-                    [
-                        SemanticOverrideOp.Set(1, 1, ToneKind.Surface, MaterialSlot.Gold, 2),
-                        SemanticOverrideOp.Set(-1, 0, ToneKind.Surface, MaterialSlot.Gold, 2),
-                        SemanticOverrideOp.Set(3, 3, ToneKind.Surface, MaterialSlot.Gold, 2),
-                    ]),
-            ],
-            [
-                new RgbaOverrideLayer(
-                    "rgba-offset",
-                    "Offset Pixels",
-                    Visible: true,
-                    Locked: false,
-                    Opacity: 1f,
-                    RgbaBlendMode.Normal,
-                    [
-                        new RgbaOverridePixel(1, 1, new Rgba32(255, 240, 120, 255)),
-                        new RgbaOverridePixel(0, 0, new Rgba32(255, 0, 0, 255)),
-                        new RgbaOverridePixel(3, 2, new Rgba32(0, 255, 0, 255)),
-                    ]),
-            ]);
+        var sem = new SemanticOverrideLayer("sem-offset", "Offset Ops", OverrideStage.PreOutline, true, false,
+        [
+            SemanticOverrideOp.Set(1, 1, ToneKind.Surface, MaterialSlot.Gold, 2),
+            SemanticOverrideOp.Set(-1, 0, ToneKind.Surface, MaterialSlot.Gold, 2),
+            SemanticOverrideOp.Set(3, 3, ToneKind.Surface, MaterialSlot.Gold, 2),
+        ]);
+        var rgba = new RgbaOverrideLayer("rgba-offset", "Offset Pixels", true, false, 1f, RgbaBlendMode.Normal,
+        [
+            new RgbaOverridePixel(1, 1, new Rgba32(255, 240, 120, 255)),
+            new RgbaOverridePixel(0, 0, new Rgba32(255, 0, 0, 255)),
+            new RgbaOverridePixel(3, 2, new Rgba32(0, 255, 0, 255)),
+        ]);
+        var overrides = new PixelOverrideSet([sem], [rgba]);
 
         (int Dx, int Dy) offset = (2, -1);
         OverridePass.ApplySemantic(tones, palette, overrides, OverrideStage.PreOutline, offset);

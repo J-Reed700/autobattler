@@ -27,10 +27,20 @@ internal sealed class AbCommand(Workspace workspace, GateTools tools, TextWriter
         var launcher = new BalanceRunLauncher(tools, logs, new RunSlots(workspace.Store, limits, workspace.Layout.Root).Jobs);
         output.WriteLine($"ab: base {baseCommit[..ShortCommit]} against the working tree; logs in {logs.Path}");
 
-        Task<BalanceReport> tip = ReportAsync(tipFingerprint, "tip", token => RunTipAsync(launcher, limits, token), cancellation);
+        Task<BalanceReport> tip = ReportAsync(
+            tipFingerprint,
+            "tip",
+            token => RunTipAsync(launcher, limits, token),
+            () => BalanceRun.FingerprintOf(WorkingTreeSnapshot.Load(workspace.Git), toolchain) == tipFingerprint,
+            cancellation);
         Task<BalanceReport> baseSide = baseFingerprint == tipFingerprint
             ? tip
-            : ReportAsync(baseFingerprint, "base", token => RunBaseAsync(launcher, limits, baseCommit, token), cancellation);
+            : ReportAsync(
+                baseFingerprint,
+                "base",
+                token => RunBaseAsync(launcher, limits, baseCommit, token),
+                canSave: static () => true,
+                cancellation);
         if (baseFingerprint == tipFingerprint)
         {
             output.WriteLine("ab: the balance runner's inputs are the same at the base and the tip, so one run serves both");
@@ -45,8 +55,9 @@ internal sealed class AbCommand(Workspace workspace, GateTools tools, TextWriter
         return differences.None ? ExitCodes.Passed : ExitCodes.Failed;
     }
 
-    /// <summary>A side's report: kept from an earlier run when one reads back, else run now and kept.</summary>
-    private async Task<BalanceReport> ReportAsync(Fingerprint fingerprint, string side, Func<CancellationToken, Task<string>> run, CancellationToken cancellation)
+    /// <summary>A side's report: kept from an earlier run when one reads back, else run now and kept if its inputs did not move.</summary>
+    private async Task<BalanceReport> ReportAsync(
+        Fingerprint fingerprint, string side, Func<CancellationToken, Task<string>> run, Func<bool> canSave, CancellationToken cancellation)
     {
         if (_store.TryRead(fingerprint, out string kept))
         {
@@ -64,8 +75,16 @@ internal sealed class AbCommand(Workspace workspace, GateTools tools, TextWriter
 
         string printed = await run(cancellation).ConfigureAwait(false);
         BalanceReport parsed = BalanceReportParser.Parse(printed);
-        _store.Save(fingerprint, printed);
-        output.WriteLine($"ab: {side} ran: {_store.PathOf(fingerprint)}");
+        if (canSave())
+        {
+            _store.Save(fingerprint, printed);
+            output.WriteLine($"ab: {side} ran: {_store.PathOf(fingerprint)}");
+        }
+        else
+        {
+            output.WriteLine($"ab: {side} ran, but its inputs changed while it ran, so the report was not saved");
+        }
+
         return parsed;
     }
 

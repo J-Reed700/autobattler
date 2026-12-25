@@ -62,7 +62,7 @@ public static class SingularityVista
             var dais = new Vector3(side * 10.4f, 0f, 1.5f);
             model.Add(new HexPrismShape(1.25f, 0.32f), dais + new Vector3(0f, 0.32f, 0f), MaterialSlot.Gunmetal)
                  .Add(new TorusShape(1.18f, 0.05f), dais + new Vector3(0f, 0.64f, 0f), MaterialSlot.Energy);
-            VistaKit.Crystals(model, dais + new Vector3(0f, 0.64f, 0f), 1.05f, 29u);
+            VistaKit.Crystals(model, dais + new Vector3(0f, 0.64f, 0f), 1.05f);
         }
 
         return model.Build();

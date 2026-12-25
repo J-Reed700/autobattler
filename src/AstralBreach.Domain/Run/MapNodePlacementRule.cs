@@ -54,14 +54,14 @@ public sealed class MapNodePlacementRule : IActMapRule
 
     private void ValidateStray(MapNode node, List<ActMapRuleViolation> violations)
     {
-        if (Math.Abs(node.Placement.JitterX) > MapNodeJitter.MaxX)
+        if (!float.IsFinite(node.Placement.JitterX) || Math.Abs(node.Placement.JitterX) > MapNodeJitter.MaxX)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
                 $"Node {node.Id} strays {node.Placement.JitterX} from its lane; a node strays at most {MapNodeJitter.MaxX}."));
         }
 
-        if (Math.Abs(node.Placement.JitterY) > MapNodeJitter.MaxY)
+        if (!float.IsFinite(node.Placement.JitterY) || Math.Abs(node.Placement.JitterY) > MapNodeJitter.MaxY)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,

@@ -9,27 +9,34 @@ namespace AstralBreach.Art.Units.Profile;
 public sealed class KeywordTable<T>
     where T : struct
 {
-    private readonly ImmutableArray<(string[] Words, T Value)> rows;
+    private readonly ImmutableArray<(string Keyword, string[] Words, T Value)> rows;
 
     /// <summary>Splits every keyword into words once. Throws <see cref="ArgumentException"/> for a malformed keyword.</summary>
     public KeywordTable(ImmutableArray<(string Keyword, T Value)> rows)
     {
-        this.rows = [.. rows.Select(row => (IdWords.SplitKeyword(row.Keyword), row.Value))];
+        this.rows = [.. rows.Select(row => (row.Keyword, IdWords.SplitKeyword(row.Keyword), row.Value))];
     }
 
-    /// <summary>The value of the first row whose keyword is present in the id as whole words, or null.</summary>
-    public T? Match(string id)
+    public int Count => rows.Length;
+
+    public string KeywordAt(int index) => rows[index].Keyword;
+
+    /// <summary>The index of the first row whose keyword matches as whole words, or null.</summary>
+    public int? MatchIndex(string id)
     {
         ArgumentNullException.ThrowIfNull(id);
         string[] idWords = IdWords.Split(id);
-        foreach ((string[] words, T value) in rows)
+        for (int i = 0; i < rows.Length; i++)
         {
-            if (IdWords.ContainsRun(idWords, words))
+            if (IdWords.ContainsRun(idWords, rows[i].Words))
             {
-                return value;
+                return i;
             }
         }
 
         return null;
     }
+
+    /// <summary>The value of the first row whose keyword is present in the id as whole words, or null.</summary>
+    public T? Match(string id) => MatchIndex(id) is int index ? rows[index].Value : null;
 }

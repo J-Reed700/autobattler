@@ -45,7 +45,7 @@ public sealed class EclipsePolarityTests
             new CardDefId("card_test_phase_shift"),
             "Phase Shift",
             "Shift Polarity and gain 3 Conduit.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 0),
             new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [new ShiftPolarityStep(3)]));
 
@@ -133,7 +133,7 @@ public sealed class EclipsePolarityTests
             new CardDefId("card_test_corona_detonation"),
             "Corona Detonation",
             "Detonate Plasma Burn and splash.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(
                 CardType.Order,
@@ -167,7 +167,7 @@ public sealed class EclipsePolarityTests
             new CardDefId("card_test_solar_flare"),
             "Solar Flare",
             "Solar: Flux damage + Plasma Burn. Umbral: Shield + Mana.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(
                 CardType.Order,

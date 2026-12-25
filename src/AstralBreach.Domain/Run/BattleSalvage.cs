@@ -37,9 +37,24 @@ public static class BattleSalvage
     }
 
     /// <summary>The Salvage a skirmish or elite won on <paramref name="node"/> pays.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="actNumber"/> is not a playable act, or <paramref name="node"/> is not a skirmish or elite node.</exception>
     public static int ForBattle(MapNode node, int actNumber)
     {
-        bool elite = node.NodeType == MapNodeType.Elite;
+        ArgumentNullException.ThrowIfNull(node);
+        if (!RunActs.IsAct(actNumber))
+        {
+            throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"{actNumber} is not an act; {RunActs.PlayedRange}.");
+        }
+
+        bool elite = node.NodeType switch
+        {
+            MapNodeType.Elite => true,
+            MapNodeType.Skirmish => false,
+            MapNodeType.Boss or MapNodeType.ForgeCamp or MapNodeType.VoidMarket or
+                MapNodeType.AnomalyShrine or MapNodeType.TreasureVault or MapNodeType.ArmoryRelay =>
+                throw new ArgumentOutOfRangeException(nameof(node), node.NodeType, $"Node {node.Id} is a {node.NodeType}, not a skirmish or elite."),
+            _ => throw new ArgumentOutOfRangeException(nameof(node), node.NodeType, $"Undefined node type {node.NodeType}.")
+        };
         int baseSalvage = elite
             ? EliteReward + ((actNumber - 1) * EliteRisePerAct)
             : SkirmishReward + ((actNumber - 1) * SkirmishRisePerAct);

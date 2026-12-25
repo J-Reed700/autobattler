@@ -13,7 +13,7 @@ internal sealed class StandeeMotion
     /// <summary>How far, in degrees, a standee's cutout pitches back toward the camera at rest.</summary>
     public const float CardTiltDegrees = -26.0f;
 
-    // How far a held standee swells, as a share of its size, once fully lifted.
+    // Swell scale multiplier per unit of glide lift (0.18 * 0.38 = 6.84% at full lift).
     private const float HeldSwell = 0.18f;
 
     // How high the card bobs as it idles, and how fast in radians a second.

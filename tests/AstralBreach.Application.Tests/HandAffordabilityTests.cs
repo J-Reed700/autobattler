@@ -102,16 +102,16 @@ public sealed class HandAffordabilityTests
     }
 
     [Fact]
-    public void AStarCostCardIsPayableOnlyOnceThePlayerHasItsStars()
+    public void AnEmberCostCardIsPayableOnlyOnceThePlayerHasItsEmbers()
     {
         BattleSession session = TestHelpers.CreateBattle(
             ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck([CelestialHoardId, StarfallBarrageId]));
         BattleSnapshot before = session.GetSnapshot();
         CardSnapshot unpaid = InHand(before, StarfallBarrageId);
-        Assert.True(before.Resources.Stars < unpaid.Cost.StarCost);
+        Assert.True(before.Resources.Embers < unpaid.Cost.EmberCost);
         Assert.True(unpaid.Cost.HasEnoughEnergy);
-        Assert.False(unpaid.Cost.HasEnoughStars);
+        Assert.False(unpaid.Cost.HasEnoughEmbers);
         Assert.False(unpaid.Cost.IsAffordable);
 
         // Celestial Hoard grants the two Stars Starfall Barrage costs.
@@ -119,8 +119,8 @@ public sealed class HandAffordabilityTests
 
         BattleSnapshot after = session.GetSnapshot();
         CardSnapshot paid = InHand(after, StarfallBarrageId);
-        Assert.Equal(paid.Cost.StarCost, after.Resources.Stars);
-        Assert.True(paid.Cost.HasEnoughStars);
+        Assert.Equal(paid.Cost.EmberCost, after.Resources.Embers);
+        Assert.True(paid.Cost.HasEnoughEmbers);
         Assert.True(paid.Cost.IsAffordable);
     }
 

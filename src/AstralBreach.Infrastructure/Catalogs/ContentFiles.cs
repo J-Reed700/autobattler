@@ -49,11 +49,12 @@ internal static class ContentFiles
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        RespectNullableAnnotations = true,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         ReadCommentHandling = JsonCommentHandling.Skip,
         AllowTrailingCommas = true,
         AllowDuplicateProperties = false,
-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false) }
+        Converters = { new StrictEnumConverterFactory(namingPolicy: null) }
     };
 
     /// <summary>The location of the definition <paramref name="id"/> in <paramref name="section"/>, naming its file.</summary>
@@ -74,21 +75,27 @@ internal static class ContentFiles
             throw new FileNotFoundException($"Missing content file: {path}", path);
         }
 
-        List<T> dtos = Deserialize<T>(path, File.ReadAllText(path))
+        List<T?> dtos = Deserialize<T>(path, File.ReadAllText(path))
             ?? throw new InvalidDataException($"Failed to deserialize JSON array in {path}.");
 
-        ContentFileIds.Check(path, dtos.ConvertAll(dto => dto.Id));
-        return dtos;
+        var entries = new List<T>(dtos.Count);
+        for (int i = 0; i < dtos.Count; i++)
+        {
+            entries.Add(dtos[i] ?? throw new InvalidDataException($"Null entry in content file {path} at $[{i}]."));
+        }
+
+        ContentFileIds.Check(path, entries.ConvertAll(dto => dto.Id));
+        return entries;
     }
 
     // The serializer's exception carries the JSON path and the line, counted from 0, as properties. Only some of its
     // messages repeat them (a repeated or a left-out ID's do not), and none names the file, which the author needs
     // first.
-    private static List<T>? Deserialize<T>(string path, string json)
+    private static List<T?>? Deserialize<T>(string path, string json)
     {
         try
         {
-            return JsonSerializer.Deserialize<List<T>>(json, JsonOptions);
+            return JsonSerializer.Deserialize<List<T?>>(json, JsonOptions);
         }
         catch (JsonException error)
         {

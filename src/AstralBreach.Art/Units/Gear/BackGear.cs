@@ -20,7 +20,8 @@ public static class BackGear
             case BackKind.BannerPole: Banner(s); break;
             case BackKind.Spines: Spines(s); break;
             case BackKind.Reactor: Reactor(s); break;
-            default: break;
+            case BackKind.None: break;
+            default: throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported back gear kind.");
         }
     }
 

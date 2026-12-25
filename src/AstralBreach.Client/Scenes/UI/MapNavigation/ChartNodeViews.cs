@@ -10,14 +10,10 @@ internal static class ChartNodeViews
     {
         ArgumentNullException.ThrowIfNull(node);
         MapNodeSnapshot map = node.Node;
-        return new StarChartNodeView
-        {
-            Id = map.Id, Floor = map.Placement.Floor, Lane = map.Placement.Lane, NodeType = map.NodeType, Sector = map.Threat.Sector,
-            JitterX = map.Placement.JitterX, JitterY = map.Placement.JitterY, IsVisited = node.Standing.IsVisited, IsCurrent = node.Standing.IsCurrent,
-            IsReachable = node.Standing.IsReachable, IsInLiveSubgraph = node.Standing.IsInLiveSubgraph, NextNodeIds = map.NextNodeIds,
-            Headline = node.Preview.Headline, Detail = node.Preview.Detail, StatusText = node.StatusText, StatusColor = ActMapPalette.Status(node.Status),
-            BossDisplayName = node.Squad.BossName, BossUnitDefId = node.Squad.BossUnitId, Featured = map.Threat.Featured,
-            BossPact = node.BossPact, SquadUnitDefIds = node.Squad.Units
-        };
+        return new StarChartNodeView(
+            new StarChartNodePlacement(map.Id, map.Placement.Floor, map.Placement.Lane, map.Placement.JitterX, map.Placement.JitterY),
+            new StarChartNodeRoute(node.Standing.IsVisited, node.Standing.IsCurrent, node.Standing.IsReachable, node.Standing.IsInLiveSubgraph, map.NextNodeIds),
+            new StarChartNodeCopy(node.Preview.Headline, node.Preview.Detail, node.StatusText, ActMapPalette.Status(node.Status)),
+            new StarChartNodeEncounter(map.NodeType, map.Threat.Sector, node.Squad.BossName, node.Squad.BossUnitId, map.Threat.Featured, node.BossPact, node.Squad.Units));
     }
 }

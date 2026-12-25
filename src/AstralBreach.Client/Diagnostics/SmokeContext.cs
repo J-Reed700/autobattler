@@ -51,10 +51,12 @@ public sealed class SmokeContext
     /// <summary>Records <paramref name="checkpoint"/> and, on its first visit, saves a screenshot.</summary>
     public async Task ReachAsync(SmokeCheckpoint checkpoint, string screenshotLabel)
     {
-        if (!Coverage.Mark(checkpoint))
+        if (Coverage.IsCovered(checkpoint))
         {
             return;
         }
+
+        Coverage.Mark(checkpoint);
 
         string? path = await Screenshots.CaptureAsync(screenshotLabel);
         if (path is not null)

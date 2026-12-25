@@ -7,11 +7,11 @@ namespace AstralBreach.Infrastructure.Persistence.RunSaves;
 /// </summary>
 internal sealed class ShopDto
 {
-    public required IReadOnlyList<ShopCardOfferDto> Cards { get; init; }
-    public required IReadOnlyList<ShopRelicOfferDto> Relics { get; init; }
+    public required IReadOnlyList<ShopCardOfferDto?> Cards { get; init; }
+    public required IReadOnlyList<ShopRelicOfferDto?> Relics { get; init; }
     public required int CardRemovalPrice { get; init; }
     public required bool CardRemovalUsed { get; init; }
-    public required IReadOnlyList<ShopItemOfferDto> Items { get; init; }
+    public required IReadOnlyList<ShopItemOfferDto?> Items { get; init; }
     public required int RerollPrice { get; init; }
     public required int RerollCount { get; init; }
 

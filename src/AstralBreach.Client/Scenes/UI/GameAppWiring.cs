@@ -89,13 +89,13 @@ internal static class GameAppWiring
     {
         screens.DeckOverlay.CloseRequested += app.OnCloseDeckRequested;
         screens.DeckOverlay.EquipItemOnCardRequested += (runCardId, itemId) =>
-            app.HandleArmoryMutation(s => s.EquipItemOnCard(runCardId, itemId), isEquip: true);
+            app.HandleArmoryMutation(s => s.EquipItemOnCard(runCardId, itemId), sfx => sfx.PlayPromote());
         screens.DeckOverlay.UnequipItemFromCardRequested += (runCardId, itemId) =>
-            app.HandleArmoryMutation(s => s.UnequipItemFromCard(runCardId, itemId), isEquip: false);
+            app.HandleArmoryMutation(s => s.UnequipItemFromCard(runCardId, itemId), sfx => sfx.PlayUiClick());
         screens.DeckOverlay.EquipItemOnCommanderRequested += itemId =>
-            app.HandleArmoryMutation(s => s.EquipItemOnCommander(itemId), isEquip: true);
+            app.HandleArmoryMutation(s => s.EquipItemOnCommander(itemId), sfx => sfx.PlayPromote());
         screens.DeckOverlay.UnequipItemFromCommanderRequested += itemId =>
-            app.HandleArmoryMutation(s => s.UnequipItemFromCommander(itemId), isEquip: false);
+            app.HandleArmoryMutation(s => s.UnequipItemFromCommander(itemId), sfx => sfx.PlayUiClick());
         screens.DeckOverlay.EquipCosmeticRequested += app.OnEquipCosmeticRequested;
     }
 }

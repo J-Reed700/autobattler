@@ -30,9 +30,6 @@ public static class UnitForgeAssetPaths
         _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "UnitForge portraits only exist for tiers 1 to 3."),
     };
 
-    /// <summary>Maps a unit promotion stage to its canonical UnitForge tier file key.</summary>
-    public static string TierName(PromotionStage stage) => TierName(TierNumber(stage));
-
     /// <summary>Returns the Godot resource path for a baked UnitForge portrait at <paramref name="tier"/>.</summary>
     public static string PortraitResPath(string unitDefId, int tier = 1)
     {
@@ -40,20 +37,12 @@ public static class UnitForgeAssetPaths
         return $"{UnitsResDir}/{unitDefId.Trim()}_{TierName(tier)}.png";
     }
 
-    /// <summary>Returns the Godot resource path for a baked UnitForge portrait at <paramref name="stage"/>.</summary>
-    public static string PortraitResPath(string unitDefId, PromotionStage stage) =>
-        PortraitResPath(unitDefId, TierNumber(stage));
-
     /// <summary>Returns the Godot resource path for a baked transparent UnitForge cutout sprite at <paramref name="tier"/>.</summary>
     public static string CutoutResPath(string unitDefId, int tier = 1)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(unitDefId);
         return $"{UnitsResDir}/{unitDefId.Trim()}_cutout_{TierName(tier)}.png";
     }
-
-    /// <summary>Returns the Godot resource path for a baked transparent UnitForge cutout sprite at <paramref name="stage"/>.</summary>
-    public static string CutoutResPath(string unitDefId, PromotionStage stage) =>
-        CutoutResPath(unitDefId, TierNumber(stage));
 
     /// <summary>Returns the Godot resource path for a unit's <c>160x80</c> wide card strip texture.</summary>
     public static string StripResPath(string unitDefId)

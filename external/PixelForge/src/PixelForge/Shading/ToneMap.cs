@@ -20,18 +20,27 @@ public sealed class ToneMap
 
     public ToneTexel this[int x, int y]
     {
-        get => _texels[(y * Width) + x];
-        set => _texels[(y * Width) + x] = value;
+        get => _texels[IndexOf(x, y)];
+        set => _texels[IndexOf(x, y)] = value;
     }
 
     public bool Contains(int x, int y) => x >= 0 && y >= 0 && x < Width && y < Height;
 
-    public ToneTexel At(int x, int y) => Contains(x, y) ? this[x, y] : ToneTexel.Empty;
+    public ToneTexel At(int x, int y) => Contains(x, y) ? _texels[(y * Width) + x] : ToneTexel.Empty;
 
     public ToneMap Clone()
     {
         var copy = new ToneMap(Width, Height);
         Array.Copy(_texels, copy._texels, _texels.Length);
         return copy;
+    }
+
+    private int IndexOf(int x, int y)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(x);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(x, Width);
+        ArgumentOutOfRangeException.ThrowIfNegative(y);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(y, Height);
+        return (y * Width) + x;
     }
 }

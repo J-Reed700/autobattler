@@ -18,6 +18,10 @@ public readonly record struct EffectContext(
     HexCoord? SourceHex,
     int XValue)
 {
+    public int XValue { get; } = XValue >= 0
+        ? XValue
+        : throw new ArgumentOutOfRangeException(nameof(XValue), XValue, "XValue cannot be negative.");
+
     public UnitId? SourceId => SourceUnit?.Id;
 
     public Faction EnemyFaction => SourceFaction.Opposing();

@@ -61,7 +61,7 @@ public static partial class Designs
         .Style(MaterialSlot.Energy, Ember("#ff8a2a"))
         .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#ff9630"),
             new RampStyle(Steps: 5, ShadowDrop: 0.18f, HighlightLift: 0.12f, HueShiftDegrees: 14f,
-                ChromaScale: 1.25f)), 0f, 1f, true))
+                ChromaScale: 1.25f)), 0f, true))
         .Glow(Rgb.FromHex("#ff8a2a"))
         .Backdropped(Rgb.FromHex("#2a140c"));
 }

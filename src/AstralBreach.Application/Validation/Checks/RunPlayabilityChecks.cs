@@ -7,7 +7,7 @@ namespace AstralBreach.Application.Validation.Checks;
 
 /// <summary>
 /// Checks the content a run draws on without a fallback: every act's tiers, the boss of a boss fight and no boss outside
-/// one, the Void Market's shelves for each faction, and the text a map preview shows.
+/// one, commander and deployable card unit roles, starter deck rules, and the Void Market's shelves for each faction.
 /// </summary>
 internal sealed class RunPlayabilityChecks
 {
@@ -120,11 +120,11 @@ internal sealed class RunPlayabilityChecks
     public void ShopShelvesFilled()
     {
         string section = _log.Section(nameof(IContentCatalog.Commanders));
-        IEnumerable<string> factions = _catalog.Commanders.Values
+        IEnumerable<FactionTag> factions = _catalog.Commanders.Values
             .Select(static commander => commander.FactionTag)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Order(StringComparer.Ordinal);
-        foreach (string faction in factions)
+            .Distinct()
+            .OrderBy(static faction => faction.ToString(), StringComparer.Ordinal);
+        foreach (FactionTag faction in factions)
         {
             foreach (ShopShelf shelf in ShopShelfCoverage.ShortShelves(_catalog.Cards.Values, faction))
             {
@@ -133,20 +133,73 @@ internal sealed class RunPlayabilityChecks
         }
     }
 
-    /// <summary>An anomaly event describes itself, as its map preview shows, and each choice states its result, as the map's toast shows.</summary>
-    public void AnomalyDescribed(AnomalyEventDefinition anomaly, string at)
+    /// <summary>
+    /// A commander's unit definition has <see cref="UnitClass.Commander"/> and <see cref="UnitFootprint.Single"/>.
+    /// A missing unit definition is the reference check's to report.
+    /// </summary>
+    public void CommanderUnitValid(CommanderDefinition commander, string at)
     {
-        if (string.IsNullOrWhiteSpace(anomaly.Description))
+        if (!_catalog.Units.TryGetValue(commander.UnitDefId, out UnitDefinition? unit))
         {
-            _log.Report(ContentProblemKind.BlankAnomalyText, $"{at}.Description", anomaly.Title);
+            return;
         }
 
-        for (int i = 0; i < anomaly.Choices.Count; i++)
+        string unitOwner = _log.Owner(nameof(IContentCatalog.Units), unit.Id.Value);
+        string unitAt = $"{at}.UnitDefId";
+        if (unit.Profile.UnitClass != UnitClass.Commander && !_log.LoaderReportedAt($"{unitOwner}.UnitClass"))
         {
-            if (string.IsNullOrWhiteSpace(anomaly.Choices[i].ResultText))
+            _log.Report(ContentProblemKind.InvalidCommanderUnit, unitAt, $"{unit.Id.Value} ({unit.Profile.UnitClass})");
+        }
+
+        if (unit.Profile.Footprint != UnitFootprint.Single && !_log.LoaderReportedAt($"{unitOwner}.Footprint"))
+        {
+            _log.Report(ContentProblemKind.InvalidCommanderUnit, unitAt, $"{unit.Id.Value} ({unit.Profile.Footprint})");
+        }
+    }
+
+    /// <summary>
+    /// A Unit or Banner card deploys a single-hex unit that is neither a boss nor a commander.
+    /// A missing card unit reference is the reference check's to report.
+    /// </summary>
+    public void DeployUnitValid(CardDefinition card, string at)
+    {
+        if (card.Play.CardType is not (CardType.Unit or CardType.Banner)
+            || card.Play.DeployUnitDefId is not UnitDefId unitId
+            || !_catalog.Units.TryGetValue(unitId, out UnitDefinition? unit))
+        {
+            return;
+        }
+
+        string unitOwner = _log.Owner(nameof(IContentCatalog.Units), unit.Id.Value);
+        string deployAt = $"{at}.DeployUnitDefId";
+        if (unit.Profile.Footprint != UnitFootprint.Single && !_log.LoaderReportedAt($"{unitOwner}.Footprint"))
+        {
+            _log.Report(ContentProblemKind.InvalidDeployUnit, deployAt, $"{unit.Id.Value} ({unit.Profile.Footprint})");
+        }
+
+        if (unit.Profile.UnitClass is UnitClass.Boss or UnitClass.Commander && !_log.LoaderReportedAt($"{unitOwner}.UnitClass"))
+        {
+            _log.Report(ContentProblemKind.InvalidDeployUnit, deployAt, $"{unit.Id.Value} ({unit.Profile.UnitClass})");
+        }
+    }
+
+    /// <summary>
+    /// Order and Augment cards state a <see cref="CardArtKind"/>; Unit and Banner cards leave it null because they show
+    /// their deployed unit's portrait.
+    /// </summary>
+    public void CardArtValid(CardDefinition card, string at)
+    {
+        string artAt = $"{at}.ArtKind";
+        if (card.Play.CardType is CardType.Order or CardType.Augment)
+        {
+            if (card.ArtKind is null)
             {
-                _log.Report(ContentProblemKind.BlankAnomalyText, $"{at}.Choices[{i}].ResultText", anomaly.Choices[i].Label);
+                _log.Report(ContentProblemKind.MissingField, artAt, string.Empty);
             }
+        }
+        else if (card.ArtKind is CardArtKind kind && !_log.LoaderReportedAt($"{at}.CardType"))
+        {
+            _log.Report(ContentProblemKind.UnknownField, artAt, kind.ToString());
         }
     }
 }

@@ -14,7 +14,7 @@ public sealed class RelicCardMapperTests
         RelicDefinition relic = ShippedContent.Catalog.GetRelic(new RelicDefId("void_reaper"));
 
         Assert.Equal(
-            new RelicCardModel(RelicRarity.Rare, RelicText.Tooltip(relic), "RARE RELIC", relic.FactionTag, relic.Name, relic.Description),
+            new RelicCardModel(RelicRarity.Rare, RelicText.Tooltip(relic), "RARE RELIC", relic.FactionTag, relic.Name, relic.Description, relic.ArtKind!.Value),
             RelicCardMapper.For(relic));
     }
 

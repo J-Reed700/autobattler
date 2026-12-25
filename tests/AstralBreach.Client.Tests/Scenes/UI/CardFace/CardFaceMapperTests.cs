@@ -89,17 +89,17 @@ public sealed class CardFaceMapperTests
     }
 
     [Fact]
-    public void ACardThatCostsNoStarsHasNoStarPill() => Assert.Null(Look(Order).Header.StarCost);
+    public void ACardThatCostsNoStarsHasNoStarPill() => Assert.Null(Look(Order).Header.EmberCost);
 
     [Fact]
     public void AnEmberCostThePlayerCanPayIsGold() => Assert.Equal(
-        new CardStarCost("✹2", AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill),
-        Look(Order.CostingStars(2, hasEnough: true)).Header.StarCost);
+        new CardEmberCost("✹2", AstralPalette.ForgeMoltenGold, CardFacePalette.EmberCostFill),
+        Look(Order.CostingStars(2, hasEnough: true)).Header.EmberCost);
 
     [Fact]
     public void AnEmberCostThePlayerCantPayYetIsRed() => Assert.Equal(
-        new CardStarCost("✹3", AstralPalette.EnemyAccent, CardFacePalette.StarCostShortFill),
-        Look(Order.CostingStars(3, hasEnough: false)).Header.StarCost);
+        new CardEmberCost("✹3", AstralPalette.EnemyAccent, CardFacePalette.EmberCostShortFill),
+        Look(Order.CostingStars(3, hasEnough: false)).Header.EmberCost);
 
     [Fact]
     public void ACardIsTaggedWithItsTypeTintedTowardTheSecondaryText() => Assert.Equal(
@@ -129,7 +129,7 @@ public sealed class CardFaceMapperTests
         Color brass = AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f);
 
         Assert.Equal(new CardLine("UNIT · HERO", brass), Look(Unit.AsHero()).Header.TypeTag);
-        Assert.Equal(new CardLine("MODULE · HERO", brass), Look(Augment.InSlot(ArmamentSlot.Aura).AsHero()).Header.TypeTag);
+        Assert.Equal(new CardLine("MODULE · HERO", brass), Look(Augment.InSlot(ArmamentSlot.Module).AsHero()).Header.TypeTag);
     }
 
     [Fact]
@@ -218,6 +218,21 @@ public sealed class CardFaceMapperTests
         Cue(Order.CostingStars(2, hasEnough: false)));
 
     [Fact]
+    public void ACardThePlayerCannotPayHealthForWarnsHullTooLowAndDims()
+    {
+        CardSnapshot blood = Order with
+        {
+            Cost = Order.Cost with { CanPayHealthCost = false, Refusal = BattleCommandError.CommanderHpTooLow }
+        };
+
+        CardFaceLook look = Look(blood);
+
+        Assert.Equal(new CardLine(CardFaceText.HullTooLow, AstralPalette.EnemyAccent), look.Footer.Cue);
+        Assert.False(look.Frame.IsAffordable);
+        Assert.Equal(AstralPalette.TextDim, look.Body.Description.Ink);
+    }
+
+    [Fact]
     public void ALegendaryHerosCardIsPlayedOnceEvenWhileReforming() => Assert.Equal(
         new CardLine("HERO · ONCE", AstralPalette.AccentBrass),
         Cue(Unit.AsLegendaryHero().Reforming()));
@@ -244,10 +259,10 @@ public sealed class CardFaceMapperTests
 
     [Fact]
     public void ACardThatGrantsEmberTagsIt() =>
-        Assert.Equal("+✹2", Look(Order.GrantingStars(2)).Footer.StarsGranted);
+        Assert.Equal("+✹2", Look(Order.GrantingStars(2)).Footer.EmbersGranted);
 
     [Fact]
-    public void ACardThatGrantsNoStarsHasNoTag() => Assert.Null(Look(Order).Footer.StarsGranted);
+    public void ACardThatGrantsNoStarsHasNoTag() => Assert.Null(Look(Order).Footer.EmbersGranted);
 
     [Fact]
     public void MappingNoCardFailsLoudly() =>

@@ -8,7 +8,7 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 /// <summary>A card dossier's header: its costs, the eyebrow over its name, and the unit it deploys.</summary>
 /// <param name="Accent">The card type's accent, which tints the dossier's top strip.</param>
 /// <param name="Cost">The Energy cost in the cost square.</param>
-/// <param name="StarCost">The Star cost pill; null for a card that costs no Stars.</param>
+/// <param name="EmberCost">The Ember cost pill; null for a card that costs no Embers.</param>
 /// <param name="Eyebrow">The line over the name: the card's type or armament slot, and whether it is a hero's.</param>
 /// <param name="EyebrowInk">The eyebrow's color.</param>
 /// <param name="Name">The card's name, with its upgrade level.</param>
@@ -16,7 +16,7 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 internal sealed record CardDossierHeaderModel(
     Color Accent,
     EnergyCostSnapshot Cost,
-    CardStarCost? StarCost,
+    CardEmberCost? EmberCost,
     string Eyebrow,
     Color EyebrowInk,
     string Name,

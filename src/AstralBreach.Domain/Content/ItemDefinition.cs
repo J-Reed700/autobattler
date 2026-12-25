@@ -20,4 +20,8 @@ public sealed record ItemDefinition(
     ItemRarity Rarity = ItemRarity.Common,
     StatModifier StatBonuses = default,
     LoadoutOpening Opening = default,
-    ItemPassives Passives = default);
+    ItemPassives Passives = default)
+{
+    /// <summary>The diorama art shown for this gear item; required in content JSON and validated at startup.</summary>
+    public CardArtKind? ArtKind { get; init; }
+}

@@ -102,7 +102,7 @@ internal static class RelicDossierCard
         var headerRow = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         headerRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(headerRow);
-        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(relic.ArtKey), AstralPalette.AccentBrass, 34f));
+        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(relic.ArtKind), AstralPalette.AccentBrass, 34f));
         var rarityLbl = new Label { Text = relic.RarityLabel, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, AstralPalette.AccentBrass, bold: true, letterSpacing: 2);
         headerRow.AddChild(rarityLbl);

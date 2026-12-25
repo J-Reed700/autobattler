@@ -268,6 +268,7 @@ public static class StudioEndpointMapper
         }
 
         PhysicalFileProvider provider = new(paths.WebDistDir);
+        app.Lifetime.ApplicationStopping.Register(provider.Dispose);
         app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = provider });
         app.UseStaticFiles(new StaticFileOptions { FileProvider = provider });
         app.MapFallback(ctx => ServeSpaFallbackAsync(ctx, paths.WebDistDir));

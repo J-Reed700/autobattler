@@ -41,7 +41,7 @@ public sealed class RunStartingStashTests
             0,
             commanderUnitId,
             "Kael",
-            "vanguard",
+            FactionTag.Aegis,
             new CommanderBlurb("Breach Captain", "Test commander."),
             new StartingKit(new RelicDefId("relic_starter"), [new CardDefId("card_unit_trooper")]));
         var commanderUnit = new UnitDefinition(
@@ -55,11 +55,11 @@ public sealed class RunStartingStashTests
             commander.StartingKit.DeckCardIds[0],
             "Trooper",
             "Unit",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex),
             Rarity: CardRarity.Starter);
-        var startingRelic = new RelicDefinition(commander.StartingKit.RelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: FactionTags.Neutral);
+        var startingRelic = new RelicDefinition(commander.StartingKit.RelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: FactionTag.Neutral);
         var node = new MapNode(new MapNodeId(1), new MapNodePlacement(0, 0), MapNodeType.ForgeCamp, null, null, []);
         var map = new ActMap(1, 1, 1, [node], node.Id);
         TestContent content = TestContent.ForRun(commander, commanderUnit, [starterCard], [startingRelic], map) with

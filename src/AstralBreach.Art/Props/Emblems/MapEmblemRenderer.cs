@@ -31,12 +31,20 @@ public static class MapEmblemRenderer
             ["map_icon_armory"] = (MapEmblemKind.Armory, UnitFaction.Neutral),
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Every key this renderer draws; unknown keys fall back to the elite emblem.</summary>
+    /// <summary>Every key this renderer draws; unknown keys throw <see cref="KeyNotFoundException"/>.</summary>
     public static IEnumerable<string> KnownKeys => Keys.Keys;
+
+    public static bool IsKnown(string iconKey) => Keys.ContainsKey(iconKey);
 
     public static PixelCanvas Render(string iconKey, int size = NativeSize)
     {
-        (MapEmblemKind kind, UnitFaction faction) = Keys.GetValueOrDefault(iconKey, (MapEmblemKind.Elite, UnitFaction.Void));
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
+        if (!Keys.TryGetValue(iconKey, out (MapEmblemKind Kind, UnitFaction Look) entry))
+        {
+            throw new KeyNotFoundException($"Unknown map emblem key '{iconKey}'.");
+        }
+
+        (MapEmblemKind kind, UnitFaction faction) = entry;
         FactionLook look = FactionLook.For(faction);
         var model = MapEmblemModels.Build(kind);
         CameraAngle angle = kind == MapEmblemKind.Vault ? VaultAngle : FrontAngle;
@@ -60,22 +68,15 @@ public static class MapEmblemRenderer
         }
 
         // Override treasure slots so the Vault hoard sparkles with silver, icy diamond, crimson ruby, and lustrous pearl.
-        var styles = new Dictionary<MaterialSlot, SurfaceStyle>();
-        foreach (MaterialSlot slot in Enum.GetValues<MaterialSlot>())
+        return basePalette.With(new Dictionary<MaterialSlot, SurfaceStyle>
         {
-            if (basePalette.TryGet(slot, out SurfaceStyle style))
-            {
-                styles[slot] = style;
-            }
-        }
-
-        styles[MaterialSlot.Plate] = SurfaceStyle.Metal(Rgb.FromHex("#dce6f2"));
-        styles[MaterialSlot.Crystal] = SurfaceStyle.Metal(Rgb.FromHex("#bfefff"));
-        styles[MaterialSlot.Lava] = SurfaceStyle.Metal(Rgb.FromHex("#dc1a3e"));
-        styles[MaterialSlot.Bone] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#f4f0e4"), RampStyle.Material), 0.92f, 28f, false);
-        styles[MaterialSlot.Armor] = SurfaceStyle.Matte(Rgb.FromHex("#5c441e"));
-        styles[MaterialSlot.Gunmetal] = SurfaceStyle.Matte(Rgb.FromHex("#444c58"));
-        return new ScenePalette(styles, basePalette.Ink);
+            [MaterialSlot.Plate] = SurfaceStyle.Metal(Rgb.FromHex("#dce6f2")),
+            [MaterialSlot.Crystal] = SurfaceStyle.Metal(Rgb.FromHex("#bfefff")),
+            [MaterialSlot.Lava] = SurfaceStyle.Metal(Rgb.FromHex("#dc1a3e")),
+            [MaterialSlot.Bone] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#f4f0e4"), RampStyle.Material), 0.92f, false),
+            [MaterialSlot.Armor] = SurfaceStyle.Matte(Rgb.FromHex("#5c441e")),
+            [MaterialSlot.Gunmetal] = SurfaceStyle.Matte(Rgb.FromHex("#444c58")),
+        });
     }
 
     private static FrameMargins MarginsFor(MapEmblemKind kind, int size)
@@ -84,7 +85,8 @@ public static class MapEmblemRenderer
         {
             MapEmblemKind.Elite => OctagonMargins,
             MapEmblemKind.Skirmish or MapEmblemKind.Market => DiagonalMargins,
-            _ => StandardMargins,
+            MapEmblemKind.Forge or MapEmblemKind.Shrine or MapEmblemKind.Vault or MapEmblemKind.Armory => StandardMargins,
+            _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported map emblem kind."),
         };
         if (size == NativeSize)
         {

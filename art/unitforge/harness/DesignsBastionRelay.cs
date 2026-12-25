@@ -33,7 +33,7 @@ public static partial class Designs
             .Style(MaterialSlot.Stone, TwoTone.Of("#647284", 0.09f, 0.05f))
             .Glow(Rgb.FromHex("#5ff2ff"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#5ff2ff"), cyan), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#5ff2ff"), cyan), 0f, true))
             .Style(MaterialSlot.Crystal, Hardlight.Style)
             .Backdropped(Rgb.FromHex("#0c1c2e"))
             .Scaled(1.12f * tier.Size());

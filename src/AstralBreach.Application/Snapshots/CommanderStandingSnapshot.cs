@@ -10,4 +10,7 @@ public sealed record CommanderStandingSnapshot(
     int Victories,
     CommanderDepthRecordSnapshot Depths,
     CommanderScoreBestSnapshot Best,
-    CommanderCombatTotalsSnapshot Combat);
+    CommanderCombatTotalsSnapshot Combat)
+{
+    public int WinRatePercent => WinRate.Percent(Victories, Runs);
+}

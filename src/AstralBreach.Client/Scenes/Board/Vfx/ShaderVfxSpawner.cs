@@ -82,7 +82,14 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
         material.Material.SetShaderParameter("progress", 0.0f);
         material.Material.SetShaderParameter("burst_color", cue.Color);
         material.Material.SetShaderParameter("core_color", cue.Color.Lightened(0.65f));
-        material.Material.SetShaderParameter("burst_style", (float)cue.Style);
+        float burstStyle = cue.Style switch
+        {
+            ImpactBurstStyle.Starburst => 0.0f,
+            ImpactBurstStyle.SporeBurst => 1.0f,
+            ImpactBurstStyle.ShieldRipple => 2.0f,
+            _ => throw new ArgumentOutOfRangeException(nameof(cue), cue.Style, "Unsupported impact burst style.")
+        };
+        material.Material.SetShaderParameter("burst_style", burstStyle);
 
         var mesh = new MeshInstance3D
         {

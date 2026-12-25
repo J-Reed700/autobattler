@@ -34,7 +34,7 @@ internal sealed class BreachBadgeLayer : IOverlayLayer
     public void Paint(OverlayFrame frame)
     {
         float pulse = 0.65f + (0.35f * Mathf.Sin(frame.AnimTime * 4.5f));
-        Color fg = new(AstralPalette.BreachWarning.R, AstralPalette.BreachWarning.G, AstralPalette.BreachWarning.B, 0.72f + (0.28f * pulse));
+        Color fg = AstralPalette.WithAlpha(AstralPalette.BreachWarning, 0.72f + (0.28f * pulse));
 
         foreach (PendingBreachSnapshot breach in frame.Snapshot.Forecast.UpcomingBreaches)
         {

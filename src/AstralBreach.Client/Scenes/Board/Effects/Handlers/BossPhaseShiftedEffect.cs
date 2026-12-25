@@ -1,4 +1,3 @@
-using System.Globalization;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Domain.Events;
@@ -26,7 +25,7 @@ internal sealed class BossPhaseShiftedEffect : BoardEventEffect<BossPhaseShifted
         cues.Add(new ShockwaveCue(floor, ev.BossId, 0.14f));
         cues.Add(new FloatingTextCue(
             Above(floor, 1.60f),
-            string.Create(CultureInfo.InvariantCulture, $"PHASE {ev.PhaseNumber}!"),
+            BoardOverlayText.PhaseShift(ev.PhaseNumber),
             AstralPalette.BossAccent,
             18,
             1.15f));

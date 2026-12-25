@@ -1,3 +1,4 @@
+using PixelForge.Imaging;
 using PixelForge.Shading;
 
 namespace PixelForge.Passes;

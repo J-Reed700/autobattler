@@ -19,7 +19,6 @@ public static class ProceduralBackdropLibrary
     private const float FarDrift = 12f;
     private const float NearDrift = 26f;
     private const float ScrimStrength = 0.72f;
-    private static readonly Color ScrimColor = new(0.02f, 0.02f, 0.04f);
 
     /// <exception cref="KeyNotFoundException"><paramref name="backdropKey"/> names no backdrop.</exception>
     public static Control CreateBackdropNode(ArtLibrary art, string backdropKey, float scrimAlpha = 0.44f)
@@ -33,7 +32,7 @@ public static class ProceduralBackdropLibrary
 
         var scrim = new ColorRect
         {
-            Color = ScrimColor with { A = Math.Clamp(scrimAlpha * ScrimStrength, 0f, 0.9f) },
+            Color = AstralPalette.WithAlpha(AstralPalette.BackdropScrim, Math.Clamp(scrimAlpha * ScrimStrength, 0f, 0.9f)),
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
         scrim.SetAnchorsPreset(Control.LayoutPreset.FullRect);

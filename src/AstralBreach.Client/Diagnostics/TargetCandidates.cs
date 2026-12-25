@@ -13,10 +13,11 @@ public static class TargetCandidates
     // Player deploy zones and open hexes lie within a few steps of the commander on the battlefield.
     private const int OpenHexSearchRadius = 4;
 
-    public static IReadOnlyList<HexCoord> For(CardSnapshot card, BattleSnapshot battle)
+    public static IReadOnlyList<HexCoord> For(CardSnapshot card, BattleSnapshot battle, BattleBoardSnapshot board)
     {
         ArgumentNullException.ThrowIfNull(card);
         ArgumentNullException.ThrowIfNull(battle);
+        ArgumentNullException.ThrowIfNull(board);
         UnitSnapshot commander = battle.CommanderUnit
             ?? throw new SmokeTestFailure("the battle snapshot has no player commander");
 
@@ -36,27 +37,36 @@ public static class TargetCandidates
             CardTargetRule.AnyEnemy => Positions(enemies),
             CardTargetRule.AnyAlly => Positions(allies),
             CardTargetRule.AnyUnit => Positions(enemies.Concat(allies)),
-            CardTargetRule.AnyHex => [.. Positions(enemies), .. OpenHexesAround(commander.Position, battle)],
+            CardTargetRule.AnyHex => [.. Positions(enemies), .. OpenHexesAround(commander.Position, battle, board)],
             CardTargetRule.DeployOrPromoteHex =>
-                [.. Positions(allies.Where(u => u.Profile.DefId == card.Payload.DeployUnitDefId)), .. OpenHexesAround(commander.Position, battle)],
-            CardTargetRule.EmptyDeployHex or CardTargetRule.OpenHexForCommander => OpenHexesAround(commander.Position, battle),
+                [.. Positions(allies.Where(u => u.Profile.DefId == card.Payload.DeployUnitDefId)), .. OpenHexesAround(commander.Position, battle, board)],
+            CardTargetRule.EmptyDeployHex or CardTargetRule.OpenHexForCommander => OpenHexesAround(commander.Position, battle, board),
             _ => throw new SmokeTestFailure($"no targeting strategy for card target rule {card.Profile.TargetRule}")
         };
     }
 
     private static List<HexCoord> Positions(IEnumerable<UnitSnapshot> units) => units.Select(u => u.Position).ToList();
 
-    /// <summary>Unoccupied hexes in rings around <paramref name="origin"/>, nearest ring first.</summary>
-    private static List<HexCoord> OpenHexesAround(HexCoord origin, BattleSnapshot battle)
+    /// <summary>Unoccupied in-bounds hexes in rings around <paramref name="origin"/>, nearest ring first.</summary>
+    private static List<HexCoord> OpenHexesAround(HexCoord origin, BattleSnapshot battle, BattleBoardSnapshot board)
     {
-        HashSet<HexCoord> occupied = battle.Battlefield.Units.Select(u => u.Position).ToHashSet();
+        HashSet<HexCoord> boardHexes = board.Hexes.ToHashSet();
+        var occupied = new HashSet<HexCoord>();
+        foreach (UnitSnapshot unit in battle.Battlefield.Units)
+        {
+            foreach (HexCoord hex in unit.OccupiedHexes)
+            {
+                occupied.Add(hex);
+            }
+        }
+
         var seen = new HashSet<HexCoord> { origin };
         var ring = new List<HexCoord> { origin };
         var open = new List<HexCoord>();
 
         for (int radius = 1; radius <= OpenHexSearchRadius; radius++)
         {
-            ring = ring.SelectMany(hex => hex.GetNeighbors()).Where(seen.Add).ToList();
+            ring = ring.SelectMany(hex => hex.GetNeighbors()).Where(hex => boardHexes.Contains(hex) && seen.Add(hex)).ToList();
             open.AddRange(ring.Where(hex => !occupied.Contains(hex)));
         }
 

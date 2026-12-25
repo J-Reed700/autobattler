@@ -33,7 +33,7 @@ public static partial class Designs
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#120c18")))
             .Glow(Rgb.FromHex("#8eff42"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#8eff42"), toxic), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#8eff42"), toxic), 0f, true))
             .Backdropped(Rgb.FromHex("#0e2226"))
             .Scaled(1.12f * tier.Size());
 

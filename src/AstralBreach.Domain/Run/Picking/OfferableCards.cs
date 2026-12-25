@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run.Picking;
 
@@ -16,7 +17,7 @@ public static class OfferableCards
     /// Whether a reward for a commander of faction <paramref name="commanderFactionTag"/> can offer <paramref name="card"/>:
     /// a non-starter card of the commander's faction or of none.
     /// </summary>
-    public static bool IsOfferedTo(CardDefinition card, string commanderFactionTag) =>
+    public static bool IsOfferedTo(CardDefinition card, FactionTag commanderFactionTag) =>
         IsOfferedTo(card, new CommanderFaction(commanderFactionTag));
 
     internal static bool IsOfferedTo(CardDefinition card, CommanderFaction faction) =>

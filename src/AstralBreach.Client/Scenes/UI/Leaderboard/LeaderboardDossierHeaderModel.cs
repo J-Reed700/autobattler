@@ -10,4 +10,4 @@ internal sealed record LeaderboardDossierHeaderModel(
     string Score,
     string CommanderName,
     UnitDefId CommanderUnitId,
-    string FactionTag);
+    FactionTag FactionTag);

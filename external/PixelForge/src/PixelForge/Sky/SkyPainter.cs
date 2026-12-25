@@ -6,7 +6,7 @@ using PixelForge.Shading;
 namespace PixelForge.Sky;
 
 /// <summary>
-/// Paints an opaque sky the way a pixel artist would: a few flat gradient bands broken by Bayer dither,
+/// Paints an opaque sky the way a pixel artist would: a few flat gradient bands broken by blue-noise dither,
 /// a domain-warped nebula quantised to four tones and swept along a diagonal so it reads as composed rather
 /// than random, a stepped halo behind the celestial body, then the starfield on top.
 /// </summary>

@@ -90,11 +90,7 @@ internal static class UiChromeBuilders
     public static HBoxContainer CreateFiligreeDivider(Color accent, float alpha = 0.45f)
     {
         float clampedAlpha = Math.Clamp(alpha, 0.15f, 0.85f);
-        Color ruleColor = new(
-            Mathf.Lerp(AstralPalette.Hairline.R, accent.R, 0.25f),
-            Mathf.Lerp(AstralPalette.Hairline.G, accent.G, 0.25f),
-            Mathf.Lerp(AstralPalette.Hairline.B, accent.B, 0.25f),
-            clampedAlpha);
+        Color ruleColor = AstralPalette.Blend(AstralPalette.Hairline, accent, 0.25f, clampedAlpha);
 
         var row = new HBoxContainer
         {
@@ -106,7 +102,7 @@ internal static class UiChromeBuilders
 
         row.AddChild(CreateRuleSegment(ruleColor, new Vector2(16.0f, 1.0f), expand: true));
         row.AddChild(CreateRuleSegment(
-            new Color(accent.R, accent.G, accent.B, Math.Clamp(clampedAlpha + 0.15f, 0.25f, 0.75f)),
+            AstralPalette.WithAlpha(accent, Math.Clamp(clampedAlpha + 0.15f, 0.25f, 0.75f)),
             new Vector2(20.0f, 2.0f),
             expand: false));
         row.AddChild(CreateRuleSegment(ruleColor, new Vector2(16.0f, 1.0f), expand: true));

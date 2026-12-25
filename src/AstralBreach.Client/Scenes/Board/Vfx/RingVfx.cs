@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using Godot;
 
@@ -21,7 +22,15 @@ internal sealed class RingVfx : IBoardVfx
 
     public bool IsFinished => _lifetime <= 0.0f;
 
-    public static RingVfx Spawn(Node3D layer, RingCue cue)
+    public static TorusMesh CreateMesh() => new()
+    {
+        InnerRadius = 0.78f,
+        OuterRadius = 0.92f,
+        Rings = 24,
+        RingSegments = 8
+    };
+
+    public static RingVfx Spawn(Node3D layer, TorusMesh mesh, RingCue cue)
     {
         var mat = new StandardMaterial3D
         {
@@ -31,23 +40,15 @@ internal sealed class RingVfx : IBoardVfx
             AlbedoColor = cue.Color
         };
 
-        var torus = new TorusMesh
+        var instance = new MeshInstance3D
         {
-            InnerRadius = 0.78f,
-            OuterRadius = 0.92f,
-            Rings = 24,
-            RingSegments = 8
-        };
-
-        var mesh = new MeshInstance3D
-        {
-            Mesh = torus,
+            Mesh = mesh,
             MaterialOverride = mat,
             Position = cue.Center,
             Scale = new Vector3(cue.StartScale, 1.0f, cue.StartScale)
         };
-        layer.AddChild(mesh);
-        return new RingVfx(mesh, mat, cue);
+        layer.AddChild(instance);
+        return new RingVfx(instance, mat, cue);
     }
 
     public void Advance(float dt)
@@ -61,7 +62,7 @@ internal sealed class RingVfx : IBoardVfx
         float t = 1.0f - Mathf.Clamp(_lifetime / _cue.Duration, 0.0f, 1.0f);
         float scale = Mathf.Lerp(_cue.StartScale, _cue.EndScale, t);
         _mesh.Scale = new Vector3(scale, 1.0f, scale);
-        _material.AlbedoColor = new Color(_cue.Color.R, _cue.Color.G, _cue.Color.B, (1.0f - t) * 0.9f);
+        _material.AlbedoColor = AstralPalette.WithAlpha(_cue.Color, (1.0f - t) * 0.9f);
     }
 
     public void Free() => _mesh.QueueFree();

@@ -28,6 +28,7 @@ internal sealed class LiveBoard
     private readonly StandeeRoster _roster;
     private readonly ShownUnits _units;
     private readonly LiveVfx _vfx = new();
+    private readonly PrimitiveVfxSpawner _primitives;
     private readonly BoardCueStage _stage;
     private readonly BoardEventEffects _effects;
     private readonly BoardRefresh _refresh;
@@ -52,6 +53,7 @@ internal sealed class LiveBoard
         _scene = BoardSceneBuilder.Build(board, theme, state.Space);
         _roster = new StandeeRoster(art, _scene.StandeeLayer, _removed, () => state.Space);
         _units = new ShownUnits(_roster, _removed, () => state.Space);
+        _primitives = new PrimitiveVfxSpawner(_scene.VfxLayer, _vfx);
         _stage = StageFor(signals.HitstopRequested);
         _effects = new BoardEventEffects(_stage);
 
@@ -75,6 +77,7 @@ internal sealed class LiveBoard
     public void Reset()
     {
         _vfx.Clear();
+        _primitives.ResetRng();
         _removed.Forget();
         _state.CameraMotion.Settle();
     }
@@ -162,7 +165,7 @@ internal sealed class LiveBoard
     private BoardCueStage StageFor(Action<float> requestHitstop) =>
         new(
             new ShaderVfxSpawner(_scene.VfxLayer, new VfxShaders(), _scene.Camera, _vfx.Strikes),
-            new PrimitiveVfxSpawner(_scene.VfxLayer, _vfx),
+            _primitives,
             new StandeeAnimator(_roster),
             _state.CameraMotion,
             _state.Lighting,

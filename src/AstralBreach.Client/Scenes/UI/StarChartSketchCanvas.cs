@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -110,7 +111,7 @@ internal sealed partial class StarChartSketchCanvas : Control
                 continue;
             }
 
-            Color bleed = new(col.R, col.G, col.B, 0.20f);
+            Color bleed = AstralPalette.WithAlpha(col, 0.20f);
             if (pts.Count == 1)
             {
                 _canvas.DrawCircle(pts[0], 3.4f, bleed, true, -1f, true);

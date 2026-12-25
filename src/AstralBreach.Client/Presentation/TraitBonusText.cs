@@ -172,7 +172,7 @@ public static class TraitBonusText
 
     private static TieredBonus<string> Forge(ForgeBonuses forge, TraitSynergyFigures figures) => forge.PulseGift switch
     {
-        ForgePulseGift.Stars => new(
+        ForgePulseGift.Embers => new(
             Inactive: Preview(
                 figures,
                 $"+{Amount(forge.ArmamentShield.Tier1)} Forge Shield/+{Amount(forge.PulseGiftAmount.Tier1)} {EmberText.Unit(forge.PulseGiftAmount.Tier1)}",

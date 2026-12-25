@@ -70,7 +70,7 @@ internal static class ForgeAscendMapper
         RunCardSnapshot card = deckById[option.TargetCardId];
         CardDefinition def = card.Definition;
         PromotionStage nextStage = PromotionTiers.StageOf(option.Price.TargetTier);
-        var portrait = new CardArtSubject(def.Play.CardType, def.Play.DeployUnitDefId, def.Name, def.Description, nextStage);
+        var portrait = new CardArtSubject(def.Play.CardType, def.Play.DeployUnitDefId, def.ArtKind, nextStage);
         var cardModel = new ForgeCardModel(
             card.RunCardId,
             def.Play.CardType,
@@ -102,7 +102,7 @@ internal static class ForgeAscendMapper
         string badge = CardStartingTierText.WithBadge(typeBadge, card.Loadout.StartingTier);
         string note = ForgeAscensionText.CardSacrificeNote(card);
         var portrait = new CardArtSubject(
-            def.Play.CardType, def.Play.DeployUnitDefId, def.Name, def.Description, card.Loadout.StartingStage);
+            def.Play.CardType, def.Play.DeployUnitDefId, def.ArtKind, card.Loadout.StartingStage);
         return new ForgeAscendSacrificeRowModel(
             ForgeSacrifice.OfCard(card.RunCardId),
             CostedCardNameText.For(card),

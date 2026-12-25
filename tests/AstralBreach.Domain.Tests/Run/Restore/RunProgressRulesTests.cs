@@ -13,6 +13,8 @@ public sealed class RunProgressRulesTests
     [
         RestoreCase.OnMap("run ID not named for its seed and commander", "Saved run ID 'run-renamed' is not the ID of a run with its seed and commander",
             static () => RestoreFixture.Started().WithIdentity(static identity => identity with { RunId = new RunId("run-renamed") })),
+        RestoreCase.OnMap("undefined battle mode", "Saved run has undefined battle mode '99'.",
+            static () => RestoreFixture.Started().WithIdentity(static identity => identity with { Mode = (BattleModeKind)99 })),
         RestoreCase.OnMap("act before the first", $"Saved run is in Act {RunActs.First - 1}; {RunActs.PlayedRange}.",
             static () => RestoreFixture.Started().WithPosition(static position => position with { ActNumber = RunActs.First - 1 })),
         RestoreCase.OnMap("act after the last", $"Saved run is in Act {RunActs.Total + 1}; {RunActs.PlayedRange}.",

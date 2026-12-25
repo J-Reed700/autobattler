@@ -7,18 +7,19 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Application.Validation.Checks;
 
 /// <summary>
-/// Checks that no multi-hex unit's spawn footprint overlaps any other spawn's occupied hexes in an encounter.
+/// Checks that no multi-hex unit's spawn footprint overlaps another spawn's occupied hexes in an encounter,
+/// and that no two single-hex spawns share the same hex on the same spawn pulse.
 /// </summary>
 internal sealed class SpawnFootprintChecks(ContentProblemLog log, IContentCatalog catalog)
 {
     public void CheckOverlaps(string encounterLocation, EncounterDefinition encounter)
     {
-        var entries = BuildEntries(encounter);
+        List<SpawnEntry> entries = BuildEntries(encounter);
         for (int i = 0; i < entries.Count; i++)
         {
             for (int j = i + 1; j < entries.Count; j++)
             {
-                if (!InvolvesMultiHex(entries[i], entries[j]))
+                if (!InvolvesMultiHex(entries[i], entries[j]) && entries[i].SpawnPulse != entries[j].SpawnPulse)
                 {
                     continue;
                 }
@@ -35,9 +36,9 @@ internal sealed class SpawnFootprintChecks(ContentProblemLog log, IContentCatalo
         }
     }
 
-    private List<(int Index, UnitFootprint Footprint, ImmutableArray<HexCoord> Hexes)> BuildEntries(EncounterDefinition encounter)
+    private List<SpawnEntry> BuildEntries(EncounterDefinition encounter)
     {
-        var list = new List<(int, UnitFootprint, ImmutableArray<HexCoord>)>(encounter.Spawns.Count);
+        var list = new List<SpawnEntry>(encounter.Spawns.Count);
         for (int i = 0; i < encounter.Spawns.Count; i++)
         {
             EnemySpawnSpec spawn = encounter.Spawns[i];
@@ -49,15 +50,13 @@ internal sealed class SpawnFootprintChecks(ContentProblemLog log, IContentCatalo
 
             UnitFootprint footprint = unit.Profile.Footprint;
             HexCoord anchor = HexCoord.FromOffset(spawn.Col, spawn.Row);
-            list.Add((i, footprint, UnitFootprints.OccupiedHexes(footprint, anchor)));
+            list.Add(new SpawnEntry(i, spawn.SpawnPulse, footprint, UnitFootprints.OccupiedHexes(footprint, anchor)));
         }
 
         return list;
     }
 
-    private static bool InvolvesMultiHex(
-        (int Index, UnitFootprint Footprint, ImmutableArray<HexCoord> Hexes) first,
-        (int Index, UnitFootprint Footprint, ImmutableArray<HexCoord> Hexes) second) =>
+    private static bool InvolvesMultiHex(SpawnEntry first, SpawnEntry second) =>
         UnitFootprints.IsMultiHex(first.Footprint) || UnitFootprints.IsMultiHex(second.Footprint);
 
     private static HexCoord? FirstSharedHex(ImmutableArray<HexCoord> first, ImmutableArray<HexCoord> second)
@@ -72,4 +71,6 @@ internal sealed class SpawnFootprintChecks(ContentProblemLog log, IContentCatalo
 
         return null;
     }
+
+    private readonly record struct SpawnEntry(int Index, int SpawnPulse, UnitFootprint Footprint, ImmutableArray<HexCoord> Hexes);
 }

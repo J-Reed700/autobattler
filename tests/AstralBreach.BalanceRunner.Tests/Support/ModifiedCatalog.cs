@@ -1,16 +1,18 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Support;
 
 /// <summary>
-/// A catalog wrapping <see cref="IContentCatalog"/> that drops listed content ids and optionally adds or replaces
-/// commanders and cards. Dropped ids vanish from every dictionary as well as lookups, so code that filters on
-/// <c>ContainsKey</c> cannot still see them.
+/// A catalog wrapping <see cref="EditableContentCatalog"/> that drops listed content ids and optionally adds or replaces
+/// commanders and cards. Dropped ids vanish from every dictionary as well as lookups.
 /// </summary>
 internal sealed class ModifiedCatalog : IContentCatalog
 {
+    private readonly EditableContentCatalog _inner;
+
     public ModifiedCatalog(IContentCatalog inner, params string[] missingIds)
         : this(inner, missingIds, replacedCommanders: [], replacedCards: [])
     {
@@ -27,79 +29,41 @@ internal sealed class ModifiedCatalog : IContentCatalog
         IReadOnlyCollection<CommanderDefinition> replacedCommanders,
         IReadOnlyCollection<CardDefinition> replacedCards)
     {
-        Augments = Drop(inner.Augments, missingIds, id => id.Value);
-        Units = Drop(inner.Units, missingIds, id => id.Value);
-        Dictionary<CardDefId, CardDefinition> cards = Drop(inner.Cards, missingIds, id => id.Value);
-        foreach (CardDefinition replacement in replacedCards)
-        {
-            cards[replacement.Id] = replacement;
-        }
-
-        Cards = cards;
-        Relics = Drop(inner.Relics, missingIds, id => id.Value);
-        Encounters = Drop(inner.Encounters, missingIds, id => id.Value);
-        Enchantments = Drop(inner.Enchantments, missingIds, id => id.Value);
-        AnomalyEvents = Drop(inner.AnomalyEvents, missingIds, id => id.Value);
-        Items = Drop(inner.Items, missingIds, id => id.Value);
-        Cosmetics = Drop(inner.Cosmetics, missingIds, id => id.Value);
-        Doctrines = Drop(inner.Doctrines, missingIds, id => id.Value);
-
-        Dictionary<CommanderDefId, CommanderDefinition> commanders = Drop(inner.Commanders, missingIds, id => id.Value);
+        _inner = EditableContentCatalog.CopyOf(inner);
+        _inner.RemoveIds(missingIds);
         foreach (CommanderDefinition replacement in replacedCommanders)
         {
-            commanders[replacement.Id] = replacement;
+            _inner.Put(replacement);
         }
 
-        Commanders = commanders;
+        foreach (CardDefinition replacement in replacedCards)
+        {
+            _inner.Put(replacement);
+        }
     }
 
-    public IReadOnlyDictionary<AugmentDefId, TriggerDefinition> Augments { get; }
-    public IReadOnlyDictionary<UnitDefId, UnitDefinition> Units { get; }
-    public IReadOnlyDictionary<CardDefId, CardDefinition> Cards { get; }
-    public IReadOnlyDictionary<RelicDefId, RelicDefinition> Relics { get; }
-    public IReadOnlyDictionary<EncounterDefId, EncounterDefinition> Encounters { get; }
-    public IReadOnlyDictionary<CommanderDefId, CommanderDefinition> Commanders { get; }
-    public IReadOnlyDictionary<EnchantmentDefId, CardEnchantmentDefinition> Enchantments { get; }
-    public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; }
-    public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; }
-    public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics { get; }
-    public IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines { get; }
+    public IReadOnlyDictionary<AugmentDefId, TriggerDefinition> Augments => _inner.Augments;
+    public IReadOnlyDictionary<UnitDefId, UnitDefinition> Units => _inner.Units;
+    public IReadOnlyDictionary<CardDefId, CardDefinition> Cards => _inner.Cards;
+    public IReadOnlyDictionary<RelicDefId, RelicDefinition> Relics => _inner.Relics;
+    public IReadOnlyDictionary<EncounterDefId, EncounterDefinition> Encounters => _inner.Encounters;
+    public IReadOnlyDictionary<CommanderDefId, CommanderDefinition> Commanders => _inner.Commanders;
+    public IReadOnlyDictionary<EnchantmentDefId, CardEnchantmentDefinition> Enchantments => _inner.Enchantments;
+    public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents => _inner.AnomalyEvents;
+    public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items => _inner.Items;
+    public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics => _inner.Cosmetics;
+    public IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines => _inner.Doctrines;
 
-    public UnitDefinition GetUnit(UnitDefId id) => Find(Units, id, "unit", id.Value);
-
-    // AbilityIndex is Infrastructure's internal; this double has no loader, so it searches its own units.
-    public AbilityDefinition GetAbility(AbilityDefId id) =>
-        Units.Values.Select(unit => unit.Kit.ActiveAbility).OfType<AbilityDefinition>().SingleOrDefault(ability => ability.Id == id)
-        ?? throw new KeyNotFoundException($"Unknown ability '{id.Value}'.");
-
-    public CardDefinition GetCard(CardDefId id) => Find(Cards, id, "card", id.Value);
-
-    public TriggerDefinition GetAugment(AugmentDefId id) => Find(Augments, id, "augment", id.Value);
-
-    public RelicDefinition GetRelic(RelicDefId id) => Find(Relics, id, "relic", id.Value);
-
-    public EncounterDefinition GetEncounter(EncounterDefId id) => Find(Encounters, id, "encounter", id.Value);
-
-    public CommanderDefinition GetCommander(CommanderDefId id) => Find(Commanders, id, "commander", id.Value);
-
-    public CardEnchantmentDefinition GetEnchantment(EnchantmentDefId id) => Find(Enchantments, id, "enchantment", id.Value);
-
-    public AnomalyEventDefinition GetAnomalyEvent(AnomalyEventDefId id) => Find(AnomalyEvents, id, "anomaly event", id.Value);
-
-    public ItemDefinition GetItem(ItemDefId id) => Find(Items, id, "item", id.Value);
-
-    public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) => Find(Cosmetics, id, "cosmetic", id.Value);
-
-    public DoctrineDefinition GetDoctrine(DoctrineDefId id) => Find(Doctrines, id, "doctrine", id.Value);
-
-    private static Dictionary<TKey, TValue> Drop<TKey, TValue>(
-        IReadOnlyDictionary<TKey, TValue> source,
-        IReadOnlyCollection<string> missingIds,
-        Func<TKey, string> idOf)
-        where TKey : notnull =>
-        source.Where(pair => !missingIds.Contains(idOf(pair.Key))).ToDictionary(pair => pair.Key, pair => pair.Value);
-
-    private static TValue Find<TKey, TValue>(IReadOnlyDictionary<TKey, TValue> dictionary, TKey id, string kind, string text)
-        where TKey : notnull =>
-        dictionary.TryGetValue(id, out TValue? value) ? value : throw new KeyNotFoundException($"Unknown {kind} '{text}'.");
+    public UnitDefinition GetUnit(UnitDefId id) => _inner.GetUnit(id);
+    public AbilityDefinition GetAbility(AbilityDefId id) => _inner.GetAbility(id);
+    public CardDefinition GetCard(CardDefId id) => _inner.GetCard(id);
+    public TriggerDefinition GetAugment(AugmentDefId id) => _inner.GetAugment(id);
+    public RelicDefinition GetRelic(RelicDefId id) => _inner.GetRelic(id);
+    public EncounterDefinition GetEncounter(EncounterDefId id) => _inner.GetEncounter(id);
+    public CommanderDefinition GetCommander(CommanderDefId id) => _inner.GetCommander(id);
+    public CardEnchantmentDefinition GetEnchantment(EnchantmentDefId id) => _inner.GetEnchantment(id);
+    public AnomalyEventDefinition GetAnomalyEvent(AnomalyEventDefId id) => _inner.GetAnomalyEvent(id);
+    public ItemDefinition GetItem(ItemDefId id) => _inner.GetItem(id);
+    public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) => _inner.GetCosmetic(id);
+    public DoctrineDefinition GetDoctrine(DoctrineDefId id) => _inner.GetDoctrine(id);
 }

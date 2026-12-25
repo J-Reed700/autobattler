@@ -178,7 +178,7 @@ public sealed class BattleDecisionTests
             new CardDefId("card_test_deploy"),
             "Test Deploy",
             string.Empty,
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AllyId));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithCards(CardInstance.Unmodified(CardId, card)).Build();
@@ -201,7 +201,7 @@ public sealed class BattleDecisionTests
 
     /// <summary>A relic that fells every enemy whenever <paramref name="eventKind"/> is reported.</summary>
     private static RelicDefinition RelicStriking(DomainEventKind eventKind) =>
-        new(new RelicDefId("relic_net_strike"), "Net Strike", string.Empty, FactionTags.Neutral, Trigger: Strike(eventKind, Lethal, TriggerScope.Any));
+        new(new RelicDefId("relic_net_strike"), "Net Strike", string.Empty, FactionTag.Neutral, Trigger: Strike(eventKind, Lethal, TriggerScope.Any));
 
     /// <summary>A trigger dealing <paramref name="damage"/> True damage to every unit on the other side.</summary>
     private static TriggerDefinition Strike(DomainEventKind eventKind, int damage, TriggerScope scope) =>
@@ -224,7 +224,7 @@ public sealed class BattleDecisionTests
             new CardDefId("card_test_order"),
             "Test Order",
             string.Empty,
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 0),
             new CardPlay(CardType.Order, CardTargetRule.None)));
 

@@ -56,11 +56,15 @@ internal static class RunDeckRules
     }
 
     /// <summary>
-    /// A relic is only added when it isn't owned yet. A card offered again moves to the end of the offer history, which
-    /// keeps only the latest <see cref="CardOfferHistory.MaxRecentlyOffered"/>.
+    /// Every run begins with its commander's starting relic and never loses it. A relic is only added when it isn't owned
+    /// yet. A card offered again moves to the end of the offer history, which keeps only the latest
+    /// <see cref="CardOfferHistory.MaxRecentlyOffered"/>.
     /// </summary>
     private static void CheckRelicsAndOffers(RunMemento memento)
     {
+        UnreachableStateException.ThrowUnless(
+            !memento.Loadout.Relics.IsEmpty,
+            "Saved run owns no relic; every run keeps its starting relic.");
         UnreachableStateException.ThrowUnless(
             memento.Loadout.Relics.Distinct().Count() == memento.Loadout.Relics.Length,
             "Saved run owns a relic twice.");

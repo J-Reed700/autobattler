@@ -12,6 +12,6 @@ internal sealed class PerXAmountRule : AmountRule<PerXAmount>
     protected override int Evaluate(PerXAmount amount, StepRun run, Unit target)
     {
         int flux = run.Context.SourceUnit?.EffectiveFlux ?? 0;
-        return (amount.PerX * Math.Max(0, run.Context.XValue)) + (int)Math.Round(flux * amount.FluxRatio);
+        return (amount.PerX * run.Context.XValue) + (int)Math.Round(flux * amount.FluxRatio);
     }
 }

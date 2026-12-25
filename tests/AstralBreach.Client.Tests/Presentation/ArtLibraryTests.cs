@@ -144,4 +144,39 @@ public sealed class ArtLibraryTests
 
         Assert.Equal(["custom_unit"], rendered);
     }
+
+    [Fact]
+    public void EveryDomainCardArtKindMapsToAKnownRendererKeyAndUndefinedThrows()
+    {
+        foreach (CardArtKind kind in Enum.GetValues<CardArtKind>())
+        {
+            Assert.True(
+                AstralBreach.Art.Props.Banners.CardArtRenderer.IsKnown(ArtLibrary.KeyOf(kind)),
+                $"{kind} maps to an unknown CardArtRenderer key.");
+        }
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => ArtLibrary.KeyOf((CardArtKind)999));
+    }
+
+    [Theory]
+    [InlineData(CardType.Unit)]
+    [InlineData(CardType.Banner)]
+    public void UnitAndBannerCardsWithoutDeployUnitThrowOnArtworkResolution(CardType cardType)
+    {
+        var art = new ArtLibrary(new BakedUnitArt(() => """{"units":[]}""", _ => null!));
+
+        Assert.Throws<InvalidOperationException>(() =>
+            art.ResolveCardArtwork(new CardArtSubject(cardType, DeployUnit: null, ArtKind: null, PromotionStage.Base)));
+    }
+
+    [Theory]
+    [InlineData(CardType.Order)]
+    [InlineData(CardType.Augment)]
+    public void OrderAndAugmentCardsWithoutArtKindThrowOnArtworkResolution(CardType cardType)
+    {
+        var art = new ArtLibrary(new BakedUnitArt(() => """{"units":[]}""", _ => null!));
+
+        Assert.Throws<InvalidOperationException>(() =>
+            art.ResolveCardArtwork(new CardArtSubject(cardType, DeployUnit: null, ArtKind: null, PromotionStage.Base)));
+    }
 }

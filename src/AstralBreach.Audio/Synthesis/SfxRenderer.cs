@@ -17,7 +17,16 @@ public static class SfxRenderer
     {
         ArgumentNullException.ThrowIfNull(createRecipe);
         ISfxRecipe recipe = createRecipe();
-        int sampleCount = Math.Max(MinimumSampleCount, (int)Math.Round(recipe.DurationSeconds * SampleRate.Hertz));
+        if (!double.IsFinite(recipe.DurationSeconds) || recipe.DurationSeconds <= 0.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(createRecipe), recipe.DurationSeconds, "Recipe duration must be finite and positive.");
+        }
+
+        int sampleCount = (int)Math.Round(recipe.DurationSeconds * SampleRate.Hertz);
+        if (sampleCount < MinimumSampleCount)
+        {
+            throw new ArgumentOutOfRangeException(nameof(createRecipe), sampleCount, $"Recipe must produce at least {MinimumSampleCount} samples.");
+        }
         var edges = new EdgeRamp(sampleCount);
         var dcBlocker = new DcBlocker();
         var pcm = new byte[sampleCount * Pcm16.BytesPerSample];

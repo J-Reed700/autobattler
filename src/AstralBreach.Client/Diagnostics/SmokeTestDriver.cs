@@ -101,6 +101,7 @@ public sealed partial class SmokeTestDriver : Node
         catch (OperationCanceledException) when (_finished)
         {
             // The watchdog already reported the failure; the scenario just noticed and stopped.
+            GD.Print("smoke scenario stopped after finish.");
         }
         catch (SmokeTestFailure failure)
         {

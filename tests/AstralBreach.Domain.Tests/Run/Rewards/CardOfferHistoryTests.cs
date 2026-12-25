@@ -49,7 +49,7 @@ public sealed class CardOfferHistoryTests
                 new CardDefId($"big_card_{i}"),
                 $"Big {i}",
                 "Desc",
-                FactionTag: "vanguard",
+                FactionTag: FactionTag.Aegis,
                 new CardCost(1),
                 new CardPlay(i % 2 == 0 ? CardType.Unit : CardType.Order, CardTargetRule.None),
                 Rarity: CardRarity.Common));

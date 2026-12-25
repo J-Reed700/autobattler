@@ -18,13 +18,13 @@ internal static class AnomalyEventMapper
 
     private static AnomalyEventDefinition ToDefinition(AnomalyEventDto anomalyEvent, EntryFields fields) => new(
         Id: new AnomalyEventDefId(anomalyEvent.Id),
-        Title: fields.StatedText(nameof(anomalyEvent.Title), anomalyEvent.Title),
-        Description: fields.StatedText(nameof(anomalyEvent.Description), anomalyEvent.Description),
+        Title: fields.NonBlankText(nameof(anomalyEvent.Title), anomalyEvent.Title),
+        Description: fields.NonBlankText(nameof(anomalyEvent.Description), anomalyEvent.Description),
         Choices: fields.StatedObjects(nameof(anomalyEvent.Choices), anomalyEvent.Choices, Choice, UnloadedChoice));
 
     private static AnomalyChoiceDefinition Choice(AnomalyChoiceDto choice, EntryFields fields) => new(
-        Label: fields.StatedText(nameof(choice.Label), choice.Label),
-        ResultText: fields.StatedText(nameof(choice.ResultText), choice.ResultText),
+        Label: fields.NonBlankText(nameof(choice.Label), choice.Label),
+        ResultText: fields.NonBlankText(nameof(choice.ResultText), choice.ResultText),
         Resources: new AnomalyResourceChange(choice.SalvageDelta, choice.HpDelta, choice.MaxHpDelta),
         Deck: new AnomalyDeckChange(choice.GrantRandomCard, choice.UpgradeRandomCard, choice.RemoveRandomCard),
         Loadout: new AnomalyLoadoutChange(choice.GrantRandomRelic, choice.GrantRandomItem));

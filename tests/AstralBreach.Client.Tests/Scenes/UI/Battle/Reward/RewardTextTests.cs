@@ -19,7 +19,7 @@ public sealed class RewardTextTests
             SalvageReward: 25,
             CardChoices: [],
             CardClaimed: false,
-            new MajorSpoilsSnapshot(Relic: null, Item: null, AllowBoth: false, MajorSpoilsOffer.AtMostOne, Settled: true),
+            new MajorSpoilsSnapshot(Relic: null, Item: null, MajorSpoilsOffer.AtMostOne, Settled: true),
             Cosmetic: null);
 
         Assert.Equal(

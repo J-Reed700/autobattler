@@ -256,7 +256,7 @@ public sealed class CardPromotionLoadoutTests
             AllyCardId,
             "Net Ally",
             string.Empty,
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AllyId));
         return new CardInstance(id, definition, upgradeLevel, enchantment, equippedItems ?? [], startingTier);
@@ -270,7 +270,7 @@ public sealed class CardPromotionLoadoutTests
             new RelicDefId("relic_net_promote_shield"),
             "Promotion Ward",
             string.Empty,
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             Trigger: new TriggerDefinition(
                 new AugmentDefId("relic_net_promote_shield_trigger"),
                 "Promotion Ward",

@@ -8,8 +8,8 @@ internal sealed class CardHeaderRow
 {
     private readonly PanelContainer _costBadge;
     private readonly Label _costLabel;
-    private readonly PanelContainer _starCostBadge;
-    private readonly Label _starCostLabel;
+    private readonly PanelContainer _emberCostBadge;
+    private readonly Label _emberCostLabel;
     private readonly Label _typeTagLabel;
 
     /// <summary>Builds the row at the end of <paramref name="parent"/>, with the Star cost pill hidden.</summary>
@@ -24,11 +24,11 @@ internal sealed class CardHeaderRow
         _costLabel = CreateBadgeLabel(13, AstralPalette.TextOnBrass);
         _costBadge.AddChild(_costLabel);
 
-        _starCostBadge = CreateBadge(new Vector2(28, 24));
-        _starCostBadge.Visible = false;
-        headerRow.AddChild(_starCostBadge);
-        _starCostLabel = CreateBadgeLabel(11, AstralPalette.ForgeMoltenGold);
-        _starCostBadge.AddChild(_starCostLabel);
+        _emberCostBadge = CreateBadge(new Vector2(28, 24));
+        _emberCostBadge.Visible = false;
+        headerRow.AddChild(_emberCostBadge);
+        _emberCostLabel = CreateBadgeLabel(11, AstralPalette.ForgeMoltenGold);
+        _emberCostBadge.AddChild(_emberCostLabel);
 
         var headerSpacer = new Control
         {
@@ -58,10 +58,10 @@ internal sealed class CardHeaderRow
         _costLabel.Text = cost.Text;
 
         // Optional golden ✹N Ember Cost pill right next to the Energy badge
-        _starCostBadge.Visible = header.StarCost.HasValue;
-        if (header.StarCost is CardStarCost starCost)
+        _emberCostBadge.Visible = header.EmberCost.HasValue;
+        if (header.EmberCost is CardEmberCost emberCost)
         {
-            CardStarCostPill.Show(_starCostBadge, _starCostLabel, starCost);
+            CardEmberCostPill.Show(_emberCostBadge, _emberCostLabel, emberCost);
         }
 
         // Compact uppercase mono type tag (Armament category WEAPON/PLATING/MODULE with distinct tint)

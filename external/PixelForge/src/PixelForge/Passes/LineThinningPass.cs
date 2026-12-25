@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using PixelForge.Imaging;
 using PixelForge.Shading;
 
 namespace PixelForge.Passes;
@@ -34,7 +36,7 @@ public static class LineThinningPass
         }
     }
 
-    private static readonly (int Dx, int Dy)[] CornerQuadrants = [(1, -1), (1, 1), (-1, 1), (-1, -1)];
+    private static readonly ImmutableArray<(int Dx, int Dy)> CornerQuadrants = [(1, -1), (1, 1), (-1, 1), (-1, -1)];
 
     private static bool IsRedundantCorner(ToneMap source, int x, int y)
     {

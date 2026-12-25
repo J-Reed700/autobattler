@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Rules;
 using AstralBreach.Domain.Primitives;
-using Godot;
 using static AstralBreach.Client.Presentation.FigureText;
 
 namespace AstralBreach.Client.Presentation.Glossary;
@@ -206,7 +205,7 @@ internal static class MechanicTerms
             id: "breach_depth",
             title: "Breach Depth",
             kind: GlossaryKind.Mechanic,
-            badge: new GlossaryBadge($"DIFFICULTY SCALING • DEPTH {Depths}", new Color(1.00f, 0.56f, 0.22f, 1.0f)),
+            badge: new GlossaryBadge($"DIFFICULTY SCALING • DEPTH {Depths}", AstralPalette.BreachDepthBadge),
             pattern: @"Breach[\s\-]+Depth",
             body: $"Cumulative difficulty scaling ({Depths}) across {Acts}. Higher Depths scale enemy HP & ATK, raise Void Market prices while reducing starting Salvage, accelerate reinforcement waves by {Amount(Breach.WavePulseReduction)} Clash Pulse, and empower Elite & Boss encounters.",
             relatedIds: ["salvage", "void_market", "elite", "boss", "clash_pulse"]),

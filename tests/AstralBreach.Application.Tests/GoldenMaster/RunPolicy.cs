@@ -129,8 +129,9 @@ internal sealed class RunPolicy
     private string? TryClaimMajorSpoil(RunSession session, BattleRewardSnapshot reward)
     {
         MajorSpoilsSnapshot spoils = reward.MajorSpoils;
-        bool relicOpen = spoils.Relic is { Claimed: false } && (spoils.Item is not { Claimed: true } || spoils.AllowBoth);
-        bool itemOpen = spoils.Item is { Claimed: false } && (spoils.Relic is not { Claimed: true } || spoils.AllowBoth);
+        bool allowBoth = spoils.Offer == MajorSpoilsOffer.Both;
+        bool relicOpen = spoils.Relic is { Claimed: false } && (spoils.Item is not { Claimed: true } || allowBoth);
+        bool itemOpen = spoils.Item is { Claimed: false } && (spoils.Relic is not { Claimed: true } || allowBoth);
         bool preferRelic = _rewardsFinished % 2 == 0;
         if (relicOpen && (preferRelic || !itemOpen))
         {

@@ -67,7 +67,7 @@ internal sealed class DamageResolver(
     /// <summary>A landed hit fills the target's mana, heals a leeching source, and reports the commander's wounds.</summary>
     private void AfterLanding(UnitId? sourceId, Unit? source, Unit target, DamageResult result)
     {
-        if (target.IsAlive && target.Stats.Mana.Max > 0)
+        if (target.IsAlive && target.UsesMana)
         {
             effects.GrantMana(sourceId, target.Id, Math.Min(MaxManaPerHit, result.FinalAmount * ManaPerDamage));
         }

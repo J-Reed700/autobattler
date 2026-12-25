@@ -42,7 +42,7 @@ internal sealed class FakeBoardUnits : IBoardUnits
         return position;
     }
 
-    public void Remove(UnitId unit, Vector3 position, bool isHighValue) => _removed[unit] = new RemovedUnit(isHighValue, position);
+    public void Remove(UnitId unit, Vector3 position, bool isHighValue) => _removed[unit] = new RemovedUnit(isHighValue, position, UnitFootprint.Single);
 
     public bool TryGetStandee(UnitId id, out BoardUnit unit) => _standees.TryGetValue(id, out unit);
 

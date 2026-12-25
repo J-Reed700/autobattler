@@ -19,7 +19,7 @@ internal static class StandardEffectKinds
         new BankEnergyStepRunner(),
         new DrawCardsStepRunner(),
         new GrantEnergyStepRunner(),
-        new GainStarsStepRunner(),
+        new GainEmbersStepRunner(),
         new GainConduitStepRunner(),
         new PayCommanderHealthStepRunner(),
         new ShiftPolarityStepRunner(),
@@ -84,7 +84,7 @@ internal static class StandardEffectKinds
         new PerXAmountRule(),
         new PlusPerConduitAmountRule(),
         new PlusPerForgeAmountRule(),
-        new PlusPerStarAmountRule(),
+        new PlusPerEmberAmountRule(),
         new PlusPerTargetStatusAmountRule(),
     ];
 
@@ -93,7 +93,7 @@ internal static class StandardEffectKinds
         new RequireXRule(),
         new RewardOnKillRule(),
         new ShiftPolarityAfterRule(),
-        new SpendAllStarsRule(),
+        new SpendAllEmbersRule(),
         new StatusOnHitRule(),
     ];
 }

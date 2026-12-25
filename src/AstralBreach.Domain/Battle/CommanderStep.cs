@@ -35,23 +35,24 @@ internal sealed class CommanderStep
 
     /// <summary>
     /// Moves <paramref name="commander"/> onto <paramref name="destination"/> exactly when <see cref="CanStepTo"/> allows
-    /// it, and spends the step. Returns the hex the commander stepped from, or null when the step isn't allowed.
+    /// it, spends the step, and reports the hex the commander stepped from in <paramref name="origin"/>.
     /// </summary>
-    public HexCoord? TryTake(BattleOutcome outcome, BattlePhase phase, BattlefieldGrid grid, UnitId commander, HexCoord destination)
+    public bool TryTake(BattleOutcome outcome, BattlePhase phase, BattlefieldGrid grid, UnitId commander, HexCoord destination, out HexCoord origin)
     {
         if (!CanStepTo(outcome, phase, grid, commander, destination))
         {
-            return null;
+            origin = default;
+            return false;
         }
 
-        HexCoord origin = grid.GetUnitPosition(commander)!.Value;
+        origin = grid.GetUnitPosition(commander)!.Value;
         if (!grid.TryMove(commander, destination))
         {
             throw new InvalidOperationException($"The commander could not move onto {destination}, which its step allowed.");
         }
 
         _takenThisPhase = true;
-        return origin;
+        return true;
     }
 
     /// <summary>Gives the commander its step again, at the start of a Command Phase.</summary>

@@ -1,9 +1,11 @@
+using System.Collections.Immutable;
+
 namespace PixelForge.Shading;
 
 /// <summary>A 16x16 tileable toroidal void-and-cluster blue-noise threshold table in (0, 1).</summary>
 public static class BlueNoiseDither
 {
-    private static readonly byte[] Table =
+    private static readonly ImmutableArray<byte> Table =
     [
         253, 147, 235,  18, 201, 227,  32, 254,  72,  28, 207,  78, 125, 158, 105,  67,
          17,  98, 187,  45, 104,  80, 176,  54, 124, 165, 224,  52, 250,  21, 217, 174,

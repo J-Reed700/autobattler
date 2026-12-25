@@ -84,8 +84,7 @@ Copy an existing unit from the same faction and customize its stats, traits, and
     ]
   },
   "innateTriggerIds": [],
-  "tier2BonusSummary": "★★ Veteran: +1 Range",
-  "tier3BonusSummary": "★★★ Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+  "weaponVfx": "Hardlight"
 }
 ```
 

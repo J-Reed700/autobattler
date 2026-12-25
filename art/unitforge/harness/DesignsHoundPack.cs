@@ -86,7 +86,7 @@ public static partial class Designs
     private static void HoundPack(UnitBuild u)
     {
         var dark = new SurfaceStyle(
-            PaletteRamp.Create(Rgb.FromHex("#2c2430"), RampStyle.Material), 0.35f, 12f, false);
+            PaletteRamp.Create(Rgb.FromHex("#2c2430"), RampStyle.Material), 0.35f, false);
         u.Faced(14f).Style(MaterialSlot.Stone, dark);
         var pivot = new Vector3(0, 0.99f, 0.62f);
         (Vector3 Skull, float Yaw, MaterialSlot Hide)[] heads =

@@ -11,15 +11,16 @@ internal sealed class TitleModal
 {
     private readonly Control _overlay;
 
-    /// <summary>Builds the modal, closed, over <paramref name="title"/>, headed <paramref name="eyebrow"/> and <paramref name="heading"/>.</summary>
-    public TitleModal(Control title, TitleModalLook look, string eyebrow, string heading)
+    /// <summary>Builds the modal, closed, over <paramref name="title"/>, headed <paramref name="eyebrow"/> and <paramref name="heading"/>, calling <paramref name="onClose"/> when CLOSE is pressed.</summary>
+    public TitleModal(Control title, TitleModalLook look, string eyebrow, string heading, Action onClose)
     {
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(look);
+        ArgumentNullException.ThrowIfNull(onClose);
         _overlay = AstralUiKit.CreateModalOverlay(title, look.Name, look.ZIndex);
         PanelContainer card = AddCard(_overlay, look);
         Column = AddColumn(card, look);
-        AddHeader(Column, eyebrow, heading, look.Accent, Close);
+        AddHeader(Column, eyebrow, heading, look.Accent, onClose);
     }
 
     /// <summary>The card's column, under the header, for the modal's body.</summary>

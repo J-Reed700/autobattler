@@ -183,12 +183,10 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         AstralUiKit.StyleMonoLabel(statusLabel, 11, AstralPalette.AccentBrass, bold: true, letterSpacing: 1);
         col.AddChild(statusLabel);
 
-        awakenButton = AstralUiKit.CreateActionButton(
+        awakenButton = AstralUiKit.CreateDangerButton(
             BossAwakeningText.AwakenButtonLabel,
-            AstralPalette.EnemyAccent,
             minHeight: 30f,
-            fontSize: 11,
-            primary: true);
+            fontSize: 11);
         awakenButton.Visible = false;
         col.AddChild(awakenButton);
         return col;

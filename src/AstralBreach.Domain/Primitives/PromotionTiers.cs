@@ -51,7 +51,12 @@ public static class PromotionTiers
     }
 
     /// <summary>Whether <paramref name="tier"/> is the Apex tier.</summary>
-    public static bool IsApexTier(int tier) => tier == Apex;
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is below <see cref="Base"/>.</exception>
+    public static bool IsApexTier(int tier)
+    {
+        RequireUnitTier(tier, nameof(tier));
+        return tier == Apex;
+    }
 
     /// <summary>The starting tier a deck unit card at <paramref name="tier"/> ascends to.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is not a tier a deck unit card can ascend from.</exception>

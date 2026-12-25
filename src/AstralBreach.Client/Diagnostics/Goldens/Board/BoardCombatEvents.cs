@@ -102,16 +102,16 @@ internal sealed class BoardCombatEvents
     public IReadOnlyList<IDomainEvent> MoreHitsThanTheBoardKeeps(int hits) =>
         [.. Enumerable.Range(0, hits).Select(_ => Damage(Commander.Id, Boss, 5, DamageType.Kinetic))];
 
-    private UnitDeployedEvent Deployed(UnitSnapshot unit) =>
+    private static UnitDeployedEvent Deployed(UnitSnapshot unit) =>
         new(Tick, unit.Id, unit.Profile.DefId, unit.Faction, unit.Position);
 
-    private AttackExecutedEvent Attack(UnitSnapshot attacker, UnitId target, bool isCritical) =>
+    private static AttackExecutedEvent Attack(UnitSnapshot attacker, UnitId target, bool isCritical) =>
         new(Tick, attacker.Id, target, 10, isCritical);
 
-    private DamageDealtEvent Damage(UnitId? sourceId, UnitSnapshot target, int amount, DamageType type) =>
+    private static DamageDealtEvent Damage(UnitId? sourceId, UnitSnapshot target, int amount, DamageType type) =>
         Damage(sourceId, target, Landed(amount, type));
 
-    private DamageDealtEvent Damage(UnitId? sourceId, UnitSnapshot target, LandedDamage damage) =>
+    private static DamageDealtEvent Damage(UnitId? sourceId, UnitSnapshot target, LandedDamage damage) =>
         new(Tick, sourceId, target.Id, target.Position, damage);
 
     /// <summary>An attack's damage, all of it to HP.</summary>

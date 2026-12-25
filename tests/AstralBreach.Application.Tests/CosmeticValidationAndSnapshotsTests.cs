@@ -21,7 +21,7 @@ public sealed class CosmeticValidationAndSnapshotsTests
     [Fact]
     public void ASetWithTheRightPieceCountButARepeatedSlotIsInvalid()
     {
-        SyntheticContentCatalog broken = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog broken = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         HeroCosmeticDefinition hexShards = broken.GetCosmetic(HexShards);
         broken.Put(hexShards with { Look = hexShards.Look with { Style = CosmeticStyle.TriSpire } });
 
@@ -34,7 +34,7 @@ public sealed class CosmeticValidationAndSnapshotsTests
     [Fact]
     public void ASetWithTooManyOrTooFewPiecesIsInvalid()
     {
-        SyntheticContentCatalog broken = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog broken = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         HeroCosmeticDefinition laurel = broken.GetCosmetic(Laurel);
         broken.Put(laurel with { Acquisition = laurel.Acquisition with { SetId = CosmeticSetId.MachVanguard } });
 
@@ -48,7 +48,7 @@ public sealed class CosmeticValidationAndSnapshotsTests
     [Fact]
     public void ABattleDropKindWithNoCosmeticIsReportedAndMasteryKindsAreNot()
     {
-        SyntheticContentCatalog broken = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog broken = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         broken.RetainCosmetics(c => c.Acquisition.Unlock is not (BattleTrophyUnlock { Tier: TrophyTier.ActBoss } or BreachDepthVictoryUnlock));
 
         IEnumerable<ContentProblem> problems = Validate(broken, ContentProblemKind.EmptyCosmeticDropPool);
@@ -60,7 +60,7 @@ public sealed class CosmeticValidationAndSnapshotsTests
     [Fact]
     public void AShippedCosmeticCatalogHasNoCosmeticProblem()
     {
-        SyntheticContentCatalog intact = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog intact = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
 
         Assert.Empty(Validate(intact, ContentProblemKind.InvalidCosmeticSet));
         Assert.Empty(Validate(intact, ContentProblemKind.EmptyCosmeticDropPool));
@@ -116,7 +116,7 @@ public sealed class CosmeticValidationAndSnapshotsTests
     [Fact]
     public void MasteryUnlockRequirementErrorDoesNotSuppressEmptyDropPoolReport()
     {
-        SyntheticContentCatalog broken = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog broken = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         broken.RetainCosmetics(c => c.Acquisition.Unlock is not BattleTrophyUnlock { Tier: TrophyTier.ActBoss });
         var masteryError = new ContentProblem(
             ContentProblemKind.ValueOutOfRange,
@@ -124,7 +124,7 @@ public sealed class CosmeticValidationAndSnapshotsTests
             "99");
 
         IEnumerable<ContentProblem> problems = ContentValidator.CreateDefault()
-            .Validate(new LoadedContent<SyntheticContentCatalog>(broken, [masteryError], TestHelpers.RealSources()))
+            .Validate(new LoadedContent<EditableContentCatalog>(broken, [masteryError], TestHelpers.RealSources()))
             .Problems.Where(static problem => problem.Kind == ContentProblemKind.EmptyCosmeticDropPool);
 
         ContentProblem problem = Assert.Single(problems);
@@ -151,8 +151,8 @@ public sealed class CosmeticValidationAndSnapshotsTests
         Assert.False(HeroCosmeticsSnapshot.Empty.IsWorn(Vaelis, laurel));
     }
 
-    private static IEnumerable<ContentProblem> Validate(SyntheticContentCatalog catalog, ContentProblemKind kind) =>
+    private static IEnumerable<ContentProblem> Validate(EditableContentCatalog catalog, ContentProblemKind kind) =>
         ContentValidator.CreateDefault()
-            .Validate(new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources()))
+            .Validate(new LoadedContent<EditableContentCatalog>(catalog, [], TestHelpers.RealSources()))
             .Problems.Where(problem => problem.Kind == kind);
 }

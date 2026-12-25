@@ -58,8 +58,17 @@ public sealed class TopologicalIntegrityRule : IActMapRule
             violations.Add(new ActMapRuleViolation(Name, $"Non-Boss node {node.Id} on floor {node.Placement.Floor} has no outgoing edges."));
         }
 
+        var seenChildren = new HashSet<MapNodeId>();
         foreach (MapNodeId childId in node.NextNodeIds)
         {
+            if (!seenChildren.Add(childId))
+            {
+                violations.Add(new ActMapRuleViolation(
+                    Name,
+                    $"Node {node.Id} on floor {node.Placement.Floor} lists child {childId} more than once."));
+                continue;
+            }
+
             MapNode? child = map.TryGetNode(childId);
             if (child is null)
             {

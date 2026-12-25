@@ -61,7 +61,7 @@ internal sealed class BuildInputs(RepositorySnapshot snapshot, ImmutableArray<Ru
             yield return new StepInput(reach, $"{file.Path} reaches it, {built}");
         }
 
-        foreach (string folder in RepositoryPath.SelfAndAncestors(RepositoryPath.ParentOf(file.Directory)))
+        foreach (string folder in RepositoryPath.SelfAndAncestors(file.Directory))
         {
             yield return new StepInput(new BuildFilesInput(folder), $"the build files above {file.Path}, {built}");
             foreach (string shared in SharedBuildFiles(folder))

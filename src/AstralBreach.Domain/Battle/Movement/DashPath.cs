@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Battle.Movement;
 
@@ -32,6 +33,31 @@ public static class DashPath
         }
 
         return current;
+    }
+
+    /// <summary>The open in-bounds neighbour of <paramref name="current"/> closest to <paramref name="towardHex"/> on <paramref name="grid"/>, lowest of equals; null when none is closer.</summary>
+    public static HexCoord? BestOpenStepToward(HexCoord current, HexCoord towardHex, IHexGridReadOnly grid)
+    {
+        ArgumentNullException.ThrowIfNull(grid);
+
+        HexCoord? best = null;
+        int bestDistance = current.DistanceTo(towardHex);
+        foreach (HexCoord neighbour in current.GetNeighbors())
+        {
+            if (!grid.IsInBounds(neighbour) || grid.IsOccupied(neighbour))
+            {
+                continue;
+            }
+
+            int distance = neighbour.DistanceTo(towardHex);
+            if (distance < bestDistance || (distance == bestDistance && best.HasValue && neighbour.CompareTo(best.Value) < 0))
+            {
+                best = neighbour;
+                bestDistance = distance;
+            }
+        }
+
+        return best;
     }
 
     /// <summary>The open in-bounds neighbour of <paramref name="current"/> closest to <paramref name="towardHex"/>, lowest of equals; null when none is closer.</summary>

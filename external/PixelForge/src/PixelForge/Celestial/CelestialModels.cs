@@ -20,7 +20,8 @@ public static class CelestialModels
             case CelestialKind.Eclipse: Eclipse(model); break;
             case CelestialKind.TwinMoons: TwinMoons(model); break;
             case CelestialKind.Rift: Rift(model); break;
-            default: RingedPlanet(model); break;
+            case CelestialKind.RingedPlanet: RingedPlanet(model); break;
+            default: throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported celestial kind.");
         }
 
         return model.Build();

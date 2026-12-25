@@ -81,12 +81,11 @@ internal static class SectorPreviewMapper
         _ => throw new ArgumentOutOfRangeException(nameof(nodeType), nodeType, "Not a node type with a room to preview.")
     };
 
-    // The sector's scaling of the enemies' HP and attack, as signed percentages.
-    // Uses Math.Round rather than FigureText.PercentOver because SectorScalingPolicy produces fractional multipliers (e.g. 0.015 per floor).
+    // The sector's scaling of the enemies' HP and attack, as signed percentages from the snapshot.
     private static string ThreatSummary(SectorThreatSnapshot threat)
     {
-        int hpPct = (int)Math.Round((threat.EnemyHpMultiplier - 1.0) * 100.0);
-        int atkPct = (int)Math.Round((threat.EnemyDamageMultiplier - 1.0) * 100.0);
+        int hpPct = threat.EnemyScaling.HpBonusPercent;
+        int atkPct = threat.EnemyScaling.DamageBonusPercent;
         return $"Danger {(hpPct >= 0 ? "+" : string.Empty)}{hpPct}% HP / {(atkPct >= 0 ? "+" : string.Empty)}{atkPct}% ATK";
     }
 

@@ -32,12 +32,12 @@ public static partial class Designs
             .Style(MaterialSlot.Gold, SurfaceStyle.Metal(Rgb.FromHex("#e0b040")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0c0a14")))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#c46cf0"), crystalRamp), 1f, 24f, false))
+                PaletteRamp.Create(Rgb.FromHex("#c46cf0"), crystalRamp), 1f, false))
             .Style(MaterialSlot.Lava, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff9624"), beamRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff9624"), beamRamp), 0f, true))
             .Glow(Rgb.FromHex("#d47aff"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#d47aff"), beamRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#d47aff"), beamRamp), 0f, true))
             .Backdropped(Rgb.FromHex("#231236"))
             .Scaled(1.10f * tier.Size());
 

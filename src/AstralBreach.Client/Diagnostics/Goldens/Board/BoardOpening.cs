@@ -1,10 +1,15 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
 /// <summary>The board built, then bound to the boss battle the way BattleScreen starts one, cosmetics and all.</summary>
 internal sealed class BoardOpening
 {
+    private static readonly ImmutableArray<CosmeticSlot> SlotOrder =
+        [CosmeticSlot.Crown, CosmeticSlot.Aura, CosmeticSlot.Frame, CosmeticSlot.Mantle];
+
     private readonly BoardStage _stage;
 
     public BoardOpening(BoardStage stage)
@@ -16,9 +21,15 @@ internal sealed class BoardOpening
     public static List<HeroCosmeticDefinition> OnePerSlot(IContentDefinitions content) =>
         content.Cosmetics.Values
             .GroupBy(c => c.Slot)
-            .OrderBy(g => g.Key)
+            .OrderBy(g => SlotOrderIndex(g.Key))
             .Select(g => g.OrderBy(c => c.Id.Value, StringComparer.Ordinal).First())
             .ToList();
+
+    private static int SlotOrderIndex(CosmeticSlot slot)
+    {
+        int index = SlotOrder.IndexOf(slot);
+        return index >= 0 ? index : throw new ArgumentOutOfRangeException(nameof(slot), slot, "Unknown cosmetic slot.");
+    }
 
     public IEnumerable<GoldenCue> Play()
     {

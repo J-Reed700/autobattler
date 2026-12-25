@@ -236,4 +236,19 @@ public sealed class SimEventBusTests
         // Snapshot isolates the in-flight ShieldGained dispatch, then invalidates before HealApplied.
         Assert.Equal(["Remover:ShieldGained", "Removed:ShieldGained", "Remover:HealApplied"], log);
     }
+
+    [Fact]
+    public void DuplicateRegistrationAndNullUnregisterThrow()
+    {
+        var bus = new SynchronousDomainEventBus();
+        var listener = new RecordingListener("Dup", TriggerPriority.Relic, []);
+        bus.RegisterListener(listener);
+
+        Assert.Throws<InvalidOperationException>(() => bus.RegisterListener(listener));
+        Assert.Throws<ArgumentNullException>(() => bus.UnregisterListener(null!));
+    }
+
+    [Fact]
+    public void TriggerPrioritiesRejectUndefinedPriority() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => TriggerPriorities.Rank((TriggerPriority)99));
 }

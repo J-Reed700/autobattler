@@ -6,9 +6,15 @@ namespace AstralBreach.Domain.Content;
 public static class SwarmSummonUnits
 {
     /// <summary>The units among <paramref name="units"/> that state they are <paramref name="side"/>'s swarm summon, by id.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="side"/> is not a <see cref="Faction"/> member.</exception>
     public static IReadOnlyList<UnitDefinition> NamedFor(IEnumerable<UnitDefinition> units, Faction side)
     {
         ArgumentNullException.ThrowIfNull(units);
+        if (!Enum.IsDefined(side))
+        {
+            throw new ArgumentOutOfRangeException(nameof(side), side, "Undefined faction.");
+        }
+
         return [.. units.Where(unit => unit.Profile.SwarmSummonFor == side).OrderBy(unit => unit.Id.Value, StringComparer.Ordinal)];
     }
 

@@ -47,7 +47,7 @@ internal static class EffectSeam
                 new SynchronousDomainEventBus(),
                 rng,
                 NewExecutor(),
-                [new PlasmaBurnHandler(), new RiftBleedHandler(), new StasisHandler(), new OverloadHandler(), new BlightHandler()]),
+                StandardStatusHandlers.Create()),
             new BattleSetup(
                 catalog.GetEncounter(ArenaUnits.EncounterId),
                 new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),

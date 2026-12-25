@@ -1,4 +1,4 @@
-using System.Collections.Immutable;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run.MapGeneration;
@@ -18,15 +18,6 @@ internal static class SectorModifierAssigner
     /// The second apex such a map overclocks, beyond the one the rule asks for: a choice to raise late acts' threat.
     /// </summary>
     private const int LateActExtraApexElites = 1;
-
-    private static readonly ImmutableArray<SectorModifier> SectorHazards =
-    [
-        SectorModifier.IonStorm,
-        SectorModifier.ReinforcedPerimeter,
-        SectorModifier.FluxSurge,
-        SectorModifier.BountySignal,
-        SectorModifier.GravityWell
-    ];
 
     public static void Assign(int actNumber, MapDraft draft, DeterministicRng rng)
     {
@@ -65,7 +56,7 @@ internal static class SectorModifierAssigner
         {
             if (rng.NextDouble() < chance)
             {
-                node.Mark(SectorHazards[rng.NextInt(SectorHazards.Length)]);
+                node.Mark(SectorModifierRules.Hazards[rng.NextInt(SectorModifierRules.Hazards.Length)]);
             }
         }
     }

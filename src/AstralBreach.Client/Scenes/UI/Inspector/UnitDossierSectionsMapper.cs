@@ -20,7 +20,7 @@ internal static class UnitDossierSectionsMapper
         UnitKit kit = definition.Kit;
         AbilityDefinition? active = unit.Profile.Behavior.ActiveAbility;
         return new UnitDossierSectionsModel(
-            AscensionCardMapper.Map(unit.Loadout, definition.Promotion),
+            AscensionCardMapper.Map(unit.Loadout, definition.Profile.UnitClass, definition.Profile.MovementArchetype),
             active is null ? null : DossierSubCardModel.Titled(UnitDossierText.Active(active.Name), active.Description, AstralPalette.ManaBlue),
             [.. kit.InnateTriggers.Select(innate =>
                 DossierSubCardModel.Titled(UnitDossierText.Innate(innate.Name), innate.Description, AstralPalette.AccentBrass))],

@@ -13,4 +13,7 @@ public sealed record RunRecordsSnapshot(
     IReadOnlyDictionary<CommanderDefId, int> HighestDepthByCommander,
     int? BestScore,
     RunGrade? BestGrade,
-    WinStreakSnapshot Streaks);
+    WinStreakSnapshot Streaks)
+{
+    public int WinRatePercent => WinRate.Percent(TotalVictories, TotalRuns);
+}

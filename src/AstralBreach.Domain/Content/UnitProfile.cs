@@ -23,6 +23,9 @@ public sealed record UnitProfile(
     bool IsLegendaryHero = false,
     Faction? SwarmSummonFor = null)
 {
+    /// <summary>The weapon effect profile this unit fires in battle; required in content JSON and validated at startup.</summary>
+    public WeaponVfxKind? WeaponVfx { get; init; }
+
     /// <summary>Whether the unit carries <paramref name="trait"/>.</summary>
     public bool HasTrait(UnitTrait trait) => Traits.Contains(trait);
 }

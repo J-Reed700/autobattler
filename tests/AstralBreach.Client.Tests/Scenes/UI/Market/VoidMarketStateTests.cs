@@ -78,9 +78,34 @@ public sealed class VoidMarketStateTests
         Assert.False(_state.PickerOpen);
     }
 
-    private VoidMarketModel Market(bool purgeUsed) => VoidMarketMapper.Map(
+    [Fact]
+    public void ARefreshThatDisablesThePurgeShutsAnOpenPickerAndBlocksToggle()
+    {
+        _state.Refresh(Market(purgeUsed: false));
+        _state.TogglePicker();
+        Assert.True(_state.PickerOpen);
+
+        VoidMarketModel disabled = Market(purgeUsed: false, affordable: false);
+        Assert.False(disabled.Purge.ToggleEnabled);
+        Assert.False(disabled.Purge.Used);
+
+        _state.Refresh(disabled);
+        Assert.False(_state.PickerOpen);
+
+        _state.TogglePicker();
+        Assert.False(_state.PickerOpen);
+    }
+
+    private VoidMarketModel Market(bool purgeUsed, bool affordable = true) => VoidMarketMapper.Map(
         _samples.Commander,
         Inventory(80, [_samples.Catalog.DeckCard(1, _samples.Banner)], []),
-        EmptyShop with { CardRemoval = EmptyShop.CardRemoval with { Used = purgeUsed } },
+        EmptyShop with
+        {
+            CardRemoval = EmptyShop.CardRemoval with
+            {
+                Used = purgeUsed,
+                Price = EmptyShop.CardRemoval.Price with { IsAffordable = affordable }
+            }
+        },
         _samples.Catalog);
 }

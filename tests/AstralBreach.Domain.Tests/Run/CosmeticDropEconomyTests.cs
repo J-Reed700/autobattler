@@ -153,9 +153,9 @@ public sealed class CosmeticDropEconomyTests
         RelicDefinition[] relics =
         [
             .. EdgeCaseRun.Relics,
-            new(new RelicDefId("relic_boss_a"), "Boss A", "Desc", FactionTags.Neutral, Trigger: null, RelicRarity.Boss),
-            new(new RelicDefId("relic_boss_b"), "Boss B", "Desc", FactionTags.Neutral, Trigger: null, RelicRarity.Boss),
-            new(new RelicDefId("relic_boss_c"), "Boss C", "Desc", FactionTags.Neutral, Trigger: null, RelicRarity.Boss),
+            new(new RelicDefId("relic_boss_a"), "Boss A", "Desc", FactionTag.Neutral, Trigger: null, RelicRarity.Boss),
+            new(new RelicDefId("relic_boss_b"), "Boss B", "Desc", FactionTag.Neutral, Trigger: null, RelicRarity.Boss),
+            new(new RelicDefId("relic_boss_c"), "Boss C", "Desc", FactionTag.Neutral, Trigger: null, RelicRarity.Boss),
         ];
         CardDefinition[] cards =
         [

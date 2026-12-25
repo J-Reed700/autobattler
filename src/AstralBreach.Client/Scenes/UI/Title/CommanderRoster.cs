@@ -13,7 +13,7 @@ internal static class CommanderRoster
     public static IReadOnlyList<CommanderDefinition> Order(IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        return [.. catalog.Commanders.Values.OrderBy(static commander => commander.RosterOrder)];
+        return ContentOrder.CommandersByRoster(catalog.Commanders.Values);
     }
 
     /// <summary>

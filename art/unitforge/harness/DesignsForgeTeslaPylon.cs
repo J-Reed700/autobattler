@@ -34,7 +34,7 @@ public static partial class Designs
             .Style(MaterialSlot.Trim, TwoTone.Of("#d87d42", 0.09f, 0.06f))
             .Style(MaterialSlot.Gold, Dulled("#e0a448", 0.12f))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#4ee8ff"), fluxGlow), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#4ee8ff"), fluxGlow), 0f, true))
             .Backdropped(Rgb.FromHex("#16202a"))
             .Scaled(1.06f * tier.Size());
 

@@ -3,6 +3,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -60,7 +61,7 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
     [Fact]
     public void EnemyIntentsIncludeEnemySwarmAttackSynergyBonus()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(content.Catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(content.Catalog);
         UnitDefinition template = catalog.GetUnit(new UnitDefId("aegis_corruptor"));
         UnitDefinition alpha = template with
         {
@@ -98,7 +99,7 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
     [Fact]
     public void ADoctrineWhoseBearerHasFallenIsNoLongerInForce()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(content.Catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(content.Catalog);
         UnitDefinition inquisitor = catalog.GetUnit(new UnitDefId("void_inquisitor"));
         UnitDefinition frail = inquisitor with { Id = new UnitDefId("zz_frail_bearer"), BaseStats = inquisitor.BaseStats with { MaxHp = 1 } };
         catalog.Put(frail);

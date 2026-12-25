@@ -42,7 +42,7 @@ public sealed class AnomalyShrineMapperTests
     {
         var choice = new AnomalyChoiceDefinition("Buy", "Bought.", new AnomalyResourceChange(SalvageDelta: -45));
 
-        ShrineChoiceModel model = AnomalyShrineMapper.Choice(new AnomalyChoiceSnapshot(2, choice, Refusal: null));
+        ShrineChoiceModel model = AnomalyShrineMapper.Choice(new AnomalyChoiceSnapshot(2, choice, Refusal: null, SalvageAffordable: true));
 
         Assert.Equal(2, model.Index);
         Assert.Equal("Buy", model.Label);
@@ -57,7 +57,7 @@ public sealed class AnomalyShrineMapperTests
         var choice = new AnomalyChoiceDefinition("Buy", "Bought.", new AnomalyResourceChange(SalvageDelta: -45));
 
         ShrineChoiceModel model = AnomalyShrineMapper.Choice(
-            new AnomalyChoiceSnapshot(0, choice, ShrineChoiceRefusal.InsufficientSalvage));
+            new AnomalyChoiceSnapshot(0, choice, ShrineChoiceRefusal.InsufficientSalvage, SalvageAffordable: false));
 
         Assert.False(model.CanChoose);
         Assert.Equal("NEED 45 ◈", model.Button);
@@ -74,7 +74,7 @@ public sealed class AnomalyShrineMapperTests
             Deck: new AnomalyDeckChange(UpgradeRandomCard: true));
 
         ShrineChoiceModel model = AnomalyShrineMapper.Choice(
-            new AnomalyChoiceSnapshot(1, choice, ShrineChoiceRefusal.CardAlreadyUpgraded));
+            new AnomalyChoiceSnapshot(1, choice, ShrineChoiceRefusal.CardAlreadyUpgraded, SalvageAffordable: true));
 
         Assert.False(model.CanChoose);
         Assert.Equal(ShrineChoiceText.AllUpgraded, model.Button);
@@ -88,7 +88,7 @@ public sealed class AnomalyShrineMapperTests
         var choice = new AnomalyChoiceDefinition("Leave", "Left.");
 
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            AnomalyShrineMapper.Choice(new AnomalyChoiceSnapshot(0, choice, (ShrineChoiceRefusal)999)));
+            AnomalyShrineMapper.Choice(new AnomalyChoiceSnapshot(0, choice, (ShrineChoiceRefusal)999, SalvageAffordable: true)));
     }
 
     private RunSnapshot Shrine(AnomalyEventDefinition? anomaly)
@@ -98,7 +98,7 @@ public sealed class AnomalyShrineMapperTests
             ? null
             : new AnomalyEventSnapshot(
                 anomaly,
-                [.. anomaly.Choices.Select((choice, index) => new AnomalyChoiceSnapshot(index, choice, Refusal: null))]);
+                [.. anomaly.Choices.Select((choice, index) => new AnomalyChoiceSnapshot(index, choice, Refusal: null, SalvageAffordable: true))]);
         return run with { Phase = RunPhase.AnomalyShrine, PhaseState = run.PhaseState with { ActiveEvent = activeEvent } };
     }
 }

@@ -11,9 +11,14 @@ namespace AstralBreach.Domain.Run;
 internal sealed record RunSetup(RunId RunId, ulong Seed, CommanderDefinition Commander, int BreachDepth, BattleModeKind Mode)
 {
     /// <summary>A run setup named by <paramref name="runStamp"/>, the stamp that tells its ID from every other run's.</summary>
-    /// <exception cref="ArgumentOutOfRangeException"><paramref name="breachDepth"/> is not a depth a run is played at.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="breachDepth"/> is not a depth a run is played at, or <paramref name="mode"/> is undefined.</exception>
     public static RunSetup Starting(CommanderDefinition commander, BattleModeKind mode, ulong seed, int breachDepth, Guid runStamp)
     {
+        if (!Enum.IsDefined(mode))
+        {
+            throw new ArgumentOutOfRangeException(nameof(mode), mode, "Undefined battle mode.");
+        }
+
         if (!BreachDepthModifiers.IsBreachDepth(breachDepth))
         {
             throw new ArgumentOutOfRangeException(

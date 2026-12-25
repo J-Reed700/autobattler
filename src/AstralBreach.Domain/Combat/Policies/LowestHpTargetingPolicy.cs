@@ -21,7 +21,7 @@ public sealed class LowestHpTargetingPolicy : ITargetingPolicy
             PositionedUnit enemy = enemies[i];
             var key = (
                 LethalConfirm.CanKillWithBasicAttack(actor, enemy) ? 0 : 1,
-                enemy.Unit.CurrentHp + enemy.Unit.Shield,
+                enemy.Unit.EffectiveHp,
                 actor.DistanceTo(enemy),
                 enemy.Unit.Id);
             if (i == 0 || key.CompareTo(bestKey) < 0)

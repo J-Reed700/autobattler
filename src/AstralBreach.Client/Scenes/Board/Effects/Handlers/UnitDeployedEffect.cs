@@ -33,7 +33,12 @@ internal sealed class UnitDeployedEffect : BoardEventEffect<UnitDeployedEvent>
         }
         else
         {
-            Color color = ev.Faction == Faction.Player ? AstralPalette.PlayerAccent : AstralPalette.EnemyAccent;
+            Color color = ev.Faction switch
+            {
+                Faction.Player => AstralPalette.PlayerAccent,
+                Faction.Enemy => AstralPalette.EnemyAccent,
+                _ => throw new ArgumentOutOfRangeException(nameof(ev), ev.Faction, "Unsupported faction.")
+            };
             cues.Add(new RingCue(Above(floor, 0.07f), color, 0.30f, 1.15f, 0.34f));
         }
     }

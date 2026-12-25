@@ -106,7 +106,7 @@ internal static class LeaderboardDossierMapper
                     group.Count(),
                     sample.Play.CardType,
                     sample.Rarity,
-                    TypeBadge(sample.Play.CardType));
+                    BadgeText.For(sample.Play.CardType));
             })
             .OrderBy(static entry => TypeOrder(entry.Type))
             .ThenByDescending(static entry => entry.Count)
@@ -121,21 +121,12 @@ internal static class LeaderboardDossierMapper
             int count = cards.Count(card => card.Play.CardType == type);
             if (count > 0)
             {
-                parts.Add(string.Create(CultureInfo.InvariantCulture, $"{count} {TypeBadge(type)}{(count == 1 ? string.Empty : "S")}"));
+                parts.Add(string.Create(CultureInfo.InvariantCulture, $"{count} {BadgeText.For(type)}{(count == 1 ? string.Empty : "S")}"));
             }
         }
 
         return parts.Count == 0 ? "0 CARDS" : string.Join(" · ", parts);
     }
-
-    private static string TypeBadge(CardType type) => type switch
-    {
-        CardType.Unit => "UNIT",
-        CardType.Order => "ORDER",
-        CardType.Augment => "AUGMENT",
-        CardType.Banner => "BANNER",
-        _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Not a card type.")
-    };
 
     private static int TypeOrder(CardType type)
     {

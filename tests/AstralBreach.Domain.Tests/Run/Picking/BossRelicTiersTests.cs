@@ -34,5 +34,5 @@ public sealed class BossRelicTiersTests
 
     private static string[] Ids(IEnumerable<RelicDefinition> relics) => [.. relics.Select(r => r.Id.Value)];
 
-    private static RelicDefinition Relic(string id, RelicRarity rarity) => new(new RelicDefId(id), id, "", FactionTags.Neutral, Rarity: rarity);
+    private static RelicDefinition Relic(string id, RelicRarity rarity) => new(new RelicDefId(id), id, "", FactionTag.Neutral, Rarity: rarity);
 }

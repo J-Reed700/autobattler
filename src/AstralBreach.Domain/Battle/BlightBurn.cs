@@ -14,8 +14,6 @@ internal static class BlightBurn
             BurnSide(battle, Faction.Enemy);
             BurnSide(battle, Faction.Player);
         }
-
-        battle.EventBus.Flush();
     }
 
     private static void BurnSide(BattleAggregate battle, Faction burning)

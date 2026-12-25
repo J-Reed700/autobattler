@@ -18,9 +18,9 @@ public sealed class VoidMarketStockTests
         List<CardDefinition> richPool =
         [
             .. VanguardWorld.CardPool(),
-            new CardDefinition(new CardDefId("card_exotic_chrono"), "Chrono Reaver", "Exotic unit", FactionTag: "chrono", new CardCost(2),
+            new CardDefinition(new CardDefId("card_exotic_chrono"), "Chrono Reaver", "Exotic unit", FactionTag: FactionTag.Chrono, new CardCost(2),
                 new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_chrono")), Rarity: CardRarity.Rare),
-            new CardDefinition(new CardDefId("card_exotic_ossuary"), "Ossuary Malediction", "Exotic order", FactionTag: "ossuary", new CardCost(1),
+            new CardDefinition(new CardDefId("card_exotic_ossuary"), "Ossuary Malediction", "Exotic order", FactionTag: FactionTag.Ossuary, new CardCost(1),
                 new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Heroic)
         ];
         _richPoolById = richPool.ToDictionary(static c => c.Id);
@@ -54,7 +54,7 @@ public sealed class VoidMarketStockTests
         CardDefinition exoticCard = _richPoolById[exoticOffer.CardDefId];
 
         Assert.True(exoticOffer.IsExotic);
-        Assert.False(string.Equals(exoticCard.FactionTag, _commander.FactionTag, StringComparison.OrdinalIgnoreCase));
+        Assert.NotEqual(_commander.FactionTag, exoticCard.FactionTag);
         Assert.False(FactionTags.IsNeutral(exoticCard.FactionTag));
     }
 

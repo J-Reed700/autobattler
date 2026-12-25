@@ -38,7 +38,7 @@ internal static class VoidDimensionMapBuilder
         ActMapSpec spec = ActMapLayout.ForAct(actNumber);
         var skirmishes = new ShuffledBag<EncounterDefId>(pools.Skirmishes, rng);
         var elites = new ShuffledBag<EncounterDefId>(pools.Elites, rng);
-        AnomalyEventDefId? shrineEvent = events.Count > 0 ? events[rng.NextInt(events.Count)].Id : null;
+        AnomalyEventDefId shrineEvent = events[rng.NextInt(events.Count)].Id;
         EncounterDefId bossEncounter = pools.Bosses[rng.NextInt(pools.Bosses.Length)];
 
         List<MapNode> nodes = [];

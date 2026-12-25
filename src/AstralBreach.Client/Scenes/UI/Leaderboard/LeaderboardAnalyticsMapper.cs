@@ -15,11 +15,10 @@ internal static class LeaderboardAnalyticsMapper
     {
         ArgumentNullException.ThrowIfNull(meta);
         RunRecordsSnapshot records = meta.Records;
-        int winPercent = WholePercent(records.TotalVictories, records.TotalRuns);
         return new LeaderboardHeaderModel(
             records.BestScore is int bestScore ? RunScoreText.FormatScore(bestScore) : "0",
             records.BestGrade,
-            string.Create(CultureInfo.InvariantCulture, $"{winPercent}% ({records.TotalVictories}/{records.TotalRuns})"),
+            string.Create(CultureInfo.InvariantCulture, $"{records.WinRatePercent}% ({records.TotalVictories}/{records.TotalRuns})"),
             records.HighestBreachDepthCleared is int bestDepth ? BreachDepthText.Badge(bestDepth) : "NONE",
             string.Create(CultureInfo.InvariantCulture, $"{records.Streaks.Current} / {records.Streaks.Best} BEST"),
             records.TotalRuns.ToString(CultureInfo.InvariantCulture));
@@ -113,7 +112,7 @@ internal static class LeaderboardAnalyticsMapper
                 BattleModeText.NameCaps(mode.Mode),
                 mode.Runs,
                 mode.Victories,
-                string.Create(CultureInfo.InvariantCulture, $"{WholePercent(mode.Victories, mode.Runs)}% ({mode.Victories}/{mode.Runs})"),
+                string.Create(CultureInfo.InvariantCulture, $"{mode.WinRatePercent}% ({mode.Victories}/{mode.Runs})"),
                 mode.BestScore is int best ? RunScoreText.FormatScore(best) : "—",
                 mode.HighestDepthCleared is int depth ? BreachDepthText.Badge(depth) : "NONE"))
         ];
@@ -126,7 +125,6 @@ internal static class LeaderboardAnalyticsMapper
         HeroCosmeticsSnapshot cosmetics)
     {
         float ratio = s.Runs > 0 ? (float)s.Victories / s.Runs : 0.0f;
-        int winPct = WholePercent(s.Victories, s.Runs);
         int wornCount = cosmetics.EquippedFor(s.CommanderId).Count;
         int slotCount = CosmeticSlots.Count;
         string trophyPip = CosmeticText.TrophyPip(wornCount, slotCount, cosmetics.UnlockedIds.Count, catalog.Cosmetics.Count);
@@ -139,7 +137,7 @@ internal static class LeaderboardAnalyticsMapper
             new LeaderboardCommanderMetricsModel(
                 s.Runs,
                 ratio,
-                string.Create(CultureInfo.InvariantCulture, $"{winPct}% ({s.Victories}/{s.Runs})"),
+                string.Create(CultureInfo.InvariantCulture, $"{s.WinRatePercent}% ({s.Victories}/{s.Runs})"),
                 s.Best.Score is int best ? RunScoreText.FormatScore(best) : "—",
                 s.Depths.HighestCleared is int bestDepth ? BreachDepthText.Badge(bestDepth) : "NONE",
                 string.Create(CultureInfo.InvariantCulture, $"{s.Runs} RUNS · {s.Combat.TotalBattlesWon}W · {s.Combat.TotalElitesDefeated} ELITES")),

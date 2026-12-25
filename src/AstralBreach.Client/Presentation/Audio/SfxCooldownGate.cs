@@ -24,6 +24,7 @@ public sealed class SfxCooldownGate
     /// <returns>Whether the play goes ahead.</returns>
     public bool TryAdmit(SfxCueId id, int cooldownMs)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(cooldownMs);
         long nowMs = _nowMs();
         if (cooldownMs > 0
             && _lastPlayMs.TryGetValue(id, out long lastMs)

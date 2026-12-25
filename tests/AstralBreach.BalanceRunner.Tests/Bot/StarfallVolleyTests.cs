@@ -24,7 +24,7 @@ public sealed class StarfallVolleyTests
     {
         StagedBattle battle = StagedBattle.With(StarfallBarrage);
 
-        Assert.Equal(fires, Volley(battle, battle.View(s => s.WithStars(stars))).ShouldPlay);
+        Assert.Equal(fires, Volley(battle, battle.View(s => s.WithEmbers(stars))).ShouldPlay);
     }
 
     [Theory]
@@ -37,7 +37,7 @@ public sealed class StarfallVolleyTests
         int hit = baseDamage + (int)Math.Round(battle.View().Commander.Stats.Flux * fluxRatio);
 
         BoardView view = battle.View(s => battle.View().Enemies.Aggregate(
-            s.WithStars(Barrage.Cost.Stars),
+            s.WithEmbers(Barrage.Cost.Ember),
             (edited, enemy) => edited.WithHealth(enemy, hit + hpAboveTheHit - enemy.Condition.Shield)));
 
         Assert.Equal(fires, Volley(battle, view).ShouldPlay);
@@ -57,7 +57,7 @@ public sealed class StarfallVolleyTests
                 [
                     new TargetedStep(
                         new AllSelector(TargetSide.Enemies),
-                        [new DamageAction(DamageType.Flux, new PlusPerStarAmount(new FluxScaledAmount(10, 0.5), 4))],
+                        [new DamageAction(DamageType.Flux, new PlusPerEmberAmount(new FluxScaledAmount(10, 0.5), 4))],
                         []),
                 ],
             },
@@ -65,7 +65,7 @@ public sealed class StarfallVolleyTests
 
         BoardView baseView = battle.View();
         BoardView view = battle.View(s => baseView.Enemies.Aggregate(
-            s.WithStars(Barrage.Cost.Stars).WithFlux(baseView.Commander, commanderFlux),
+            s.WithEmbers(Barrage.Cost.Ember).WithFlux(baseView.Commander, commanderFlux),
             (edited, enemy) => edited.WithHealth(enemy, 15 - enemy.Condition.Shield)));
 
         TargetChoice choice = new StarfallVolley().Choose(new OrderPlay(battle.InHand(StarfallBarrage), scaledBarrage, view));

@@ -90,6 +90,14 @@ public sealed class SfxCooldownGateTests
         Assert.Equal(2, _clockReads);
     }
 
+    [Fact]
+    public void ANegativeCooldownIsRefused()
+    {
+        SfxCooldownGate gate = NewGate();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => gate.TryAdmit(SfxCueId.Attack, cooldownMs: -1));
+    }
+
     private SfxCooldownGate NewGate() => new(() =>
     {
         _clockReads++;

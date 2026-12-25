@@ -24,6 +24,16 @@ public sealed class CommandLinesTests
     }
 
     [Fact]
+    public void RestoreAcceptsAnExplicitProjectTarget()
+    {
+        ProcessSpec restore = Commands.Restore(GateProjects.PixelForgeTests);
+
+        Assert.Equal(Dotnet, restore.FileName);
+        Assert.Equal<string>(["restore", GateProjects.PixelForgeTests], restore.Arguments.Take(2));
+        Assert.Equal(Root, restore.WorkingDirectory);
+    }
+
+    [Fact]
     public void ABuildBuildsItsOwnConfigurationOnTheOneRestore()
     {
         ProcessSpec build = Commands.Build(OtherThanDefault);

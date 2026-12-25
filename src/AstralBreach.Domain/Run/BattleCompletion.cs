@@ -17,13 +17,22 @@ internal static class BattleCompletion
             return RunChange.Refused(RunOperationError.WrongPhase);
         }
 
-        if (outcome == BattleOutcome.InProgress)
+        ArgumentOutOfRangeException.ThrowIfNegative(remainingCommanderHp);
+
+        switch (outcome)
         {
-            return RunChange.Refused(RunOperationError.BattleStillInProgress);
+            case BattleOutcome.InProgress:
+                return RunChange.Refused(RunOperationError.BattleStillInProgress);
+            case BattleOutcome.Defeat:
+                return RunChange.To(state.Lost(outcome: null));
+            case BattleOutcome.Victory:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(outcome), outcome, "Undefined battle outcome.");
         }
 
-        int hp = Math.Clamp(remainingCommanderHp, 0, state.Resources.MaxHp);
-        if (outcome == BattleOutcome.Defeat || hp <= 0)
+        int hp = Math.Min(remainingCommanderHp, state.Resources.MaxHp);
+        if (hp <= 0)
         {
             return RunChange.To(state.Lost(outcome: null));
         }

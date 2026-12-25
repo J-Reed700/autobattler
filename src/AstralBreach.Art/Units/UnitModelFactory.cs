@@ -10,12 +10,6 @@ namespace AstralBreach.Art.Units;
 /// <summary>Assembles the 3D model, stamps and joint markers for a <see cref="UnitArtProfile"/>.</summary>
 public static class UnitModelFactory
 {
-    public static SdfModel Build(UnitArtProfile profile)
-    {
-        ArgumentNullException.ThrowIfNull(profile);
-        return BuildDetailed(profile, UnitArtCatalog.For(string.Empty, profile)).Model;
-    }
-
     public static UnitModelAssembly BuildDetailed(UnitArtProfile profile, UnitArtRecipe recipe)
     {
         ArgumentNullException.ThrowIfNull(profile);
@@ -40,7 +34,7 @@ public static class UnitModelFactory
             case BodyPlan.Beast: BeastBody.BuildDetailed(model, profile, recipe, stamps, joints); break;
             case BodyPlan.Insectoid: InsectoidBody.BuildDetailed(model, profile, profile.Insect, recipe, stamps, joints); break;
             case BodyPlan.Serpent: SerpentBody.BuildDetailed(model, profile, recipe, stamps, joints); break;
-            case BodyPlan.Flyer: FlyerBody.BuildDetailed(model, profile, profile.Flyer, recipe, stamps, joints); break;
+            case BodyPlan.Flyer: FlyerBody.BuildDetailed(model, profile, profile.Flyer, recipe, joints); break;
             case BodyPlan.Structure: StructureBody.Build(model, profile); break;
             case BodyPlan.Humanoid or BodyPlan.Armoured: HumanFigure.BuildDetailed(model, profile, recipe, stamps, joints); break;
             default: throw new ArgumentOutOfRangeException(nameof(profile), profile.Plan, "No builder for this body plan.");

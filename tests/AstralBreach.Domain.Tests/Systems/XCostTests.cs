@@ -77,7 +77,7 @@ public sealed class XCostTests
             new CardDefId("card_astral_nova"),
             "Astral Nova",
             "Spend all Energy (X): Deal 12xX Flux damage + 2 Plasma Burn to ALL enemies.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 0, IsXCost: true),
             new CardPlay(
                 CardType.Order,

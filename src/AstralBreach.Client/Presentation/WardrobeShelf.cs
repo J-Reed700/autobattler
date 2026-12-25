@@ -22,7 +22,7 @@ public static class WardrobeShelf
             .. cosmetics
                 .Where(cosmetic => cosmetic.Slot == slot)
                 .OrderBy(cosmetic => owned.IsUnlocked(cosmetic.Id) ? 0 : 1)
-                .ThenByDescending(cosmetic => cosmetic.Rarity)
+                .ThenByDescending(cosmetic => RarityRank(cosmetic.Rarity))
                 .ThenBy(cosmetic => cosmetic.Name, StringComparer.Ordinal)
         ];
     }
@@ -50,6 +50,20 @@ public static class WardrobeShelf
     public static CosmeticDefId? Request(HeroCosmeticDefinition cosmetic, WardrobeWear wear)
     {
         ArgumentNullException.ThrowIfNull(cosmetic);
-        return wear == WardrobeWear.Worn ? null : cosmetic.Id;
+        return wear switch
+        {
+            WardrobeWear.Locked => null,
+            WardrobeWear.Owned => cosmetic.Id,
+            WardrobeWear.Worn => null,
+            _ => throw new ArgumentOutOfRangeException(nameof(wear), wear, "Unknown wardrobe wear state.")
+        };
     }
+
+    private static int RarityRank(CosmeticRarity rarity) => rarity switch
+    {
+        CosmeticRarity.Uncommon => 0,
+        CosmeticRarity.Rare => 1,
+        CosmeticRarity.Mythic => 2,
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown cosmetic rarity.")
+    };
 }

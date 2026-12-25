@@ -31,12 +31,12 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, TwoTone.Of("#7f54b8", 0.10f, 0.05f))
             .Style(MaterialSlot.Bone, TwoTone.Of("#e8e0f8", 0.09f, 0.04f))
             .Style(MaterialSlot.Trim, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#a838ff"), violetRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#a838ff"), violetRamp), 0f, true))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#05020b")))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#e6187c"), magRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#e6187c"), magRamp), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#36eeff"), cyanRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#36eeff"), cyanRamp), 0f, true))
             .Glow(Rgb.FromHex("#ff2e93"))
             .Backdropped(Rgb.FromHex("#10061c"))
             .Scaled(0.98f * tier.Size());

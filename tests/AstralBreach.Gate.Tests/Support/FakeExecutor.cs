@@ -30,6 +30,9 @@ internal sealed class FakeExecutor(params string[] failing) : IStepExecutor
     /// <summary>Runs as each build starts, before its work, to look at what the scheduler holds at that moment.</summary>
     public Func<BuildTarget, Task> OnBuild { get; init; } = _ => Task.CompletedTask;
 
+    /// <summary>Runs as each test starts, before its work, to look at what the scheduler holds at that moment.</summary>
+    public Func<BuildTarget, Task> OnTest { get; init; } = _ => Task.CompletedTask;
+
     public int PeakOf(string kind)
     {
         lock (_lock)
@@ -46,7 +49,11 @@ internal sealed class FakeExecutor(params string[] failing) : IStepExecutor
         return await RunAsync($"build {target}", $"build {target.Configuration}", cancellation).ConfigureAwait(false);
     }
 
-    public Task<ProcessResult> TestAsync(BuildTarget target, string log, CancellationToken cancellation) => RunAsync($"test {target}", "test", cancellation);
+    public async Task<ProcessResult> TestAsync(BuildTarget target, string log, CancellationToken cancellation)
+    {
+        await OnTest(target).ConfigureAwait(false);
+        return await RunAsync($"test {target}", "test", cancellation).ConfigureAwait(false);
+    }
 
     public Task<ProcessResult> PlayAsync(GodotScript script, string log, CancellationToken cancellation) =>
         RunAsync($"play {string.Join(' ', script.Arguments)}", "godot", cancellation);

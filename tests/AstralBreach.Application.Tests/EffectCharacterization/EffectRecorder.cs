@@ -73,7 +73,7 @@ internal static class EffectRecorder
     private static void AppendBattle(StringBuilder text, BattleAggregate battle)
     {
         text.AppendLine(Invariant(
-            $"battle: hash={StateHasher.ComputeHash(battle):x16} tick={battle.CurrentTick} phase={battle.Phase} outcome={battle.Outcome} energy={battle.Energy:R}/{battle.MaxEnergy} banked={battle.BankedEnergyForNextPhase} stars={battle.Stars} polarity={battle.Polarity} conduit={battle.Conduit}"));
+            $"battle: hash={StateHasher.ComputeHash(battle):x16} tick={battle.CurrentTick} phase={battle.Phase} outcome={battle.Outcome} energy={battle.Energy:R}/{battle.MaxEnergy} banked={battle.BankedEnergyForNextPhase} stars={battle.Embers} polarity={battle.Polarity} conduit={battle.Conduit}"));
         text.AppendLine(Invariant($"deck: hand=[{Pile(battle.Deck.Hand)}] draw=[{Pile(battle.Deck.DrawPile)}] discard=[{Pile(battle.Deck.DiscardPile)}]"));
         text.AppendLine(Invariant($"  piles: deployed=[{Pile(battle.Deck.DeployedPile)}] exhausted=[{Pile(battle.Deck.ExhaustedPile)}] fractured=[{Pile(battle.Deck.FracturedPile)}]"));
         text.AppendLine(Invariant($"traits: [{string.Join(" ", battle.SynergiesOf(Faction.Player).Active.Select(t => $"{t.Trait}:{t.UniqueUnitCount}/{t.ActiveTier}/{t.NextThreshold}"))}]"));

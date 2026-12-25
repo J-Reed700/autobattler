@@ -83,7 +83,7 @@ public sealed class RewardRelicPickerTests
         Assert.Contains("fight 6", error.Message, StringComparison.Ordinal);
     }
 
-    private static RelicDefinition Relic(string id, RelicRarity rarity) => new(new RelicDefId(id), id, "", FactionTags.Neutral, Rarity: rarity);
+    private static RelicDefinition Relic(string id, RelicRarity rarity) => new(new RelicDefId(id), id, "", FactionTag.Neutral, Rarity: rarity);
 
     private static ImmutableArray<RelicDefId> Ids(RelicRarity rarity) => [.. Relics.Where(r => r.Rarity == rarity).Select(r => r.Id)];
 }

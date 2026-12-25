@@ -9,14 +9,14 @@ namespace AstralBreach.Domain.Tests.Systems;
 
 public sealed class ForgeHammerTests
 {
-    private static readonly CardDefinition UnitCard = new(new CardDefId("c_unit"), "Unit", "Desc", FactionTags.Neutral, new CardCost(1),
+    private static readonly CardDefinition UnitCard = new(new CardDefId("c_unit"), "Unit", "Desc", FactionTag.Neutral, new CardCost(1),
         new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId), Rarity: CardRarity.Common);
-    private static readonly CardDefinition BannerCard = new(new CardDefId("c_banner"), "Banner", "Desc", FactionTags.Neutral, new CardCost(2),
+    private static readonly CardDefinition BannerCard = new(new CardDefId("c_banner"), "Banner", "Desc", FactionTag.Neutral, new CardCost(2),
         new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, DeployUnitDefId: AetherExtractorId), Rarity: CardRarity.Common);
-    private static readonly CardDefinition OrderCard = new(new CardDefId("c_order"), "Order", "Desc", FactionTags.Neutral, new CardCost(1),
+    private static readonly CardDefinition OrderCard = new(new CardDefId("c_order"), "Order", "Desc", FactionTag.Neutral, new CardCost(1),
         new CardPlay(CardType.Order, CardTargetRule.None), Rarity: CardRarity.Common);
 
-    private const string CommanderFaction = "aegis";
+    private const FactionTag CommanderFaction = FactionTag.Aegis;
 
     private static readonly FrozenDictionary<CardDefId, CardDefinition> CardMap =
         ShelfFillers.With([UnitCard, BannerCard, OrderCard], CommanderFaction).ToFrozenDictionary(c => c.Id);
@@ -61,7 +61,7 @@ public sealed class ForgeHammerTests
             "Forge Hammer",
             "Auto-upgrades newly drafted Unit and Banner cards.",
             Rarity: RelicRarity.Rare,
-            Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(UpgradeDraftedUnits: true)), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(UpgradeDraftedUnits: true)), FactionTag: FactionTag.Neutral);
 
         var commander = new CommanderDefinition(
             new CommanderDefId("cmd_test"),

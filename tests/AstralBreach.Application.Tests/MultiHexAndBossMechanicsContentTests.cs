@@ -19,7 +19,7 @@ public sealed class MultiHexAndBossMechanicsContentTests
     [Fact]
     public void BattleFactoryCreatesColossal9x7BoardAndSnapshotsExposeAllFourOccupiedHexes()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefinition template = catalog.GetUnit(new UnitDefId("obsidian_warden"));
         var colossalId = new UnitDefId("zz_colossal_boss");
         catalog.Put(template with { Id = colossalId, Profile = template.Profile with { Footprint = UnitFootprint.ColossalDiamond } });
@@ -128,7 +128,7 @@ public sealed class MultiHexAndBossMechanicsContentTests
     [Fact]
     public void ValidationRejectsOutOfBoundsAndOverlappingMultiHexSpawnsAndInvalidAfterActivations()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefinition template = catalog.GetUnit(new UnitDefId("obsidian_warden"));
         var colossalId = new UnitDefId("zz_colossal_val");
         var trooperId = new UnitDefId("breach_trooper");
@@ -152,7 +152,7 @@ public sealed class MultiHexAndBossMechanicsContentTests
             new TriggerAttachment(ArmamentSlot.Augment, default)));
 
         ContentValidationReport report = ContentValidator.CreateDefault().Validate(
-            new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources()));
+            new LoadedContent<EditableContentCatalog>(catalog, [], TestHelpers.RealSources()));
 
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.SpawnOffBoard && p.Location.Contains("zz_oob_colossal", StringComparison.Ordinal));
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.OverlappingSpawnFootprint && p.Location.Contains("zz_overlap_colossal", StringComparison.Ordinal));

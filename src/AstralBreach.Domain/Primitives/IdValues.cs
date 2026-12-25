@@ -16,4 +16,7 @@ internal static class IdValues
         value >= FirstAllocated
             ? value
             : throw new InvalidIdException($"A {idTypeName} is allocated from {FirstAllocated}, so {value} is not one.");
+
+    /// <summary>Builds the exception thrown when a <c>default</c> (uninitialized) ID struct is read.</summary>
+    public static InvalidOperationException Uninitialized(string idTypeName) => new($"{idTypeName} is uninitialized.");
 }

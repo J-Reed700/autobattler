@@ -35,7 +35,7 @@ public static class StateHasher
         Mix(ref hash, (ulong)battle.Outcome);
         Mix(ref hash, (ulong)Math.Round(battle.Energy * 1000.0));
         Mix(ref hash, (ulong)battle.BankedEnergyForNextPhase);
-        Mix(ref hash, (ulong)battle.Stars);
+        Mix(ref hash, (ulong)battle.Embers);
         Mix(ref hash, (ulong)battle.Polarity);
         Mix(ref hash, (ulong)battle.Conduit);
         Mix(ref hash, battle.Rng.State);

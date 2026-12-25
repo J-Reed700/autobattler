@@ -40,21 +40,17 @@ public sealed class CardPlayService : ICardPlayService
         }
 
         RequireNamedContent(battle, card.Definition);
-        if (!EnergyAffordability.CanPayFor(battle.Energy, card.EnergyCost))
+        BattleCommandError costRefusal = CardCostJudge.ResourceRefusalFor(card, battle);
+        if (costRefusal != BattleCommandError.None)
         {
-            return CardPlayOutcome.Fail(card.Definition.Cost.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy);
-        }
-
-        if (!StarAffordability.CanPayFor(battle.Stars, card))
-        {
-            return CardPlayOutcome.Fail(BattleCommandError.NotEnoughStars);
+            return CardPlayOutcome.Fail(costRefusal);
         }
 
         CardTargetVerdict verdict = CardTargetJudge.Judge(battle, card.Definition.Play.Targeting(), targetHex);
         CardPlayOutcome outcome = verdict.IsAllowed ? Resolve(battle, card, targetHex, verdict) : CardPlayOutcome.Fail(verdict.Refusal);
         if (outcome.Succeeded)
         {
-            battle.AddStars(card.Definition.Play.StarsGranted);
+            battle.AddEmbers(card.Definition.Play.EmbersGranted);
             battle.EvaluateOutcome();
         }
 
@@ -86,7 +82,7 @@ public sealed class CardPlayService : ICardPlayService
         }
     }
 
-    // PlayCard refuses a card unless the Energy and Stars cover its cost, and nothing between that check and this spend
+    // PlayCard refuses a card unless the Energy and Embers cover its cost, and nothing between that check and this spend
     // spends either, so a spend that fails here means the battle's state broke that promise.
     private static void SpendCardCosts(BattleAggregate battle, CardInstance card)
     {
@@ -96,10 +92,10 @@ public sealed class CardPlayService : ICardPlayService
             throw new InvalidOperationException($"A card's {energyCost} Energy could not be spent after its play was allowed.");
         }
 
-        int starCost = StarAffordability.CostToPlay(card);
-        if (!battle.TrySpendStars(starCost))
+        int emberCost = EmberAffordability.CostToPlay(card);
+        if (!battle.TrySpendEmbers(emberCost))
         {
-            throw new InvalidOperationException($"Energy was spent on a card whose {starCost} Stars the player no longer has.");
+            throw new InvalidOperationException($"Energy was spent on a card whose {emberCost} Embers the player no longer has.");
         }
     }
 

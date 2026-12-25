@@ -137,8 +137,7 @@ public sealed class BattleCompletionTests
     private RunAggregate StartOnABoss(int actNumber, ulong seed)
     {
         ActMap map = TestMaps.Linear(actNumber, (MapNodeType.Boss, new EncounterDefId($"enc_boss_{actNumber}"), null));
-        RunAggregate run = RunAggregate.StartNew(
-            _commander, BattleModeKind.RealtimeBlitz, seed, breachDepth: 0, map, VanguardWorld.Content(_commander, map), TestRuns.Stamp);
+        RunAggregate run = Start(_commander, BattleModeKind.RealtimeBlitz, map, seed, VanguardWorld.Content(_commander, map));
         Assert.Equal(RunOperationError.None, run.SelectNode(OnlyNode));
         return run;
     }

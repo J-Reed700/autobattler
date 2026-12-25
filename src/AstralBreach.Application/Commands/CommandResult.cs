@@ -21,7 +21,7 @@ public sealed class CommandResult
 
     public bool WasPromotion { get; }
 
-    public UnitId? AffectedUnitId { get; }
+    internal UnitId? AffectedUnitId { get; }
 
     public bool Succeeded => Error == BattleCommandError.None;
 

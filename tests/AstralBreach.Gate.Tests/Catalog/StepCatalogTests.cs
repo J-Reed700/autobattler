@@ -14,16 +14,24 @@ public sealed class StepCatalogTests
     [
         GateProjects.Client, GateProjects.BalanceRunner, GateProjects.Gate, GateProjects.TestSupport, GateProjects.DomainTests,
         GateProjects.ApplicationTests, GateProjects.ArchitectureTests, GateProjects.AudioTests, GateProjects.ArtTests, GateProjects.ClientTests,
-        GateProjects.TestSupportTests, GateProjects.BalanceRunnerTests, GateProjects.GateTests,
+        GateProjects.TestSupportTests, GateProjects.BalanceRunnerTests, GateProjects.GateTests, GateProjects.PixelForgeTests,
+        "external/PixelForge/src/PixelForge/PixelForge.csproj",
     ];
 
     /// <summary>Every project the catalog names, each standing alone, and whatever else a test adds.</summary>
     private static MemorySnapshot Repository(params (string Path, string Text)[] extra) =>
         MemorySnapshot.Of([.. Projects.Select(project => (project, Text(project))), .. extra]);
 
-    private static string Text(string project) => project == GateProjects.BalanceRunnerTests
-        ? """<Project><ItemGroup><ProjectReference Include="../../tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj" /></ItemGroup></Project>"""
-        : "<Project />";
+    private static string Text(string project) => project switch
+    {
+        GateProjects.BalanceRunnerTests =>
+            """<Project><ItemGroup><ProjectReference Include="../../tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj" /></ItemGroup></Project>""",
+        GateProjects.TestSupport =>
+            """<Project><PropertyGroup><IsTestProject>false</IsTestProject></PropertyGroup></Project>""",
+        GateProjects.PixelForgeTests =>
+            """<Project><ItemGroup><ProjectReference Include="../../src/PixelForge/PixelForge.csproj" /></ItemGroup></Project>""",
+        _ => "<Project />",
+    };
 
     private static Step Single(ImmutableArray<Step> steps, string id) => steps.Single(step => step.Id.Value == id);
 
@@ -68,8 +76,25 @@ public sealed class StepCatalogTests
         Assert.Throws<GateException>(() => StepCatalog.Build(Repository(("tests/AstralBreach.Fresh.Tests/AstralBreach.Fresh.Tests.csproj", "<Project />")), [Board]));
 
     [Fact]
-    public void AProjectInsideATestProjectsFolderIsNoTestProjectOfItsOwn() =>
-        Assert.NotEmpty(StepCatalog.Build(Repository(("tests/AstralBreach.Domain.Tests/Fixtures/Sample.Tests.csproj", "<Project />")), [Board]));
+    public void ANestedTestProjectNoStepRunsThrows() =>
+        Assert.Throws<GateException>(() => StepCatalog.Build(Repository(("tests/AstralBreach.Domain.Tests/Fixtures/Sample.Tests.csproj", "<Project />")), [Board]));
+
+    [Fact]
+    public void AProjectUnderTestsWithIsTestProjectFalseIsAllowed() =>
+        Assert.NotEmpty(StepCatalog.Build(
+            Repository(("tests/AstralBreach.FreshSupport/AstralBreach.FreshSupport.csproj", "<Project><PropertyGroup><IsTestProject>false</IsTestProject></PropertyGroup></Project>")),
+            [Board]));
+
+    [Fact]
+    public void PixelForgeTestsIsGatedAndClaimsPixelForgeSource()
+    {
+        Step pixelForge = Single(StepCatalog.Build(Repository(), [Board]), "test-pixelforge");
+
+        Assert.True(pixelForge.Inputs.Any(input => input.Spec.Claims("external/PixelForge/src/PixelForge/Canvas.cs")));
+        Assert.True(pixelForge.Inputs.Any(input => input.Spec.Claims("external/PixelForge/tests/PixelForge.Tests/SdfTests.cs")));
+        Assert.Contains(new DirectoryInput("external/PixelForge/src"), DeclaredInputs.ArchitectureScan.Select(scan => scan.Spec));
+        Assert.Contains(new DirectoryInput("external/PixelForge/tests"), DeclaredInputs.ArchitectureScan.Select(scan => scan.Spec));
+    }
 
     [Fact]
     public void AnUngatedTestProjectIsAllowed() =>

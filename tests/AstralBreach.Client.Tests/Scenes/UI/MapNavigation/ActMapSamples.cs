@@ -64,8 +64,7 @@ internal sealed class ActMapSamples
         EventId: null,
         new SectorThreatSnapshot(
             SectorModifierRules.For(SectorModifier.None),
-            EnemyHpMultiplier: 1.0,
-            EnemyDamageMultiplier: 1.0,
+            new EnemyScalingSnapshot(HpBonusPercent: 0, DamageBonusPercent: 0),
             TotalWaves: 0,
             Featured: null));
 

@@ -41,7 +41,7 @@ internal sealed class CommanderRoster
         ArgumentNullException.ThrowIfNull(catalog);
         ImmutableArray<CommanderDefinition> commanders = [.. CuratedIds.Select(catalog.GetCommander)];
 
-        foreach (IGrouping<string, CommanderDefinition> faction in commanders.GroupBy(c => c.FactionTag, StringComparer.OrdinalIgnoreCase))
+        foreach (IGrouping<FactionTag, CommanderDefinition> faction in commanders.GroupBy(c => c.FactionTag))
         {
             if (faction.Count() > 1)
             {
@@ -54,17 +54,17 @@ internal sealed class CommanderRoster
     }
 
     /// <summary>Whether <paramref name="factionTag"/> names no faction: its cards are shared by every commander.</summary>
-    public static bool IsNeutral(string factionTag) => FactionTags.IsNeutral(factionTag);
+    public static bool IsNeutral(FactionTag factionTag) => FactionTags.IsNeutral(factionTag);
 
     /// <summary>The commanders that play a card of <paramref name="factionTag"/>: all of them for a neutral card, else the faction's own.</summary>
-    public ImmutableArray<CommanderDefinition> ForCardFaction(string factionTag) =>
+    public ImmutableArray<CommanderDefinition> ForCardFaction(FactionTag factionTag) =>
         IsNeutral(factionTag) ? Commanders : [CommanderOf(factionTag)];
 
     /// <summary>The commander whose deck the card audit puts a card of <paramref name="factionTag"/> into.</summary>
-    public CommanderDefinition AuditCommanderFor(string factionTag) =>
+    public CommanderDefinition AuditCommanderFor(FactionTag factionTag) =>
         IsNeutral(factionTag) ? Commanders.Single(c => c.Id == NeutralAuditCommanderId) : CommanderOf(factionTag);
 
-    private CommanderDefinition CommanderOf(string factionTag) =>
-        Commanders.FirstOrDefault(c => string.Equals(c.FactionTag, factionTag, StringComparison.OrdinalIgnoreCase))
+    private CommanderDefinition CommanderOf(FactionTag factionTag) =>
+        Commanders.FirstOrDefault(c => c.FactionTag == factionTag)
         ?? throw new KeyNotFoundException($"No commander on the balance roster fights for faction '{factionTag}'.");
 }

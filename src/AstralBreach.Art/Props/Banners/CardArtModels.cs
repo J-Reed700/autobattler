@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Numerics;
 using PixelForge.Rigging;
 using PixelForge.Sdf;
@@ -7,36 +8,39 @@ namespace AstralBreach.Art.Props.Banners;
 /// <summary>The diorama for each card family: one symmetrical hero prop on a ceremonial relic dais.</summary>
 public static class CardArtModels
 {
+    private static readonly FrozenDictionary<CardArtKind, Action<ModelBuilder>> SubjectBuilders =
+        new Dictionary<CardArtKind, Action<ModelBuilder>>
+        {
+            [CardArtKind.OrderStrike] = Strike,
+            [CardArtKind.OrderTactical] = HoloTable,
+            [CardArtKind.OrderShield] = CardOrderModels.ShieldDome,
+            [CardArtKind.OrderBlight] = CardOrderModels.BlightPod,
+            [CardArtKind.OrderChrono] = CardOrderModels.ChronoHourglass,
+            [CardArtKind.OrderShift] = CardOrderModels.VectorThrusters,
+            [CardArtKind.OrderSalvo] = CardOrderModels.OrbitalSalvo,
+            [CardArtKind.AugmentWeapon] = WeaponRack,
+            [CardArtKind.AugmentArmor] = ArmorStand,
+            [CardArtKind.AugmentAura] = CrescentAura,
+            [CardArtKind.AugmentFlux] = CardRelicModels.FluxCoil,
+            [CardArtKind.RelicChrono] = CardRelicModels.ChronoAstrolabe,
+            [CardArtKind.RelicReactor] = CardRelicModels.ReactorCore,
+            [CardArtKind.RelicSigil] = CardRelicModels.ApexSigil,
+            [CardArtKind.RelicCache] = CardRelicModels.VoidReliquary,
+        }.ToFrozenDictionary();
+
     public static CardScene Build(CardArtKind kind)
     {
+        if (!SubjectBuilders.TryGetValue(kind, out Action<ModelBuilder>? buildSubject))
+        {
+            throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported card art kind.");
+        }
+
         var subject = new ModelBuilder();
-        AddSubject(subject, kind);
+        buildSubject(subject);
         var full = new ModelBuilder();
-        AddSubject(full, kind);
+        buildSubject(full);
         AddStage(full);
         return new CardScene(subject.Build(), full.Build());
-    }
-
-    private static void AddSubject(ModelBuilder model, CardArtKind kind)
-    {
-        switch (kind)
-        {
-            case CardArtKind.OrderStrike: Strike(model); break;
-            case CardArtKind.OrderTactical: HoloTable(model); break;
-            case CardArtKind.OrderShield: CardOrderModels.ShieldDome(model); break;
-            case CardArtKind.OrderBlight: CardOrderModels.BlightPod(model); break;
-            case CardArtKind.OrderChrono: CardOrderModels.ChronoHourglass(model); break;
-            case CardArtKind.OrderShift: CardOrderModels.VectorThrusters(model); break;
-            case CardArtKind.OrderSalvo: CardOrderModels.OrbitalSalvo(model); break;
-            case CardArtKind.AugmentWeapon: WeaponRack(model); break;
-            case CardArtKind.AugmentArmor: ArmorStand(model); break;
-            case CardArtKind.AugmentAura: CrescentAura(model); break;
-            case CardArtKind.AugmentFlux: CardRelicModels.FluxCoil(model); break;
-            case CardArtKind.RelicChrono: CardRelicModels.ChronoAstrolabe(model); break;
-            case CardArtKind.RelicReactor: CardRelicModels.ReactorCore(model); break;
-            case CardArtKind.RelicSigil: CardRelicModels.ApexSigil(model); break;
-            default: CardRelicModels.VoidReliquary(model); break;
-        }
     }
 
     /// <summary>A stepped octagonal stone-and-trim ceremonial dais with glowing relay pylons.</summary>

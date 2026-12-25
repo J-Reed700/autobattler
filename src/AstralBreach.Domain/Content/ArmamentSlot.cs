@@ -5,6 +5,6 @@ public enum ArmamentSlot
 {
     Augment = 0,
     Weapon = 1,
-    Armor = 2,
-    Aura = 3
+    Plating = 2,
+    Module = 3
 }

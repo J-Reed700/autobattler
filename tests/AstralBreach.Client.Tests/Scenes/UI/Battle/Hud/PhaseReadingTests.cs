@@ -33,4 +33,19 @@ public sealed class PhaseReadingTests
             new PhaseReading("CLASH 2 · 2.3s", BattleTone.AccentBrass),
             PhaseReading.For(_flow with { Phase = BattlePhase.ClashPulse, Pulse = _flow.Pulse with { TicksRemaining = 45 } }));
     }
+
+    [Fact]
+    public void AnEndedBattleReadsEnded()
+    {
+        Assert.Equal(
+            new PhaseReading("ENDED · P2", BattleTone.TextDim),
+            PhaseReading.For(_flow with { Phase = BattlePhase.Ended }));
+    }
+
+    [Fact]
+    public void AnUnknownPhaseOrModeIsRefused()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => PhaseReading.For(_flow with { Phase = (BattlePhase)99 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => PhaseReading.For(_flow with { Mode = (BattleModeKind)99 }));
+    }
 }

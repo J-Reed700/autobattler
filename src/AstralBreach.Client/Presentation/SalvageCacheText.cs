@@ -1,3 +1,4 @@
+using System.Globalization;
 using AstralBreach.Application.Snapshots;
 
 namespace AstralBreach.Client.Presentation;
@@ -25,6 +26,6 @@ public static class SalvageCacheText
     /// <summary>What claiming the cache does, with the cost changes the upgrade could make.</summary>
     public static string Description(int salvage, IEnumerable<RunCardSnapshot> deck) =>
         CardUpgradeText.CostChanges(deck) is { } changes
-            ? $"Inject +{salvage} Salvage into your operational reserves and calibrate 1 random unupgraded schematic in your deck ({changes})."
-            : $"Inject +{salvage} Salvage into your operational reserves. Every schematic in your deck is already upgraded.";
+            ? string.Create(CultureInfo.InvariantCulture, $"Inject +{salvage} Salvage into your operational reserves and calibrate 1 random unupgraded schematic in your deck ({changes}).")
+            : string.Create(CultureInfo.InvariantCulture, $"Inject +{salvage} Salvage into your operational reserves. Every schematic in your deck is already upgraded.");
 }

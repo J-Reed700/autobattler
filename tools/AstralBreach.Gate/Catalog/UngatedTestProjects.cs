@@ -4,7 +4,8 @@ namespace AstralBreach.Gate.Catalog;
 
 /// <summary>
 /// Test projects under tests/ that docs/ARCHITECTURE.md §4 does not run, each with why. Every other
-/// <c>tests/*/*.Tests.csproj</c> must be a step, so a new test project is never left out of the gate unnoticed.
+/// <c>*.csproj</c> under tests/ (except libraries setting <c>&lt;IsTestProject&gt;false&lt;/IsTestProject&gt;</c>)
+/// must be a step, so a new test project is never left out of the gate unnoticed.
 /// </summary>
 internal static class UngatedTestProjects
 {

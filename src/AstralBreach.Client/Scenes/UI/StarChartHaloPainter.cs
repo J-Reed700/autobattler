@@ -73,7 +73,7 @@ internal static class StarChartHaloPainter
 
         if (isFocused)
         {
-            Color focus = node.IsCurrent ? StarChartTheme.HaloCurrentFocus : StarChartTheme.HaloHoveredFocus;
+            Color focus = node.IsCurrent ? StarChartPalette.HaloCurrentFocus : StarChartPalette.HaloHoveredFocus;
             canvas.DrawArc(new CanvasArc(pos, baseRadius + 5f, 0f, Mathf.Tau, 40), focus, 2.0f, true);
             StarChartBeaconPainter.DrawCardinalTicks(canvas, pos, baseRadius + 2f, baseRadius + 9f, focus);
         }
@@ -89,7 +89,7 @@ internal static class StarChartHaloPainter
         float p = 0.5f + 0.5f * Mathf.Sin(pulseTime * 3.2f);
         canvas.DrawArc(
             new CanvasArc(pos, baseRadius + 6f + p * 3f, 0f, Mathf.Tau, 32),
-            StarChartTheme.WithAlpha(StarChartTheme.HaloApexCrimson, 0.55f + 0.28f * p),
+            StarChartTheme.WithAlpha(StarChartPalette.HaloApexCrimson, 0.55f + 0.28f * p),
             2.1f,
             true);
     }
@@ -97,10 +97,10 @@ internal static class StarChartHaloPainter
     private static void DrawReachableHalo(ICanvas canvas, Vector2 pos, float baseRadius, float pulseTime)
     {
         float pulse = 0.5f + 0.5f * Mathf.Sin(pulseTime * 2.8f);
-        StarChartBeaconPainter.DrawArcRing(canvas, pos, baseRadius + 6.5f, pulseTime * 0.45f, 10, StarChartTheme.HaloReachableRing);
+        StarChartBeaconPainter.DrawArcRing(canvas, pos, baseRadius + 6.5f, pulseTime * 0.45f, 10, StarChartPalette.HaloReachableRing);
         canvas.DrawArc(
             new CanvasArc(pos, baseRadius + 8f + pulse * 4f, 0f, Mathf.Tau, 40),
-            StarChartTheme.WithAlpha(StarChartTheme.HaloReachablePulse, 0.34f + 0.36f * (1f - pulse)),
+            StarChartTheme.WithAlpha(StarChartPalette.HaloReachablePulse, 0.34f + 0.36f * (1f - pulse)),
             1.8f,
             true);
     }
@@ -110,12 +110,12 @@ internal static class StarChartHaloPainter
         float glow = 0.55f + 0.45f * Mathf.Sin(pulseTime * 4.0f);
         canvas.DrawArc(
             new CanvasArc(pos, baseRadius + 9.5f, 0f, Mathf.Tau, 40),
-            StarChartTheme.WithAlpha(StarChartTheme.HaloFilterInner, 0.72f * glow),
+            StarChartTheme.WithAlpha(StarChartPalette.HaloFilterInner, 0.72f * glow),
             2.4f,
             true);
         canvas.DrawArc(
             new CanvasArc(pos, baseRadius + 13f, 0f, Mathf.Tau, 40),
-            StarChartTheme.WithAlpha(StarChartTheme.HaloFilterOuter, 0.54f * glow),
+            StarChartTheme.WithAlpha(StarChartPalette.HaloFilterOuter, 0.54f * glow),
             1.6f,
             true);
     }

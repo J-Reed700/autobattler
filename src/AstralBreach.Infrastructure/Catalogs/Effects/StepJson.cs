@@ -22,7 +22,7 @@ internal sealed class StepJson
         ["bankEnergy"] = fields => new BankEnergyStep(fields.Int("energy", 1)),
         ["drawCards"] = fields => new DrawCardsStep(fields.Int("cards", 1)),
         ["grantEnergy"] = fields => new GrantEnergyStep(fields.Int("energy", 1)),
-        ["gainStars"] = fields => new GainStarsStep(fields.Int("stars", 1)),
+        ["gainEmbers"] = fields => new GainEmbersStep(fields.Int("embers", 1)),
         ["gainConduit"] = fields => new GainConduitStep(fields.Int("conduit", 1)),
         ["shiftPolarity"] = fields => new ShiftPolarityStep(fields.Int("bonusConduit", 0)),
         ["payCommanderHealth"] = fields => new PayCommanderHealthStep(fields.Int("health", 1))

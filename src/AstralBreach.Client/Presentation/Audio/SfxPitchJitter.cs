@@ -27,6 +27,9 @@ public sealed class SfxPitchJitter
     /// The pitch scale for one play: exactly 1 when <paramref name="jitter"/> is 0, otherwise a uniform draw in
     /// [1 - jitter, 1 + jitter]. Only a jittered play advances the generator.
     /// </summary>
-    public float NextScale(float jitter) =>
-        jitter > 0.0f ? (float)(1.0 + (_noise.Next() * jitter)) : 1.0f;
+    public float NextScale(float jitter)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(jitter);
+        return jitter > 0.0f ? (float)(1.0 + (_noise.Next() * jitter)) : 1.0f;
+    }
 }

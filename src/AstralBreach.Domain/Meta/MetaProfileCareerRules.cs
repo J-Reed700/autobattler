@@ -168,7 +168,7 @@ internal static class MetaProfileCareerRules
         CheckOptionalPositiveMilestone(records.MostElites, "most elites");
         CheckOptionalPositiveMilestone(records.BiggestRelicHoard, "biggest relic hoard");
         CheckOptionalPositiveMilestone(records.HighestSalvage, "highest salvage");
-        foreach (CareerMilestone? milestone in AllMilestones(records))
+        foreach (CareerMilestone? milestone in records.AllMilestones)
         {
             if (milestone is not null)
             {
@@ -256,17 +256,6 @@ internal static class MetaProfileCareerRules
             }
         }
     }
-
-    private static IEnumerable<CareerMilestone?> AllMilestones(CareerRecords records) =>
-    [
-        records.HighestScore,
-        records.DeepestVictory,
-        records.MostElites,
-        records.CleanestVictory,
-        records.LeanestVictory,
-        records.BiggestRelicHoard,
-        records.HighestSalvage
-    ];
 
     private static void CheckCommanderConsistency(
         ImmutableArray<RunHistoryEntry> recordedRuns,

@@ -29,7 +29,7 @@ public static partial class Designs
             .Style(MaterialSlot.Bone, TwoTone.Of("#e2d4ba", 0.10f, 0.04f))
             .Style(MaterialSlot.Abyss, TwoTone.Of("#0a060e", 0.04f, 0.02f))
             .Style(MaterialSlot.Lava, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff6a3a"), plasmaRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff6a3a"), plasmaRamp), 0f, true))
             .Glow(Rgb.FromHex("#ff6a3a"))
             .Backdropped(Rgb.FromHex("#220d16"))
             .Scaled(1.50f * tier.Size());

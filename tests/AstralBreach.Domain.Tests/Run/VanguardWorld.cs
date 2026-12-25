@@ -37,7 +37,7 @@ internal static class VanguardWorld
             0,
             CommanderUnitId,
             "Kael",
-            "vanguard",
+            FactionTag.Aegis,
             new CommanderBlurb("Breach Captain", "Test commander."),
             new StartingKit(StartingRelicId, starterDeck));
 
@@ -52,23 +52,23 @@ internal static class VanguardWorld
 
     public static IReadOnlyList<CardDefinition> CardPool() =>
     [
-        new CardDefinition(UnitCardId, "Trooper", "Deploy trooper", FactionTag: "vanguard", new CardCost(1),
+        new CardDefinition(UnitCardId, "Trooper", "Deploy trooper", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_trooper")), Rarity: CardRarity.Starter),
-        new CardDefinition(BannerCardId, "Aegis Banner", "Deploy banner", FactionTag: "vanguard", new CardCost(1),
+        new CardDefinition(BannerCardId, "Aegis Banner", "Deploy banner", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, new UnitDefId("u_banner")), Rarity: CardRarity.Common),
-        new CardDefinition(OrderCardId, "Tactical Strike", "Order", FactionTag: "vanguard", new CardCost(1),
+        new CardDefinition(OrderCardId, "Tactical Strike", "Order", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Starter),
-        new CardDefinition(AugmentCardId, "Reactive Shell", "Augment", FactionTags.Neutral, new CardCost(1),
+        new CardDefinition(AugmentCardId, "Reactive Shell", "Augment", FactionTag.Neutral, new CardCost(1),
             new CardPlay(CardType.Augment, CardTargetRule.AnyAlly, AugmentDefId: new AugmentDefId("aug_shell")), Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_common_1"), "Skirmisher", "Deploy skirmisher", FactionTag: "vanguard", new CardCost(1),
+        new CardDefinition(new CardDefId("card_common_1"), "Skirmisher", "Deploy skirmisher", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_skirmisher")), Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_common_2"), "Pulse Surge", "Order", FactionTags.Neutral, new CardCost(1),
+        new CardDefinition(new CardDefId("card_common_2"), "Pulse Surge", "Order", FactionTag.Neutral, new CardCost(1),
             new CardPlay(CardType.Order, CardTargetRule.AnyAlly), Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_rare_1"), "Solar Lance", "Rare Order", FactionTag: "vanguard", new CardCost(2),
+        new CardDefinition(new CardDefId("card_rare_1"), "Solar Lance", "Rare Order", FactionTag: FactionTag.Aegis, new CardCost(2),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Rare),
-        new CardDefinition(new CardDefId("card_common_3"), "Bulwark Guard", "Unit", FactionTags.Neutral, new CardCost(2),
+        new CardDefinition(new CardDefId("card_common_3"), "Bulwark Guard", "Unit", FactionTag.Neutral, new CardCost(2),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_guard")), Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_common_4"), "Beacon Ward", "Banner", FactionTag: "vanguard", new CardCost(1),
+        new CardDefinition(new CardDefId("card_common_4"), "Beacon Ward", "Banner", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, new UnitDefId("u_ward")), Rarity: CardRarity.Common)
     ];
 
@@ -81,10 +81,10 @@ internal static class VanguardWorld
         TriggerDefinition dummyTrigger = RelicTrigger();
         return
         [
-            new RelicDefinition(StartingRelicId, "Starter Core", "Starter", "vanguard", dummyTrigger, RelicRarity.Starter),
-            new RelicDefinition(new RelicDefId("relic_pool_1"), "Alloy Plating", "Common", "vanguard", dummyTrigger, RelicRarity.Common),
-            new RelicDefinition(new RelicDefId("relic_pool_2"), "Flux Capacitor", "Rare", FactionTags.Neutral, dummyTrigger, RelicRarity.Rare),
-            new RelicDefinition(new RelicDefId("relic_pool_3"), "Void Lens", "Common", FactionTags.Neutral, dummyTrigger, RelicRarity.Common)
+            new RelicDefinition(StartingRelicId, "Starter Core", "Starter", FactionTag.Aegis, dummyTrigger, RelicRarity.Starter),
+            new RelicDefinition(new RelicDefId("relic_pool_1"), "Alloy Plating", "Common", FactionTag.Aegis, dummyTrigger, RelicRarity.Common),
+            new RelicDefinition(new RelicDefId("relic_pool_2"), "Flux Capacitor", "Rare", FactionTag.Neutral, dummyTrigger, RelicRarity.Rare),
+            new RelicDefinition(new RelicDefId("relic_pool_3"), "Void Lens", "Common", FactionTag.Neutral, dummyTrigger, RelicRarity.Common)
         ];
     }
 
@@ -95,9 +95,9 @@ internal static class VanguardWorld
         return
         [
             .. RelicPool(),
-            new RelicDefinition(BossRelic1Id, "Boss Crown", "Boss", FactionTags.Neutral, dummyTrigger, RelicRarity.Boss),
-            new RelicDefinition(BossRelic2Id, "Boss Reactor", "Boss", FactionTags.Neutral, dummyTrigger, RelicRarity.Boss),
-            new RelicDefinition(new RelicDefId("relic_rare_extra"), "Rare Prism", "Rare", FactionTags.Neutral, dummyTrigger, RelicRarity.Rare)
+            new RelicDefinition(BossRelic1Id, "Boss Crown", "Boss", FactionTag.Neutral, dummyTrigger, RelicRarity.Boss),
+            new RelicDefinition(BossRelic2Id, "Boss Reactor", "Boss", FactionTag.Neutral, dummyTrigger, RelicRarity.Boss),
+            new RelicDefinition(new RelicDefId("relic_rare_extra"), "Rare Prism", "Rare", FactionTag.Neutral, dummyTrigger, RelicRarity.Rare)
         ];
     }
 

@@ -23,13 +23,14 @@ public sealed class ItemStatSummaryTextTests
                 Haste = 1.0,
                 CritChance = 0.1,
                 Leech = 0.05,
-                ManaRegen = 2.0
+                ManaRegen = 2.0,
+                Range = 1
             },
             Opening: new LoadoutOpening(StartingShield: 4, StartingManaPercent: 0.2),
             Passives: new ItemPassives(ThornsDamage: 5, ExecuteThresholdPercent: 0.15));
 
         Assert.Equal(
-            "+10 HP · +2 ATK · +3 FLX · +1 ARM · +4 SHD · +1 HST · +10% CRIT · +5% LEECH · +2 MANA/s · +20% START MANA · +5 THORNS · 15% EXEC",
+            "+10 HP · +2 ATK · +3 FLX · +1 ARM · +4 SHD · +1 HST · +10% CRIT · +5% LEECH · +2 MANA/s · +1 RNG · +20% START MANA · +5 THORNS · 15% EXEC",
             ItemStatSummaryText.For(item));
     }
 

@@ -1,10 +1,8 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Client.Scenes.Board.Lighting;
-using AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -26,11 +24,6 @@ public sealed partial class HexBoard3DView : Control
     private readonly ArtLibrary _art;
     private readonly BoardState _state;
     private readonly Func<CanvasItem, IBoardCanvas> _overlayCanvasFor;
-
-    private ActTheme _actTheme = ActTheme.AstralPerimeter;
-    private IReadOnlyList<HeroCosmeticDefinition> _commanderCosmetics = [];
-    private CommanderVfxAccent? _commanderVfxAccent;
-    private ActiveCosmeticSetSnapshot? _commanderSet;
     private LiveBoard? _live;
 
     /// <summary>The active board layout's 3D coordinate space.</summary>
@@ -44,8 +37,14 @@ public sealed partial class HexBoard3DView : Control
 
     /// <summary>A board whose tactical overlay draws straight onto its own Control.</summary>
     public HexBoard3DView(ArtLibrary art)
-        : this(art, item => new ControlBoardCanvas(item))
+        : this(art, CreateCachedCanvasFactory())
     {
+    }
+
+    private static Func<CanvasItem, IBoardCanvas> CreateCachedCanvasFactory()
+    {
+        ControlBoardCanvas? cached = null;
+        return item => cached ??= new ControlBoardCanvas(item);
     }
 
     /// <summary>
@@ -58,7 +57,7 @@ public sealed partial class HexBoard3DView : Control
         ArgumentNullException.ThrowIfNull(overlayCanvasFor);
         _art = art;
         _overlayCanvasFor = overlayCanvasFor;
-        _state = new BoardState(_actTheme);
+        _state = new BoardState(ActTheme.AstralPerimeter);
     }
 
     private LiveBoard Live => _live ?? throw new InvalidOperationException("The board's scene has not been built yet.");
@@ -79,7 +78,7 @@ public sealed partial class HexBoard3DView : Control
     {
         Attach(session, snapshot);
         SetPolarityTheme(snapshot.Flow.Polarity, PolarityPresence.IsActive(snapshot));
-        Live.ShowUnits(snapshot, instant: false, _commanderCosmetics, _commanderSet);
+        Live.ShowUnits(snapshot, instant: false, _state.CommanderCosmetics, _state.CommanderSet);
         Live.RefreshAll();
     }
 
@@ -92,7 +91,7 @@ public sealed partial class HexBoard3DView : Control
         Attach(session, snapshot);
         Live.Reset();
         SnapPolarityTheme(snapshot.Flow.Polarity, PolarityPresence.IsActive(snapshot));
-        Live.ShowUnits(snapshot, instant: true, _commanderCosmetics, _commanderSet);
+        Live.ShowUnits(snapshot, instant: true, _state.CommanderCosmetics, _state.CommanderSet);
         Live.RefreshAll();
     }
 
@@ -120,15 +119,16 @@ public sealed partial class HexBoard3DView : Control
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="actNumber"/> is not an act of a run.</exception>
     public void SetActTheme(int actNumber)
     {
-        _actTheme = ActTheme.For(actNumber);
-        _live?.ApplyActTheme(_actTheme);
+        ActTheme theme = ActTheme.For(actNumber);
+        _state.SetActTheme(theme);
+        _live?.ApplyActTheme(theme);
     }
 
     public void SetInteractionState(
         CardSnapshot? selectedCard,
         bool commanderStepMode,
         Vector2? cardOriginGlobal,
-        UnitId? pickedUpUnitId = null)
+        UnitId? pickedUpUnitId)
     {
         _state.Interaction.Select(selectedCard, commanderStepMode, cardOriginGlobal, pickedUpUnitId);
         _live?.RefreshAll();
@@ -137,23 +137,21 @@ public sealed partial class HexBoard3DView : Control
     /// <summary>Updates the 3D Hero Cosmetic trophies rendered on the player's Commander standee.</summary>
     public void SetPlayerCommanderCosmetics(IReadOnlyList<HeroCosmeticDefinition> cosmetics)
     {
-        ArgumentNullException.ThrowIfNull(cosmetics);
-        _commanderCosmetics = cosmetics;
-        _commanderVfxAccent = CommanderCosmeticAccents.VfxAccentOf(_commanderCosmetics);
-        _live?.ApplyCommanderCosmetics(_commanderCosmetics);
+        _state.SetCommanderCosmetics(cosmetics);
+        _live?.ApplyCommanderCosmetics(_state.CommanderCosmetics);
     }
 
     /// <summary>Updates active cosmetic set-resonance visuals on the player's Commander standee.</summary>
     public void SetPlayerCommanderSetResonance(ActiveCosmeticSetSnapshot? activeSet)
     {
-        _commanderSet = activeSet;
-        _live?.ApplyCommanderSetResonance(_commanderSet);
+        _state.SetCommanderSet(activeSet);
+        _live?.ApplyCommanderSetResonance(_state.CommanderSet);
     }
 
     public void ProcessVisualEvents(IReadOnlyList<IDomainEvent> events)
     {
         EnsureSceneBuilt();
-        Live.Play(events, _commanderVfxAccent);
+        Live.Play(events, _state.CommanderVfxAccent);
     }
 
     /// <summary>Clears any bound battle, standees, effects, and selection from the board.</summary>
@@ -183,10 +181,10 @@ public sealed partial class HexBoard3DView : Control
             return;
         }
 
-        var live = new LiveBoard(_art, this, _state, _actTheme, _overlayCanvasFor, Signals());
+        var live = new LiveBoard(_art, this, _state, _state.ActTheme, _overlayCanvasFor, Signals());
         _live = live;
         live.RefreshTiles();
-        live.ApplyActTheme(_actTheme);
+        live.ApplyActTheme(_state.ActTheme);
     }
 
     private void Attach(BattleSession session, BattleSnapshot snapshot)

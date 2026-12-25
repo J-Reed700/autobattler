@@ -11,7 +11,7 @@ namespace AstralBreach.Architecture.Tests.Rules;
 /// </summary>
 internal static class ScannedFiles
 {
-    public static readonly ImmutableArray<string> Roots = ["src", "tools", "tests"];
+    public static readonly ImmutableArray<string> Roots = ["src", "tools", "tests", "external/PixelForge/src", "external/PixelForge/tests"];
 
     public static readonly FrozenSet<string> SkippedDirectories =
         new[] { "bin", "obj", ".godot", "node_modules", "dist" }.ToFrozenSet(StringComparer.Ordinal);

@@ -119,7 +119,8 @@ public static class StampPass
             StampCell.Accent => new ToneTexel(ToneKind.Surface, accentMat, Math.Max(1, accentSteps - 2)),
             StampCell.Shadow => new ToneTexel(ToneKind.Surface, surfaceMaterial, 1),
             StampCell.Midtone => new ToneTexel(ToneKind.Surface, accentMat, Math.Max(1, accentSteps / 2)),
-            _ => ToneTexel.Empty,
+            StampCell.Transparent => ToneTexel.Empty,
+            _ => throw new ArgumentOutOfRangeException(nameof(cell), cell, "Unsupported stamp cell."),
         };
     }
 

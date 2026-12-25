@@ -278,12 +278,13 @@ public sealed class StudioRenderService
     private static bool IsSdfKind(string? assetKind) =>
         (assetKind ?? "unitforge").Trim().ToLowerInvariant() is "emblem" or "card" or "backdrop";
 
-    private static string NormalizeUnitTier(string? tier) => (tier ?? "standard").Trim().ToLowerInvariant() switch
+    private static string NormalizeUnitTier(string? tier) => SafePathGuard.NormalizeTierKey(tier) switch
     {
+        "standard" => "standard",
         "elite" => "elite",
         "champion" => "champion",
-        "board" or "board_96" => "board",
-        _ => "standard",
+        "board_96" => "board",
+        string other => throw new ArgumentException($"Unsupported unit tier '{other}'.", nameof(tier)),
     };
 
     private static PfoTierData? ResolveTierData(OverrideDocument? doc, string tier)

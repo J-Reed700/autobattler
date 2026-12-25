@@ -34,7 +34,7 @@ internal sealed class HoveredCueLayer : IOverlayLayer
         }
 
         var rect = new Rect2(pt + new Vector2(-46.0f, -12.0f), new Vector2(92.0f, 20.0f));
-        frame.Canvas.DrawRect(rect, new Color(AstralPalette.SurfaceBase.R, AstralPalette.SurfaceBase.G, AstralPalette.SurfaceBase.B, 0.94f));
+        frame.Canvas.DrawRect(rect, AstralPalette.WithAlpha(AstralPalette.SurfaceBase, 0.94f));
         frame.Canvas.DrawRect(rect, cue.Color, false, 1.0f);
         frame.Canvas.DrawString(frame.Font, pt + new Vector2(-46.0f, 2.0f), cue.Text, HorizontalAlignment.Center, 92.0f, 10, cue.Color);
     }

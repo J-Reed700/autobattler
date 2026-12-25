@@ -11,11 +11,16 @@ public static class HelmSculptor
     /// A close helm: a domed bowl, a flat-faced visor with a keel down the middle and a lit eye slit across it, and a
     /// tail flaring down over the nape. Flat faces take hard cel bands, so it reads as forged plate, not a ball.
     /// </summary>
-    public static void Sallet(ModelBuilder model, HumanSkeleton skeleton, bool sculptVisor = true)
+    public static void Sallet(ModelBuilder model, HumanSkeleton skeleton, EyeDetail eyes)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
         float h = skeleton.Build.HeadUnit;
-        MaterialSlot slitSlot = sculptVisor ? MaterialSlot.Energy : MaterialSlot.Abyss;
+        MaterialSlot slitSlot = eyes switch
+        {
+            EyeDetail.Sculpted3D => MaterialSlot.Energy,
+            EyeDetail.RecessedForStamp => MaterialSlot.Abyss,
+            _ => throw new ArgumentOutOfRangeException(nameof(eyes), eyes, "Unsupported eye detail."),
+        };
         skeleton.HeadFrame(model)
             .Ellipsoid(new Vector3(0f, 0.025f, -0.01f) * h, new Vector3(0.112f, 0.12f, 0.125f) * h, MaterialSlot.Armor)
             .Ellipsoid(new Vector3(0f, -0.07f, -0.08f) * h, new Vector3(0.108f, 0.035f, 0.08f) * h, MaterialSlot.Armor, Rotations.AboutX(-25f), 0.02f * h)

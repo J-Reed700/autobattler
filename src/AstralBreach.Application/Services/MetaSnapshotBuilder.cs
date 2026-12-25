@@ -40,9 +40,7 @@ internal static class MetaSnapshotBuilder
 
     private static IReadOnlyList<CommanderStandingSnapshot> BuildStandings(MetaProfile profile, IContentCatalog catalog) =>
     [
-        .. catalog.Commanders.Values
-            .OrderBy(static commander => commander.RosterOrder)
-            .ThenBy(static commander => commander.Id.Value, StringComparer.Ordinal)
+        .. ContentOrder.CommandersByRoster(catalog.Commanders.Values)
             .Select(commander => ToStanding(profile, commander))
     ];
 
@@ -73,7 +71,7 @@ internal static class MetaSnapshotBuilder
     private static RunHistorySnapshot ToHistorySnapshot(RunHistoryEntry entry, IContentCatalog catalog) => new(
         new RunSettingsSnapshot(entry.Identity.RunId, entry.Identity.Seed, entry.Identity.Mode, entry.Identity.BreachDepth),
         entry.Identity.CommanderId,
-        catalog.Commanders[entry.Identity.CommanderId].Name,
+        catalog.GetCommander(entry.Identity.CommanderId).Name,
         new RunOutcomeSnapshot(
             entry.Outcome.Victory,
             entry.Outcome.ActReached,

@@ -15,6 +15,26 @@ internal static class ProcessRunner
         return await RunAsync(spec, log, log, cancellation).ConfigureAwait(false);
     }
 
+    /// <summary>Runs commands one after another into the same log, stopping at the first non-zero exit code.</summary>
+    public static async Task<ProcessResult> RunSequenceAsync(IReadOnlyList<ProcessSpec> specs, string logPath, CancellationToken cancellation)
+    {
+        ArgumentNullException.ThrowIfNull(specs);
+        if (specs.Count == 0)
+        {
+            throw new ArgumentException("At least one command is required.", nameof(specs));
+        }
+
+        await using var log = new StreamWriter(logPath) { AutoFlush = true };
+        ProcessResult totalResult = await RunAsync(specs[0], log, log, cancellation).ConfigureAwait(false);
+        for (int i = 1; i < specs.Count && totalResult.Succeeded; i++)
+        {
+            ProcessResult next = await RunAsync(specs[i], log, log, cancellation).ConfigureAwait(false);
+            totalResult = next with { Took = totalResult.Took + next.Took };
+        }
+
+        return totalResult;
+    }
+
     /// <summary>Runs the command with its standard output, which is what it produces, in its own file and the rest in the log.</summary>
     public static async Task<ProcessResult> RunWithOutputAsync(ProcessSpec spec, string outputPath, string logPath, CancellationToken cancellation)
     {

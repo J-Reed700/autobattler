@@ -335,7 +335,7 @@ public sealed class TriggerCenterTests
             new RelicDefId(id),
             id,
             string.Empty,
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             Trigger: new TriggerDefinition(
                 new AugmentDefId($"{id}_trigger"),
                 id,

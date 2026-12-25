@@ -96,7 +96,7 @@ public static partial class Designs
     /// </summary>
     private static UnitBuild GoblinPalette(UnitBuild u) => u
             .Style(MaterialSlot.Skin, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#6f8c50"), RampStyle.Material), 0.2f, 10f, false))
+                PaletteRamp.Create(Rgb.FromHex("#6f8c50"), RampStyle.Material), 0.2f, false))
             .Style(MaterialSlot.Hide, SurfaceStyle.Satin(Rgb.FromHex("#5c3b28")))
             .Style(MaterialSlot.Wood, SurfaceStyle.Satin(Rgb.FromHex("#8a6a45")))
             .Style(MaterialSlot.Plinth, SurfaceStyle.Matte(Rgb.FromHex("#4b3d33")))

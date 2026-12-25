@@ -11,7 +11,7 @@ internal sealed class RiderJson
         new Dictionary<string, Func<JsonFields, StepRider>>
         {
             ["requireX"] = _ => new RequireXRider(),
-            ["spendAllStars"] = _ => new SpendAllStarsRider(),
+            ["spendAllEmbers"] = _ => new SpendAllEmbersRider(),
             ["rewardOnKill"] = fields => new RewardOnKillRider(fields.Int("energy", 0), fields.Int("cards", 0)),
             ["shiftPolarityAfter"] = fields => new ShiftPolarityAfterRider(fields.Int("bonusConduit", 0)),
             ["statusOnHit"] = fields =>

@@ -80,7 +80,7 @@ internal static class SystemsContent
             new CardDefId(id),
             id,
             "Desc",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: deploys));
 

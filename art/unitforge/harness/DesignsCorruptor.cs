@@ -154,7 +154,7 @@ public static partial class Designs
             .Style(MaterialSlot.Wood, SurfaceStyle.Matte(Rgb.FromHex("#8c7b63")))
             .Glow(Rgb.FromHex("#9cff4a"))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#9cff4a"), new RampStyle(6,
-                0.4f, 0.02f, 10f, 1f)), 0f, 1f, true));
+                0.4f, 0.02f, 10f, 1f)), 0f, true));
 
     /// <summary>
     /// The broken tower shield, held low with its bottom edge off the floor: a dulled white board in an iron rim, the

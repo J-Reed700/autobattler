@@ -175,7 +175,7 @@ public partial class CardWidget : PanelContainer
         CardFaceLook look = CardFaceMapper.Map(_card, _isSelected, _isHovered);
         CardFrameLook frame = look.Frame;
         _parts.TopStrip.Color = CardFrameStyler.ResolveHeroicStripColor(frame.Strip, frame.IsAffordable, frame.IsHero, _heroicCosmetic);
-        AddThemeStyleboxOverride("panel", CardFrameStyler.CreateCardShellStyle(frame.TypeColor, _isSelected, _isHovered, frame.IsAffordable, frame.IsHero, _heroicCosmetic));
+        AddThemeStyleboxOverride("panel", CardFrameStyler.CreateCardShellStyle(frame.TypeColor, frame.Body, _isSelected, _isHovered, frame.IsHero, _heroicCosmetic));
         _parts.Header.Show(look.Header);
         _parts.Body.Show(_card, frame, look.Body, _heroicCosmetic);
         _parts.Footer.Show(look.Footer);

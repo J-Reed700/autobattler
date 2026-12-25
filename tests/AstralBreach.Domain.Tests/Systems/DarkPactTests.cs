@@ -77,7 +77,7 @@ public sealed class DarkPactTests
         new CardDefId("card_dark_pact"),
         "Dark Pact",
         "Lose 5 Commander HP. Gain 2 Energy and draw 2 cards.",
-        FactionTags.Neutral,
+        FactionTag.Neutral,
         new CardCost(Energy: 0),
         new CardPlay(
             CardType.Order,

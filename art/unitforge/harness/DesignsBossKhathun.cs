@@ -50,11 +50,11 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, TwoTone.Of("#6e56a0", 0.10f, 0.04f))
             .Style(MaterialSlot.Bone, TwoTone.Of("#e8dff4", 0.09f, 0.04f))
             .Style(MaterialSlot.Lava, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff2e93"), magentaRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff2e93"), magentaRamp), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#9e42ff"), amethystRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#9e42ff"), amethystRamp), 0f, true))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#4cf4ff"), cyanRamp), 0f, 1f, true));
+                PaletteRamp.Create(Rgb.FromHex("#4cf4ff"), cyanRamp), 0f, true));
     }
 
     private static void AttachKhathunPedestalAndTendrils(UnitBuild u, Matrix4x4 face, bool elite, bool king)

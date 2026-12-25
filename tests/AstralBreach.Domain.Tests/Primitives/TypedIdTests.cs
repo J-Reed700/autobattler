@@ -71,6 +71,18 @@ public sealed class TypedIdTests
         Assert.All(IdTypesOf(typeof(int)), static idType => Assert.Equal(1, ValueOf(Create(idType, typeof(int), 1))));
     }
 
+    [Fact]
+    public void ADefaultIdThrowsWhenRead()
+    {
+        foreach (Type idType in IdTypesOf(typeof(string)).Concat(IdTypesOf(typeof(int))))
+        {
+            object uninitialized = Activator.CreateInstance(idType)!;
+            TargetInvocationException thrown = Assert.Throws<TargetInvocationException>(() => ValueOf(uninitialized));
+            InvalidOperationException error = Assert.IsType<InvalidOperationException>(thrown.InnerException);
+            Assert.Contains(idType.Name, error.Message, StringComparison.Ordinal);
+        }
+    }
+
     private static void AssertRefused(string idTypeName, Type valueType, object? value)
     {
         Type idType = IdTypesOf(valueType).Single(type => type.Name == idTypeName);
@@ -81,11 +93,11 @@ public sealed class TypedIdTests
         Assert.Contains(idTypeName, error.Message, StringComparison.Ordinal);
     }
 
-    /// <summary>The ID types: the record structs in Domain.Primitives built from a single <c>Value</c>.</summary>
+    /// <summary>The ID types: the record structs in Domain.Primitives built from a single <c>value</c>.</summary>
     private static IEnumerable<Type> IdTypesOf(Type valueType) =>
         typeof(CardDefId).Assembly.GetExportedTypes()
             .Where(static type => type.IsValueType && type.Namespace == typeof(CardDefId).Namespace && type.Name.EndsWith("Id", StringComparison.Ordinal))
-            .Where(type => type.GetConstructor([valueType]) is { } constructor && constructor.GetParameters()[0].Name == "Value");
+            .Where(type => type.GetConstructor([valueType]) is { } constructor && constructor.GetParameters()[0].Name == "value");
 
     private static object Create(Type idType, Type valueType, object? value) =>
         idType.GetConstructor([valueType])!.Invoke([value]);

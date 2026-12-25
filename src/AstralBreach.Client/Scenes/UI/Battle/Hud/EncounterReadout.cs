@@ -21,6 +21,11 @@ internal sealed class EncounterReadout
     private Label? _phaseLabel;
     private readonly PanelContainer _sectorBadge;
     private readonly Label _sectorLabel;
+    private EncounterBadge? _lastTier;
+    private EncounterBadge? _lastDoctrine;
+    private EncounterBadge? _lastPhase;
+    private EncounterBadge? _lastSector;
+    private bool _hasRendered;
 
     /// <summary>Builds the readout at the end of <paramref name="row"/>.</summary>
     public EncounterReadout(HBoxContainer row)
@@ -97,11 +102,35 @@ internal sealed class EncounterReadout
     /// <summary>Shows <paramref name="battle"/>'s encounter: its tier tag, its name with any doctrine, its phase, and its sector tag.</summary>
     public void Show(BattleSnapshot battle)
     {
-        Apply(_tierBadge, _tierLabel, EncounterBadges.TierOf(battle.Encounter));
-        _name.Text = battle.Encounter.Name;
-        Apply(_doctrineBadge, _doctrineLabel, DoctrineBadges.Of(battle));
+        EncounterBadge? tier = EncounterBadges.TierOf(battle.Encounter);
+        if (!_hasRendered || _lastTier != tier)
+        {
+            _lastTier = tier;
+            Apply(_tierBadge, _tierLabel, tier);
+        }
+
+        if (_name.Text != battle.Encounter.Name)
+        {
+            _name.Text = battle.Encounter.Name;
+        }
+
+        EncounterBadge? doctrine = DoctrineBadges.Of(battle);
+        if (!_hasRendered || _lastDoctrine != doctrine)
+        {
+            _lastDoctrine = doctrine;
+            Apply(_doctrineBadge, _doctrineLabel, doctrine);
+        }
+
         ShowPhase(BossPhaseBadges.Of(battle));
-        Apply(_sectorBadge, _sectorLabel, EncounterBadges.SectorOf(battle.Encounter));
+
+        EncounterBadge? sector = EncounterBadges.SectorOf(battle.Encounter);
+        if (!_hasRendered || _lastSector != sector)
+        {
+            _lastSector = sector;
+            Apply(_sectorBadge, _sectorLabel, sector);
+        }
+
+        _hasRendered = true;
         _badgesScroll.Visible = _doctrineBadge.Visible || (_phaseBadge is { Visible: true }) || _sectorBadge.Visible;
         SyncOverflowMode();
     }
@@ -129,8 +158,9 @@ internal sealed class EncounterReadout
             _badgesRow.MoveChild(_phaseBadge, _doctrineBadge.GetIndex() + 1);
         }
 
-        if (_phaseBadge is not null)
+        if (_phaseBadge is not null && (!_hasRendered || _lastPhase != phaseLook))
         {
+            _lastPhase = phaseLook;
             Apply(_phaseBadge, _phaseLabel!, phaseLook);
         }
     }
@@ -140,6 +170,7 @@ internal sealed class EncounterReadout
         if (look is null)
         {
             badge.Visible = false;
+            badge.TooltipText = string.Empty;
             return;
         }
 
@@ -148,10 +179,7 @@ internal sealed class EncounterReadout
         badge.AddThemeStyleboxOverride("panel", AstralUiKit.MakePillStyle(accent, look.FillOpacity, 2));
         label.Text = look.Text;
         label.AddThemeColorOverride("font_color", accent);
-        if (look.Tooltip is { } tooltip)
-        {
-            badge.TooltipText = tooltip;
-        }
+        badge.TooltipText = look.Tooltip ?? string.Empty;
     }
 
     // The doctrine's tag, whose label sits in the panel without a margin: its tooltip is the whole of its reach.

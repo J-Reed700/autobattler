@@ -241,7 +241,7 @@ public sealed class ForgeCampAscendTests
             new CardDefId("card_ascended_ally"),
             "Ascended Ally",
             "Deploys an ally.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AllyId));
         var veteranCard = new CardInstance(new CardInstanceId(1), cardDef, upgradeLevel: 0, enchantment: null, equippedItems: [], PromotionTiers.Veteran);

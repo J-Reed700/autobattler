@@ -26,7 +26,7 @@ internal static class HandDock
         var dock = new PanelContainer { Name = "CommandDock", CustomMinimumSize = new Vector2(0.0f, BattleLayout.CommandDockHeight) };
         dock.AddThemeStyleboxOverride("panel", new StyleBoxFlat
         {
-            BgColor = new Color(AstralPalette.SurfaceBase.R, AstralPalette.SurfaceBase.G, AstralPalette.SurfaceBase.B, 0.90f),
+            BgColor = AstralPalette.WithAlpha(AstralPalette.SurfaceBase, 0.90f),
             BorderColor = AstralPalette.HairlineStrong,
             BorderWidthTop = 1,
         });

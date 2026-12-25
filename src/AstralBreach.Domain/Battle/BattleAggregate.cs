@@ -9,6 +9,7 @@ using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
@@ -58,7 +59,6 @@ public sealed class BattleAggregate : IBattleCombatContext
     public EncounterDefinition Encounter => _setup.Encounter;
     public int BreachDepth => _setup.Sector.BreachDepth;
     public int ActNumber => _setup.Sector.ActNumber;
-    public int FloorIndex => _setup.Sector.FloorIndex;
     public SectorModifier SectorModifier => _setup.Sector.Modifier;
     public SectorCombatScaling SectorScaling => _a.SectorScaling;
     public DoctrineDefinition? Doctrine => _setup.Doctrine;
@@ -76,15 +76,12 @@ public sealed class BattleAggregate : IBattleCombatContext
     public int MaxEnergy => _a.Economy.MaxEnergy;
     public int BankedEnergyForNextPhase => _a.Economy.BankedForNextPhase;
     public bool FirstAugmentRefundUsed => _a.Economy.FirstAugmentRefundUsed;
-    public int Stars => _a.Economy.Stars;
+    public int Embers => _a.Economy.Embers;
     public BattlePolarity Polarity => _a.Tide.Polarity;
     public int Conduit => _a.Tide.Conduit;
-    public int ConduitOnPolarityShift => _a.Relics.ConduitOnPolarityShift;
     public bool PreserveUnspentEnergy => _a.Relics.PreserveUnspentEnergy;
-    public int BonusEnergyPerPhase => _a.Relics.BonusEnergyPerPhase;
-    public int BonusDrawPerPhase => _a.Relics.BonusDrawPerPhase;
-    public int FirstKillEnergyBankPerPulse => _a.Relics.FirstKillEnergyBankPerPulse;
-    public bool RefundFirstAugmentPerBattle => _a.Relics.RefundFirstAugmentPerBattle;
+    /// <summary>Whether polarity is active for the player: the player holds Conduit or fields an Eclipse unit.</summary>
+    public bool IsPolarityActive => _a.Tide.IsActive;
     public TraitSynergies SynergiesOf(Faction side) => _a.Synergies.For(side);
     public int TotalWaves => _a.Waves.TotalWaves;
     public int CurrentWave => _a.Waves.CurrentWave(PulseNumber);
@@ -126,8 +123,10 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     public IReadOnlyList<Unit> GetAliveUnits(Faction? faction = null) => _a.Roster.GetAlive(faction);
 
-    internal List<PositionedUnit> GetPositionedAliveUnits(Faction faction, UnitId? excluding = null) =>
-        _a.Roster.GetPositionedAlive(faction, excluding);
+    internal List<PositionedUnit> GetPlacedAliveUnits(Faction faction, UnitId? excluding = null) =>
+        _a.Roster.GetPlacedAlive(faction, excluding);
+
+    internal HexCoord PositionOfPlaced(Unit unit) => _a.Roster.PositionOfPlaced(unit);
 
     /// <summary>The player's commander while it lives; the enemy's is its first living boss or commander.</summary>
     public Unit? GetCommander(Faction faction) => faction switch
@@ -236,13 +235,12 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     public bool TryMoveCommanderOneHex(HexCoord destination)
     {
-        HexCoord? origin = _a.CommanderStep.TryTake(Outcome, Phase, _services.Grid, PlayerCommanderId, destination);
-        if (!origin.HasValue)
+        if (!_a.CommanderStep.TryTake(Outcome, Phase, _services.Grid, PlayerCommanderId, destination, out HexCoord origin))
         {
             return false;
         }
 
-        EventBus.Publish(new UnitMovedEvent(CurrentTick, PlayerCommanderId, origin.Value, destination));
+        EventBus.Publish(new UnitMovedEvent(CurrentTick, PlayerCommanderId, origin, destination));
         EvaluateOutcome();
         return true;
     }
@@ -320,16 +318,16 @@ public sealed class BattleAggregate : IBattleCombatContext
     public bool TryAttachAugment(UnitId targetUnitId, AugmentDefId augmentDefId) =>
         _a.Attachments.TryAttach(_a.Roster.Get(targetUnitId), augmentDefId);
 
-    public void AddStars(int amount) => _a.Economy.AddStars(amount);
+    public void AddEmbers(int amount) => _a.Economy.AddEmbers(amount);
 
-    public bool TrySpendStars(int amount)
+    public bool TrySpendEmbers(int amount)
     {
-        if (amount < 0 || !StarAffordability.Covers(Stars, amount))
+        if (amount < 0 || !EmberAffordability.Covers(Embers, amount))
         {
             return false;
         }
 
-        _a.Economy.SpendStars(amount);
+        _a.Economy.SpendEmbers(amount);
         return true;
     }
 
@@ -345,9 +343,8 @@ public sealed class BattleAggregate : IBattleCombatContext
         HexCoord awayFromHex,
         int distance,
         int collisionDamage,
-        StatusType? collisionStatus = null,
-        int collisionStatusStacks = 0) =>
-        _a.Knockback.Knockback(sourceId, targetId, awayFromHex, distance, collisionDamage, collisionStatus, collisionStatusStacks);
+        StatusDose? collisionStatus) =>
+        _a.Knockback.Knockback(sourceId, targetId, awayFromHex, distance, collisionDamage, collisionStatus);
 
     public bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => _a.Movement.TryPullToward(targetId, towardHex, distance);
     public void DespawnUnit(UnitId targetId) => _a.Despawner.Despawn(targetId);

@@ -13,9 +13,9 @@ public sealed class BlightHandler : IStatusEffectHandler
 
     public StatusType Status => StatusType.Blight;
 
-    public void OnTick(IBattleCombatContext context, Unit unit, int tick) { }
+    public void OnTick(IStatusCombatContext context, Unit unit, int tick) { }
 
-    public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent)
+    public void OnDomainEvent(IStatusCombatContext context, IDomainEvent domainEvent)
     {
         if (domainEvent is not UnitDiedEvent died)
         {

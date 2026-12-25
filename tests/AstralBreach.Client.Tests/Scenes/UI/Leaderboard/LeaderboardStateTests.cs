@@ -63,4 +63,18 @@ public sealed class LeaderboardStateTests
 
         Assert.Throws<InvalidOperationException>(() => state.ResolveSelectedRun());
     }
+
+    [Fact]
+    public void RefreshPreservesSelectedRecentRunNotOnLeaderboard()
+    {
+        MetaSnapshot meta = LeaderboardFilterEngineTests.SampleMeta();
+        RunHistorySnapshot recentOnly = meta.RecentRuns[0];
+        MetaSnapshot split = meta with { Leaderboard = [] };
+        var state = new LeaderboardState();
+        state.Open(split, ShippedContent.Catalog, recentOnly.Settings.RunId);
+
+        state.Refresh(split, ShippedContent.Catalog);
+
+        Assert.Equal(recentOnly.Settings.RunId, state.SelectedRunId);
+    }
 }

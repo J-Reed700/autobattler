@@ -172,11 +172,12 @@ public static class RawPngCodec
 
         return header.ColorType switch
         {
+            0 => (row[x], row[x], row[x], 255),
             2 => (row[x * 3], row[(x * 3) + 1], row[(x * 3) + 2], 255),
             6 => (row[x * 4], row[(x * 4) + 1], row[(x * 4) + 2], row[(x * 4) + 3]),
             3 => (plte[row[x] * 3], plte[(row[x] * 3) + 1], plte[(row[x] * 3) + 2], row[x] < trns.Length ? trns[row[x]] : (byte)255),
             4 => (row[x * 2], row[x * 2], row[x * 2], row[(x * 2) + 1]),
-            _ => (row[x], row[x], row[x], 255),
+            _ => throw new NotSupportedException($"Unsupported PNG color type {header.ColorType}."),
         };
     }
 

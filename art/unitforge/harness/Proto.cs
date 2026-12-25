@@ -108,7 +108,7 @@ public static class Proto
          .Tube(s.Chest + new Vector3(0, 0.15f, 0.13f), s.Chest + new Vector3(0, -0.12f, 0.13f), 0.012f, 0.012f, MaterialSlot.Trim)
          .Ellipsoid(s.Waist + new Vector3(0, 0.02f, 0), new Vector3(0.15f, 0.04f, 0.115f), MaterialSlot.Plate)
          .Ellipsoid(s.Waist + new Vector3(0, -0.06f, 0), new Vector3(0.16f, 0.04f, 0.12f), MaterialSlot.Plate)
-         .Lathe(s.Pelvis + new Vector3(0, -0.20f, 0), [new(0.22f, 0f), new(0.20f, 0.10f), new(0.17f, 0.24f), new(0.14f, 0.24f), new(0.17f, 0.10f), new(0.19f, 0f)], MaterialSlot.Cloth, 0.008f)
+         .Add(new LatheShape([new(0.22f, 0f), new(0.20f, 0.10f), new(0.17f, 0.24f), new(0.14f, 0.24f), new(0.17f, 0.10f), new(0.19f, 0f)], 0.008f), s.Pelvis + new Vector3(0, -0.20f, 0), MaterialSlot.Cloth)
          .Ellipsoid(s.Pelvis + new Vector3(0, 0.06f, 0), new Vector3(0.175f, 0.035f, 0.125f), MaterialSlot.Trim);
         // gorget + pauldrons (layered caps)
         b.Tube(s.Neck - new Vector3(0, 0.05f, 0), s.Neck + new Vector3(0, 0.02f, 0), 0.08f, 0.06f, MaterialSlot.Plate);
@@ -168,10 +168,10 @@ public static class Proto
         // robe: fitted bodice + flared skirt + sleeves + sash + mantle
         b.Ellipsoid(s.Chest, new Vector3(0.175f, 0.19f, 0.12f), MaterialSlot.Cloth)
          .Ellipsoid(s.Waist, new Vector3(0.135f, 0.13f, 0.10f), MaterialSlot.Cloth, null, 0.06f)
-         .Lathe(new Vector3(0, 0.0f, 0), [new(0.34f, 0.02f), new(0.26f, 0.40f), new(0.17f, 0.85f), new(0.14f, 1.12f), new(0.10f, 1.12f), new(0.13f, 0.85f), new(0.22f, 0.40f), new(0.30f, 0.02f)], MaterialSlot.Cloth, 0.01f)
+         .Add(new LatheShape([new(0.34f, 0.02f), new(0.26f, 0.40f), new(0.17f, 0.85f), new(0.14f, 1.12f), new(0.10f, 1.12f), new(0.13f, 0.85f), new(0.22f, 0.40f), new(0.30f, 0.02f)], 0.01f), new Vector3(0, 0.0f, 0), MaterialSlot.Cloth)
          .Ellipsoid(s.Waist + new Vector3(0, -0.05f, 0), new Vector3(0.15f, 0.03f, 0.115f), MaterialSlot.Trim)
          .TaperedBox(s.Waist + new Vector3(0, -0.40f, 0.14f), new Vector3(0.06f, 0.36f, 0.02f), 0.7f, 0.006f, MaterialSlot.Armor, Rotations.AboutX(-7f))
-         .Lathe(s.Neck + new Vector3(0, -0.16f, -0.01f), [new(0.30f, -0.02f), new(0.24f, 0.08f), new(0.09f, 0.14f), new(0.06f, 0.14f), new(0.20f, 0.06f), new(0.27f, -0.02f)], MaterialSlot.Armor, 0.01f);
+         .Add(new LatheShape([new(0.30f, -0.02f), new(0.24f, 0.08f), new(0.09f, 0.14f), new(0.06f, 0.14f), new(0.20f, 0.06f), new(0.27f, -0.02f)], 0.01f), s.Neck + new Vector3(0, -0.16f, -0.01f), MaterialSlot.Armor);
         Sleeve(b, s.RShoulder, s.RElbow, s.RWrist); Sleeve(b, s.LShoulder, s.LElbow, s.LWrist);
         // staff
         Vector3 g = s.RWrist + Vector3.Normalize(s.RWrist - s.RElbow) * 0.05f;
@@ -229,8 +229,8 @@ public static class Proto
         ScenePalette basePal = UnitPaletteFactory.Create(look);
         var d = new Dictionary<MaterialSlot, SurfaceStyle>();
         foreach (MaterialSlot slot in Enum.GetValues<MaterialSlot>()) if (slot != MaterialSlot.None) d[slot] = basePal[slot];
-        d[Skin] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#d8a07c"), RampStyle.Material), 0.15f, 10f, false);
-        d[Hair] = new SurfaceStyle(PaletteRamp.Create(hairColor ?? Rgb.FromHex("#e8e0d0"), RampStyle.Material), 0.3f, 14f, false);
+        d[Skin] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#d8a07c"), RampStyle.Material), 0.15f, false);
+        d[Hair] = new SurfaceStyle(PaletteRamp.Create(hairColor ?? Rgb.FromHex("#e8e0d0"), RampStyle.Material), 0.3f, false);
         return new ScenePalette(d, basePal.Ink);
     }
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using Godot;
@@ -38,7 +39,7 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
     public void UpdateEnergy(PlayerResourcesSnapshot resources, bool isRealtime)
     {
         double energy = resources.ShownEnergy;
-        _energyValueLabel.Text = isRealtime ? $"{energy:F1}" : resources.WholeEnergy.ToString();
+        _energyValueLabel.Text = isRealtime ? energy.ToString("F1", CultureInfo.InvariantCulture) : resources.WholeEnergy.ToString(CultureInfo.InvariantCulture);
         _energyValueLabel.AddThemeColorOverride("font_color", energy > 0.001 ? AstralPalette.AccentBrassBright : AstralPalette.TextDim);
         _energyMaxLabel.Text = $"/{resources.MaxEnergy}";
 
@@ -48,10 +49,10 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
 
     public void UpdatePiles(int drawCount, int discardCount, int fieldCount, int exileCount)
     {
-        _pileValueLabels[0].Text = drawCount.ToString();
-        _pileValueLabels[1].Text = discardCount.ToString();
-        _pileValueLabels[2].Text = fieldCount.ToString();
-        _pileValueLabels[3].Text = exileCount.ToString();
+        _pileValueLabels[0].Text = drawCount.ToString(CultureInfo.InvariantCulture);
+        _pileValueLabels[1].Text = discardCount.ToString(CultureInfo.InvariantCulture);
+        _pileValueLabels[2].Text = fieldCount.ToString(CultureInfo.InvariantCulture);
+        _pileValueLabels[3].Text = exileCount.ToString(CultureInfo.InvariantCulture);
     }
 
     public void SetToast(string message)
@@ -81,7 +82,8 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
 
     private void UpdateEnergyPips(int currentEnergy, int maxEnergy)
     {
-        int visiblePips = Math.Clamp(maxEnergy, 1, MaxDisplayPips);
+        ArgumentOutOfRangeException.ThrowIfNegative(maxEnergy);
+        int visiblePips = Math.Min(maxEnergy, MaxDisplayPips);
         for (int i = 0; i < MaxDisplayPips; i++)
         {
             PanelContainer pip = _pipCells[i];
@@ -152,7 +154,7 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
         };
         var orbStyle = new StyleBoxFlat
         {
-            BgColor = new Color(0.11f, 0.09f, 0.05f, 0.96f),
+            BgColor = AstralPalette.EnergyOrbBg,
             BorderColor = AstralPalette.AccentBrass,
             BorderWidthLeft = 2,
             BorderWidthRight = 2,
@@ -162,7 +164,7 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
             CornerRadiusTopRight = 24,
             CornerRadiusBottomLeft = 24,
             CornerRadiusBottomRight = 24,
-            ShadowColor = new Color(AstralPalette.AccentBrass.R, AstralPalette.AccentBrass.G, AstralPalette.AccentBrass.B, 0.25f),
+            ShadowColor = AstralPalette.WithAlpha(AstralPalette.AccentBrass, 0.25f),
             ShadowSize = 8
         };
         orb.AddThemeStyleboxOverride("panel", orbStyle);

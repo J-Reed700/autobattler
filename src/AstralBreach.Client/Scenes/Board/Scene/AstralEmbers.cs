@@ -57,8 +57,8 @@ internal static class AstralEmbers
     {
         var gradient = new Gradient();
         gradient.SetColor(0, Colors.White);
-        gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
-        gradient.AddPoint(GlowShoulder, new Color(1.0f, 1.0f, 1.0f, 0.35f));
+        gradient.SetColor(1, BoardPalette.TransparentWhite);
+        gradient.AddPoint(GlowShoulder, BoardPalette.EmberGlowShoulder);
         return new GradientTexture2D
         {
             Width = 32,
@@ -73,8 +73,8 @@ internal static class AstralEmbers
     private static GradientTexture1D EmberLifetimeRamp()
     {
         var gradient = new Gradient();
-        gradient.SetColor(0, new Color(1.0f, 1.0f, 1.0f, 0.0f));
-        gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
+        gradient.SetColor(0, BoardPalette.TransparentWhite);
+        gradient.SetColor(1, BoardPalette.TransparentWhite);
         gradient.AddPoint(FadedIn, Colors.White);
         gradient.AddPoint(FadingOut, Colors.White);
         return new GradientTexture1D

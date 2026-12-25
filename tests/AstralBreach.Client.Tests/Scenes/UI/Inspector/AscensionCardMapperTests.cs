@@ -1,6 +1,5 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Inspector;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
@@ -10,45 +9,47 @@ public sealed class AscensionCardMapperTests
 {
     private static readonly UnlockedTierBonuses VeteranOnly = new(VeteranBonus.For(MovementArchetype.Skirmisher), Apex: null);
     private static readonly UnlockedTierBonuses Both = VeteranOnly with { Apex = ApexBonus.Standard };
-    private static readonly UnitPromotionPath BothTiers = new(Tier2BonusSummary: "+1 Range", Tier3BonusSummary: "+2 Range");
 
     [Fact]
-    public void ATierOneUnitPreviewsBothTiers() => Assert.Equal(
-        new DossierSubCardModel("PROMOTION PREVIEW", "★★ Veteran: +1 Range\n★★★ Apex: +2 Range", AstralPalette.TextSecondary),
-        Map(tier: 1, unlocked: UnlockedTierBonuses.None, BothTiers));
+    public void ATierOneDeployableUnitPreviewsBothTiersFromDomainRules()
+    {
+        string expected = $"{TierBonusText.Veteran(VeteranBonus.For(MovementArchetype.Skirmisher))}\n{TierBonusText.Apex(ApexBonus.Standard)}";
+        Assert.Equal(
+            new DossierSubCardModel("PROMOTION PREVIEW", expected, AstralPalette.TextSecondary),
+            Map(tier: 1, unlocked: UnlockedTierBonuses.None, UnitClass.Champion, MovementArchetype.Skirmisher));
+    }
 
     [Fact]
-    public void ATierOneUnitPreviewsOnlyTheTiersItsPathDescribes() =>
-        Assert.Equal("★★★ Apex: +2 Range", Map(tier: 1, unlocked: UnlockedTierBonuses.None, new UnitPromotionPath(Tier2BonusSummary: " ", Tier3BonusSummary: "+2 Range"))?.Body);
-
-    [Fact]
-    public void ATierOneUnitWhosePathSaysNothingHasNoCard() => Assert.Null(Map(tier: 1, unlocked: UnlockedTierBonuses.None, default));
+    public void ATierOneCommanderShowsNoPromotionPreview() =>
+        Assert.Null(Map(tier: 1, unlocked: UnlockedTierBonuses.None, UnitClass.Commander, MovementArchetype.Bulwark));
 
     [Fact]
     public void AVeteranShowsWhatItsTierUnlockedAndWhatApexAddsNext() => Assert.Equal(
-        new DossierSubCardModel("★★ VETERAN TIER", "Gained Overwatch\nNext (★★★ Apex): +2 Range", AstralPalette.ForgeMoltenGold),
-        Map(tier: 2, unlocked: VeteranOnly, BothTiers with { Tier2BonusSummary = "Gained Overwatch" }));
+        new DossierSubCardModel(
+            "★★ VETERAN TIER",
+            $"{TierBonusText.Veteran(VeteranBonus.For(MovementArchetype.Skirmisher))}\nNext (★★★ Apex): {TierBonusText.ApexBody(ApexBonus.Standard)}",
+            AstralPalette.ForgeMoltenGold),
+        Map(tier: 2, unlocked: VeteranOnly, UnitClass.Champion, MovementArchetype.Skirmisher));
 
     [Fact]
     public void AnApexUnitShowsWhatItsTierUnlocked() => Assert.Equal(
-        new DossierSubCardModel("★★★ APEX TIER", "Gained Overdrive | " + TierBonusText.Apex(ApexBonus.Standard), AstralPalette.TierApexGold),
-        Map(tier: 3, unlocked: Both, new UnitPromotionPath(Tier2BonusSummary: "Gained Overdrive")));
+        new DossierSubCardModel(
+            "★★★ APEX TIER",
+            $"{TierBonusText.Veteran(VeteranBonus.For(MovementArchetype.Skirmisher))} | {TierBonusText.Apex(ApexBonus.Standard)}",
+            AstralPalette.TierApexGold),
+        Map(tier: 3, unlocked: Both, UnitClass.Champion, MovementArchetype.Skirmisher));
 
     [Theory]
     [InlineData(2)]
     [InlineData(3)]
     [InlineData(5)]
     public void APromotedUnitWithNoTierSummaryUnlockedIsABrokenUnit(int tier) =>
-        Assert.Throws<InvalidOperationException>(() => Map(tier, unlocked: UnlockedTierBonuses.None, BothTiers));
-
-    [Fact]
-    public void AVeteransCardShowsNoApexNextWhenItsPathDescribesNoApex() =>
-        Assert.Equal("Gained Overwatch", Map(tier: 2, unlocked: VeteranOnly, new UnitPromotionPath(Tier2BonusSummary: "Gained Overwatch"))?.Body);
+        Assert.Throws<InvalidOperationException>(() => Map(tier, unlocked: UnlockedTierBonuses.None, UnitClass.Champion, MovementArchetype.Skirmisher));
 
     [Fact]
     public void AUnitPastApexShowsWhatItsPromotionsUnlockedAsApexTier() =>
-        Assert.Equal("★★★ APEX TIER", Map(tier: 5, unlocked: Both, BothTiers)?.Title);
+        Assert.Equal("★★★ APEX TIER", Map(tier: 5, unlocked: Both, UnitClass.Champion, MovementArchetype.Skirmisher)?.Title);
 
-    private static DossierSubCardModel? Map(int tier, UnlockedTierBonuses unlocked, UnitPromotionPath promotion) =>
-        AscensionCardMapper.Map(DossierUnits.Ally.Loadout with { Tier = tier, UnlockedTierBonuses = unlocked }, promotion);
+    private static DossierSubCardModel? Map(int tier, UnlockedTierBonuses unlocked, UnitClass unitClass, MovementArchetype archetype) =>
+        AscensionCardMapper.Map(DossierUnits.Ally.Loadout with { Tier = tier, UnlockedTierBonuses = unlocked }, unitClass, archetype);
 }

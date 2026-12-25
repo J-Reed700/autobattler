@@ -163,7 +163,7 @@ internal sealed class RunAutopilot
     private BattleRewardSnapshot PendingSpoils() =>
         Run.GetSnapshot().PhaseState.PendingReward ?? throw new InvalidOperationException("The battle left no spoils.");
 
-    private OfferedCardSnapshot DraftPick(BattleRewardSnapshot reward) =>
+    private static OfferedCardSnapshot DraftPick(BattleRewardSnapshot reward) =>
         reward.CardChoices.FirstOrDefault(choice => choice.Cost.IsXCost)
         ?? reward.CardChoices.FirstOrDefault(choice => choice.IsHero)
         ?? reward.CardChoices[0];

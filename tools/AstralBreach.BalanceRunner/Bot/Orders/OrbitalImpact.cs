@@ -16,14 +16,14 @@ internal sealed class OrbitalImpact : IOrderTactic
     /// <summary>What each enemy in the circle is worth before its knockback is scored.</summary>
     public const int HitScore = 30;
 
-    private const int MinRadius = 1;
-
     public bool Takes(CardDefinition order) => CardEffects.Aims<WithinRadiusSelector, KnockbackAction>(order);
 
     public TargetChoice Choose(OrderPlay play)
     {
         (WithinRadiusSelector circle, KnockbackAction knockback) = CardEffects.FirstAimed<WithinRadiusSelector, KnockbackAction>(play.Order);
-        int radius = Math.Max(MinRadius, circle.Radius);
+        int radius = circle.Radius >= 1
+            ? circle.Radius
+            : throw new InvalidOperationException($"Card {play.Order.Id} has non-positive orbital impact radius ({circle.Radius}).");
         BoardView view = play.View;
 
         (HexCoord Hex, int Score)? best = null;

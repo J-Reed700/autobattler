@@ -100,6 +100,7 @@ internal static class JuicePlanner
         }
 
         AddIf(sounds, batch.Has(BatchMoment.Damage) && !batch.Has(BatchMoment.Crit) && !batch.Has(BatchMoment.ShieldBreak), SfxCueId.Damage);
+        AddIf(sounds, batch.Has(BatchMoment.KnockbackCollision), SfxCueId.KnockbackCollision);
         AddIf(sounds, batch.Has(BatchMoment.StatusProc), SfxCueId.StatusProc);
         AddIf(sounds, batch.ShiftedPolarity is not null || batch.Has(BatchMoment.BossPhaseShift), SfxCueId.PolarityShift);
         AddIf(sounds, batch.Has(BatchMoment.Cast), SfxCueId.AbilityCast);

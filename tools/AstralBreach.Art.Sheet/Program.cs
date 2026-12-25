@@ -28,8 +28,16 @@ internal static class Program
             "--review-pages" => ReviewPages(args),
             "--inspect" => Inspect(args),
             "--clones" => Clones(args),
+            string flag when flag.StartsWith("--", StringComparison.Ordinal) => UnknownFlag(flag),
             _ => ContactSheets(args),
         };
+    }
+
+    private static int UnknownFlag(string flag)
+    {
+        Console.Error.WriteLine($"Unknown option '{flag}'.");
+        Console.Error.WriteLine("usage: <out-dir> [id-filter] [scale] | --inspect <unit-id> <out-dir> | --clones <out-dir> | --review-pages <out-dir> [per-page] [filter]");
+        return 2;
     }
 
     private static int ReviewPages(string[] args)

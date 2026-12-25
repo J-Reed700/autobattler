@@ -16,9 +16,15 @@ public sealed class SegmentedTabs<TTab>
     /// <summary>Makes <paramref name="button"/> the button that selects <paramref name="tab"/>.</summary>
     public void AddButton(TTab tab, Button button)
     {
+        RegisterButton(tab, button);
+        button.Pressed += () => Select(tab);
+    }
+
+    /// <summary>Tracks <paramref name="button"/> for active styling without attaching a press handler, for strips driven by an external callback.</summary>
+    public void RegisterButton(TTab tab, Button button)
+    {
         ArgumentNullException.ThrowIfNull(button);
         _buttons.Add(tab, button);
-        button.Pressed += () => Select(tab);
     }
 
     /// <summary>Makes <paramref name="page"/> the page <paramref name="tab"/> shows.</summary>

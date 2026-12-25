@@ -88,7 +88,7 @@ internal sealed class ChartControls
     public IReadOnlyList<Vector2> MarginStroke(float from, float to, int moves) =>
         [.. Enumerable.Range(0, moves + 1).Select(step => Margin(from + (to - from) * step / moves))];
 
-    private Control Legend() => Single(Visible<StarChartLegendBar>(_screen), "the legend");
+    private StarChartLegendBar Legend() => Single(Visible<StarChartLegendBar>(_screen), "the legend");
 
     private static T Single<T>(IEnumerable<T> found, string what)
     {

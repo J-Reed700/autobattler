@@ -1,5 +1,4 @@
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Tests.Spatial;
 
@@ -8,9 +7,9 @@ public sealed class HexCoordTests
     [Fact]
     public void FromOffsetAndToOffsetRoundTripAcrossEntire7x6Grid()
     {
-        for (int row = 0; row < BattlefieldGrid.DefaultRows; row++)
+        for (int row = 0; row < BattlefieldLayouts.StandardRows; row++)
         {
-            for (int col = 0; col < BattlefieldGrid.DefaultColumns; col++)
+            for (int col = 0; col < BattlefieldLayouts.StandardColumns; col++)
             {
                 HexCoord coord = HexCoord.FromOffset(col, row);
                 (int roundTripCol, int roundTripRow) = coord.ToOffset();

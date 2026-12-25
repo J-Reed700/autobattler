@@ -76,7 +76,7 @@ internal sealed class BattleBuilder
 
     /// <summary>Adds a relic with only <paramref name="modifiers"/>, named by its place among the relics.</summary>
     public BattleBuilder WithRelic(RelicPassiveModifiers modifiers) =>
-        WithRelic(new RelicDefinition(new RelicDefId($"relic_net_{_relics.Count}"), "Net Relic", "", FactionTags.Neutral, Modifiers: modifiers));
+        WithRelic(new RelicDefinition(new RelicDefId($"relic_net_{_relics.Count}"), "Net Relic", "", FactionTag.Neutral, Modifiers: modifiers));
 
     public BattleBuilder WithCommanderItem(ItemDefinition item)
     {

@@ -66,7 +66,7 @@ internal sealed class TopBar
     /// <summary>Shows <paramref name="battle"/>, and the run it is part of, <paramref name="run"/>, across the bar.</summary>
     public void Show(BattleSnapshot battle, RunSnapshot run)
     {
-        Portrait.Show(run.Commander.Definition.UnitDefId, battle.CommanderUnit?.Loadout.Stage ?? PromotionStage.Base);
+        Portrait.Show(run.Commander.Definition.UnitDefId, battle.Commander.Stage);
         ShowRun(run);
         Encounter.Show(battle);
         Telemetry.ShowHullSalvage(HullSalvageMapper.For(battle.Commander.CurrentHp, battle.Commander.MaxHp, run.Inventory.Salvage));
@@ -82,7 +82,7 @@ internal sealed class TopBar
     public void ShowRun(RunSnapshot run) => Telemetry.ShowRun(RunReadings.For(run));
 
     /// <summary>Tints the bar toward the commander's faction, <paramref name="factionTag"/>.</summary>
-    public void ApplyTheme(string factionTag)
+    public void ApplyTheme(FactionTag factionTag)
     {
         Color faction = AstralPalette.ForFaction(factionTag);
         _accentStrip.Color = faction;

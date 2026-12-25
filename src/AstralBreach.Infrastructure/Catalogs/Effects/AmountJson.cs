@@ -18,8 +18,8 @@ internal sealed class AmountJson
             ["half"] = fields => new HalfAmount(Read(fields.Object("of")), fields.Int("atLeast", 0)),
             ["plusPerConduit"] = fields =>
                 new PlusPerConduitAmount(Read(fields.Object("base")), fields.Int("bonusPerConduit", 0)),
-            ["plusPerStar"] = fields =>
-                new PlusPerStarAmount(Read(fields.Object("base")), fields.Int("bonusPerStar", 0)),
+            ["plusPerEmber"] = fields =>
+                new PlusPerEmberAmount(Read(fields.Object("base")), fields.Int("bonusPerEmber", 0)),
             ["plusPerForge"] = fields =>
                 new PlusPerForgeAmount(Read(fields.Object("base")), fields.Int("bonusPerForge", 0)),
             ["plusPerTargetStatus"] = fields => new PlusPerTargetStatusAmount(

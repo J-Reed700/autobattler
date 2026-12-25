@@ -71,4 +71,34 @@ public sealed class BattleClockTests
         Assert.Equal(0, clock.Advance(0.04, 1.0f, BattleModeKind.TacticalClash, cardFocused: false));
         Assert.Equal(1, clock.Advance(0.04, 1.0f, BattleModeKind.TacticalClash, cardFocused: false));
     }
+
+    [Theory]
+    [InlineData(-0.01)]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void InvalidElapsedSecondsThrows(double elapsed)
+    {
+        var clock = new BattleClock();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => clock.Advance(elapsed, 1.0f, BattleModeKind.TacticalClash, cardFocused: false));
+    }
+
+    [Theory]
+    [InlineData(-0.5f)]
+    [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
+    public void InvalidSpeedMultiplierThrows(float speed)
+    {
+        var clock = new BattleClock();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => clock.Advance(OneTick, speed, BattleModeKind.TacticalClash, cardFocused: false));
+    }
+
+    [Fact]
+    public void UnknownModeThrows()
+    {
+        var clock = new BattleClock();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => clock.Advance(OneTick, 1.0f, (BattleModeKind)999, cardFocused: false));
+    }
 }

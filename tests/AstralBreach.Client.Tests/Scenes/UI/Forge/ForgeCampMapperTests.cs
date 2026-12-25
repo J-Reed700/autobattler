@@ -104,7 +104,7 @@ public sealed class ForgeCampMapperTests
 
         ForgeCardModel card = Assert.Single(_decks.Forge([_decks.Catalog.Upgradable(7, unit)]).UpgradeTiles).Card;
 
-        Assert.Equal(new CardArtSubject(CardType.Unit, unit.Play.DeployUnitDefId, unit.Name, unit.Description, PromotionStage.Base), card.Portrait);
+        Assert.Equal(new CardArtSubject(CardType.Unit, unit.Play.DeployUnitDefId, null, PromotionStage.Base), card.Portrait);
     }
 
     [Fact]

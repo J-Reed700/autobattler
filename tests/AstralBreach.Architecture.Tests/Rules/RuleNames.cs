@@ -20,12 +20,17 @@ internal static class RuleNames
     public const string DomainModuleOrder = "DomainModuleOrder";
     public const string ApplicationApi = "ApplicationApi";
     public const string TextureFilterPolicy = "TextureFilterPolicy";
+    public const string EmptyCatchBlock = "EmptyCatchBlock";
+    public const string EnumIntegerCast = "EnumIntegerCast";
+    public const string RequiredInitCount = "RequiredInitCount";
+    public const string HardcodedClientColor = "HardcodedClientColor";
 
     public static IReadOnlyList<string> All { get; } =
     [
         FileLength, TypesPerFile, FolderNamespace, NamespaceTypeName, MethodLength, Complexity, ParameterCount,
         StaticMutableState, ClientDependency, InfrastructureDependency, ArtDependency, DomainNamespaceCycle,
-        DomainModuleOrder, ApplicationApi, TextureFilterPolicy,
+        DomainModuleOrder, ApplicationApi, TextureFilterPolicy, EmptyCatchBlock, EnumIntegerCast,
+        RequiredInitCount, HardcodedClientColor,
     ];
 
     /// <summary>

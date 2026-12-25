@@ -68,7 +68,7 @@ internal sealed partial class StarChartNodeWidget : Control
         _material.SetShaderParameter("legend_dim", dimmed ? 1.0f : 0.0f);
         _material.SetShaderParameter("hover_boost", MathF.Max(_hoverWeight, _spotlighted ? 0.65f : 0.0f));
 
-        Modulate = dimmed ? StarChartTheme.MedallionDimModulate : Colors.White;
+        Modulate = dimmed ? StarChartPalette.MedallionDimModulate : Colors.White;
     }
 
     public override void _Process(double delta)
@@ -134,12 +134,12 @@ internal sealed partial class StarChartNodeWidget : Control
 
         if (node.IsVisited)
         {
-            return StarChartTheme.MedallionVisitedRim;
+            return StarChartPalette.MedallionVisitedRim;
         }
 
         return node.IsInLiveSubgraph
-            ? typeColor.Lerp(StarChartTheme.MedallionLiveRimBlend, 0.35f)
-            : StarChartTheme.MedallionDeadRim;
+            ? typeColor.Lerp(StarChartPalette.MedallionLiveRimBlend, 0.35f)
+            : StarChartPalette.MedallionDeadRim;
     }
 
     private void AttachMicroBadges(StarChartNodeView node, float diameter)
@@ -205,7 +205,7 @@ internal sealed partial class StarChartNodeWidget : Control
     }
 
     private static PanelContainer CreateWaxClearedPip(float diameter) =>
-        CreateCornerPip("✓", StarChartTheme.MedallionWaxCheckInk, StarChartTheme.MedallionWaxSealBg, AstralPalette.AccentBrass, diameter);
+        CreateCornerPip("✓", StarChartPalette.MedallionWaxCheckInk, StarChartPalette.MedallionWaxSealBg, AstralPalette.AccentBrass, diameter);
 
     private static PanelContainer CreateCornerPip(string glyph, Color textCol, Color bgCol, Color borderCol, float diameter)
     {
@@ -215,7 +215,7 @@ internal sealed partial class StarChartNodeWidget : Control
             Position = new Vector2(diameter - 14f, -3f),
             MouseFilter = MouseFilterEnum.Ignore
         };
-        pip.AddThemeStyleboxOverride("panel", AstralUiKit.MakeTacticalPanel(bgCol, borderCol, cornerRadius: 8, borderWidth: 1, shadowSize: 4));
+        pip.AddThemeStyleboxOverride("panel", AstralUiKit.MakeTacticalPanel(bgCol, borderCol, cornerRadius: 6, borderWidth: 1, shadowSize: 4));
 
         var label = new Label
         {

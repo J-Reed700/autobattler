@@ -6,7 +6,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Scenes.UI.Battle.Reward;
 
 /// <summary>What a major spoil's card in the reward modal shows: the elite relic or the cybernetic gear.</summary>
-/// <param name="Kind">Whether the spoil is a relic or gear, for resolving its art.</param>
+/// <param name="ArtKind">The spoil's diorama art kind.</param>
 /// <param name="Eyebrow">The kind of spoil, over its name.</param>
 /// <param name="RarityText">The spoil's rarity, on its badge.</param>
 /// <param name="Title">The spoil's name.</param>
@@ -14,7 +14,7 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Reward;
 /// <param name="ButtonText">The claim button's text, which says when the spoil is claimed or forfeited.</param>
 /// <param name="State">Whether the spoil can still be claimed.</param>
 internal sealed record SpoilCardModel(
-    SpoilKind Kind,
+    CardArtKind ArtKind,
     string Eyebrow,
     string RarityText,
     string Title,
@@ -31,7 +31,7 @@ internal sealed record SpoilCardModel(
         RelicDefinition definition,
         MajorSpoilsOffer offer) =>
         new(
-            SpoilKind.Relic,
+            definition.ArtKind ?? throw new InvalidOperationException($"Relic '{definition.Id.Value}' has no art kind."),
             "ELITE RELIC",
             BadgeText.For(definition.Rarity),
             definition.Name,
@@ -45,7 +45,7 @@ internal sealed record SpoilCardModel(
         ItemDefinition definition,
         MajorSpoilsOffer offer) =>
         new(
-            SpoilKind.Gear,
+            definition.ArtKind ?? throw new InvalidOperationException($"Item '{definition.Id.Value}' has no art kind."),
             "CYBERNETIC GEAR",
             BadgeText.For(definition.Rarity),
             definition.Name,

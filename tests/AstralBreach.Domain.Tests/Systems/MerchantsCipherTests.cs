@@ -18,19 +18,19 @@ public sealed class MerchantsCipherTests
         "Merchant's Cipher",
         "25% Void Market discount.",
         Rarity: RelicRarity.Common,
-        Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(ShopDiscountPercent: CipherDiscount)), FactionTag: FactionTags.Neutral);
+        Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(ShopDiscountPercent: CipherDiscount)), FactionTag: FactionTag.Neutral);
 
     private static readonly RelicDefinition StarterRelic = new(
         new RelicDefId("vanguard_core"),
         "Starter",
         "Starter",
-        Rarity: RelicRarity.Starter, FactionTag: FactionTags.Neutral);
+        Rarity: RelicRarity.Starter, FactionTag: FactionTag.Neutral);
 
     private static readonly RelicDefinition DummyOwnedRelic = new(
         new RelicDefId("dummy_owned"),
         "Dummy Owned",
         "No discount.",
-        Rarity: RelicRarity.Common, FactionTag: FactionTags.Neutral);
+        Rarity: RelicRarity.Common, FactionTag: FactionTag.Neutral);
 
     [Fact]
     public void CipherTakesTwentyFivePercentOffCardRemoval()
@@ -96,7 +96,7 @@ public sealed class MerchantsCipherTests
             0,
             CommanderUnitId,
             "Vaelis",
-            "aegis",
+            FactionTag.Aegis,
             new CommanderBlurb("Commander", "Desc"),
             new StartingKit(StarterRelic.Id, cardPool.Take(5).Select(c => c.Id).ToList()));
         var map = new ActMap(
@@ -118,8 +118,8 @@ public sealed class MerchantsCipherTests
 
     private static IReadOnlyList<RelicDefinition> RelicPool()
     {
-        var poolRelic1 = new RelicDefinition(new RelicDefId("r_pool_1"), "Pool 1", "Pool 1", Rarity: RelicRarity.Common, FactionTag: FactionTags.Neutral);
-        var poolRelic2 = new RelicDefinition(new RelicDefId("r_pool_2"), "Pool 2", "Pool 2", Rarity: RelicRarity.Rare, FactionTag: FactionTags.Neutral);
+        var poolRelic1 = new RelicDefinition(new RelicDefId("r_pool_1"), "Pool 1", "Pool 1", Rarity: RelicRarity.Common, FactionTag: FactionTag.Neutral);
+        var poolRelic2 = new RelicDefinition(new RelicDefId("r_pool_2"), "Pool 2", "Pool 2", Rarity: RelicRarity.Rare, FactionTag: FactionTag.Neutral);
         return [StarterRelic, DummyOwnedRelic, Cipher, poolRelic1, poolRelic2];
     }
 
@@ -128,7 +128,7 @@ public sealed class MerchantsCipherTests
             new CardDefId($"c_{i}"),
             $"Card {i}",
             "Desc",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(CardType.Order, CardTargetRule.None),
             Rarity: i % 2 == 0 ? CardRarity.Rare : CardRarity.Common))

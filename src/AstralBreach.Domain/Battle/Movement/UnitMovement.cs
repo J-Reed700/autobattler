@@ -74,7 +74,7 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
         HexCoord current = origin.Value;
         for (int step = 0; step < steps && current != towardHex; step++)
         {
-            HexCoord? next = DashPath.BestOpenStepToward(current, towardHex, roster.Grid.IsInBounds, roster.Grid.IsOccupied);
+            HexCoord? next = DashPath.BestOpenStepToward(current, towardHex, roster.Grid);
             if (!next.HasValue || !roster.Grid.TryMove(unitId, next.Value))
             {
                 break;

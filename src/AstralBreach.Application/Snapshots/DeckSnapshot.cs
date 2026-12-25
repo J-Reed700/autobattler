@@ -6,5 +6,4 @@ public sealed record DeckSnapshot(
     int DrawPileCount,
     int DiscardPileCount,
     int DeployedPileCount,
-    int FracturedPileCount,
-    int ExhaustedPileCount);
+    int FracturedPileCount);

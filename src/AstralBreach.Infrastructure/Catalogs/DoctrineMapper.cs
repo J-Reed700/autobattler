@@ -18,8 +18,8 @@ internal static class DoctrineMapper
 
     private static DoctrineDefinition ToDefinition(DoctrineDto doctrine, EntryFields fields, IReadOnlyDictionary<AugmentDefId, TriggerDefinition> triggers) => new(
         Id: new DoctrineDefId(doctrine.Id),
-        Name: fields.StatedText(nameof(doctrine.Name), doctrine.Name),
-        Description: fields.StatedText(nameof(doctrine.Description), doctrine.Description),
+        Name: fields.NonBlankText(nameof(doctrine.Name), doctrine.Name),
+        Description: fields.NonBlankText(nameof(doctrine.Description), doctrine.Description),
         Triggers: fields.ResolveAll(nameof(doctrine.TriggerIds), doctrine.TriggerIds, id => new AugmentDefId(id), triggers));
 
     private sealed class DoctrineDto : ContentEntry

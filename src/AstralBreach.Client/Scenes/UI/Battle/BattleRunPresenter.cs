@@ -1,5 +1,6 @@
 using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Battle;
@@ -33,9 +34,7 @@ internal sealed class BattleRunPresenter
     /// <summary>Switches the run's battles to the other mode: blitz after tactical clash, tactical clash after blitz.</summary>
     public bool SwitchMode()
     {
-        BattleModeKind next = _run.GetSnapshot().Settings.Mode == BattleModeKind.TacticalClash
-            ? BattleModeKind.RealtimeBlitz
-            : BattleModeKind.TacticalClash;
+        BattleModeKind next = BattleModeToggle.Next(_run.GetSnapshot().Settings.Mode);
         return Done(_run.SetMode(next), $"switch its battles to {next}");
     }
 

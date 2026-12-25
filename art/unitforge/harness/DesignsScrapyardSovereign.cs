@@ -56,7 +56,7 @@ public static partial class Designs
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#7a2e1e")))
             .Style(MaterialSlot.Hide, SurfaceStyle.Satin(Rgb.FromHex("#4e3226")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#120e12")))
-            .Style(MaterialSlot.Lava, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#df540c"), molten), 0f, 1f,
+            .Style(MaterialSlot.Lava, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#df540c"), molten), 0f,
                 true))
             .Style(MaterialSlot.Energy, Kit.Ember("#ff8a2a"))
             .Glow(Rgb.FromHex("#ff8a2a"))

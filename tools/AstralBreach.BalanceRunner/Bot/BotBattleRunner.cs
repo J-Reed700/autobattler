@@ -44,13 +44,16 @@ internal static class BotBattleRunner
         var collector = new BattleTelemetryCollector(session.GetSnapshot());
         CommandPhasePlayer player = PlayerFor(catalog, session);
 
-        if (request.Mode == BattleModeKind.TacticalClash)
+        switch (request.Mode)
         {
-            PlayTacticalClash(session, player, collector);
-        }
-        else
-        {
-            PlayRealtimeBlitz(session, player, collector);
+            case BattleModeKind.TacticalClash:
+                PlayTacticalClash(session, player, collector);
+                break;
+            case BattleModeKind.RealtimeBlitz:
+                PlayRealtimeBlitz(session, player, collector);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(request), request.Mode, "Unhandled battle mode.");
         }
 
         collector.Observe(session.DrainVisualEvents());

@@ -19,9 +19,6 @@ namespace AstralBreach.Application.Services;
 /// </summary>
 internal sealed class BattleSnapshotBuilder
 {
-    // An enemy this close to a full mana bar is flagged as about to cast its ability.
-    private const double AbilityImminentManaFraction = 0.70;
-
     private readonly BattleAggregate _battle;
     private readonly ITargetingPolicy _targeting;
     private readonly IReadOnlyDictionary<UnitDefId, UnitDefinition> _unitCatalog;
@@ -56,20 +53,24 @@ internal sealed class BattleSnapshotBuilder
                     TicksRemaining: _battle.PulseTicksRemaining,
                     CanStart: mode.CanStartClashPulse(_battle)),
                 Polarity: _battle.Polarity,
-                CanPlayCards: mode.CanPlayCards(_battle)),
+                CanPlayCards: mode.CanPlayCards(_battle))
+            {
+                IsPolarityActive = _battle.IsPolarityActive
+            },
             Resources: new PlayerResourcesSnapshot(
                 Energy: _battle.Energy,
                 WholeEnergy: EnergyAffordability.WholeEnergy(_battle.Energy),
                 MaxEnergy: _battle.MaxEnergy,
                 BankedEnergy: _battle.BankedEnergyForNextPhase,
                 PreserveUnspentEnergy: _battle.PreserveUnspentEnergy,
-                Stars: _battle.Stars,
+                Embers: _battle.Embers,
                 Conduit: _battle.Conduit),
             Commander: new CommanderStatusSnapshot(
                 UnitId: _battle.PlayerCommanderId,
                 CurrentHp: _battle.PlayerCommander.CurrentHp,
                 MaxHp: _battle.PlayerCommander.Stats.MaxHp,
-                StepAvailable: _battle.CommanderStepAvailable),
+                StepAvailable: _battle.CommanderStepAvailable,
+                Stage: _battle.ShownPromotion(_battle.PlayerCommander)),
             Deck: BuildDeck(),
             Battlefield: BuildBattlefield(),
             Forecast: new EnemyForecastSnapshot(
@@ -93,9 +94,7 @@ internal sealed class BattleSnapshotBuilder
             Tier: _battle.Encounter.Tier,
             BossFight: _battle.Encounter.IsBoss ? new BossFightSnapshot(BossPact.IsAwakened(_battle.Encounter, _battle.SectorModifier) ? BossPactTermsSnapshot.OfThePact : null) : null,
             Sector: SectorModifierRules.For(_battle.SectorModifier),
-            EnemyScaling: new EnemyScalingSnapshot(
-                HpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.HpMultiplier - 1.0) * 100.0),
-                DamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.DamageMultiplier - 1.0) * 100.0)),
+            EnemyScaling: EnemyScalingMapper.From(_battle.SectorScaling.EnemyStats),
             Doctrine: BuildDoctrine(),
             Featured: EncounterTierRules.FeaturedEnemyOf(_battle.Encounter, _unitCatalog, _battle.ActNumber, _battle.BreachDepth, _battle.SectorModifier));
 
@@ -105,8 +104,7 @@ internal sealed class BattleSnapshotBuilder
             DrawPileCount: _battle.Deck.DrawPile.Count,
             DiscardPileCount: _battle.Deck.DiscardPile.Count,
             DeployedPileCount: _battle.Deck.DeployedPile.Count,
-            FracturedPileCount: _battle.Deck.FracturedPile.Count,
-            ExhaustedPileCount: _battle.Deck.ExhaustedPile.Count);
+            FracturedPileCount: _battle.Deck.FracturedPile.Count);
 
     private UnitSnapshot BuildUnit(Unit u) =>
         UnitSnapshotMapper.Map(u, PositionOf(u), _battle.Grid.FootprintOf(u.Id), _battle.CanRepositionUnit(u.Id), _battle.ShownPromotion(u));
@@ -133,19 +131,21 @@ internal sealed class BattleSnapshotBuilder
                 Description: c.Definition.Description,
                 Rarity: c.Definition.Rarity,
                 IsHero: c.Definition.IsHero(_unitCatalog),
-                Targeting: c.Definition.Play.Targeting()),
+                Targeting: c.Definition.Play.Targeting(),
+                ArtKind: c.Definition.ArtKind),
             Cost: new CardCostSnapshot(
                 Energy: EnergyCostMapper.Of(c),
-                StarCost: c.Definition.Cost.Stars,
+                EmberCost: c.Definition.Cost.Ember,
                 HasEnoughEnergy: EnergyAffordability.CanPayFor(_battle.Energy, c.EnergyCost),
-                HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c),
-                CanPayHealthCost: HealthAffordability.CanPayFor(_battle.PlayerCommander.CurrentHp, c)),
+                HasEnoughEmbers: EmberAffordability.CanPayFor(_battle.Embers, c),
+                CanPayHealthCost: HealthAffordability.CanPayFor(_battle.PlayerCommander.CurrentHp, c),
+                Refusal: CardCostJudge.RefusalFor(c, _battle)),
             Payload: new CardPayloadSnapshot(
                 DeployUnitDefId: c.Definition.Play.DeployUnitDefId,
                 IsLegendaryHero: deployUnit is not null && deployUnit.Profile.IsLegendaryHero,
                 IsReforming: deployUnit is not null && deployUnit.Reforming,
                 AugmentSlot: augmentSlot,
-                StarsGranted: c.Definition.Play.StarsGranted),
+                EmbersGranted: c.Definition.Play.EmbersGranted),
             Loadout: new CardLoadoutSnapshot(
                 UpgradeLevel: c.UpgradeLevel,
                 StartingTier: c.StartingTier,
@@ -175,7 +175,12 @@ internal sealed class BattleSnapshotBuilder
             TraitSynergyService.Tier2Threshold,
             BlightBonuses.BurnIntervalSeconds,
             BlightBonuses.StacksShedPerBurn,
-            side == Faction.Player ? _playerSwarmSummonName : _enemySwarmSummonName);
+            side switch
+            {
+                Faction.Player => _playerSwarmSummonName,
+                Faction.Enemy => _enemySwarmSummonName,
+                _ => throw new ArgumentOutOfRangeException(nameof(side), side, "Unknown faction.")
+            });
         return [.. active.Select(t => new TraitSynergySnapshot(t.Trait, t.UniqueUnitCount, t.ActiveTier, t.NextThreshold, t.Bonuses, figures))];
     }
 
@@ -205,7 +210,7 @@ internal sealed class BattleSnapshotBuilder
             TargetSelection? selection = playerTargets.Count > 0
                 ? _targeting.SelectTarget(new TargetingContext(enemyEntry, playerTargets, enemyAllies, _battle.Threat))
                 : null;
-            bool willCastAbilitySoon = enemy.Stats.Mana.Max > 0 && enemy.Mana >= enemy.Stats.Mana.Max * AbilityImminentManaFraction;
+            bool willCastAbilitySoon = enemy.IsAbilityImminent;
 
             intents.Add(new EnemyIntentSnapshot(
                 EnemyUnitId: enemy.Id,

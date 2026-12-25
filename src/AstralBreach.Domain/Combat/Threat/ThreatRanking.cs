@@ -38,7 +38,7 @@ internal static class ThreatRanking
         return hasBest ? (best, bestThreat) : null;
     }
 
-    private static bool IsBetter<TTie>(double threat, TTie tie, double bestThreat, TTie bestTie)
+    public static bool IsBetter<TTie>(double threat, TTie tie, double bestThreat, TTie bestTie)
         where TTie : IComparable<TTie>
     {
         double delta = threat - bestThreat;

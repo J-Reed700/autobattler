@@ -30,7 +30,7 @@ public static partial class Designs
             .Style(MaterialSlot.Trim, TwoTone.Of("#dca944", 0.10f, 0.05f))
             .Style(MaterialSlot.Crystal, Hardlight.Style)
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#62f4ff"), cyanRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#62f4ff"), cyanRamp), 0f, true))
             .Glow(Rgb.FromHex("#5ff2ff"))
             .Backdropped(Rgb.FromHex("#0b1c2e"))
             .Scaled((champion ? 1.06f : 1.12f) * tier.Size());

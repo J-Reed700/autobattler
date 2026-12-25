@@ -33,8 +33,16 @@ internal static class MapNodePhases
     };
 
     /// <summary>The phase a battle won on a node of <paramref name="nodeType"/> leads to, unless it wins the run.</summary>
-    public static RunPhase AfterBattleWon(MapNodeType nodeType) =>
-        nodeType == MapNodeType.Boss ? RunPhase.ActTransition : RunPhase.BattleReward;
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="nodeType"/> is not a battle node.</exception>
+    public static RunPhase AfterBattleWon(MapNodeType nodeType) => nodeType switch
+    {
+        MapNodeType.Boss => RunPhase.ActTransition,
+        MapNodeType.Skirmish or MapNodeType.Elite => RunPhase.BattleReward,
+        MapNodeType.ForgeCamp or MapNodeType.VoidMarket or MapNodeType.AnomalyShrine or
+            MapNodeType.TreasureVault or MapNodeType.ArmoryRelay =>
+            throw new ArgumentOutOfRangeException(nameof(nodeType), nodeType, $"Node type {nodeType} is not a battle node."),
+        _ => throw new ArgumentOutOfRangeException(nameof(nodeType), nodeType, $"Undefined node type {nodeType}.")
+    };
 
     /// <summary>
     /// Whether a run can be in <paramref name="phase"/> on a node of <paramref name="nodeType"/> before going back to the

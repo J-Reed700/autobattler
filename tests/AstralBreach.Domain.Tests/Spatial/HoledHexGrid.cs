@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 
@@ -6,10 +5,9 @@ namespace AstralBreach.Domain.Tests.Spatial;
 
 /// <summary>
 /// A rectangular hex grid with holes (hexes that are not on the board) and occupied hexes, for pathfinder tests. It
-/// answers what a pathfinder reads, bounds, occupancy and neighbors, the way <see cref="BattlefieldGrid"/> does, and
-/// refuses the unit and zone queries no pathfinder makes.
+/// answers what a pathfinder reads: bounds, occupancy and neighbors, the way <see cref="BattlefieldGrid"/> does.
 /// </summary>
-internal sealed class HoledHexGrid : IHexGridReadOnly
+internal sealed class HoledHexGrid : IHexNavigationGrid
 {
     private readonly HashSet<HexCoord> _hexes;
     private readonly HashSet<HexCoord> _occupied;
@@ -39,33 +37,4 @@ internal sealed class HoledHexGrid : IHexGridReadOnly
     public bool IsOccupied(HexCoord coord) => _occupied.Contains(coord);
 
     public IEnumerable<HexCoord> GetValidNeighbors(HexCoord coord) => coord.GetNeighbors().Where(IsInBounds);
-
-    public UnitId? GetOccupant(HexCoord coord) => throw new NotSupportedException("A pathfinder grid holds no units.");
-
-    public HexCoord? GetUnitPosition(UnitId unitId) => throw new NotSupportedException("A pathfinder grid holds no units.");
-
-    public UnitFootprint FootprintOf(UnitId unitId) => throw new NotSupportedException("A pathfinder grid holds no units.");
-
-    public ImmutableArray<HexCoord> OccupiedHexesOf(UnitId unitId) => throw new NotSupportedException("A pathfinder grid holds no units.");
-
-    public bool CanPlace(HexCoord anchor, UnitFootprint footprint) =>
-        throw new NotSupportedException("A pathfinder grid does not place units.");
-
-    public int DistanceBetween(UnitId a, UnitId b) => throw new NotSupportedException("A pathfinder grid holds no units.");
-
-    public int DistanceFromHexToUnit(HexCoord hex, UnitId unit) => throw new NotSupportedException("A pathfinder grid holds no units.");
-
-    public IReadOnlyList<HexCoord> NeighborsOf(UnitId unit) => throw new NotSupportedException("A pathfinder grid holds no units.");
-
-    public bool IsInStartingZone(Faction faction, HexCoord coord) =>
-        throw new NotSupportedException("A pathfinder grid has no starting zones.");
-
-    public bool IsOnFrontline(HexCoord coord) =>
-        throw new NotSupportedException("A pathfinder grid has no frontline.");
-
-    public HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null) =>
-        throw new NotSupportedException("A pathfinder grid does not place units.");
-
-    public HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint) =>
-        throw new NotSupportedException("A pathfinder grid does not place units.");
 }

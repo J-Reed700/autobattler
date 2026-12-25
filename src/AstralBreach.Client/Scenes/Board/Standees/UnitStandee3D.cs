@@ -106,7 +106,13 @@ public sealed partial class UnitStandee3D : Node3D
     {
         ArgumentNullException.ThrowIfNull(cosmetics);
         Build();
-        if (_cosmetics.Wear(cosmetics, Size.CardRestHeight) && Snapshot is { } unit)
+        if (_cosmetics.IsWearing(cosmetics))
+        {
+            return;
+        }
+
+        _cosmetics.Wear(cosmetics, Size.CardRestHeight);
+        if (Snapshot is { } unit)
         {
             Show(unit);
         }

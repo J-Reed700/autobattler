@@ -17,13 +17,12 @@ public sealed class EnergyBankTests
     }
 
     [Fact]
-    public void NegativePlayerEnergyGivenDuringAClashTakesNothingFromTheBank()
+    public void NegativePlayerEnergyGivenDuringAClashThrows()
     {
         BattleAggregate battle = InAClash();
         battle.BankPlayerEnergy(2);
 
-        battle.AddPlayerEnergy(-1.0);
-
+        Assert.Throws<ArgumentOutOfRangeException>(() => battle.AddPlayerEnergy(-1.0));
         Assert.Equal(2, battle.BankedEnergyForNextPhase);
     }
 
@@ -48,13 +47,12 @@ public sealed class EnergyBankTests
     }
 
     [Fact]
-    public void ANegativeAmountTakesNothingFromTheBank()
+    public void ANegativeBankAmountThrows()
     {
         BattleAggregate battle = InAClash();
         battle.BankPlayerEnergy(2);
 
-        battle.BankPlayerEnergy(-1);
-
+        Assert.Throws<ArgumentOutOfRangeException>(() => battle.BankPlayerEnergy(-1));
         Assert.Equal(2, battle.BankedEnergyForNextPhase);
     }
 

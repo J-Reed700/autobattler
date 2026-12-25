@@ -14,48 +14,56 @@ namespace AstralBreach.Art.Units.Humans;
 /// </summary>
 public static class HumanHead
 {
+    public static bool WearsClosedHelm(HeadKind kind, HumanoidArchetype archetype) =>
+        kind is HeadKind.Crested or HeadKind.Horned
+        || (kind == HeadKind.Visor && archetype is HumanoidArchetype.Bulwark or HumanoidArchetype.Vanguard);
+
     public static void Build(
         ModelBuilder model,
         HumanSkeleton skeleton,
         HeadKind kind,
         (HumanoidArchetype Archetype, HumanLook Look) wearer,
-        bool sculpt3DEyes = true)
+        EyeDetail eyes)
     {
         ArgumentNullException.ThrowIfNull(model);
         ArgumentNullException.ThrowIfNull(skeleton);
         switch (kind)
         {
-            case HeadKind.Visor when wearer.Archetype is HumanoidArchetype.Bulwark or HumanoidArchetype.Vanguard:
-                HelmSculptor.Sallet(model, skeleton, sculpt3DEyes);
+            case HeadKind.Visor when WearsClosedHelm(kind, wearer.Archetype):
+                HelmSculptor.Sallet(model, skeleton, eyes);
                 break;
             case HeadKind.Crested:
-                HelmSculptor.Sallet(model, skeleton, sculpt3DEyes);
+                HelmSculptor.Sallet(model, skeleton, eyes);
                 HelmSculptor.Crest(model, skeleton);
                 break;
             case HeadKind.Horned:
-                HelmSculptor.Sallet(model, skeleton, sculpt3DEyes);
+                HelmSculptor.Sallet(model, skeleton, eyes);
                 HelmSculptor.Horns(model, skeleton);
                 break;
             case HeadKind.Hood:
-                Hooded(model, skeleton, sculpt3DEyes);
+                Hooded(model, skeleton, eyes);
                 break;
             case HeadKind.Skull:
-                Skull(model, skeleton, sculpt3DEyes);
+                Skull(model, skeleton, eyes);
                 break;
             case HeadKind.Monoeye:
                 float h = skeleton.Build.HeadUnit;
-                HeadBuilder.Build(model, HeadKind.Monoeye, skeleton.Spine.Head, new Vector3(0.115f, 0.13f, 0.125f) * h, 0u, sculpt3DEyes);
+                HeadBuilder.Build(model, HeadKind.Monoeye, skeleton.Spine.Head, new Vector3(0.115f, 0.13f, 0.125f) * h, 0u, eyes);
                 break;
-            default:
-                Bare(model, skeleton, wearer.Look, sculpt3DEyes);
+            case HeadKind.Visor:
+            case HeadKind.Crowned:
+            case HeadKind.Haloed:
+                Bare(model, skeleton, wearer.Look, eyes);
                 Regalia(model, skeleton, kind);
                 break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported head kind.");
         }
     }
 
-    private static void Bare(ModelBuilder model, HumanSkeleton skeleton, HumanLook look, bool sculpt3DEyes)
+    private static void Bare(ModelBuilder model, HumanSkeleton skeleton, HumanLook look, EyeDetail eyes)
     {
-        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair, sculpt3DEyes);
+        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair, eyes);
         HairSculptor.Sculpt(model, skeleton, look.Style, MaterialSlot.Hair);
         if (look.Beard)
         {
@@ -89,10 +97,10 @@ public static class HumanHead
     /// A cowl standing well off the skull, peaked at the back and draped onto the shoulders, its opening carved deep
     /// so the face sits in shadow behind a cloth mask with two lit eyes. The mask and eyes go in after the carve.
     /// </summary>
-    private static void Hooded(ModelBuilder model, HumanSkeleton skeleton, bool sculpt3DEyes)
+    private static void Hooded(ModelBuilder model, HumanSkeleton skeleton, EyeDetail eyes)
     {
         float h = skeleton.Build.HeadUnit;
-        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair, sculpt3DEyes);
+        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair, eyes);
         SculptBuilder head = skeleton.HeadFrame(model).NewGroup();
         head.Scoped(Vector3.Zero, Quaternion.Identity, g =>
         {
@@ -102,14 +110,14 @@ public static class HumanHead
              .Carve(new EllipsoidShape(new Vector3(0.09f, 0.11f, 0.1f) * h), new Vector3(0f, -0.005f, 0.17f) * h, null, 0.015f * h);
         });
         head.Ellipsoid(new Vector3(0f, -0.075f, 0.05f) * h, new Vector3(0.08f, 0.045f, 0.06f) * h, MaterialSlot.Hide);
-        if (sculpt3DEyes)
+        if (eyes == EyeDetail.Sculpted3D)
         {
             head.Pair(new SphereShape(0.011f * h), new Vector3(0.036f, -0.004f, 0.095f) * h, MaterialSlot.Energy);
         }
     }
 
     /// <summary>The bare skull of the risen dead, with witch-light in the sockets.</summary>
-    private static void Skull(ModelBuilder model, HumanSkeleton skeleton, bool sculpt3DEyes)
+    private static void Skull(ModelBuilder model, HumanSkeleton skeleton, EyeDetail eyes)
     {
         float h = skeleton.Build.HeadUnit;
         SculptBuilder head = skeleton.HeadFrame(model).NewGroup();
@@ -120,7 +128,7 @@ public static class HumanHead
              .Carve(new SphereShape(0.026f * h), new Vector3(0.037f, -0.004f, 0.1f) * h, null, 0.008f * h)
              .Carve(new SphereShape(0.026f * h), new Vector3(-0.037f, -0.004f, 0.1f) * h, null, 0.008f * h);
         });
-        if (sculpt3DEyes)
+        if (eyes == EyeDetail.Sculpted3D)
         {
             head.Pair(new SphereShape(0.012f * h), new Vector3(0.036f, -0.004f, 0.09f) * h, MaterialSlot.Energy);
         }

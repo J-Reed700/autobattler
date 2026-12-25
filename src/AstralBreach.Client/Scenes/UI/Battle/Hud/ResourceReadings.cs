@@ -8,17 +8,17 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 /// The conditional tactical resource pills: Ember for Forge, Polarity and Conduit for Eclipse. Each is null while the
 /// battle gives it nothing to show.
 /// </summary>
-internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarity)
+internal sealed record ResourceReadings(PillReading? Embers, PillReading? Polarity)
 {
-    public bool AnyShown => Stars is not null || Polarity is not null;
+    public bool AnyShown => Embers is not null || Polarity is not null;
 
-    public static ResourceReadings For(BattleSnapshot battle) => new(StarsOf(battle), PolarityOf(battle));
+    public static ResourceReadings For(BattleSnapshot battle) => new(EmbersOf(battle), PolarityOf(battle));
 
     /// <summary>The Ember pill, shown once the player has Ember, a hand card spends or grants it, or a Forge unit fields.</summary>
-    private static PillReading? StarsOf(BattleSnapshot battle)
+    private static PillReading? EmbersOf(BattleSnapshot battle)
     {
-        int embers = battle.Resources.Stars;
-        bool handUsesEmber = battle.Deck.Hand.Any(card => card.Cost.StarCost > 0 || card.Payload.StarsGranted > 0);
+        int embers = battle.Resources.Embers;
+        bool handUsesEmber = battle.Deck.Hand.Any(card => card.Cost.EmberCost > 0 || card.Payload.EmbersGranted > 0);
         if (embers <= 0 && !handUsesEmber && !HasPlayerTrait(battle, UnitTrait.Forge))
         {
             return null;
@@ -30,15 +30,15 @@ internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarit
             CodexHint.AfterReading($"Persistent {EmberText.Unit(embers)}: {embers}\nCarries across Clash Pulses without decaying to pay Ember ({EmberText.Glyph}) costs on Forge cards."));
     }
 
-    /// <summary>The Polarity pill, shown once the player has conduit or an Eclipse unit fields.</summary>
+    /// <summary>The Polarity pill, shown whenever polarity is active in the battle.</summary>
     private static PillReading? PolarityOf(BattleSnapshot battle)
     {
-        int conduit = battle.Resources.Conduit;
-        if (conduit <= 0 && !HasPlayerTrait(battle, UnitTrait.Eclipse))
+        if (!battle.Flow.IsPolarityActive)
         {
             return null;
         }
 
+        int conduit = battle.Resources.Conduit;
         return battle.Flow.Polarity == BattlePolarity.Solar
             ? new PillReading(
                 $"☀ SOLAR · CONDUIT +{conduit}",
@@ -53,5 +53,5 @@ internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarit
     // A trait the player's side has active, or that one of its units on the board carries.
     private static bool HasPlayerTrait(BattleSnapshot battle, UnitTrait trait) =>
         battle.Battlefield.ActiveTraits.Any(active => active.Trait == trait && active.UniqueUnitCount > 0)
-        || battle.Battlefield.Units.Any(unit => unit.Faction == Faction.Player && unit.Profile.Traits is not null && unit.Profile.Traits.Contains(trait));
+        || battle.Battlefield.Units.Any(unit => unit.Faction == Faction.Player && unit.Profile.Traits.Contains(trait));
 }

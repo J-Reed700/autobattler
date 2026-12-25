@@ -291,7 +291,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[1]~/[1]
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "1/3"
+  text = "1/5"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[2]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (1.0000, 24.0000)

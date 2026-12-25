@@ -12,10 +12,10 @@ namespace AstralBreach.Client.Tests.Presentation;
 /// </summary>
 public sealed class ForgeCampTextTests
 {
-    private static readonly ForgeRestSnapshot QuarterRest = new(MaxHpPercent: 25, Heal: 25, HpAfter: 75);
+    private static readonly ForgeRestSnapshot QuarterRest = new(MaxHpPercent: 25, Heal: 25, HpAfter: 75, ActualGain: 25);
 
     /// <summary>A 25% rest on an 80 HP hull at 70 HP: it heals 20 but gains only 10, so every figure differs.</summary>
-    private static readonly ForgeRestSnapshot CappedQuarterRest = new(MaxHpPercent: 25, Heal: 20, HpAfter: 80);
+    private static readonly ForgeRestSnapshot CappedQuarterRest = new(MaxHpPercent: 25, Heal: 20, HpAfter: 80, ActualGain: 10);
 
     [Fact]
     public void TheTabTooltipStatesTheShareTheRestRepairs()
@@ -64,7 +64,7 @@ public sealed class ForgeCampTextTests
         0,
         new UnitDefId("unit_test"),
         "Test Commander",
-        FactionTags.Neutral,
+        FactionTag.Neutral,
         new CommanderBlurb("Tester", "A test commander."),
         new StartingKit(new RelicDefId("relic_test"), DeckCardIds: []));
 }

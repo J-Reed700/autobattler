@@ -22,8 +22,8 @@ public sealed class ScreenCoverage
 
     private readonly HashSet<SmokeCheckpoint> _covered = [];
 
-    /// <summary>Records <paramref name="checkpoint"/>; returns true the first time it is reached.</summary>
-    public bool Mark(SmokeCheckpoint checkpoint) => _covered.Add(checkpoint);
+    /// <summary>Records <paramref name="checkpoint"/> as covered.</summary>
+    public void Mark(SmokeCheckpoint checkpoint) => _covered.Add(checkpoint);
 
     public bool IsCovered(SmokeCheckpoint checkpoint) => _covered.Contains(checkpoint);
 

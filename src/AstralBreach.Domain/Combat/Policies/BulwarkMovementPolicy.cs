@@ -64,21 +64,35 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
 
     private static (PositionedUnit Vip, PositionedUnit Threat)? FindThreatenedVip(MovementSituation situation)
     {
-        IEnumerable<PositionedUnit> vips = situation.Allies
-            .Where(a => a.Unit.IsLeader || IsWoundedProtectee(a.Unit))
-            .OrderBy(a => a.Unit.IsLeader ? 0 : 1)
-            .ThenBy(a => a.Unit.CurrentHp / (double)a.Unit.Stats.MaxHp)
-            .ThenBy(a => a.Unit.Id);
+        IReadOnlyList<PositionedUnit> allies = situation.Allies;
+        PositionedUnit? bestVip = null;
+        PositionedUnit? bestThreat = null;
+        (int LeaderRank, double HpRatio, UnitId Id) bestKey = default;
 
-        foreach (PositionedUnit vip in vips)
+        for (int i = 0; i < allies.Count; i++)
         {
-            if (FindClosestThreat(vip, situation.Enemies) is { } threat)
+            PositionedUnit ally = allies[i];
+            bool isLeader = ally.Unit.IsLeader;
+            if (!isLeader && !IsWoundedProtectee(ally.Unit))
             {
-                return (vip, threat);
+                continue;
+            }
+
+            var key = (isLeader ? 0 : 1, ally.Unit.CurrentHp / (double)ally.Unit.Stats.MaxHp, ally.Unit.Id);
+            if (bestVip.HasValue && key.CompareTo(bestKey) >= 0)
+            {
+                continue;
+            }
+
+            if (FindClosestThreat(ally, situation.Enemies) is { } threat)
+            {
+                bestVip = ally;
+                bestThreat = threat;
+                bestKey = key;
             }
         }
 
-        return null;
+        return bestVip.HasValue ? (bestVip.Value, bestThreat!.Value) : null;
     }
 
     private static PositionedUnit? FindClosestThreat(PositionedUnit vip, IReadOnlyList<PositionedUnit> enemies)
@@ -106,14 +120,13 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
 
     private static HexCoord? ChooseInterceptHex(HexCoord actorPos, PositionedUnit vip, PositionedUnit threat, IHexGridReadOnly grid)
     {
-        IEnumerable<HexCoord> neighbors = grid.GetUnitPosition(vip.Unit.Id).HasValue
-            ? grid.NeighborsOf(vip.Unit.Id)
-            : grid.GetValidNeighbors(vip.Pos);
+        IReadOnlyList<HexCoord> neighbors = UnitNeighbors.Around(grid, vip);
 
         HexCoord? best = null;
         (int ThreatDist, int ActorDist, HexCoord Hex) bestKey = default;
-        foreach (HexCoord hex in neighbors)
+        for (int i = 0; i < neighbors.Count; i++)
         {
+            HexCoord hex = neighbors[i];
             if (grid.IsOccupied(hex))
             {
                 continue;

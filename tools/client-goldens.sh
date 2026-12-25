@@ -209,7 +209,7 @@ play_scene() {
   wait "$godot_pid" || godot_exit=$?
 
   local last_line
-  last_line="$(grep -v '^[[:space:]]*$' "$log" | tail -n 1)"
+  last_line="$(grep -v '^[[:space:]]*$' "$log" | tail -n 1 || true)"
   if [[ "$stalled" -eq 1 ]]; then
     echo "Godot printed nothing for ${STALL_SECONDS} s and was killed; its last line: $last_line"
   fi

@@ -16,6 +16,9 @@ public static partial class SdfOverrideApplier
     private static readonly Regex SafeIdPattern = SafeIdRegex();
 
     /// <summary>Applies any saved RGBA overrides for (<paramref name="kind"/>, <paramref name="key"/>, <paramref name="tierKey"/>) to <paramref name="canvas"/>.</summary>
+    /// <exception cref="ArgumentException"><paramref name="kind"/> or <paramref name="key"/> contains unsupported characters or is blank.</exception>
+    /// <exception cref="DirectoryNotFoundException">An explicit <paramref name="overridesRoot"/> does not exist.</exception>
+    /// <exception cref="InvalidDataException">The override file is malformed.</exception>
     public static bool ApplyIfPresent(
         PixelCanvas canvas,
         string kind,
@@ -24,10 +27,8 @@ public static partial class SdfOverrideApplier
         string? overridesRoot = null)
     {
         ArgumentNullException.ThrowIfNull(canvas);
-        if (!IsSafeIdentifier(kind) || !IsSafeIdentifier(key))
-        {
-            return false;
-        }
+        RequireSafeIdentifier(kind, nameof(kind));
+        RequireSafeIdentifier(key, nameof(key));
 
         string? root = ResolveOverridesRoot(overridesRoot);
         if (root is null)
@@ -51,31 +52,51 @@ public static partial class SdfOverrideApplier
         return true;
     }
 
-    private static bool IsSafeIdentifier(string? value) =>
-        !string.IsNullOrWhiteSpace(value) && SafeIdPattern.IsMatch(value);
+    private static void RequireSafeIdentifier(string? value, string paramName)
+    {
+        if (string.IsNullOrWhiteSpace(value) || !SafeIdPattern.IsMatch(value))
+        {
+            throw new ArgumentException($"Override {paramName} '{value}' must match ^[A-Za-z0-9_-]+$.", paramName);
+        }
+    }
 
     private static PixelOverrideSet? TryLoadTierOverride(string filePath, string tierKey)
     {
-        using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(filePath));
+        using JsonDocument doc = ParseDocument(filePath);
         if (!doc.RootElement.TryGetProperty("tiers", out JsonElement tiers) || tiers.ValueKind != JsonValueKind.Object)
+        {
+            throw new InvalidDataException($"Override file '{filePath}' is missing a 'tiers' object.");
+        }
+
+        if (!TryGetTierElement(tiers, tierKey, out JsonElement tierEl))
         {
             return null;
         }
 
-        if (!TryGetTierElement(tiers, tierKey, out JsonElement tierEl)
-            || !tierEl.TryGetProperty("rgbaLayers", out JsonElement layersEl)
-            || layersEl.ValueKind != JsonValueKind.Array)
+        if (!tierEl.TryGetProperty("rgbaLayers", out JsonElement layersEl) || layersEl.ValueKind != JsonValueKind.Array)
         {
-            return null;
+            throw new InvalidDataException($"Override tier '{tierKey}' in '{filePath}' is missing an 'rgbaLayers' array.");
         }
 
         ImmutableArray<RgbaOverrideLayer>.Builder layers = ImmutableArray.CreateBuilder<RgbaOverrideLayer>();
         foreach (JsonElement layerEl in layersEl.EnumerateArray())
         {
-            layers.Add(ParseLayer(layerEl));
+            layers.Add(ParseLayer(layerEl, filePath));
         }
 
         return layers.Count == 0 ? null : new PixelOverrideSet([], layers.ToImmutable());
+    }
+
+    private static JsonDocument ParseDocument(string filePath)
+    {
+        try
+        {
+            return JsonDocument.Parse(File.ReadAllText(filePath));
+        }
+        catch (JsonException ex)
+        {
+            throw new InvalidDataException($"Override file '{filePath}' contains invalid JSON.", ex);
+        }
     }
 
     private static bool TryGetTierElement(JsonElement tiers, string tierKey, out JsonElement tierEl)
@@ -96,53 +117,62 @@ public static partial class SdfOverrideApplier
         return false;
     }
 
-    private static RgbaOverrideLayer ParseLayer(JsonElement layerEl)
+    private static RgbaOverrideLayer ParseLayer(JsonElement layerEl, string filePath)
     {
+        if (layerEl.ValueKind != JsonValueKind.Object)
+        {
+            throw new InvalidDataException($"Override layer in '{filePath}' must be a JSON object.");
+        }
+
         string id = ReadString(layerEl, "id", "rgba-1");
         string name = ReadString(layerEl, "name", "RGBA");
         bool visible = !layerEl.TryGetProperty("visible", out JsonElement visEl) || visEl.GetBoolean();
         bool locked = layerEl.TryGetProperty("locked", out JsonElement lckEl) && lckEl.GetBoolean();
         float opacity = layerEl.TryGetProperty("opacity", out JsonElement opEl) ? opEl.GetSingle() : 1f;
         RgbaBlendMode blend = ParseBlendMode(ReadString(layerEl, "blendMode", "normal"));
+        ImmutableArray<RgbaOverridePixel> pixels = ParsePixels(layerEl, filePath);
+        return new RgbaOverrideLayer(id, name, visible, locked, opacity, blend, pixels);
+    }
+
+    private static ImmutableArray<RgbaOverridePixel> ParsePixels(JsonElement layerEl, string filePath)
+    {
+        if (!layerEl.TryGetProperty("pixels", out JsonElement pxArray))
+        {
+            return [];
+        }
+
+        if (pxArray.ValueKind != JsonValueKind.Array)
+        {
+            throw new InvalidDataException($"Override layer 'pixels' in '{filePath}' must be an array.");
+        }
 
         ImmutableArray<RgbaOverridePixel>.Builder pixels = ImmutableArray.CreateBuilder<RgbaOverridePixel>();
-        if (layerEl.TryGetProperty("pixels", out JsonElement pxArray) && pxArray.ValueKind == JsonValueKind.Array)
+        foreach (JsonElement pxEl in pxArray.EnumerateArray())
         {
-            foreach (JsonElement pxEl in pxArray.EnumerateArray())
-            {
-                if (TryParsePixel(pxEl, out RgbaOverridePixel pixel))
-                {
-                    pixels.Add(pixel);
-                }
-            }
+            pixels.Add(ParsePixel(pxEl, filePath));
         }
 
-        return new RgbaOverrideLayer(id, name, visible, locked, opacity, blend, pixels.ToImmutable());
+        return pixels.ToImmutable();
     }
 
-    private static bool TryParsePixel(JsonElement pxEl, out RgbaOverridePixel pixel)
+    private static RgbaOverridePixel ParsePixel(JsonElement pxEl, string filePath)
     {
-        pixel = default;
-        if (!pxEl.TryGetProperty("x", out JsonElement xEl) || !pxEl.TryGetProperty("y", out JsonElement yEl))
+        if (pxEl.ValueKind != JsonValueKind.Object
+            || !pxEl.TryGetProperty("x", out JsonElement xEl)
+            || !pxEl.TryGetProperty("y", out JsonElement yEl))
         {
-            return false;
+            throw new InvalidDataException($"Override pixel in '{filePath}' must be an object with integer 'x' and 'y'.");
         }
 
-        string raw = pxEl.TryGetProperty("rgba", out JsonElement rgbaEl)
+        string raw = pxEl.TryGetProperty("rgba", out JsonElement rgbaEl) && rgbaEl.ValueKind == JsonValueKind.String
             ? rgbaEl.GetString() ?? string.Empty
             : ReadString(pxEl, "hex", string.Empty);
-        if (!TryParseHexRgba(raw, out Rgba32 color))
-        {
-            return false;
-        }
-
-        pixel = new RgbaOverridePixel(xEl.GetInt32(), yEl.GetInt32(), color);
-        return true;
+        Rgba32 color = ParseHexRgba(raw, filePath);
+        return new RgbaOverridePixel(xEl.GetInt32(), yEl.GetInt32(), color);
     }
 
-    private static bool TryParseHexRgba(string raw, out Rgba32 color)
+    private static Rgba32 ParseHexRgba(string raw, string filePath)
     {
-        color = default;
         ReadOnlySpan<char> s = raw.AsSpan().Trim();
         if (s.StartsWith('#'))
         {
@@ -151,24 +181,14 @@ public static partial class SdfOverrideApplier
 
         if (s.Length is not 6 and not 8 || !AllHexDigits(s))
         {
-            return false;
+            throw new InvalidDataException($"Invalid RGBA hex '{raw}' in '{filePath}'.");
         }
 
-        if (!byte.TryParse(s[0..2], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte r)
-            || !byte.TryParse(s[2..4], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte g)
-            || !byte.TryParse(s[4..6], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte b))
-        {
-            return false;
-        }
-
-        byte a = 255;
-        if (s.Length == 8 && !byte.TryParse(s[6..8], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out a))
-        {
-            return false;
-        }
-
-        color = new Rgba32(r, g, b, a);
-        return true;
+        byte r = byte.Parse(s[0..2], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        byte g = byte.Parse(s[2..4], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        byte b = byte.Parse(s[4..6], NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+        byte a = s.Length == 8 ? byte.Parse(s[6..8], NumberStyles.HexNumber, CultureInfo.InvariantCulture) : (byte)255;
+        return new Rgba32(r, g, b, a);
     }
 
     private static bool AllHexDigits(ReadOnlySpan<char> span)
@@ -184,17 +204,13 @@ public static partial class SdfOverrideApplier
         return true;
     }
 
-    private static RgbaBlendMode ParseBlendMode(string raw)
+    private static RgbaBlendMode ParseBlendMode(string raw) => raw.Trim().ToLowerInvariant() switch
     {
-        string normalized = raw.Trim().ToLowerInvariant();
-        return normalized switch
-        {
-            "" or "normal" => RgbaBlendMode.Normal,
-            "multiply" => RgbaBlendMode.Multiply,
-            "add" or "screen" => RgbaBlendMode.Add,
-            _ => throw new InvalidDataException($"Unknown RGBA blendMode '{raw}'."),
-        };
-    }
+        "" or "normal" => RgbaBlendMode.Normal,
+        "multiply" => RgbaBlendMode.Multiply,
+        "add" or "screen" => RgbaBlendMode.Add,
+        _ => throw new InvalidDataException($"Unknown RGBA blendMode '{raw}'."),
+    };
 
     private static string ReadString(JsonElement el, string prop, string fallback) =>
         el.TryGetProperty(prop, out JsonElement val) && val.ValueKind == JsonValueKind.String
@@ -205,11 +221,21 @@ public static partial class SdfOverrideApplier
     {
         if (!string.IsNullOrWhiteSpace(explicitRoot))
         {
-            return Directory.Exists(explicitRoot) ? explicitRoot : null;
+            return Directory.Exists(explicitRoot)
+                ? explicitRoot
+                : throw new DirectoryNotFoundException($"Override root directory '{explicitRoot}' does not exist.");
         }
 
-        foreach (string probe in (string[])[Directory.GetCurrentDirectory(), AppContext.BaseDirectory])
+        string cwd = Directory.GetCurrentDirectory();
+        string baseDir = AppContext.BaseDirectory;
+        string?[] probes = string.Equals(cwd, baseDir, StringComparison.Ordinal) ? [cwd] : [cwd, baseDir];
+        foreach (string? probe in probes)
         {
+            if (probe is null)
+            {
+                continue;
+            }
+
             for (DirectoryInfo? dir = new(probe); dir is not null; dir = dir.Parent)
             {
                 string candidate = Path.Combine(dir.FullName, "data", "art_overrides");

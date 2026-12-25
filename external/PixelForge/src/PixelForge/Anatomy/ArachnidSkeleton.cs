@@ -9,39 +9,43 @@ namespace PixelForge.Anatomy;
 /// Solved six-legged arthropod skeleton with M-arched two-bone IK legs and raptorial forelimb sockets.
 /// </summary>
 public sealed record ArachnidSkeleton(
-    Vector3 Thorax,
-    Vector3 Abdomen,
-    Vector3 Head,
-    Quaternion Facing,
-    Quaternion AbdomenRotation,
+    ArachnidFrame Frame,
     ImmutableArray<Limb> Legs,
-    Limb RightScytheArm,
-    Limb LeftScytheArm)
+    ArachnidForelimbs Forelimbs)
 {
+    public Vector3 Thorax => Frame.Thorax;
+
+    public Vector3 Abdomen => Frame.Abdomen;
+
+    public Vector3 Head => Frame.Head;
+
+    public Quaternion Facing => Frame.Facing;
+
+    public Quaternion AbdomenRotation => Frame.AbdomenRotation;
+
+    public Limb RightScytheArm => Forelimbs.RightScytheArm;
+
+    public Limb LeftScytheArm => Forelimbs.LeftScytheArm;
+
     public static ArachnidSkeleton Solve(float abdomenMultiplier, ArachnidPose pose)
     {
         ArgumentNullException.ThrowIfNull(pose);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(abdomenMultiplier);
         float ab = pose.AbdomenScale * abdomenMultiplier;
         Quaternion facing = Quaternion.Concatenate(Rotations.AboutX(pose.PitchDegrees), Rotations.AboutY(pose.YawDegrees));
         var pivot = new Vector3(0f, pose.BodyHeight, 0f);
         Vector3 W(Vector3 local) => pivot + Vector3.Transform(local, facing);
 
-        Vector3 thorax = W(new Vector3(0f, 0.02f, 0.12f));
-        Vector3 abdomen = W(new Vector3(0f, 0.04f + (0.06f * ab), -0.20f - (0.24f * ab)));
-        Vector3 head = W(new Vector3(0f, 0.06f, 0.42f));
+        var frame = new ArachnidFrame(
+            W(new Vector3(0f, 0.02f, 0.12f)),
+            W(new Vector3(0f, 0.04f + (0.06f * ab), -0.20f - (0.24f * ab))),
+            W(new Vector3(0f, 0.06f, 0.42f)),
+            facing,
+            Quaternion.Concatenate(Rotations.AboutX(-12f), facing));
         Quaternion yawOnly = Rotations.AboutY(pose.YawDegrees);
         ImmutableArray<Limb> legs = SolveLegs(pivot, facing, yawOnly, pose.LegSpread);
-        Limb rightScythe = SolveScythe(W, 1f);
-        Limb leftScythe = SolveScythe(W, -1f);
-        return new ArachnidSkeleton(
-            thorax,
-            abdomen,
-            head,
-            facing,
-            Quaternion.Concatenate(Rotations.AboutX(-12f), facing),
-            legs,
-            rightScythe,
-            leftScythe);
+        var forelimbs = new ArachnidForelimbs(SolveScythe(W, 1f), SolveScythe(W, -1f));
+        return new ArachnidSkeleton(frame, legs, forelimbs);
     }
 
     public SculptBuilder ThoraxFrame(ModelBuilder model) => new(model, Thorax, Facing);

@@ -199,14 +199,16 @@ def region_hint(x: int, y: int) -> str:
 
 
 def load_feedback() -> dict:
-    if FEEDBACK_JSON.exists():
-        try:
-            data = json.loads(FEEDBACK_JSON.read_text())
-            if isinstance(data, dict) and "units" in data:
-                return data
-        except Exception:
-            pass
-    return {"version": 1, "updatedAt": None, "units": {}}
+    if not FEEDBACK_JSON.exists():
+        return {"version": 1, "updatedAt": None, "units": {}}
+    raw = FEEDBACK_JSON.read_text(encoding="utf-8")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Corrupt feedback file '{FEEDBACK_JSON}': {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("units"), dict):
+        raise ValueError(f"Corrupt feedback file '{FEEDBACK_JSON}': expected JSON object with a 'units' object.")
+    return data
 
 
 def save_feedback(data: dict) -> dict:

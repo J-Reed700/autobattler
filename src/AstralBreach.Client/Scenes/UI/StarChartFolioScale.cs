@@ -26,9 +26,9 @@ internal static class StarChartFolioScale
         bool highlighted = isReachable || isCurrent;
 
         Color col = highlighted
-            ? StarChartTheme.FolioFloorActiveInk
+            ? StarChartPalette.FolioFloorActiveInk
             : isBoss
-                ? StarChartTheme.FolioFloorBossInk
+                ? StarChartPalette.FolioFloorBossInk
                 : StarChartTheme.WithAlpha(ink, 0.58f);
 
         string label = isBoss ? $"{floor + 1:00} BOSS" : $"{floor + 1:00}";

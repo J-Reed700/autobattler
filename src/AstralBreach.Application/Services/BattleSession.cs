@@ -103,7 +103,7 @@ public sealed class BattleSession
 
     public IReadOnlyList<IDomainEvent> DrainVisualEvents() => _eventRecorder.Drain();
 
-    public ulong ComputeStateHash() => StateHasher.ComputeHash(_battle);
+    internal ulong ComputeStateHash() => StateHasher.ComputeHash(_battle);
 
     public BattleSnapshot GetSnapshot() => _snapshotBuilder.Build(_modeController);
 }

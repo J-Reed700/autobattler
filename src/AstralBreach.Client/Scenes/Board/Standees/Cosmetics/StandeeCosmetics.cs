@@ -48,22 +48,22 @@ internal sealed class StandeeCosmetics
     public static string Worn(IReadOnlyList<HeroCosmeticDefinition> cosmetics) =>
         string.Join('|', cosmetics.OrderBy(static cosmetic => CosmeticShaderCodes.SlotKind(cosmetic.Slot)).Select(static cosmetic => cosmetic.Id.Value));
 
-    /// <summary>
-    /// Takes off what the standee wears and puts <paramref name="cosmetics"/> on; false, changing nothing, when it
-    /// wears those already.
-    /// </summary>
+    /// <summary>Whether the standee already wears exactly <paramref name="cosmetics"/>.</summary>
     /// <exception cref="ArgumentException"><paramref name="cosmetics"/> holds more than one cosmetic for the same slot.</exception>
-    public bool Wear(IReadOnlyList<HeroCosmeticDefinition> cosmetics, float cardRestHeight)
+    public bool IsWearing(IReadOnlyList<HeroCosmeticDefinition> cosmetics)
     {
         ArgumentNullException.ThrowIfNull(cosmetics);
         RequireDistinctSlots(cosmetics);
-        string next = Worn(cosmetics);
-        if (string.Equals(next, _worn, StringComparison.Ordinal))
-        {
-            return false;
-        }
+        return string.Equals(Worn(cosmetics), _worn, StringComparison.Ordinal);
+    }
 
-        _worn = next;
+    /// <summary>Takes off what the standee wears and puts <paramref name="cosmetics"/> on.</summary>
+    /// <exception cref="ArgumentException"><paramref name="cosmetics"/> holds more than one cosmetic for the same slot.</exception>
+    public void Wear(IReadOnlyList<HeroCosmeticDefinition> cosmetics, float cardRestHeight)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        RequireDistinctSlots(cosmetics);
+        _worn = Worn(cosmetics);
         ConsecrationColor = CommanderCosmeticAccents.ConsecrationColorOf(cosmetics);
         ClearAttachments();
         Node3D root = EmptyRoot();
@@ -75,7 +75,6 @@ internal sealed class StandeeCosmetics
         }
 
         ApplyResonanceToAttachments();
-        return true;
     }
 
     /// <summary>Applies <paramref name="activeSet"/> resonance to worn cosmetics; true when the resonance state changed.</summary>

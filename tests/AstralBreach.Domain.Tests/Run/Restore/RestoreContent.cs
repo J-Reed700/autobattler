@@ -14,7 +14,7 @@ namespace AstralBreach.Domain.Tests.Run.Restore;
 /// </summary>
 internal static class RestoreContent
 {
-    public const string Faction = "vanguard";
+    public const FactionTag Faction = FactionTag.Aegis;
 
     public static readonly CardDefId StarterUnit = new("card_trooper");
     public static readonly CardDefId StarterOrder = new("card_strike");
@@ -56,8 +56,8 @@ internal static class RestoreContent
         CardOf(new CardDefId("card_volley"), CardType.Order, CardRarity.Common),
         CardOf(new CardDefId("card_bulwark"), CardType.Order, CardRarity.Rare),
         CardOf(new CardDefId("card_standard"), CardType.Banner, CardRarity.Common),
-        CardOf(ExoticCard, CardType.Unit, CardRarity.Common) with { FactionTag = "aegis" },
-        CardOf(new CardDefId("card_ward"), CardType.Order, CardRarity.Rare) with { FactionTag = "aegis" }
+        CardOf(ExoticCard, CardType.Unit, CardRarity.Common) with { FactionTag = FactionTag.Chrono },
+        CardOf(new CardDefId("card_ward"), CardType.Order, CardRarity.Rare) with { FactionTag = FactionTag.Aegis }
     ];
 
     public static IReadOnlyList<RelicDefinition> Relics { get; } =

@@ -15,7 +15,7 @@ public sealed class CardExhaustTests
             new CardDefId("c_exhaust_order"),
             "Final Decree",
             "Deal 10 Flux damage and exhaust.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(
                 CardType.Order,
@@ -26,7 +26,7 @@ public sealed class CardExhaustTests
             new CardDefId("c_normal_order"),
             "Pulse Ping",
             "Deal 5 Flux damage.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.DamageTarget(5)]));
 

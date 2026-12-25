@@ -25,7 +25,7 @@ public sealed class StarChartFolioScaleTests
             StarChartFolioScale.FloorTick(layout, bossFloor, currentFloor: -1, new HashSet<int>(), Ink);
         Assert.Equal(expectedBossLabel, bossLabel);
         Assert.Equal(64f, bossWidth);
-        Assert.Equal(StarChartTheme.FolioFloorBossInk, bossColor);
+        Assert.Equal(StarChartPalette.FolioFloorBossInk, bossColor);
         Assert.False(bossDiamond);
 
         (string regularLabel, float regularWidth, Color regularColor, bool regularDiamond) =
@@ -39,7 +39,7 @@ public sealed class StarChartFolioScaleTests
         (string activeBossLabel, _, Color activeBossColor, bool activeBossDiamond) =
             StarChartFolioScale.FloorTick(layout, bossFloor, currentFloor: -1, new HashSet<int> { bossFloor }, Ink);
         Assert.Equal(expectedBossLabel, activeBossLabel);
-        Assert.Equal(StarChartTheme.FolioFloorActiveInk, activeBossColor);
+        Assert.Equal(StarChartPalette.FolioFloorActiveInk, activeBossColor);
         Assert.True(activeBossDiamond);
     }
 

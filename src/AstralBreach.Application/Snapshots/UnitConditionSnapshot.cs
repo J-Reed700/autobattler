@@ -13,4 +13,4 @@ public sealed record UnitConditionSnapshot(
     bool IsFrozen,
     IReadOnlyDictionary<StatusType, int> Statuses,
     bool CanReposition,
-    BossPhaseSnapshot? BossPhase = null);
+    BossPhaseSnapshot? BossPhase);

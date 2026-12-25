@@ -21,6 +21,11 @@ public sealed record BossPhaseDefinition(
     AbilityDefinition? PhaseAbility)
 {
     /// <summary>Whether a living unit with <paramref name="currentHp"/> of <paramref name="maxHp"/> has crossed into this phase.</summary>
-    public bool IsTriggeredAt(int currentHp, int maxHp) =>
-        maxHp > 0 && currentHp > 0 && (double)currentHp / maxHp <= HpThresholdPercent;
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="currentHp"/> is negative or <paramref name="maxHp"/> is not positive.</exception>
+    public bool IsTriggeredAt(int currentHp, int maxHp)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(currentHp);
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(maxHp, 0);
+        return currentHp > 0 && (double)currentHp / maxHp <= HpThresholdPercent;
+    }
 }

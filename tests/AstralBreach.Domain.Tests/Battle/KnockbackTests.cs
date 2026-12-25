@@ -22,7 +22,7 @@ public sealed class KnockbackTests
         BattleAggregate battle = new BattleBuilder().WithUnit(fallen).Build();
         UnitId enemyId = battle.Grid.GetOccupant(EnemyHex)!.Value;
 
-        battle.KnockbackUnit(null, enemyId, HexCoord.FromOffset(4, 2), distance: 1, collisionDamage: 0);
+        battle.KnockbackUnit(null, enemyId, HexCoord.FromOffset(4, 2), distance: 1, collisionDamage: 0, collisionStatus: null);
 
         Assert.Equal(EnemyHex, battle.Grid.GetUnitPosition(enemyId));
     }
@@ -34,7 +34,7 @@ public sealed class KnockbackTests
         BattleAggregate battle = new BattleBuilder().WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2, StartingTier: PromotionTiers.Base)).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
-        battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 3, collisionDamage: 0);
+        battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 3, collisionDamage: 0, collisionStatus: null);
 
         Assert.Equal(HexCoord.FromOffset(6, 2), battle.Grid.GetUnitPosition(enemy.Id));
     }
@@ -49,7 +49,7 @@ public sealed class KnockbackTests
         BattleAggregate battle = KineticSquadAgainstAnEnemyAtTheEdge();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
-        battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 1, collisionDamage: 10);
+        battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 1, collisionDamage: 10, collisionStatus: null);
 
         Assert.Equal(UnitDefinitionBuilder.DefaultMaxHp - 15, enemy.CurrentHp);
     }

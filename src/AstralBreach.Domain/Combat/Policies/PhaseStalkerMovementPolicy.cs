@@ -34,27 +34,61 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
     {
         IReadOnlyList<PositionedUnit> pool = CommanderScreening.FilterNonCommanders(enemies);
         TargetingPriority priority = actor.Unit.TargetingPriority;
-        if (priority == TargetingPriority.CommanderHunter &&
-            CommanderScreening.FindCommander(enemies) is { } commander)
+        return priority switch
         {
-            return PickMinAnchor(pool, e => (e.DistanceTo(commander), e.Unit.Id));
-        }
-
-        return priority == TargetingPriority.LowestHp
-            ? PickMinAnchor(pool, static e => (e.Unit.CurrentHp + e.Unit.Shield, e.Unit.Id))
-            : PickMinAnchor(pool, e => (-actor.DistanceTo(e), e.Unit.Id));
+            TargetingPriority.CommanderHunter when CommanderScreening.FindCommander(enemies) is { } commander
+                => PickClosestTo(pool, commander),
+            TargetingPriority.LowestHp => PickLowestEffectiveHp(pool),
+            TargetingPriority.Nearest or TargetingPriority.Furthest or TargetingPriority.HighestMana or TargetingPriority.CommanderHunter
+                => PickFurthestFrom(pool, actor),
+            _ => throw new ArgumentOutOfRangeException(nameof(actor), priority, "Unhandled targeting priority.")
+        };
     }
 
-    private static PositionedUnit PickMinAnchor(
-        IReadOnlyList<PositionedUnit> pool,
-        Func<PositionedUnit, (int Score, UnitId Id)> keyOf)
+    private static PositionedUnit PickClosestTo(IReadOnlyList<PositionedUnit> pool, PositionedUnit commander)
     {
         PositionedUnit best = pool[0];
-        (int Score, UnitId Id) bestKey = keyOf(best);
+        (int Dist, UnitId Id) bestKey = (best.DistanceTo(commander), best.Unit.Id);
         for (int i = 1; i < pool.Count; i++)
         {
             PositionedUnit candidate = pool[i];
-            (int Score, UnitId Id) key = keyOf(candidate);
+            var key = (candidate.DistanceTo(commander), candidate.Unit.Id);
+            if (key.CompareTo(bestKey) < 0)
+            {
+                best = candidate;
+                bestKey = key;
+            }
+        }
+
+        return best;
+    }
+
+    private static PositionedUnit PickLowestEffectiveHp(IReadOnlyList<PositionedUnit> pool)
+    {
+        PositionedUnit best = pool[0];
+        (int Hp, UnitId Id) bestKey = (best.Unit.EffectiveHp, best.Unit.Id);
+        for (int i = 1; i < pool.Count; i++)
+        {
+            PositionedUnit candidate = pool[i];
+            var key = (candidate.Unit.EffectiveHp, candidate.Unit.Id);
+            if (key.CompareTo(bestKey) < 0)
+            {
+                best = candidate;
+                bestKey = key;
+            }
+        }
+
+        return best;
+    }
+
+    private static PositionedUnit PickFurthestFrom(IReadOnlyList<PositionedUnit> pool, PositionedUnit actor)
+    {
+        PositionedUnit best = pool[0];
+        (int NegDist, UnitId Id) bestKey = (-actor.DistanceTo(best), best.Unit.Id);
+        for (int i = 1; i < pool.Count; i++)
+        {
+            PositionedUnit candidate = pool[i];
+            var key = (-actor.DistanceTo(candidate), candidate.Unit.Id);
             if (key.CompareTo(bestKey) < 0)
             {
                 best = candidate;
@@ -72,14 +106,13 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         IHexGridReadOnly grid)
     {
         List<PositionedUnit>? bulwarks = Bulwarks(enemies);
-        IEnumerable<HexCoord> candidates = grid.GetUnitPosition(anchor.Unit.Id).HasValue
-            ? grid.NeighborsOf(anchor.Unit.Id)
-            : grid.GetValidNeighbors(anchor.Pos);
+        IReadOnlyList<HexCoord> candidates = UnitNeighbors.Around(grid, anchor);
 
         HexCoord? best = null;
         (int TauntRank, int NegBulwarkDist, int NegForwardCol, HexCoord Hex) bestKey = default;
-        foreach (HexCoord hex in candidates)
+        for (int i = 0; i < candidates.Count; i++)
         {
+            HexCoord hex = candidates[i];
             if (grid.IsOccupied(hex))
             {
                 continue;

@@ -8,7 +8,7 @@ public sealed class RelicAndProfileDefaultsTests
     [Fact]
     public void ARelicStatedWithoutModifiersHoldsTheNoneValue()
     {
-        var relic = new RelicDefinition(new RelicDefId("r"), "R", "", FactionTags.Neutral);
+        var relic = new RelicDefinition(new RelicDefId("r"), "R", "", FactionTag.Neutral);
 
         Assert.Equal(RelicPassiveModifiers.None, relic.Modifiers);
     }
@@ -39,7 +39,7 @@ public sealed class RelicAndProfileDefaultsTests
     public void OnlyAStarterRarityCardIsAStarter(CardRarity rarity, bool starter)
     {
         var card = new CardDefinition(
-            new CardDefId("c"), "C", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None), Rarity: rarity);
+            new CardDefId("c"), "C", "", FactionTag.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None), Rarity: rarity);
 
         Assert.Equal(starter, card.IsStarter);
     }

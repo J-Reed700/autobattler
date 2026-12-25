@@ -16,7 +16,7 @@ public sealed record CardTargetSnapshot
     }
 
     /// <summary>Why the play would be refused at the hex; <see cref="BattleCommandError.None"/> when it may be played there.</summary>
-    public BattleCommandError Refusal { get; }
+    internal BattleCommandError Refusal { get; }
 
     /// <summary>Whether the unit card would promote the matching ally on the hex instead of deploying a new one.</summary>
     public bool Promotes { get; }

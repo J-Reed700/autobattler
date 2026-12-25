@@ -74,5 +74,6 @@ public static class CombatLogText
     public static string NothingMatching(string query) => $"No log entries matching \"{query}\".";
 
     /// <summary>The divider that opens a battle's log, with the wave it starts on.</summary>
-    public static string BattleEngaged(int currentWave, int totalWaves) => $"── BATTLE ENGAGED · WAVE {currentWave}/{totalWaves} ──";
+    public static string BattleEngaged(int currentWave, int totalWaves) =>
+        string.Create(CultureInfo.InvariantCulture, $"── BATTLE ENGAGED · WAVE {currentWave}/{totalWaves} ──");
 }

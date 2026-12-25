@@ -8,4 +8,7 @@ public sealed record ModeStandingSnapshot(
     int Runs,
     int Victories,
     int? BestScore,
-    int? HighestDepthCleared);
+    int? HighestDepthCleared)
+{
+    public int WinRatePercent => WinRate.Percent(Victories, Runs);
+}

@@ -8,10 +8,10 @@ public sealed class StasisHandler : IStatusEffectHandler
 {
     public StatusType Status => StatusType.Stasis;
 
-    public void OnTick(IBattleCombatContext context, Unit unit, int tick)
+    public void OnTick(IStatusCombatContext context, Unit unit, int tick)
     {
         unit.TickFreeze();
     }
 
-    public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent) { }
+    public void OnDomainEvent(IStatusCombatContext context, IDomainEvent domainEvent) { }
 }

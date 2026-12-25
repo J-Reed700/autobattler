@@ -32,7 +32,10 @@ internal sealed class UnitBaseStats(IContentCatalog catalog)
         ?? throw new InvalidOperationException($"No Unit card or construct Order deploys {unit}, so it has no card cost to rank it by.");
 
     private int? FindUnitCardEnergyCost(UnitDefId unit) =>
-        catalog.Cards.Values.FirstOrDefault(card => card.Play.CardType == CardType.Unit && card.Play.DeployUnitDefId == unit)?.Cost.Energy;
+        catalog.Cards.Values
+            .OrderBy(static card => card.Id.Value, StringComparer.Ordinal)
+            .FirstOrDefault(card => card.Play.CardType == CardType.Unit && card.Play.DeployUnitDefId == unit)
+            ?.Cost.Energy;
 
     private int? FindConstructSummonEnergyCost(UnitDefId unit) =>
         catalog.Cards.Values

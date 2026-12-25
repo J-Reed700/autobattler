@@ -167,7 +167,9 @@ internal sealed class StandeeRoster
             UnitStandee3D deadStandee = _standees[deadId];
             if (!instant)
             {
-                _removed.Remember(deadId, new RemovedUnit(deadStandee.IsLarge || deadStandee.IsHero, deadStandee.Position));
+                UnitFootprint footprint = deadStandee.Snapshot?.Footprint
+                    ?? throw new InvalidOperationException($"Unit {deadId.Value}'s standee has shown no snapshot.");
+                _removed.Remember(deadId, new RemovedUnit(deadStandee.IsLarge || deadStandee.IsHero, deadStandee.Position, footprint));
             }
 
             deadStandee.QueueFree();

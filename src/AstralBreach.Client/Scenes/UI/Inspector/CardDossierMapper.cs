@@ -37,12 +37,12 @@ internal static class CardDossierMapper
         string typeTag = armamentSlot is { } slot
             ? CardDossierText.ArmamentEyebrow(BadgeText.ForArmamentSlot(slot))
             : BadgeText.For(card.Profile.CardType);
-        int starCost = card.Cost.StarCost;
+        int emberCost = card.Cost.EmberCost;
         return new CardDossierHeaderModel(
             typeColor,
             card.Cost.Energy,
-            starCost > 0
-                ? new CardStarCost(EmberText.Cost(starCost), AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill)
+            emberCost > 0
+                ? new CardEmberCost(EmberText.Cost(emberCost), AstralPalette.ForgeMoltenGold, CardFacePalette.EmberCostFill)
                 : null,
             CardFaceText.TypeTag(card, typeTag),
             typeColor.Lerp(AstralPalette.TextSecondary, 0.25f),
@@ -63,11 +63,11 @@ internal static class CardDossierMapper
             leading.Add(DossierBadges.Badge(BadgeText.ForArmamentSlot(slot), typeColor, DossierGlossaryIds.Slot(slot)));
         }
 
-        int starsGranted = card.Payload.StarsGranted;
-        if (starsGranted > 0)
+        int embersGranted = card.Payload.EmbersGranted;
+        if (embersGranted > 0)
         {
             leading.Add(DossierBadges.Badge(
-                CardDossierText.EmberBadge(starsGranted),
+                CardDossierText.EmberBadge(embersGranted),
                 AstralPalette.ForgeMoltenGold,
                 DossierGlossaryIds.Ember));
         }

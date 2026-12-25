@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle.Damage;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Battle.Movement;
@@ -23,8 +24,7 @@ internal sealed class UnitKnockback(
         HexCoord awayFromHex,
         int distance,
         int collisionDamage,
-        StatusType? collisionStatus,
-        int collisionStatusStacks)
+        StatusDose? collisionStatus)
     {
         Unit? target = roster.FindLiving(targetId);
         HexCoord? origin = roster.PositionOf(targetId);
@@ -42,10 +42,10 @@ internal sealed class UnitKnockback(
         }
 
         int damageEach = CollisionDamage(sourceId, target, collisionDamage);
-        Collide(sourceId, target, damageEach, collisionStatus, collisionStatusStacks);
+        Collide(sourceId, target, damageEach, collisionStatus);
         if (blockerId.HasValue && roster.FindLiving(blockerId.Value) is Unit blocker)
         {
-            Collide(sourceId, blocker, damageEach, collisionStatus, collisionStatusStacks);
+            Collide(sourceId, blocker, damageEach, collisionStatus);
         }
     }
 
@@ -91,12 +91,12 @@ internal sealed class UnitKnockback(
     }
 
     /// <summary>The collision hurts a unit that is still standing and then afflicts it if it still stands.</summary>
-    private void Collide(UnitId? sourceId, Unit unit, int collisionDamage, StatusType? status, int stacks)
+    private void Collide(UnitId? sourceId, Unit unit, int collisionDamage, StatusDose? status)
     {
         damage.Deal(sourceId, unit.Id, collisionDamage, DamageType.Kinetic, DamageOrigin.Collision);
-        if (status.HasValue && stacks > 0)
+        if (status is { Stacks: > 0 })
         {
-            effects.ApplyStatus(sourceId, unit.Id, status.Value, stacks);
+            effects.ApplyStatus(sourceId, unit.Id, status.Status, status.Stacks);
         }
     }
 }

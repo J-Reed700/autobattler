@@ -19,7 +19,7 @@ internal sealed class CommanderPortrait
     }
 
     /// <summary>Shows the portrait of the commander's unit, <paramref name="unitDefId"/>, at <paramref name="stage"/>.</summary>
-    public void Show(UnitDefId unitDefId, PromotionStage stage = PromotionStage.Base) =>
+    public void Show(UnitDefId unitDefId, PromotionStage stage) =>
         _frame.SetPortrait(_art.GetUnitPortrait(unitDefId, stage));
 
     /// <summary>Frames the portrait in <paramref name="faction"/>'s color.</summary>

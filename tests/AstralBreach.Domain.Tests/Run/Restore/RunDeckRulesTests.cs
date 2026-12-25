@@ -24,6 +24,8 @@ public sealed class RunDeckRulesTests
             static () => RestoreFixture.StartedWithFirstCard(static card => card with { EquippedItemIds = TooManyItems() })),
         RestoreCase.OnMap("relic owned twice", "Saved run owns a relic twice.",
             static () => RestoreFixture.Started().WithLoadout(static loadout => loadout with { Relics = [RestoreContent.StartingRelic, RestoreContent.StartingRelic] })),
+        RestoreCase.OnMap("no relic owned", "Saved run owns no relic; every run keeps its starting relic.",
+            static () => RestoreFixture.Started().WithLoadout(static loadout => loadout with { Relics = [] })),
         RestoreCase.OnMap("card offered twice in the history", "Saved offer history holds a card twice.",
             static () => RestoreFixture.Started().WithOffers(static offers => offers with { RecentlyOffered = [RestoreContent.FactionUnit, RestoreContent.FactionUnit] })),
         RestoreCase.OnMap("offer history longer than kept", $"Saved offer history holds {CardOfferHistory.MaxRecentlyOffered + 1} cards; it keeps the latest",

@@ -35,45 +35,18 @@ public sealed class MetaProfileContentRulesTests
     }
 
     [Fact]
-    public void ARunCannotHaveUnlockedABattleDropTrophy()
+    public void RestoreDoesNotReEvaluateLiveCosmeticUnlockRules()
     {
         MetaProfileParts parts = MetaProfileParts.Recorded with
         {
-            UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Trophy],
-            RecordedRuns = Unlocking([MetaProfileParts.Trophy], [])
+            UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Trophy, MetaProfileParts.Deep, MetaProfileParts.Aura],
+            RecordedRuns = Unlocking([MetaProfileParts.Trophy, MetaProfileParts.Deep], [MetaProfileParts.Aura])
         };
 
-        UnreachableStateException error = Assert.Throws<UnreachableStateException>(parts.Restore);
+        MetaProfile restored = parts.Restore();
 
-        Assert.Contains("unlocked cosmetic 'cos_trophy', which that run did not earn", error.Message);
-    }
-
-    [Fact]
-    public void ARunCannotHaveUnlockedMasteryItsDepthDidNotReach()
-    {
-        MetaProfileParts parts = MetaProfileParts.Recorded with
-        {
-            UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Deep],
-            RecordedRuns = Unlocking([MetaProfileParts.Deep], [])
-        };
-
-        UnreachableStateException error = Assert.Throws<UnreachableStateException>(parts.Restore);
-
-        Assert.Contains("unlocked cosmetic 'cos_deep', which that run did not earn", error.Message);
-    }
-
-    [Fact]
-    public void ARunCannotHaveUnlockedAVictoryCosmeticByDefeat()
-    {
-        MetaProfileParts parts = MetaProfileParts.Recorded with
-        {
-            UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Aura],
-            RecordedRuns = Unlocking([], [MetaProfileParts.Aura])
-        };
-
-        UnreachableStateException error = Assert.Throws<UnreachableStateException>(parts.Restore);
-
-        Assert.Contains("unlocked cosmetic 'cos_aura', which that run did not earn", error.Message);
+        Assert.Equal<CosmeticDefId>([MetaProfileParts.Trophy, MetaProfileParts.Deep], restored.RecordedRuns[0].MasteryUnlocks.CosmeticIds);
+        Assert.Equal<CosmeticDefId>([MetaProfileParts.Aura], restored.RecordedRuns[1].MasteryUnlocks.CosmeticIds);
     }
 
     [Fact]

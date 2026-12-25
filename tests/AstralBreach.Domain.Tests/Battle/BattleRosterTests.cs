@@ -22,26 +22,24 @@ public sealed class BattleRosterTests
     private static BattleRoster NewRoster() => new(new BattlefieldGrid(BattlefieldLayout.Standard7x6));
 
     [Fact]
-    public void PositionedAliveListsOneSidesLivingUnitsOnTheBoardInIdOrderWithoutTheExcludedOne()
+    public void PlacedAliveExcludesTheRequestedUnitAndKeepsIdOrder()
     {
         BattleRoster roster = NewRoster();
         Unit first = Place(roster, Faction.Player, 0, 0);
         _ = Place(roster, Faction.Enemy, 6, 0);
         Unit fallen = Place(roster, Faction.Player, 0, 1);
         Unit excluded = Place(roster, Faction.Player, 0, 2);
-        Unit offBoard = Place(roster, Faction.Player, 0, 3);
         Unit last = Place(roster, Faction.Player, 1, 4);
         Kill(fallen);
-        roster.RemoveFromBoard(offBoard.Id);
 
-        List<PositionedUnit> positioned = roster.GetPositionedAlive(Faction.Player, excluding: excluded.Id);
+        List<PositionedUnit> placed = roster.GetPlacedAlive(Faction.Player, excluding: excluded.Id);
 
         Assert.Equal(
             [(first.Id, HexCoord.FromOffset(0, 0)), (last.Id, HexCoord.FromOffset(1, 4))],
-            positioned.Select(p => (p.Unit.Id, p.Pos)));
+            placed.Select(p => (p.Unit.Id, p.Pos)));
         Assert.Equal(
             [first.Id, excluded.Id, last.Id],
-            roster.GetPositionedAlive(Faction.Player).Select(p => p.Unit.Id));
+            roster.GetPlacedAlive(Faction.Player).Select(p => p.Unit.Id));
     }
 
     [Fact]

@@ -1,4 +1,4 @@
-using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Presentation;
 
@@ -7,19 +7,15 @@ public static class FactionText
 {
     /// <summary>The full name of the faction tagged <paramref name="factionTag"/>, e.g. "ABYSSAL VERDANCE".</summary>
     /// <exception cref="ArgumentOutOfRangeException">The tag names no faction.</exception>
-    public static string FullName(string factionTag)
+    public static string FullName(FactionTag factionTag) => factionTag switch
     {
-        ArgumentNullException.ThrowIfNull(factionTag);
-        return factionTag.ToLowerInvariant() switch
-        {
-            FactionTags.Neutral => "NEUTRAL",
-            "aegis" => "AEGIS DIRECTORATE",
-            "ossuary" => "ABYSSAL VERDANCE",
-            "chrono" => "CHRONO-SYNDICATE",
-            "forge" => "STARFORGED CITADEL",
-            "eclipse" => "TWIN ECLIPSE",
-            "kinetic" => "KINETIC VANGUARD",
-            _ => throw new ArgumentOutOfRangeException(nameof(factionTag), factionTag, "Not a faction tag.")
-        };
-    }
+        FactionTag.Neutral => "NEUTRAL",
+        FactionTag.Aegis => "AEGIS DIRECTORATE",
+        FactionTag.Ossuary => "ABYSSAL VERDANCE",
+        FactionTag.Chrono => "CHRONO-SYNDICATE",
+        FactionTag.Forge => "STARFORGED CITADEL",
+        FactionTag.Eclipse => "TWIN ECLIPSE",
+        FactionTag.Kinetic => "KINETIC VANGUARD",
+        _ => throw new ArgumentOutOfRangeException(nameof(factionTag), factionTag, "Not a faction tag.")
+    };
 }

@@ -15,7 +15,7 @@ internal static class TestPalette
             styles[slot] = slot switch
             {
                 MaterialSlot.Energy or MaterialSlot.Lava => SurfaceStyle.Glow(Rgb.FromHex("#5ff2ff")),
-                MaterialSlot.Abyss => new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#0c0a14"), RampStyle.Abyss), 0f, 1f, false),
+                MaterialSlot.Abyss => new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#0c0a14"), RampStyle.Abyss), 0f, false),
                 _ => SurfaceStyle.Satin(Rgb.FromHex("#7a8aa0")),
             };
         }

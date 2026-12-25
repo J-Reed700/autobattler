@@ -15,6 +15,6 @@ public sealed record CommanderDefinition(
     int RosterOrder,
     UnitDefId UnitDefId,
     string Name,
-    string FactionTag,
+    FactionTag FactionTag,
     CommanderBlurb Blurb,
     StartingKit StartingKit);

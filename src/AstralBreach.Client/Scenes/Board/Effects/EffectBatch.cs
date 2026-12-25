@@ -21,9 +21,6 @@ internal sealed class EffectBatch
 
     public IBoardUnits Units { get; }
 
-    /// <summary>The unit as the snapshot after the batch shows it, or null when it is gone or nothing is bound.</summary>
-    public UnitSnapshot? SnapshotOf(UnitId unit) => _snapshot?.Battlefield.Units.FirstOrDefault(u => u.Id == unit);
-
     /// <summary>
     /// The player commander's cosmetic VFX accent when <paramref name="unitId"/> is the commander the snapshot names, or
     /// null: with no snapshot bound no unit is known to be the commander.

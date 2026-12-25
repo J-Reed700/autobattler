@@ -61,6 +61,15 @@ public sealed class EclipseStrikeTests
         Assert.Equal(TargetChoice.Skip, new WeakestEnemy().Choose(new OrderPlay(battle.InHand(SolarFlare), Order, battle.View(s => s.WithoutEnemies()))));
     }
 
+    [Fact]
+    public void AnUndefinedPolarityThrows()
+    {
+        StagedBattle battle = StagedBattle.With(SolarFlare);
+        BoardView broken = battle.View(s => s.WithPolarity((BattlePolarity)99));
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => Aim(battle, broken));
+    }
+
     private static TargetChoice Aim(StagedBattle battle, BoardView view) =>
         OrderTactics.OnAnyUnit().Choose(new OrderPlay(battle.InHand(SolarFlare), Order, view));
 }

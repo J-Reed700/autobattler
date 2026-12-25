@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using Godot;
@@ -40,7 +41,7 @@ internal sealed class GoldenRecording
     {
         ArgumentNullException.ThrowIfNull(state);
         Checkpoints++;
-        _text.Append($"== checkpoint {Checkpoints} at frame {frame}: {label}\n");
+        _text.Append(CultureInfo.InvariantCulture, $"== checkpoint {Checkpoints} at frame {frame}: {label}\n");
         foreach (GoldenBlock resource in state.Resources.Where(r => _writtenResources.Add(r.Key)))
         {
             _text.Append(resource.Text).Append('\n');
@@ -53,7 +54,7 @@ internal sealed class GoldenRecording
     {
         ArgumentNullException.ThrowIfNull(state);
         Checkpoints++;
-        _text.Append($"-- checkpoint {Checkpoints} at frame {frame}: #{HashOf(state.Blocks)} over {state.Blocks.Count} blocks\n");
+        _text.Append(CultureInfo.InvariantCulture, $"-- checkpoint {Checkpoints} at frame {frame}: #{HashOf(state.Blocks)} over {state.Blocks.Count} blocks\n");
     }
 
     public void Event(string description)

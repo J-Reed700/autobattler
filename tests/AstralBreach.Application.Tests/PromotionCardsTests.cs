@@ -46,36 +46,36 @@ public sealed class PromotionCardsTests(RealContentFixture content) : IClassFixt
         "card_neutral_aug_apex_signet"
     ];
 
-    private static readonly ImmutableArray<(string CardId, string FactionTag)> FactionPromotionCards =
+    private static readonly ImmutableArray<(string CardId, FactionTag FactionTag)> FactionPromotionCards =
     [
-        ("card_aegis_phalanx_citation", "aegis"),
-        ("card_aegis_radiant_investiture", "aegis"),
-        ("card_ossuary_marrow_evolution", "ossuary"),
-        ("card_ossuary_blight_apotheosis", "ossuary"),
-        ("card_chrono_temporal_fast_forward", "chrono"),
-        ("card_chrono_paradox_promotion", "chrono"),
-        ("card_forge_anvil_tempering", "forge"),
-        ("card_forge_starforged_crest", "forge"),
-        ("card_eclipse_umbra_elevation", "eclipse"),
-        ("card_eclipse_syzygy_mantle", "eclipse"),
-        ("card_kinetic_impact_promotion", "kinetic"),
-        ("card_kinetic_overboost_rig", "kinetic")
+        ("card_aegis_phalanx_citation", FactionTag.Aegis),
+        ("card_aegis_radiant_investiture", FactionTag.Aegis),
+        ("card_ossuary_marrow_evolution", FactionTag.Ossuary),
+        ("card_ossuary_blight_apotheosis", FactionTag.Ossuary),
+        ("card_chrono_temporal_fast_forward", FactionTag.Chrono),
+        ("card_chrono_paradox_promotion", FactionTag.Chrono),
+        ("card_forge_anvil_tempering", FactionTag.Forge),
+        ("card_forge_starforged_crest", FactionTag.Forge),
+        ("card_eclipse_umbra_elevation", FactionTag.Eclipse),
+        ("card_eclipse_syzygy_mantle", FactionTag.Eclipse),
+        ("card_kinetic_impact_promotion", FactionTag.Kinetic),
+        ("card_kinetic_overboost_rig", FactionTag.Kinetic)
     ];
 
-    private static readonly ImmutableArray<(string CardId, string FactionTag, CardRarity Rarity)> FactionParityCards =
+    private static readonly ImmutableArray<(string CardId, FactionTag FactionTag, CardRarity Rarity)> FactionParityCards =
     [
-        ("card_forge_slag_cinder_burst", "forge", CardRarity.Common),
-        ("card_forge_tempering_hammer", "forge", CardRarity.Common),
-        ("card_forge_aug_slag_furnace_coil", "forge", CardRarity.Common),
-        ("card_forge_solar_crucible", "forge", CardRarity.Heroic),
-        ("card_eclipse_penumbra_rend", "eclipse", CardRarity.Common),
-        ("card_eclipse_lunar_channel", "eclipse", CardRarity.Common),
-        ("card_eclipse_aug_twilight_prism", "eclipse", CardRarity.Common),
-        ("card_eclipse_total_syzygy", "eclipse", CardRarity.Heroic),
-        ("card_kinetic_slipstream_bank", "kinetic", CardRarity.Common),
-        ("card_kinetic_repulsor_slam", "kinetic", CardRarity.Common),
-        ("card_kinetic_aug_momentum_coil", "kinetic", CardRarity.Common),
-        ("card_kinetic_hypervelocity_blitz", "kinetic", CardRarity.Heroic)
+        ("card_forge_slag_cinder_burst", FactionTag.Forge, CardRarity.Common),
+        ("card_forge_tempering_hammer", FactionTag.Forge, CardRarity.Common),
+        ("card_forge_aug_slag_furnace_coil", FactionTag.Forge, CardRarity.Common),
+        ("card_forge_solar_crucible", FactionTag.Forge, CardRarity.Heroic),
+        ("card_eclipse_penumbra_rend", FactionTag.Eclipse, CardRarity.Common),
+        ("card_eclipse_lunar_channel", FactionTag.Eclipse, CardRarity.Common),
+        ("card_eclipse_aug_twilight_prism", FactionTag.Eclipse, CardRarity.Common),
+        ("card_eclipse_total_syzygy", FactionTag.Eclipse, CardRarity.Heroic),
+        ("card_kinetic_slipstream_bank", FactionTag.Kinetic, CardRarity.Common),
+        ("card_kinetic_repulsor_slam", FactionTag.Kinetic, CardRarity.Common),
+        ("card_kinetic_aug_momentum_coil", FactionTag.Kinetic, CardRarity.Common),
+        ("card_kinetic_hypervelocity_blitz", FactionTag.Kinetic, CardRarity.Heroic)
     ];
 
     private readonly RealContentFixture _content = content;
@@ -181,7 +181,7 @@ public sealed class PromotionCardsTests(RealContentFixture content) : IClassFixt
 
     private void AssertFactionPromotionCardsRegistered()
     {
-        foreach ((string cardId, string factionTag) in FactionPromotionCards)
+        foreach ((string cardId, FactionTag factionTag) in FactionPromotionCards)
         {
             CardDefinition card = _content.Catalog.GetCard(new CardDefId(cardId));
             Assert.Equal(factionTag, card.FactionTag);
@@ -195,7 +195,7 @@ public sealed class PromotionCardsTests(RealContentFixture content) : IClassFixt
 
     private void AssertFactionParityCardsRegistered()
     {
-        foreach ((string cardId, string factionTag, CardRarity rarity) in FactionParityCards)
+        foreach ((string cardId, FactionTag factionTag, CardRarity rarity) in FactionParityCards)
         {
             CardDefinition card = _content.Catalog.GetCard(new CardDefId(cardId));
             Assert.Equal(factionTag, card.FactionTag);

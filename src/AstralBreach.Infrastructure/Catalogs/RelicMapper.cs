@@ -16,12 +16,15 @@ internal static class RelicMapper
     private static RelicDefinition ToDefinition(RelicDto relic, EntryFields fields, IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments) =>
         new(
             Id: new RelicDefId(relic.Id),
-            Name: fields.StatedText(nameof(relic.Name), relic.Name),
-            Description: fields.StatedText(nameof(relic.Description), relic.Description),
-            FactionTag: fields.NonBlankText(nameof(relic.FactionTag), relic.FactionTag),
+            Name: fields.NonBlankText(nameof(relic.Name), relic.Name),
+            Description: fields.NonBlankText(nameof(relic.Description), relic.Description),
+            FactionTag: fields.Stated(nameof(relic.FactionTag), relic.FactionTag),
             Trigger: fields.Resolve(nameof(relic.TriggerId), relic.TriggerId, id => new AugmentDefId(id), augments),
             Rarity: fields.Stated(nameof(relic.Rarity), relic.Rarity),
-            Modifiers: fields.OptionalObject(nameof(relic.Modifiers), relic.Modifiers, Modifiers, RelicPassiveModifiers.None));
+            Modifiers: fields.OptionalObject(nameof(relic.Modifiers), relic.Modifiers, Modifiers, RelicPassiveModifiers.None))
+        {
+            ArtKind = fields.Stated(nameof(relic.ArtKind), relic.ArtKind)
+        };
 
     private static RelicPassiveModifiers Modifiers(RelicPassiveModifiersDto modifiers) => new(
         Command: new RelicCommandModifiers(
@@ -33,7 +36,7 @@ internal static class RelicMapper
             RefundFirstAugmentPerBattle: modifiers.RefundFirstAugmentPerBattle),
         Battle: new RelicBattleModifiers(
             StartingCommanderShield: modifiers.StartingCommanderShield,
-            StartingStars: modifiers.StartingStars,
+            StartingEmbers: modifiers.StartingEmbers,
             StartingConduit: modifiers.StartingConduit,
             ConduitOnPolarityShift: modifiers.ConduitOnPolarityShift),
         Run: new RelicRunModifiers(ShopDiscountPercent: modifiers.ShopDiscountPercent, UpgradeDraftedUnits: modifiers.UpgradeDraftedUnits));
@@ -44,8 +47,9 @@ internal static class RelicMapper
         public string? Description { get; init; }
         public string? TriggerId { get; init; }
         public RelicRarity? Rarity { get; init; }
-        public string? FactionTag { get; init; }
+        public FactionTag? FactionTag { get; init; }
         public RelicPassiveModifiersDto? Modifiers { get; init; }
+        public CardArtKind? ArtKind { get; init; }
     }
 
     private sealed class RelicPassiveModifiersDto : KeyCheckedObject
@@ -59,7 +63,7 @@ internal static class RelicMapper
         public bool RefundFirstAugmentPerBattle { get; init; }
         public double ShopDiscountPercent { get; init; }
         public bool UpgradeDraftedUnits { get; init; }
-        public int StartingStars { get; init; }
+        public int StartingEmbers { get; init; }
         public int StartingConduit { get; init; }
         public int ConduitOnPolarityShift { get; init; }
     }

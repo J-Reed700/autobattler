@@ -18,8 +18,11 @@ internal sealed class PrimitiveVfxSpawner : IPrimitiveVfxStage
     private readonly LiveVfx _live;
 
     // Seeded, so the same battle throws the same sparks.
-    private readonly Random _rng = new(0xA574A1);
+    private const int SparkSeed = 0xA574A1;
+
+    private Random _rng = new(SparkSeed);
     private ArrayMesh? _sparkMesh;
+    private TorusMesh? _ringMesh;
 
     public PrimitiveVfxSpawner(Node3D layer, LiveVfx live)
     {
@@ -27,7 +30,14 @@ internal sealed class PrimitiveVfxSpawner : IPrimitiveVfxStage
         _live = live;
     }
 
-    public void Ring(RingCue cue) => _live.Rings.Add(RingVfx.Spawn(_layer, cue));
+    /// <summary>Resets the spark RNG so a new battle starts from the same deterministic sequence.</summary>
+    public void ResetRng() => _rng = new Random(SparkSeed);
+
+    public void Ring(RingCue cue)
+    {
+        _ringMesh ??= RingVfx.CreateMesh();
+        _live.Rings.Add(RingVfx.Spawn(_layer, _ringMesh, cue));
+    }
 
     public void Sparks(SparkBurstCue cue)
     {

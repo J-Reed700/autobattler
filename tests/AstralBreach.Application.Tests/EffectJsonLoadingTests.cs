@@ -51,12 +51,12 @@ public sealed class EffectJsonLoadingTests
     public void LoadProblemsFailValidation()
     {
         (LoadedContent<JsonContentCatalog> content, string cardId) =
-            ContentEdits.LoadWithOrderEffects("""[{ "kind": "gainStars", "stars": -1 }]""");
+            ContentEdits.LoadWithOrderEffects("""[{ "kind": "gainEmbers", "embers": -1 }]""");
 
         ContentValidationReport report = ContentValidator.CreateDefault().Validate(content);
 
         ContentProblem expected =
-            new(ContentProblemKind.EffectValueOutOfRange, $"cards.json: Cards[{cardId}].OrderEffects[0].Stars", "-1");
+            new(ContentProblemKind.EffectValueOutOfRange, $"cards.json: Cards[{cardId}].OrderEffects[0].Embers", "-1");
         Assert.Equal([expected], report.Problems);
     }
 

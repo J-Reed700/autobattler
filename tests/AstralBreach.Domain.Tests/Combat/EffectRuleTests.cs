@@ -35,14 +35,14 @@ public sealed class EffectRuleTests
     }
 
     [Fact]
-    public void SpendAllStarsSpendsThemBeforeTheFirstTargetIsHit()
+    public void SpendAllEmbersSpendsThemBeforeTheFirstTargetIsHit()
     {
         Unit enemy = _battle.AddUnit(LowEnemy, Faction.Enemy, HexCoord.FromOffset(4, 2));
-        _battle.AddStars(3);
+        _battle.AddEmbers(3);
         var starsWhenHit = new List<int>();
-        _battle.OnDamage = _ => starsWhenHit.Add(_battle.Stars);
+        _battle.OnDamage = _ => starsWhenHit.Add(_battle.Embers);
 
-        Run(new TargetedStep(new PrimaryTargetSelector(), [Damage(new FlatAmount(5))], [new SpendAllStarsRider()]), enemy);
+        Run(new TargetedStep(new PrimaryTargetSelector(), [Damage(new FlatAmount(5))], [new SpendAllEmbersRider()]), enemy);
 
         Assert.Equal([0], starsWhenHit);
     }

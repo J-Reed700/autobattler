@@ -12,7 +12,9 @@ internal sealed class CommandLines(string repositoryRoot, GateTools tools)
 {
     private static readonly ImmutableDictionary<string, string> NoEnvironment = ImmutableDictionary<string, string>.Empty;
 
-    public ProcessSpec Restore() => Dotnet(["restore", GateProjects.Solution, "-nologo", "-v", "q"]);
+    public ProcessSpec Restore() => Restore(GateProjects.Solution);
+
+    public ProcessSpec Restore(string target) => Dotnet(["restore", target, "-nologo", "-v", "q"]);
 
     /// <summary>Node reuse is off so no build node outlives the gate holding a project's files.</summary>
     public ProcessSpec Build(BuildTarget target)

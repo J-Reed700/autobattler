@@ -34,6 +34,11 @@ public sealed class DomainTriggerListener : IDomainEventListener
         _effects = effects ?? throw new ArgumentNullException(nameof(effects));
         _reaction = reaction ?? throw new ArgumentNullException(nameof(reaction));
         ArgumentOutOfRangeException.ThrowIfLessThan(_reaction.AfterActivations, 1);
+        if (_reaction.Scope == TriggerScope.Owner && !ownerUnitId.HasValue)
+        {
+            throw new ArgumentException("An owner-scoped trigger listener requires an owner unit id.", nameof(ownerUnitId));
+        }
+
         _ownerUnitId = ownerUnitId;
         _ownerFaction = ownerFaction;
         _isOwnerDeathTrigger = _ownerUnitId.HasValue

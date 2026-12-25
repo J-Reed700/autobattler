@@ -24,8 +24,23 @@ public sealed record CardDraft(
         : RunOperationError.None;
 
     /// <summary>The upgrade level an offered card drops with; a card offered twice drops with its first offer's.</summary>
-    internal int UpgradeLevelOf(CardDefId cardId) => UpgradeLevel(Choices.ToList().IndexOf(cardId));
+    /// <exception cref="KeyNotFoundException"><paramref name="cardId"/> is not in <see cref="Choices"/>.</exception>
+    internal int UpgradeLevelOf(CardDefId cardId) => UpgradeLevel(IndexOf(cardId));
 
     /// <summary>The starting tier an offered card drops with; a card offered twice drops with its first offer's.</summary>
-    internal int StartingTierOf(CardDefId cardId) => StartingTier(Choices.ToList().IndexOf(cardId));
+    /// <exception cref="KeyNotFoundException"><paramref name="cardId"/> is not in <see cref="Choices"/>.</exception>
+    internal int StartingTierOf(CardDefId cardId) => StartingTier(IndexOf(cardId));
+
+    private int IndexOf(CardDefId cardId)
+    {
+        for (int i = 0; i < Choices.Count; i++)
+        {
+            if (Choices[i] == cardId)
+            {
+                return i;
+            }
+        }
+
+        throw new KeyNotFoundException($"Card '{cardId.Value}' is not offered in this draft.");
+    }
 }

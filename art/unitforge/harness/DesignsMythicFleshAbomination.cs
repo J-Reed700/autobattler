@@ -61,7 +61,7 @@ public static partial class Designs
             .Style(MaterialSlot.Trim, Dulled("#8a6644", 0.14f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0a080e")))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#54ff56"), blightRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#54ff56"), blightRamp), 0f, true))
             .Glow(Rgb.FromHex("#54ff56"))
             .Backdropped(Rgb.FromHex("#121a1c"));
     }

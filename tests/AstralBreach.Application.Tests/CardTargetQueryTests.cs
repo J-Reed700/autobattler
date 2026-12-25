@@ -28,7 +28,7 @@ public sealed class CardTargetQueryTests
     private static readonly CardDefId BoneDroneId = new("card_bone_drone");
     private static readonly HexCoord AllyHex = HexCoord.FromOffset(1, 1);
 
-    private readonly SyntheticContentCatalog _catalog = CatalogWithTestCards();
+    private readonly EditableContentCatalog _catalog = CatalogWithTestCards();
 
     [Theory]
     [InlineData("card_bone_drone")]
@@ -166,9 +166,9 @@ public sealed class CardTargetQueryTests
     /// The content, with an order for any unit made from an enemy order, and a bone drone card that deploys the unit
     /// the encounter's first enemy is.
     /// </summary>
-    private static SyntheticContentCatalog CatalogWithTestCards()
+    private static EditableContentCatalog CatalogWithTestCards()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
         CardDefinition enemyOrder = catalog.Cards[new CardDefId("card_stasis_bolt")];
         catalog.Put(enemyOrder with { Id = new CardDefId(AnyUnitOrderId), Play = enemyOrder.Play with { TargetRule = CardTargetRule.AnyUnit } });
         UnitDefId enemyUnit = catalog.Encounters[TestHelpers.SkirmishEncounterId].Spawns[0].UnitDefId;

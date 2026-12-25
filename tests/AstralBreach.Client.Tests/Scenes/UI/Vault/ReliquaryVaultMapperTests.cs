@@ -26,7 +26,7 @@ public sealed class ReliquaryVaultMapperTests
 
         Assert.Equal(new VaultGearModel(GearCardHeadingMapper.For(_samples.Fang), _samples.Fang.Description), model.Gear);
         Assert.Equal(
-            new VaultRelicModel(RelicRarity.Rare, "RARE", Reaper.Name, Reaper.Description, CardArtResolver.ResolveRelicKey(Reaper.Name, Reaper.Description)),
+            new VaultRelicModel(RelicRarity.Rare, "RARE", Reaper.Name, Reaper.Description, Reaper.ArtKind!.Value),
             model.Relic);
         Assert.Equal(
             new VaultCacheModel(SalvageCacheText.Eyebrow(deck), SalvageCacheText.Headline(80, deck), SalvageCacheText.Description(80, deck)),

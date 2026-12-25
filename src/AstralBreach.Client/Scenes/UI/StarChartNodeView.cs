@@ -8,34 +8,38 @@ namespace AstralBreach.Client.Scenes.UI;
 /// <summary>
 /// Pure presentation DTO for a single Act Star-Chart node, decoupling UI widgets from Domain Run types.
 /// </summary>
-internal sealed class StarChartNodeView
+internal sealed record StarChartNodeView(
+    StarChartNodePlacement Placement,
+    StarChartNodeRoute Route,
+    StarChartNodeCopy Copy,
+    StarChartNodeEncounter Encounter)
 {
-    public required MapNodeId Id { get; init; }
-    public required int Floor { get; init; }
-    public required int Lane { get; init; }
-    public required MapNodeType NodeType { get; init; }
-    public required SectorModifierRule Sector { get; init; }
-    public SectorModifier Modifier => Sector.Modifier;
-    public required float JitterX { get; init; }
-    public required float JitterY { get; init; }
-    public required bool IsVisited { get; init; }
-    public required bool IsCurrent { get; init; }
-    public required bool IsReachable { get; init; }
-    public required bool IsInLiveSubgraph { get; init; }
-    public required IReadOnlyList<MapNodeId> NextNodeIds { get; init; }
-    public required string Headline { get; init; }
-    public required string Detail { get; init; }
-    public required string StatusText { get; init; }
-    public required Color StatusColor { get; init; }
-    public string? BossDisplayName { get; init; }
-    public UnitDefId? BossUnitDefId { get; init; }
+    public MapNodeId Id => Placement.Id;
+    public int Floor => Placement.Floor;
+    public int Lane => Placement.Lane;
+    public MapNodeType NodeType => Encounter.NodeType;
+    public SectorModifierRule Sector => Encounter.Sector;
+    public SectorModifier Modifier => Encounter.Sector.Modifier;
+    public float JitterX => Placement.JitterX;
+    public float JitterY => Placement.JitterY;
+    public bool IsVisited => Route.IsVisited;
+    public bool IsCurrent => Route.IsCurrent;
+    public bool IsReachable => Route.IsReachable;
+    public bool IsInLiveSubgraph => Route.IsInLiveSubgraph;
+    public IReadOnlyList<MapNodeId> NextNodeIds => Route.NextNodeIds;
+    public string Headline => Copy.Headline;
+    public string Detail => Copy.Detail;
+    public string StatusText => Copy.StatusText;
+    public Color StatusColor => Copy.StatusColor;
+    public string? BossDisplayName => Encounter.BossDisplayName;
+    public UnitDefId? BossUnitDefId => Encounter.BossUnitDefId;
 
     /// <summary>The enemy the node's encounter features, with the stage its art shows; null when it features none.</summary>
-    public required FeaturedEnemy? Featured { get; init; }
+    public FeaturedEnemy? Featured => Encounter.Featured;
 
     /// <summary>The act's boss pact on the boss's node; null on every other node.</summary>
-    public required BossPactSnapshot? BossPact { get; init; }
-    public required IReadOnlyList<UnitDefId> SquadUnitDefIds { get; init; }
+    public BossPactSnapshot? BossPact => Encounter.BossPact;
+    public IReadOnlyList<UnitDefId> SquadUnitDefIds => Encounter.SquadUnitDefIds;
 
     /// <summary>The stage the portrait of <paramref name="unitId"/>, one of the squad, shows: the featured enemy's, or the stage every enemy spawns at.</summary>
     public PromotionStage PortraitStageOf(UnitDefId unitId) =>

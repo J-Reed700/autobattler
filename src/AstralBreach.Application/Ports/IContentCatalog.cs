@@ -4,7 +4,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Application.Ports;
 
 /// <summary>
-/// Application Port (DIP) providing immutable game definitions loaded from any external source (JSON, DB, or in-memory test stub).
+/// Application port providing immutable game definitions loaded from an external source.
 /// </summary>
 public interface IContentCatalog : IContentDefinitions
 {

@@ -7,6 +7,7 @@ namespace AstralBreach.Domain.Run.Picking;
 internal static class CardRarityBuckets
 {
     /// <summary>The candidates of <paramref name="desiredRarity"/>, falling back one rarity down, then to all of them.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="desiredRarity"/> is <see cref="CardRarity.Starter"/> or undefined.</exception>
     public static List<CardDefinition> CollectWithFallback(List<CardDefinition> candidates, CardRarity desiredRarity)
     {
         List<CardDefinition> bucket = OfRarity(candidates, desiredRarity);
@@ -16,10 +17,19 @@ internal static class CardRarityBuckets
         }
 
         // Graceful fallback downward: Heroic -> Rare -> Common -> any remaining.
-        CardRarity fallback = desiredRarity == CardRarity.Heroic
-            ? CardRarity.Rare
-            : CardRarity.Common;
-        bucket = OfRarity(candidates, fallback);
+        return desiredRarity switch
+        {
+            CardRarity.Heroic => FallbackOrAll(candidates, CardRarity.Rare),
+            CardRarity.Rare => FallbackOrAll(candidates, CardRarity.Common),
+            CardRarity.Common => candidates,
+            CardRarity.Starter => throw new ArgumentOutOfRangeException(nameof(desiredRarity), desiredRarity, "Starter cards are never offered."),
+            _ => throw new ArgumentOutOfRangeException(nameof(desiredRarity), desiredRarity, "Undefined card rarity.")
+        };
+    }
+
+    private static List<CardDefinition> FallbackOrAll(List<CardDefinition> candidates, CardRarity fallback)
+    {
+        List<CardDefinition> bucket = OfRarity(candidates, fallback);
         return bucket.Count > 0 ? bucket : candidates;
     }
 

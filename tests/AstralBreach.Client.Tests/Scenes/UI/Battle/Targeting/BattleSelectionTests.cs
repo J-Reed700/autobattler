@@ -94,7 +94,7 @@ public sealed class BattleSelectionTests
     public void ReconcilingKeepsTheSelectedCardOnlyWhileTheHandHoldsIt(bool inHand, bool kept)
     {
         _selection.ToggleCard(_card);
-        BattleSnapshot battle = TestBattle.With() with { Deck = new DeckSnapshot(inHand ? [_card] : [], 0, 0, 0, 0, 0) };
+        BattleSnapshot battle = TestBattle.With() with { Deck = new DeckSnapshot(inHand ? [_card] : [], 0, 0, 0, 0) };
 
         _selection.Reconcile(battle);
 
@@ -120,12 +120,12 @@ public sealed class BattleSelectionTests
             Cost = second.Cost with { Energy = second.Cost.Energy with { EffectiveCost = second.Cost.Energy.EffectiveCost + 2 } }
         };
 
-        _selection.Reconcile(TestBattle.With() with { Deck = new DeckSnapshot([updatedSelected, updatedHovered], 0, 0, 0, 0, 0) });
+        _selection.Reconcile(TestBattle.With() with { Deck = new DeckSnapshot([updatedSelected, updatedHovered], 0, 0, 0, 0) });
 
         Assert.Same(updatedSelected, _selection.SelectedCard);
         Assert.Same(updatedHovered, _selection.HoveredCard);
 
-        _selection.Reconcile(TestBattle.With() with { Deck = new DeckSnapshot([updatedSelected], 0, 0, 0, 0, 0) });
+        _selection.Reconcile(TestBattle.With() with { Deck = new DeckSnapshot([updatedSelected], 0, 0, 0, 0) });
 
         Assert.Same(updatedSelected, _selection.SelectedCard);
         Assert.Null(_selection.HoveredCard);

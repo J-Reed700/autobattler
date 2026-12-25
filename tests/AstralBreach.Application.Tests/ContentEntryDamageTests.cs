@@ -148,7 +148,7 @@ public sealed class ContentEntryDamageTests
     [InlineData(Reactor + " set /modifiers/bonusMaxEnergy -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.BonusMaxEnergy: '-3'")]
     [InlineData(Reactor + " set /modifiers/firstKillEnergyBankPerPulse -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.FirstKillEnergyBankPerPulse: '-3'")]
     [InlineData(Reactor + " set /modifiers/startingCommanderShield -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingCommanderShield: '-3'")]
-    [InlineData(Reactor + " set /modifiers/startingStars -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingStars: '-3'")]
+    [InlineData(Reactor + " set /modifiers/startingEmbers -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingEmbers: '-3'")]
     [InlineData(Reactor + " set /modifiers/conduitOnPolarityShift -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ConduitOnPolarityShift: '-3'")]
     [InlineData(Reactor + " set /modifiers/shopDiscountPercent -0.1", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ShopDiscountPercent: '-0.1'")]
     [InlineData(Reactor + " set /modifiers/shopDiscountPercent 0.6", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ShopDiscountPercent: '0.6'")]
@@ -185,9 +185,6 @@ public sealed class ContentEntryDamageTests
     // A text stated blank where it shows something, which loaded as its default or as none; left out, it keeps it.
     [InlineData(Plate + " remove /slotCategory", "MissingField at " + PlateAt + ".SlotCategory")]
     [InlineData(Halo + " set /primaryColorHex \" \"", "MissingField at " + HaloAt + ".PrimaryColorHex")]
-    [InlineData(Duelist + " set /tier2BonusSummary \"\"", "MissingField at " + DuelistAt + ".Tier2BonusSummary")]
-    [InlineData(Duelist + " set /tier3BonusSummary \" \"", "MissingField at " + DuelistAt + ".Tier3BonusSummary")]
-    [InlineData(Duelist + " remove /tier2BonusSummary | " + Duelist + " remove /tier3BonusSummary")]
     // A null in a list, which threw: each is missing at its index, and the entries after it keep theirs.
     [InlineData(Skirmish + " set /spawns/1 null | " + Skirmish + " set /spawns/2/col 9",
         "MissingField at " + SkirmishAt + ".Spawns[1]", "SpawnOffBoard at " + SkirmishAt + ".Spawns[2]: '9, 2'")]
@@ -225,6 +222,8 @@ public sealed class ContentEntryDamageTests
     [InlineData(Railgunner + " set /id \"card_gravity_hook\"", "cards.json at $[130]; the entry at $[2] has it too.")]
     [InlineData(Railgunner + " set /energyCost \"two\"", "cards.json at $[2].energyCost, line 1: ")]
     [InlineData(Railgunner + " set /cardType \"Unitt\"", "cards.json at $[2].cardType, line 1: ")]
+    [InlineData(Hook + " set /factionTag \"\"", "cards.json at $[130].factionTag, line 1: ")]
+    [InlineData(Vaelis + " set /factionTag \" \"", "commanders.json at $[0].factionTag, line 1: ")]
     public void AnEntryThatCannotBeReadStopsTheLoadNamingTheFileAndThePath(string edit, string where)
     {
         var error = Assert.Throws<InvalidDataException>(() => ContentEdits.ValidateEdited(edit));

@@ -1,3 +1,4 @@
+using AstralBreach.Application.Rules;
 using AstralBreach.Client.Presentation;
 using Godot;
 
@@ -24,7 +25,7 @@ internal sealed class ActHeaderColumn
         AstralUiKit.StyleEyebrowLabel(_eyebrow, AstralPalette.TextSecondary, 9);
         column.AddChild(_eyebrow);
 
-        _title = new Label { Text = "ACT 1 / 3 — THE ASTRAL PERIMETER", MouseFilter = Control.MouseFilterEnum.Ignore };
+        _title = new Label { Text = $"ACT 1 / {RuleFigures.Current.Run.LastAct} — THE ASTRAL PERIMETER", MouseFilter = Control.MouseFilterEnum.Ignore };
         AstralUiKit.StyleDisplayLabel(_title, 14, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
         column.AddChild(_title);
     }

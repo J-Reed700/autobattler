@@ -17,7 +17,14 @@ internal static class HandCards
 
     /// <summary><paramref name="card"/> when the player lacks the Energy for it.</summary>
     public static CardSnapshot ShortOfEnergy(this CardSnapshot card) =>
-        card with { Cost = card.Cost with { HasEnoughEnergy = false } };
+        card with
+        {
+            Cost = card.Cost with
+            {
+                HasEnoughEnergy = false,
+                Refusal = card.Cost.Energy.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy
+            }
+        };
 
     /// <summary><paramref name="card"/> costing <paramref name="energy"/>.</summary>
     public static CardSnapshot Costing(this CardSnapshot card, EnergyCostSnapshot energy) =>
@@ -25,7 +32,19 @@ internal static class HandCards
 
     /// <summary><paramref name="card"/> costing <paramref name="stars"/> Stars as well, which the player has or lacks as <paramref name="hasEnough"/> says.</summary>
     public static CardSnapshot CostingStars(this CardSnapshot card, int stars, bool hasEnough) =>
-        card with { Cost = card.Cost with { StarCost = stars, HasEnoughStars = hasEnough } };
+        card with
+        {
+            Cost = card.Cost with
+            {
+                EmberCost = stars,
+                HasEnoughEmbers = hasEnough,
+                Refusal = card.Cost.Refusal != BattleCommandError.None
+                    ? card.Cost.Refusal
+                    : hasEnough
+                        ? BattleCommandError.None
+                        : BattleCommandError.NotEnoughEmber
+            }
+        };
 
     /// <summary><paramref name="card"/> once it breaks when played.</summary>
     public static CardSnapshot Fractured(this CardSnapshot card) => card with { IsFractured = true };
@@ -52,7 +71,7 @@ internal static class HandCards
 
     /// <summary><paramref name="card"/> granting <paramref name="stars"/> Stars when played.</summary>
     public static CardSnapshot GrantingStars(this CardSnapshot card, int stars) =>
-        card with { Payload = card.Payload with { StarsGranted = stars } };
+        card with { Payload = card.Payload with { EmbersGranted = stars } };
 
     /// <summary><paramref name="card"/> at <paramref name="upgradeLevel"/>.</summary>
     public static CardSnapshot UpgradedTo(this CardSnapshot card, int upgradeLevel) =>

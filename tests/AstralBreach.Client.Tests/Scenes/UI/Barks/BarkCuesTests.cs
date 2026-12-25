@@ -12,8 +12,8 @@ public sealed class BarkCuesTests
         var vaelis = new UnitDefId("commander_vaelis");
 
         Assert.Equal(
-            new BarkCue(vaelis, PromotionStage.Base, "VAELIS", "\"Hold the line.\"", AstralPalette.ForFaction("aegis"), CommanderCosmeticLook.Empty),
-            BarkCues.ForCommander(vaelis, "VAELIS", "aegis", "Hold the line.", CommanderCosmeticLook.Empty));
+            new BarkCue(vaelis, PromotionStage.Base, "VAELIS", "\"Hold the line.\"", AstralPalette.ForFaction(FactionTag.Aegis), CommanderCosmeticLook.Empty),
+            BarkCues.ForCommander(vaelis, "VAELIS", FactionTag.Aegis, "Hold the line.", CommanderCosmeticLook.Empty));
     }
 
     [Fact]

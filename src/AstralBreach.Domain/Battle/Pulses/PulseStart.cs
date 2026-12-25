@@ -57,5 +57,5 @@ internal sealed class PulseStart(
     }
 
     /// <summary>The player's Forge synergy grants Stars as a pulse starts: none below its first tier.</summary>
-    private void GrantForgeStars() => economy.AddStars(synergies.For(Faction.Player).ForgePulseStars);
+    private void GrantForgeStars() => economy.AddEmbers(synergies.For(Faction.Player).ForgePulseEmbers);
 }

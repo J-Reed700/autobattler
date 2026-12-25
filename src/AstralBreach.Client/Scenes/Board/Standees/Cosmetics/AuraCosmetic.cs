@@ -108,14 +108,15 @@ internal sealed class AuraCosmetic
 
     private static Mesh Orb() => new SphereMesh { Radius = 0.056f, Height = 0.112f, RadialSegments = 10, Rings = 6 };
 
-    private void AddMotes(Func<Mesh> mesh)
+    private void AddMotes(Func<Mesh> meshFactory)
     {
+        Mesh sharedMesh = meshFactory();
         for (int i = 0; i < Motes; i++)
         {
             float angle = (Mathf.Tau * i) / Motes;
             _pivot.AddChild(new MeshInstance3D
             {
-                Mesh = mesh(),
+                Mesh = sharedMesh,
                 MaterialOverride = (i % 2 == 0) ? _primaryMat : _secondaryMat,
                 Position = new Vector3(Mathf.Cos(angle) * MoteRadius, 0.06f + ((i % 2) * 0.08f), Mathf.Sin(angle) * MoteRadius),
                 RotationDegrees = new Vector3(22.0f, Mathf.RadToDeg(angle), 18.0f)

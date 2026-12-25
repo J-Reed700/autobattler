@@ -30,9 +30,10 @@ internal sealed class HexLineChooser : TargetChooser<HexLineSelector>
     {
         var seen = new HashSet<UnitId>();
         UnitId? sourceId = run.Context.SourceId;
-        foreach (HexCoord hex in from.GetLineTo(to).Where(hex => hex != from && from.DistanceTo(hex) <= reach))
+        List<HexCoord> line = HexLineGeometry.Trace(from, to, reach);
+        for (int i = 0; i < line.Count; i++)
         {
-            if (run.Battle.Grid.GetOccupant(hex) is UnitId id &&
+            if (run.Battle.Grid.GetOccupant(line[i]) is UnitId id &&
                 id != sourceId &&
                 seen.Add(id) &&
                 run.Battle.GetUnit(id) is { IsAlive: true } unit && unit.Faction == faction)

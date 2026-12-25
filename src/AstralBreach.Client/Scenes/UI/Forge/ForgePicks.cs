@@ -33,7 +33,6 @@ internal sealed class ForgePicks<TKey>
             panel.AddThemeStyleboxOverride(
                 "panel",
                 AstralUiKit.MakeAccentCardStyle(
-                    AstralPalette.AccentBrass,
                     selected,
                     selected ? AstralPalette.SurfaceHover : AstralPalette.SurfaceElevated,
                     3));

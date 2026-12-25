@@ -78,7 +78,7 @@ public sealed class StandeeRimPaletteTests
 
     [Fact]
     public void AUnitWithNoTraitListIsColoredAsOneWithNoTraits() =>
-        Assert.Equal(AstralPalette.PlayerAccent, StandeeRimPalette.Of(StandeeUnits.Of(Faction.Player).WithTraits(null)));
+        Assert.Equal(AstralPalette.PlayerAccent, StandeeRimPalette.Of(StandeeUnits.Of(Faction.Player).WithTraits([])));
 
     [Fact]
     public void AnUnknownUnitClassThrows() =>

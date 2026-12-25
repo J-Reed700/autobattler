@@ -45,17 +45,17 @@ public static partial class Designs
                 "tibia.L", "tibia.R", "meta.L", "meta.R")
             .Bones(1f, 0.72f, "tail1", "tail2", "tail3", "tail4")
             .Style(MaterialSlot.Hide, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#3a2f3c"), RampStyle.Material), 0.35f, 12f, false))
+                PaletteRamp.Create(Rgb.FromHex("#3a2f3c"), RampStyle.Material), 0.35f, false))
             .Style(MaterialSlot.Bone, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#cbbd9a"), new RampStyle(5, 0.22f, 0.08f, 4f, 1f)),
-                0.04f, 6f, false))
+                0.04f, false))
             .Bones(1.1f, 1.1f, "head", "jaw")
             .Tilt("neck1", -11f).Tilt("head", 5f)
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#6e666a")))
             .Style(MaterialSlot.Trim, MutedStyles.Dulled("#c9923a", 0.14f))
             .Glow(Rgb.FromHex("#ff4a1a"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff7a1a"), energyRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff7a1a"), energyRamp), 0f, true))
             .Style(MaterialSlot.Lava, Ember("#ff922c"))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Satin(Rgb.FromHex("#7c2430")))
             .Backdropped(Rgb.FromHex("#2a0e10"))

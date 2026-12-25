@@ -11,11 +11,15 @@ public sealed record UnitProfileSnapshot(
     string Name,
     UnitClass UnitClass,
     UnitBehaviorSnapshot Behavior,
-    IReadOnlyList<UnitTrait>? Traits,
+    IReadOnlyList<UnitTrait> Traits,
     bool IsLegendaryHero,
-    UnitFootprint Footprint)
+    UnitLookSnapshot Look)
 {
     public MovementArchetype MovementArchetype => Behavior.MovementArchetype;
 
     public TargetingPriority TargetingPriority => Behavior.TargetingPriority;
+
+    public UnitFootprint Footprint => Look.Footprint;
+
+    public WeaponVfxKind WeaponVfx => Look.WeaponVfx;
 }

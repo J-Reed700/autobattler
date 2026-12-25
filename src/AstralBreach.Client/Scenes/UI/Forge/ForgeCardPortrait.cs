@@ -26,8 +26,7 @@ internal static class ForgeCardPortrait
     private static PanelContainer Create(ArtLibrary art, CardArtSubject portrait, float size)
     {
         ArgumentNullException.ThrowIfNull(portrait);
-        Texture2D tex = art.ResolveCardArtwork(
-            portrait.Type, portrait.DeployUnit, null, portrait.Name, portrait.Description, portrait.StartingStage);
+        Texture2D tex = art.ResolveCardArtwork(portrait);
         return CardBannerBuilder.CreateArtBanner(tex, AstralPalette.ForCardType(portrait.Type), size, BannerBrightness.Lit, AstralPalette.SurfaceElevated);
     }
 }

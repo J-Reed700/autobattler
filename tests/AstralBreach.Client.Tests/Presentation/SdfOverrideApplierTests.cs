@@ -20,7 +20,7 @@ public sealed class SdfOverrideApplierTests
     }
 
     [Fact]
-    public void ApplyIfPresentAppliesSixCharAndHexAliasAndRejectsInvalidAlphaHex()
+    public void ApplyIfPresentAppliesSixCharAndHexAlias()
     {
         WithTempDir(tempDir =>
         {
@@ -40,8 +40,7 @@ public sealed class SdfOverrideApplierTests
                       "blendMode": "normal",
                       "pixels": [
                         { "x": 1, "y": 1, "rgba": "#ff8020" },
-                        { "x": 2, "y": 2, "hex": "#112233cc" },
-                        { "x": 3, "y": 3, "rgba": "#ff8020zz" }
+                        { "x": 2, "y": 2, "hex": "#112233cc" }
                       ]
                     }
                   ]
@@ -57,8 +56,51 @@ public sealed class SdfOverrideApplierTests
             Assert.True(applied);
             Assert.Equal(new Rgba32(0xff, 0x80, 0x20, 0xff), canvas[1, 1]);
             Assert.Equal(new Rgba32(0x11, 0x22, 0x33, 0xcc), canvas[2, 2]);
-            Assert.Equal(default, canvas[3, 3]);
         });
+    }
+
+    [Fact]
+    public void ApplyIfPresentThrowsOnInvalidAlphaHex()
+    {
+        WithTempDir(tempDir =>
+        {
+            string json = """
+            {
+              "schemaVersion": 1,
+              "assetKind": "emblem",
+              "unitId": "map_icon_shop",
+              "tiers": {
+                "standard": {
+                  "rgbaLayers": [
+                    {
+                      "id": "rgba-1",
+                      "name": "Polish",
+                      "visible": true,
+                      "opacity": 1.0,
+                      "blendMode": "normal",
+                      "pixels": [{ "x": 3, "y": 3, "rgba": "#ff8020zz" }]
+                    }
+                  ]
+                }
+              }
+            }
+            """;
+            File.WriteAllText(Path.Combine(tempDir, "emblem_map_icon_shop.pfo.json"), json);
+
+            var canvas = new PixelCanvas(8, 8);
+            Assert.Throws<InvalidDataException>(() =>
+                SdfOverrideApplier.ApplyIfPresent(canvas, "emblem", "map_icon_shop", "default", tempDir));
+        });
+    }
+
+    [Fact]
+    public void ApplyIfPresentThrowsWhenExplicitRootIsMissing()
+    {
+        string missingDir = Path.Combine(Path.GetTempPath(), $"pfo-missing-{Guid.NewGuid():N}");
+        var canvas = new PixelCanvas(8, 8);
+
+        Assert.Throws<DirectoryNotFoundException>(() =>
+            SdfOverrideApplier.ApplyIfPresent(canvas, "emblem", "map_icon_shop", "default", missingDir));
     }
 
     private const string BackdropBlendJson = """
@@ -171,7 +213,8 @@ public sealed class SdfOverrideApplierTests
         WithTempDir(tempDir =>
         {
             var canvas = new PixelCanvas(8, 8);
-            Assert.False(SdfOverrideApplier.ApplyIfPresent(canvas, kind, key, "default", tempDir));
+            Assert.Throws<ArgumentException>(() =>
+                SdfOverrideApplier.ApplyIfPresent(canvas, kind, key, "default", tempDir));
         });
     }
 

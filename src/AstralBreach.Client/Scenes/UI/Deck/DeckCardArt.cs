@@ -16,13 +16,7 @@ internal static class DeckCardArt
         ArgumentNullException.ThrowIfNull(art);
         if (art.Banner is { } banner)
         {
-            Texture2D texture = library.ResolveCardArtwork(
-                banner.Type,
-                banner.DeployUnit,
-                null,
-                banner.Name,
-                banner.Description,
-                banner.StartingStage);
+            Texture2D texture = library.ResolveCardArtwork(banner);
             col.AddChild(CardBannerBuilder.CreateArtBanner(texture, typeColor, 54f, BannerBrightness.Lit, AstralPalette.SurfaceElevated));
         }
 

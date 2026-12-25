@@ -18,6 +18,11 @@ public sealed class MapContentAssignmentRule : IActMapRule
 
         foreach (MapNode node in map.Nodes)
         {
+            if (!Enum.IsDefined(node.Modifier))
+            {
+                violations.Add(new ActMapRuleViolation(Name, $"Node {node.Id} has undefined sector modifier {node.Modifier}."));
+            }
+
             if (!MapNodePhases.LeadsToRoom(node.NodeType))
             {
                 violations.Add(new ActMapRuleViolation(Name, $"Node {node.Id} has node type {node.NodeType}, which leads to no room."));

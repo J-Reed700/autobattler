@@ -1,9 +1,8 @@
 root = true
 
 [*.cs]
-# Cyclomatic complexity (threshold in CodeMetricsConfig.txt). Reported as a suggestion while the
-# ratchet baseline in tests/AstralBreach.Architecture.Tests is paid down; a later phase raises it to error.
-dotnet_diagnostic.CA1502.severity = suggestion
+# Cyclomatic complexity (threshold in CodeMetricsConfig.txt) fails the build (EnforceCodeStyleInBuild plus warnings-as-errors).
+dotnet_diagnostic.CA1502.severity = warning
 
 # Unnecessary using directives fail the build (EnforceCodeStyleInBuild plus warnings-as-errors).
 dotnet_diagnostic.IDE0005.severity = warning
@@ -15,3 +14,13 @@ dotnet_diagnostic.CS1591.severity = none
 [src/AstralBreach.Domain/Primitives/UnitFootprint.cs]
 # UnitFootprint.Single names a one-hex footprint in domain/content JSON, not System.Single.
 dotnet_diagnostic.CA1720.severity = none
+
+[src/AstralBreach.Client/**/*.cs]
+# Godot lifecycle virtual methods (_Ready, _Process, _Draw, _ExitTree, _GuiInput, _UnhandledInput) require underscores.
+dotnet_diagnostic.CA1707.severity = none
+# Godot Node, Control and Resource fields are owned and freed by the scene tree (_ExitTree / QueueFree), not IDisposable.
+dotnet_diagnostic.CA1001.severity = none
+
+[tools/PixelForge.Studio.Server/Imaging/CanvasSize.cs]
+# CanvasSizeJsonConverter is instantiated via [JsonConverter(typeof(CanvasSizeJsonConverter))] by System.Text.Json.
+dotnet_diagnostic.CA1812.severity = none

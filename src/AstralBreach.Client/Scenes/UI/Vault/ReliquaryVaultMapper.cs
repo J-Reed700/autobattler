@@ -47,7 +47,7 @@ internal static class ReliquaryVaultMapper
             BadgeText.For(relic.Rarity),
             relic.Name,
             relic.Description,
-            CardArtResolver.ResolveRelicKey(relic.Name, relic.Description));
+            relic.ArtKind ?? throw new InvalidOperationException($"Relic '{relic.Id.Value}' has no art kind."));
     }
 
     /// <summary>The column of a cache adding <paramref name="salvage"/> Salvage and upgrading a card of <paramref name="deck"/>.</summary>

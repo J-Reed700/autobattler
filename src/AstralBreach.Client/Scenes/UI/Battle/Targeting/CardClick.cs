@@ -28,9 +28,10 @@ internal sealed record CardClick(CardClickKind Kind, CardSnapshot Card, string T
             return new CardClick(CardClickKind.Refused, card, wording);
         }
 
-        if (!card.Cost.IsAffordable || !card.Cost.CanPayHealthCost)
+        if (!card.Cost.IsAffordable)
         {
-            return new CardClick(CardClickKind.Refused, card, Unaffordable(card, battle.Resources));
+            string wording = BattleCommandErrorText.ForCardPlay(card.Cost.Refusal, card.InstanceId, null, card.Cost, battle.Resources);
+            return new CardClick(CardClickKind.Refused, card, wording);
         }
 
         if (!selection.IsSelected(card))
@@ -47,14 +48,4 @@ internal sealed record CardClick(CardClickKind Kind, CardSnapshot Card, string T
     private static string AimPrompt(CardSnapshot card) => card.Profile.TargetRule == CardTargetRule.None
         ? $"Click any hex (or click {card.Profile.Name} again) to cast."
         : $"Select target hex for {card.Profile.Name}.";
-
-    private static string Unaffordable(CardSnapshot card, PlayerResourcesSnapshot resources)
-    {
-        BattleCommandError error = !card.Cost.HasEnoughEnergy
-            ? (card.Cost.Energy.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy)
-            : !card.Cost.HasEnoughStars
-                ? BattleCommandError.NotEnoughStars
-                : BattleCommandError.CommanderHpTooLow;
-        return BattleCommandErrorText.ForCardPlay(error, card.InstanceId, null, card.Cost, resources);
-    }
 }

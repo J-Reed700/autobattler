@@ -49,11 +49,11 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, TwoTone.Of("#a090b8", 0.09f, 0.04f))
             .Style(MaterialSlot.Bone, TwoTone.Of("#e8dff0", 0.09f, 0.04f))
             .Style(MaterialSlot.Lava, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff2e93"), magentaRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff2e93"), magentaRamp), 0f, true))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#36ff9c"), eldritchGreenRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#36ff9c"), eldritchGreenRamp), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#a442ff"), violetRamp), 0f, 1f, true));
+                PaletteRamp.Create(Rgb.FromHex("#a442ff"), violetRamp), 0f, true));
     }
 
     private static void AttachYoggVoidPit(UnitBuild u, Matrix4x4 sw, bool elite, bool king)

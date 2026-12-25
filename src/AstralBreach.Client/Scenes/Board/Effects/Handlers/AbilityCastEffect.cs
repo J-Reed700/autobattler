@@ -1,7 +1,6 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Domain.Events;
-using AstralBreach.Domain.Primitives;
 using Godot;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
@@ -61,8 +60,7 @@ internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
         bool hasCommanderAccent,
         ICollection<IBoardCue> cues)
     {
-        HexCoord fromHex = caster.Snapshot.Position;
-        if (fromHex.DistanceTo(target.Hex) <= 1)
+        if (BoardUnitQueries.AreAdjacent(caster, target))
         {
             Color cleave = caster.IsBoss
                 ? AstralPalette.BossAccent

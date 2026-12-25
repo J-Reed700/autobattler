@@ -10,8 +10,9 @@ internal static class ApexScaling
 {
     /// <summary>Base plus value times ratio, rounded; then the source's apex multiplier.</summary>
     public static int Scaled(Unit? source, int baseAmount, int value, double ratio) =>
-        Apply(source, baseAmount + (int)Math.Round(value * ratio));
+        Scaled(baseAmount, value, ratio, source?.ApexAbilityMultiplier ?? 1.0);
 
-    private static int Apply(Unit? source, int amount) =>
-        source is null ? amount : (int)Math.Round(amount * source.ApexAbilityMultiplier);
+    /// <summary>Base plus value times ratio, rounded; then <paramref name="apexMultiplier"/>, rounded.</summary>
+    public static int Scaled(int baseAmount, int value, double ratio, double apexMultiplier) =>
+        (int)Math.Round((baseAmount + (int)Math.Round(value * ratio)) * apexMultiplier);
 }

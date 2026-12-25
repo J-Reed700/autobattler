@@ -22,7 +22,7 @@ public sealed class DraftCardModelTests
         var offer = new OfferedCardSnapshot(ManaRelay, UpgradeLevel: 0, PromotionTiers.Base, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0), IsHero: false);
 
         Assert.Equal(
-            new DraftCardModel(ManaRelay, new CardArtSubject(CardType.Banner, relay.Play.DeployUnitDefId, relay.Name, relay.Description, PromotionStage.Base), CardCostText.For(offer.Cost), "BANNER · COMMON", IsHero: false, "Mana Relay", IsUpgraded: false),
+            new DraftCardModel(ManaRelay, new CardArtSubject(CardType.Banner, relay.Play.DeployUnitDefId, null, PromotionStage.Base), CardCostText.For(offer.Cost), "BANNER · COMMON", IsHero: false, "Mana Relay", relay.Description) { IsUpgraded = false },
             DraftCardModel.For(offer, relay));
     }
 

@@ -1,12 +1,13 @@
+using System.Collections.Frozen;
 using AstralBreach.Art.Backdrops;
 using AstralBreach.Art.Props.Banners;
 using AstralBreach.Art.Props.Emblems;
 using AstralBreach.Art.Units;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 using PixelForge.Imaging;
 using PixelForge.Scenery;
+using CardArtKind = AstralBreach.Domain.Primitives.CardArtKind;
 
 namespace AstralBreach.Client.Presentation;
 
@@ -137,6 +138,36 @@ public sealed class ArtLibrary
         return GetOrGenerateTexture($"pixelforge:map:{name.Trim()}", () => MapEmblem(name.Trim()));
     }
 
+    private static readonly FrozenDictionary<CardArtKind, string> CardArtKeys =
+        new Dictionary<CardArtKind, string>
+        {
+            [CardArtKind.OrderStrike] = "card_art_order_strike",
+            [CardArtKind.OrderTactical] = "card_art_order_tactical",
+            [CardArtKind.OrderShield] = "card_art_order_shield",
+            [CardArtKind.OrderBlight] = "card_art_order_blight",
+            [CardArtKind.OrderChrono] = "card_art_order_chrono",
+            [CardArtKind.OrderShift] = "card_art_order_shift",
+            [CardArtKind.OrderSalvo] = "card_art_order_salvo",
+            [CardArtKind.AugmentWeapon] = "card_art_augment_weapon",
+            [CardArtKind.AugmentArmor] = "card_art_augment_armor",
+            [CardArtKind.AugmentAura] = "card_art_augment_aura",
+            [CardArtKind.AugmentFlux] = "card_art_augment_flux",
+            [CardArtKind.RelicCache] = "card_art_relic_cache",
+            [CardArtKind.RelicChrono] = "card_art_relic_chrono",
+            [CardArtKind.RelicReactor] = "card_art_relic_reactor",
+            [CardArtKind.RelicSigil] = "card_art_relic_sigil"
+        }.ToFrozenDictionary();
+
+    /// <summary>Returns the cached PixelForge diorama banner for a typed <see cref="CardArtKind"/>, with any Studio override.</summary>
+    public Texture2D GetCardArt(CardArtKind kind) => GetCardArt(KeyOf(kind));
+
+    /// <summary>Maps a domain <see cref="CardArtKind"/> to its renderer key in <see cref="CardArtRenderer"/>.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="kind"/> is not a defined card art kind.</exception>
+    public static string KeyOf(CardArtKind kind) =>
+        CardArtKeys.TryGetValue(kind, out string? key)
+            ? key
+            : throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown card art kind.");
+
     /// <summary>Returns the cached PixelForge diorama banner for a card or relic art key, with any Studio override. A blank key throws.</summary>
     public Texture2D GetCardArt(string name)
     {
@@ -145,35 +176,25 @@ public sealed class ArtLibrary
     }
 
     /// <summary>
-    /// Returns the art a card shows: its deployed unit's portrait, or else the diorama for its type, keyed on its
-    /// name and description (see <see cref="CardArtResolver"/>).
+    /// Returns the art a card shows: its deployed unit's portrait for Unit and Banner cards, or its typed diorama for
+    /// Order and Augment cards. Missing required art fails loudly.
     /// </summary>
-    public Texture2D ResolveCardArtwork(
-        CardType cardType,
-        UnitDefId? deployUnitDefId,
-        ArmamentSlot? augmentSlot,
-        string? cardName,
-        string? description,
-        PromotionStage startingStage)
+    public Texture2D ResolveCardArtwork(CardArtSubject subject)
     {
-        if (deployUnitDefId.HasValue)
+        ArgumentNullException.ThrowIfNull(subject);
+        if (subject.DeployUnit is UnitDefId unitId)
         {
-            return GetUnitPortrait(deployUnitDefId.Value, startingStage);
+            return GetUnitPortrait(unitId, subject.StartingStage);
         }
 
-        if (cardType == CardType.Unit)
+        if (subject.Type is CardType.Unit or CardType.Banner)
         {
-            throw new InvalidOperationException($"The unit card '{cardName}' deploys no unit, so it has no portrait.");
+            throw new InvalidOperationException($"The {subject.Type} card deploys no unit, so it has no portrait.");
         }
 
-        string text = $"{cardName} {description}";
-        return cardType switch
-        {
-            CardType.Augment => GetCardArt(CardArtResolver.ResolveAugmentKey(augmentSlot, text)),
-            CardType.Order => GetCardArt(CardArtResolver.ResolveOrderKey(cardName, description)),
-            CardType.Banner => GetCardArt("card_art_relic_cache"),
-            _ => throw new ArgumentOutOfRangeException(nameof(cardType), cardType, "No art is chosen for this card type."),
-        };
+        CardArtKind artKind = subject.ArtKind
+            ?? throw new InvalidOperationException($"The {subject.Type} card has no art kind.");
+        return GetCardArt(artKind);
     }
 
     /// <summary>The texture a wide banner should show: the art's strip render if it has one, else the texture itself.</summary>
@@ -183,7 +204,7 @@ public sealed class ArtLibrary
         return texture.HasMeta(StripMeta) ? texture.GetMeta(StripMeta).As<Texture2D>() : texture;
     }
 
-    private Texture2D BakedPortrait(string bakedId, int bakedTier)
+    private ImageTexture BakedPortrait(string bakedId, int bakedTier)
     {
         ImageTexture portrait = _bakedUnitArt.Portrait(bakedId, bakedTier);
         Texture2D strip = GetOrGenerateTexture($"unitforge:strip:{bakedId}", () => _bakedUnitArt.Strip(bakedId));
@@ -203,24 +224,24 @@ public sealed class ArtLibrary
             PixelArtTexture.From(backdrop.Near, BackdropUpscale));
     }
 
-    private static Texture2D RenderedPortrait(string unitDefId)
+    private static ImageTexture RenderedPortrait(string unitDefId)
     {
         ImageTexture portrait = PixelArtTexture.Mipmapped(UnitPortraitRenderer.RenderPortrait(unitDefId), PortraitUpscale);
         portrait.SetMeta(StripMeta, PixelArtTexture.Mipmapped(UnitPortraitRenderer.RenderStrip(unitDefId), BannerUpscale));
         return portrait;
     }
 
-    private static Texture2D RenderedCutout(string unitDefId) =>
+    private static ImageTexture RenderedCutout(string unitDefId) =>
         PixelArtTexture.Mipmapped(UnitPortraitRenderer.RenderSprite(unitDefId), PortraitUpscale);
 
-    private static Texture2D MapEmblem(string key)
+    private static ImageTexture MapEmblem(string key)
     {
         PixelCanvas emblem = MapEmblemRenderer.Render(key);
         SdfOverrideApplier.ApplyIfPresent(emblem, "emblem", key, "default");
         return PixelArtTexture.Mipmapped(emblem, EmblemUpscale);
     }
 
-    private static Texture2D CardArt(string key)
+    private static ImageTexture CardArt(string key)
     {
         PixelCanvas banner = CardArtRenderer.Render(key);
         SdfOverrideApplier.ApplyIfPresent(banner, "card", key, "default");

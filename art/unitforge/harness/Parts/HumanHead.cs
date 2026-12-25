@@ -36,7 +36,7 @@ public sealed record HumanHead : IPart
     /// pale blob that reads as an extra eye at token size.
     /// </summary>
     public static SurfaceStyle Flesh(string hex) =>
-        new(PaletteRamp.Create(Rgb.FromHex(hex), new RampStyle(Steps: 5, ShadowDrop: 0.3f, HighlightLift: 0.1f, HueShiftDegrees: 18f, ChromaScale: 1f)), 0f, 8f, false);
+        new(PaletteRamp.Create(Rgb.FromHex(hex), new RampStyle(Steps: 5, ShadowDrop: 0.3f, HighlightLift: 0.1f, HueShiftDegrees: 18f, ChromaScale: 1f)), 0f, false);
 
     public void Attach(UnitBuild u)
     {

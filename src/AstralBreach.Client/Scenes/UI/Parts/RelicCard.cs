@@ -63,7 +63,7 @@ internal static class RelicCard
         var topRow = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         topRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(topRow);
-        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(CardArtResolver.ResolveRelicKey(relic.Name, relic.Description)), rarityColor, 34f));
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(relic.ArtKind), rarityColor, 34f));
 
         var rarityLbl = new Label { Text = relic.RarityBadge, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, rarityColor, bold: true, letterSpacing: 1);

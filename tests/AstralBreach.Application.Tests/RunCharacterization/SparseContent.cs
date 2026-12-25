@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.RunCharacterization;
 
@@ -30,14 +31,15 @@ internal static class SparseContent
 
     // Two relics a shop offers at once, so a reroll runs out and falls back, down to another commander's starter. The
     // cards stay whole: a shop's shelves must always be stocked, so thinning them is not a shape a run can be in.
-    private static SyntheticContentCatalog Scarce(IContentCatalog full, CommanderDefinition commander)
+    private static EditableContentCatalog Scarce(IContentCatalog full, CommanderDefinition commander)
     {
-        SyntheticContentCatalog catalog = OnlyCommander(full, commander);
-        string faction = commander.FactionTag;
-        string foreign = full.Relics.Values
+        EditableContentCatalog catalog = OnlyCommander(full, commander);
+        FactionTag faction = commander.FactionTag;
+        FactionTag foreign = full.Relics.Values
             .Select(static relic => relic.FactionTag)
-            .Where(tag => tag != faction && tag != FactionTags.Neutral)
-            .Min(StringComparer.Ordinal)!;
+            .Where(tag => tag != faction && tag != FactionTag.Neutral)
+            .OrderBy(static tag => tag.ToString(), StringComparer.Ordinal)
+            .First();
         HashSet<RelicDefId> relics =
         [
             commander.StartingKit.RelicId,
@@ -58,22 +60,22 @@ internal static class SparseContent
     }
 
     // The starter deck is cut to the run's minimum deck size, so the shops also record refusing a removal.
-    private static SyntheticContentCatalog Bare(IContentCatalog full, CommanderDefinition commander)
+    private static EditableContentCatalog Bare(IContentCatalog full, CommanderDefinition commander)
     {
         CommanderDefinition minimalDeck = commander with
         {
             StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds.Take(RunDeck.MinimumSize)] }
         };
-        SyntheticContentCatalog catalog = OnlyCommander(full, minimalDeck);
+        EditableContentCatalog catalog = OnlyCommander(full, minimalDeck);
         catalog.RetainRelics(relic => relic.Id == commander.StartingKit.RelicId);
         catalog.RetainItems(static _ => false);
         catalog.RetainCosmetics(static _ => false);
         return catalog;
     }
 
-    private static SyntheticContentCatalog OnlyCommander(IContentCatalog full, CommanderDefinition commander)
+    private static EditableContentCatalog OnlyCommander(IContentCatalog full, CommanderDefinition commander)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(full);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(full);
         catalog.RetainCommanders(other => other.Id == commander.Id);
         catalog.Put(commander);
         return catalog;

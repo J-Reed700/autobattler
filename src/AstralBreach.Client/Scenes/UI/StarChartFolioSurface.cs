@@ -111,7 +111,7 @@ internal sealed partial class StarChartFolioSurface : Control
     {
         Color ringCol = StarChartTheme.WithAlpha(ink, 0.48f);
         _canvas.DrawArc(new CanvasArc(corner, 9f, 0f, Mathf.Tau, 24), ringCol, 1.1f, true);
-        _canvas.DrawCircle(corner, 2.8f, StarChartTheme.FolioRosetteFill, true, -1f, true);
+        _canvas.DrawCircle(corner, 2.8f, StarChartPalette.FolioRosetteFill, true, -1f, true);
     }
 
     private void DrawCompassRoseAndRhumbs(Rect2 folio, Color ink)

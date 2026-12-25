@@ -168,8 +168,8 @@ internal sealed class BarkScenario
     {
         _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.ShowBossEntranceTaunt(_sovereign.Id, "   ", 0.0f, PromotionStage.Base));
         yield return GoldenCue.Checkpoint("synthesized: a taunt with a blank name: refused");
-        _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.BarkNow(_vaelis.UnitDefId, " ", BarkTrigger.Victory));
-        yield return GoldenCue.Checkpoint("synthesized: a forced bark with a blank faction tag: refused");
+        _watch.Refused<ArgumentOutOfRangeException>(_stage.Overlay, overlay => overlay.BarkNow(_vaelis.UnitDefId, (FactionTag)99, BarkTrigger.Victory));
+        yield return GoldenCue.Checkpoint("synthesized: a forced bark with an undefined faction tag: refused");
         _watch.Refused<KeyNotFoundException>(
             _stage.Overlay,
             overlay => overlay.BarkNow(new UnitDefId("commander_unknown"), _vaelis.FactionTag, BarkTrigger.BattleStart));
@@ -213,7 +213,7 @@ internal sealed class BarkScenario
         overlay => overlay.BarkNow(commander.UnitDefId, commander.FactionTag, trigger));
 
     // A bark now for the commander with the id <commanderId>.
-    private void AskNow(UnitDefId commanderId, string factionTag, BarkTrigger trigger) => _watch.Call(
+    private void AskNow(UnitDefId commanderId, FactionTag factionTag, BarkTrigger trigger) => _watch.Call(
         _stage.Overlay,
         overlay => overlay.BarkNow(commanderId, factionTag, trigger));
 

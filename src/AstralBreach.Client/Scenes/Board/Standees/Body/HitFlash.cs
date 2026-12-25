@@ -10,32 +10,24 @@ internal sealed class HitFlash
     private const float FadeRate = 4.5f;
     private const float CriticalFadeRate = 3.2f;
 
-    private static readonly Color CriticalColor = new(1.0f, 0.88f, 0.35f);
-
     // How much of a full flash fades each second.
     private float _fadeRate = FadeRate;
 
     /// <summary>How bright the flash is: 1 as it strikes, 0 once it has faded.</summary>
     public float Amount { get; private set; }
 
+    /// <summary>Whether any flash remains visible.</summary>
+    public bool IsActive => Amount > 0.0f;
+
     public Color Color { get; private set; } = Colors.White;
 
     public void Start(bool critical)
     {
         Amount = 1.0f;
-        Color = critical ? CriticalColor : Colors.White;
+        Color = critical ? BoardPalette.CriticalFlash : Colors.White;
         _fadeRate = critical ? CriticalFadeRate : FadeRate;
     }
 
-    /// <summary>Fades the flash over <paramref name="delta"/> seconds; false when there was none left to fade.</summary>
-    public bool Fade(float delta)
-    {
-        if (Amount <= 0.0f)
-        {
-            return false;
-        }
-
-        Amount = Mathf.Max(0.0f, Amount - (delta * _fadeRate));
-        return true;
-    }
+    /// <summary>Fades the flash over <paramref name="delta"/> seconds.</summary>
+    public void Fade(float delta) => Amount = Mathf.Max(0.0f, Amount - (delta * _fadeRate));
 }

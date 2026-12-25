@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.EffectCharacterization;
 
@@ -30,7 +31,7 @@ internal static class ArenaUnits
     /// <summary>The real construct that forge effects build or reinforce.</summary>
     public static readonly UnitDefId Construct = new("forge_colossus_construct");
 
-    public static void AddTo(SyntheticContentCatalog catalog)
+    public static void AddTo(EditableContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         Add(catalog, Commander, UnitClass.Commander, MovementArchetype.Bulwark, new UnitStats(100, new UnitOffense(6, 8, 1.0, 0.0, 1.5), 2, new UnitMana(0, 0.0), 0.0, 1, 10));
@@ -57,7 +58,7 @@ internal static class ArenaUnits
         catalog.Put(new EncounterDefinition(EncounterId, "Effect arena", [], BattlefieldLayout.Standard7x6));
     }
 
-    private static void Add(SyntheticContentCatalog catalog, UnitDefId id, UnitClass unitClass, MovementArchetype movement, UnitStats stats, params UnitTrait[] traits)
+    private static void Add(EditableContentCatalog catalog, UnitDefId id, UnitClass unitClass, MovementArchetype movement, UnitStats stats, params UnitTrait[] traits)
     {
         var definition = new UnitDefinition(
             Id: id,

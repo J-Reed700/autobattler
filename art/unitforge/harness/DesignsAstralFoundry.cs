@@ -33,10 +33,10 @@ public static partial class Designs
             .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#f0b440")))
             .Style(MaterialSlot.Gold, SurfaceStyle.Metal(Rgb.FromHex("#e0b040")))
             .Style(MaterialSlot.Lava, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff6a18"), lavaRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff6a18"), lavaRamp), 0f, true))
             .Glow(Rgb.FromHex("#ffaa38"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ffaa38"), starRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ffaa38"), starRamp), 0f, true))
             .Backdropped(Rgb.FromHex("#2a140c"))
             .Scaled(1.18f * tier.Size());
 

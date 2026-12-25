@@ -12,7 +12,7 @@ namespace AstralBreach.Domain.Content;
 /// <param name="AugmentDefId">The augment the card attaches; null for a card that attaches none.</param>
 /// <param name="OrderEffects">The steps an order card runs when it is played; null on every other card, which runs none.</param>
 /// <param name="ExhaustsOnPlay">Whether the card leaves the battle once played, rather than going to the discard pile.</param>
-/// <param name="StarsGranted">The Stars a successful play of the card adds.</param>
+/// <param name="EmbersGranted">The Embers a successful play of the card adds.</param>
 public sealed record CardPlay(
     CardType CardType,
     CardTargetRule TargetRule,
@@ -20,7 +20,7 @@ public sealed record CardPlay(
     AugmentDefId? AugmentDefId = null,
     IReadOnlyList<EffectStep>? OrderEffects = null,
     bool ExhaustsOnPlay = false,
-    int StarsGranted = 0)
+    int EmbersGranted = 0)
 {
     /// <summary>Every part of the card's order effects, nested parts included, depth first; none without them.</summary>
     public IEnumerable<EffectPart> OrderEffectParts() => (OrderEffects ?? []).SelectMany(step => step.Flatten());

@@ -72,9 +72,6 @@ public static class UnitDossierText
     /// <summary>The title of a Veteran unit's tier card.</summary>
     public static string VeteranAscension { get; } = $"{VeteranTier} TIER";
 
-    /// <summary>The title of a Veteran unit's card naming what Apex adds, when nothing names what its own tier added.</summary>
-    public static string NextAscension { get; } = $"NEXT TIER · {ApexTier}";
-
     /// <summary>The title of the card previewing a tier-1 unit's promotion tiers.</summary>
     public const string AscensionPreview = "PROMOTION PREVIEW";
 
@@ -99,7 +96,7 @@ public static class UnitDossierText
 
     /// <summary>The badge of <paramref name="stacks"/> stacks of <paramref name="status"/>, e.g. "BRN 3".</summary>
     public static string Status(StatusType status, int stacks) =>
-        string.Create(CultureInfo.InvariantCulture, $"{AstralPalette.ShortStatusLabel(status)} {stacks}");
+        string.Create(CultureInfo.InvariantCulture, $"{StatusLabelText.Abbreviation(status)} {stacks}");
 
     /// <summary>The title of the card showing the unit's active ability, <paramref name="name"/>.</summary>
     public static string Active(string name) => $"ACTIVE · {name}";

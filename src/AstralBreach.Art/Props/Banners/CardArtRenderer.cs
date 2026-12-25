@@ -32,15 +32,22 @@ public static class CardArtRenderer
             ["card_art_relic_sigil"] = (CardArtKind.RelicSigil, UnitFaction.Void),
         }.ToFrozenDictionary(StringComparer.Ordinal);
 
-    /// <summary>Every key this renderer draws; unknown keys fall back to the relic cache.</summary>
+    /// <summary>Every key this renderer draws; unknown keys throw <see cref="KeyNotFoundException"/>.</summary>
     public static IEnumerable<string> KnownKeys => Keys.Keys;
+
+    public static bool IsKnown(string artKey) => Keys.ContainsKey(artKey);
 
     public static PixelCanvas Render(string artKey) => Render(artKey, CardArtFormat.Banner);
 
     public static PixelCanvas Render(string artKey, CardArtFormat format)
     {
         ArgumentNullException.ThrowIfNull(format);
-        (CardArtKind kind, UnitFaction faction) = Keys.GetValueOrDefault(artKey, (CardArtKind.RelicCache, UnitFaction.Void));
+        if (!Keys.TryGetValue(artKey, out (CardArtKind Kind, UnitFaction Look) entry))
+        {
+            throw new KeyNotFoundException($"Unknown card art key '{artKey}'.");
+        }
+
+        (CardArtKind kind, UnitFaction faction) = entry;
         FactionLook look = FactionLook.For(faction);
         CardScene scene = CardArtModels.Build(kind);
         OrthoCamera camera = CameraFraming.Fit(scene.Subject, Angle, format.Width, format.Height, format.Margins);

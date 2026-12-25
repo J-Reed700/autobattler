@@ -14,9 +14,9 @@ internal static class TestBattle
     /// <summary>A battle in its Command Phase with <paramref name="units"/> on the board and the commander's step unused.</summary>
     public static BattleSnapshot With(params UnitSnapshot[] units) => new(
         new BattleFlowSnapshot(BattleModeKind.TacticalClash, BattlePhase.Command, BattleOutcome.InProgress, CurrentTick: 0, new BattlePulseSnapshot(Number: 1, TicksRemaining: 0, CanStart: true), BattlePolarity.Solar, CanPlayCards: true),
-        new PlayerResourcesSnapshot(Energy: 0.0, WholeEnergy: 0, MaxEnergy: 0, BankedEnergy: 0, PreserveUnspentEnergy: false, Stars: 0, Conduit: 0),
-        new CommanderStatusSnapshot(CommanderIdOf(units), CurrentHp: 80, MaxHp: 80, StepAvailable: true),
-        new DeckSnapshot([], 0, 0, 0, 0, 0),
+        new PlayerResourcesSnapshot(Energy: 0.0, WholeEnergy: 0, MaxEnergy: 0, BankedEnergy: 0, PreserveUnspentEnergy: false, Embers: 0, Conduit: 0),
+        new CommanderStatusSnapshot(CommanderIdOf(units), CurrentHp: 80, MaxHp: 80, StepAvailable: true, PromotionStage.Base),
+        new DeckSnapshot([], 0, 0, 0, 0),
         new BattlefieldSnapshot(units, [], []),
         new EnemyForecastSnapshot([], [], TotalWaves: 1, CurrentWave: 1, NextWavePulse: null, NextWaveCount: 0),
         new EncounterSnapshot(
@@ -56,8 +56,8 @@ internal static class TestBattle
         new UnitId(id),
         faction,
         position,
-        new UnitProfileSnapshot(new UnitDefId("railgunner"), "Test Unit", UnitClass.Champion, new UnitBehaviorSnapshot(MovementArchetype.Vanguard, TargetingPriority.Nearest, ActiveAbility: null), Traits: [], IsLegendaryHero: false, UnitFootprint.Single),
-        new UnitConditionSnapshot(CurrentHp: 20, Shield: 0, Mana: 0.0, IsFrozen: false, new Dictionary<StatusType, int>(), CanReposition: false),
+        new UnitProfileSnapshot(new UnitDefId("railgunner"), "Test Unit", UnitClass.Champion, new UnitBehaviorSnapshot(MovementArchetype.Vanguard, TargetingPriority.Nearest, ActiveAbility: null), Traits: [], IsLegendaryHero: false, new UnitLookSnapshot(UnitFootprint.Single, WeaponVfxKind.Hardlight)),
+        new UnitConditionSnapshot(CurrentHp: 20, Shield: 0, Mana: 0.0, IsFrozen: false, new Dictionary<StatusType, int>(), CanReposition: false, BossPhase: null),
         new UnitStatsSnapshot(MaxHp: 20, MaxMana: 0, Attack: 5, Flux: 0, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range: 1, Haste: 1.0)),
         new UnitLoadoutSnapshot(
             Tier: 1,
@@ -79,13 +79,17 @@ internal static class TestBattle
     public static UnitSnapshot AsDefinition(this UnitSnapshot unit, string defId) =>
         unit with { Profile = unit.Profile with { DefId = new UnitDefId(defId) } };
 
+    /// <summary><paramref name="unit"/> firing the weapon effect profile <paramref name="weaponVfx"/>.</summary>
+    public static UnitSnapshot WithWeaponVfx(this UnitSnapshot unit, WeaponVfxKind weaponVfx) =>
+        unit with { Profile = unit.Profile with { Look = unit.Profile.Look with { WeaponVfx = weaponVfx } } };
+
     /// <summary>A card of <paramref name="cardType"/> that targets by <paramref name="targetRule"/>, deploys no unit and carries no augment.</summary>
     public static CardSnapshot Card(CardType cardType, CardTargetRule targetRule) => new(
         new CardInstanceId(1),
         new CardDefId("card_test"),
         IsFractured: false,
         new CardProfileSnapshot("Test Card", "A test card.", CardRarity.Common, IsHero: false, new CardTargeting(cardType, targetRule, DeployUnitDefId: null, CarriesAugment: false, SacrificesTarget: false)),
-        new CardCostSnapshot(new EnergyCostSnapshot(1, false, 0), StarCost: 0, HasEnoughEnergy: true, HasEnoughStars: true, CanPayHealthCost: true),
-        new CardPayloadSnapshot(DeployUnitDefId: null, IsLegendaryHero: false, IsReforming: false, AugmentSlot: null, StarsGranted: 0),
+        new CardCostSnapshot(new EnergyCostSnapshot(1, false, 0), EmberCost: 0, HasEnoughEnergy: true, HasEnoughEmbers: true, CanPayHealthCost: true, BattleCommandError.None),
+        new CardPayloadSnapshot(DeployUnitDefId: null, IsLegendaryHero: false, IsReforming: false, AugmentSlot: null, EmbersGranted: 0),
         new CardLoadoutSnapshot(UpgradeLevel: 0, StartingTier: PromotionTiers.Base, EnchantmentId: null, EnchantmentName: null, EquippedItemIds: []));
 }

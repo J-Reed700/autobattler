@@ -18,7 +18,7 @@ internal sealed class PassiveChecks(ValueChecks values)
         NotNegative($"{at}.BonusMaxEnergy", command.BonusMaxEnergy);
         NotNegative($"{at}.FirstKillEnergyBankPerPulse", command.FirstKillEnergyBankPerPulse);
         NotNegative($"{at}.StartingCommanderShield", battle.StartingCommanderShield);
-        NotNegative($"{at}.StartingStars", battle.StartingStars);
+        NotNegative($"{at}.StartingEmbers", battle.StartingEmbers);
         NotNegative($"{at}.StartingConduit", battle.StartingConduit);
         NotNegative($"{at}.ConduitOnPolarityShift", battle.ConduitOnPolarityShift);
         values.InRange(

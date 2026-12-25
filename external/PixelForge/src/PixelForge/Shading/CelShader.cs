@@ -1,5 +1,7 @@
 using System.Numerics;
+using PixelForge.Imaging;
 using PixelForge.Rendering;
+using PixelForge.Sdf;
 
 namespace PixelForge.Shading;
 
@@ -123,7 +125,7 @@ public sealed class CelShader
 
     private static bool HasMatchingEmissiveNeighbour(ToneMap source, int x, int y, ToneTexel self)
     {
-        foreach ((int dx, int dy) in Passes.Neighbours.Eight)
+        foreach ((int dx, int dy) in Neighbours.Eight)
         {
             if (source.At(x + dx, y + dy) == self)
             {
@@ -137,37 +139,35 @@ public sealed class CelShader
     private static int? BestEmissiveNeighbourTone(ToneMap source, int x, int y, ToneTexel self)
     {
         Span<int> candidates = stackalloc int[8];
+        int count = CollectEmissiveTones(source, x, y, self.Material, candidates);
+        return count == 0 ? null : PickClosestModalTone(candidates[..count], self.Tone);
+    }
+
+    private static int CollectEmissiveTones(ToneMap source, int x, int y, MaterialSlot material, Span<int> candidates)
+    {
         int count = 0;
-        foreach ((int dx, int dy) in Passes.Neighbours.Eight)
+        foreach ((int dx, int dy) in Neighbours.Eight)
         {
             ToneTexel n = source.At(x + dx, y + dy);
-            if (n.Kind == ToneKind.Surface && n.Material == self.Material)
+            if (n.Kind == ToneKind.Surface && n.Material == material)
             {
                 candidates[count++] = n.Tone;
             }
         }
 
-        if (count == 0)
-        {
-            return null;
-        }
+        return count;
+    }
 
+    private static int PickClosestModalTone(ReadOnlySpan<int> candidates, int selfTone)
+    {
         int bestTone = candidates[0];
         int bestFreq = 0;
         int bestDist = int.MaxValue;
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < candidates.Length; i++)
         {
             int tone = candidates[i];
-            int freq = 0;
-            for (int j = 0; j < count; j++)
-            {
-                if (candidates[j] == tone)
-                {
-                    freq++;
-                }
-            }
-
-            int dist = Math.Abs(tone - self.Tone);
+            int freq = CountFrequency(candidates, tone);
+            int dist = Math.Abs(tone - selfTone);
             if (freq > bestFreq || (freq == bestFreq && dist < bestDist))
             {
                 bestFreq = freq;
@@ -177,6 +177,20 @@ public sealed class CelShader
         }
 
         return bestTone;
+    }
+
+    private static int CountFrequency(ReadOnlySpan<int> items, int value)
+    {
+        int count = 0;
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (items[i] == value)
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     private void FilterIsolatedGlints(ToneMap tones)

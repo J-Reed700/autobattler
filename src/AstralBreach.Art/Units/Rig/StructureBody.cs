@@ -22,7 +22,8 @@ public static class StructureBody
             case StructureKind.Anvil: IndustrialStructures.Anvil(model); break;
             case StructureKind.Hive: OrganicStructures.Hive(model); break;
             case StructureKind.Totem: OrganicStructures.Totem(model); break;
-            default: Pylon(model); break;
+            case StructureKind.Pylon: Pylon(model); break;
+            default: throw new ArgumentOutOfRangeException(nameof(profile), profile.Structure, "Unsupported structure kind.");
         }
     }
 

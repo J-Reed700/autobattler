@@ -18,7 +18,7 @@ internal sealed class StatusAppliedEffect : BoardEventEffect<StatusAppliedEvent>
         if (ev.TriggeredFreeze && batch.Units.TryGetStandee(ev.TargetId, out BoardUnit frozen))
         {
             cues.Add(new RingCue(Above(frozen.Position, 0.10f), AstralPalette.ShieldCyan, 0.40f, 1.25f, 0.46f));
-            cues.Add(new FloatingTextCue(batch.Units.HeadOf(ev.TargetId), "FROZEN!", AstralPalette.ShieldCyan, 16, FloatingTextCue.CalloutDuration));
+            cues.Add(new FloatingTextCue(batch.Units.HeadOf(ev.TargetId), BoardOverlayText.Frozen, AstralPalette.ShieldCyan, 16, FloatingTextCue.CalloutDuration));
         }
     }
 }

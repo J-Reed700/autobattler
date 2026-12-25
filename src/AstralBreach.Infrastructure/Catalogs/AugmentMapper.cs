@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -23,8 +24,8 @@ internal static class AugmentMapper
     private static TriggerDefinition ToDefinition(AugmentDto augment, EntryFields fields, EffectJsonReader effects) =>
         new(
             Id: new AugmentDefId(augment.Id),
-            Name: fields.StatedText(nameof(augment.Name), augment.Name),
-            Description: fields.StatedText(nameof(augment.Description), augment.Description),
+            Name: fields.NonBlankText(nameof(augment.Name), augment.Name),
+            Description: fields.NonBlankText(nameof(augment.Description), augment.Description),
             Reaction: Reaction(augment, fields, effects),
             Attachment: Attachment(augment, fields));
 
@@ -37,19 +38,25 @@ internal static class AugmentMapper
             return null;
         }
 
-        if (!DomainEventKinds.TryParse(augment.EventKind, out DomainEventKind kind))
+        bool known = DomainEventKinds.TryParse(augment.EventKind, out DomainEventKind kind);
+        if (!known)
         {
             fields.ReportAt(nameof(augment.EventKind), ContentProblemKind.UnknownEventKind, augment.EventKind);
-            return null;
         }
 
-        return new TriggerReaction(
-            kind,
-            fields.Stated(nameof(augment.Priority), augment.Priority),
-            fields.Stated(nameof(augment.Scope), augment.Scope),
-            effects.ReadSteps(augment.Effects, fields.At(nameof(augment.Effects)), minCount: 1),
-            AfterActivations: augment.AfterActivations ?? 1,
-            FireOnce: augment.FireOnce ?? false);
+        TriggerPriority priority = fields.Stated(nameof(augment.Priority), augment.Priority);
+        TriggerScope scope = fields.Stated(nameof(augment.Scope), augment.Scope);
+        IReadOnlyList<EffectStep> steps = effects.ReadSteps(augment.Effects, fields.At(nameof(augment.Effects)), minCount: 1);
+
+        return known
+            ? new TriggerReaction(
+                kind,
+                priority,
+                scope,
+                steps,
+                AfterActivations: augment.AfterActivations,
+                FireOnce: augment.FireOnce)
+            : null;
     }
 
     private static void ReportReactionWithoutEvent(AugmentDto augment, EntryFields fields, EffectJsonReader effects)
@@ -57,8 +64,8 @@ internal static class AugmentMapper
         if (augment.Effects.ValueKind == JsonValueKind.Undefined &&
             augment.Priority is null &&
             augment.Scope is null &&
-            augment.AfterActivations is null &&
-            augment.FireOnce is null)
+            !augment.AfterActivationsStated &&
+            !augment.FireOnceStated)
         {
             return;
         }
@@ -116,8 +123,32 @@ internal static class AugmentMapper
         public string? EventKind { get; init; }
         public TriggerPriority? Priority { get; init; }
         public TriggerScope? Scope { get; init; }
-        public int? AfterActivations { get; init; }
-        public bool? FireOnce { get; init; }
+
+        public int AfterActivations
+        {
+            get;
+            init
+            {
+                field = value;
+                AfterActivationsStated = true;
+            }
+        } = 1;
+
+        public bool FireOnce
+        {
+            get;
+            init
+            {
+                field = value;
+                FireOnceStated = true;
+            }
+        }
+
+        [JsonIgnore]
+        public bool AfterActivationsStated { get; private init; }
+
+        [JsonIgnore]
+        public bool FireOnceStated { get; private init; }
 
         [JsonConverter(typeof(EffectJsonConverter))]
         public JsonElement Effects { get; init; }

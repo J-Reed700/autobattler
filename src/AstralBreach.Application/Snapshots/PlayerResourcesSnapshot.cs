@@ -4,7 +4,7 @@ namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
 /// What the player can spend: Energy (its whole part, which is what an X-cost card spends, the amount banked for the
-/// next Command Phase and whether unspent Energy carries over), Stars and Conduit.
+/// next Command Phase and whether unspent Energy carries over), Embers and Conduit.
 /// </summary>
 public sealed record PlayerResourcesSnapshot(
     double Energy,
@@ -12,7 +12,7 @@ public sealed record PlayerResourcesSnapshot(
     int MaxEnergy,
     int BankedEnergy,
     bool PreserveUnspentEnergy,
-    int Stars,
+    int Embers,
     int Conduit)
 {
     /// <summary>The Energy as the player reads it, in tenths: it never shows a whole Energy they can't spend.</summary>

@@ -16,7 +16,7 @@ internal static class BarkCues
     public static BarkCue ForCommander(
         UnitDefId commanderId,
         string speaker,
-        string factionTag,
+        FactionTag factionTag,
         string line,
         CommanderCosmeticLook cosmetics) =>
         new(commanderId, PromotionStage.Base, speaker, CommanderBarkText.Quoted(line), AstralPalette.ForFaction(factionTag), cosmetics);

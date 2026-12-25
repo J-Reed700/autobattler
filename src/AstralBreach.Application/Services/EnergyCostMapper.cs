@@ -10,10 +10,17 @@ namespace AstralBreach.Application.Services;
 /// </summary>
 internal static class EnergyCostMapper
 {
-    public static EnergyCostSnapshot AtUpgradeLevel(CardDefinition definition, int upgradeLevel) => new(
-        CardInstance.CostAtUpgradeLevel(definition, upgradeLevel),
-        definition.Cost.IsXCost,
-        CardInstance.XBonusAtUpgradeLevel(definition, upgradeLevel));
+    public static EnergyCostSnapshot AtUpgradeLevel(CardDefinition definition, int upgradeLevel)
+    {
+        int effectiveCost = CardInstance.CostAtUpgradeLevel(definition, upgradeLevel);
+        return new EnergyCostSnapshot(
+            effectiveCost,
+            definition.Cost.IsXCost,
+            CardInstance.XBonusAtUpgradeLevel(definition, upgradeLevel))
+        {
+            IsBelowPrintedCost = !definition.Cost.IsXCost && effectiveCost < definition.Cost.Energy
+        };
+    }
 
     /// <summary>The Energy a card in battle costs at its upgrade level.</summary>
     public static EnergyCostSnapshot Of(CardInstance card) => AtUpgradeLevel(card.Definition, card.UpgradeLevel);

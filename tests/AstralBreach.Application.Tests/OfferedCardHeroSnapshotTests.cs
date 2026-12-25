@@ -19,7 +19,7 @@ public sealed class OfferedCardHeroSnapshotTests
     private static readonly CardDefId OrbitalBarrage = new("card_orbital_barrage");
     private static readonly CardDefId ManaRelay = new("card_mana_relay");
 
-    private readonly SyntheticContentCatalog _catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+    private readonly EditableContentCatalog _catalog = EditableContentCatalog.CopyOf(ShippedContent.Catalog);
     private readonly InMemoryRunRepository _repository = new();
 
     [Fact]

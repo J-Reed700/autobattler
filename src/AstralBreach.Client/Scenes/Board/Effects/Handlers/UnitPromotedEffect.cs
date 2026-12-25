@@ -16,7 +16,7 @@ internal sealed class UnitPromotedEffect : BoardEventEffect<UnitPromotedEvent>
         cues.Add(new RingCue(Above(floor, 0.08f), AstralPalette.Gold, 0.50f, 1.80f, 0.56f));
         cues.Add(new SparkBurstCue(Above(floor, 0.80f), AstralPalette.Gold, 12, 1.25f));
         cues.Add(new FlashCue(Above(floor, 0.9f), AstralPalette.Gold, 4.2f, 0.35f));
-        cues.Add(new FloatingTextCue(Above(floor, 1.55f), $"PROMOTED ★{ev.NewTier}!", AstralPalette.Gold, 18, 1.15f));
+        cues.Add(new FloatingTextCue(Above(floor, 1.55f), BoardOverlayText.Promoted(ev.NewTier), AstralPalette.Gold, 18, 1.15f));
         if (batch.Units.TryGetStandee(ev.UnitId, out _))
         {
             cues.Add(new PromoteBurstCue(ev.UnitId));
