@@ -59,6 +59,18 @@ public sealed class DamageDealtJuiceTests
         Assert.Null(_juices.Plan(TestBattle.With(), damage).Bark);
     }
 
+    [Theory]
+    [InlineData(6, true)]
+    [InlineData(0, false)]
+    public void KnockbackCollisionPlaysItsCueOnlyWhenDamageIsPositive(int amount, bool playsCue)
+    {
+        var damage = new DamageDealtEvent(5, Source, Target, TargetHex, new LandedDamage(amount, 0, amount, DamageType.Kinetic, DamageOrigin.Collision, false, false));
+
+        SfxCueId[] sounds = [.. _juices.Plan(TestBattle.With(), damage).Sounds];
+
+        Assert.Equal(playsCue, sounds.Contains(SfxCueId.KnockbackCollision));
+    }
+
     private JuicePlan Hit(BattleSnapshot battle, int amount, int absorbed, bool brokeShield = false) => _juices.Plan(
         battle,
         new DamageDealtEvent(5, Source, Target, TargetHex, new LandedDamage(amount, absorbed, amount - absorbed, DamageType.Kinetic, DamageOrigin.Attack, false, brokeShield)));

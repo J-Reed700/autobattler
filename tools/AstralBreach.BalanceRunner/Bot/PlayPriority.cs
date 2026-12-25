@@ -19,7 +19,7 @@ internal sealed class PlayPriority(IContentCatalog catalog)
         .. candidates
             .OrderBy(c => TierOf(c, view))
             .ThenByDescending(c => IsDeployCard(c) && c.Payload.IsLegendaryHero ? 1 : 0)
-            .ThenByDescending(c => IsDeployCard(c) ? (int)c.Profile.Rarity : 0)
+            .ThenByDescending(c => IsDeployCard(c) ? RarityRank(c.Profile.Rarity) : 0)
             .ThenBy(c => c.Cost.Energy.IsXCost ? 1 : 0)
             .ThenBy(c => c.Cost.Energy.EffectiveCost)
             .ThenBy(c => c.InstanceId.Value),
@@ -36,6 +36,15 @@ internal sealed class PlayPriority(IContentCatalog catalog)
         };
 
     private static bool IsDeployCard(CardSnapshot card) => card.Profile.CardType is CardType.Unit or CardType.Banner;
+
+    private static int RarityRank(CardRarity rarity) => rarity switch
+    {
+        CardRarity.Starter => 0,
+        CardRarity.Common => 1,
+        CardRarity.Rare => 2,
+        CardRarity.Heroic => 3,
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unhandled card rarity.")
+    };
 
     private static PlayTier OrderTier(CardSnapshot card, CardDefinition order, BoardView view)
     {
@@ -54,7 +63,7 @@ internal sealed class PlayPriority(IContentCatalog catalog)
         if (order.Play.ForgedConstructs().Cast<UnitDefId?>().FirstOrDefault() is { } construct)
         {
             bool hasConstruct = view.Allies.Any(u => u.Profile.DefId == construct);
-            return !hasConstruct && card.Cost.StarCost == 0 ? PlayTier.Immediate : PlayTier.Setup;
+            return !hasConstruct && card.Cost.EmberCost == 0 ? PlayTier.Immediate : PlayTier.Setup;
         }
 
         // Conduit before the Eclipse payoffs that spend it; promotions after the units they promote.
@@ -73,5 +82,5 @@ internal sealed class PlayPriority(IContentCatalog catalog)
         !card.Cost.Energy.IsXCost &&
         card.Cost.Energy.EffectiveCost == 0 &&
         card.Profile.TargetRule != CardTargetRule.OpenHexForCommander &&
-        (card.Payload.StarsGranted > 0 || CardEffects.GrantsResources(order));
+        (card.Payload.EmbersGranted > 0 || CardEffects.GrantsResources(order));
 }

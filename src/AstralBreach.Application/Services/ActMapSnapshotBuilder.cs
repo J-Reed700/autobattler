@@ -64,8 +64,7 @@ internal static class ActMapSnapshotBuilder
             : EncounterTierRules.FeaturedEnemyOf(encounter, catalog.Units, run.ActNumber, run.BreachDepth, node.Modifier);
         return new SectorThreatSnapshot(
             SectorModifierRules.For(node.Modifier),
-            scaling.EnemyStats.HpMultiplier,
-            scaling.EnemyStats.DamageMultiplier,
+            EnemyScalingMapper.From(scaling.EnemyStats),
             totalWaves,
             featured);
     }

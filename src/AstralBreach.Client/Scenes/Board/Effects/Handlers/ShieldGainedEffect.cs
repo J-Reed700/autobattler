@@ -17,6 +17,6 @@ internal sealed class ShieldGainedEffect : BoardEventEffect<ShieldGainedEvent>
 
         cues.Add(new RingCue(Above(unit.Position, 0.08f), AstralPalette.ShieldCyan, 0.45f, 1.15f, 0.32f));
         cues.Add(new ImpactBurstCue(Above(unit.Position, 0.82f), AstralPalette.ShieldCyan, ImpactBurstStyle.ShieldRipple, 1.45f, 0.32f));
-        cues.Add(new FloatingTextCue(batch.Units.HeadOf(ev.TargetId), $"+{ev.Amount} SHD", AstralPalette.ShieldCyan, 13, FloatingTextCue.CalloutDuration));
+        cues.Add(new FloatingTextCue(batch.Units.HeadOf(ev.TargetId), BoardOverlayText.ShieldGained(ev.Amount), AstralPalette.ShieldCyan, 13, FloatingTextCue.CalloutDuration));
     }
 }

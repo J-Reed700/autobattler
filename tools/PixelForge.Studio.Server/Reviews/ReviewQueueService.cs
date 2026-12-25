@@ -269,13 +269,22 @@ public sealed class ReviewQueueService
         File.Copy(src, dst, overwrite: true);
     }
 
-    private static string NormalizeDecision(string? decision) => (decision ?? "pending").Trim().ToLowerInvariant() switch
+    private static string NormalizeDecision(string? decision)
     {
-        "approved" => "approved",
-        "needs_fix" or "needsfix" => "needs_fix",
-        "redesign" => "redesign",
-        _ => "pending",
-    };
+        if (string.IsNullOrWhiteSpace(decision))
+        {
+            return "pending";
+        }
+
+        return decision.Trim().ToLowerInvariant() switch
+        {
+            "pending" => "pending",
+            "approved" => "approved",
+            "needs_fix" or "needsfix" => "needs_fix",
+            "redesign" => "redesign",
+            _ => throw new ArgumentException($"Unsupported review decision '{decision}'.", nameof(decision)),
+        };
+    }
 
     private static T? ReadJson<T>(string path) => JsonSerializer.Deserialize<T>(File.ReadAllText(path), StudioJson.CamelCaseIndented);
 

@@ -48,37 +48,32 @@ public sealed class SdfModel
         PartEntry[] entries = _entries;
         for (int i = 0; i < entries.Length; i++)
         {
-            ref readonly PartEntry entry = ref entries[i];
-            Vector3 delta = p - entry.Position;
-            float distSq = delta.LengthSquared();
-            if (entry.Operation == PartOperation.Union)
-            {
-                if (best < float.MaxValue && OutsideLimit(distSq, best + entry.Reach))
-                {
-                    continue;
-                }
-
-                Vector3 local = Vector3.Transform(delta, entry.InverseRotation);
-                best = SampleUnion(in entry, local, best, ref material, ref groupId, ref toneBias);
-            }
-            else if (entry.Operation == PartOperation.Subtract)
-            {
-                if (best == float.MaxValue || OutsideLimit(distSq, -best + entry.Reach))
-                {
-                    continue;
-                }
-
-                float d = entry.Shape.Distance(Vector3.Transform(delta, entry.InverseRotation));
-                best = SmoothSubtract(best, d, entry.Blend);
-            }
-            else if (best < float.MaxValue)
-            {
-                float d = entry.Shape.Distance(Vector3.Transform(delta, entry.InverseRotation));
-                best = SmoothIntersect(best, d, entry.Blend);
-            }
+            best = ApplyPart(in entries[i], p, best, ref material, ref groupId, ref toneBias);
         }
 
         return new SdfSample(best, material, groupId, toneBias);
+    }
+
+    private static float ApplyPart(
+        in PartEntry entry,
+        Vector3 p,
+        float best,
+        ref MaterialSlot material,
+        ref int groupId,
+        ref int toneBias)
+    {
+        Vector3 delta = p - entry.Position;
+        float distSq = delta.LengthSquared();
+        return entry.Operation switch
+        {
+            PartOperation.Union when best < float.MaxValue && OutsideLimit(distSq, best + entry.Reach) => best,
+            PartOperation.Union => SampleUnion(in entry, Vector3.Transform(delta, entry.InverseRotation), best, ref material, ref groupId, ref toneBias),
+            PartOperation.Subtract when best == float.MaxValue || OutsideLimit(distSq, -best + entry.Reach) => best,
+            PartOperation.Subtract => SmoothSubtract(best, entry.Shape.Distance(Vector3.Transform(delta, entry.InverseRotation)), entry.Blend),
+            PartOperation.Intersect when best < float.MaxValue => SmoothIntersect(best, entry.Shape.Distance(Vector3.Transform(delta, entry.InverseRotation)), entry.Blend),
+            PartOperation.Intersect => best,
+            _ => throw new ArgumentOutOfRangeException(nameof(entry), entry.Operation, "Unsupported part operation."),
+        };
     }
 
     private static float SampleUnion(
@@ -183,7 +178,8 @@ public sealed class SdfModel
         {
             SdfPart p = parts[i];
             float reach = p.Reach;
-            entries[i] = new PartEntry(p.Shape, p.Position, p.InverseRotation, reach, p.Blend, p.Material, p.Operation, p.GroupId, p.Pattern);
+            var meta = new PartMetadata(p.Material, p.Operation, p.GroupId, p.Pattern);
+            entries[i] = new PartEntry(p.Shape, p.Position, p.InverseRotation, reach, p.Blend, meta);
             if (p.Operation == PartOperation.Union)
             {
                 hasUnion = true;
@@ -231,14 +227,26 @@ public sealed class SdfModel
         return MathF.Max(a, b) + (h * h * k * 0.25f);
     }
 
+    private readonly record struct PartMetadata(
+        MaterialSlot Material,
+        PartOperation Operation,
+        int GroupId,
+        SurfacePattern? Pattern);
+
     private readonly record struct PartEntry(
         ISdfShape Shape,
         Vector3 Position,
         Quaternion InverseRotation,
         float Reach,
         float Blend,
-        MaterialSlot Material,
-        PartOperation Operation,
-        int GroupId,
-        SurfacePattern? Pattern);
+        PartMetadata Meta)
+    {
+        public MaterialSlot Material => Meta.Material;
+
+        public PartOperation Operation => Meta.Operation;
+
+        public int GroupId => Meta.GroupId;
+
+        public SurfacePattern? Pattern => Meta.Pattern;
+    }
 }

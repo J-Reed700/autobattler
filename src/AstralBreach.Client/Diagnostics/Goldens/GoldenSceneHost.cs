@@ -62,6 +62,7 @@ internal sealed class GoldenSceneHost
         }
         catch (Exception failure)
         {
+            _fence.Stop();
             GD.PushError($"CLIENT GOLDEN SCENE FAIL: {_sceneName} at frame {_frames}: {failure}");
             _stopped = true;
             _scene.GetTree().Quit(1);

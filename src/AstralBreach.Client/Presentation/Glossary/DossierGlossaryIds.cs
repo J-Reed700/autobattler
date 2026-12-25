@@ -24,6 +24,9 @@ internal static class DossierGlossaryIds
     /// <summary>The entry on Ember.</summary>
     public const string Ember = "ember";
 
+    /// <summary>The entry on Polarity.</summary>
+    public const string Polarity = "polarity";
+
     /// <summary>The entry on fractured cards.</summary>
     public const string Fracture = "fracture";
 
@@ -32,13 +35,25 @@ internal static class DossierGlossaryIds
     {
         ArmamentSlot.Augment => "augment",
         ArmamentSlot.Weapon => "weapon",
-        ArmamentSlot.Armor => "plating",
-        ArmamentSlot.Aura => "module",
+        ArmamentSlot.Plating => "plating",
+        ArmamentSlot.Module => "module",
         _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, "The slot has no glossary entry.")
     };
 
     /// <summary>The entry on <paramref name="trait"/>, e.g. "trait_aegis".</summary>
-    public static string Trait(UnitTrait trait) => $"trait_{trait.ToString().ToLowerInvariant()}";
+    public static string Trait(UnitTrait trait) => trait switch
+    {
+        UnitTrait.Aegis => "trait_aegis",
+        UnitTrait.Flux => "trait_flux",
+        UnitTrait.Swarm => "trait_swarm",
+        UnitTrait.Blight => "trait_blight",
+        UnitTrait.Chrono => "trait_chrono",
+        UnitTrait.Reaper => "trait_reaper",
+        UnitTrait.Forge => "trait_forge",
+        UnitTrait.Eclipse => "trait_eclipse",
+        UnitTrait.Kinetic => "trait_kinetic",
+        _ => throw new ArgumentOutOfRangeException(nameof(trait), trait, "The trait has no glossary entry.")
+    };
 
     /// <summary>The entry on <paramref name="status"/>.</summary>
     public static string Status(StatusType status) => status switch

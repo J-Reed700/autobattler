@@ -29,7 +29,7 @@ internal sealed class BattleBoardOverlay
         : new GoldenBlock(Key, $"{Key}: never drawn");
 
     // A draw of the overlay starts: the canvas it draws through, which records onto the Control's own canvas.
-    private IBoardCanvas StartDraw(CanvasItem item)
+    private RecordingBoardCanvas StartDraw(CanvasItem item)
     {
         _latest = new RecordingBoardCanvas(new ControlBoardCanvas(item));
         return _latest;

@@ -60,7 +60,7 @@ internal sealed class CommandScenario
         while (_stage.Run.ActiveBattle?.GetSnapshot() is { Flow.Outcome: BattleOutcome.InProgress } snapshot)
         {
             if (!refused && snapshot.Deck.Hand.FirstOrDefault(card =>
-                card.Cost is { HasEnoughEnergy: true, HasEnoughStars: false }) is { } starCard)
+                card.Cost is { HasEnoughEnergy: true, HasEnoughEmbers: false }) is { } starCard)
             {
                 refused = true;
                 foreach (GoldenCue cue in In.Click(In.Card(starCard), $"{label}: {starCard.Profile.Name} clicked without the stars"))

@@ -382,15 +382,15 @@ public sealed class UnitBuild
         [MaterialSlot.Bone] = SurfaceStyle.Matte(look.Body.Organic),
         [MaterialSlot.Hide] = SurfaceStyle.Satin(look.Body.Cloth.Lerp(look.Body.Armor, 0.4f)),
         [MaterialSlot.Energy] = SurfaceStyle.Glow(look.Energy),
-        [MaterialSlot.Crystal] = new SurfaceStyle(PaletteRamp.Create(look.Energy.Lerp(look.Body.Plate, 0.25f), RampStyle.Emissive), 1f, 24f, false),
+        [MaterialSlot.Crystal] = new SurfaceStyle(PaletteRamp.Create(look.Energy.Lerp(look.Body.Plate, 0.25f), RampStyle.Emissive), 1f, false),
         [MaterialSlot.Plinth] = SurfaceStyle.Matte(look.Backdrop.Lerp(look.Body.Gunmetal, 0.55f)),
         [MaterialSlot.PlinthTrim] = SurfaceStyle.Metal(look.Body.Trim.Lerp(look.Body.Gunmetal, 0.45f)),
         [MaterialSlot.Lava] = SurfaceStyle.Glow(Rgb.FromHex("#ff7a1a")),
         [MaterialSlot.Gold] = SurfaceStyle.Metal(Rgb.FromHex("#e0b040")),
         [MaterialSlot.Stone] = SurfaceStyle.Matte(look.Backdrop.Lerp(look.Body.Plate, 0.5f)),
         [MaterialSlot.Wood] = SurfaceStyle.Matte(Rgb.FromHex("#7a4c2e")),
-        [MaterialSlot.Skin] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#c08a6a"), RampStyle.Material), 0.18f, 10f, false),
+        [MaterialSlot.Skin] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#c08a6a"), RampStyle.Material), 0.18f, false),
         [MaterialSlot.Hair] = SurfaceStyle.Satin(Rgb.FromHex("#3a2a22")),
-        [MaterialSlot.Abyss] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#06040c"), RampStyle.Abyss), 0f, 1f, false),
+        [MaterialSlot.Abyss] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#06040c"), RampStyle.Abyss), 0f, false),
     };
 }

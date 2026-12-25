@@ -137,7 +137,6 @@ internal sealed class RewardView
 
     private void ToggleCosmetic(CommanderDefId commander, HeroCosmeticDefinition cosmetic, bool isEquipped)
     {
-        _state.Sfx?.PlayPromote();
         _signals.EquipCosmeticRequested(commander, cosmetic.Slot, isEquipped ? null : cosmetic.Id);
         Show();
     }

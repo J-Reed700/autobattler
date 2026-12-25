@@ -14,7 +14,7 @@ public sealed class EnergySpendTests
     [Fact]
     public void ACardEnergyRegeneratedToARoundingErrorShortOfItsCostPlaysAndSpendsItAll()
     {
-        var order = new CardDefinition(new CardDefId("card_test_order"), "Test Order", "Test card", FactionTags.Neutral, new CardCost(OrderCost), new CardPlay(CardType.Order, CardTargetRule.None));
+        var order = new CardDefinition(new CardDefId("card_test_order"), "Test Order", "Test card", FactionTag.Neutral, new CardCost(OrderCost), new CardPlay(CardType.Order, CardTargetRule.None));
         BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [CardInstance.Unmodified(OrderId, order)], breachDepth: 0);
         battle.EnterRealtimeMode(0);
         // Sixty twentieths fall a rounding error short of three: regeneration's fractions do not sum to whole numbers.
@@ -35,7 +35,7 @@ public sealed class EnergySpendTests
     [Fact]
     public void ACardTheEnergyDoesNotCoverIsRefusedBeforeAnythingIsSpent()
     {
-        var order = new CardDefinition(new CardDefId("card_test_order"), "Test Order", "Test card", FactionTags.Neutral, new CardCost(OrderCost), new CardPlay(CardType.Order, CardTargetRule.None));
+        var order = new CardDefinition(new CardDefId("card_test_order"), "Test Order", "Test card", FactionTag.Neutral, new CardCost(OrderCost), new CardPlay(CardType.Order, CardTargetRule.None));
         BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [CardInstance.Unmodified(OrderId, order)], breachDepth: 0);
         battle.EnterRealtimeMode(OrderCost - 1);
         Assert.Equal(OrderCost - 1, battle.Energy);
@@ -68,13 +68,12 @@ public sealed class EnergySpendTests
     }
 
     [Fact]
-    public void ALossOfMoreEnergyThanThereIsLeavesNone()
+    public void ANegativeEnergyDeltaThrows()
     {
         BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
         battle.EnterRealtimeMode(OrderCost - 1);
 
-        battle.AddEnergy(-100);
-
-        Assert.Equal(0.0, battle.Energy);
+        Assert.Throws<ArgumentOutOfRangeException>(() => battle.AddEnergy(-100));
+        Assert.Equal(OrderCost - 1, battle.Energy);
     }
 }

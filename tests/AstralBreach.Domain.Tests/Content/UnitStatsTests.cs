@@ -83,4 +83,17 @@ public sealed class UnitStatsTests
     [InlineData(-1.0, 0.0)]
     public void LeechStaysFromNoneToItsCap(double bonus, double leech) =>
         Assert.Equal(leech, Base.With(new StatModifier { Leech = bonus }).Leech);
+
+    [Fact]
+    public void HasManaPoolReflectsPositiveMaxMana()
+    {
+        Assert.True(Base.HasManaPool);
+        Assert.False((Base with { Mana = new UnitMana(Max: 0, Regen: 0.0) }).HasManaPool);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void WithCardUpgradeBonusRejectsInvalidUpgradeLevels(int upgradeLevel) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => Base.WithCardUpgradeBonus(upgradeLevel));
 }

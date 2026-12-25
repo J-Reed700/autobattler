@@ -12,7 +12,7 @@ namespace AstralBreach.Client.Scenes.Board.Overlay;
 /// <param name="Space">The active battlefield layout's 3D hex coordinate space.</param>
 /// <param name="Projection">Maps scene points to the overlay's pixels.</param>
 /// <param name="AnimTime">How long the board has been shown, which pulses and dashes animate by.</param>
-internal sealed record OverlayFrame(
+internal readonly record struct OverlayFrame(
     IBoardCanvas Canvas,
     Font Font,
     BattleSnapshot Snapshot,

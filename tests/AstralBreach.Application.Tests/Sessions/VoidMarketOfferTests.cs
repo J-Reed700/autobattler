@@ -57,8 +57,7 @@ public sealed class VoidMarketOfferTests : IClassFixture<RealContentFixture>, ID
     {
         CardDefinition exotic = _content.Catalog.GetCard(_shop.Cards[5].Card.CardDefId);
 
-        Assert.NotEqual("vaelis_unused", exotic.FactionTag);
-        Assert.False(string.Equals(exotic.FactionTag, _session.GetSnapshot().Commander.Definition.FactionTag, StringComparison.OrdinalIgnoreCase));
+        Assert.NotEqual(_session.GetSnapshot().Commander.Definition.FactionTag, exotic.FactionTag);
         Assert.False(FactionTags.IsNeutral(exotic.FactionTag));
     }
 

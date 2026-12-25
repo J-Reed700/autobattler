@@ -17,20 +17,27 @@ public static class UnitPortraitRenderer
     /// <summary>The figure stands in the middle of a wide strip; the open sides are what narrower banners crop away.</summary>
     private static readonly FrameMargins StripMargins = new(Left: 134, Top: 5, Right: 134, Bottom: 7);
 
-    public static PixelCanvas RenderSprite(string unitDefId, int size = NativeSize) => Render(unitDefId, size, size, Margins);
+    public static PixelCanvas RenderSprite(string unitDefId, int size = NativeSize)
+    {
+        (UnitArtProfile profile, UnitArtRecipe recipe, FactionLook look) = Resolve(unitDefId);
+        return Render(profile, recipe, look, size, size, Margins);
+    }
 
     /// <summary>The whole figure on a wide starfield, for banners far wider than a square portrait can fill.</summary>
     public static PixelCanvas RenderStrip(string unitDefId)
     {
-        FactionLook look = FactionLook.For(UnitProfileResolver.Resolve(unitDefId).Faction);
-        return BannerComposer.Compose(Render(unitDefId, StripWidth, StripHeight, StripMargins), look.Backdrop, look.Energy);
+        (UnitArtProfile profile, UnitArtRecipe recipe, FactionLook look) = Resolve(unitDefId);
+        return BannerComposer.Compose(Render(profile, recipe, look, StripWidth, StripHeight, StripMargins), look.Backdrop, look.Energy);
     }
 
-    private static PixelCanvas Render(string unitDefId, int width, int height, FrameMargins margins)
+    private static (UnitArtProfile Profile, UnitArtRecipe Recipe, FactionLook Look) Resolve(string unitDefId)
     {
         UnitArtProfile profile = UnitProfileResolver.Resolve(unitDefId);
-        UnitArtRecipe recipe = UnitArtCatalog.For(unitDefId, profile);
-        FactionLook look = FactionLook.For(profile.Faction);
+        return (profile, UnitArtCatalog.For(unitDefId, profile), FactionLook.For(profile.Faction));
+    }
+
+    private static PixelCanvas Render(UnitArtProfile profile, UnitArtRecipe recipe, FactionLook look, int width, int height, FrameMargins margins)
+    {
         UnitModelAssembly assembly = UnitModelFactory.BuildDetailed(profile, recipe);
         return SpriteRenderer.Render(
             assembly.Model,
@@ -43,8 +50,7 @@ public static class UnitPortraitRenderer
     /// <summary>The camera that frames a unit's native sprite; tests read its scale to hold every figure to a readable size.</summary>
     public static OrthoCamera SpriteCamera(string unitDefId)
     {
-        UnitArtProfile profile = UnitProfileResolver.Resolve(unitDefId);
-        UnitArtRecipe recipe = UnitArtCatalog.For(unitDefId, profile);
+        (UnitArtProfile profile, UnitArtRecipe recipe, _) = Resolve(unitDefId);
         UnitModelAssembly assembly = UnitModelFactory.BuildDetailed(profile, recipe);
         return Frame(assembly.Model, recipe.Camera, NativeSize, NativeSize, Margins);
     }
@@ -54,9 +60,7 @@ public static class UnitPortraitRenderer
 
     public static PixelCanvas RenderPortrait(string unitDefId, int size = NativeSize)
     {
-        UnitArtProfile profile = UnitProfileResolver.Resolve(unitDefId);
-        UnitArtRecipe recipe = UnitArtCatalog.For(unitDefId, profile);
-        FactionLook look = FactionLook.For(profile.Faction);
-        return PortraitComposer.Compose(RenderSprite(unitDefId, size), look.Backdrop, look.Energy, recipe.Backdrop, groundShadow: true);
+        (UnitArtProfile profile, UnitArtRecipe recipe, FactionLook look) = Resolve(unitDefId);
+        return PortraitComposer.Compose(Render(profile, recipe, look, size, size, Margins), look.Backdrop, look.Energy, recipe.Backdrop, groundShadow: true);
     }
 }

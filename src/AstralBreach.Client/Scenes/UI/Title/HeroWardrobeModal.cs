@@ -35,7 +35,8 @@ internal sealed class HeroWardrobeModal
             title,
             new TitleModalLook("HeroWardrobeOverlay", 52, 1080.0f, 600.0f, AstralPalette.EclipseViolet, AstralPalette.EclipseViolet, 12),
             "STRICTLY COSMETIC TROPHIES (0 STATS)",
-            "HERO WARDROBE");
+            "HERO WARDROBE",
+            Close);
         VBoxContainer column = _modal.Column;
 
         _subtitle = new Label();

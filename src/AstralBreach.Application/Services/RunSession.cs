@@ -3,7 +3,6 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
-using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.Application.Services;
 
@@ -42,7 +41,7 @@ public sealed class RunSession
 
     /// <summary>Starts a run under an ID no other run has, a replay of the same seed and commander included.</summary>
     public static RunSession StartNewRun(NewRunRequest request, IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository) =>
-        StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()), Guid.NewGuid());
+        StartNewRun(request, catalog, battleFactory, repository, PlayableActMapGenerator.Create(), Guid.NewGuid());
 
     /// <summary>
     /// Starts a run whose acts come from <paramref name="mapGenerator"/> and whose ID carries <paramref name="runStamp"/>,

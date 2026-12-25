@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
-using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.Application.Services;
 
@@ -19,7 +18,7 @@ public static class SavedRunResumer
     /// </summary>
     public static SaveLoadResult<ResumableRun> Inspect(IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository)
     {
-        SaveLoadResult<RunSession> restore = Restore(catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()));
+        SaveLoadResult<RunSession> restore = Restore(catalog, battleFactory, repository, PlayableActMapGenerator.Create());
         return restore.IsLoaded ? SaveLoadResult.Loaded(new ResumableRun()) : restore.AsFailure<ResumableRun>();
     }
 
@@ -33,7 +32,7 @@ public static class SavedRunResumer
         BattleFactory battleFactory,
         IRunRepository repository,
         MetaProgression meta) =>
-        Resume(catalog, battleFactory, repository, meta, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()));
+        Resume(catalog, battleFactory, repository, meta, PlayableActMapGenerator.Create());
 
     /// <summary>
     /// Resumes the saved run as <see cref="Resume(IContentCatalog, BattleFactory, IRunRepository, MetaProgression)"/>

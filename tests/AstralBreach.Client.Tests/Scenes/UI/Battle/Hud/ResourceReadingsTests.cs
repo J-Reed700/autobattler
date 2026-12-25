@@ -16,7 +16,7 @@ public sealed class ResourceReadingsTests
     {
         ResourceReadings readings = ResourceReadings.For(TestBattle.With());
 
-        Assert.Equal(new ResourceReadings(Stars: null, Polarity: null), readings);
+        Assert.Equal(new ResourceReadings(Embers: null, Polarity: null), readings);
         Assert.False(readings.AnyShown);
     }
 
@@ -24,25 +24,25 @@ public sealed class ResourceReadingsTests
     public void BankedEmbersShowTheEmberPill()
     {
         BattleSnapshot battle = TestBattle.With();
-        battle = battle with { Resources = battle.Resources with { Stars = 2 } };
+        battle = battle with { Resources = battle.Resources with { Embers = 2 } };
 
         Assert.Equal(
             new PillReading(
                 "✹ 2 EMBERS",
                 BattleTone.ForgeMoltenGold,
                 "Persistent Embers: 2\nCarries across Clash Pulses without decaying to pay Ember (✹) costs on Forge cards.\n\nClick to open Codex"),
-            ResourceReadings.For(battle).Stars);
+            ResourceReadings.For(battle).Embers);
     }
 
     [Fact]
     public void AHandCardThatSpendsOrGrantsEmberShowsThePill()
     {
         CardSnapshot card = TestBattle.Card(CardType.Order, CardTargetRule.None);
-        CardSnapshot spends = card with { Cost = card.Cost with { StarCost = 1 } };
-        CardSnapshot grants = card with { Payload = card.Payload with { StarsGranted = 1 } };
+        CardSnapshot spends = card with { Cost = card.Cost with { EmberCost = 1 } };
+        CardSnapshot grants = card with { Payload = card.Payload with { EmbersGranted = 1 } };
 
-        Assert.Equal("✹ 0 EMBERS", ResourceReadings.For(Holding(spends)).Stars?.Text);
-        Assert.Equal("✹ 0 EMBERS", ResourceReadings.For(Holding(grants)).Stars?.Text);
+        Assert.Equal("✹ 0 EMBERS", ResourceReadings.For(Holding(spends)).Embers?.Text);
+        Assert.Equal("✹ 0 EMBERS", ResourceReadings.For(Holding(grants)).Embers?.Text);
     }
 
     [Fact]
@@ -53,8 +53,8 @@ public sealed class ResourceReadingsTests
             Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 1, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [])
         };
 
-        Assert.NotNull(ResourceReadings.For(TestBattle.With(Carrying(Faction.Player, UnitTrait.Forge))).Stars);
-        Assert.NotNull(ResourceReadings.For(synergy).Stars);
+        Assert.NotNull(ResourceReadings.For(TestBattle.With(Carrying(Faction.Player, UnitTrait.Forge))).Embers);
+        Assert.NotNull(ResourceReadings.For(synergy).Embers);
     }
 
     [Fact]
@@ -65,8 +65,8 @@ public sealed class ResourceReadingsTests
             Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 0, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [])
         };
 
-        Assert.Null(ResourceReadings.For(TestBattle.With(Carrying(Faction.Enemy, UnitTrait.Forge))).Stars);
-        Assert.Null(ResourceReadings.For(empty).Stars);
+        Assert.Null(ResourceReadings.For(TestBattle.With(Carrying(Faction.Enemy, UnitTrait.Forge))).Embers);
+        Assert.Null(ResourceReadings.For(empty).Embers);
     }
 
     [Fact]
@@ -92,9 +92,11 @@ public sealed class ResourceReadingsTests
     }
 
     [Fact]
-    public void AFieldedEclipseUnitShowsThePolarityBeforeAnyConduit()
+    public void AnActivePolarityShowsThePillBeforeAnyConduit()
     {
-        ResourceReadings readings = ResourceReadings.For(TestBattle.With(Carrying(Faction.Player, UnitTrait.Eclipse)));
+        BattleSnapshot battle = TestBattle.With();
+        battle = battle with { Flow = battle.Flow with { IsPolarityActive = true } };
+        ResourceReadings readings = ResourceReadings.For(battle);
 
         Assert.Equal("☀ SOLAR · CONDUIT +0", readings.Polarity?.Text);
         Assert.True(readings.AnyShown);
@@ -107,7 +109,7 @@ public sealed class ResourceReadingsTests
     }
 
     private static BattleSnapshot Holding(CardSnapshot card) =>
-        TestBattle.With() with { Deck = new DeckSnapshot([card], 0, 0, 0, 0, 0) };
+        TestBattle.With() with { Deck = new DeckSnapshot([card], 0, 0, 0, 0) };
 
     private static BattleSnapshot WithConduit(int conduit, BattlePolarity polarity)
     {
@@ -115,7 +117,7 @@ public sealed class ResourceReadingsTests
         return battle with
         {
             Resources = battle.Resources with { Conduit = conduit },
-            Flow = battle.Flow with { Polarity = polarity }
+            Flow = battle.Flow with { Polarity = polarity, IsPolarityActive = true }
         };
     }
 }

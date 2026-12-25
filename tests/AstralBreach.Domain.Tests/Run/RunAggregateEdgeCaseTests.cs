@@ -242,7 +242,7 @@ public sealed class RunAggregateEdgeCaseTests
     public static TheoryData<int> StepCounters() => new(Enumerable.Range(0, 16));
 
     private static RelicDefinition CommonRelic(string id) =>
-        new(new RelicDefId(id), id, "Common", Rarity: RelicRarity.Common, FactionTag: "vanguard");
+        new(new RelicDefId(id), id, "Common", Rarity: RelicRarity.Common, FactionTag: FactionTag.Aegis);
 
     /// <summary>A run whose content defines <see cref="DefinedItemId"/>, a rare, so the run starts holding no item, but not <see cref="UnknownItemId"/>.</summary>
     private static RunAggregate StartDefiningAnItem()

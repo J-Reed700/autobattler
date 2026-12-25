@@ -207,8 +207,7 @@ public sealed class ContentDamageTests
     // F09 an unknown augment on a card, which threw, and F10 a blank one, which loaded as none
     [InlineData(Hook + " set /augmentDefId \"no_such_augment\"", "DanglingReference at cards.json: Cards[card_gravity_hook].AugmentDefId: 'no_such_augment'")]
     [InlineData(Hook + " set /augmentDefId \"\"", "MissingReference at cards.json: Cards[card_gravity_hook].AugmentDefId")]
-    // F11 a card's faction tag blank, and F12 left out, each of which loaded as neutral
-    [InlineData(Hook + " set /factionTag \"\"", "MissingField at cards.json: Cards[card_gravity_hook].FactionTag")]
+    // F12 a card's faction tag left out, which loaded as neutral (blank tags now fail enum parsing at load)
     [InlineData(Hook + " remove /factionTag", "MissingField at cards.json: Cards[card_gravity_hook].FactionTag")]
     // F13 an unknown relic trigger, which threw, and F14 a blank one beside modifiers, which loaded as none
     [InlineData(Core + " set /triggerId \"no_such_trigger\"", "DanglingReference at " + CoreAt + ".TriggerId: 'no_such_trigger'")]
@@ -238,8 +237,6 @@ public sealed class ContentDamageTests
     // F28 an empty starter deck, which threw, and F29 one left out, reported once, by the load, not again as too short
     [InlineData(Vaelis + " set /starterDeckCardIds []", "TooFewEntries at " + VaelisAt + ".StarterDeckCardIds: '0, under the minimum of 4'")]
     [InlineData(Vaelis + " remove /starterDeckCardIds", "MissingField at " + VaelisAt + ".StarterDeckCardIds")]
-    // F30 a commander's faction tag blank, which loaded as neutral
-    [InlineData(Vaelis + " set /factionTag \" \"", "MissingField at " + VaelisAt + ".FactionTag")]
     // a commander's title blank, which every screen would draw as a dangling dash
     [InlineData(Vaelis + " set /title \" \"", "MissingField at " + VaelisAt + ".Title")]
     // F31 an enchantment's and F32 an item's unknown augment, which threw, and F33 a blank one, which loaded as none

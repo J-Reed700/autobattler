@@ -59,7 +59,7 @@ public sealed class AttackExecutedEffectTests
     [Fact]
     public void ABoltWeaponFiresABolt()
     {
-        _units.Stand(_attacker.AsDefinition("commander_varek"));
+        _units.Stand(_attacker.AsDefinition("commander_varek").WithWeaponVfx(WeaponVfxKind.Kinetic));
         _units.Stand(_distant);
 
         BoltCue bolt = Assert.IsType<BoltCue>(Show(_distant, isCritical: false)[^1]);

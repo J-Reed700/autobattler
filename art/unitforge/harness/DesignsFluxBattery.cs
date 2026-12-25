@@ -29,9 +29,9 @@ public static partial class Designs
         var u = new UnitBuild(new SpiderRig(legs, 0.56f, 1.38f), UnitFaction.Aegis)
             .Style(MaterialSlot.Trim, MutedStyles.Dulled("#d8a948"))
             .Style(MaterialSlot.Energy,
-                new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#5ff2ff"), bolt), 0f, 1f, true))
+                new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#5ff2ff"), bolt), 0f, true))
             .Style(MaterialSlot.Crystal,
-                new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#19c9dc"), seam), 0f, 1f, true))
+                new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#19c9dc"), seam), 0f, true))
             .Scaled(tier.Size());
         u.With(
             new CapacitorDrum

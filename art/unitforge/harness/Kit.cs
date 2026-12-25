@@ -23,7 +23,7 @@ public static class Kit
 
     /// <summary>A glow for eyes and embers: few steps and little lift, so a small shape keeps its colour instead of blowing out to white.</summary>
     public static SurfaceStyle Ember(string hex) =>
-        new(PaletteRamp.Create(Rgb.FromHex(hex), new RampStyle(Steps: 4, ShadowDrop: 0.3f, HighlightLift: 0.06f, HueShiftDegrees: 6f, ChromaScale: 1.3f)), 0f, 1f, true);
+        new(PaletteRamp.Create(Rgb.FromHex(hex), new RampStyle(Steps: 4, ShadowDrop: 0.3f, HighlightLift: 0.06f, HueShiftDegrees: 6f, ChromaScale: 1.3f)), 0f, true);
 
     /// <summary>
     /// Re-aims a prop (its +Y axis) so that in the unit's stance it points along <paramref name="world"/>, pivoting about

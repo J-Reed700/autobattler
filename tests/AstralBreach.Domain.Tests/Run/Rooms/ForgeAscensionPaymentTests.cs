@@ -58,6 +58,10 @@ public sealed class ForgeAscensionPaymentTests
         Assert.Equal(ForgeSacrifice.OfCard(new RunCardId(4)), payment.Sacrifice);
     }
 
+    [Fact]
+    public void GearSacrificeRefusesNullTarget() =>
+        Assert.Throws<ArgumentNullException>(() => ForgeSacrifice.OfGear(null!));
+
     private static ForgeAscensionPayment Pay(ForgeAscensionTributeKind tribute, ForgeSacrificeKind supplied) => supplied switch
     {
         ForgeSacrificeKind.None => ForgeAscensionPayment.ResourceOnly(tribute),

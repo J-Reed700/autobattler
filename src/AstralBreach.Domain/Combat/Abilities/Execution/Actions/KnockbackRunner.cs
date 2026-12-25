@@ -23,7 +23,6 @@ internal sealed class KnockbackRunner : ActionRunner<KnockbackAction>
             awayFrom,
             action.Distance,
             run.Evaluate(action.CollisionDamage, target),
-            action.CollisionStatus?.Status,
-            action.CollisionStatus?.Stacks ?? 0);
+            action.CollisionStatus);
     }
 }

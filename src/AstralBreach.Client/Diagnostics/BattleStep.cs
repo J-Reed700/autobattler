@@ -35,7 +35,12 @@ public sealed class BattleStep
             ?? throw new SmokeTestFailure("the battle ended before the driver saw it start");
         int enemies = opening.Battlefield.Units.Count(u => u.Faction == Faction.Enemy);
         _ctx.Step($"battle started: {opening.Flow.Mode}, {enemies} enemies, {opening.Deck.Hand.Count} cards in hand");
-        bool isTactical = opening.Flow.Mode == BattleModeKind.TacticalClash;
+        bool isTactical = opening.Flow.Mode switch
+        {
+            BattleModeKind.TacticalClash => true,
+            BattleModeKind.RealtimeBlitz => false,
+            _ => throw new ArgumentOutOfRangeException(nameof(opening), opening.Flow.Mode, "Unsupported battle mode.")
+        };
         await _ctx.ReachAsync(
             isTactical ? SmokeCheckpoint.TacticalBattle : SmokeCheckpoint.BlitzBattle,
             isTactical ? "battle-tactical" : "battle-blitz");

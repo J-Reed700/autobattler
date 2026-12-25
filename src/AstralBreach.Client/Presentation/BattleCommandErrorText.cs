@@ -1,3 +1,4 @@
+using System.Globalization;
 using AstralBreach.Application.Commands;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
@@ -26,8 +27,8 @@ public static class BattleCommandErrorText
         BattleCommandError.CardsOnlyInCommandPhase => "Cards can only be played during Command Phase in Tactical Clash mode.",
         BattleCommandError.CardNotInHand => $"Card {card} is not in hand.",
         BattleCommandError.XCostNeedsEnergy => "X-Cost card requires at least 1 Energy.",
-        BattleCommandError.NotEnoughEnergy => $"Not enough Energy (need {cost.Energy.EffectiveCost}, have {resources.ShownEnergy:F1}).",
-        BattleCommandError.NotEnoughStars => $"Not enough Ember (need {cost.StarCost}, have {resources.Stars}).",
+        BattleCommandError.NotEnoughEnergy => string.Create(CultureInfo.InvariantCulture, $"Not enough Energy (need {cost.Energy.EffectiveCost}, have {resources.ShownEnergy:F1})."),
+        BattleCommandError.NotEnoughEmber => string.Create(CultureInfo.InvariantCulture, $"Not enough Ember (need {cost.EmberCost}, have {resources.Embers})."),
         BattleCommandError.CommanderHpTooLow => "Commander HP too low to pay self-damage cost.",
         _ => PlacementText(error, card, targetHex),
     };

@@ -92,4 +92,8 @@ public sealed class SfxPitchJitterTests
 
         Assert.Equal(fallbackSeeded.NextScale(0.08f), zeroMixed.NextScale(0.08f));
     }
+
+    [Fact]
+    public void ANegativeJitterIsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => SfxPitchJitter.SeededFrom(1).NextScale(-0.01f));
 }

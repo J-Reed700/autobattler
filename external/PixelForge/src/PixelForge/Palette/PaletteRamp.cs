@@ -63,7 +63,7 @@ public sealed class PaletteRamp
     /// <summary>Rotates a hue toward a target along the shorter arc, by at most <paramref name="degrees"/>.</summary>
     private static float RotateToward(float hue, float target, float degrees)
     {
-        float delta = ((target - hue + 540f) % 360f) - 180f;
+        float delta = Oklch.ShortestHueDelta(hue, target);
         float step = Math.Clamp(delta, -degrees, degrees);
         return (hue + step + 360f) % 360f;
     }

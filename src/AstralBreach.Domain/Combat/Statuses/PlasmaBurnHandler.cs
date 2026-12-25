@@ -14,7 +14,7 @@ public sealed class PlasmaBurnHandler : IStatusEffectHandler
 
     public StatusType Status => StatusType.PlasmaBurn;
 
-    public void OnTick(IBattleCombatContext context, Unit unit, int tick)
+    public void OnTick(IStatusCombatContext context, Unit unit, int tick)
     {
         if (tick <= 0 || tick % TickInterval != 0 || !unit.IsAlive)
         {
@@ -31,5 +31,5 @@ public sealed class PlasmaBurnHandler : IStatusEffectHandler
         unit.ConsumeStatusStacks(StatusType.PlasmaBurn, StacksShedPerTick);
     }
 
-    public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent) { }
+    public void OnDomainEvent(IStatusCombatContext context, IDomainEvent domainEvent) { }
 }

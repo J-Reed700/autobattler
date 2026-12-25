@@ -63,7 +63,7 @@ internal sealed class BoardShowcase
         BattleSnapshot battle = session.GetSnapshot();
         _units = [.. battle.Battlefield.Units];
         UnitSnapshot boss = BoardHexes.Unit(battle, "boss", u => u.Profile.UnitClass == UnitClass.Boss);
-        Add(Oracle, Faction.Player, 3, new UnitConditionSnapshot(60, 30, 40.0, IsFrozen: true, EveryStatus(), CanReposition: false));
+        Add(Oracle, Faction.Player, 3, new UnitConditionSnapshot(60, 30, 40.0, IsFrozen: true, EveryStatus(), CanReposition: false, BossPhase: null));
         Add(Sovereign, Faction.Player, 2, Healthy(), hex => hex.DistanceTo(boss.Position) == 1);
         Add(KineticDrone, Faction.Player, 5, Healthy());
         Add(BoneDrone, Faction.Player, 1, Healthy() with { Statuses = new Dictionary<StatusType, int> { [StatusType.Blight] = 0 } });
@@ -91,10 +91,20 @@ internal sealed class BoardShowcase
     /// <summary>The first unit on the showcase battlefield that satisfies <paramref name="match"/>.</summary>
     public UnitSnapshot Unit(string what, Func<UnitSnapshot, bool> match) => BoardHexes.Unit(Snapshot, what, match);
 
-    private static UnitConditionSnapshot Healthy() => new(80, 0, 0.0, IsFrozen: false, NoStatuses, CanReposition: false);
+    private static UnitConditionSnapshot Healthy() => new(80, 0, 0.0, IsFrozen: false, NoStatuses, CanReposition: false, BossPhase: null);
 
     private static Dictionary<StatusType, int> EveryStatus() =>
-        Enum.GetValues<StatusType>().ToDictionary(status => status, status => (int)status + 1);
+        Enum.GetValues<StatusType>().ToDictionary(status => status, StatusStackCount);
+
+    private static int StatusStackCount(StatusType status) => status switch
+    {
+        StatusType.PlasmaBurn => 1,
+        StatusType.RiftBleed => 2,
+        StatusType.Stasis => 3,
+        StatusType.Overload => 4,
+        StatusType.Blight => 5,
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "Unsupported status type.")
+    };
 
     private void Add(string defId, Faction faction, int tier, UnitConditionSnapshot condition) =>
         Add(defId, faction, tier, condition, hex => Board.IsInStartingZone(faction, hex));
@@ -109,7 +119,7 @@ internal sealed class BoardShowcase
             new UnitId(_nextId++),
             faction,
             position,
-            new UnitProfileSnapshot(definition.Id, definition.Name, profile.UnitClass, new UnitBehaviorSnapshot(profile.MovementArchetype, profile.TargetingPriority, definition.Kit.ActiveAbility), profile.Traits, profile.IsLegendaryHero, profile.Footprint),
+            new UnitProfileSnapshot(definition.Id, definition.Name, profile.UnitClass, new UnitBehaviorSnapshot(profile.MovementArchetype, profile.TargetingPriority, definition.Kit.ActiveAbility), profile.Traits, profile.IsLegendaryHero, new UnitLookSnapshot(profile.Footprint, profile.WeaponVfx!.Value)),
             condition,
             new UnitStatsSnapshot(
                 stats.MaxHp,

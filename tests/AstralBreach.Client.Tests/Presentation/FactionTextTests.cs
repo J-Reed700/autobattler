@@ -1,5 +1,5 @@
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Presentation;
@@ -7,29 +7,24 @@ namespace AstralBreach.Client.Tests.Presentation;
 public sealed class FactionTextTests
 {
     [Theory]
-    [InlineData("aegis", "AEGIS DIRECTORATE")]
-    [InlineData("ossuary", "ABYSSAL VERDANCE")]
-    [InlineData("chrono", "CHRONO-SYNDICATE")]
-    [InlineData("forge", "STARFORGED CITADEL")]
-    [InlineData("eclipse", "TWIN ECLIPSE")]
-    [InlineData("kinetic", "KINETIC VANGUARD")]
-    [InlineData(FactionTags.Neutral, "NEUTRAL")]
-    public void EachFactionHasOneFullName(string tag, string name) => Assert.Equal(name, FactionText.FullName(tag));
+    [InlineData(FactionTag.Aegis, "AEGIS DIRECTORATE")]
+    [InlineData(FactionTag.Ossuary, "ABYSSAL VERDANCE")]
+    [InlineData(FactionTag.Chrono, "CHRONO-SYNDICATE")]
+    [InlineData(FactionTag.Forge, "STARFORGED CITADEL")]
+    [InlineData(FactionTag.Eclipse, "TWIN ECLIPSE")]
+    [InlineData(FactionTag.Kinetic, "KINETIC VANGUARD")]
+    [InlineData(FactionTag.Neutral, "NEUTRAL")]
+    public void EachFactionHasOneFullName(FactionTag tag, string name) => Assert.Equal(name, FactionText.FullName(tag));
 
     [Fact]
-    public void ATagIsReadInAnyLetterCase() => Assert.Equal("AEGIS DIRECTORATE", FactionText.FullName("Aegis"));
-
-    [Theory]
-    [InlineData("")]
-    [InlineData("pirates")]
-    public void ATagThatNamesNoFactionIsRefused(string tag) =>
-        Assert.Throws<ArgumentOutOfRangeException>(() => FactionText.FullName(tag));
+    public void AnUndefinedFactionTagIsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => FactionText.FullName((FactionTag)99));
 
     [Fact]
     public void EveryFactionTheContentNamesHasAName()
     {
         var catalog = ShippedContent.Catalog;
-        string[] tags =
+        FactionTag[] tags =
         [
             .. catalog.Cards.Values.Select(card => card.FactionTag),
             .. catalog.Relics.Values.Select(relic => relic.FactionTag),

@@ -28,7 +28,7 @@ public static partial class Designs
             .Style(MaterialSlot.Trim, TwoTone.Of("#b87a30", 0.10f, 0.05f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#100b14")))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff5c0a"), magmaRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff5c0a"), magmaRamp), 0f, true))
             .Style(MaterialSlot.Lava, Ember("#ffb828"))
             .Glow(Rgb.FromHex("#ff7a1a"))
             .Backdropped(Rgb.FromHex("#241010"))

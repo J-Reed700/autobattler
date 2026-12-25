@@ -36,8 +36,16 @@ public abstract record ForgeSacrifice
     }
 
     /// <summary>A Cybernetic Gear item is smelted.</summary>
-    public sealed record GearSacrifice(GearSacrificeTarget Gear) : ForgeSacrifice
+    public sealed record GearSacrifice : ForgeSacrifice
     {
+        internal GearSacrifice(GearSacrificeTarget gear)
+        {
+            ArgumentNullException.ThrowIfNull(gear);
+            Gear = gear;
+        }
+
+        public GearSacrificeTarget Gear { get; }
+
         public override ForgeSacrificeKind Kind => ForgeSacrificeKind.Gear;
     }
 

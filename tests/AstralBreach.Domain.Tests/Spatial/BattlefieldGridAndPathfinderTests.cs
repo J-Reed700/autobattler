@@ -268,4 +268,20 @@ public sealed class BattlefieldGridAndPathfinderTests
             Assert.DoesNotContain(hex, allHexes);
         }
     }
+
+    [Fact]
+    public void TrySwapRejectsSameUnitAndPathfinderRejectsInvalidRangeOrFootprint()
+    {
+        var grid = new BattlefieldGrid(BattlefieldLayout.Standard7x6);
+        var unit = new UnitId(1);
+        var hex = HexCoord.FromOffset(1, 1);
+        grid.PlaceUnit(unit, hex, UnitFootprint.Single);
+
+        Assert.False(grid.TrySwap(unit, unit));
+        Assert.Equal(hex, grid.GetUnitPosition(unit));
+
+        var pathfinder = new AStarHexPathfinder();
+        Assert.Throws<ArgumentOutOfRangeException>(() => pathfinder.FindNextStep(grid, hex, HexCoord.FromOffset(3, 1), desiredRange: -1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => pathfinder.FindNextStep(grid, hex, HexCoord.FromOffset(3, 1), (UnitFootprint)99, desiredRange: 1));
+    }
 }

@@ -34,9 +34,9 @@ public static partial class Designs
             .Style(MaterialSlot.Gold, SurfaceStyle.Metal(Rgb.FromHex("#e0b040")))
             .Glow(Rgb.FromHex("#ff8a2a"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff7a18"), orangeGlow), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff7a18"), orangeGlow), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ffba42"), coreGlow), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ffba42"), coreGlow), 0f, true))
             .Backdropped(Rgb.FromHex("#2a140c"))
             .Scaled(1.26f * tier.Size());
 

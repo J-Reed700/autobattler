@@ -32,7 +32,7 @@ internal static class ArenaSetups
         battle.ApplyStatus(null, arena.FlankEnemy!.Id, StatusType.Blight, 1);
         battle.GrantMana(null, arena.FlankEnemy.Id, 20);
         Wound(battle, arena.Boss!, 250);
-        battle.AddStars(3);
+        battle.AddEmbers(3);
         battle.AddConduit(4);
         return arena;
     }
@@ -44,7 +44,7 @@ internal static class ArenaSetups
         PromoteToApex(battle, arena.CasterEnemy!);
         battle.GrantMana(null, arena.Caster!.Id, 100);
         battle.ShiftPolarity(0);
-        battle.AddStars(6);
+        battle.AddEmbers(6);
         battle.AddConduit(9);
         return arena;
     }

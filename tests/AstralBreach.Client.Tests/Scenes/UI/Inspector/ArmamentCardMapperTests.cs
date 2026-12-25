@@ -28,7 +28,7 @@ public sealed class ArmamentCardMapperTests
     {
         ArmamentCardModel card = Map("aug_arm_gilded_plate");
 
-        Assert.Equal(AstralPalette.ForArmamentSlot(ArmamentSlot.Armor), card.Accent);
+        Assert.Equal(AstralPalette.ForArmamentSlot(ArmamentSlot.Plating), card.Accent);
         Assert.Equal(card.Accent, card.Slot.Accent);
     }
 

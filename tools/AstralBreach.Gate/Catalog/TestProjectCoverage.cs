@@ -1,4 +1,6 @@
 using System.Collections.Immutable;
+using System.Xml;
+using System.Xml.Linq;
 using AstralBreach.Gate.Repository;
 
 namespace AstralBreach.Gate.Catalog;
@@ -11,12 +13,17 @@ namespace AstralBreach.Gate.Catalog;
 internal static class TestProjectCoverage
 {
     private const string TestsFolder = "tests";
-    private const string TestProjectSuffix = ".Tests.csproj";
+    private const string ProjectExtension = ".csproj";
 
     public static void Require(RepositorySnapshot snapshot, ImmutableArray<string> testedProjects)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
-        string[] left = [.. snapshot.FilesUnder(TestsFolder).Where(IsTestProject).Where(path => !testedProjects.Contains(path) && !UngatedTestProjects.All.ContainsKey(path))];
+        string[] left =
+        [
+            .. snapshot.FilesUnder(TestsFolder)
+                .Where(path => IsTestProject(snapshot, path))
+                .Where(path => !testedProjects.Contains(path) && !UngatedTestProjects.All.ContainsKey(path)),
+        ];
         if (left.Length > 0)
         {
             throw new GateException(
@@ -24,7 +31,28 @@ internal static class TestProjectCoverage
         }
     }
 
-    /// <summary>A <c>tests/&lt;folder&gt;/&lt;name&gt;.Tests.csproj</c>, directly inside a project folder of tests/.</summary>
-    private static bool IsTestProject(string path) =>
-        RepositoryPath.ParentOf(RepositoryPath.ParentOf(path)) == TestsFolder && path.EndsWith(TestProjectSuffix, StringComparison.OrdinalIgnoreCase);
+    /// <summary>Any <c>*.csproj</c> under tests/ unless it explicitly sets <c>&lt;IsTestProject&gt;false&lt;/IsTestProject&gt;</c>.</summary>
+    private static bool IsTestProject(RepositorySnapshot snapshot, string path)
+    {
+        if (!path.EndsWith(ProjectExtension, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        XElement root;
+        try
+        {
+            root = XDocument.Parse(snapshot.ReadText(path)).Root
+                ?? throw new GateException($"{path}: project file has no root element.");
+        }
+        catch (XmlException ex)
+        {
+            throw new GateException($"{path}: project file is not valid XML: {ex.Message}");
+        }
+
+        return !root.Descendants().Any(element =>
+            element.Name.LocalName == "IsTestProject"
+            && element.Parent?.Name.LocalName == "PropertyGroup"
+            && string.Equals(element.Value.Trim(), "false", StringComparison.OrdinalIgnoreCase));
+    }
 }

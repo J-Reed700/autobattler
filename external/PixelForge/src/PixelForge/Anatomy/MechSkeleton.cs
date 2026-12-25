@@ -8,24 +8,33 @@ namespace PixelForge.Anatomy;
 /// Solved biomechanical frame for heavy mechs and titans with waist twist, articulated legs/arms,
 /// and typed shoulder and dorsal weapon sockets.
 /// </summary>
-public sealed record MechSkeleton(
-    float Girth,
-    Vector3 Pelvis,
-    Vector3 Waist,
-    Vector3 Chest,
-    Vector3 Head,
-    Quaternion TorsoRotation,
-    Quaternion HeadRotation,
-    Limb RightArm,
-    Limb LeftArm,
-    Limb RightLeg,
-    Limb LeftLeg)
+public sealed record MechSkeleton(float Girth, MechSpine Spine, MechLimbs Limbs)
 {
+    public Vector3 Pelvis => Spine.Pelvis;
+
+    public Vector3 Waist => Spine.Waist;
+
+    public Vector3 Chest => Spine.Chest;
+
+    public Vector3 Head => Spine.Head;
+
+    public Quaternion TorsoRotation => Spine.TorsoRotation;
+
+    public Quaternion HeadRotation => Spine.HeadRotation;
+
+    public Limb RightArm => Limbs.RightArm;
+
+    public Limb LeftArm => Limbs.LeftArm;
+
+    public Limb RightLeg => Limbs.RightLeg;
+
+    public Limb LeftLeg => Limbs.LeftLeg;
+
     public static MechSkeleton Solve(float girth, MechPose pose)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(girth);
         ArgumentNullException.ThrowIfNull(pose);
-        Quaternion torso = Quaternion.Concatenate(Rotations.AboutX(pose.LeanDegrees), Rotations.AboutY(pose.YawDegrees));
+        Quaternion torso = Quaternion.Concatenate(Rotations.AboutX(pose.Angles.LeanDegrees), Rotations.AboutY(pose.Angles.YawDegrees));
         var waist = new Vector3(0f, pose.WaistHeight, 0f);
         Vector3 Upper(Vector3 p) => waist + Vector3.Transform(p - waist, torso);
 
@@ -37,18 +46,13 @@ public sealed record MechSkeleton(
         Vector3 rightShoulder = Upper(new Vector3(shoulderX, pose.WaistHeight + 0.46f, 0f));
         Vector3 leftShoulder = Upper(new Vector3(-shoulderX, pose.WaistHeight + 0.46f, 0f));
 
-        return new MechSkeleton(
-            girth,
-            pelvis,
-            waist,
-            chest,
-            head,
-            torso,
-            Quaternion.Concatenate(Rotations.AboutY(pose.HeadTurnDegrees), torso),
-            SolveArm(rightShoulder, pose.RightHand with { X = pose.RightHand.X * girth }, new Vector3(0.55f, -0.5f, -0.35f)),
-            SolveArm(leftShoulder, pose.LeftHand with { X = pose.LeftHand.X * girth }, new Vector3(-0.55f, -0.5f, -0.35f)),
-            SolveLeg(Upper(new Vector3(hipX, pelvis.Y - 0.02f, 0f)), pose.RightFoot with { X = MathF.Sign(pose.RightFoot.X) * (hipX + 0.14f) }, Vector3.UnitZ),
-            SolveLeg(Upper(new Vector3(-hipX, pelvis.Y - 0.02f, 0f)), pose.LeftFoot with { X = MathF.Sign(pose.LeftFoot.X) * (hipX + 0.14f) }, Vector3.UnitZ));
+        var spine = new MechSpine(pelvis, waist, chest, head, torso, Quaternion.Concatenate(Rotations.AboutY(pose.Angles.HeadTurnDegrees), torso));
+        var limbs = new MechLimbs(
+            SolveArm(rightShoulder, pose.Hands.Right with { X = pose.Hands.Right.X * girth }, new Vector3(0.55f, -0.5f, -0.35f)),
+            SolveArm(leftShoulder, pose.Hands.Left with { X = pose.Hands.Left.X * girth }, new Vector3(-0.55f, -0.5f, -0.35f)),
+            SolveLeg(Upper(new Vector3(hipX, pelvis.Y - 0.02f, 0f)), pose.Feet.Right with { X = MathF.Sign(pose.Feet.Right.X) * (hipX + 0.14f) }, Vector3.UnitZ),
+            SolveLeg(Upper(new Vector3(-hipX, pelvis.Y - 0.02f, 0f)), pose.Feet.Left with { X = MathF.Sign(pose.Feet.Left.X) * (hipX + 0.14f) }, Vector3.UnitZ));
+        return new MechSkeleton(girth, spine, limbs);
     }
 
     public Vector3 RightShoulderMount => Waist + Vector3.Transform(new Vector3(0.46f * Girth, 0.60f, 0f), TorsoRotation);

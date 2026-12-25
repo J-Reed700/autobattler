@@ -3,6 +3,7 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.EffectCharacterization;
 
@@ -19,12 +20,12 @@ internal sealed class EffectArena
     private static readonly RelicDefId PromotionRelic = new("celestial_crucible");
     private static readonly ItemDefId ExecuteItem = new("item_executioners_edge");
 
-    private readonly SyntheticContentCatalog _catalog;
+    private readonly EditableContentCatalog _catalog;
     private readonly IReadOnlyList<CardDefId> _starterDeck = TestHelpers.BuildVaelisStarterDeck();
 
     public EffectArena(IContentCatalog content)
     {
-        _catalog = SyntheticContentCatalog.CopyOf(content);
+        _catalog = EditableContentCatalog.CopyOf(content);
         ArenaUnits.AddTo(_catalog);
         HandCardId = new CardInstanceId(_starterDeck.Count + 1);
     }

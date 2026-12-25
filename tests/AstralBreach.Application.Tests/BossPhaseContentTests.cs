@@ -53,7 +53,7 @@ public sealed class BossPhaseContentTests
     [Fact]
     public void ValidationRejectsNonBossPhasesInvalidThresholdAndNonDescendingOrder()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(_catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(_catalog);
         UnitDefinition trooper = _catalog.GetUnit(new UnitDefId("breach_trooper"));
         BossPhaseDefinition pHigh = new("P2", 0.60, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(false, false, BossSquadOrder.None), [], PhaseAbility: null);
         BossPhaseDefinition pBadOrder = new("P3", 0.70, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(false, false, BossSquadOrder.None), [], PhaseAbility: null);
@@ -65,7 +65,7 @@ public sealed class BossPhaseContentTests
         });
 
         ContentValidationReport report = ContentValidator.CreateDefault().Validate(
-            new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources()));
+            new LoadedContent<EditableContentCatalog>(catalog, [], TestHelpers.RealSources()));
 
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.BossPhasesOnNonBoss);
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.BossPhaseThresholdsNotDescending);
@@ -143,7 +143,7 @@ public sealed class BossPhaseContentTests
     [Fact]
     public void ValidationRejectsManaLoopInsideBossPhaseAbility()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(_catalog);
+        EditableContentCatalog catalog = EditableContentCatalog.CopyOf(_catalog);
         UnitDefinition boss = _catalog.GetUnit(new UnitDefId("boss_sol_maw"));
         var loopingAbility = new AbilityDefinition(
             new AbilityDefId("ab_boss_loop_test"),
@@ -155,7 +155,7 @@ public sealed class BossPhaseContentTests
         catalog.Put(boss with { Kit = boss.Kit with { BossPhases = [badPhase, boss.Kit.Phases[1]] } });
 
         ContentValidationReport report = ContentValidator.CreateDefault().Validate(
-            new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources()));
+            new LoadedContent<EditableContentCatalog>(catalog, [], TestHelpers.RealSources()));
 
         Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.UnitManaLoop && p.Location.Contains("PhaseAbility", StringComparison.Ordinal));
     }
@@ -209,12 +209,13 @@ public sealed class BossPhaseContentTests
         var rng = new DeterministicRng(19UL);
         EncounterDefinition encounter = _catalog.GetEncounter(encounterId);
         CommanderDefinition cmd = _catalog.Commanders.Values.First();
+        UnitDefinition cmdUnit = _catalog.GetUnit(cmd.UnitDefId);
         var battle = new BattleAggregate(
             new BattleServices(new BattlefieldGrid(encounter.BoardLayout), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
                 encounter,
                 new BattleSector(1, 0, BreachDepth: 1, SectorModifier.None),
-                new BattleCommander(_catalog.GetUnit(cmd.UnitDefId), 100, null, []),
+                new BattleCommander(cmdUnit, cmdUnit.BaseStats.MaxHp, null, []),
                 Relics: [],
                 _catalog.Units,
                 _catalog.Augments,

@@ -65,7 +65,7 @@ internal static class ForgeCampFixture
     public static IReadOnlyList<ForgeAscensionTributeKind> RolledAt(RunMemento beforeTheForge, int step)
     {
         MapNode forgeNode = RestoreFixture.NodeOf(MapNodeType.ForgeCamp);
-        List<MapNodeId> prefixPath = PathToParentOf(RestoreFixture.Map, forgeNode);
+        List<MapNodeId> prefixPath = ActMapRoutes.RouteTo(RestoreFixture.Map, forgeNode)[..^1];
         RunMemento ready = beforeTheForge with
         {
             Progress = beforeTheForge.Progress with { StepCounter = step },
@@ -92,20 +92,5 @@ internal static class ForgeCampFixture
         }
 
         return offered;
-    }
-
-    private static List<MapNodeId> PathToParentOf(ActMap map, MapNode target)
-    {
-        var path = new List<MapNodeId>();
-        MapNode current = target;
-        while (current.Placement.Floor > 0)
-        {
-            MapNode parent = map.Nodes.First(n => n.NextNodeIds.Contains(current.Id));
-            path.Add(parent.Id);
-            current = parent;
-        }
-
-        path.Reverse();
-        return path;
     }
 }

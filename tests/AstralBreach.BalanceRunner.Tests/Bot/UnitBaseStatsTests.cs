@@ -67,12 +67,34 @@ public sealed class UnitBaseStatsTests
     public void AnUnproducibleUnitHasNoPromotionEnergyCost() =>
         Assert.Throws<InvalidOperationException>(() => BaseStats.PromotionEnergyCost(new UnitDefId("breach_trooper")));
 
+    [Fact]
+    public void CardEnergyCostChoosesLowestOrdinalCardIdWhenMultipleUnitCardsDeployTheSameUnit()
+    {
+        var unit = new UnitDefId("zz_shared_unit");
+        CardDefinition template = ShippedContent.Catalog.GetCard(new CardDefId("card_aegis_bulwark"));
+        CardDefinition higher = template with
+        {
+            Id = new CardDefId("zz_card_b"),
+            Cost = template.Cost with { Energy = 7 },
+            Play = template.Play with { DeployUnitDefId = unit }
+        };
+        CardDefinition lower = template with
+        {
+            Id = new CardDefId("zz_card_a"),
+            Cost = template.Cost with { Energy = 2 },
+            Play = template.Play with { DeployUnitDefId = unit }
+        };
+        var catalog = new ModifiedCatalog(ShippedContent.Catalog, [], [], [higher, lower]);
+
+        Assert.Equal(2, new UnitBaseStats(catalog).CardEnergyCost(unit));
+    }
+
     private static CardDefinition ConstructOrder(string id, UnitDefId construct, int energy) =>
         new(
             new CardDefId(id),
             id,
             "Tempers a synthetic construct.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: energy),
             new CardPlay(
                 CardType.Order,

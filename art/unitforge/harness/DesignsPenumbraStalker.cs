@@ -53,7 +53,7 @@ public static partial class Designs
             .Bones(1.06f, 1.06f, "head", "jaw")
             .Tilt("neck1", -12f).Tilt("head", 6f)
             .Style(MaterialSlot.Hide, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#2f2146"),
-                RampStyle.Material), 0.35f, 12f, false))
+                RampStyle.Material), 0.35f, false))
             .Style(MaterialSlot.Plate, Dulled("#e8d8b0", 0.08f))
             .Style(MaterialSlot.Trim, Dulled("#ebd07a", 0.08f))
             .Style(MaterialSlot.Bone, SurfaceStyle.Satin(Rgb.FromHex("#f0d8c8")))

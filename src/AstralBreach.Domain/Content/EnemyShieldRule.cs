@@ -10,5 +10,10 @@ public sealed record EnemyShieldRule(int Flat, int PerAct, double MaxHpFraction)
     public static EnemyShieldRule None { get; } = new(0, 0, 0.0);
 
     /// <summary>The flat shield in act <paramref name="actNumber"/>, counting from 1.</summary>
-    public int FlatIn(int actNumber) => Flat + ((actNumber - 1) * PerAct);
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="actNumber"/> is less than 1.</exception>
+    public int FlatIn(int actNumber)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(actNumber, 1);
+        return Flat + ((actNumber - 1) * PerAct);
+    }
 }

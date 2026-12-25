@@ -43,7 +43,7 @@ internal static class DeckCardsMapper
         return new DeckCardTileModel(
             new DeckCardLook(definition.Play.CardType, definition.Rarity, card.IsHero),
             Badges(card),
-            Art(card, catalog),
+            Art(card),
             CardNameText.WithUpgrade(definition.Name, upgradeLevel),
             definition.Description,
             Enchantment(card.Loadout.Enchantment),
@@ -64,27 +64,25 @@ internal static class DeckCardsMapper
     }
 
     // A card that deploys a unit shows the unit; any other card shows a banner of its own art.
-    private static DeckCardArtModel Art(RunCardSnapshot card, IContentCatalog catalog)
+    private static DeckCardArtModel Art(RunCardSnapshot card)
     {
         CardDefinition definition = card.Definition;
         if (definition.Play.DeployUnitDefId is not UnitDefId unit)
         {
             return new DeckCardArtModel(
-                new CardArtSubject(definition.Play.CardType, DeployUnit: null, definition.Name, definition.Description, card.Loadout.StartingStage),
+                new CardArtSubject(definition.Play.CardType, DeployUnit: null, definition.ArtKind, card.Loadout.StartingStage),
                 Unit: null);
         }
 
-        DeckUnitStatsModel stats = Stats(catalog.GetUnit(unit), card.Loadout.UpgradeLevel);
+        UnitStats deployed = card.DeployedStats ?? throw new InvalidOperationException(
+            $"Unit card '{definition.Id.Value}' is missing its deployed stats.");
+        DeckUnitStatsModel stats = Stats(deployed);
         return new DeckCardArtModel(Banner: null, new DeckUnitInsetModel(unit, card.Loadout.StartingStage, stats));
     }
 
-    private static DeckUnitStatsModel Stats(UnitDefinition unit, int upgradeLevel)
-    {
-        UnitStats stats = unit.BaseStats.WithCardUpgradeBonus(upgradeLevel);
-        return new DeckUnitStatsModel(
-            string.Create(CultureInfo.InvariantCulture, $"HP {stats.MaxHp}  ·  ATK {stats.Offense.Attack}"),
-            string.Create(CultureInfo.InvariantCulture, $"FLX {stats.Offense.Flux}  ·  ARM {stats.Armor}  ·  RNG {stats.Range}"));
-    }
+    private static DeckUnitStatsModel Stats(UnitStats stats) => new(
+        string.Create(CultureInfo.InvariantCulture, $"HP {stats.MaxHp}  ·  ATK {stats.Offense.Attack}"),
+        string.Create(CultureInfo.InvariantCulture, $"FLX {stats.Offense.Flux}  ·  ARM {stats.Armor}  ·  RNG {stats.Range}"));
 
     private static DeckEnchantmentModel? Enchantment(CardEnchantmentDefinition? enchantment)
     {

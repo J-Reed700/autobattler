@@ -18,6 +18,7 @@ internal sealed class TargetingArcLayer : IOverlayLayer
     private readonly Control _board;
     private readonly BoardInteraction _interaction;
     private readonly BoundBattle _battle;
+    private readonly Vector2[] _arcPoints = new Vector2[CardArcSegments + 1];
 
     public TargetingArcLayer(Control board, BoardInteraction interaction, BoundBattle battle)
     {
@@ -75,14 +76,13 @@ internal sealed class TargetingArcLayer : IOverlayLayer
         Vector2 mid = ((localOrigin + pointer) * 0.5f) + new Vector2(0.0f, -65.0f);
         Color arcColor = AstralPalette.ForCardType(card.Profile.CardType);
 
-        var pts = new Vector2[CardArcSegments + 1];
         for (int i = 0; i <= CardArcSegments; i++)
         {
-            pts[i] = QuadraticBezier.At(localOrigin, mid, pointer, (float)i / CardArcSegments);
+            _arcPoints[i] = QuadraticBezier.At(localOrigin, mid, pointer, (float)i / CardArcSegments);
         }
 
-        frame.Canvas.DrawPolyline(pts, new Color(arcColor.R, arcColor.G, arcColor.B, 0.35f), 7.0f, true);
-        frame.Canvas.DrawPolyline(pts, arcColor, 3.0f, true);
+        frame.Canvas.DrawPolyline(_arcPoints, AstralPalette.WithAlpha(arcColor, 0.35f), 7.0f, true);
+        frame.Canvas.DrawPolyline(_arcPoints, arcColor, 3.0f, true);
         frame.Canvas.DrawCircle(pointer, 6.5f, arcColor);
     }
 }

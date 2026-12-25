@@ -20,7 +20,12 @@ public sealed class ForgeCampSacrificeTests
     public void GearTheRunDoesNotHoldWhereItIsNamedIsRefused(GearSacrificeSource source)
     {
         RunAggregate run = AtForgeWithTribute(ForgeAscensionTributeKind.GearSmelt, GearSalvage);
-        var missing = new GearSacrificeTarget(source, OtherItem, CardId: null);
+        GearSacrificeTarget missing = source switch
+        {
+            GearSacrificeSource.Stash => GearSacrificeTarget.FromStash(OtherItem),
+            GearSacrificeSource.Commander => GearSacrificeTarget.FromCommander(OtherItem),
+            _ => throw new ArgumentOutOfRangeException(nameof(source), source, "Unexpected gear source.")
+        };
 
         AssertRefusedAndNothingPaid(run, ForgeAscensionPayments.WithGear(ForgeAscensionTributeKind.GearSmelt, missing), RunOperationError.InvalidSacrificeGear);
     }
@@ -41,15 +46,6 @@ public sealed class ForgeCampSacrificeTests
         GearSacrificeTarget notOnCard = GearSacrificeTarget.FromCard(run.Deck[1].RunCardId, GearItemId);
 
         AssertRefusedAndNothingPaid(run, ForgeAscensionPayments.WithGear(ForgeAscensionTributeKind.GearSmelt, notOnCard), RunOperationError.InvalidSacrificeGear);
-    }
-
-    [Fact]
-    public void GearNamedWithoutACardOnADeckCardIsRefused()
-    {
-        RunAggregate run = AtForgeWithTribute(ForgeAscensionTributeKind.GearSmelt, GearSalvage);
-        var noCard = new GearSacrificeTarget(GearSacrificeSource.DeckCard, GearItemId, CardId: null);
-
-        AssertRefusedAndNothingPaid(run, ForgeAscensionPayments.WithGear(ForgeAscensionTributeKind.GearSmelt, noCard), RunOperationError.InvalidSacrificeGear);
     }
 
     [Fact]

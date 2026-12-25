@@ -45,7 +45,7 @@ public sealed class DeckCardsMapperTests
         Assert.Equal(new DeckCardLook(CardType.Order, CardRarity.Rare, IsHero: false), tile.Look);
         Assert.Equal(new DeckCardBadges("1", "ORDER", "RARE", Upgrade: null), tile.Badges);
         Assert.Equal(
-            new DeckCardArtModel(new CardArtSubject(CardType.Order, null, "Orbital Lance", _samples.RareOrder.Description, PromotionStage.Base), Unit: null),
+            new DeckCardArtModel(new CardArtSubject(CardType.Order, null, _samples.RareOrder.ArtKind, PromotionStage.Base), Unit: null),
             tile.Art);
         Assert.Equal(("Orbital Lance", _samples.RareOrder.Description), (tile.Name, tile.Description));
         Assert.Null(tile.Enchantment);
@@ -62,9 +62,9 @@ public sealed class DeckCardsMapperTests
     public void AUnitsTileShowsTheUnitItDeploysWithItsStatsAtTheCardsUpgradeLevel()
     {
         RunCardSnapshot printed = _samples.Catalog.DeckCard(1, _samples.Unit);
-        RunCardSnapshot upgraded = printed with { Loadout = printed.Loadout with { UpgradeLevel = 1 } };
         UnitDefId deployed = _samples.Unit.Play.DeployUnitDefId!.Value;
         UnitStats stats = _samples.Catalog.GetUnit(deployed).BaseStats.WithCardUpgradeBonus(1);
+        RunCardSnapshot upgraded = printed with { Loadout = printed.Loadout with { UpgradeLevel = 1 }, DeployedStats = stats };
 
         DeckCardTileModel tile = Single(upgraded);
 
@@ -89,12 +89,11 @@ public sealed class DeckCardsMapperTests
     }
 
     [Fact]
-    public void ACardDeployingAUnitTheCatalogLacksStopsTheDeckTab()
+    public void AUnitCardMissingDeployedStatsStopsTheDeckTab()
     {
-        CardDefinition lost = _samples.Unit with { Play = _samples.Unit.Play with { DeployUnitDefId = new UnitDefId("unit_not_in_the_catalog") } };
-        RunCardSnapshot card = _samples.Catalog.DeckCard(1, _samples.Unit) with { Definition = lost };
+        RunCardSnapshot card = _samples.Catalog.DeckCard(1, _samples.Unit) with { DeployedStats = null };
 
-        Assert.Throws<KeyNotFoundException>(() => Single(card));
+        Assert.Throws<InvalidOperationException>(() => Single(card));
     }
 
     [Fact]

@@ -14,6 +14,6 @@ internal sealed class HealAppliedEffect : BoardEventEffect<HealAppliedEvent>
             return;
         }
 
-        cues.Add(new FloatingTextCue(batch.Units.HeadOf(ev.TargetId), $"+{ev.Amount} HP", AstralPalette.HpGreen, 13, FloatingTextCue.CalloutDuration));
+        cues.Add(new FloatingTextCue(batch.Units.HeadOf(ev.TargetId), BoardOverlayText.Healed(ev.Amount), AstralPalette.HpGreen, 13, FloatingTextCue.CalloutDuration));
     }
 }

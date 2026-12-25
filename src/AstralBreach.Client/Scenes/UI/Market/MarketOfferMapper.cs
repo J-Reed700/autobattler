@@ -34,12 +34,12 @@ internal sealed class MarketOfferMapper
             offer.IsExotic,
             new MarketCardBadgesModel(
                 offer.Card.Cost,
-                offer.Card.Cost.IsBelowPrintedCost(card),
+                offer.Card.Cost.IsBelowPrintedCost,
                 offer.IsExotic ? Faction(card) : null,
                 BadgeText.ForCardRarity(card.Rarity),
                 typeBadge),
             new MarketCardFaceModel(
-                new CardArtSubject(type, card.Play.DeployUnitDefId, card.Name, card.Description, offer.Card.StartingStage),
+                new CardArtSubject(type, card.Play.DeployUnitDefId, card.ArtKind, offer.Card.StartingStage),
                 CardNameText.WithUpgrade(card.Name, offer.Card.UpgradeLevel),
                 offer.Card.UpgradeLevel > 0,
                 card.Description),
@@ -55,7 +55,7 @@ internal sealed class MarketOfferMapper
         return new MarketGearOfferModel(
             offer.OfferIndex,
             item.Rarity,
-            new MarketEmblemFaceModel(item.Name, item.Description, BadgeText.For(item.Rarity)),
+            new MarketEmblemFaceModel(item.Name, item.Description, BadgeText.For(item.Rarity), ArtOf(item)),
             Price(offer.Price, offer.IsPurchased));
     }
 
@@ -68,9 +68,15 @@ internal sealed class MarketOfferMapper
         return new MarketRelicOfferModel(
             offer.OfferIndex,
             relic.Rarity,
-            new MarketEmblemFaceModel(relic.Name, relic.Description, BadgeText.For(relic.Rarity)),
+            new MarketEmblemFaceModel(relic.Name, relic.Description, BadgeText.For(relic.Rarity), ArtOf(relic)),
             Price(offer.Price, offer.IsPurchased));
     }
+
+    private static CardArtKind ArtOf(ItemDefinition item) =>
+        item.ArtKind ?? throw new InvalidOperationException($"Item '{item.Id.Value}' has no art kind.");
+
+    private static CardArtKind ArtOf(RelicDefinition relic) =>
+        relic.ArtKind ?? throw new InvalidOperationException($"Relic '{relic.Id.Value}' has no art kind.");
 
     // An exotic schematic names its faction.
     private static MarketFactionBadgeModel Faction(CardDefinition card) =>

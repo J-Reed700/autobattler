@@ -33,7 +33,7 @@ public static partial class Designs
             .Style(MaterialSlot.Armor, Dulled("#3f8a86"))
             .Style(MaterialSlot.Trim, Dulled("#e0b452"))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#2f7d74"), RampStyle.Material), 0.9f, 30f, false))
+                PaletteRamp.Create(Rgb.FromHex("#2f7d74"), RampStyle.Material), 0.9f, false))
             .Style(MaterialSlot.Bone, SurfaceStyle.Satin(Rgb.FromHex("#9db0b8")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#e4f0f2")))
             .Scaled(tier.Size());

@@ -115,5 +115,5 @@ public sealed class CardStartingTierRollTests
         Enumerable.Range(1, Rolls).Count(seed => PromotionTiers.IsApexTier(roll((ulong)seed)));
 
     private static CardDefinition CardOf(CardType type) =>
-        new(new CardDefId($"card_net_{type}"), "Net Card", string.Empty, FactionTags.Neutral, new CardCost(1), new CardPlay(type, CardTargetRule.None));
+        new(new CardDefId($"card_net_{type}"), "Net Card", string.Empty, FactionTag.Neutral, new CardCost(1), new CardPlay(type, CardTargetRule.None));
 }

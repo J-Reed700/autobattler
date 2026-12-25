@@ -34,8 +34,7 @@ internal static class SpoilCard
         row.AddThemeConstantOverride("separation", 14);
         margin.AddChild(row);
 
-        string artKey = CardArtResolver.ResolveSpoilKey(model.Kind, model.Title, model.Description);
-        row.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(artKey), rarityColor, size: 44f));
+        row.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(model.ArtKind), rarityColor, size: 44f));
         AddInfo(row, model, rarityColor);
         row.AddChild(ClaimButton(model, onClaim));
         return panel;

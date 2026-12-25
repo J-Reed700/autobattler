@@ -74,11 +74,14 @@ public sealed partial class CommanderBarkOverlay : Control
     /// Has the commander <paramref name="commanderUnitDefId"/> bark its next line for <paramref name="trigger"/> in the
     /// accent of its faction <paramref name="factionTag"/>, unless it barked within its cooldown.
     /// </summary>
-    /// <exception cref="ArgumentException">The faction tag is blank.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The faction tag is undefined.</exception>
     /// <exception cref="KeyNotFoundException">The commander has no voice, or no lines for the trigger.</exception>
-    public void TryBark(UnitDefId commanderUnitDefId, string factionTag, BarkTrigger trigger)
+    public void TryBark(UnitDefId commanderUnitDefId, FactionTag factionTag, BarkTrigger trigger)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(factionTag);
+        if (!Enum.IsDefined(factionTag))
+        {
+            throw new ArgumentOutOfRangeException(nameof(factionTag), factionTag, "Undefined faction tag.");
+        }
         EnsureBuilt();
         if (_commanderCooldownRemaining > 0.0f)
         {
@@ -92,11 +95,14 @@ public sealed partial class CommanderBarkOverlay : Control
     /// Has the commander <paramref name="commanderUnitDefId"/> bark its next line for <paramref name="trigger"/> now,
     /// whatever its cooldown: the moments the player is waiting on, a battle's start and its victory.
     /// </summary>
-    /// <exception cref="ArgumentException">The faction tag is blank.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The faction tag is undefined.</exception>
     /// <exception cref="KeyNotFoundException">The commander has no voice, or no lines for the trigger.</exception>
-    public void BarkNow(UnitDefId commanderUnitDefId, string factionTag, BarkTrigger trigger)
+    public void BarkNow(UnitDefId commanderUnitDefId, FactionTag factionTag, BarkTrigger trigger)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(factionTag);
+        if (!Enum.IsDefined(factionTag))
+        {
+            throw new ArgumentOutOfRangeException(nameof(factionTag), factionTag, "Undefined faction tag.");
+        }
         EnsureBuilt();
         Bark(commanderUnitDefId, factionTag, trigger);
     }
@@ -130,6 +136,11 @@ public sealed partial class CommanderBarkOverlay : Control
     /// <summary>Runs the commander's cooldown down and moves both slots' barks on.</summary>
     public override void _Process(double delta)
     {
+        if (!IsVisibleInTree())
+        {
+            return;
+        }
+
         float dt = (float)delta;
         if (_commanderCooldownRemaining > 0.0f)
         {
@@ -140,7 +151,7 @@ public sealed partial class CommanderBarkOverlay : Control
         _bossSlot.Advance(dt);
     }
 
-    private void Bark(UnitDefId commanderUnitDefId, string factionTag, BarkTrigger trigger)
+    private void Bark(UnitDefId commanderUnitDefId, FactionTag factionTag, BarkTrigger trigger)
     {
         CommanderVoice voice = CommanderVoices.Of(commanderUnitDefId);
         ImmutableArray<string> lines = voice.LinesFor(trigger);

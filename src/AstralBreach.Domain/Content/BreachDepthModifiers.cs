@@ -30,6 +30,24 @@ public sealed record BreachDepthModifiers(
     /// <summary>Every playable breach depth number in ascending order.</summary>
     public static ImmutableArray<int> AllDepths { get; } = [.. Presets.Select(static preset => preset.Depth)];
 
+    /// <summary>The lowest breach depth at which <see cref="BreachDepthRuleKind.AstralSingularity"/> takes effect.</summary>
+    public static int AstralSingularityDepth { get; } = DepthOf(BreachDepthRuleKind.AstralSingularity);
+
+    /// <summary>The lowest breach depth at which <paramref name="rule"/> takes effect.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">No playable breach depth enables <paramref name="rule"/>.</exception>
+    public static int DepthOf(BreachDepthRuleKind rule)
+    {
+        foreach (BreachDepthModifiers preset in Presets)
+        {
+            if (preset.ActiveRules.Contains(rule))
+            {
+                return preset.Depth;
+            }
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(rule), rule, $"No breach depth enables rule '{rule}'.");
+    }
+
     /// <summary>The depths a run is played at, in words, for a refusal of any other depth to give as its reason.</summary>
     public static string PlayedRange { get; } = $"a run is played at breach depth {MinBreachDepth} to {MaxBreachDepth}";
 

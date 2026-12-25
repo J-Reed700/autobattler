@@ -44,7 +44,21 @@ public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, RunCardId NextR
     public RunDeck Replacing(RunCardEntry changed) =>
         this with { Cards = Cards.Replace(Cards.First(card => card.RunCardId == changed.RunCardId), changed) };
 
-    public RunDeck Removing(RunCardEntry card) => this with { Cards = Cards.Remove(card) };
+    /// <summary>Removes the card with <paramref name="card"/>'s run-card ID from the deck.</summary>
+    /// <exception cref="KeyNotFoundException">No card in the deck has <paramref name="card"/>'s run-card ID.</exception>
+    public RunDeck Removing(RunCardEntry card)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        for (int i = 0; i < Cards.Length; i++)
+        {
+            if (Cards[i].RunCardId == card.RunCardId)
+            {
+                return this with { Cards = Cards.RemoveAt(i) };
+            }
+        }
+
+        throw new KeyNotFoundException($"Run card {card.RunCardId} is not in this deck.");
+    }
 
     /// <summary>One card that can still be upgraded, drawn at random, takes its upgrade; none when every card has it.</summary>
     public RunDeck UpgradingRandomCard(DeterministicRng rng)

@@ -151,18 +151,6 @@ internal sealed class EntryFields
         return list;
     }
 
-    /// <summary>A text the object must state, though it may be empty; one left out or null is missing.</summary>
-    public string StatedText(string field, string? text)
-    {
-        if (text is null)
-        {
-            Missing(ContentProblemKind.MissingField, At(field));
-            return UnloadedName;
-        }
-
-        return text;
-    }
-
     /// <summary>
     /// A text the object must state that names or shows something, such as its faction tag, so it may not be blank
     /// either; one left out, null or blank is missing.

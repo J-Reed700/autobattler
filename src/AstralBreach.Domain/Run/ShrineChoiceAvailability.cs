@@ -7,7 +7,9 @@ namespace AstralBreach.Domain.Run;
 /// <param name="Index">The choice's zero-based index in the anomaly event.</param>
 /// <param name="Choice">The choice definition.</param>
 /// <param name="Refusal">Why the run cannot take this choice right now, or null when selectable.</param>
+/// <param name="SalvageAffordable">Whether the run currently holds enough Salvage for this choice's cost.</param>
 public sealed record ShrineChoiceAvailability(
     int Index,
     AnomalyChoiceDefinition Choice,
-    ShrineChoiceRefusal? Refusal);
+    ShrineChoiceRefusal? Refusal,
+    bool SalvageAffordable);

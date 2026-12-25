@@ -40,8 +40,17 @@ internal sealed class DraftRun
 
         if (outcome.Won)
         {
+            if (outcome.HpLeft < 1 || outcome.HpLeft > outcome.MaxHp)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(outcome),
+                    outcome.HpLeft,
+                    $"A won fight's remaining HP must be between 1 and its battle Max HP ({outcome.MaxHp}).");
+            }
+
             _fightsCleared++;
-            CurrentHp = Math.Clamp(outcome.HpLeft, 1, MaxHp);
+            // Temporary in-battle Max HP bonuses do not carry between fights (matching BattleCompletion).
+            CurrentHp = Math.Min(MaxHp, outcome.HpLeft);
         }
     }
 

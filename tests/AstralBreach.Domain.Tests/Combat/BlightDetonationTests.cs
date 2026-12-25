@@ -89,7 +89,7 @@ public sealed class BlightDetonationTests
             new CardDefId("card_blight_burst"),
             "Necrotic Detonation",
             "Detonate Blight on target.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(
                 CardType.Order,
@@ -121,7 +121,7 @@ public sealed class BlightDetonationTests
             new CardDefId("card_pandemic_burst"),
             "Pandemic Rupture",
             "Detonate all blighted enemies.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [TestSteps.BurstAllEnemiesBlight(5)]));
 

@@ -14,19 +14,23 @@ internal static class BoardUnitQueries
     {
         if (units.TryGetStandee(id, out BoardUnit unit))
         {
-            location = new UnitLocation(unit.Position, unit.Snapshot.Position);
+            location = new UnitLocation(unit.Position, unit.Snapshot.Position, unit.Snapshot.Footprint);
             return true;
         }
 
         if (units.TryGetRemoved(id, out RemovedUnit removed))
         {
-            location = new UnitLocation(removed.Position, units.Space.World3DToHex(removed.Position));
+            location = new UnitLocation(removed.Position, units.Space.World3DToHex(removed.Position), removed.Footprint);
             return true;
         }
 
         location = default;
         return false;
     }
+
+    /// <summary>Whether <paramref name="from"/> and <paramref name="target"/> occupy adjacent hexes, accounting for multi-hex footprints.</summary>
+    public static bool AreAdjacent(BoardUnit from, UnitLocation target) =>
+        UnitFootprints.DistanceBetween(from.Snapshot.Footprint, from.Snapshot.Position, target.Footprint, target.Hex) <= 1;
 
     /// <summary>Whether the unit's standee was just removed and showed a large unit or a hero.</summary>
     public static bool WasHighValue(this IBoardUnits units, UnitId id) =>

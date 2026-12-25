@@ -122,7 +122,9 @@ internal sealed class LeaderboardState
     private void EnsureValidSelection()
     {
         IReadOnlyList<LeaderboardEntrySnapshot> filtered = FilteredEntries();
-        if (SelectedRunId is { } selected && filtered.Any(entry => entry.Run.Settings.RunId == selected))
+        if (SelectedRunId is { } selected
+            && (filtered.Any(entry => entry.Run.Settings.RunId == selected)
+                || Meta.RecentRuns.Any(run => run.Settings.RunId == selected)))
         {
             return;
         }

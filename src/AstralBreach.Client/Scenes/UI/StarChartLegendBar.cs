@@ -38,7 +38,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(
-                StarChartTheme.LegendPanelBg,
+                StarChartPalette.LegendPanelBg,
                 AstralPalette.AccentBrass.Darkened(0.25f),
                 cornerRadius: 4,
                 borderWidth: 1,
@@ -221,11 +221,11 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         {
             (SketchInk ink, Button button) = _swatchButtons[i];
             bool selected = ink == _activeInk;
-            Color border = selected ? AstralPalette.TextPrimary : StarChartTheme.LegendSwatchInactiveBorder;
+            Color border = selected ? AstralPalette.TextPrimary : StarChartPalette.LegendSwatchInactiveBorder;
             StyleBoxFlat box = AstralUiKit.MakeTacticalPanel(
                 StarChartTheme.GetSketchSwatchColor(ink),
                 border,
-                cornerRadius: 9,
+                cornerRadius: 6,
                 borderWidth: selected ? 2 : 1,
                 shadowSize: 0);
             button.AddThemeStyleboxOverride("normal", box);
@@ -242,7 +242,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
             bool hasKey = type.HasValue || hazard;
             bool pinned = hasKey && _pinnedType == type && _pinnedHazard == hazard;
             bool hovered = hasKey && _hoveredType == type && _hoveredHazard == hazard;
-            Color bg = pinned ? StarChartTheme.LegendPillPinnedBg : hovered ? StarChartTheme.LegendPillHoveredBg : Colors.Transparent;
+            Color bg = pinned ? StarChartPalette.LegendPillPinnedBg : hovered ? StarChartPalette.LegendPillHoveredBg : Colors.Transparent;
             Color border = pinned ? AstralPalette.AccentBrassBright : hovered ? AstralPalette.AccentBrass : Colors.Transparent;
             pill.AddThemeStyleboxOverride("panel", AstralUiKit.MakeTacticalPanel(bg, border, cornerRadius: 3, borderWidth: 1, shadowSize: 0));
         }

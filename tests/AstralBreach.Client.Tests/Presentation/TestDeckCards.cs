@@ -24,7 +24,7 @@ internal static class TestDeckCards
 
     private static RunCardSnapshot Card(int id, EnergyCostSnapshot cost, EnergyCostSnapshot? upgraded) => new(
         new RunCardId(id),
-        new CardDefinition(new CardDefId($"card_test_{id}"), "Test Card", "A test card.", FactionTags.Neutral, new CardCost(cost.EffectiveCost, IsXCost: cost.IsXCost),
+        new CardDefinition(new CardDefId($"card_test_{id}"), "Test Card", "A test card.", FactionTag.Neutral, new CardCost(cost.EffectiveCost, IsXCost: cost.IsXCost),
             new CardPlay(CardType.Order, CardTargetRule.None)),
         IsHero: false,
         cost,
@@ -33,5 +33,6 @@ internal static class TestDeckCards
             UpgradeLevel: upgraded is null ? UpgradedLevel : 0,
             StartingTier: PromotionTiers.Base,
             Enchantment: null,
-            new RunCardGearSnapshot(CanCarryItems: false, EquippedItemIds: [])));
+            new RunCardGearSnapshot(CanCarryItems: false, EquippedItemIds: [])),
+        DeployedStats: null);
 }

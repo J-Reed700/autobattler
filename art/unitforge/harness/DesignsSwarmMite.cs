@@ -43,7 +43,7 @@ public static partial class Designs
             .Style(MaterialSlot.Gunmetal, TwoTone.Of("#3e3c46", 0.07f, 0.04f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#08060e")))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff661c"), coreGlow), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff661c"), coreGlow), 0f, true))
             .Style(MaterialSlot.Lava, Capped("#ff4e14"))
             .Backdropped(Rgb.FromHex("#281218"))
             .Scaled(0.56f * tier.Size());

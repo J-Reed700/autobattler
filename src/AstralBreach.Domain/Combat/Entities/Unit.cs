@@ -12,7 +12,8 @@ namespace AstralBreach.Domain.Combat.Entities;
 public sealed class Unit
 {
     public const double OverloadDamageMultiplier = 1.20;
-    public const double BlightHealingMultiplier = 0.65; // -35% healing & shielding
+    public const double BlightHealingMultiplier = 0.65;
+    public const double AbilityImminentManaFraction = 0.70;
 
     private readonly List<TriggerDefinition> _attachedAugments = [];
     private readonly List<ItemDefinition> _equippedItems = [];
@@ -21,8 +22,9 @@ public sealed class Unit
 
     /// <summary>
     /// A unit entering the battle with <paramref name="stats"/>, or its definition's when none are given, at
-    /// <paramref name="startingHp"/> kept between 1 and its Max HP, or at full health when none is given.
+    /// <paramref name="startingHp"/> (between 1 and Max HP), or at full health when none is given.
     /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="startingHp"/> is outside 1..Max HP.</exception>
     public Unit(
         UnitId id,
         UnitDefinition definition,
@@ -38,9 +40,15 @@ public sealed class Unit
         Faction = faction;
         SourceCardId = sourceCardId;
         Stats = stats ?? definition.BaseStats;
-        CurrentHp = startingHp.HasValue
-            ? Math.Clamp(startingHp.Value, 1, Stats.MaxHp)
-            : Stats.MaxHp;
+        if (startingHp.HasValue && (startingHp.Value < 1 || startingHp.Value > Stats.MaxHp))
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(startingHp),
+                startingHp.Value,
+                $"Starting HP must be between 1 and Max HP ({Stats.MaxHp}).");
+        }
+
+        CurrentHp = startingHp ?? Stats.MaxHp;
         Tier = PromotionTiers.Base;
         AttachedAugments = _attachedAugments.AsReadOnly();
         EquippedItems = _equippedItems.AsReadOnly();
@@ -84,6 +92,8 @@ public sealed class Unit
 
     public int ForgeCount { get; private set; }
     public int ActivePhaseIndex { get; private set; }
+    public int CurrentPhaseNumber => ActivePhaseIndex + 1;
+    public int TotalPhases => Definition.Kit.Phases.Count + 1;
     public BossPhaseDefinition? ActivePhase => ActivePhaseIndex > 0 ? Definition.Kit.Phases[ActivePhaseIndex - 1] : null;
     public BossPhaseDefinition? NextPhase => ActivePhaseIndex < Definition.Kit.Phases.Count ? Definition.Kit.Phases[ActivePhaseIndex] : null;
     public MovementArchetype MovementArchetype => ActivePhase?.MovementArchetype ?? Definition.Profile.MovementArchetype;
@@ -92,8 +102,10 @@ public sealed class Unit
 
     public bool IsDespawned { get; private set; }
     public bool IsAlive => !IsDespawned && CurrentHp > 0;
+    public int EffectiveHp => CurrentHp + Shield;
+    public bool UsesMana => Stats.Mana.Max > 0;
+    public bool IsAbilityImminent => UsesMana && Mana >= Stats.Mana.Max * AbilityImminentManaFraction;
     public bool IsCommander => Definition.Profile.UnitClass == UnitClass.Commander;
-    public bool IsChampion => Definition.Profile.UnitClass == UnitClass.Champion;
     public bool IsBoss => Definition.Profile.UnitClass == UnitClass.Boss;
 
     /// <summary>Whether this unit leads its side: a Commander or a Boss.</summary>
@@ -102,26 +114,33 @@ public sealed class Unit
     public bool IsImmovable => UnitFootprints.IsImmovable(Definition.Profile.Footprint);
     public bool IsImmobile => MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0 || IsImmovable;
 
-    public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
+    public int EffectiveAttack => Stats.Offense.Attack <= 0
+        ? 0
+        : (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
     public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Offense.Flux * EscalationMultiplier));
 
     public double EffectiveHaste =>
         Statuses.IsFrozen ? 0.0 : Math.Max(UnitOffense.MinimumHaste, Stats.Offense.Haste * Statuses.StasisSlowFactor);
 
     public double EffectiveManaRegen =>
-        Statuses.IsFrozen || Stats.Mana.Max <= 0 ? 0.0 : Stats.Mana.Regen * Statuses.StasisSlowFactor;
+        Statuses.IsFrozen || !UsesMana ? 0.0 : Stats.Mana.Regen * Statuses.StasisSlowFactor;
 
     public bool CanCastAbility =>
         IsAlive &&
         !Statuses.IsFrozen &&
         !IsRecoveringFromBlink &&
         ActiveAbility is not null &&
-        Stats.Mana.Max > 0 &&
+        UsesMana &&
         Mana >= Stats.Mana.Max;
 
     public void SetEscalationMultiplier(double multiplier)
     {
-        EscalationMultiplier = Math.Max(1.0, multiplier);
+        if (!double.IsFinite(multiplier) || multiplier < 1.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(multiplier), multiplier, "Escalation multiplier must be finite and at least 1.0.");
+        }
+
+        EscalationMultiplier = multiplier;
     }
 
     /// <summary>Marks a living unit cleanly despawned without killing it.</summary>
@@ -129,9 +148,9 @@ public sealed class Unit
 
     public void RecordForge() => ForgeCount++;
 
-    /// <summary>Advances a living boss into its next defined phase and returns that phase.</summary>
+    /// <summary>Advances a living boss into its next defined phase.</summary>
     /// <exception cref="InvalidOperationException">The unit is dead or has no remaining phases.</exception>
-    public BossPhaseDefinition AdvancePhase()
+    public void AdvancePhase()
     {
         if (!IsAlive || ActivePhaseIndex >= Definition.Kit.Phases.Count)
         {
@@ -139,7 +158,6 @@ public sealed class Unit
         }
 
         ActivePhaseIndex++;
-        return ActivePhase!;
     }
 
     /// <summary>The unit has used its opening blink, which a phase stalker makes once.</summary>
@@ -210,7 +228,8 @@ public sealed class Unit
 
     public void ApplyCardUpgradeStats(int upgradeLevel)
     {
-        if (upgradeLevel <= 0)
+        ArgumentOutOfRangeException.ThrowIfNegative(upgradeLevel);
+        if (upgradeLevel == 0)
         {
             return;
         }
@@ -279,47 +298,27 @@ public sealed class Unit
 
     public int AddShield(int rawAmount)
     {
-        if (!IsAlive || rawAmount <= 0)
-        {
-            return 0;
-        }
-
-        int effective = ApplyBlightReduction(rawAmount);
-        if (effective <= 0)
-        {
-            return 0;
-        }
-
+        int effective = EffectiveRecovery(rawAmount);
         Shield += effective;
         return effective;
     }
 
     public int Heal(int rawAmount)
     {
-        if (!IsAlive || rawAmount <= 0)
-        {
-            return 0;
-        }
-
-        int effective = ApplyBlightReduction(rawAmount);
-        if (effective <= 0)
-        {
-            return 0;
-        }
-
-        int missing = Stats.MaxHp - CurrentHp;
-        int healed = Math.Min(missing, effective);
+        int healed = Math.Min(Stats.MaxHp - CurrentHp, EffectiveRecovery(rawAmount));
         CurrentHp += healed;
         return healed;
     }
 
-    private int ApplyBlightReduction(int rawAmount) => Statuses.GetStacks(StatusType.Blight) > 0
-        ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
-        : rawAmount;
+    private int EffectiveRecovery(int rawAmount) => !IsAlive || rawAmount <= 0
+        ? 0
+        : Statuses.GetStacks(StatusType.Blight) > 0
+            ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
+            : rawAmount;
 
     public double AddMana(double amount)
     {
-        if (!IsAlive || Stats.Mana.Max <= 0 || amount <= 0)
+        if (!IsAlive || !UsesMana || amount <= 0)
         {
             return 0.0;
         }
@@ -332,7 +331,7 @@ public sealed class Unit
     /// <summary>Fills <paramref name="share"/>, from 0 to 1, of the unit's mana; a unit without a cast gains none.</summary>
     public void AddManaShare(double share)
     {
-        if (share > 0.0 && Stats.Mana.Max > 0)
+        if (share > 0.0 && UsesMana)
         {
             AddMana(Stats.Mana.Max * share);
         }
@@ -340,7 +339,7 @@ public sealed class Unit
 
     public double DrainMana(double amount)
     {
-        if (!IsAlive || Stats.Mana.Max <= 0 || amount <= 0)
+        if (!IsAlive || !UsesMana || amount <= 0)
         {
             return 0.0;
         }
@@ -352,11 +351,17 @@ public sealed class Unit
 
     public void ConsumeManaForCast()
     {
-        if (Stats.Mana.Max > 0)
+        if (UsesMana)
         {
             Mana = Math.Max(0.0, Mana - Stats.Mana.Max);
         }
     }
+
+    /// <summary>The final damage a hit of <paramref name="rawAmount"/> would deal after Armor and Overload.</summary>
+    public int PreviewDamage(int rawAmount, DamageType damageType) =>
+        !IsAlive || rawAmount <= 0
+            ? 0
+            : UnitDamageCalculation.FinalDamage(rawAmount, damageType, Stats.Armor, Statuses.GetStacks(StatusType.Overload) > 0);
 
     /// <summary>
     /// Takes a hit of <paramref name="rawAmount"/> through armor, Overload and shield, and reports how it landed. Whether
@@ -369,21 +374,7 @@ public sealed class Unit
             return new DamageResult(rawAmount, 0, 0, 0, false, false, false);
         }
 
-        double amount = rawAmount;
-
-        // Armor mitigates Kinetic damage.
-        if (damageType == DamageType.Kinetic && Stats.Armor > 0)
-        {
-            amount = Math.Max(1.0, amount - Stats.Armor);
-        }
-
-        // Overload amplifies all non-true damage taken by +20%.
-        if (damageType != DamageType.True && Statuses.GetStacks(StatusType.Overload) > 0)
-        {
-            amount *= OverloadDamageMultiplier;
-        }
-
-        int finalDamage = Math.Max(1, (int)Math.Round(amount));
+        int finalDamage = PreviewDamage(rawAmount, damageType);
         int shieldAbsorbed = Math.Min(Shield, finalDamage);
         Shield -= shieldAbsorbed;
 

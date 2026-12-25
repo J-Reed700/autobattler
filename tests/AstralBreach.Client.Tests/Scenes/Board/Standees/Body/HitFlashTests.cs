@@ -10,7 +10,9 @@ public sealed class HitFlashTests
     {
         var flash = new HitFlash();
 
-        Assert.False(flash.Fade(0.1f));
+        Assert.False(flash.IsActive);
+        flash.Fade(0.1f);
+        Assert.False(flash.IsActive);
         Assert.Equal(0.0f, flash.Amount);
     }
 
@@ -21,7 +23,9 @@ public sealed class HitFlashTests
         flash.Start(critical: false);
 
         Assert.Equal(Colors.White, flash.Color);
-        Assert.True(flash.Fade(0.1f));
+        Assert.True(flash.IsActive);
+        flash.Fade(0.1f);
+        Assert.True(flash.IsActive);
         Assert.Equal(0.55f, flash.Amount, 5);
     }
 
@@ -32,7 +36,9 @@ public sealed class HitFlashTests
         flash.Start(critical: true);
 
         Assert.Equal(new Color(1.0f, 0.88f, 0.35f), flash.Color);
-        Assert.True(flash.Fade(0.1f));
+        Assert.True(flash.IsActive);
+        flash.Fade(0.1f);
+        Assert.True(flash.IsActive);
         Assert.Equal(0.68f, flash.Amount, 5);
     }
 
@@ -42,9 +48,12 @@ public sealed class HitFlashTests
         var flash = new HitFlash();
         flash.Start(critical: false);
 
-        Assert.True(flash.Fade(1.0f));
+        Assert.True(flash.IsActive);
+        flash.Fade(1.0f);
+        Assert.False(flash.IsActive);
         Assert.Equal(0.0f, flash.Amount);
-        Assert.False(flash.Fade(0.1f));
+        flash.Fade(0.1f);
+        Assert.False(flash.IsActive);
     }
 
     [Fact]

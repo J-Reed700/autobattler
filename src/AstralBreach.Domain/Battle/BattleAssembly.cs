@@ -117,7 +117,7 @@ internal sealed class BattleAssembly
         IReadOnlyList<Action<UnitId>> unitCleanups = [Repositioning.Forget, Threat.Forget];
         Despawner = new UnitDespawner(Roster, unitCleanups, Synergies, Timeline, bus);
         PulseOpening = new PulseOpening(setup.Encounter.IsBoss, SectorScaling, Roster, Synergies, reaches, Effects, Timeline);
-        BossPhases = new BossPhaseController(battle, Roster, Waves, Threat, services.EffectExecutor, Timeline);
+        BossPhases = new BossPhaseController(battle, Roster, Waves, Threat, services.EffectExecutor, Timeline, bus);
         var deaths = new UnitDeaths(Roster, unitCleanups, Economy, swarm, Synergies, Timeline, bus);
         Damage = new DamageResolver(
             Roster,

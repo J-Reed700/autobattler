@@ -56,7 +56,7 @@ public static class BreachVista
         {
             Shard(model, new Vector3(side * 14.4f, 0f, 0.6f), 8.2f);
             Pylon(model, new Vector3(side * 11.2f, 0f, 0.8f));
-            VistaKit.Crystals(model, new Vector3(side * 8.4f, 0f, 1.5f), 1.25f, 7u);
+            VistaKit.Crystals(model, new Vector3(side * 8.4f, 0f, 1.5f), 1.25f);
         }
 
         return model.Build();

@@ -18,7 +18,14 @@ public static class DamageOrigins
     };
 
     /// <summary>Whether a hit of this origin is Blight's: its burn each interval, or its burst when its bearer dies.</summary>
-    public static bool IsBlight(this DamageOrigin origin) => origin is DamageOrigin.BlightBurn or DamageOrigin.BlightDetonation;
+    public static bool IsBlight(this DamageOrigin origin) => origin switch
+    {
+        DamageOrigin.BlightBurn or DamageOrigin.BlightDetonation => true,
+        DamageOrigin.Attack or DamageOrigin.Ability or DamageOrigin.Reflected or DamageOrigin.Lethal or
+            DamageOrigin.Collision or DamageOrigin.PlasmaBurn or DamageOrigin.RiftBleed or
+            DamageOrigin.OverloadArc or DamageOrigin.HealthCost => false,
+        _ => throw new ArgumentOutOfRangeException(nameof(origin), origin, "Undefined damage origin."),
+    };
 
     /// <summary>Whether a hit of this origin is dealt by a ticking or arcing status rather than a unit's attack, ability, or burst.</summary>
     public static bool IsStatusDamage(this DamageOrigin origin) => origin switch

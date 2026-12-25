@@ -60,8 +60,9 @@ public sealed class WardrobeShelfTests
         HeroCosmeticDefinition halo = Cosmetic("cos_a", "Halo", CosmeticSlot.Crown, CosmeticRarity.Rare);
 
         Assert.Equal(halo.Id, WardrobeShelf.Request(halo, WardrobeWear.Owned));
-        Assert.Equal(halo.Id, WardrobeShelf.Request(halo, WardrobeWear.Locked));
+        Assert.Null(WardrobeShelf.Request(halo, WardrobeWear.Locked));
         Assert.Null(WardrobeShelf.Request(halo, WardrobeWear.Worn));
+        Assert.Throws<ArgumentOutOfRangeException>(() => WardrobeShelf.Request(halo, (WardrobeWear)99));
     }
 
     private static HeroCosmeticDefinition Cosmetic(string id, string name, CosmeticSlot slot, CosmeticRarity rarity) =>

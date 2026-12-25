@@ -22,7 +22,7 @@ namespace AstralBreach.Application.Services;
 /// </summary>
 public sealed class BattleFactory
 {
-    private static readonly IReadOnlyList<IStatusEffectHandler> StatusHandlers = CreateStatusHandlers();
+    private static readonly IReadOnlyList<IStatusEffectHandler> StatusHandlers = StandardStatusHandlers.Create();
     private static readonly EffectExecutor Effects = new();
     private static readonly TargetingPolicyResolver TargetingResolver = new();
     private static readonly CardPlayService CardPlay = new(Effects);
@@ -94,15 +94,6 @@ public sealed class BattleFactory
                 nameof(encounter), encounter.ActNumber, $"{encounter.ActNumber} is not an act; {RunActs.PlayedRange}.");
 
     private List<ItemDefinition> ResolveItems(IReadOnlyList<ItemDefId> itemIds) => itemIds.Select(_catalog.GetItem).ToList();
-
-    private static IReadOnlyList<IStatusEffectHandler> CreateStatusHandlers() =>
-    [
-        new PlasmaBurnHandler(),
-        new RiftBleedHandler(),
-        new StasisHandler(),
-        new OverloadHandler(),
-        new BlightHandler()
-    ];
 
     private static IBattleModeController CreateModeController(BattleSetupConfig config) => config.Mode switch
     {

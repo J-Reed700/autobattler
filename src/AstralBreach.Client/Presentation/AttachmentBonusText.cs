@@ -16,9 +16,7 @@ public static class AttachmentBonusText
         var parts = new List<string>();
         StatModifier bonuses = attachment.StatBonuses;
         StatModifierText.AppendCore(parts, bonuses);
-        StatModifierText.AddDecimal(parts, bonuses.Haste, "HST");
-        StatModifierText.AddPercent(parts, bonuses.Leech, "LEECH");
-        StatModifierText.AddInt(parts, bonuses.Range, "RNG");
+        StatModifierText.AppendSecondary(parts, bonuses);
         StatModifierText.AddInt(parts, attachment.Thorns, "THORNS");
         if (attachment.Shield > 0) StatModifierText.AddInt(parts, attachment.Shield, "SHD");
         if (attachment.PromotesTarget) parts.Add("PROMOTES");

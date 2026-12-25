@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Application.Rules;
 using AstralBreach.Client.Presentation;
 using Godot;
 
@@ -35,7 +36,7 @@ public sealed class RunTopBar
         AstralUiKit.StyleDisplayLabel(barTitle, 17, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
         Row.AddChild(barTitle);
 
-        Row.AddChild(AstralUiKit.CreateTelemetryCell("ACT", "1/3", out _actLabel, AstralPalette.TextPrimary, 14));
+        Row.AddChild(AstralUiKit.CreateTelemetryCell("ACT", $"1/{RuleFigures.Current.Run.LastAct}", out _actLabel, AstralPalette.TextPrimary, 14));
         Row.AddChild(AstralUiKit.CreateVerticalRule(24f));
         _hullSalvage = new HullSalvageReadout(Row, 14, 24f);
     }

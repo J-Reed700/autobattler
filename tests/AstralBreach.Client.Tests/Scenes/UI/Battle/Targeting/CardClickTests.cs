@@ -52,9 +52,9 @@ public sealed class CardClickTests
     [Fact]
     public void ACardShortOfStarsSaysHowManyItNeeds()
     {
-        CardSnapshot card = Costing(new EnergyCostSnapshot(1, false, 0), starCost: 2, hasEnergy: true, hasStars: false);
+        CardSnapshot card = Costing(new EnergyCostSnapshot(1, false, 0), emberCost: 2, hasEnergy: true, hasEmbers: false);
         BattleSnapshot battle = Holding(card);
-        battle = battle with { Resources = battle.Resources with { Stars = 1 } };
+        battle = battle with { Resources = battle.Resources with { Embers = 1 } };
 
         Assert.Equal(
             new CardClick(CardClickKind.Refused, card, "Not enough Ember (need 2, have 1)."),
@@ -64,7 +64,7 @@ public sealed class CardClickTests
     [Fact]
     public void ACardShortOfEnergySaysHowMuchItNeedsBeforeAnyStars()
     {
-        CardSnapshot card = Costing(new EnergyCostSnapshot(3, false, 0), starCost: 2, hasEnergy: false, hasStars: false);
+        CardSnapshot card = Costing(new EnergyCostSnapshot(3, false, 0), emberCost: 2, hasEnergy: false, hasEmbers: false);
 
         Assert.Equal("Not enough Energy (need 3, have 0.0).", CardClick.For(Holding(card), card, _selection)?.Toast);
     }
@@ -72,7 +72,7 @@ public sealed class CardClickTests
     [Fact]
     public void AnXCostCardShortOfEnergyAsksForOne()
     {
-        CardSnapshot card = Costing(new EnergyCostSnapshot(0, true, 0), starCost: 0, hasEnergy: false, hasStars: true);
+        CardSnapshot card = Costing(new EnergyCostSnapshot(0, true, 0), emberCost: 0, hasEnergy: false, hasEmbers: true);
 
         Assert.Equal("X-Cost card requires at least 1 Energy.", CardClick.For(Holding(card), card, _selection)?.Toast);
     }
@@ -82,7 +82,7 @@ public sealed class CardClickTests
     {
         CardSnapshot card = Targeted() with
         {
-            Cost = new CardCostSnapshot(new EnergyCostSnapshot(0, false, 0), 0, HasEnoughEnergy: true, HasEnoughStars: true, CanPayHealthCost: false)
+            Cost = new CardCostSnapshot(new EnergyCostSnapshot(0, false, 0), 0, HasEnoughEnergy: true, HasEnoughEmbers: true, CanPayHealthCost: false, BattleCommandError.CommanderHpTooLow)
         };
 
         Assert.Equal("Commander HP too low to pay self-damage cost.", CardClick.For(Holding(card), card, _selection)?.Toast);
@@ -142,9 +142,16 @@ public sealed class CardClickTests
 
     private static CardSnapshot Untargeted() => TestBattle.Card(CardType.Order, CardTargetRule.None);
 
-    private static CardSnapshot Costing(EnergyCostSnapshot energy, int starCost, bool hasEnergy, bool hasStars) =>
-        Targeted() with { Cost = new CardCostSnapshot(energy, starCost, hasEnergy, hasStars, CanPayHealthCost: true) };
+    private static CardSnapshot Costing(EnergyCostSnapshot energy, int emberCost, bool hasEnergy, bool hasEmbers)
+    {
+        BattleCommandError refusal = !hasEnergy
+            ? (energy.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy)
+            : !hasEmbers
+                ? BattleCommandError.NotEnoughEmber
+                : BattleCommandError.None;
+        return Targeted() with { Cost = new CardCostSnapshot(energy, emberCost, hasEnergy, hasEmbers, CanPayHealthCost: true, refusal) };
+    }
 
     private static BattleSnapshot Holding(params CardSnapshot[] hand) =>
-        TestBattle.With() with { Deck = new DeckSnapshot(hand, 0, 0, 0, 0, 0) };
+        TestBattle.With() with { Deck = new DeckSnapshot(hand, 0, 0, 0, 0) };
 }

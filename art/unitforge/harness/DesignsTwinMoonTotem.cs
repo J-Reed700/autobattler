@@ -31,7 +31,7 @@ public static partial class Designs
             .Style(MaterialSlot.Gunmetal, TwoTone.Of("#383446", 0.08f, 0.04f))
             .Glow(Rgb.FromHex("#d47aff"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#d47aff"), violet), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#d47aff"), violet), 0f, true))
             .Backdropped(Rgb.FromHex("#231236"))
             .Scaled(1.15f * tier.Size());
 

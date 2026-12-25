@@ -34,7 +34,7 @@ internal sealed class CommandEconomy(
 
     public bool FirstAugmentRefundUsed { get; private set; }
 
-    public int Stars { get; private set; } = relics.StartingStars;
+    public int Embers { get; private set; } = relics.StartingEmbers;
 
     /// <summary>
     /// Refills energy and deals a fresh hand for a Command Phase: the opening phase's allowance before the first
@@ -73,7 +73,15 @@ internal sealed class CommandEconomy(
 
     public void BeginPulse() => _firstKillBankedThisPulse = false;
 
-    public void Add(double delta) => Energy = Math.Clamp(Energy + delta, 0.0, MaxEnergy);
+    public void Add(double delta)
+    {
+        if (!double.IsFinite(delta) || delta < 0.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(delta), delta, "Energy delta must be finite and non-negative.");
+        }
+
+        Energy = Math.Min(MaxEnergy, Energy + delta);
+    }
 
     /// <summary>Pays <paramref name="cost"/>, which the caller has checked the player can afford.</summary>
     public void Spend(int cost) => Energy = Math.Max(0.0, Energy - cost);
@@ -84,7 +92,12 @@ internal sealed class CommandEconomy(
     /// </summary>
     public void AddPlayerEnergy(double amount)
     {
-        if (amount <= 0.0)
+        if (!double.IsFinite(amount) || amount < 0.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(amount), amount, "Energy amount must be finite and non-negative.");
+        }
+
+        if (amount == 0.0)
         {
             return;
         }
@@ -102,7 +115,8 @@ internal sealed class CommandEconomy(
     /// <summary>Banks energy for the next Command Phase; a real-time battle has none, so there it is given at once.</summary>
     public void Bank(int amount)
     {
-        if (amount <= 0)
+        ArgumentOutOfRangeException.ThrowIfNegative(amount);
+        if (amount == 0)
         {
             return;
         }
@@ -144,16 +158,14 @@ internal sealed class CommandEconomy(
         return true;
     }
 
-    public void AddStars(int amount)
+    public void AddEmbers(int amount)
     {
-        if (amount > 0)
-        {
-            Stars += amount;
-        }
+        ArgumentOutOfRangeException.ThrowIfNegative(amount);
+        Embers += amount;
     }
 
     /// <summary>Pays <paramref name="amount"/> Stars, which the caller has checked the player can afford.</summary>
-    public void SpendStars(int amount) => Stars -= amount;
+    public void SpendEmbers(int amount) => Embers -= amount;
 
     /// <summary>Deals <paramref name="count"/> cards into the hand, as many as the deck has.</summary>
     public void DrawCards(int count)
@@ -165,6 +177,9 @@ internal sealed class CommandEconomy(
         }
     }
 
-    /// <summary>A fallen unit's card goes back to the deck as the unit's kind decides: to the discard pile, or out of the battle.</summary>
-    public void ReturnCardOf(Unit fallen) => deck.TryHandleDeployedUnitDeath(fallen.Id, fallen.Definition.Reforming);
+    /// <summary>
+    /// A fallen unit's card goes back to the deck as the unit's kind decides: to the discard pile, or out of the battle.
+    /// Summons, commanders, and direct deployments without a deck card are ignored.
+    /// </summary>
+    public void ReturnCardOf(Unit fallen) => _ = deck.TryHandleDeployedUnitDeath(fallen.Id, fallen.Definition.Reforming);
 }

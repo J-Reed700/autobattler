@@ -25,12 +25,13 @@ internal sealed class PolarityTide(
 
     public int Conduit { get; private set; } = relics.StartingConduit;
 
+    /// <summary>Whether polarity is active for the player: the player holds Conduit or fields an Eclipse unit.</summary>
+    public bool IsActive => Conduit > 0 || HasEclipsePlayerUnit();
+
     public void AddConduit(int amount)
     {
-        if (amount > 0)
-        {
-            Conduit += amount;
-        }
+        ArgumentOutOfRangeException.ThrowIfNegative(amount);
+        Conduit += amount;
     }
 
     /// <summary>
@@ -76,5 +77,28 @@ internal sealed class PolarityTide(
         {
             effects.ApplyStatus(sourceId, foe.Id, StatusType.PlasmaBurn, eclipse.EclipseSolarBurn);
         }
+    }
+
+    private bool HasEclipsePlayerUnit()
+    {
+        IReadOnlyList<ActiveTraitSynergy> active = synergies.For(Faction.Player).Active;
+        for (int i = 0; i < active.Count; i++)
+        {
+            if (active[i].Trait == UnitTrait.Eclipse && active[i].UniqueUnitCount > 0)
+            {
+                return true;
+            }
+        }
+
+        IReadOnlyList<Unit> allies = roster.GetAlive(Faction.Player);
+        for (int i = 0; i < allies.Count; i++)
+        {
+            if (allies[i].Definition.Profile.HasTrait(UnitTrait.Eclipse))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

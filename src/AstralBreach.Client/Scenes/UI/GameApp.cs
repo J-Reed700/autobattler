@@ -62,11 +62,21 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
 
     internal void ExecuteRunAction(Func<RunSession, RunOperationResult> operation, Action<SfxManager> playSfx)
     {
-        if (_runSession is not null && operation(_runSession).Succeeded)
+        if (_runSession is null)
         {
-            playSfx(_sfx);
-            SyncCurrentPhaseScreen();
+            throw new InvalidOperationException("Cannot execute a run action without an active run session.");
         }
+
+        RunOperationResult result = operation(_runSession);
+        if (!result.Succeeded)
+        {
+            GD.PushError($"Run operation refused ({result.Error}).");
+            SyncCurrentPhaseScreen();
+            return;
+        }
+
+        playSfx(_sfx);
+        SyncCurrentPhaseScreen();
     }
 
     internal void OnStartNewRun(CommanderDefId commanderId, BattleModeKind mode, ulong seed, int breachDepth)
@@ -99,12 +109,10 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
     {
         if (_runSession is null)
         {
-            return;
+            throw new InvalidOperationException("Cannot toggle run mode without an active run session.");
         }
 
-        BattleModeKind next = _runSession.GetSnapshot().Settings.Mode == BattleModeKind.TacticalClash
-            ? BattleModeKind.RealtimeBlitz
-            : BattleModeKind.TacticalClash;
+        BattleModeKind next = BattleModeToggle.Next(_runSession.GetSnapshot().Settings.Mode);
         ExecuteRunAction(s => s.SetMode(next), sfx => sfx.PlayUiClick());
     }
 
@@ -177,23 +185,27 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
         _sfx.PlayUiClick();
     }
 
-    internal void HandleArmoryMutation(Func<RunSession, RunOperationResult> operation, bool isEquip)
+    internal void HandleArmoryMutation(Func<RunSession, RunOperationResult> operation, Action<SfxManager> playSfx)
     {
-        if (_runSession is null || !operation(_runSession).Succeeded)
+        if (_runSession is null)
         {
+            throw new InvalidOperationException("Cannot execute an armory mutation without an active run session.");
+        }
+
+        RunOperationResult result = operation(_runSession);
+        if (!result.Succeeded)
+        {
+            GD.PushError($"Armory mutation refused ({result.Error}).");
+            RefreshArmoryViews(_runSession.GetSnapshot());
             return;
         }
 
-        if (isEquip)
-        {
-            _sfx.PlayPromote();
-        }
-        else
-        {
-            _sfx.PlayUiClick();
-        }
+        playSfx(_sfx);
+        RefreshArmoryViews(_runSession.GetSnapshot());
+    }
 
-        RunSnapshot snap = _runSession.GetSnapshot();
+    private void RefreshArmoryViews(RunSnapshot snap)
+    {
         _screens.DeckOverlay.ShowDeck(snap, _catalog, HeroCosmetics);
         if (_screens.ActMap.Visible)
         {
@@ -229,7 +241,7 @@ public sealed partial class GameApp : Control, IGlossaryRequestHandler
             case RunPhase.ActTransition: ShowActTransition(snap, wasAlreadyActTransition); break;
             case RunPhase.Victory:
             case RunPhase.Defeat: ShowRunEnd(snap, _runSession!); break;
-            default: throw new ArgumentOutOfRangeException(nameof(snap.Phase), snap.Phase, "Unsupported run phase.");
+            default: throw new ArgumentOutOfRangeException(nameof(snap), snap.Phase, "Unsupported run phase.");
         }
     }
 

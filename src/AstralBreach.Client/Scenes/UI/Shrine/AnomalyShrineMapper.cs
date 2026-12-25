@@ -1,6 +1,5 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Shrine;
 
@@ -29,12 +28,11 @@ internal static class AnomalyShrineMapper
     public static ShrineChoiceModel Choice(AnomalyChoiceSnapshot choice)
     {
         ArgumentNullException.ThrowIfNull(choice);
-        bool salvageAffordable = choice.Refusal != ShrineChoiceRefusal.InsufficientSalvage;
         return new ShrineChoiceModel(
             choice.Index,
             choice.Definition.Label,
             choice.CanChoose,
             ShrineChoiceText.ButtonFor(choice.Definition, choice.Refusal),
-            ShrineOutcomeTokens.For(choice.Definition, salvageAffordable));
+            ShrineOutcomeTokens.For(choice.Definition, choice.SalvageAffordable));
     }
 }

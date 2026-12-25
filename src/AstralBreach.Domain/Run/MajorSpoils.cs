@@ -23,6 +23,18 @@ public sealed record MajorSpoils(RelicDefId? Relic, bool RelicClaimed, ItemDefId
         : !AllowsClaims(RelicClaimed, itemClaimed: true) ? RunOperationError.MajorSpoilAlreadyChosen
         : RunOperationError.None;
 
+    /// <summary>Whether the battle dropped both a relic and an item.</summary>
+    public bool BothOffered => Relic is not null && Item is not null;
+
+    /// <summary>Whether the relic was forfeited because the one allowed claim went to the item.</summary>
+    public bool IsRelicForfeited => RelicRefusal == RunOperationError.MajorSpoilAlreadyChosen;
+
+    /// <summary>Whether the item was forfeited because the one allowed claim went to the relic.</summary>
+    public bool IsItemForfeited => ItemRefusal == RunOperationError.MajorSpoilAlreadyChosen;
+
+    /// <summary>Whether neither major spoil can be claimed any more, whatever the reason.</summary>
+    public bool IsSettled => RelicRefusal != RunOperationError.None && ItemRefusal != RunOperationError.None;
+
     /// <summary>The relic-or-item rule: both major spoils may be claimed only when <see cref="AllowBoth"/>.</summary>
     private bool AllowsClaims(bool relicClaimed, bool itemClaimed) => AllowBoth || !(relicClaimed && itemClaimed);
 }

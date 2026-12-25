@@ -214,7 +214,8 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
 
     public bool TrySwap(UnitId first, UnitId second)
     {
-        if (!_unitPositions.TryGetValue(first, out HexCoord posA) ||
+        if (first == second ||
+            !_unitPositions.TryGetValue(first, out HexCoord posA) ||
             !_unitPositions.TryGetValue(second, out HexCoord posB))
         {
             return false;
@@ -245,17 +246,16 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         return true;
     }
 
-    public HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null) =>
-        NearestOpenAnchor(origin, UnitFootprint.Single, preferCloserTo);
+    public HexCoord? FindNearestOpenHex(HexCoord origin) =>
+        NearestOpenAnchor(origin, UnitFootprint.Single);
 
     public HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint) =>
-        NearestOpenAnchor(origin, footprint, preferCloserTo: null);
+        NearestOpenAnchor(origin, footprint);
 
-    private HexCoord? NearestOpenAnchor(HexCoord origin, UnitFootprint footprint, HexCoord? preferCloserTo)
+    private HexCoord? NearestOpenAnchor(HexCoord origin, UnitFootprint footprint)
     {
         HexCoord? best = null;
         int bestDist = int.MaxValue;
-        int bestPrefDist = int.MaxValue;
 
         foreach (HexCoord hex in _orderedHexes)
         {
@@ -265,13 +265,10 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
             }
 
             int dist = origin.DistanceTo(hex);
-            int prefDist = preferCloserTo.HasValue ? preferCloserTo.Value.DistanceTo(hex) : 0;
-
-            if (IsBetterAnchor(hex, dist, prefDist, best, bestDist, bestPrefDist))
+            if (IsBetterAnchor(hex, dist, best, bestDist))
             {
                 best = hex;
                 bestDist = dist;
-                bestPrefDist = prefDist;
             }
         }
 
@@ -332,7 +329,7 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
             case PlacementFailure.Occupied:
                 throw new InvalidOperationException($"Footprint {footprint} for unit {unitId.Value} at {anchor} overlaps unit {occupant!.Value.Value} at {hex}.");
             default:
-                throw new ArgumentOutOfRangeException(nameof(footprint), failure, "Unknown placement failure.");
+                throw new InvalidOperationException($"Unknown placement failure: {failure}.");
         }
     }
 
@@ -357,10 +354,9 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         }
     }
 
-    private static bool IsBetterAnchor(HexCoord hex, int dist, int prefDist, HexCoord? best, int bestDist, int bestPrefDist) =>
+    private static bool IsBetterAnchor(HexCoord hex, int dist, HexCoord? best, int bestDist) =>
         dist < bestDist ||
-        (dist == bestDist && prefDist < bestPrefDist) ||
-        (dist == bestDist && prefDist == bestPrefDist && best.HasValue && hex.CompareTo(best.Value) < 0);
+        (dist == bestDist && best.HasValue && hex.CompareTo(best.Value) < 0);
 
     private static KeyNotFoundException MissingUnit(UnitId unitId) =>
         new($"Unit {unitId.Value} is not placed on the battlefield.");

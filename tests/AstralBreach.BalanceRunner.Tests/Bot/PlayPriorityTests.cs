@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
@@ -104,6 +105,17 @@ public sealed class PlayPriorityTests
         Assert.Equal(
             hand.Select(c => c.InstanceId.Value).Order(),
             Priority.Order(Enumerable.Reverse(hand), battle.View()).Select(c => c.InstanceId.Value));
+    }
+
+    [Fact]
+    public void AnUndefinedUnitRarityThrows()
+    {
+        StagedBattle battle = StagedBattle.With("card_bone_drone", "card_aegis_bulwark");
+        CardSnapshot card = battle.InHand("card_bone_drone");
+        CardSnapshot other = battle.InHand("card_aegis_bulwark");
+        CardSnapshot broken = card with { Profile = card.Profile with { Rarity = (CardRarity)99 } };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => Priority.Order([broken, other], battle.View()));
     }
 
     // The hand is offered last card first, so no order comes from the hand's own.

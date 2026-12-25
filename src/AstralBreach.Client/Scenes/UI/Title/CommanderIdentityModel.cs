@@ -11,7 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 /// <param name="Cosmetics">The commander's equipped cosmetics for portrait framing.</param>
 internal sealed record CommanderIdentityModel(
     UnitDefId Unit,
-    string FactionTag,
+    FactionTag FactionTag,
     string Name,
     string Title,
     CommanderCosmeticLook Cosmetics);

@@ -13,7 +13,12 @@ internal sealed class PolarityShiftedEffect : BoardEventEffect<PolarityShiftedEv
     public override void Show(PolarityShiftedEvent ev, EffectBatch batch, ICollection<IBoardCue> cues)
     {
         cues.Add(new PolarityCue(ev.NewPolarity));
-        Color color = ev.NewPolarity == BattlePolarity.Solar ? AstralPalette.SolarAmber : AstralPalette.UmbralViolet;
+        Color color = ev.NewPolarity switch
+        {
+            BattlePolarity.Solar => AstralPalette.SolarAmber,
+            BattlePolarity.Umbral => AstralPalette.UmbralViolet,
+            _ => throw new ArgumentOutOfRangeException(nameof(ev), ev.NewPolarity, "Unsupported battle polarity.")
+        };
         Vector3 boardCenter = new(0.0f, HexTopY + 0.12f, 0.0f);
         cues.Add(new RingCue(boardCenter, color, 0.85f, 3.20f, 0.62f));
         cues.Add(new FlashCue(Above(boardCenter, 1.15f), color, 3.8f, 0.36f));

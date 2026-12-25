@@ -1,5 +1,3 @@
-using AstralBreach.Domain.Content;
-
 namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
@@ -10,12 +8,8 @@ namespace AstralBreach.Application.Snapshots;
 public sealed record EnergyCostSnapshot(int EffectiveCost, bool IsXCost, int XBonus)
 {
     /// <summary>
-    /// Whether this cost is below the Energy <paramref name="card"/> prints, as an upgrade can make it. An X-cost card
-    /// prints no fixed cost, and a card that prints 0 can't go lower.
+    /// Whether this cost is below the Energy the card prints, as an upgrade can make it. An X-cost card prints no
+    /// fixed cost, and a card that prints 0 can't go lower.
     /// </summary>
-    public bool IsBelowPrintedCost(CardDefinition card)
-    {
-        ArgumentNullException.ThrowIfNull(card);
-        return !IsXCost && EffectiveCost < card.Cost.Energy;
-    }
+    public bool IsBelowPrintedCost { get; init; }
 }

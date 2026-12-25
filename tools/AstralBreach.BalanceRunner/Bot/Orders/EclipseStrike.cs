@@ -19,12 +19,12 @@ internal sealed class EclipseStrike : IOrderTactic
     public TargetChoice Choose(OrderPlay play)
     {
         BoardView view = play.View;
-        if (view.Snapshot.Flow.Polarity != BattlePolarity.Solar)
+        return view.Snapshot.Flow.Polarity switch
         {
-            return TargetChoice.At(Weakest(view.NonBannerAllies).Position);
-        }
-
-        return view.Enemies.IsEmpty ? TargetChoice.Skip : TargetChoice.At(Weakest(view.Enemies).Position);
+            BattlePolarity.Solar => view.Enemies.IsEmpty ? TargetChoice.Skip : TargetChoice.At(Weakest(view.Enemies).Position),
+            BattlePolarity.Umbral => TargetChoice.At(Weakest(view.NonBannerAllies).Position),
+            _ => throw new ArgumentOutOfRangeException(nameof(play), view.Snapshot.Flow.Polarity, "Unhandled battle polarity.")
+        };
     }
 
     private static UnitSnapshot Weakest(ImmutableArray<UnitSnapshot> units) =>

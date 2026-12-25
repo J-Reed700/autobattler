@@ -72,7 +72,7 @@ internal static class VitalBars
         {
             Vector2 manaOrigin = origin + new Vector2(0.0f, HpHeight + ManaGap);
             frame.Canvas.DrawRect(new Rect2(manaOrigin, new Vector2(Width, ManaHeight)), BoardPalette.TelemetryTrack);
-            float manaRatio = Mathf.Clamp((float)(unit.Condition.Mana / unit.Stats.MaxMana), 0.0f, 1.0f);
+            float manaRatio = UnitVitals.ManaRatio(unit);
             frame.Canvas.DrawRect(new Rect2(manaOrigin, new Vector2(Width * manaRatio, ManaHeight)), AstralPalette.ManaBlue);
         }
     }
@@ -113,7 +113,12 @@ internal static class VitalBars
         float shieldW = Width * (shield / (float)scaleMax);
         if (hpW > 0.0f)
         {
-            Color hpColor = unit.Faction == Faction.Player ? AstralPalette.HpGreen : AstralPalette.HpRed;
+            Color hpColor = unit.Faction switch
+            {
+                Faction.Player => AstralPalette.HpGreen,
+                Faction.Enemy => AstralPalette.HpRed,
+                _ => throw new ArgumentOutOfRangeException(nameof(unit), unit.Faction, "Unsupported faction.")
+            };
             frame.Canvas.DrawRect(new Rect2(origin, new Vector2(hpW, HpHeight)), hpColor);
         }
 
@@ -143,11 +148,11 @@ internal static class VitalBars
         int scaleMax,
         BossPhaseSnapshot phase)
     {
-        float hpRatio = UnitVitals.HpRatio(unit);
-        foreach (double threshold in phase.Thresholds)
+        for (int i = 0; i < phase.Thresholds.Count; i++)
         {
+            double threshold = phase.Thresholds[i];
             float notchX = origin.X + (Width * ((unit.Stats.MaxHp * (float)threshold) / scaleMax)) - (PhaseNotchWidth * 0.5f);
-            Color notchColor = hpRatio > threshold ? AstralPalette.Gold : BoardPalette.TelemetryPlate;
+            Color notchColor = i >= phase.PhaseNumber - 1 ? AstralPalette.Gold : BoardPalette.TelemetryPlate;
             frame.Canvas.DrawRect(new Rect2(new Vector2(notchX, origin.Y), new Vector2(PhaseNotchWidth, HpHeight)), notchColor);
         }
     }
@@ -165,7 +170,7 @@ internal static class VitalBars
         float pulse = 0.62f + (0.28f * Mathf.Sin(frame.AnimTime * 6.0f));
         var lossRect = new Rect2(origin + new Vector2(fillRight - lossW, 0.0f), new Vector2(lossW, HpHeight));
         Color fill = BoardPalette.IncomingDamageFill;
-        frame.Canvas.DrawRect(lossRect, new Color(fill.R, fill.G, fill.B, pulse));
+        frame.Canvas.DrawRect(lossRect, AstralPalette.WithAlpha(fill, pulse));
         frame.Canvas.DrawRect(new Rect2(lossRect.Position, new Vector2(lossW, IncomingCapHeight)), BoardPalette.IncomingDamageCap);
 
         if (incomingDamage < effective)

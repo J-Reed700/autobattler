@@ -5,7 +5,7 @@ namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
 /// What a card puts into play: the unit it deploys (with that unit's legendary and reforming traits), the
-/// slot its augment fills and the Stars it grants. <see cref="AugmentSlot"/> is null only for a card that carries
+/// slot its augment fills and the Embers it grants. <see cref="AugmentSlot"/> is null only for a card that carries
 /// no augment; every augment fills one.
 /// </summary>
 public sealed record CardPayloadSnapshot(
@@ -13,4 +13,4 @@ public sealed record CardPayloadSnapshot(
     bool IsLegendaryHero,
     bool IsReforming,
     ArmamentSlot? AugmentSlot,
-    int StarsGranted);
+    int EmbersGranted);

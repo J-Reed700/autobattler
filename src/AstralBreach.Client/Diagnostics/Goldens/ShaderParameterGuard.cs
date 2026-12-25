@@ -1,3 +1,4 @@
+using System.Globalization;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens;
@@ -30,9 +31,9 @@ internal sealed class ShaderParameterGuard
     /// <exception cref="InvalidOperationException">The capture changed a shader parameter.</exception>
     public GoldenState Capture()
     {
-        IReadOnlyList<(string Key, Variant.Type Type, string Text)> before = Parameters();
+        List<(string Key, Variant.Type Type, string Text)> before = Parameters();
         GoldenState state = _capture();
-        IReadOnlyList<(string Key, Variant.Type Type, string Text)> after = Parameters();
+        List<(string Key, Variant.Type Type, string Text)> after = Parameters();
         string? changed = before.Count != after.Count
             ? $"count from {before.Count} to {after.Count}"
             : before.Zip(after).Where(p => p.First != p.Second).Select(p => $"{p.First.Key} from {p.First.Type} {p.First.Text} to {p.Second.Type} {p.Second.Text}").FirstOrDefault();
@@ -64,7 +65,7 @@ internal sealed class ShaderParameterGuard
             foreach (string name in UniformsOf(material.Shader))
             {
                 Variant value = material.GetShaderParameter(name);
-                parameters.Add(($"{material.GetInstanceId()}/{name}", value.VariantType, VariantText.Format(value, o => o.GetInstanceId().ToString())));
+                parameters.Add(($"{material.GetInstanceId()}/{name}", value.VariantType, VariantText.Format(value, static o => o.GetInstanceId().ToString(CultureInfo.InvariantCulture))));
             }
         }
 

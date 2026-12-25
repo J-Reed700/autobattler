@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 /// A unit the scenario makes to stand beside the battle's, set apart by what a standee's look reads: its definition
 /// id (whose portrait it shows), its class, faction, traits, hero flag, tier, shield, statuses and most HP.
 /// </summary>
-internal sealed record BoardGalleryUnit(string DefId, UnitClass Class, Faction Faction, IReadOnlyList<UnitTrait>? Traits)
+internal sealed record BoardGalleryUnit(string DefId, UnitClass Class, Faction Faction, IReadOnlyList<UnitTrait> Traits)
 {
     public bool IsHero { get; init; }
 

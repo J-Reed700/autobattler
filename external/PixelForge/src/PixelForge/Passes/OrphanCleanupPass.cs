@@ -1,3 +1,4 @@
+using PixelForge.Imaging;
 using PixelForge.Sdf;
 using PixelForge.Shading;
 
@@ -28,33 +29,19 @@ public static class OrphanCleanupPass
         ToneTexel self = source[x, y];
         return self.Kind switch
         {
-            ToneKind.InnerLine => CleanIsolatedLine(source, x, y, self),
-            ToneKind.Rim => CleanIsolatedRim(source, x, y, self),
+            ToneKind.InnerLine or ToneKind.Rim => CleanIsolatedKind(source, x, y, self),
             ToneKind.Surface => MajoritySurface(source, x, y, self) ?? self,
-            _ => self,
+            ToneKind.Empty or ToneKind.Outline or ToneKind.Glow or ToneKind.Glint => self,
+            _ => throw new ArgumentOutOfRangeException(nameof(source), self.Kind, "Unsupported tone kind."),
         };
     }
 
-    private static ToneTexel CleanIsolatedRim(ToneMap source, int x, int y, ToneTexel self)
+    private static ToneTexel CleanIsolatedKind(ToneMap source, int x, int y, ToneTexel self)
     {
         foreach ((int dx, int dy) in Neighbours.Eight)
         {
             ToneTexel n = source.At(x + dx, y + dy);
-            if (n.Kind == ToneKind.Rim && n.Material == self.Material)
-            {
-                return self;
-            }
-        }
-
-        return BestOrthogonalSurface(source, x, y, self.Material) ?? self;
-    }
-
-    private static ToneTexel CleanIsolatedLine(ToneMap source, int x, int y, ToneTexel self)
-    {
-        foreach ((int dx, int dy) in Neighbours.Eight)
-        {
-            ToneTexel n = source.At(x + dx, y + dy);
-            if (n.Kind == ToneKind.InnerLine && n.Material == self.Material)
+            if (n.Kind == self.Kind && n.Material == self.Material)
             {
                 return self;
             }
@@ -66,8 +53,25 @@ public static class OrphanCleanupPass
     private static ToneTexel? BestOrthogonalSurface(ToneMap source, int x, int y, MaterialSlot material)
     {
         Span<ToneTexel> matching = stackalloc ToneTexel[4];
+        int matchCount = CollectOrthogonalMatches(source, x, y, material, matching, out ToneTexel? anySurface);
+        if (matchCount == 0)
+        {
+            return anySurface;
+        }
+
+        return PickMostFrequentOrMedian(matching[..matchCount]);
+    }
+
+    private static int CollectOrthogonalMatches(
+        ToneMap source,
+        int x,
+        int y,
+        MaterialSlot material,
+        Span<ToneTexel> matching,
+        out ToneTexel? anySurface)
+    {
         int matchCount = 0;
-        ToneTexel? anySurface = null;
+        anySurface = null;
         foreach ((int dx, int dy) in Neighbours.Four)
         {
             ToneTexel candidate = source.At(x + dx, y + dy);
@@ -83,24 +87,16 @@ public static class OrphanCleanupPass
             }
         }
 
-        if (matchCount == 0)
-        {
-            return anySurface;
-        }
+        return matchCount;
+    }
 
+    private static ToneTexel PickMostFrequentOrMedian(ReadOnlySpan<ToneTexel> matching)
+    {
         ToneTexel best = matching[0];
         int bestCount = 0;
-        for (int i = 0; i < matchCount; i++)
+        for (int i = 0; i < matching.Length; i++)
         {
-            int count = 0;
-            for (int j = 0; j < matchCount; j++)
-            {
-                if (matching[j] == matching[i])
-                {
-                    count++;
-                }
-            }
-
+            int count = CountInSpan(matching, matching[i]);
             if (count > bestCount)
             {
                 bestCount = count;
@@ -108,7 +104,21 @@ public static class OrphanCleanupPass
             }
         }
 
-        return bestCount > 1 ? best : MedianByTone(matching[..matchCount]);
+        return bestCount > 1 ? best : MedianByTone(matching);
+    }
+
+    private static int CountInSpan(ReadOnlySpan<ToneTexel> items, ToneTexel target)
+    {
+        int count = 0;
+        for (int i = 0; i < items.Length; i++)
+        {
+            if (items[i] == target)
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     private static ToneTexel? MajoritySurface(ToneMap source, int x, int y, ToneTexel self)
@@ -142,11 +152,32 @@ public static class OrphanCleanupPass
     private static ToneTexel? HighContrastSpeckleReplacement(ToneMap source, int x, int y, ToneTexel self)
     {
         Span<ToneTexel> allOrtho = stackalloc ToneTexel[4];
-        int allOrthoCount = 0;
         Span<ToneTexel> highContrastOrtho = stackalloc ToneTexel[4];
-        int highContrastCount = 0;
-        bool hasLowContrast = false;
+        (int allCount, int highCount, bool hasLowContrast) = ClassifyOrthogonalSurface(source, x, y, self, allOrtho, highContrastOrtho);
+        if (allCount >= 3 && CountMatching(source, x, y, self) == 0)
+        {
+            return MedianByTone(allOrtho[..allCount]);
+        }
 
+        if (hasLowContrast || highCount < 2)
+        {
+            return null;
+        }
+
+        return CountDiagonalMatches(source, x, y, self) <= 1 ? MedianByTone(highContrastOrtho[..highCount]) : null;
+    }
+
+    private static (int AllCount, int HighCount, bool HasLowContrast) ClassifyOrthogonalSurface(
+        ToneMap source,
+        int x,
+        int y,
+        ToneTexel self,
+        Span<ToneTexel> allOrtho,
+        Span<ToneTexel> highContrastOrtho)
+    {
+        int allCount = 0;
+        int highCount = 0;
+        bool hasLowContrast = false;
         foreach ((int dx, int dy) in Neighbours.Four)
         {
             ToneTexel candidate = source.At(x + dx, y + dy);
@@ -155,37 +186,32 @@ public static class OrphanCleanupPass
                 continue;
             }
 
-            allOrtho[allOrthoCount++] = candidate;
+            allOrtho[allCount++] = candidate;
             if (Math.Abs(candidate.Tone - self.Tone) < 2)
             {
                 hasLowContrast = true;
             }
             else
             {
-                highContrastOrtho[highContrastCount++] = candidate;
+                highContrastOrtho[highCount++] = candidate;
             }
         }
 
-        if (allOrthoCount >= 3 && CountMatching(source, x, y, self) == 0)
-        {
-            return MedianByTone(allOrtho[..allOrthoCount]);
-        }
+        return (allCount, highCount, hasLowContrast);
+    }
 
-        if (hasLowContrast || highContrastCount < 2)
-        {
-            return null;
-        }
-
-        int diagSame = 0;
+    private static int CountDiagonalMatches(ToneMap source, int x, int y, ToneTexel self)
+    {
+        int count = 0;
         foreach ((int dx, int dy) in Neighbours.Eight)
         {
             if (dx != 0 && dy != 0 && source.At(x + dx, y + dy) == self)
             {
-                diagSame++;
+                count++;
             }
         }
 
-        return diagSame <= 1 ? MedianByTone(highContrastOrtho[..highContrastCount]) : null;
+        return count;
     }
 
     private static ToneTexel MedianByTone(ReadOnlySpan<ToneTexel> items)

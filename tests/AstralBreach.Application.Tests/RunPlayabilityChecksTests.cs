@@ -17,11 +17,11 @@ public sealed class RunPlayabilityChecksTests
     private const string CommandersSection = "commanders.json: Commanders";
     private const string MissingUnit = "zz_missing_unit";
 
-    private static SyntheticContentCatalog Real() => SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+    private static EditableContentCatalog Real() => EditableContentCatalog.CopyOf(ShippedContent.Catalog);
 
-    private static ContentProblem[] Problems(SyntheticContentCatalog catalog, params ContentProblemKind[] kinds) =>
+    private static ContentProblem[] Problems(EditableContentCatalog catalog, params ContentProblemKind[] kinds) =>
         [.. ContentValidator.CreateDefault()
-            .Validate(new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources()))
+            .Validate(new LoadedContent<EditableContentCatalog>(catalog, [], TestHelpers.RealSources()))
             .Problems.Where(problem => kinds.Contains(problem.Kind))];
 
     [Theory]
@@ -36,7 +36,7 @@ public sealed class RunPlayabilityChecksTests
     [InlineData(5, EncounterTier.Boss)]
     public void AnActWithNoEncounterOfATierIsReportedOnceNamingTheActAndTier(int act, EncounterTier missing)
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         catalog.RetainEncounters(encounter => !(encounter.ActNumber == act && encounter.Tier == missing));
 
         Assert.Equal(
@@ -47,7 +47,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void ActFourWithNoEncountersReportsBothEliteAndBossMissing()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         catalog.RetainEncounters(static encounter => encounter.ActNumber != 4);
 
         Assert.Equal(
@@ -61,7 +61,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void ActFourWithEliteAndBossNeedsNoSkirmish()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         catalog.RetainEncounters(static encounter => !(encounter.ActNumber == 4 && encounter.Tier == EncounterTier.Skirmish));
 
         Assert.Empty(Problems(catalog, ContentProblemKind.ActWithoutTier));
@@ -70,7 +70,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void ABossEncounterThatFieldsNoBossClassUnitIsReportedAtTheEncounter()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         UnitDefId trooper = catalog.Units.Values.First(static unit => unit.Profile.UnitClass != UnitClass.Boss).Id;
         EncounterDefinition boss = catalog.Encounters.Values.First(static encounter => encounter.IsBoss);
         catalog.Put(boss with { Spawns = [new EnemySpawnSpec(trooper, 4, 2, StartingTier: PromotionTiers.Base)] });
@@ -83,7 +83,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void ABossEncounterWhoseOnlyBossArrivesAsAReinforcementIsReportedAtTheEncounter()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         UnitDefId trooper = catalog.Units.Values.First(static unit => unit.Profile.UnitClass != UnitClass.Boss).Id;
         UnitDefId bossUnit = catalog.Units.Values.First(static unit => unit.Profile.UnitClass == UnitClass.Boss).Id;
         EncounterDefinition boss = catalog.Encounters.Values.First(static encounter => encounter.IsBoss);
@@ -97,7 +97,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void ABossEncounterWhoseSpawnIsUnknownRaisesOnlyTheReferenceProblem()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         EncounterDefinition boss = catalog.Encounters.Values.First(static encounter => encounter.IsBoss);
         catalog.Put(boss with { Spawns = [new EnemySpawnSpec(new UnitDefId(MissingUnit), 4, 2, StartingTier: PromotionTiers.Base)] });
 
@@ -111,7 +111,7 @@ public sealed class RunPlayabilityChecksTests
     [InlineData(EncounterTier.Elite)]
     public void ABossClassUnitSpawnedBelowTheBossTierIsReportedAtItsSpawn(EncounterTier tier)
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         UnitDefId bossUnit = catalog.Units.Values.First(static unit => unit.Profile.UnitClass == UnitClass.Boss).Id;
         EncounterDefinition fight = catalog.Encounters.Values.First(encounter => encounter.Tier == tier);
         catalog.Put(fight with { Spawns = [.. fight.Spawns, new EnemySpawnSpec(bossUnit, 5, 2, SpawnPulse: 2, StartingTier: PromotionTiers.Base)] });
@@ -126,43 +126,19 @@ public sealed class RunPlayabilityChecksTests
         Assert.Empty(Problems(Real(), ContentProblemKind.BossOutsideBossFight));
 
     [Fact]
-    public void AnAnomalyWithABlankDescriptionIsReportedAtItsDescription()
-    {
-        SyntheticContentCatalog catalog = Real();
-        AnomalyEventDefinition anomaly = catalog.AnomalyEvents.Values.OrderBy(static e => e.Id.Value, StringComparer.Ordinal).First();
-        catalog.Put(anomaly with { Description = " " });
-
-        Assert.Equal(
-            [new ContentProblem(ContentProblemKind.BlankAnomalyText, $"events.json: AnomalyEvents[{anomaly.Id.Value}].Description", anomaly.Title)],
-            Problems(catalog, ContentProblemKind.BlankAnomalyText));
-    }
-
-    [Fact]
-    public void AChoiceWithABlankResultIsReportedAtItsResult()
-    {
-        SyntheticContentCatalog catalog = Real();
-        AnomalyEventDefinition anomaly = catalog.AnomalyEvents.Values.OrderBy(static e => e.Id.Value, StringComparer.Ordinal).First();
-        catalog.Put(anomaly with { Choices = [anomaly.Choices[0], anomaly.Choices[1] with { ResultText = "" }, .. anomaly.Choices.Skip(2)] });
-
-        Assert.Equal(
-            [new ContentProblem(ContentProblemKind.BlankAnomalyText, $"events.json: AnomalyEvents[{anomaly.Id.Value}].Choices[1].ResultText", anomaly.Choices[1].Label)],
-            Problems(catalog, ContentProblemKind.BlankAnomalyText));
-    }
-
-    [Fact]
     public void ShelvesExactlyAtTheirMinimumForEveryFactionRaiseNoProblem()
     {
         Assert.Empty(Problems(Stocked(Real(), static _ => 2, static _ => 2, static _ => 1), ContentProblemKind.ThinShopShelf));
     }
 
     [Theory]
-    [InlineData("chrono", 1, 2, 1, "chrono FactionUnits")]
-    [InlineData("chrono", 2, 1, 1, "chrono FactionOrders")]
-    [InlineData("ossuary", 2, 2, 0, "ossuary FactionSupport")]
+    [InlineData(FactionTag.Chrono, 1, 2, 1, "Chrono FactionUnits")]
+    [InlineData(FactionTag.Chrono, 2, 1, 1, "Chrono FactionOrders")]
+    [InlineData(FactionTag.Ossuary, 2, 2, 0, "Ossuary FactionSupport")]
     public void AFactionOneCardShortOnAShelfIsReportedForThatFactionAndShelfOnly(
-        string faction, int units, int orders, int support, string reported)
+        FactionTag faction, int units, int orders, int support, string reported)
     {
-        SyntheticContentCatalog catalog = Stocked(
+        EditableContentCatalog catalog = Stocked(
             Real(),
             f => f == faction ? units : 2,
             f => f == faction ? orders : 2,
@@ -176,7 +152,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void ACardPoolOfOneFactionLeavesTheExoticShelfEmptyAndIsReported()
     {
-        SyntheticContentCatalog catalog = Stocked(Real(), static _ => 2, static _ => 2, static _ => 1);
+        EditableContentCatalog catalog = Stocked(Real(), static _ => 2, static _ => 2, static _ => 1);
         CommanderDefinition only = catalog.Commanders.Values.OrderBy(static c => c.Id.Value, StringComparer.Ordinal).First();
         catalog.RetainCommanders(commander => commander.Id == only.Id);
         catalog.RetainCards(card => card.IsStarter || card.FactionTag == only.FactionTag);
@@ -189,7 +165,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void AStarterDeckCardOfAnotherFactionIsReportedAtItsSlot()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         CommanderDefinition commander = catalog.Commanders.Values.First();
         CardDefinition foreign = catalog.Cards.Values.First(c => !FactionTags.FitsCommander(c.FactionTag, commander.FactionTag));
         int slot = commander.StartingKit.DeckCardIds.Count;
@@ -209,15 +185,15 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void ShippedStarterDecksMatchTheirCommandersFactionOrNeutralAndCarryStarterChassis()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         CommanderDefinition commander = catalog.Commanders.Values.First();
         CardDefinition neutralOrder = catalog.Cards.Values.First(c => FactionTags.IsNeutral(c.FactionTag) && c.Play.CardType == CardType.Order && !c.IsStarter);
-        CardDefinition upper = catalog.Cards.Values.First(c => c.IsStarter && string.Equals(c.FactionTag, commander.FactionTag, StringComparison.OrdinalIgnoreCase))
-            with { Id = new CardDefId("zz_upper_faction_starter"), FactionTag = commander.FactionTag.ToUpperInvariant() };
-        catalog.Put(upper);
+        CardDefinition factionStarter = catalog.Cards.Values.First(c => c.IsStarter && c.FactionTag == commander.FactionTag)
+            with { Id = new CardDefId("zz_faction_starter") };
+        catalog.Put(factionStarter);
         catalog.Put(commander with
         {
-            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds, neutralOrder.Id, upper.Id] }
+            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds, neutralOrder.Id, factionStarter.Id] }
         });
 
         Assert.Empty(Problems(catalog, ContentProblemKind.StarterDeckFactionMismatch, ContentProblemKind.StarterDeckCardNotStarter));
@@ -229,7 +205,7 @@ public sealed class RunPlayabilityChecksTests
     [InlineData(CardType.Augment)]
     public void ANonStarterUnitBannerOrAugmentInAStarterDeckIsReportedAtItsSlot(CardType cardType)
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         CommanderDefinition commander = catalog.Commanders.Values.First();
         CardDefinition nonStarter = catalog.Cards.Values.First(c =>
             c.Play.CardType == cardType
@@ -252,7 +228,7 @@ public sealed class RunPlayabilityChecksTests
     [Fact]
     public void AMissingStarterDeckCardIsNotAlsoReportedAsAFactionOrRarityProblem()
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         CommanderDefinition commander = catalog.Commanders.Values.First();
         var missing = new CardDefId("zz_missing_starter_card");
         int slot = commander.StartingKit.DeckCardIds.Count;
@@ -278,7 +254,7 @@ public sealed class RunPlayabilityChecksTests
     [InlineData("CardType")]
     public void AStarterCardWithALoaderRejectedRarityOrCardTypeIsNotDoubleReported(string rejectedField)
     {
-        SyntheticContentCatalog catalog = Real();
+        EditableContentCatalog catalog = Real();
         CommanderDefinition commander = catalog.Commanders.Values.First();
         CardDefinition nonStarterUnit = catalog.Cards.Values.First(c =>
             c.Play.CardType == CardType.Unit
@@ -296,7 +272,7 @@ public sealed class RunPlayabilityChecksTests
         ContentProblem[] problems =
         [
             .. ContentValidator.CreateDefault()
-                .Validate(new LoadedContent<SyntheticContentCatalog>(catalog, [loaderProblem], TestHelpers.RealSources()))
+                .Validate(new LoadedContent<EditableContentCatalog>(catalog, [loaderProblem], TestHelpers.RealSources()))
                 .Problems.Where(static problem => problem.Kind == ContentProblemKind.StarterDeckCardNotStarter)
         ];
 
@@ -305,15 +281,15 @@ public sealed class RunPlayabilityChecksTests
 
     // The real catalog with its non-starter cards replaced by the given number of units, orders and banners of each
     // faction a commander is of, so every shelf's count is the test's to set.
-    private static SyntheticContentCatalog Stocked(
-        SyntheticContentCatalog catalog, Func<string, int> units, Func<string, int> orders, Func<string, int> support)
+    private static EditableContentCatalog Stocked(
+        EditableContentCatalog catalog, Func<FactionTag, int> units, Func<FactionTag, int> orders, Func<FactionTag, int> support)
     {
         CardDefinition unit = catalog.Cards.Values.First(static card => !card.IsStarter && card.Play.CardType == CardType.Unit);
         CardDefinition order = catalog.Cards.Values.First(static card => !card.IsStarter && card.Play.CardType == CardType.Order);
         CardDefinition banner = catalog.Cards.Values.First(static card => !card.IsStarter && card.Play.CardType == CardType.Banner);
-        string[] factions = [.. catalog.Commanders.Values.Select(static c => c.FactionTag).Distinct(StringComparer.OrdinalIgnoreCase)];
+        FactionTag[] factions = [.. catalog.Commanders.Values.Select(static c => c.FactionTag).Distinct()];
         catalog.RetainCards(static card => card.IsStarter);
-        foreach (string faction in factions)
+        foreach (FactionTag faction in factions)
         {
             Add(catalog, unit, faction, "unit", units(faction));
             Add(catalog, order, faction, "order", orders(faction));
@@ -323,7 +299,7 @@ public sealed class RunPlayabilityChecksTests
         return catalog;
     }
 
-    private static void Add(SyntheticContentCatalog catalog, CardDefinition template, string faction, string kind, int count)
+    private static void Add(EditableContentCatalog catalog, CardDefinition template, FactionTag faction, string kind, int count)
     {
         for (int i = 0; i < count; i++)
         {

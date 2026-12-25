@@ -5,7 +5,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Combat.Statuses;
 
 /// <summary>
-/// Overload: next ability hit consumes Overload stacks to arc Flux damage to up to 2 adjacent enemies.
+/// Overload: next ability hit consumes Overload stacks to arc Flux damage to adjacent allies of the target,
+/// up to <see cref="MaxArcTargets"/>.
 /// </summary>
 public sealed class OverloadHandler : IStatusEffectHandler
 {
@@ -14,9 +15,9 @@ public sealed class OverloadHandler : IStatusEffectHandler
 
     public StatusType Status => StatusType.Overload;
 
-    public void OnTick(IBattleCombatContext context, Unit unit, int tick) { }
+    public void OnTick(IStatusCombatContext context, Unit unit, int tick) { }
 
-    public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent)
+    public void OnDomainEvent(IStatusCombatContext context, IDomainEvent domainEvent)
     {
         if (domainEvent is not DamageDealtEvent dmg || !dmg.Damage.IsAbilityDamage)
         {
@@ -36,10 +37,12 @@ public sealed class OverloadHandler : IStatusEffectHandler
         HexCoord targetPos = dmg.TargetPosition;
 
         int arcDamage = stacks * ArcDamagePerStack;
-        foreach (Unit arcTarget in context.LivingNeighbours(targetPos, target.Faction).Take(MaxArcTargets))
+        IReadOnlyList<Unit> neighbours = context.LivingNeighbours(targetPos, target.Faction);
+        int count = Math.Min(MaxArcTargets, neighbours.Count);
+        for (int i = 0; i < count; i++)
         {
             // An arc is not ability damage, so it cannot set Overload arcing again.
-            context.DealDamage(dmg.SourceId, arcTarget.Id, arcDamage, DamageType.Flux, DamageOrigin.OverloadArc);
+            context.DealDamage(dmg.SourceId, neighbours[i].Id, arcDamage, DamageType.Flux, DamageOrigin.OverloadArc);
         }
     }
 }

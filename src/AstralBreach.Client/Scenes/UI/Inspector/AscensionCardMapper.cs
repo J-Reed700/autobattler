@@ -1,80 +1,60 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Inspector;
 
 /// <summary>
-/// Turns a unit's tier and promotion path into its ascension card: from tier 2, what its promotions unlocked (and, for a
-/// Veteran, what Apex adds next); below it, a preview of both tiers.
+/// Turns a unit's tier, class and archetype into its ascension card, deriving Veteran and Apex text directly from
+/// Domain promotion rules: unpromotable Commanders show no card.
 /// </summary>
 internal static class AscensionCardMapper
 {
     /// <summary>
-    /// The ascension card of a unit with <paramref name="loadout"/>; null when a tier 1 unit's path says nothing to
-    /// preview.
+    /// The ascension card of a unit with <paramref name="loadout"/>; null for unpromotable Commanders at base tier.
     /// </summary>
     /// <exception cref="InvalidOperationException">A promoted unit has no tier bonus unlocked.</exception>
-    public static DossierSubCardModel? Map(UnitLoadoutSnapshot loadout, UnitPromotionPath promotion) =>
+    public static DossierSubCardModel? Map(UnitLoadoutSnapshot loadout, UnitClass unitClass, MovementArchetype archetype) =>
         loadout.Stage switch
         {
-            PromotionStage.Base => Preview(promotion),
-            PromotionStage.Veteran or PromotionStage.Apex or PromotionStage.PastApex => Ascended(loadout, promotion),
+            PromotionStage.Base => unitClass == UnitClass.Commander ? null : Preview(archetype),
+            PromotionStage.Veteran or PromotionStage.Apex or PromotionStage.PastApex => Ascended(loadout),
             _ => throw new ArgumentOutOfRangeException(nameof(loadout), loadout.Stage, "Undefined promotion stage.")
         };
 
-    private static DossierSubCardModel Ascended(UnitLoadoutSnapshot loadout, UnitPromotionPath promotion)
+    private static DossierSubCardModel Ascended(UnitLoadoutSnapshot loadout)
     {
-        string unlocked = UnlockedText(loadout.UnlockedTierBonuses, promotion)
+        string unlocked = UnlockedText(loadout.UnlockedTierBonuses)
             ?? throw new InvalidOperationException($"The tier {loadout.Tier} unit has no tier bonus unlocked, though every promotion unlocks one.");
         return loadout.Stage switch
         {
             PromotionStage.Veteran => DossierSubCardModel.Titled(
-                UnitDossierText.VeteranAscension, WithApexNext(unlocked, promotion), AstralPalette.ForgeMoltenGold),
+                UnitDossierText.VeteranAscension,
+                UnitDossierText.UnlockedAndNext(unlocked, TierBonusText.ApexBody(ApexBonus.Standard)),
+                AstralPalette.ForgeMoltenGold),
             PromotionStage.Apex or PromotionStage.PastApex => DossierSubCardModel.Titled(
                 UnitDossierText.ApexAscension, unlocked, AstralPalette.TierApexGold),
             _ => throw new ArgumentOutOfRangeException(nameof(loadout), loadout.Stage, "Only a promoted unit has an ascension to show.")
         };
     }
 
-    // A Veteran's card also names what Apex adds, when its data says.
-    private static string WithApexNext(string unlocked, UnitPromotionPath promotion) =>
-        Stated(promotion.Tier3BonusSummary) is string apexNext ? UnitDossierText.UnlockedAndNext(unlocked, apexNext) : unlocked;
-
-    // What the promotions unlocked, in the unit's own words where its data gives them and the standard words where it doesn't.
-    private static string? UnlockedText(UnlockedTierBonuses unlocked, UnitPromotionPath promotion)
+    private static string? UnlockedText(UnlockedTierBonuses unlocked)
     {
         if (unlocked.Veteran is not VeteranBonus veteran)
         {
             return null;
         }
 
-        string veteranText = Stated(promotion.Tier2BonusSummary) ?? TierBonusText.Veteran(veteran);
+        string veteranText = TierBonusText.Veteran(veteran);
         return unlocked.Apex is ApexBonus apex
-            ? $"{veteranText} | {Stated(promotion.Tier3BonusSummary) ?? TierBonusText.Apex(apex)}"
+            ? $"{veteranText} | {TierBonusText.Apex(apex)}"
             : veteranText;
     }
 
-    // Tier 1 unit: show next Tier Ascension preview if defined on the unit
-    private static DossierSubCardModel? Preview(UnitPromotionPath promotion)
+    private static DossierSubCardModel Preview(MovementArchetype archetype)
     {
-        List<string> previewLines = [];
-        if (Stated(promotion.Tier2BonusSummary) is string veteran)
-        {
-            previewLines.Add(UnitDossierText.VeteranPreview(veteran));
-        }
-
-        if (Stated(promotion.Tier3BonusSummary) is string apex)
-        {
-            previewLines.Add(UnitDossierText.ApexPreview(apex));
-        }
-
-        return previewLines.Count > 0
-            ? DossierSubCardModel.Titled(UnitDossierText.AscensionPreview, string.Join("\n", previewLines), AstralPalette.TextSecondary)
-            : null;
+        string body = $"{TierBonusText.Veteran(VeteranBonus.For(archetype))}\n{TierBonusText.Apex(ApexBonus.Standard)}";
+        return DossierSubCardModel.Titled(UnitDossierText.AscensionPreview, body, AstralPalette.TextSecondary);
     }
-
-    private static string? Stated(string? summary) => string.IsNullOrWhiteSpace(summary) ? null : summary;
 }

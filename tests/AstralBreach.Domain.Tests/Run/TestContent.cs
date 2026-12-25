@@ -56,7 +56,7 @@ internal sealed record TestContent : IContentDefinitions
     /// This content with the cards that stock every shelf of <paramref name="faction"/>'s shop added (see
     /// <see cref="ShelfFillers"/>), for a test that opens a shop the pool it chose is too thin to fill.
     /// </summary>
-    public TestContent WithStockedShelves(string faction) =>
+    public TestContent WithStockedShelves(FactionTag faction) =>
         this with { Cards = ShelfFillers.With(Cards.Values, faction).ToDictionary(static card => card.Id) };
 
     /// <summary>This content defining <paramref name="unit"/> too, as a run's commander needs its unit to start.</summary>

@@ -12,13 +12,20 @@ namespace AstralBreach.Domain.Battle.Units;
 /// they stand on. A unit keeps its id and its place in the roster after it dies; it leaves the board when its death
 /// is handled.
 /// </summary>
-internal sealed class BattleRoster(BattlefieldGrid grid)
+internal sealed class BattleRoster
 {
     private readonly Dictionary<UnitId, Unit> _units = [];
     private readonly List<Unit> _roster = [];
+    private readonly Func<UnitId, Unit> _getUnit;
     private int _nextUnitIdValue = 1;
 
-    public BattlefieldGrid Grid { get; } = grid;
+    public BattleRoster(BattlefieldGrid grid)
+    {
+        Grid = grid;
+        _getUnit = Get;
+    }
+
+    public BattlefieldGrid Grid { get; }
 
     /// <summary>The unit with <paramref name="id"/>, alive or dead.</summary>
     /// <exception cref="KeyNotFoundException">The battle never gave out <paramref name="id"/>.</exception>
@@ -36,7 +43,7 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
     /// <summary>
     /// The living units of <paramref name="faction"/> on the six hexes around <paramref name="hex"/>, in id order.
     /// </summary>
-    public IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction) => FactionNeighbours.Living(Grid, Get, hex, faction);
+    public IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction) => FactionNeighbours.Living(Grid, _getUnit, hex, faction);
 
     /// <summary>
     /// Every unit the battle has placed so far, alive or dead, in id (arrival) order: a copy, so a unit placed later is
@@ -61,39 +68,18 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
     }
 
     /// <summary>
-    /// The living units of <paramref name="faction"/> standing on the board, optionally excluding one unit, in id order.
-    /// A living unit off the board is left out; <see cref="GetPlacedAlive"/> is for callers to whom that is a fault.
-    /// </summary>
-    public List<PositionedUnit> GetPositionedAlive(Faction faction, UnitId? excluding = null)
-    {
-        var list = new List<PositionedUnit>(_roster.Count);
-        for (int i = 0; i < _roster.Count; i++)
-        {
-            Unit unit = _roster[i];
-            if (unit.IsAlive &&
-                unit.Faction == faction &&
-                unit.Id != excluding &&
-                Grid.GetUnitPosition(unit.Id) is { } pos)
-            {
-                list.Add(new PositionedUnit(unit, pos));
-            }
-        }
-
-        return list;
-    }
-
-    /// <summary>
-    /// The living units of <paramref name="faction"/> with the hexes they stand on, in id order. Every living unit
-    /// stands on the board (see <see cref="PositionOfPlaced"/>), so one that does not is a fault, not left out.
+    /// The living units of <paramref name="faction"/> with the hexes they stand on, optionally excluding one unit, in id
+    /// order. Every living unit stands on the board (see <see cref="PositionOfPlaced"/>), so one that does not is a
+    /// fault, not left out.
     /// </summary>
     /// <exception cref="InvalidOperationException">A living unit of <paramref name="faction"/> is not on the board.</exception>
-    public List<PositionedUnit> GetPlacedAlive(Faction faction)
+    public List<PositionedUnit> GetPlacedAlive(Faction faction, UnitId? excluding = null)
     {
         var list = new List<PositionedUnit>(_roster.Count);
         for (int i = 0; i < _roster.Count; i++)
         {
             Unit unit = _roster[i];
-            if (unit.IsAlive && unit.Faction == faction)
+            if (unit.IsAlive && unit.Faction == faction && unit.Id != excluding)
             {
                 list.Add(new PositionedUnit(unit, PositionOfPlaced(unit)));
             }

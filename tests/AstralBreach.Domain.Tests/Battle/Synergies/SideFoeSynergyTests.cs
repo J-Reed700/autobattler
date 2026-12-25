@@ -148,6 +148,6 @@ public sealed class SideFoeSynergyTests
         (int col, int row) = at.ToOffset();
         HexCoord inside = HexCoord.FromOffset(col == 0 ? 1 : col - 1, row);
 
-        battle.KnockbackUnit(sourceId, knocked.Id, inside, distance: 1, CollisionDamage);
+        battle.KnockbackUnit(sourceId, knocked.Id, inside, distance: 1, CollisionDamage, collisionStatus: null);
     }
 }

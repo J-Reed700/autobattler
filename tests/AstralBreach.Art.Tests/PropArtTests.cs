@@ -44,10 +44,14 @@ public sealed class PropArtTests
     }
 
     [Fact]
-    public void UnknownKeysFallBackInsteadOfThrowing()
+    public void UnknownKeysThrowKeyNotFoundException()
     {
-        Assert.Equal(MapEmblemRenderer.Render("map_icon_elite").ToRgbaBytes(), MapEmblemRenderer.Render("map_icon_unknown").ToRgbaBytes());
-        Assert.Equal(CardArtRenderer.Render("card_art_relic_cache").ToRgbaBytes(), CardArtRenderer.Render("card_art_unknown").ToRgbaBytes());
+        Assert.False(MapEmblemRenderer.IsKnown("map_icon_unknown"));
+        Assert.False(CardArtRenderer.IsKnown("card_art_unknown"));
+        Assert.True(MapEmblemRenderer.IsKnown("map_icon_elite"));
+        Assert.True(CardArtRenderer.IsKnown("card_art_relic_cache"));
+        Assert.Throws<KeyNotFoundException>(() => MapEmblemRenderer.Render("map_icon_unknown"));
+        Assert.Throws<KeyNotFoundException>(() => CardArtRenderer.Render("card_art_unknown"));
     }
 
     [Fact]

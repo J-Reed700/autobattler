@@ -31,7 +31,7 @@ public sealed class MarketOfferMapperTests
         Assert.Equal(new MarketCardBadgesModel(new EnergyCostSnapshot(3, false, 0), false, null, null, "UNIT"), offer.Badges);
         Assert.Equal(
             new MarketCardFaceModel(
-                new CardArtSubject(CardType.Unit, _samples.Unit.Play.DeployUnitDefId, "Astral Railgunner", _samples.Unit.Description, PromotionStage.Base),
+                new CardArtSubject(CardType.Unit, _samples.Unit.Play.DeployUnitDefId, null, PromotionStage.Base),
                 "Astral Railgunner",
                 false,
                 _samples.Unit.Description),
@@ -54,12 +54,12 @@ public sealed class MarketOfferMapperTests
         ShopCardOfferSnapshot baseOffer = CardOffer(0, _samples.Banner, InReach(60));
         ShopCardOfferSnapshot upgraded = baseOffer with
         {
-            Card = baseOffer.Card with { UpgradeLevel = 1, Cost = new EnergyCostSnapshot(0, false, 0) }
+            Card = baseOffer.Card with { UpgradeLevel = 1, Cost = new EnergyCostSnapshot(0, false, 0) { IsBelowPrintedCost = true } }
         };
 
         MarketCardOfferModel offer = Offers().Card(upgraded);
 
-        Assert.Equal((new EnergyCostSnapshot(0, false, 0), true), (offer.Badges.Cost, offer.Badges.CostBelowPrinted));
+        Assert.Equal((new EnergyCostSnapshot(0, false, 0) { IsBelowPrintedCost = true }, true), (offer.Badges.Cost, offer.Badges.CostBelowPrinted));
         Assert.Equal(("Mana Relay +1", true), (offer.Face.Name, offer.Face.Upgraded));
     }
 
@@ -69,7 +69,7 @@ public sealed class MarketOfferMapperTests
         ShopCardOfferSnapshot offer = CardOffer(0, _samples.Banner, InReach(60));
 
         Assert.Null(Offers().Card(offer).Badges.Faction);
-        Assert.Equal(new MarketFactionBadgeModel("AEGIS DIRECTORATE", "aegis"), Offers().Card(offer with { IsExotic = true }).Badges.Faction);
+        Assert.Equal(new MarketFactionBadgeModel("AEGIS DIRECTORATE", FactionTag.Aegis), Offers().Card(offer with { IsExotic = true }).Badges.Faction);
     }
 
     [Fact]
@@ -91,8 +91,8 @@ public sealed class MarketOfferMapperTests
         MarketGearOfferModel gear = Offers().Gear(new(3, _samples.Fang.Id, InReach(50), false));
         MarketRelicOfferModel relic = Offers().Relic(new(4, _samples.Reaper.Id, InReach(90), false));
 
-        Assert.Equal((3, ItemRarity.Common, new MarketEmblemFaceModel("Vampiric Fang", _samples.Fang.Description, "COMMON")), (gear.OfferIndex, gear.Rarity, gear.Face));
-        Assert.Equal((4, RelicRarity.Rare, new MarketEmblemFaceModel("Void Reaper", _samples.Reaper.Description, "RARE")), (relic.OfferIndex, relic.Rarity, relic.Face));
+        Assert.Equal((3, ItemRarity.Common, new MarketEmblemFaceModel("Vampiric Fang", _samples.Fang.Description, "COMMON", _samples.Fang.ArtKind!.Value)), (gear.OfferIndex, gear.Rarity, gear.Face));
+        Assert.Equal((4, RelicRarity.Rare, new MarketEmblemFaceModel("Void Reaper", _samples.Reaper.Description, "RARE", _samples.Reaper.ArtKind!.Value)), (relic.OfferIndex, relic.Rarity, relic.Face));
     }
 
     [Fact]

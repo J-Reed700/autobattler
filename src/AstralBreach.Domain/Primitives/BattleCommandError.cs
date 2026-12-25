@@ -15,7 +15,7 @@ public enum BattleCommandError
     CardNotInHand,
     XCostNeedsEnergy,
     NotEnoughEnergy,
-    NotEnoughStars,
+    NotEnoughEmber,
     CommanderHpTooLow,
 
     // Where a unit, banner or augment can go.

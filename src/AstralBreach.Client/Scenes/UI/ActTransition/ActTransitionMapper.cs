@@ -91,7 +91,7 @@ internal static class ActTransitionMapper
             RelicText.RarityLine(relic.Rarity),
             relic.Name,
             relic.Description,
-            CardArtResolver.ResolveRelicKey(relic.Name, relic.Description),
+            relic.ArtKind ?? throw new InvalidOperationException($"Relic '{relic.Id.Value}' has no art kind."),
             state);
     }
 

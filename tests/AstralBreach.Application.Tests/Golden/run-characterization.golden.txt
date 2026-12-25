@@ -1964,7 +1964,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,22,25,28,32,35,39,43]
       ~battle=active
-0087 battle Victory tick=426 pulses=5 cmdHp=80 alive=P4/E0 hash=AC971C3A640D228A pulseHashes=798ABCDE026CF666 -> None
+0087 battle Victory tick=426 pulses=5 cmdHp=80 alive=P4/E0 hash=AC971C3A640D228A pulseHashes=8245F0B85F5D1E57 -> None
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90

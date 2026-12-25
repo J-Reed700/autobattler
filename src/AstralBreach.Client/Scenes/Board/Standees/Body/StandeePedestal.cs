@@ -83,7 +83,7 @@ internal sealed class StandeePedestal
             Mesh = new CylinderMesh { TopRadius = 0.56f, BottomRadius = 0.60f, Height = 0.08f, RadialSegments = 6, Rings = 1 },
             MaterialOverride = new StandardMaterial3D
             {
-                AlbedoColor = new Color(0.055f, 0.065f, 0.105f, 1.0f),
+                AlbedoColor = BoardPalette.PedestalObsidian,
                 Metallic = 0.78f,
                 Roughness = 0.28f
             },

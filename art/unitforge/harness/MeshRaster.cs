@@ -146,7 +146,8 @@ public static class MeshRaster
         Vector3 n = (t.NA * b.X) + (t.NB * b.Y) + (t.NC * b.Z);
         n = n.LengthSquared() < 1e-12f ? Vector3.Normalize(Vector3.Cross(t.B - t.A, t.C - t.A)) : Vector3.Normalize(n);
         if (Vector3.Dot(n, cam.Forward) > 0f) n = -n;
-        return new GBufferTexel(true, depth, pos, n, map[t.Swatch], 1f, shadow.Lit(pos, n), t.GroupId);
+        var surface = new SurfaceSample(pos, n, map[t.Swatch], t.GroupId);
+        return new GBufferTexel(true, depth, surface, new TexelLighting(1f, shadow.Lit(pos, n)));
     }
 
     /// <summary>Darkens texels with nearer geometry close around them on screen using normal-aware multi-radius cavity SSAO.</summary>
@@ -189,7 +190,7 @@ public static class MeshRaster
                 }
                 float rawOcc = samples == 0 ? 1f : Math.Clamp(1f - (occSum / samples), 0.34f, 1f);
                 float occ = t.Material == MaterialSlot.Skin ? float.Lerp(1f, rawOcc, 0.35f) : rawOcc;
-                buffer[x, y] = t with { Occlusion = occ };
+                buffer[x, y] = t with { Lighting = t.Lighting with { Occlusion = occ } };
             }
         }
     }

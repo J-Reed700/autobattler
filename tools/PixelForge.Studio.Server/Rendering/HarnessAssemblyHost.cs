@@ -176,7 +176,13 @@ public sealed class HarnessAssemblyHost : IDisposable
 
     private async Task<(int ExitCode, List<string> Lines)> RunDotnetBuildAsync(CancellationToken cancellationToken)
     {
-        string dotnetExe = File.Exists(SdkDotnetPath) ? SdkDotnetPath : "dotnet";
+        string? configured = Environment.GetEnvironmentVariable("DOTNET");
+        string dotnetExe = string.IsNullOrWhiteSpace(configured) ? SdkDotnetPath : configured;
+        if (!File.Exists(dotnetExe))
+        {
+            throw new FileNotFoundException($"dotnet SDK executable not found at '{dotnetExe}' (set DOTNET to SDK 11).", dotnetExe);
+        }
+
         ProcessStartInfo psi = new(dotnetExe)
         {
             WorkingDirectory = _paths.HarnessDir,
@@ -184,6 +190,7 @@ public sealed class HarnessAssemblyHost : IDisposable
             RedirectStandardError = true,
             UseShellExecute = false,
         };
+        psi.Environment["DOTNET_CLI_USE_MSBUILD_SERVER"] = "0";
         AddBuildArguments(psi.ArgumentList);
 
         using Process proc = Process.Start(psi)

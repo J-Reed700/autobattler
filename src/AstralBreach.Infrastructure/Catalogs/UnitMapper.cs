@@ -19,15 +19,18 @@ internal static class UnitMapper
     private static UnitDefinition ToDefinition(UnitDto unit, EntryFields fields, EffectJsonReader effects, IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments) =>
         new(
             Id: new UnitDefId(unit.Id),
-            Name: fields.StatedText(nameof(unit.Name), unit.Name),
+            Name: fields.NonBlankText(nameof(unit.Name), unit.Name),
             Profile: new UnitProfile(
                 UnitClass: fields.Stated(nameof(unit.UnitClass), unit.UnitClass),
                 MovementArchetype: fields.Stated(nameof(unit.MovementArchetype), unit.MovementArchetype),
                 TargetingPriority: fields.Stated(nameof(unit.TargetingPriority), unit.TargetingPriority),
-                Traits: [.. unit.Traits ?? []],
+                Traits: [.. unit.Traits],
                 IsLegendaryHero: unit.IsLegendaryHero,
-                SwarmSummonFor: unit.SwarmSummonFor,
-                Footprint: unit.Footprint ?? UnitFootprint.Single),
+                SwarmSummonFor: unit.SwarmSummonForStated ? unit.SwarmSummonFor : null,
+                Footprint: unit.Footprint)
+            {
+                WeaponVfx = fields.Stated(nameof(unit.WeaponVfx), unit.WeaponVfx)
+            },
             // A unit whose stats are missing loads with none; the problem holds it back.
             BaseStats: fields.StatedObject(nameof(unit.BaseStats), unit.BaseStats, Stats, unloaded: default),
             Reforming: fields.Stated(nameof(unit.Reforming), unit.Reforming),
@@ -37,9 +40,7 @@ internal static class UnitMapper
                 CommandPhaseEnergyBonus: unit.CommandPhaseEnergyBonus,
                 BossPhases: BossPhases(unit, fields, effects)),
             Promotion: new UnitPromotionPath(
-                Tier2UnlockTriggerId: fields.OptionalId(nameof(unit.Tier2UnlockTriggerId), unit.Tier2UnlockTriggerId, id => new AugmentDefId(id)),
-                Tier2BonusSummary: fields.OptionalText(nameof(unit.Tier2BonusSummary), unit.Tier2BonusSummary),
-                Tier3BonusSummary: fields.OptionalText(nameof(unit.Tier3BonusSummary), unit.Tier3BonusSummary)));
+                Tier2UnlockTriggerId: fields.OptionalId(nameof(unit.Tier2UnlockTriggerId), unit.Tier2UnlockTriggerId, id => new AugmentDefId(id))));
 
     private static UnitStats Stats(UnitStatsDto stats, EntryFields fields) => new(
         MaxHp: fields.Stated(nameof(stats.MaxHp), stats.MaxHp),
@@ -64,12 +65,12 @@ internal static class UnitMapper
 
     private static AbilityDefinition ReadAbility(AbilityDto ability, EntryFields fields, EffectJsonReader effects) => new(
         new AbilityDefId(fields.NonBlankText(nameof(ability.Id), ability.Id)),
-        fields.StatedText(nameof(ability.Name), ability.Name),
-        fields.StatedText(nameof(ability.Description), ability.Description),
+        fields.NonBlankText(nameof(ability.Name), ability.Name),
+        fields.NonBlankText(nameof(ability.Description), ability.Description),
         effects.ReadSteps(ability.Effects, fields.At(nameof(ability.Effects)), minCount: 1));
 
     private static IReadOnlyList<BossPhaseDefinition> BossPhases(UnitDto unit, EntryFields unitFields, EffectJsonReader effects) =>
-        unit.BossPhases is null
+        unit.BossPhases.Count == 0
             ? []
             : unitFields.StatedObjects(
                 nameof(unit.BossPhases),
@@ -121,15 +122,29 @@ internal static class UnitMapper
         public bool ActiveAbilityStated { get; private init; }
 
         public List<string>? InnateTriggerIds { get; init; }
-        public List<UnitTrait>? Traits { get; init; }
+        public List<UnitTrait> Traits { get; init; } = [];
         public bool IsLegendaryHero { get; init; }
-        public Faction? SwarmSummonFor { get; init; }
-        public UnitFootprint? Footprint { get; init; }
+
+        // units.json spells swarmSummonFor in camelCase ("player" / "enemy"), unlike other content enums.
+        [JsonConverter(typeof(StrictCamelCaseEnumConverterFactory))]
+        public Faction SwarmSummonFor
+        {
+            get;
+            init
+            {
+                field = value;
+                SwarmSummonForStated = true;
+            }
+        }
+
+        [JsonIgnore]
+        public bool SwarmSummonForStated { get; private init; }
+
+        public UnitFootprint Footprint { get; init; } = UnitFootprint.Single;
+        public WeaponVfxKind? WeaponVfx { get; init; }
         public int CommandPhaseEnergyBonus { get; init; }
         public string? Tier2UnlockTriggerId { get; init; }
-        public string? Tier2BonusSummary { get; init; }
-        public string? Tier3BonusSummary { get; init; }
-        public List<BossPhaseDto?>? BossPhases { get; init; }
+        public List<BossPhaseDto?> BossPhases { get; init; } = [];
     }
 
     private sealed class BossPhaseDto : KeyCheckedObject

@@ -59,11 +59,6 @@ if [[ "$build" -eq 1 ]]; then
   "$DOTNET" build "$CLIENT_DIR/AstralBreach.Client.csproj" -nologo -v q
 fi
 
-if [[ ! -d "$CLIENT_DIR/.godot" ]]; then
-  echo "== import Godot project (no .godot/ yet)"
-  "$GODOT" --headless --path "$CLIENT_DIR" --import
-fi
-
 # Must live under the same temp root .NET reports (TMPDIR, else /tmp): the driver's UserDataGuard refuses to
 # run unless user:// is inside it.
 tmp_root="${TMPDIR:-/tmp}"
@@ -76,6 +71,53 @@ cleanup() {
   fi
 }
 trap cleanup EXIT
+
+# The smoke run creates, saves and ends runs. Godot keeps user:// under $HOME on macOS (it ignores XDG_DATA_HOME
+# there) and under $XDG_DATA_HOME on Linux, so point all of them at a throwaway directory to keep real data untouched.
+mkdir -p "$work_dir/home" "$work_dir/config" "$work_dir/cache" "$work_dir/data"
+
+run_with_timeout() {
+  local run_log="$1"
+  shift
+  local run_started_at
+  run_started_at=$(date +%s)
+  HOME="$work_dir/home" XDG_CONFIG_HOME="$work_dir/config" XDG_CACHE_HOME="$work_dir/cache" XDG_DATA_HOME="$work_dir/data" \
+    "$GODOT" "$@" >"$run_log" 2>&1 &
+  local godot_pid=$!
+
+  timed_out=0
+  while kill -0 "$godot_pid" 2>/dev/null; do
+    if (( $(date +%s) - run_started_at >= TIMEOUT_SECONDS )); then
+      timed_out=1
+      kill "$godot_pid" 2>/dev/null || true
+      break
+    fi
+    sleep 1
+  done
+  set +e
+  wait "$godot_pid"
+  godot_exit=$?
+  set -e
+  godot_seconds=$(( $(date +%s) - run_started_at ))
+}
+
+if [[ ! -d "$CLIENT_DIR/.godot" ]]; then
+  echo "== import Godot project (no .godot/ yet)"
+  import_log="$work_dir/import.log"
+  run_with_timeout "$import_log" --headless --path "$CLIENT_DIR" --import
+  if [[ "$timed_out" -eq 1 || "$godot_exit" -ne 0 ]]; then
+    keep_work_dir=1
+    echo "== last $FAILURE_LOG_TAIL_LINES import log lines"
+    tail -n "$FAILURE_LOG_TAIL_LINES" "$import_log"
+    if [[ "$timed_out" -eq 1 ]]; then
+      echo "smoke.sh: FAILED: Godot import timed out after ${TIMEOUT_SECONDS} s" >&2
+    else
+      echo "smoke.sh: FAILED: Godot import exited with code $godot_exit" >&2
+    fi
+    echo "smoke.sh: import log kept at $import_log" >&2
+    exit 1
+  fi
+fi
 
 godot_args=(--path "$CLIENT_DIR")
 user_args=(--smoke-test)
@@ -90,29 +132,8 @@ if [[ -n "$seed" ]]; then
   user_args+=("--smoke-seed=$seed")
 fi
 
-# The smoke run creates, saves and ends runs. Godot keeps user:// under $HOME on macOS (it ignores XDG_DATA_HOME
-# there) and under $XDG_DATA_HOME on Linux, so point both at a throwaway directory to keep real saves untouched.
 echo "== run smoke test ($([[ -n "$screenshot_dir" ]] && echo windowed || echo headless))"
-mkdir -p "$work_dir/home" "$work_dir/data"
-godot_started_at=$(date +%s)
-HOME="$work_dir/home" XDG_DATA_HOME="$work_dir/data" \
-  "$GODOT" "${godot_args[@]}" -- "${user_args[@]}" >"$log" 2>&1 &
-godot_pid=$!
-
-timed_out=0
-while kill -0 "$godot_pid" 2>/dev/null; do
-  if (( $(date +%s) - godot_started_at >= TIMEOUT_SECONDS )); then
-    timed_out=1
-    kill "$godot_pid" 2>/dev/null || true
-    break
-  fi
-  sleep 1
-done
-set +e
-wait "$godot_pid"
-godot_exit=$?
-set -e
-godot_seconds=$(( $(date +%s) - godot_started_at ))
+run_with_timeout "$log" "${godot_args[@]}" -- "${user_args[@]}"
 
 grep -E '^SMOKE ' "$log" || true
 

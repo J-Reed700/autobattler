@@ -20,7 +20,7 @@ internal static class ShrineSnapshots
         {
             ActiveEvent = new AnomalyEventSnapshot(
                 anomaly,
-                [.. anomaly.Choices.Select((choice, index) => new AnomalyChoiceSnapshot(index, choice, Refusal: null))])
+                [.. anomaly.Choices.Select((choice, index) => new AnomalyChoiceSnapshot(index, choice, Refusal: null, SalvageAffordable: true))])
         }
     };
 

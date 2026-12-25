@@ -57,10 +57,10 @@ public sealed class SelfDamagePolicyTests
     [InlineData(0, true)]
     public void ACheapCardCountsOnlyWhenItsStarsAreThere(int deltaFromRequired, bool expected)
     {
-        int required = ShippedContent.Catalog.GetCard(new("card_hammer_of_dawn")).Cost.Stars;
+        int required = ShippedContent.Catalog.GetCard(new("card_hammer_of_dawn")).Cost.Ember;
         StagedBattle battle = StagedBattle.With(DarkPact, "card_hammer_of_dawn");
 
-        Assert.Equal(expected, Allows(battle, battle.Session.GetSnapshot().WithStars(required + deltaFromRequired)));
+        Assert.Equal(expected, Allows(battle, battle.Session.GetSnapshot().WithEmbers(required + deltaFromRequired)));
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public sealed class SelfDamagePolicyTests
         // Starfall Barrage costs two energy and two stars.
         StagedBattle battle = StagedBattle.With(DarkPact, "card_starfall_barrage");
 
-        Assert.True(Allows(battle, battle.Session.GetSnapshot().WithEnergy(0).WithStars(0)));
+        Assert.True(Allows(battle, battle.Session.GetSnapshot().WithEnergy(0).WithEmbers(0)));
     }
 
     [Fact]

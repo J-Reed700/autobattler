@@ -16,8 +16,8 @@ internal static class ItemMapper
 
     private static ItemDefinition ToDefinition(ItemDto item, EntryFields fields) => new(
         Id: new ItemDefId(item.Id),
-        Name: fields.StatedText(nameof(item.Name), item.Name),
-        Description: fields.StatedText(nameof(item.Description), item.Description),
+        Name: fields.NonBlankText(nameof(item.Name), item.Name),
+        Description: fields.NonBlankText(nameof(item.Description), item.Description),
         Rarity: fields.Stated(nameof(item.Rarity), item.Rarity),
         StatBonuses: new StatModifier
         {
@@ -34,7 +34,10 @@ internal static class ItemMapper
             StartingShield: item.StartingShield,
             StartingManaPercent: item.StartingManaPercent,
             GrantedAugmentId: fields.OptionalId(nameof(item.GrantedAugmentId), item.GrantedAugmentId, id => new AugmentDefId(id))),
-        Passives: new ItemPassives(ThornsDamage: item.ThornsDamage, ExecuteThresholdPercent: item.ExecuteThresholdPercent));
+        Passives: new ItemPassives(ThornsDamage: item.ThornsDamage, ExecuteThresholdPercent: item.ExecuteThresholdPercent))
+    {
+        ArtKind = fields.Stated(nameof(item.ArtKind), item.ArtKind)
+    };
 
     private sealed class ItemDto : ContentEntry
     {
@@ -54,5 +57,6 @@ internal static class ItemMapper
         public int ThornsDamage { get; init; }
         public double ExecuteThresholdPercent { get; init; }
         public string? GrantedAugmentId { get; init; }
+        public CardArtKind? ArtKind { get; init; }
     }
 }

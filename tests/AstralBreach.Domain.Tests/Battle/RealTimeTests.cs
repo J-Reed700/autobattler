@@ -24,7 +24,7 @@ public sealed class RealTimeTests
     [Fact]
     public void EnteringRealTimeDealsARelicsExtraCards()
     {
-        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
+        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTag.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
         CardInstance[] deck = [.. Enumerable.Range(1, 12).Select(i => CardInstance.Unmodified(new CardInstanceId(i), order))];
         BattleAggregate battle = new BattleBuilder().WithCards(deck).WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusDrawPerPhase: 2))).Build();
 
@@ -37,7 +37,7 @@ public sealed class RealTimeTests
     [Fact]
     public void ARealTimeHandBelowARelicsLargerSizeIsDealtOneCard()
     {
-        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
+        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTag.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
         CardInstance[] deck = [.. Enumerable.Range(1, 30).Select(i => CardInstance.Unmodified(new CardInstanceId(i), order))];
         BattleAggregate battle = new BattleBuilder().WithCards(deck).WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusDrawPerPhase: 2))).Build();
         battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);

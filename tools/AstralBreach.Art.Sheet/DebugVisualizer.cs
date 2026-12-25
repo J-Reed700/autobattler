@@ -1,7 +1,9 @@
+using System.Collections.Frozen;
 using System.Collections.Immutable;
 using System.Numerics;
 using PixelForge.Imaging;
 using PixelForge.Rendering;
+using PixelForge.Sdf;
 
 namespace AstralBreach.Art.Sheet;
 
@@ -23,6 +25,30 @@ internal static class DebugVisualizer
         new(140, 135, 245, 255),
         new(220, 220, 175, 255),
     ];
+
+    private static readonly FrozenDictionary<MaterialSlot, Rgba32> MaterialColors =
+        new Dictionary<MaterialSlot, Rgba32>
+        {
+            [MaterialSlot.None] = GroupColors[0],
+            [MaterialSlot.Armor] = GroupColors[1],
+            [MaterialSlot.Plate] = GroupColors[2],
+            [MaterialSlot.Trim] = GroupColors[3],
+            [MaterialSlot.Cloth] = GroupColors[4],
+            [MaterialSlot.Gunmetal] = GroupColors[5],
+            [MaterialSlot.Bone] = GroupColors[6],
+            [MaterialSlot.Hide] = GroupColors[7],
+            [MaterialSlot.Energy] = GroupColors[8],
+            [MaterialSlot.Crystal] = GroupColors[9],
+            [MaterialSlot.Plinth] = GroupColors[10],
+            [MaterialSlot.PlinthTrim] = GroupColors[11],
+            [MaterialSlot.Stone] = GroupColors[0],
+            [MaterialSlot.Gold] = GroupColors[1],
+            [MaterialSlot.Lava] = GroupColors[2],
+            [MaterialSlot.Wood] = GroupColors[3],
+            [MaterialSlot.Skin] = GroupColors[4],
+            [MaterialSlot.Hair] = GroupColors[5],
+            [MaterialSlot.Abyss] = GroupColors[6],
+        }.ToFrozenDictionary();
 
     public static PixelCanvas RenderGroupAndJoints(GBuffer buffer, OrthoCamera camera, ImmutableArray<Vector3> joints)
     {
@@ -58,7 +84,7 @@ internal static class DebugVisualizer
             for (int x = 0; x < buffer.Width; x++)
             {
                 GBufferTexel tex = buffer[x, y];
-                canvas[x, y] = tex.Hit ? GroupColors[((int)tex.Material) % GroupColors.Length] : bg;
+                canvas[x, y] = tex.Hit ? MaterialColors[tex.Material] : bg;
             }
         }
 

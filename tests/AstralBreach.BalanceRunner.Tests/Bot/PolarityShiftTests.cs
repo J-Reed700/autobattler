@@ -2,6 +2,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
@@ -78,7 +79,7 @@ public sealed class PolarityShiftTests
         {
             Deck = snapshot.Deck with
             {
-                Hand = [.. snapshot.Deck.Hand.Select(c => c.DefId.Value == cardId ? c with { Cost = c.Cost with { HasEnoughEnergy = false } } : c)],
+                Hand = [.. snapshot.Deck.Hand.Select(c => c.DefId.Value == cardId ? c with { Cost = c.Cost with { HasEnoughEnergy = false, Refusal = BattleCommandError.NotEnoughEnergy } } : c)],
             },
         };
 }

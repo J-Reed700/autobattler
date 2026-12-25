@@ -1,5 +1,6 @@
 using System.Numerics;
 using PixelForge.Celestial;
+using PixelForge.Composition;
 using PixelForge.Imaging;
 using PixelForge.Palette;
 using PixelForge.Rendering;
@@ -49,7 +50,7 @@ public sealed class SceneryTests
         var camera = new OrthoCamera(new Vector3(0f, 2.5f, 0f), 0f, 10f, 0.1f, 64, 64);
         PixelCanvas layer = SpriteRenderer.Render(model.Build(), camera, TestPalette.Create(), LightRig.Portrait(Rgb.FromHex("#5ff2ff")));
         float before = Coverage(layer);
-        AtmospherePass.Apply(layer, new Rgb(1f, 1f, 1f), topAmount: 1f, horizonAmount: 1f, horizonRow: 64);
+        AtmospherePass.Apply(layer, new HazeSettings(new Rgb(1f, 1f, 1f), TopAmount: 1f, HorizonAmount: 1f, HorizonRow: 64));
         Assert.Equal(before, Coverage(layer));
         Assert.All(Opaque(layer), p => Assert.Equal(new Rgba32(255, 255, 255, 255), p));
     }

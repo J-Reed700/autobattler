@@ -6,7 +6,11 @@ public sealed record RelicDefinition(
     RelicDefId Id,
     string Name,
     string Description,
-    string FactionTag,
+    FactionTag FactionTag,
     TriggerDefinition? Trigger = null,
     RelicRarity Rarity = RelicRarity.Common,
-    RelicPassiveModifiers Modifiers = default);
+    RelicPassiveModifiers Modifiers = default)
+{
+    /// <summary>The diorama art shown for this relic; required in content JSON and validated at startup.</summary>
+    public CardArtKind? ArtKind { get; init; }
+}

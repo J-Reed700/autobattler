@@ -5,11 +5,13 @@ namespace AstralBreach.Domain.Content.Traits;
 /// </summary>
 public readonly record struct TieredBonus<T>(T Inactive, T Tier1, T Tier2)
 {
-    /// <summary>The value at <paramref name="tier"/>: the second tier's for any tier above it, the inactive one below the first.</summary>
+    /// <summary>The value at <paramref name="tier"/>: 0 (inactive), 1, or 2.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="tier"/> is not 0, 1, or 2.</exception>
     public T At(int tier) => tier switch
     {
-        >= 2 => Tier2,
+        0 => Inactive,
         1 => Tier1,
-        _ => Inactive
+        2 => Tier2,
+        _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "A trait synergy tier is 0 (inactive), 1, or 2.")
     };
 }

@@ -2,30 +2,28 @@ using AstralBreach.Domain.Battle;
 
 namespace AstralBreach.Domain.Tests.Battle;
 
-/// <summary>Stars and Conduit gained in battle: a negative gain takes nothing away.</summary>
+/// <summary>Stars and Conduit gained in battle: negative gains throw, zero is a no-op.</summary>
 public sealed class ResourceGainTests
 {
     [Fact]
-    public void ANegativeGainOfStarsTakesNone()
+    public void ANegativeGainOfStarsThrows()
     {
         BattleAggregate battle = new BattleBuilder().Build();
-        battle.AddStars(2);
-        int stars = battle.Stars;
+        battle.AddEmbers(2);
+        int stars = battle.Embers;
 
-        battle.AddStars(-1);
-
-        Assert.Equal(stars, battle.Stars);
+        Assert.Throws<ArgumentOutOfRangeException>(() => battle.AddEmbers(-1));
+        Assert.Equal(stars, battle.Embers);
     }
 
     [Fact]
-    public void ANegativeGainOfConduitTakesNone()
+    public void ANegativeGainOfConduitThrows()
     {
         BattleAggregate battle = new BattleBuilder().Build();
         battle.AddConduit(2);
         int conduit = battle.Conduit;
 
-        battle.AddConduit(-1);
-
+        Assert.Throws<ArgumentOutOfRangeException>(() => battle.AddConduit(-1));
         Assert.Equal(conduit, battle.Conduit);
     }
 }

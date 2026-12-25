@@ -18,22 +18,22 @@ internal sealed class VoidMarketState
     /// <exception cref="InvalidOperationException">The market hasn't been refreshed yet.</exception>
     public VoidMarketModel Shown => _model ?? throw new InvalidOperationException("The market hasn't been refreshed yet.");
 
-    /// <summary>Takes what a refresh shows. A purge used shuts the picker; otherwise it stays as it was.</summary>
+    /// <summary>Takes what a refresh shows. An unavailable purge shuts the picker; otherwise it stays as it was.</summary>
     public void Refresh(VoidMarketModel model)
     {
         ArgumentNullException.ThrowIfNull(model);
         _model = model;
-        if (model.Purge.Used)
+        if (!model.Purge.ToggleEnabled)
         {
             PickerOpen = false;
         }
     }
 
-    /// <summary>Opens the picker, or shuts it if open, unless the purge is used.</summary>
+    /// <summary>Opens the picker, or shuts it if open, unless the purge cannot be toggled.</summary>
     /// <exception cref="InvalidOperationException">The market hasn't been refreshed yet.</exception>
     public void TogglePicker()
     {
-        if (!Shown.Purge.Used)
+        if (Shown.Purge.ToggleEnabled)
         {
             PickerOpen = !PickerOpen;
         }

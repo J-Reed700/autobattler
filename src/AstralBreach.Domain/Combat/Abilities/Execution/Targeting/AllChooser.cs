@@ -7,5 +7,5 @@ namespace AstralBreach.Domain.Combat.Abilities.Execution.Targeting;
 internal sealed class AllChooser : TargetChooser<AllSelector>
 {
     protected override IEnumerable<Unit> Choose(AllSelector selector, StepRun run) =>
-        [.. run.Battle.GetAliveUnits(run.Context.FactionOf(selector.Side)).OrderBy(unit => unit.Id)];
+        UnitQueries.SortedById(run.Battle.GetAliveUnits(run.Context.FactionOf(selector.Side)));
 }

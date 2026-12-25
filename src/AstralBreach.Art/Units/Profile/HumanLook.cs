@@ -27,7 +27,13 @@ public sealed record HumanLook(Rgb Skin, Rgb Hair, HairStyle Style, bool Beard)
         {
             UnitFaction.Ossuary => Rgb.FromHex("#a9b394"),
             UnitFaction.Void => Rgb.FromHex("#b9a6c9"),
-            _ => Pick(SkinTones, seed, 11),
+            UnitFaction.Neutral
+            or UnitFaction.Aegis
+            or UnitFaction.Chrono
+            or UnitFaction.Forge
+            or UnitFaction.Eclipse
+            or UnitFaction.Kinetic => Pick(SkinTones, seed, 11),
+            _ => throw new ArgumentOutOfRangeException(nameof(profile), profile.Faction, "Unsupported unit faction."),
         };
         return new HumanLook(skin, Pick(HairColors, seed, 12), Pick(Styles, seed, 13), StableHash.Unit(seed, 14) < 0.3f);
     }

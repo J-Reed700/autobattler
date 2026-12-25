@@ -46,7 +46,7 @@ internal sealed class BoardOverlays
         public IReadOnlyList<string>? LastDraw => _latest?.Calls;
 
         // A draw of the overlay starts: the canvas it draws through, which records onto the Control's own canvas.
-        public IBoardCanvas StartDraw(CanvasItem item)
+        public RecordingBoardCanvas StartDraw(CanvasItem item)
         {
             _latest = new RecordingBoardCanvas(new ControlBoardCanvas(item));
             return _latest;

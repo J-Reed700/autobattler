@@ -34,18 +34,36 @@ public sealed class DraftRunTests
     }
 
     [Theory]
-    [InlineData(30, 30)]
-    [InlineData(100, 100)]
-    [InlineData(0, 1)]
-    [InlineData(-5, 1)]
-    [InlineData(500, 100)]
-    public void AWonFightLeavesTheHpItWasWonWithKeptBetweenOneAndMax(int hpLeft, int expected)
+    [InlineData(30)]
+    [InlineData(100)]
+    public void AWonFightLeavesTheHpItWasWonWith(int hpLeft)
     {
         var run = new DraftRun([], [], maxHp: 100);
 
         run.Record(Fight(won: true, hpLeft));
 
-        Assert.Equal(expected, run.CurrentHp);
+        Assert.Equal(hpLeft, run.CurrentHp);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-5)]
+    [InlineData(101)]
+    public void AWonFightWithHpOutsideOneToBattleMaxThrows(int hpLeft)
+    {
+        var run = new DraftRun([], [], maxHp: 100);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => run.Record(Fight(won: true, hpLeft)));
+    }
+
+    [Fact]
+    public void AWonFightWithTemporaryMaxHpBonusCarriesAtMostRunMaxHp()
+    {
+        var run = new DraftRun([], [], maxHp: 82);
+
+        run.Record(RealBattle.Outcome(won: true, hpLeft: 83, maxHp: 100, hpLeftPercent: 83, pulses: 5));
+
+        Assert.Equal(82, run.CurrentHp);
     }
 
     [Fact]

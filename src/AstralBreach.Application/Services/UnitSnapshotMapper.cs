@@ -26,7 +26,10 @@ internal static class UnitSnapshotMapper
                 Behavior: new UnitBehaviorSnapshot(u.MovementArchetype, u.TargetingPriority, u.ActiveAbility),
                 Traits: u.Definition.Profile.Traits,
                 IsLegendaryHero: u.IsLegendaryHero,
-                Footprint: footprint),
+                Look: new UnitLookSnapshot(
+                    footprint,
+                    u.Definition.Profile.WeaponVfx
+                        ?? throw new InvalidOperationException($"Unit '{u.Definition.Id.Value}' is missing its weapon VFX kind."))),
             Condition: new UnitConditionSnapshot(
                 CurrentHp: u.CurrentHp,
                 Shield: u.Shield,
@@ -75,8 +78,8 @@ internal static class UnitSnapshotMapper
 
         BossPhaseDefinition? next = u.NextPhase;
         return new BossPhaseSnapshot(
-            PhaseNumber: u.ActivePhaseIndex + 1,
-            TotalPhases: phases.Count + 1,
+            PhaseNumber: u.CurrentPhaseNumber,
+            TotalPhases: u.TotalPhases,
             ActivePhaseName: u.ActivePhase?.Name,
             NextThresholdPercent: next?.HpThresholdPercent,
             NextPhaseName: next?.Name,

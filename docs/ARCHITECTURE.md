@@ -129,7 +129,7 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
 
 ## 3. Code rules
 
-Enforced by `AstralBreach.Architecture.Tests` for all code in `src/`, `tools/` and `tests/`. Pre-existing
+Enforced by `AstralBreach.Architecture.Tests` for all code in `src/`, `tools/`, `tests/`, `external/PixelForge/src/` and `external/PixelForge/tests/`. Pre-existing
 violations are tracked in a ratchet baseline that may only shrink. A baselined size violation (file
 or method length, complexity, parameter count) records its exact measure: it may not grow, and a
 shrink is locked in by regenerating the baseline. New code must not add entries.
@@ -143,7 +143,7 @@ shrink is locked in by regenerating the baseline. New code must not add entries.
 | Cyclomatic complexity per method | ≤ 15 |
 | Parameters per method, constructor or record | ≤ 7 (group related values into a record) |
 | Static mutable state | none: no non-readonly static fields, no static events, no static readonly arrays or mutable collections (use `ImmutableArray`, `Frozen*` or `IReadOnly*` types) |
-| Domain/Application/Audio/Art assemblies, types and native calls | checked in each built assembly's metadata, in every configuration it is built in, whatever brought a reference in (a global using, a root build file, a package, a fully qualified name). Each references exactly the assemblies on its allowlist: Domain `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and, of `System.Runtime.InteropServices`, only `CollectionsMarshal` (which the compiler calls to fill collection expressions); Application the same without `System.Runtime.InteropServices`, plus `AstralBreach.Domain`; Audio `System.Runtime`, `System.Collections`, `System.Collections.Immutable` and `System.Memory`; Art the `PixelForge` engine, `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and `System.Numerics.Vectors`. No type from `Godot`, `System.IO` or `System.Net`, or a namespace inside one, and neither `System.Runtime.ProfileOptimization` nor `System.Resources.ResourceManager`, which write or read files by path. No native call that leaves a mark in metadata: no P/Invoke (`DllImport` or `LibraryImport`), no reference to `System.Runtime.InteropServices.Marshal` or `.NativeLibrary` or to any type in `System.Reflection.Emit`, no `[ComImport]` type, and not compiled with unsafe code allowed (`AllowUnsafeBlocks`). Not seen: what is reached by reflection, which leaves only references to reflection types in `System.Runtime` (`Type.GetType("System.IO.File")` and an invoke, or `NativeLibrary` found by its name). The rule checks assemblies and the types listed here, not every member of an allowed assembly that can reach outside the process |
+| Domain/Application/Audio/Art/PixelForge assemblies, types and native calls | checked in each built assembly's metadata, in every configuration it is built in, whatever brought a reference in (a global using, a root build file, a package, a fully qualified name). Each references exactly the assemblies on its allowlist: Domain `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and, of `System.Runtime.InteropServices`, only `CollectionsMarshal` (which the compiler calls to fill collection expressions); Application the same without `System.Runtime.InteropServices`, plus `AstralBreach.Domain`; Audio `System.Runtime`, `System.Collections`, `System.Collections.Immutable` and `System.Memory`; Art the `PixelForge` engine, `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and `System.Numerics.Vectors`; PixelForge `System.Collections`, `System.Collections.Immutable`, `System.Numerics.Vectors`, `System.Runtime`, `System.Threading` and `System.Threading.Tasks.Parallel`. No type from `Godot`, `System.IO` or `System.Net`, or a namespace inside one, and neither `System.Runtime.ProfileOptimization` nor `System.Resources.ResourceManager`, which write or read files by path. No native call that leaves a mark in metadata: no P/Invoke (`DllImport` or `LibraryImport`), no reference to `System.Runtime.InteropServices.Marshal` or `.NativeLibrary` or to any type in `System.Reflection.Emit`, no `[ComImport]` type, and not compiled with unsafe code allowed (`AllowUnsafeBlocks`). Not seen: what is reached by reflection, which leaves only references to reflection types in `System.Runtime` (`Type.GetType("System.IO.File")` and an invoke, or `NativeLibrary` found by its name). The rule checks assemblies and the types listed here, not every member of an allowed assembly that can reach outside the process |
 | Art dependencies | only `AstralBreach.Art.*`, the `PixelForge.*` engine and the BCL; it returns pixels, and the Client turns them into textures |
 | Texture filter | the Client's canvas art samples by one policy, the project's default canvas texture filter in `project.godot`; no Client source assigns `TextureFilter` |
 | Audio project file | `src/AstralBreach.Audio/AstralBreach.Audio.csproj` holds only an allowlist of elements (the plain SDK; target framework, exactly `net11.0`; nullable; implicit usings; `Using`), so it declares no project, package or framework reference and no import itself. The test reads that one file, not the root build files that also apply to the project |
@@ -162,8 +162,7 @@ Rules the tests can't measure, which reviewers enforce:
 - **Comments explain why.** No design-principle labels ("SOLID", "ISP"), no restating the code, no
   numbers that can drift from constants.
 - **Analyzers on everywhere.** `AnalysisLevel=latest-recommended` and warnings-as-errors in every project,
-  the client included (its CA analyzers stay off until Godot's partial node classes get rule-specific
-  suppressions). Unnecessary usings (IDE0005) and invalid doc comments (a stale `cref`, a mismatched
+  the client included. Unnecessary usings (IDE0005) and invalid doc comments (a stale `cref`, a mismatched
   `param`) fail the build; a missing doc comment does not. Suppressions are rule-specific and justified
   in `.editorconfig`.
 
@@ -196,6 +195,7 @@ $DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj   
 $DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj
 $DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj   # the balance runner's option parser, statistics and scenario lookups
 $DOTNET test tests/AstralBreach.Gate.Tests/AstralBreach.Gate.Tests.csproj   # the gate's input map, fingerprint, cache, scheduler and A/B comparison
+$DOTNET test external/PixelForge/tests/PixelForge.Tests/PixelForge.Tests.csproj   # the PixelForge renderer engine's tests
 tools/smoke.sh                                                            # headless end-to-end client run
 tools/sfx-golden.sh                                                       # Godot bakes and plays every cue as the sound golden records
 tools/client-goldens.sh                                                   # client views recorded headless, against their goldens

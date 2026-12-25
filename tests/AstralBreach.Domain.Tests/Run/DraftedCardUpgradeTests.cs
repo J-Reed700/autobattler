@@ -7,12 +7,12 @@ namespace AstralBreach.Domain.Tests.Run;
 public sealed class DraftedCardUpgradeTests
 {
     private static readonly RelicDefinition ForgeHammer = new(
-        new RelicDefId("forge_hammer"), "Forge Hammer", "Upgrades drafted units.", Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(UpgradeDraftedUnits: true)), FactionTag: FactionTags.Neutral);
+        new RelicDefId("forge_hammer"), "Forge Hammer", "Upgrades drafted units.", Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(UpgradeDraftedUnits: true)), FactionTag: FactionTag.Neutral);
 
     private static readonly RelicDefinition Cipher = new(
-        new RelicDefId("merchants_cipher"), "Merchant's Cipher", "Shop discount.", Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(ShopDiscountPercent: 0.25)), FactionTag: FactionTags.Neutral);
+        new RelicDefId("merchants_cipher"), "Merchant's Cipher", "Shop discount.", Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(ShopDiscountPercent: 0.25)), FactionTag: FactionTag.Neutral);
 
-    private static readonly RelicDefinition Plain = new(new RelicDefId("plain"), "Plain", "No modifiers.", FactionTag: FactionTags.Neutral);
+    private static readonly RelicDefinition Plain = new(new RelicDefId("plain"), "Plain", "No modifiers.", FactionTag: FactionTag.Neutral);
 
     [Theory]
     [InlineData(CardType.Unit, true)]

@@ -105,9 +105,8 @@ internal static class RoomBattle
             return false;
         }
 
-        IEnumerable<CardSnapshot> playable = snapshot.Deck.Hand.Where(card => card.Cost.IsAffordable).OrderBy(PlayPriority)
-            .ThenByDescending(card => card.Profile.Rarity).ThenByDescending(card => card.Cost.Energy.EffectiveCost);
-        return playable.Any(card => TargetCandidates.For(card, snapshot)
+        IEnumerable<CardSnapshot> playable = DiagnosticCardPlayOrder.Sort(snapshot.Deck.Hand.Where(card => card.Cost.IsAffordable));
+        return playable.Any(card => TargetCandidates.For(card, snapshot, battle.Board)
             .Any(hex => battle.Execute(new PlayCardCommand(card.InstanceId, hex)).Succeeded));
     }
 
@@ -134,14 +133,4 @@ internal static class RoomBattle
             battle.Execute(new AdvanceTicksCommand(TicksPerStep));
         }
     }
-
-    // Free orders first (they tend to grant energy, stars or cards), then units, whose bodies carry the clash, then
-    // augments for those units, then everything else: the smoke test's order.
-    private static int PlayPriority(CardSnapshot card) => card.Profile.CardType switch
-    {
-        CardType.Order when card.Cost.Energy.EffectiveCost == 0 && !card.Cost.Energy.IsXCost => 0,
-        CardType.Unit or CardType.Banner => 1,
-        CardType.Augment => 2,
-        _ => 3,
-    };
 }

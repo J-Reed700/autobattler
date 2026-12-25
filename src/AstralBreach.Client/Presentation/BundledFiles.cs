@@ -17,6 +17,7 @@ internal static class BundledFiles
     /// </summary>
     public static FontFile LoadFont(string fileName)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
         string resPath = $"{FontDir}/{fileName}";
         if (TryGlobalPath(resPath, out string absPath))
         {
@@ -43,6 +44,7 @@ internal static class BundledFiles
     /// <summary>Loads the bundled shader at <paramref name="resPath"/>, or throws when neither path finds it.</summary>
     public static Shader LoadShader(string resPath)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(resPath);
         if (TryGlobalPath(resPath, out string absPath))
         {
             string code = File.ReadAllText(absPath);

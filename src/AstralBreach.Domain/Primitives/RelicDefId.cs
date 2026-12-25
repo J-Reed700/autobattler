@@ -1,9 +1,14 @@
 namespace AstralBreach.Domain.Primitives;
 
-/// <exception cref="InvalidIdException">The value is blank.</exception>
-public readonly record struct RelicDefId(string Value)
+public readonly record struct RelicDefId
 {
-    public string Value { get; } = IdValues.RequireName(Value, nameof(RelicDefId));
+    private readonly string? _value;
+
+    /// <exception cref="InvalidIdException">The value is blank.</exception>
+    public RelicDefId(string value) => _value = IdValues.RequireName(value, nameof(RelicDefId));
+
+    /// <exception cref="InvalidOperationException">This is <c>default</c>, not a constructed ID.</exception>
+    public string Value => _value ?? throw IdValues.Uninitialized(nameof(RelicDefId));
 
     public override string ToString() => Value;
 }

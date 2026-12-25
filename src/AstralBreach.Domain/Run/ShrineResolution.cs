@@ -60,7 +60,11 @@ internal static class ShrineResolution
         return
         [
             .. anomaly.Choices.Select((choice, index) =>
-                new ShrineChoiceAvailability(index, choice, RefusalOf(choice, salvage, hasUpgradable)))
+                new ShrineChoiceAvailability(
+                    index,
+                    choice,
+                    RefusalOf(choice, salvage, hasUpgradable),
+                    choice.Resources.IsAffordableWith(salvage)))
         ];
     }
 

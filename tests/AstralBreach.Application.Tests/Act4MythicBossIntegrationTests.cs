@@ -207,7 +207,7 @@ public sealed class Act4MythicBossIntegrationTests
         new RelicDefId("zz_first_kill_bounty"),
         "Bounty",
         "Banks 2 energy on first kill.",
-        "Neutral",
+        FactionTag.Neutral,
         Trigger: null,
         Rarity: RelicRarity.Common,
         Modifiers: new RelicPassiveModifiers(Command: new RelicCommandModifiers(FirstKillEnergyBankPerPulse: 2)));

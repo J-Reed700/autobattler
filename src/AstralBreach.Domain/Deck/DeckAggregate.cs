@@ -21,7 +21,18 @@ public sealed class DeckAggregate : IDeckView
         ArgumentNullException.ThrowIfNull(startingCards);
         ArgumentNullException.ThrowIfNull(rng);
 
-        _drawPile.AddRange(startingCards);
+        var seenIds = new HashSet<CardInstanceId>();
+        foreach (CardInstance card in startingCards)
+        {
+            ArgumentNullException.ThrowIfNull(card);
+            if (!seenIds.Add(card.Id))
+            {
+                throw new ArgumentException($"Duplicate card instance ID {card.Id}.", nameof(startingCards));
+            }
+
+            _drawPile.Add(card);
+        }
+
         rng.Shuffle(_drawPile);
         DrawPile = _drawPile.AsReadOnly();
         Hand = _hand.AsReadOnly();
@@ -52,8 +63,10 @@ public sealed class DeckAggregate : IDeckView
     }
 
     /// <summary>Deals up to <paramref name="count"/> cards into the hand, reshuffling the discard pile when the draw pile runs dry.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="count"/> is negative.</exception>
     public void Draw(int count, IRandomNumberGenerator rng)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
         ArgumentNullException.ThrowIfNull(rng);
 
         for (int i = 0; i < count; i++)

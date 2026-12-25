@@ -39,5 +39,19 @@ public sealed record RunLoadout(ImmutableArray<RelicDefId> Relics, ImmutableArra
     public RunLoadout LosingCommanderItem(ItemDefId itemId) => this with { CommanderItems = CommanderItems.Remove(itemId) };
 
     /// <summary>Removes <paramref name="relicId"/> from the owned relics.</summary>
-    public RunLoadout LosingRelic(RelicDefId relicId) => this with { Relics = Relics.Remove(relicId) };
+    /// <exception cref="InvalidOperationException"><paramref name="relicId"/> is the starting relic or is not owned.</exception>
+    public RunLoadout LosingRelic(RelicDefId relicId)
+    {
+        if (relicId == StartingRelic)
+        {
+            throw new InvalidOperationException($"The starting relic '{relicId.Value}' cannot be removed.");
+        }
+
+        if (!Relics.Contains(relicId))
+        {
+            throw new InvalidOperationException($"Relic '{relicId.Value}' is not owned by this loadout.");
+        }
+
+        return this with { Relics = Relics.Remove(relicId) };
+    }
 }

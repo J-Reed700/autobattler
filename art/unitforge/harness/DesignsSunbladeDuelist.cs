@@ -31,10 +31,10 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#a09a94")))
             .Style(MaterialSlot.Trim, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#f0b440"), RampStyle.Metal with { HighlightLift = 0.12f }),
-                0f, 8f, false))
+                0f, false))
             .Style(MaterialSlot.Gold, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#e0b040"), RampStyle.Metal with { HighlightLift = 0.14f }),
-                0f, 8f, false))
+                0f, false))
             .Style(MaterialSlot.Lava, Kit.Ember("#ff7a1a"))
             .Glow(Rgb.FromHex("#ff8a2a"))
             .Backdropped(Rgb.FromHex("#2a140c"))

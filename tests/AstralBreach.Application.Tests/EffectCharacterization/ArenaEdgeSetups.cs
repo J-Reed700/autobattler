@@ -55,7 +55,7 @@ internal static class ArenaEdgeSetups
         battle.GrantShield(null, threshold.Id, 5);
         Escalate(battle, SpireEscalation);
 
-        battle.AddStars(2);
+        battle.AddEmbers(2);
         battle.AddConduit(3);
         return new ArenaRoster
         {
@@ -93,7 +93,7 @@ internal static class ArenaEdgeSetups
         battle.ApplyStatus(null, casterEnemy.Id, StatusType.RiftBleed, 2);
         battle.ApplyStatus(null, caster.Id, StatusType.Blight, 1);
         battle.ShiftPolarity(0);
-        battle.AddStars(2);
+        battle.AddEmbers(2);
         battle.AddConduit(1);
         return new ArenaRoster
         {
@@ -124,7 +124,7 @@ internal static class ArenaEdgeSetups
         WoundTo(battle, flankEnemy, 4);
         WoundTo(battle, frailAlly, 6);
         battle.ApplyStatus(null, brute.Id, StatusType.Blight, 3);
-        battle.AddStars(2);
+        battle.AddEmbers(2);
         battle.AddConduit(2);
         return new ArenaRoster
         {

@@ -16,6 +16,7 @@ internal static class RelicCardMapper
             RelicText.RarityLine(relic.Rarity),
             relic.FactionTag,
             relic.Name,
-            relic.Description);
+            relic.Description,
+            relic.ArtKind ?? throw new InvalidOperationException($"Relic '{relic.Id.Value}' has no art kind."));
     }
 }

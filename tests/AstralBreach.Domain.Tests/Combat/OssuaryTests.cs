@@ -88,7 +88,7 @@ public sealed class OssuaryTests
             new CardDefId("card_bone_tide"),
             "Bone Tide",
             "Summon 2 Bone Thralls near target hex.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(2),
             new CardPlay(CardType.Order, CardTargetRule.AnyHex, OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)]));
 
@@ -162,7 +162,7 @@ public sealed class OssuaryTests
             new CardDefId("card_bone_thrall"),
             "Bone Thrall",
             "Reforming swarm",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: SwarmDefId));
     }
@@ -173,7 +173,7 @@ public sealed class OssuaryTests
             new CardDefId("card_dark_ritual"),
             "Ossuary Offering",
             "Sacrifice ally, heal Commander, burst lowest-HP enemy.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(
                 CardType.Order,

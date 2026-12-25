@@ -46,11 +46,11 @@ public static partial class Designs
             .Style(MaterialSlot.Cloth, TwoTone.Of("#501e74", 0.10f, 0.04f))
             .Style(MaterialSlot.Bone, TwoTone.Of("#e2eef0", 0.10f, 0.04f))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#24f2ff"), tealRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#24f2ff"), tealRamp), 0f, true))
             .Style(MaterialSlot.Lava, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff38c8"), magentaRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff38c8"), magentaRamp), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#9846ff"), violetRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#9846ff"), violetRamp), 0f, true))
             .Glow(Rgb.FromHex("#24f2ff")).Backdropped(Rgb.FromHex("#0a0a22"));
     }
 

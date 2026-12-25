@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Scenes.UI.Parts;
 internal static class CardShell
 {
     // Greys out a shell that holds nothing.
-    private static readonly Color ClosedTint = new(0.68f, 0.70f, 0.75f, 0.62f);
+    private static readonly Color ClosedTint = AstralPalette.CardClosedTint;
 
     /// <summary>Builds the shell <paramref name="look"/> describes, and gives the column its content goes in.</summary>
     public static PanelContainer Create(CardShellModel look, out VBoxContainer contentCol)

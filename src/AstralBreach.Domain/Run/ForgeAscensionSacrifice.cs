@@ -61,11 +61,10 @@ internal static class ForgeAscensionSacrifice
 
     private static RunChange SmeltCardGear(RunState state, GearSacrificeTarget target)
     {
-        RunCardEntry card = state.Deck.Find(target.CardId ?? throw new ArgumentException("A deck card's gear names its card.", nameof(target)))
-            ?? throw new InvalidOperationException($"Eligible gear sits on card {target.CardId}, which the deck doesn't hold.");
-        List<ItemDefId> remaining = [.. card.EquippedItemIds];
-        remaining.Remove(target.ItemId);
-        return RunChange.To(state with { Deck = state.Deck.Replacing(card with { EquippedItemIds = remaining }) });
+        RunCardId cardId = target.CardId ?? throw new InvalidOperationException("A deck card's gear names its card.");
+        RunCardEntry card = state.Deck.Find(cardId)
+            ?? throw new InvalidOperationException($"Eligible gear sits on card {cardId}, which the deck doesn't hold.");
+        return RunChange.To(state with { Deck = state.Deck.Replacing(card.WithoutItem(target.ItemId)) });
     }
 
     private static RunChange ApplyRelicSacrifice(RunState state, RelicDefId relicId)

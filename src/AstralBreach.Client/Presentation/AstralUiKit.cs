@@ -64,11 +64,10 @@ public static class AstralUiKit
         UiPanelStyles.MakeTacticalPanel(bg, border, cornerRadius, borderWidth, shadowSize);
 
     public static StyleBoxFlat MakeAccentCardStyle(
-        Color accent,
         bool selected = false,
         Color? bg = null,
         int cornerRadius = 3) =>
-        UiPanelStyles.MakeAccentCardStyle(accent, selected, bg, cornerRadius);
+        UiPanelStyles.MakeAccentCardStyle(selected, bg, cornerRadius);
 
     public static StyleBoxFlat MakeInsetTrayStyle(Color? border = null, int cornerRadius = 2) =>
         UiPanelStyles.MakeInsetTrayStyle(border, cornerRadius);
@@ -81,9 +80,6 @@ public static class AstralUiKit
         int shadowSize = 10,
         Color? shadowColor = null) =>
         UiPanelStyles.MakeGlassCardStyle(bg, border, cornerRadius, borderWidth, shadowSize, shadowColor);
-
-    public static StyleBoxFlat MakeElevatedHeaderStyle(Color accent, int cornerRadius = 2) =>
-        UiPanelStyles.MakeElevatedHeaderStyle(accent, cornerRadius);
 
     public static StyleBoxFlat MakePillStyle(Color accent, float bgAlpha = 0.22f, int cornerRadius = 2) =>
         UiPanelStyles.MakePillStyle(accent, bgAlpha, cornerRadius);
@@ -106,24 +102,22 @@ public static class AstralUiKit
         UiChromeBuilders.CreateTelemetryCell(eyebrow, initialValue, out valueLabel, valueColor, valueFontSize);
 
     public static Button CreatePrimaryButton(string text, float minHeight = 44.0f, int fontSize = 14) =>
-        UiButtonFactory.CreateActionButton(text, AstralPalette.AccentBrass, minHeight, fontSize, primary: true);
+        UiButtonFactory.CreatePrimaryButton(text, minHeight, fontSize);
+
+    public static Button CreateDangerButton(string text, float minHeight = 40.0f, int fontSize = 13) =>
+        UiButtonFactory.CreateDangerButton(text, minHeight, fontSize);
+
+    public static Button CreateTintedPrimaryButton(string text, Color fill, float minHeight = 40.0f, int fontSize = 13) =>
+        UiButtonFactory.CreateTintedPrimaryButton(text, fill, minHeight, fontSize);
 
     public static Button CreateSecondaryButton(string text, float minHeight = 38.0f, int fontSize = 13) =>
-        UiButtonFactory.CreateActionButton(text, AstralPalette.HairlineStrong, minHeight, fontSize, primary: false);
+        UiButtonFactory.CreateSecondaryButton(text, minHeight, fontSize);
 
     public static Button CreateGhostButton(string text, float minHeight = 34.0f, int fontSize = 12) =>
         UiButtonFactory.CreateGhostButton(text, minHeight, fontSize);
 
     public static void ApplySegmentedState(Button btn, bool active, Color? activeAccent = null) =>
         UiButtonFactory.ApplySegmentedState(btn, active, activeAccent);
-
-    public static Button CreateActionButton(
-        string text,
-        Color accent,
-        float minHeight = 40.0f,
-        int fontSize = 13,
-        bool primary = false) =>
-        UiButtonFactory.CreateActionButton(text, accent, minHeight, fontSize, primary);
 
     public static HBoxContainer CreateFiligreeDivider(Color accent, float alpha = 0.45f) =>
         UiChromeBuilders.CreateFiligreeDivider(accent, alpha);

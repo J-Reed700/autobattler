@@ -50,6 +50,7 @@ public sealed class CombatTickService : ICombatTickService
 
         TickTimersAndMana(battle, aliveUnits);
         BlightBurn.OnInterval(battle);
+        battle.EventBus.Flush();
 
         for (int i = 0; i < aliveUnits.Count; i++)
         {
@@ -103,21 +104,17 @@ public sealed class CombatTickService : ICombatTickService
             return;
         }
 
-        HexCoord? unitPos = battle.Grid.GetUnitPosition(unit.Id);
-        if (!unitPos.HasValue)
-        {
-            return;
-        }
+        HexCoord unitPos = battle.PositionOfPlaced(unit);
 
         Faction enemyFaction = unit.Faction.Opposing();
-        List<PositionedUnit> enemies = battle.GetPositionedAliveUnits(enemyFaction);
+        List<PositionedUnit> enemies = battle.GetPlacedAliveUnits(enemyFaction);
         if (enemies.Count == 0)
         {
             return;
         }
 
-        List<PositionedUnit> allies = battle.GetPositionedAliveUnits(unit.Faction, excluding: unit.Id);
-        var actor = new PositionedUnit(unit, unitPos.Value);
+        List<PositionedUnit> allies = battle.GetPlacedAliveUnits(unit.Faction, excluding: unit.Id);
+        var actor = new PositionedUnit(unit, unitPos);
         if (_targeting.SelectTarget(new TargetingContext(actor, enemies, allies, battle.Threat)) is not { } selection)
         {
             return;
@@ -231,22 +228,32 @@ public sealed class CombatTickService : ICombatTickService
             return false;
         }
 
-        if (decision.Action == MovementActionType.Blink)
+        // The timers are set before the shift notice, so listeners see the cooldowns after the move.
+        RecordMoveTimers(unit, decision.Action);
+        battle.NotifyUnitShifted(unit.Id, actor.Pos, destination, wasForced: false);
+        battle.EventBus.Flush();
+        return true;
+    }
+
+    private static void RecordMoveTimers(Unit unit, MovementActionType action)
+    {
+        if (action == MovementActionType.Blink)
         {
             unit.MarkOpeningBlink();
             unit.StartBlinkRecovery(PhaseStalkerMovementPolicy.BlinkRecoveryTicks);
         }
 
-        if (decision.Action == MovementActionType.Retreat)
+        if (action == MovementActionType.Retreat)
         {
             unit.StartDashCooldown(SkirmishDashCooldownTicks);
         }
 
-        // The timers are set before the shift notice, so listeners see the cooldowns after the move.
-        unit.StartMoveCooldown(Math.Max(1, unit.Stats.MoveTicks));
-        battle.NotifyUnitShifted(unit.Id, actor.Pos, destination, wasForced: false);
-        battle.EventBus.Flush();
-        return true;
+        if (unit.Stats.MoveTicks < 1)
+        {
+            throw new InvalidOperationException($"Unit {unit.Id.Value} moved with non-positive MoveTicks ({unit.Stats.MoveTicks}).");
+        }
+
+        unit.StartMoveCooldown(unit.Stats.MoveTicks);
     }
 
     /// <summary>Basic attack if the target is within range and the attack cooldown is ready.</summary>
@@ -298,7 +305,7 @@ public sealed class CombatTickService : ICombatTickService
         double ticksPerAttack = BattleTempo.TicksPerSecond / Math.Max(UnitOffense.MinimumHaste, haste);
         attacker.StartAttackCooldown(ticksPerAttack);
 
-        if (attacker.IsAlive && attacker.Stats.Mana.Max > 0)
+        if (attacker.IsAlive && attacker.UsesMana)
         {
             battle.GrantMana(attacker.Id, attacker.Id, ManaGainPerBasicAttack);
         }

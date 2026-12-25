@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Numerics;
 using PixelForge.Sdf;
 
@@ -8,7 +9,7 @@ public sealed class Raymarcher
 {
     private const float PixelCoverage = 0.28f;
     private const float SubPixelCoverage = 0.10f;
-    private static readonly (float Dx, float Dy)[] RgssOffsets = [(-0.125f, -0.375f), (0.375f, -0.125f), (-0.375f, 0.125f), (0.125f, 0.375f)];
+    private static readonly ImmutableArray<(float Dx, float Dy)> RgssOffsets = [(-0.125f, -0.375f), (0.375f, -0.125f), (-0.375f, 0.125f), (0.125f, 0.375f)];
 
     private readonly SdfModel _model;
     private readonly MarchSettings _settings;
@@ -41,7 +42,7 @@ public sealed class Raymarcher
 
     private void RefineBoundaries(GBuffer buffer, OrthoCamera camera)
     {
-        GBuffer snapshot = CloneBuffer(buffer);
+        GBuffer snapshot = buffer.Clone();
         float subFootprint = MathF.Max(_settings.HitEpsilon, camera.PixelWorldSize * SubPixelCoverage);
         Parallel.For(0, camera.Height, y =>
         {
@@ -60,50 +61,30 @@ public sealed class Raymarcher
     private void RefineBoundaryTexel(GBuffer buffer, GBuffer snapshot, OrthoCamera camera, int x, int y, float subFootprint)
     {
         int hits = 0;
-        float nearestDepth = float.MaxValue;
-        Vector3 bestPos = Vector3.Zero;
-        MaterialSlot bestMat = MaterialSlot.None;
-        int bestGroup = 0;
-        int bestBias = 0;
+        RayHit nearest = default;
+        bool hasNearest = false;
         foreach ((float dx, float dy) in RgssOffsets)
         {
             (Vector3 origin, Vector3 direction) = camera.RayForOffset(x + 0.5f + dx, y + 0.5f + dy);
-            if (TraceHitOnly(origin, direction, subFootprint, out float depth, out Vector3 pos, out MaterialSlot mat, out int group, out int bias))
+            if (TryTraceHit(origin, direction, subFootprint, out RayHit candidate))
             {
                 hits++;
-                if (depth < nearestDepth)
+                if (!hasNearest || candidate.Depth < nearest.Depth)
                 {
-                    nearestDepth = depth;
-                    bestPos = pos;
-                    bestMat = mat;
-                    bestGroup = group;
-                    bestBias = bias;
+                    nearest = candidate;
+                    hasNearest = true;
                 }
             }
         }
 
         if (!snapshot[x, y].Hit && hits >= 3)
         {
-            buffer[x, y] = Shade(bestPos, nearestDepth, bestMat, bestGroup, bestBias);
+            buffer[x, y] = Shade(nearest);
         }
         else if (snapshot[x, y].Hit && hits == 0 && OrthoHitCount(snapshot, x, y) >= 2)
         {
             buffer[x, y] = GBufferTexel.Miss;
         }
-    }
-
-    private static GBuffer CloneBuffer(GBuffer source)
-    {
-        var copy = new GBuffer(source.Width, source.Height);
-        for (int y = 0; y < source.Height; y++)
-        {
-            for (int x = 0; x < source.Width; x++)
-            {
-                copy[x, y] = source[x, y];
-            }
-        }
-
-        return copy;
     }
 
     private static bool HasDifferentOrthoNeighbor(GBuffer buffer, int x, int y)
@@ -121,21 +102,9 @@ public sealed class Raymarcher
         + (buffer.At(x, y + 1).Hit ? 1 : 0)
         + (buffer.At(x, y - 1).Hit ? 1 : 0);
 
-    private bool TraceHitOnly(
-        Vector3 origin,
-        Vector3 direction,
-        float footprint,
-        out float depth,
-        out Vector3 position,
-        out MaterialSlot material,
-        out int groupId,
-        out int toneBias)
+    private bool TryTraceHit(Vector3 origin, Vector3 direction, float footprint, out RayHit hit)
     {
-        depth = 0f;
-        position = Vector3.Zero;
-        material = MaterialSlot.None;
-        groupId = 0;
-        toneBias = 0;
+        hit = default;
         if (!_model.IntersectBounds(origin, direction, footprint, out float tEnter, out float tExit))
         {
             return false;
@@ -149,11 +118,7 @@ public sealed class Raymarcher
             SdfSample sample = _model.Sample(p);
             if (sample.Distance < footprint)
             {
-                depth = t;
-                position = p;
-                material = sample.Material;
-                groupId = sample.GroupId;
-                toneBias = sample.ToneBias;
+                hit = new RayHit(t, p, sample.Material, sample.GroupId, sample.ToneBias);
                 return true;
             }
 
@@ -163,23 +128,19 @@ public sealed class Raymarcher
         return false;
     }
 
-    private GBufferTexel Trace(Vector3 origin, Vector3 direction, float footprint)
-    {
-        if (!TraceHitOnly(origin, direction, footprint, out float depth, out Vector3 position, out MaterialSlot material, out int groupId, out int toneBias))
-        {
-            return GBufferTexel.Miss;
-        }
+    private GBufferTexel Trace(Vector3 origin, Vector3 direction, float footprint) =>
+        TryTraceHit(origin, direction, footprint, out RayHit hit) ? Shade(hit) : GBufferTexel.Miss;
 
-        return Shade(position, depth, material, groupId, toneBias);
+    private GBufferTexel Shade(RayHit hit)
+    {
+        Vector3 normal = Normal(hit.Position);
+        float occlusion = Occlusion(hit.Position, normal);
+        float shadow = Shadow(hit.Position + (normal * (_settings.NormalEpsilon * 3f)));
+        var surface = new SurfaceSample(hit.Position, normal, hit.Material, hit.GroupId, hit.ToneBias);
+        return new GBufferTexel(true, hit.Depth, surface, new TexelLighting(occlusion, shadow));
     }
 
-    private GBufferTexel Shade(Vector3 p, float depth, MaterialSlot material, int groupId, int toneBias)
-    {
-        Vector3 normal = Normal(p);
-        float occlusion = Occlusion(p, normal);
-        float shadow = Shadow(p + (normal * (_settings.NormalEpsilon * 3f)));
-        return new GBufferTexel(true, depth, p, normal, material, occlusion, shadow, groupId, toneBias);
-    }
+    private readonly record struct RayHit(float Depth, Vector3 Position, MaterialSlot Material, int GroupId, int ToneBias);
 
     /// <summary>The tetrahedral four-tap gradient: one fewer sample than central differences, no axis bias.</summary>
     private Vector3 Normal(Vector3 p)

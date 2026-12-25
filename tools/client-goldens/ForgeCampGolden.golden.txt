@@ -36508,6 +36508,6 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 15
-  text = text[105] #7c6a59b20b966c9f
+  text = text[104] #e43cc132ab5941b1
   horizontal_alignment = 1
   autowrap_mode = 3

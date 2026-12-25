@@ -15,7 +15,7 @@ public static class UnitPaletteFactory
         ArgumentNullException.ThrowIfNull(look);
         ArgumentNullException.ThrowIfNull(human);
         Dictionary<MaterialSlot, SurfaceStyle> styles = FactionStyles(look, hueShiftDegrees);
-        styles[MaterialSlot.Skin] = new SurfaceStyle(PaletteRamp.Create(human.Skin, RampStyle.Material), 0.18f, 10f, false);
+        styles[MaterialSlot.Skin] = new SurfaceStyle(PaletteRamp.Create(human.Skin, RampStyle.Material), 0.18f, false);
         styles[MaterialSlot.Hair] = SurfaceStyle.Satin(human.Hair);
         return new ScenePalette(styles, Ink.Lerp(look.Backdrop, 0.3f));
     }
@@ -42,14 +42,14 @@ public static class UnitPaletteFactory
             [MaterialSlot.Bone] = SurfaceStyle.Matte(look.Body.Organic),
             [MaterialSlot.Hide] = SurfaceStyle.Satin(cloth.Lerp(armor, 0.4f)),
             [MaterialSlot.Energy] = SurfaceStyle.Glow(look.Energy),
-            [MaterialSlot.Crystal] = new SurfaceStyle(PaletteRamp.Create(look.Energy.Lerp(plate, 0.25f), RampStyle.Emissive), 1f, 24f, false),
+            [MaterialSlot.Crystal] = new SurfaceStyle(PaletteRamp.Create(look.Energy.Lerp(plate, 0.25f), RampStyle.Emissive), 1f, false),
             [MaterialSlot.Plinth] = SurfaceStyle.Matte(look.Backdrop.Lerp(look.Body.Gunmetal, 0.55f)),
             [MaterialSlot.PlinthTrim] = SurfaceStyle.Metal(look.Body.Trim.Lerp(look.Body.Gunmetal, 0.45f)),
             [MaterialSlot.Lava] = SurfaceStyle.Glow(Rgb.FromHex("#ff7a1a")),
             [MaterialSlot.Gold] = SurfaceStyle.Metal(Rgb.FromHex("#e0b040")),
             [MaterialSlot.Stone] = SurfaceStyle.Matte(look.Backdrop.Lerp(plate, 0.5f)),
             [MaterialSlot.Wood] = SurfaceStyle.Matte(Rgb.FromHex("#7a4c2e")),
-            [MaterialSlot.Abyss] = new SurfaceStyle(PaletteRamp.Create(Ink, RampStyle.Abyss), 0f, 1f, false),
+            [MaterialSlot.Abyss] = new SurfaceStyle(PaletteRamp.Create(Ink, RampStyle.Abyss), 0f, false),
         };
     }
 

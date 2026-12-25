@@ -86,8 +86,11 @@ public sealed class CardUpgradeRulesTests
     {
         var error = Assert.Throws<ArgumentOutOfRangeException>(() => CardInstance.CanBeUpgradedFrom(upgradeLevel));
         Assert.Equal(upgradeLevel, error.ActualValue);
+        Assert.Throws<ArgumentOutOfRangeException>(() => CardUpgradeLevel.Require(upgradeLevel, nameof(upgradeLevel)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Costly.Cost.EnergyAfter(upgradeLevel));
+        Assert.Throws<ArgumentOutOfRangeException>(() => XCost.Cost.XBonusAfter(upgradeLevel));
     }
 
     private static CardDefinition MakeDef(string id, int cost, bool isXCost = false) =>
-        new(new CardDefId(id), id, "Test card", FactionTags.Neutral, new CardCost(cost, isXCost), new CardPlay(CardType.Order, CardTargetRule.AnyAlly));
+        new(new CardDefId(id), id, "Test card", FactionTag.Neutral, new CardCost(cost, isXCost), new CardPlay(CardType.Order, CardTargetRule.AnyAlly));
 }

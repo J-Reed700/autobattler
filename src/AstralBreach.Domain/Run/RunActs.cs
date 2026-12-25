@@ -38,7 +38,16 @@ public static class RunActs
     };
 
     /// <summary>Whether beating <paramref name="actNumber"/>'s boss leads on to another act instead of winning the run directly.</summary>
-    public static bool HasNext(int actNumber) => actNumber < Total;
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="actNumber"/> is not an act.</exception>
+    public static bool HasNext(int actNumber)
+    {
+        if (!IsAct(actNumber))
+        {
+            throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"{actNumber} is not an act; {PlayedRange}.");
+        }
+
+        return actNumber < Total;
+    }
 
     /// <summary>
     /// Whether a run can end in victory in <paramref name="actNumber"/>: the last act's boss wins it, and an earlier act

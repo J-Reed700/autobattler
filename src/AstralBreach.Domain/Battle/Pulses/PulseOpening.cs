@@ -112,7 +112,7 @@ internal sealed class PulseOpening(
     {
         if (sectorScaling.PulseStartManaBonus > 0)
         {
-            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => unit.Stats.Mana.Max > 0))
+            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => unit.UsesMana))
             {
                 effects.GrantMana(unit.Id, unit.Id, sectorScaling.PulseStartManaBonus);
             }

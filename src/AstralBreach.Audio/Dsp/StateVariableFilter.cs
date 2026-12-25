@@ -23,9 +23,14 @@ public sealed class StateVariableFilter
 
     private void Step(double input, double cutoffHz, double q, out double low, out double band)
     {
+        if (!double.IsFinite(q) || q < 0.5)
+        {
+            throw new ArgumentOutOfRangeException(nameof(q), q, "Filter resonance Q must be finite and at least 0.5.");
+        }
+
         double clampedHz = FilterCutoff.Clamp(cutoffHz);
         double g = Math.Tan(Math.PI * clampedHz * SampleRate.Period);
-        double k = 1.0 / Math.Max(0.5, q);
+        double k = 1.0 / q;
         double a1 = 1.0 / (1.0 + (g * (g + k)));
         double a2 = g * a1;
         double a3 = g * a2;

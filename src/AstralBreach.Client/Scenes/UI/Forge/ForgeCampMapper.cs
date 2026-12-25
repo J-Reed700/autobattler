@@ -62,7 +62,7 @@ internal static class ForgeCampMapper
     private static CardArtSubject Portrait(CardDefId cardId, PromotionStage startingStage, IContentCatalog catalog)
     {
         CardDefinition definition = catalog.GetCard(cardId);
-        return new CardArtSubject(definition.Play.CardType, definition.Play.DeployUnitDefId, definition.Name, definition.Description, startingStage);
+        return new CardArtSubject(definition.Play.CardType, definition.Play.DeployUnitDefId, definition.ArtKind, startingStage);
     }
 
     private static ForgeEnchantmentModel Enchantment(CardEnchantmentDefinition enchantment) =>

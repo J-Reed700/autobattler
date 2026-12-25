@@ -25,6 +25,9 @@ internal static class RunProgressRules
             identity.IsNamedForSeedAndCommander,
             $"Saved run ID '{identity.RunId}' is not the ID of a run with its seed and commander.");
         UnreachableStateException.ThrowUnless(
+            Enum.IsDefined(identity.Mode),
+            $"Saved run has undefined battle mode '{identity.Mode}'.");
+        UnreachableStateException.ThrowUnless(
             RunActs.IsAct(actNumber),
             $"Saved run is in Act {actNumber}; {RunActs.PlayedRange}.");
         UnreachableStateException.ThrowUnless(

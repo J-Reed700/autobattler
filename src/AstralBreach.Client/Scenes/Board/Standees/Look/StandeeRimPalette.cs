@@ -13,7 +13,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 internal static class StandeeRimPalette
 {
     public static Color Of(UnitSnapshot unit) =>
-        OfStanding(unit) ?? OfTraits(unit.Profile.Traits ?? []) ?? OfClass(unit.Profile.UnitClass);
+        OfStanding(unit) ?? OfTraits(unit.Profile.Traits) ?? OfClass(unit.Profile.UnitClass);
 
     /// <summary>The color of <paramref name="trait"/>, the one it has on every screen, or null for a trait that draws no rim.</summary>
     public static Color? OfTrait(UnitTrait trait) => DrawsRim(trait) ? AstralPalette.ForTrait(trait) : null;

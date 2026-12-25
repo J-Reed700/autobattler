@@ -91,9 +91,15 @@ public sealed record PixelStamp(
     public static PixelStamp FromEyes(Vector3 worldAnchor, EyeSpec spec)
     {
         ArgumentNullException.ThrowIfNull(spec);
-        int eyeW = Math.Clamp(spec.EyeWidth, 1, 3);
-        int eyeH = Math.Clamp(spec.EyeHeight, 1, 2);
-        int gap = Math.Clamp(spec.InterEyeGap, 1, 5);
+        ArgumentOutOfRangeException.ThrowIfLessThan(spec.EyeWidth, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(spec.EyeWidth, 3);
+        ArgumentOutOfRangeException.ThrowIfLessThan(spec.EyeHeight, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(spec.EyeHeight, 2);
+        ArgumentOutOfRangeException.ThrowIfLessThan(spec.InterEyeGap, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(spec.InterEyeGap, 5);
+        int eyeW = spec.EyeWidth;
+        int eyeH = spec.EyeHeight;
+        int gap = spec.InterEyeGap;
         int totalW = (2 * eyeW) + gap;
         var rows = new List<StampCell[]>();
         if (spec.ShowBrow)

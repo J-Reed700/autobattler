@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 internal sealed class ForgeDecks
 {
     /// <summary>A rest whose figures the rules don't have, so nothing can be repeating the rule's own.</summary>
-    public static readonly ForgeRestSnapshot Rest = new(MaxHpPercent: 40, Heal: 21, HpAfter: 83);
+    public static readonly ForgeRestSnapshot Rest = new(MaxHpPercent: 40, Heal: 21, HpAfter: 83, ActualGain: 21);
 
     public ForgeDecks(IContentCatalog catalog)
     {

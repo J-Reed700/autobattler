@@ -18,6 +18,9 @@ internal sealed class ContentValidationRun
     // An event is left by picking one of its choices, so one with none could never be left.
     private const int LeastEventChoices = 1;
 
+    // An anomaly shrine draws an event from this list, so a catalog with none cannot fill one.
+    private const int LeastAnomalyEvents = 1;
+
     // A battle is won once no enemy is left to fight, so an encounter with none would be won before it began.
     private const int LeastSpawns = 1;
 
@@ -114,6 +117,11 @@ internal sealed class ContentValidationRun
             }
 
             _effects.NoManaLoop($"{at}.ActiveAbility.Effects", unit);
+            _values.InRange($"{at}.CommandPhaseEnergyBonus", unit.Kit.CommandPhaseEnergyBonus >= 0, unit.Kit.CommandPhaseEnergyBonus);
+            if (unit.Profile.WeaponVfx is null)
+            {
+                _log.Report(ContentProblemKind.MissingField, $"{at}.WeaponVfx", string.Empty);
+            }
             _references.OptionalReference($"{at}.Tier2UnlockTriggerId", unit.Promotion.Tier2UnlockTriggerId, _catalog.Augments);
             _triggers.NotOffered($"{at}.Tier2UnlockTriggerId", unit.Promotion.Tier2UnlockTriggerId);
             foreach (TriggerDefinition innate in unit.Kit.InnateTriggers)
@@ -161,7 +169,8 @@ internal sealed class ContentValidationRun
             string deployAt = $"{at}.DeployUnitDefId";
             string augmentAt = $"{at}.AugmentDefId";
             _values.NotNegativeCost($"{at}.EnergyCost", card.Cost.Energy);
-            _values.NotNegativeCost($"{at}.StarCost", card.Cost.Stars);
+            _values.NotNegativeCost($"{at}.EmberCost", card.Cost.Ember);
+            _values.InRange($"{at}.EmbersGranted", card.Play.EmbersGranted >= 0, card.Play.EmbersGranted);
 
             // Unit and Banner cards deploy their unit and Augment cards attach their augment; without the
             // reference the card can never be played.
@@ -184,6 +193,8 @@ internal sealed class ContentValidationRun
             }
 
             _triggers.NotOffered(augmentAt, card.Play.AugmentDefId);
+            _playability.DeployUnitValid(card, at);
+            _playability.CardArtValid(card, at);
 
             _effects.OrderEffects($"{at}.OrderEffects", card);
         }
@@ -230,6 +241,7 @@ internal sealed class ContentValidationRun
         {
             string at = _log.Owner(nameof(_catalog.Commanders), commander.Id.Value);
             _references.Reference($"{at}.UnitDefId", commander.UnitDefId, _catalog.Units);
+            _playability.CommanderUnitValid(commander, at);
             _references.Reference($"{at}.StartingRelicId", commander.StartingKit.RelicId, _catalog.Relics);
             // A run's deck never drops below the minimum and restore refuses a save that does, so a smaller
             // starter deck would start runs whose first save cannot be loaded.
@@ -255,6 +267,10 @@ internal sealed class ContentValidationRun
             string at = _log.Owner(nameof(_catalog.Items), item.Id.Value);
             CheckOpening(at, item.Opening);
             _passives.Item($"{at}.Passives", item.Passives);
+            if (item.ArtKind is null)
+            {
+                _log.Report(ContentProblemKind.MissingField, $"{at}.ArtKind", string.Empty);
+            }
         }
     }
 
@@ -268,11 +284,11 @@ internal sealed class ContentValidationRun
 
     private void CheckAnomalyEvents()
     {
+        _values.AtLeast(_log.Section(nameof(_catalog.AnomalyEvents)), _catalog.AnomalyEvents.Count, LeastAnomalyEvents);
         foreach (AnomalyEventDefinition anomalyEvent in Ordered(_catalog.AnomalyEvents.Values, e => e.Id.Value))
         {
             string at = _log.Owner(nameof(_catalog.AnomalyEvents), anomalyEvent.Id.Value);
             _values.AtLeast($"{at}.Choices", anomalyEvent.Choices.Count, LeastEventChoices);
-            _playability.AnomalyDescribed(anomalyEvent, at);
         }
     }
 
@@ -294,6 +310,10 @@ internal sealed class ContentValidationRun
             _triggers.Answers($"{owner}.TriggerId", relic.Trigger);
             _triggers.NotOffered($"{owner}.TriggerId", relic.Trigger);
             _passives.Relic($"{owner}.Modifiers", relic.Modifiers);
+            if (relic.ArtKind is null)
+            {
+                _log.Report(ContentProblemKind.MissingField, $"{owner}.ArtKind", string.Empty);
+            }
             if (relic.Trigger is null
                 && relic.Modifiers == RelicPassiveModifiers.None
                 && !_log.LoaderReportedAt($"{owner}.TriggerId")

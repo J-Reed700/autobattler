@@ -75,15 +75,17 @@ internal sealed class PolarityLighting
             return (_actKeyColor, BaseKeyEnergy, _actPlayerRimColor);
         }
 
-        if (_polarity == BattlePolarity.Solar)
+        return _polarity switch
         {
-            Color solarKey = _actKeyColor.Lerp(BoardPalette.SolarKeyTint, 0.52f);
-            Color solarRim = _actPlayerRimColor.Lerp(AstralPalette.SolarAmber, 0.38f);
-            return (solarKey, SolarKeyEnergy, solarRim);
-        }
-
-        Color umbralKey = _actKeyColor.Lerp(BoardPalette.UmbralKeyTint, 0.52f);
-        Color umbralRim = _actPlayerRimColor.Lerp(AstralPalette.UmbralViolet, 0.38f);
-        return (umbralKey, UmbralKeyEnergy, umbralRim);
+            BattlePolarity.Solar => (
+                _actKeyColor.Lerp(BoardPalette.SolarKeyTint, 0.52f),
+                SolarKeyEnergy,
+                _actPlayerRimColor.Lerp(AstralPalette.SolarAmber, 0.38f)),
+            BattlePolarity.Umbral => (
+                _actKeyColor.Lerp(BoardPalette.UmbralKeyTint, 0.52f),
+                UmbralKeyEnergy,
+                _actPlayerRimColor.Lerp(AstralPalette.UmbralViolet, 0.38f)),
+            _ => throw new ArgumentOutOfRangeException(nameof(_polarity), _polarity, "Unsupported battle polarity.")
+        };
     }
 }

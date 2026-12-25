@@ -56,7 +56,7 @@ public sealed class TraitSynergies
     public int ForgeArmamentShield => _table.Forge.ArmamentShield.At(TierOf(UnitTrait.Forge));
 
     /// <summary>The Stars the side gains as each pulse starts; only the player's Forge grants them.</summary>
-    public int ForgePulseStars => ForgePulseGiftOf(ForgePulseGift.Stars);
+    public int ForgePulseEmbers => ForgePulseGiftOf(ForgePulseGift.Embers);
 
     /// <summary>The shield each of the side's Forge units gains as each pulse starts.</summary>
     public int ForgePulseShield => ForgePulseGiftOf(ForgePulseGift.ForgeUnitShield);

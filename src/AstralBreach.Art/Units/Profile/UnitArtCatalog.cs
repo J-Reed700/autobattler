@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Numerics;
 using PixelForge.Composition;
 using PixelForge.Palette;
@@ -14,6 +15,23 @@ namespace AstralBreach.Art.Units.Profile;
 /// </summary>
 public static class UnitArtCatalog
 {
+    private static readonly ImmutableArray<PortraitBackdropStyle> BackdropPool =
+    [
+        PortraitBackdropStyle.Halo,
+        PortraitBackdropStyle.Arch,
+        PortraitBackdropStyle.HexGrid,
+        PortraitBackdropStyle.DiagonalRays,
+        PortraitBackdropStyle.Vignette,
+    ];
+
+    private static readonly ImmutableArray<LightMood> LightPool =
+    [
+        LightMood.Standard,
+        LightMood.DramaticRim,
+        LightMood.ForgeUnderlight,
+        LightMood.ZenithHero,
+    ];
+
     public static UnitArtRecipe For(string unitDefId, UnitArtProfile profile)
     {
         ArgumentNullException.ThrowIfNull(profile);
@@ -31,7 +49,7 @@ public static class UnitArtCatalog
             Hook: PickHook(profile, s),
             Pattern: PickPattern(profile, s),
             Light: PickLight(profile, s),
-            Backdrop: (PortraitBackdropStyle)(StableHash.Of(s, 17) % 5u))
+            Backdrop: BackdropPool[(int)(StableHash.Of(s, 17) % (uint)BackdropPool.Length)])
         {
             PoseVariant = (int)(StableHash.Of(s, 11) % 3u),
             AccentHueShift = (StableHash.Unit(s, 13) - 0.5f) * 28f,
@@ -57,6 +75,18 @@ public static class UnitArtCatalog
         LightMood.ForgeUnderlight => LightRig.ForgeUnderlight(energy),
         LightMood.ZenithHero => LightRig.ZenithHero(energy),
         _ => throw new ArgumentOutOfRangeException(nameof(mood), mood, "Unsupported light mood."),
+    };
+
+    public static bool HasFaceStamp(FaceExpression expression) => expression switch
+    {
+        FaceExpression.Neutral or FaceExpression.None => false,
+        FaceExpression.Stern
+        or FaceExpression.Fierce
+        or FaceExpression.ArcaneGlow
+        or FaceExpression.Scarred
+        or FaceExpression.VisorSlit
+        or FaceExpression.SkullGlow => true,
+        _ => throw new ArgumentOutOfRangeException(nameof(expression), expression, "Unsupported face expression."),
     };
 
     public static PixelStamp? ToFaceStamp(FaceExpression expression, Vector3 anchor) => expression switch
@@ -106,10 +136,10 @@ public static class UnitArtCatalog
 
     private static FaceExpression PickExpression(UnitArtProfile profile, uint seed)
     {
-        Humans.HumanoidArchetype archetype = Humans.ArchetypeClassifier.Classify(profile.Loadout);
-        bool wearsClosedHelm = profile.Plan == BodyPlan.Armoured
-            || profile.Loadout.Head is HeadKind.Crested or HeadKind.Horned
-            || (profile.Loadout.Head == HeadKind.Visor && archetype is Humans.HumanoidArchetype.Bulwark or Humans.HumanoidArchetype.Vanguard);
+        Humans.HumanoidArchetype archetype = profile.Plan == BodyPlan.Armoured
+            ? Humans.HumanoidArchetype.Bulwark
+            : Humans.ArchetypeClassifier.Classify(profile.Loadout);
+        bool wearsClosedHelm = Humans.HumanHead.WearsClosedHelm(profile.Loadout.Head, archetype);
         if (profile.Loadout.Head == HeadKind.Skull)
         {
             return FaceExpression.SkullGlow;
@@ -160,7 +190,8 @@ public static class UnitArtCatalog
             UnitFaction.Eclipse => EmblemMark.Crescent,
             UnitFaction.Kinetic => EmblemMark.Chevron,
             UnitFaction.Void => EmblemMark.VoidEye,
-            _ => EmblemMark.Chevron,
+            UnitFaction.Neutral => EmblemMark.Chevron,
+            _ => throw new ArgumentOutOfRangeException(nameof(profile), profile.Faction, "Unsupported unit faction."),
         };
     }
 
@@ -204,12 +235,14 @@ public static class UnitArtCatalog
             UnitFaction.Forge => (StableHash.Of(seed, 37) & 1u) == 0 ? ArmorPatternKind.Rivets : ArmorPatternKind.PanelLines,
             UnitFaction.Chrono or UnitFaction.Void => (StableHash.Of(seed, 37) & 1u) == 0 ? ArmorPatternKind.RuneGlow : ArmorPatternKind.Stripes,
             UnitFaction.Eclipse => (StableHash.Of(seed, 37) & 1u) == 0 ? ArmorPatternKind.RuneGlow : ArmorPatternKind.TrimBand,
-            _ => (StableHash.Of(seed, 37) % 3u) switch
+            UnitFaction.Aegis or UnitFaction.Kinetic or UnitFaction.Neutral => (StableHash.Of(seed, 37) % 3u) switch
             {
                 0 => ArmorPatternKind.PanelLines,
                 1 => ArmorPatternKind.TrimBand,
-                _ => ArmorPatternKind.Stripes,
+                2 => ArmorPatternKind.Stripes,
+                _ => throw new InvalidOperationException("Unexpected pattern modulo value."),
             },
+            _ => throw new ArgumentOutOfRangeException(nameof(profile), profile.Faction, "Unsupported unit faction."),
         };
     }
 
@@ -218,6 +251,7 @@ public static class UnitArtCatalog
         UnitFaction.Forge => LightMood.ForgeUnderlight,
         UnitFaction.Ossuary or UnitFaction.Void => LightMood.DramaticRim,
         UnitFaction.Aegis or UnitFaction.Eclipse => (StableHash.Of(seed, 41) & 1u) == 0 ? LightMood.ZenithHero : LightMood.Standard,
-        _ => (LightMood)(StableHash.Of(seed, 41) % 4u),
+        UnitFaction.Chrono or UnitFaction.Kinetic or UnitFaction.Neutral => LightPool[(int)(StableHash.Of(seed, 41) % (uint)LightPool.Length)],
+        _ => throw new ArgumentOutOfRangeException(nameof(profile), profile.Faction, "Unsupported unit faction."),
     };
 }

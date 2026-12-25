@@ -49,9 +49,9 @@ internal static class CardDossierView
         content.AddChild(titleRow);
 
         titleRow.AddChild(CostSquare.Create(header.Cost, CostTone.Printed));
-        if (header.StarCost is CardStarCost starCost)
+        if (header.EmberCost is CardEmberCost emberCost)
         {
-            AddStarCost(titleRow, starCost);
+            AddEmberCost(titleRow, emberCost);
         }
 
         VBoxContainer titleCol = DossierTitle.Column(1);
@@ -60,11 +60,11 @@ internal static class CardDossierView
         titleCol.AddChild(DossierLabels.Name(header.Name));
     }
 
-    private static void AddStarCost(HBoxContainer titleRow, CardStarCost starCost)
+    private static void AddEmberCost(HBoxContainer titleRow, CardEmberCost emberCost)
     {
         PanelContainer starPanel = Badge(new Vector2(30, 26));
         Label starLabel = Centered(new Label { MouseFilter = Control.MouseFilterEnum.Ignore });
-        CardStarCostPill.Show(starPanel, starLabel, starCost);
+        CardEmberCostPill.Show(starPanel, starLabel, emberCost);
         titleRow.AddChild(starPanel);
         starPanel.AddChild(starLabel);
     }

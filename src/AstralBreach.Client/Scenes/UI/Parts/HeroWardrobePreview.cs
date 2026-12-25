@@ -99,7 +99,7 @@ internal sealed partial class HeroWardrobePreview : PanelContainer
         var heroic = new HeroicCardCosmetic(look.Frame, look.ActiveSet);
         _miniCardShell.AddThemeStyleboxOverride(
             "panel",
-            CardFrameStyler.CreateCardShellStyle(AstralPalette.AccentBrass, isSelected: false, isHovered: false, isAffordable: true, isHeroic: true, heroic));
+            CardFrameStyler.CreateCardShellStyle(AstralPalette.AccentBrass, AstralPalette.CardShellResting, isSelected: false, isHovered: false, isHeroic: true, heroic));
         _miniCardStrip.Color = CardFrameStyler.ResolveHeroicStripColor(AstralPalette.AccentBrass, isAffordable: true, isHeroic: true, heroic);
         CardBannerBuilder.ApplyBannerShader(_miniCardBanner, AstralPalette.AccentBrass, BannerBrightness.Lit, AstralPalette.SurfaceElevated);
         CardBannerBuilder.ApplyHeroicFoil(_miniCardBanner, look.Frame, look.ActiveSet);

@@ -54,9 +54,9 @@ internal static class UiThemeBuilder
 
     private static void ApplyScrollbars(Theme theme)
     {
-        StyleBoxFlat scrollTrack = MakeScrollBox(new Color(0.05f, 0.06f, 0.08f, 0.55f), margin: 3);
-        StyleBoxFlat scrollGrabber = MakeScrollBox(new Color(0.24f, 0.28f, 0.36f, 0.85f), margin: 0);
-        StyleBoxFlat scrollGrabberHover = MakeScrollBox(new Color(0.38f, 0.44f, 0.54f, 0.95f), margin: 0);
+        StyleBoxFlat scrollTrack = MakeScrollBox(AstralPalette.ScrollTrack, margin: 3);
+        StyleBoxFlat scrollGrabber = MakeScrollBox(AstralPalette.ScrollGrabber, margin: 0);
+        StyleBoxFlat scrollGrabberHover = MakeScrollBox(AstralPalette.ScrollGrabberHover, margin: 0);
 
         foreach (string barType in new[] { "VScrollBar", "HScrollBar" })
         {

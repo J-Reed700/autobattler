@@ -28,7 +28,22 @@ public sealed class BattleClock
     /// </summary>
     public int Advance(double elapsedSeconds, float speedMultiplier, BattleModeKind mode, bool cardFocused)
     {
-        float bulletTimeFactor = mode == BattleModeKind.RealtimeBlitz && cardFocused ? BulletTimeFactor : 1.0f;
+        if (!double.IsFinite(elapsedSeconds) || elapsedSeconds < 0.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(elapsedSeconds), elapsedSeconds, "Elapsed seconds must be finite and non-negative.");
+        }
+
+        if (!float.IsFinite(speedMultiplier) || speedMultiplier < 0.0f)
+        {
+            throw new ArgumentOutOfRangeException(nameof(speedMultiplier), speedMultiplier, "Speed multiplier must be finite and non-negative.");
+        }
+
+        float bulletTimeFactor = mode switch
+        {
+            BattleModeKind.RealtimeBlitz => cardFocused ? BulletTimeFactor : 1.0f,
+            BattleModeKind.TacticalClash => 1.0f,
+            _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, "Unknown battle mode.")
+        };
         _bankedSeconds += elapsedSeconds * speedMultiplier * bulletTimeFactor;
 
         int ticks = (int)(_bankedSeconds / TickIntervalSeconds);

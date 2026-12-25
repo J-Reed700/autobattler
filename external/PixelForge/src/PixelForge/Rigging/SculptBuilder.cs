@@ -122,8 +122,7 @@ public sealed class SculptBuilder
         ArgumentNullException.ThrowIfNull(shape);
         Quaternion rot = rotation ?? Quaternion.Identity;
         Add(shape, at, material, rot, blend);
-        var mirroredRot = new Quaternion(rot.X, -rot.Y, -rot.Z, rot.W);
-        return Add(shape.MirroredX(), at with { X = -at.X }, material, mirroredRot, blend);
+        return Add(shape.MirroredX(), at with { X = -at.X }, material, Rotations.MirrorX(rot), blend);
     }
 
     public SculptBuilder BevelBox(Vector3 at, Vector3 halfExtents, float chamfer, MaterialSlot material, Quaternion? rotation = null, float blend = 0f) =>
@@ -194,16 +193,6 @@ public sealed class SculptBuilder
         float blend = 0f) =>
         Add(new PolygonExtrudeShape(vertices, halfDepth, bevel), at, material, rotation, blend);
 
-    /// <summary>Adds a surface of revolution around the local +Y axis from a 2D (radius, y) profile.</summary>
-    public SculptBuilder Lathe(
-        Vector3 at,
-        ImmutableArray<Vector2> profile,
-        MaterialSlot material,
-        float bevel = 0f,
-        Quaternion? rotation = null,
-        float blend = 0f) =>
-        Add(new LatheShape(profile, bevel), at, material, rotation, blend);
-
     /// <summary>Adds a radially fluted surface of revolution for pleated capes, skirts and mantles.</summary>
     public SculptBuilder FlutedLathe(
         Vector3 at,
@@ -212,9 +201,8 @@ public sealed class SculptBuilder
         int foldCount,
         MaterialSlot material,
         float bevel = 0f,
-        Quaternion? rotation = null,
-        float foldPhase = 0f) =>
-        Add(new LatheShape(profile, bevel, foldAmplitude, foldCount, foldPhase), at, material, rotation);
+        Quaternion? rotation = null) =>
+        Add(new LatheShape(profile, bevel, foldAmplitude, foldCount), at, material, rotation);
 
     /// <summary>Adds a hollow onion shell wrapping <paramref name="inner"/>.</summary>
     public SculptBuilder Shell(ISdfShape inner, float thickness, Vector3 at, MaterialSlot material, Quaternion? rotation = null, float blend = 0f) =>
@@ -227,8 +215,4 @@ public sealed class SculptBuilder
     /// <summary>Adds a smooth quadratic Bézier tapered tube.</summary>
     public SculptBuilder BezierTube(Vector3 a, Vector3 b, Vector3 c, float radiusStart, float radiusEnd, MaterialSlot material, float blend = 0f) =>
         Add(new QuadraticBezierShape(a, b, c, radiusStart, radiusEnd), Vector3.Zero, material, null, blend);
-
-    /// <summary>Adds a bent or twisted shape.</summary>
-    public SculptBuilder Deformed(ISdfShape inner, DeformKind kind, float amount, Vector3 at, MaterialSlot material, Quaternion? rotation = null, float blend = 0f) =>
-        Add(new DeformedShape(inner, kind, amount), at, material, rotation, blend);
 }

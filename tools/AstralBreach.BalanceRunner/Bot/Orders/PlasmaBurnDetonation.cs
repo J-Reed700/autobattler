@@ -15,18 +15,20 @@ internal sealed class PlasmaBurnDetonation : IOrderTactic
     /// <summary>The Plasma Burn stacks from which the bot detonates whether or not it kills.</summary>
     public const int StacksWorthDetonating = 4;
 
-    private const int MinSplashRadius = 1;
-
-    private const int MinDamagePerStack = 1;
-
     public bool Takes(CardDefinition order) => CardEffects.Has<DetonatePlasmaBurnAction>(order);
 
     public TargetChoice Choose(OrderPlay play)
     {
         BoardView view = play.View;
         DetonatePlasmaBurnAction detonation = CardEffects.First<DetonatePlasmaBurnAction>(play.Order);
-        int radius = Math.Max(MinSplashRadius, detonation.SplashRadius);
-        int perStack = Math.Max(MinDamagePerStack, detonation.DamagePerStackFor(view.Snapshot.Resources.Conduit));
+        int radius = detonation.SplashRadius >= 1
+            ? detonation.SplashRadius
+            : throw new InvalidOperationException($"Card {play.Order.Id} has non-positive Plasma Burn splash radius ({detonation.SplashRadius}).");
+        int perStack = detonation.DamagePerStackFor(view.Snapshot.Resources.Conduit);
+        if (perStack < 1)
+        {
+            throw new InvalidOperationException($"Card {play.Order.Id} deals non-positive Plasma Burn detonation damage ({perStack}).");
+        }
 
         UnitSnapshot target = view.Enemies
             .OrderByDescending(Stacks)

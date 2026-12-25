@@ -14,6 +14,9 @@ public sealed class RunTelemetryMapperTests
     [Fact]
     public void ARunAtNoDepthShowsNone() => Assert.Null(RunTelemetryMapper.Depth(0));
 
+    [Fact]
+    public void ANegativeDepthIsRefused() => Assert.Throws<ArgumentOutOfRangeException>(() => RunTelemetryMapper.Depth(-1));
+
     [Theory]
     [InlineData(1, false)]
     [InlineData(2, false)]

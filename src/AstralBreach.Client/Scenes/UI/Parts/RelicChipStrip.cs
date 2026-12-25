@@ -9,6 +9,7 @@ namespace AstralBreach.Client.Scenes.UI.Parts;
 public sealed class RelicChipStrip
 {
     private readonly HBoxContainer _strip;
+    private RelicChipReading[]? _rendered;
 
     /// <summary>Builds the empty strip at the end of <paramref name="row"/>.</summary>
     public RelicChipStrip(HBoxContainer row)
@@ -28,15 +29,39 @@ public sealed class RelicChipStrip
         scroll.AddChild(_strip);
     }
 
-    /// <summary>Replaces the chips with one per relic of <paramref name="relics"/>.</summary>
+    /// <summary>Replaces the chips with one per relic of <paramref name="relics"/> when they differ from what is already shown.</summary>
     public void Show(IReadOnlyList<RelicChipReading> relics)
     {
         ArgumentNullException.ThrowIfNull(relics);
+        if (_rendered is not null && Matches(_rendered, relics))
+        {
+            return;
+        }
+
+        _rendered = [.. relics];
         NodeChildren.Clear(_strip);
-        foreach (RelicChipReading relic in relics)
+        foreach (RelicChipReading relic in _rendered)
         {
             _strip.AddChild(Chip(relic));
         }
+    }
+
+    private static bool Matches(RelicChipReading[] previous, IReadOnlyList<RelicChipReading> current)
+    {
+        if (previous.Length != current.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < previous.Length; i++)
+        {
+            if (previous[i] != current[i])
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     // The relic's name in a hairline tray, edged on the left in its rarity's color, naming the relic in full on hover.

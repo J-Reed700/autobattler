@@ -58,7 +58,8 @@ public static class PortraitComposer
             PortraitBackdropStyle.Vignette => PaintVignette(x, y, width, height, ramp, halo, dither),
             PortraitBackdropStyle.DiagonalRays => PaintRays(x, y, width, height, ramp, halo, dither),
             PortraitBackdropStyle.HexGrid => PaintHexGrid(x, y, width, height, ramp, halo, dither),
-            _ => PaintHalo(x, y, width, height, ramp, halo, dither),
+            PortraitBackdropStyle.Halo => PaintHalo(x, y, width, height, ramp, halo, dither),
+            _ => throw new ArgumentOutOfRangeException(nameof(style), style, "Unsupported portrait backdrop style."),
         };
     }
 

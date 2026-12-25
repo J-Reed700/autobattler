@@ -3,12 +3,10 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Spatial;
 
-public interface IHexGridReadOnly
+public interface IHexGridReadOnly : IHexNavigationGrid
 {
     int Columns { get; }
     int Rows { get; }
-    bool IsInBounds(HexCoord coord);
-    bool IsOccupied(HexCoord coord);
     UnitId? GetOccupant(HexCoord coord);
     HexCoord? GetUnitPosition(UnitId unitId);
     UnitFootprint FootprintOf(UnitId unitId);
@@ -18,9 +16,8 @@ public interface IHexGridReadOnly
     int DistanceFromHexToUnit(HexCoord hex, UnitId unit);
     IReadOnlyList<HexCoord> NeighborsOf(UnitId unit);
     IReadOnlyCollection<HexCoord> AllHexes { get; }
-    IEnumerable<HexCoord> GetValidNeighbors(HexCoord coord);
     bool IsInStartingZone(Faction faction, HexCoord coord);
     bool IsOnFrontline(HexCoord coord);
-    HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null);
+    HexCoord? FindNearestOpenHex(HexCoord origin);
     HexCoord? FindNearestOpenAnchor(HexCoord origin, UnitFootprint footprint);
 }

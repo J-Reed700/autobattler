@@ -1,3 +1,4 @@
+using PixelForge.Composition;
 using PixelForge.Imaging;
 using PixelForge.Rendering;
 using PixelForge.Sdf;

@@ -22,4 +22,7 @@ public sealed class RunProbe
 
     /// <summary>Snapshot of the battle in progress, or null between battles.</summary>
     public BattleSnapshot? Battle => _currentSession()?.ActiveBattle?.GetSnapshot();
+
+    /// <summary>Layout of the battle board in progress, or null between battles.</summary>
+    public BattleBoardSnapshot? BattleBoard => _currentSession()?.ActiveBattle?.Board;
 }

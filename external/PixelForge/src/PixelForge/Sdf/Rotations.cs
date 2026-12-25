@@ -14,6 +14,9 @@ public static class Rotations
 
     public static Quaternion AboutZ(float degrees) => Quaternion.CreateFromAxisAngle(Vector3.UnitZ, Radians(degrees));
 
+    /// <summary>Reflects an orientation across the YZ plane (matching <see cref="ISdfShape.MirroredX"/>).</summary>
+    public static Quaternion MirrorX(Quaternion rotation) => new(rotation.X, -rotation.Y, -rotation.Z, rotation.W);
+
     /// <summary>The rotation that turns local +Y onto <paramref name="direction"/>: how long parts are aimed.</summary>
     public static Quaternion AimY(Vector3 direction)
     {

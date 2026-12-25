@@ -9,8 +9,9 @@
     "deployUnitDefId": "aegis_bulwark",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Starter"
+    "factionTag": "Aegis",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_flux_battery",
@@ -22,8 +23,9 @@
     "deployUnitDefId": "flux_battery",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Starter"
+    "factionTag": "Aegis",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_railgunner",
@@ -35,8 +37,9 @@
     "deployUnitDefId": "railgunner",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Starter"
+    "factionTag": "Aegis",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_phase_stalker",
@@ -48,8 +51,9 @@
     "deployUnitDefId": "phase_stalker",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Starter"
+    "factionTag": "Chrono",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_bone_drone",
@@ -61,8 +65,9 @@
     "deployUnitDefId": "bone_drone",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Starter"
+    "factionTag": "Neutral",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_hardlight_pylon",
@@ -74,8 +79,9 @@
     "deployUnitDefId": "hardlight_pylon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Starter"
+    "factionTag": "Aegis",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_mana_relay",
@@ -87,8 +93,9 @@
     "deployUnitDefId": "mana_relay",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_hardlight_link",
@@ -100,8 +107,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_hardlight_link",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Starter"
+    "factionTag": "Aegis",
+    "rarity": "Starter",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_shield_reflect",
@@ -113,8 +121,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_shield_reflect",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_overclock_protocol",
@@ -126,8 +135,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_overclock_protocol",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_blight_capacitor",
@@ -139,8 +149,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_blight_capacitor",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Starter"
+    "factionTag": "Neutral",
+    "rarity": "Starter",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_aegis_dome",
@@ -202,8 +213,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Starter"
+    "factionTag": "Aegis",
+    "rarity": "Starter",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_siphon_surge",
@@ -240,8 +252,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_stasis_bolt",
@@ -288,8 +301,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_phase_step",
@@ -333,8 +347,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Starter"
+    "factionTag": "Neutral",
+    "rarity": "Starter",
+    "artKind": "OrderShift"
   },
   {
     "id": "card_orbital_lance",
@@ -377,8 +392,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_chitin_reaver",
@@ -390,8 +406,9 @@
     "deployUnitDefId": "chitin_reaver",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_plague_harvester",
@@ -403,8 +420,9 @@
     "deployUnitDefId": "plague_harvester",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Starter"
+    "factionTag": "Ossuary",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_blight_spitter",
@@ -416,8 +434,9 @@
     "deployUnitDefId": "blight_spitter",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Starter"
+    "factionTag": "Ossuary",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_ossuary_behemoth",
@@ -429,8 +448,9 @@
     "deployUnitDefId": "ossuary_behemoth",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_nanite_wisp",
@@ -442,8 +462,9 @@
     "deployUnitDefId": "nanite_wisp",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Starter"
+    "factionTag": "Ossuary",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_soul_furnace",
@@ -455,8 +476,9 @@
     "deployUnitDefId": "soul_furnace",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Starter"
+    "factionTag": "Ossuary",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_sanguine_harvest",
@@ -468,8 +490,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_sanguine_harvest",
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_necrotic_surge",
@@ -481,8 +504,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_necrotic_surge",
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_blight_detonation",
@@ -509,8 +533,9 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_ritual_sacrifice",
@@ -552,8 +577,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Starter"
+    "factionTag": "Ossuary",
+    "rarity": "Starter",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_plague_miasma",
@@ -607,8 +633,9 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_bone_tide",
@@ -632,8 +659,9 @@
         }
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_chrono_warden",
@@ -645,8 +673,9 @@
     "deployUnitDefId": "chrono_warden",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Starter"
+    "factionTag": "Chrono",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_arc_sentinel",
@@ -658,8 +687,9 @@
     "deployUnitDefId": "arc_sentinel",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_aether_surge",
@@ -681,8 +711,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_emergency_repair",
@@ -752,8 +783,9 @@
         ]
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_seraphina_solar_vanguard",
@@ -765,8 +797,9 @@
     "deployUnitDefId": "seraphina_solar_vanguard",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Heroic"
+    "factionTag": "Aegis",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_vex9_rift_phantom",
@@ -778,8 +811,9 @@
     "deployUnitDefId": "vex9_rift_phantom",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Heroic"
+    "factionTag": "Neutral",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_morthos_ossuary_sovereign",
@@ -791,8 +825,9 @@
     "deployUnitDefId": "morthos_ossuary_sovereign",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Heroic"
+    "factionTag": "Ossuary",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_chronos4_temporal_archon",
@@ -804,8 +839,9 @@
     "deployUnitDefId": "chronos4_temporal_archon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Heroic"
+    "factionTag": "Chrono",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_aether_extractor",
@@ -817,8 +853,9 @@
     "deployUnitDefId": "aether_extractor",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_flux_siphon",
@@ -830,8 +867,9 @@
     "deployUnitDefId": "flux_siphon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_void_leech",
@@ -843,8 +881,9 @@
     "deployUnitDefId": "void_leech",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_dark_pact",
@@ -870,8 +909,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_recycle_protocol",
@@ -911,8 +951,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_temporal_battery",
@@ -933,8 +974,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_astral_nova",
@@ -976,8 +1018,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_bastion_protocol",
@@ -1031,8 +1074,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_overclocked_relay",
@@ -1062,8 +1106,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_aether_conduit",
@@ -1075,8 +1120,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_aether_conduit",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_scavengers_mark",
@@ -1088,8 +1134,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_scavengers_mark",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_emergency_siphon",
@@ -1124,8 +1171,9 @@
         "energy": 2
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_soul_harvest",
@@ -1160,8 +1208,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_temporal_executioner",
@@ -1173,8 +1222,9 @@
     "deployUnitDefId": "temporal_executioner",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Starter"
+    "factionTag": "Chrono",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_chrono_lancer",
@@ -1186,8 +1236,9 @@
     "deployUnitDefId": "chrono_lancer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Starter"
+    "factionTag": "Chrono",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_rift_obelisk",
@@ -1199,8 +1250,9 @@
     "deployUnitDefId": "rift_obelisk",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Starter"
+    "factionTag": "Chrono",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_chrono_reaper_edge",
@@ -1212,8 +1264,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_chrono_reaper_edge",
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Starter"
+    "factionTag": "Chrono",
+    "rarity": "Starter",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_reapers_toll",
@@ -1269,8 +1322,9 @@
         ]
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Rare"
+    "factionTag": "Chrono",
+    "rarity": "Rare",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_time_fracture",
@@ -1325,8 +1379,9 @@
         ]
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Rare"
+    "factionTag": "Chrono",
+    "rarity": "Rare",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_aegis_siege_mortar",
@@ -1338,8 +1393,9 @@
     "deployUnitDefId": "aegis_siege_mortar",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_aegis_paladin_mech",
@@ -1351,8 +1407,9 @@
     "deployUnitDefId": "aegis_paladin_mech",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_aegis_overdrive_spire",
@@ -1364,8 +1421,9 @@
     "deployUnitDefId": "aegis_overdrive_spire",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_ossuary_brood_mother",
@@ -1377,8 +1435,9 @@
     "deployUnitDefId": "ossuary_brood_mother",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_ossuary_acid_stalker",
@@ -1390,8 +1449,9 @@
     "deployUnitDefId": "ossuary_acid_stalker",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_ossuary_mire_totem",
@@ -1403,8 +1463,9 @@
     "deployUnitDefId": "ossuary_mire_totem",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_chrono_sniper",
@@ -1416,8 +1477,9 @@
     "deployUnitDefId": "chrono_sniper",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_chrono_vanguard",
@@ -1429,8 +1491,9 @@
     "deployUnitDefId": "chrono_vanguard",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_chrono_rift_weaver",
@@ -1442,8 +1505,9 @@
     "deployUnitDefId": "chrono_rift_weaver",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Rare"
+    "factionTag": "Chrono",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_chrono_sovereign_valkyrie",
@@ -1455,8 +1519,9 @@
     "deployUnitDefId": "chrono_sovereign_valkyrie",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Heroic"
+    "factionTag": "Chrono",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_neutral_scrap_golem",
@@ -1468,8 +1533,9 @@
     "deployUnitDefId": "neutral_scrap_golem",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_neutral_command_turret",
@@ -1481,8 +1547,9 @@
     "deployUnitDefId": "neutral_command_turret",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_aug_kinetic_core",
@@ -1494,8 +1561,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_kinetic_core",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_aug_plasma_capacitors",
@@ -1507,8 +1575,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_plasma_capacitors",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_aug_venom_glands",
@@ -1520,8 +1589,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_venom_glands",
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_aug_spore_reincarnation",
@@ -1533,8 +1603,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_spore_reincarnation",
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_aug_chrono_capacitor",
@@ -1546,8 +1617,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_chrono_capacitor",
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_aug_execution_matrix",
@@ -1559,8 +1631,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_execution_matrix",
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Rare"
+    "factionTag": "Chrono",
+    "rarity": "Rare",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_aug_phase_reactor",
@@ -1572,8 +1645,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_phase_reactor",
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_aug_tactical_uplink",
@@ -1585,8 +1659,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_tactical_uplink",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_aug_aegis_plating",
@@ -1598,8 +1673,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_aegis_plating",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_aug_vampiric_siphon",
@@ -1611,8 +1687,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_vampiric_siphon",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "card_command_overdrive",
@@ -1662,8 +1739,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_emp_barrage",
@@ -1704,8 +1782,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_field_promotion",
@@ -1736,9 +1815,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_orbital_barrage",
@@ -1807,9 +1887,10 @@
         ]
       }
     ],
-    "factionTag": "aegis",
+    "factionTag": "Aegis",
     "rarity": "Heroic",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_symbiotic_frenzy",
@@ -1872,8 +1953,9 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_virulent_burst",
@@ -1922,8 +2004,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_hive_surge",
@@ -1983,8 +2066,9 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_abyssal_bloom",
@@ -2041,8 +2125,9 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Heroic"
+    "factionTag": "Ossuary",
+    "rarity": "Heroic",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_chrono_overclock",
@@ -2086,8 +2171,9 @@
         ]
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_stasis_field",
@@ -2136,8 +2222,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_temporal_shift",
@@ -2171,8 +2258,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_crimson_harvest",
@@ -2215,8 +2303,9 @@
         ]
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Rare"
+    "factionTag": "Chrono",
+    "rarity": "Rare",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_singularity_collapse",
@@ -2274,8 +2363,9 @@
         ]
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Heroic"
+    "factionTag": "Chrono",
+    "rarity": "Heroic",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_tactical_salvo",
@@ -2317,8 +2407,9 @@
         ]
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_aegis_cleanse",
@@ -2362,8 +2453,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_forge_anvil_smith",
@@ -2375,8 +2467,9 @@
     "deployUnitDefId": "forge_anvil_smith",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Starter"
+    "factionTag": "Forge",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_forge_ember_drone",
@@ -2388,8 +2481,9 @@
     "deployUnitDefId": "forge_ember_drone",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Starter"
+    "factionTag": "Forge",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_forge_bastion_knight",
@@ -2401,8 +2495,9 @@
     "deployUnitDefId": "forge_bastion_knight",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_forge_star_cannon",
@@ -2414,8 +2509,9 @@
     "deployUnitDefId": "forge_star_cannon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_forge_world_anvil",
@@ -2427,8 +2523,9 @@
     "deployUnitDefId": "forge_world_anvil",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Starter"
+    "factionTag": "Forge",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_forge_solar_titan",
@@ -2440,8 +2537,9 @@
     "deployUnitDefId": "forge_solar_titan",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Heroic"
+    "factionTag": "Forge",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_arm_starforged_glaive",
@@ -2453,8 +2551,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_starforged_glaive",
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Starter"
+    "factionTag": "Forge",
+    "rarity": "Starter",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_arm_gilded_plate",
@@ -2466,8 +2565,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_gilded_plate",
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Starter"
+    "factionTag": "Forge",
+    "rarity": "Starter",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_arm_solar_aura_core",
@@ -2479,8 +2579,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_solar_aura_core",
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Rare"
+    "factionTag": "Forge",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_stoke_the_forge",
@@ -2500,9 +2601,10 @@
         "shieldBonus": 10
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Starter",
-    "starsGranted": 1
+    "embersGranted": 1,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_celestial_hoard",
@@ -2519,10 +2621,11 @@
         "cards": 1
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Common",
     "exhaustsOnPlay": true,
-    "starsGranted": 2
+    "embersGranted": 2,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_hammer_of_dawn",
@@ -2559,9 +2662,10 @@
         "shieldBonus": 8
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Starter",
-    "starCost": 2
+    "emberCost": 2,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_astral_ascension",
@@ -2607,10 +2711,11 @@
         "shieldBonus": 12
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Rare",
-    "starCost": 2,
-    "exhaustsOnPlay": true
+    "emberCost": 2,
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_starfall_barrage",
@@ -2633,13 +2738,13 @@
             "kind": "damage",
             "damageType": "Flux",
             "amount": {
-              "kind": "plusPerStar",
+              "kind": "plusPerEmber",
               "base": {
                 "kind": "fluxScaled",
                 "base": 16,
                 "fluxRatio": 0.0
               },
-              "bonusPerStar": 7
+              "bonusPerEmber": 7
             }
           }
         ],
@@ -2650,14 +2755,15 @@
             "stacks": 2
           },
           {
-            "kind": "spendAllStars"
+            "kind": "spendAllEmbers"
           }
         ]
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Rare",
-    "starCost": 2
+    "emberCost": 2,
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_eclipse_sun_acolyte",
@@ -2669,8 +2775,9 @@
     "deployUnitDefId": "eclipse_sun_acolyte",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_eclipse_moon_sentinel",
@@ -2682,8 +2789,9 @@
     "deployUnitDefId": "eclipse_moon_sentinel",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_eclipse_star_moth",
@@ -2695,8 +2803,9 @@
     "deployUnitDefId": "eclipse_star_moth",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_eclipse_pyromancer",
@@ -2708,8 +2817,9 @@
     "deployUnitDefId": "eclipse_pyromancer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_eclipse_lunar_obelisk",
@@ -2721,8 +2831,9 @@
     "deployUnitDefId": "eclipse_lunar_obelisk",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_eclipse_astral_oracle",
@@ -2734,8 +2845,9 @@
     "deployUnitDefId": "eclipse_astral_oracle",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Heroic"
+    "factionTag": "Eclipse",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_arm_lunar_mantle",
@@ -2747,8 +2859,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_lunar_mantle",
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_arm_corona_rod",
@@ -2760,8 +2873,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_corona_rod",
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_phase_shift",
@@ -2778,8 +2892,9 @@
         "bonusConduit": 2
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": "OrderShift"
   },
   {
     "id": "card_solar_flare",
@@ -2849,8 +2964,9 @@
         }
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_eclipse_convergence",
@@ -2920,8 +3036,9 @@
         }
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_corona_detonation",
@@ -2964,8 +3081,9 @@
         ]
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_conduit_surge",
@@ -2986,8 +3104,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Starter"
+    "factionTag": "Eclipse",
+    "rarity": "Starter",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_twilight_ascension",
@@ -3036,9 +3155,10 @@
         ]
       }
     ],
-    "factionTag": "eclipse",
+    "factionTag": "Eclipse",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShift"
   },
   {
     "id": "card_kinetic_ram_trooper",
@@ -3050,8 +3170,9 @@
     "deployUnitDefId": "kinetic_ram_trooper",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_kinetic_grav_lancer",
@@ -3063,8 +3184,9 @@
     "deployUnitDefId": "kinetic_grav_lancer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_kinetic_impact_warden",
@@ -3076,8 +3198,9 @@
     "deployUnitDefId": "kinetic_impact_warden",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_kinetic_thruster_drone",
@@ -3089,8 +3212,9 @@
     "deployUnitDefId": "kinetic_thruster_drone",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_kinetic_apex_valkyrie",
@@ -3102,8 +3226,9 @@
     "deployUnitDefId": "kinetic_apex_valkyrie",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Heroic"
+    "factionTag": "Kinetic",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_arm_piston_gauntlets",
@@ -3115,8 +3240,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_piston_gauntlets",
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_arm_inertial_plating",
@@ -3128,8 +3254,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_inertial_plating",
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_vector_swap",
@@ -3163,8 +3290,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": "OrderShift"
   },
   {
     "id": "card_kinetic_ram",
@@ -3213,8 +3341,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": "OrderShift"
   },
   {
     "id": "card_shockwave_pulse",
@@ -3271,8 +3400,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_gravity_hook",
@@ -3323,8 +3453,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_momentum_overdrive",
@@ -3362,9 +3493,10 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
+    "factionTag": "Kinetic",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_orbital_impact",
@@ -3425,8 +3557,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_battlefield_ascension",
@@ -3465,9 +3598,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_arm_rail_carbine",
@@ -3479,8 +3613,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_rail_carbine",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_arm_aegis_carapace",
@@ -3492,8 +3627,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_aegis_carapace",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_arm_war_banner_aura",
@@ -3505,8 +3641,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_war_banner_aura",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_arm_siphon_blade",
@@ -3518,8 +3655,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_siphon_blade",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_arm_flux_reactor",
@@ -3531,22 +3669,24 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_flux_reactor",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_forge_sunblade_duelist",
     "name": "Deploy Sunblade Duelist",
-    "description": "Deploy Sunblade Duelist (94 HP, 11 ATK) and gain +1 \u2739 Ember. Lunge strikes a single target, builds +1 \u2739 Ember, and grants 12 Shield.",
+    "description": "Deploy Sunblade Duelist (94 HP, 11 ATK) and gain +1 ✹ Ember. Lunge strikes a single target, builds +1 ✹ Ember, and grants 12 Shield.",
     "cardType": "Unit",
     "energyCost": 2,
     "targetRule": "DeployOrPromoteHex",
     "deployUnitDefId": "forge_sunblade_duelist",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Starter",
-    "starsGranted": 1
+    "embersGranted": 1,
+    "artKind": null
   },
   {
     "id": "card_forge_cinder_artificer",
@@ -3558,8 +3698,9 @@
     "deployUnitDefId": "forge_cinder_artificer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_forge_crucible_engineer",
@@ -3571,35 +3712,38 @@
     "deployUnitDefId": "forge_crucible_engineer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Rare"
+    "factionTag": "Forge",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_forge_hyperion_dreadnought",
     "name": "Summon Hyperion, Star-Titan",
-    "description": "Costs 2 \u2739 Embers. Heroic Champion (184 HP, +1 Energy/Phase). Meteor-blasts all enemies scaled by \u2739 Embers without spending them and Tempers your Sovereign Colossus.",
+    "description": "Costs 2 ✹ Embers. Heroic Champion (184 HP, +1 Energy/Phase). Meteor-blasts all enemies scaled by ✹ Embers without spending them and Tempers your Sovereign Colossus.",
     "cardType": "Unit",
     "energyCost": 3,
     "targetRule": "DeployOrPromoteHex",
     "deployUnitDefId": "forge_hyperion_dreadnought",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Heroic",
-    "starCost": 2
+    "emberCost": 2,
+    "artKind": null
   },
   {
     "id": "card_forge_anvil_foundry_banner",
     "name": "Plant Foundry Bellows",
-    "description": "Banner: Each Clash Pulse generates +1 \u2739 Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
+    "description": "Banner: Each Clash Pulse generates +1 ✹ Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
     "cardType": "Banner",
     "energyCost": 2,
     "targetRule": "EmptyDeployHex",
     "deployUnitDefId": "forge_anvil_foundry_banner",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_forge_starlight_beacon",
@@ -3611,21 +3755,23 @@
     "deployUnitDefId": "forge_starlight_beacon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Rare"
+    "factionTag": "Forge",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_forge_arm_crucible_sledge",
     "name": "Crucible Sledge",
-    "description": "Equip Weapon: +8 Attack, +15 Max HP. Generates +1 \u2739 Ember each Clash Pulse.",
+    "description": "Equip Weapon: +8 Attack, +15 Max HP. Generates +1 ✹ Ember each Clash Pulse.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_crucible_sledge",
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_forge_arm_bastion_rivets",
@@ -3637,8 +3783,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_bastion_rivets",
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_forge_arm_forge_beacon_core",
@@ -3650,13 +3797,14 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_forge_beacon_core",
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Rare"
+    "factionTag": "Forge",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_forge_slag_shielding",
     "name": "Slag-Tempered Wall",
-    "description": "Grant all allies 10 Shield + 3 per Temper stack. Gain +1 \u2739 Ember.",
+    "description": "Grant all allies 10 Shield + 3 per Temper stack. Gain +1 ✹ Ember.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -3685,14 +3833,15 @@
         ]
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Common",
-    "starsGranted": 1
+    "embersGranted": 1,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_forge_star_barrage",
     "name": "Starfall Anvil",
-    "description": "Spend 2 \u2739 Embers: Deal 14 (+4 per \u2739 Ember) Flux damage to all enemies without consuming remaining Embers.",
+    "description": "Spend 2 ✹ Embers: Deal 14 (+4 per ✹ Ember) Flux damage to all enemies without consuming remaining Embers.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -3710,26 +3859,27 @@
             "kind": "damage",
             "damageType": "Flux",
             "amount": {
-              "kind": "plusPerStar",
+              "kind": "plusPerEmber",
               "base": {
                 "kind": "fluxScaled",
                 "base": 14,
                 "fluxRatio": 0.0
               },
-              "bonusPerStar": 4
+              "bonusPerEmber": 4
             }
           }
         ]
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Rare",
-    "starCost": 2
+    "emberCost": 2,
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_forge_masterwork_temper",
     "name": "Masterwork Promotion",
-    "description": "Costs 1 \u2739 Ember. Promote target ally (+1 Tier) and grant +26 Shield. Draw 1 card. Exhaust.",
+    "description": "Costs 1 ✹ Ember. Promote target ally (+1 Tier) and grant +26 Shield. Draw 1 card. Exhaust.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3760,15 +3910,16 @@
         "cards": 1
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Rare",
-    "starCost": 1,
-    "exhaustsOnPlay": true
+    "emberCost": 1,
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_forge_stoke_bellows",
     "name": "Stoke the Bellows",
-    "description": "Gain +2 \u2739 Embers and bank +1 Energy for next Command Phase. Exhaust.",
+    "description": "Gain +2 ✹ Embers and bank +1 Energy for next Command Phase. Exhaust.",
     "cardType": "Order",
     "energyCost": 0,
     "targetRule": "None",
@@ -3780,10 +3931,11 @@
         "energy": 1
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Common",
     "exhaustsOnPlay": true,
-    "starsGranted": 2
+    "embersGranted": 2,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_forge_molten_quench",
@@ -3828,8 +3980,9 @@
         ]
       }
     ],
-    "factionTag": "forge",
-    "rarity": "Rare"
+    "factionTag": "Forge",
+    "rarity": "Rare",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_eclipse_penumbra_stalker",
@@ -3841,8 +3994,9 @@
     "deployUnitDefId": "eclipse_penumbra_stalker",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_eclipse_dawn_templar",
@@ -3854,8 +4008,9 @@
     "deployUnitDefId": "eclipse_dawn_templar",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_eclipse_ember_chantress",
@@ -3867,8 +4022,9 @@
     "deployUnitDefId": "eclipse_ember_chantress",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_eclipse_aphelion_archon",
@@ -3880,8 +4036,9 @@
     "deployUnitDefId": "eclipse_aphelion_archon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Heroic"
+    "factionTag": "Eclipse",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_eclipse_twin_moon_totem",
@@ -3893,8 +4050,9 @@
     "deployUnitDefId": "eclipse_twin_moon_totem",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_eclipse_helios_prism",
@@ -3906,8 +4064,9 @@
     "deployUnitDefId": "eclipse_helios_prism",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_eclipse_arm_solstice_edge",
@@ -3919,8 +4078,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_solstice_edge",
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_eclipse_arm_umbral_shroud",
@@ -3932,8 +4092,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_umbral_shroud",
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_eclipse_arm_conduit_crown",
@@ -3945,8 +4106,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_conduit_crown",
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_eclipse_conduit_surge",
@@ -3992,8 +4154,9 @@
         ]
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_eclipse_solar_scourge",
@@ -4035,8 +4198,9 @@
         "bonusConduit": 1
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_eclipse_umbral_triage",
@@ -4082,8 +4246,9 @@
         "bonusConduit": 1
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_eclipse_twin_alignment",
@@ -4157,8 +4322,9 @@
         "bonusConduit": 1
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_eclipse_corona_detonation",
@@ -4205,8 +4371,9 @@
         "bonusConduit": 1
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_eclipse_solstice_vow",
@@ -4231,9 +4398,10 @@
         "cards": 1
       }
     ],
-    "factionTag": "eclipse",
+    "factionTag": "Eclipse",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_kinetic_vector_interceptor",
@@ -4245,8 +4413,9 @@
     "deployUnitDefId": "kinetic_vector_interceptor",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_kinetic_gravity_anchor",
@@ -4258,8 +4427,9 @@
     "deployUnitDefId": "kinetic_gravity_anchor",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_kinetic_recoil_gunner",
@@ -4271,8 +4441,9 @@
     "deployUnitDefId": "kinetic_recoil_gunner",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_kinetic_mach9_juggernaut",
@@ -4284,8 +4455,9 @@
     "deployUnitDefId": "kinetic_mach9_juggernaut",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Heroic"
+    "factionTag": "Kinetic",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_kinetic_repulsor_pylon",
@@ -4297,8 +4469,9 @@
     "deployUnitDefId": "kinetic_repulsor_pylon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Starter"
+    "factionTag": "Kinetic",
+    "rarity": "Starter",
+    "artKind": null
   },
   {
     "id": "card_kinetic_slipstream_beacon",
@@ -4310,8 +4483,9 @@
     "deployUnitDefId": "kinetic_slipstream_beacon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_kinetic_arm_pile_driver",
@@ -4323,8 +4497,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_pile_driver_fist",
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_kinetic_arm_vector_thrusters",
@@ -4336,8 +4511,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_vector_thrusters",
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_kinetic_arm_shockwave_gyro",
@@ -4349,8 +4525,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_shockwave_gyro",
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_kinetic_gravity_snare",
@@ -4414,8 +4591,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_kinetic_rocket_hook",
@@ -4466,8 +4644,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_kinetic_flank_maneuver",
@@ -4501,8 +4680,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_kinetic_battering_charge",
@@ -4546,12 +4726,13 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_kinetic_concussion_wave",
-    "name": "Shockwave Pulse",
+    "name": "Concussion Wave",
     "description": "Blast adjacent enemies back 2 hexes from target tile for 7 Kinetic damage plus 14 collision dmg + 1 Stasis.",
     "cardType": "Order",
     "energyCost": 1,
@@ -4608,8 +4789,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_kinetic_full_throttle",
@@ -4645,8 +4827,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_chrono_paradox_blade",
@@ -4658,8 +4841,9 @@
     "deployUnitDefId": "chrono_paradox_blade",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_chrono_chronarch_weaver",
@@ -4671,8 +4855,9 @@
     "deployUnitDefId": "chrono_chronarch_weaver",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Heroic"
+    "factionTag": "Chrono",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_chrono_dilation_spire",
@@ -4684,8 +4869,9 @@
     "deployUnitDefId": "chrono_dilation_spire",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Rare"
+    "factionTag": "Chrono",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_chrono_arm_chrono_rapier",
@@ -4697,8 +4883,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_chrono_rapier",
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_chrono_arm_dilation_plate",
@@ -4710,8 +4897,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_dilation_plate",
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_chrono_time_bank",
@@ -4736,9 +4924,10 @@
         "cards": 1
       }
     ],
-    "factionTag": "chrono",
+    "factionTag": "Chrono",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_chrono_flux_sync",
@@ -4777,8 +4966,9 @@
         ]
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_chrono_stasis_needle",
@@ -4820,8 +5010,9 @@
         ]
       }
     ],
-    "factionTag": "chrono",
-    "rarity": "Common"
+    "factionTag": "Chrono",
+    "rarity": "Common",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_ossuary_spore_carrier",
@@ -4833,8 +5024,9 @@
     "deployUnitDefId": "ossuary_spore_carrier",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_ossuary_blight_ravager",
@@ -4846,8 +5038,9 @@
     "deployUnitDefId": "ossuary_blight_ravager",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_ossuary_brood_hive",
@@ -4859,8 +5052,9 @@
     "deployUnitDefId": "ossuary_brood_hive",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_ossuary_arm_spined_mandibles",
@@ -4872,8 +5066,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_spined_mandibles",
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_ossuary_arm_spore_carapace",
@@ -4885,8 +5080,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_spore_carapace",
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_ossuary_rot_harvest",
@@ -4922,8 +5118,9 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_ossuary_frenzy_graft",
@@ -4959,8 +5156,9 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_ossuary_blight_mist",
@@ -5005,8 +5203,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "ossuary",
-    "rarity": "Common"
+    "factionTag": "Ossuary",
+    "rarity": "Common",
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_aegis_bulwark_bearer",
@@ -5018,8 +5217,9 @@
     "deployUnitDefId": "aegis_bulwark_bearer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_aegis_arc_dragoon",
@@ -5031,8 +5231,9 @@
     "deployUnitDefId": "aegis_arc_dragoon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_aegis_bastion_relay",
@@ -5044,8 +5245,9 @@
     "deployUnitDefId": "aegis_bastion_relay",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_aegis_arm_vanguard_pike",
@@ -5057,8 +5259,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_vanguard_pike",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_aegis_arm_reactive_shield",
@@ -5070,8 +5273,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_reactive_shield",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_aegis_shield_slam_order",
@@ -5098,8 +5302,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_aegis_phalanx_surge",
@@ -5165,8 +5370,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_aegis_bastion_patch",
@@ -5218,8 +5424,9 @@
         ]
       }
     ],
-    "factionTag": "aegis",
-    "rarity": "Common"
+    "factionTag": "Aegis",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_neutral_scrap_brawler",
@@ -5231,8 +5438,9 @@
     "deployUnitDefId": "neutral_scrap_brawler",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_neutral_flux_mechanic",
@@ -5244,8 +5452,9 @@
     "deployUnitDefId": "neutral_flux_mechanic",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_neutral_void_ronin",
@@ -5257,8 +5466,9 @@
     "deployUnitDefId": "neutral_void_ronin",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Heroic"
+    "factionTag": "Neutral",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_neutral_tactician_standard",
@@ -5270,8 +5480,9 @@
     "deployUnitDefId": "neutral_tactician_standard",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_arm_longshot_optic",
@@ -5283,8 +5494,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_longshot_optic",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_arm_blood_reactor",
@@ -5296,8 +5508,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_blood_reactor",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_arm_titan_plating",
@@ -5309,8 +5522,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_titan_plating",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_arm_command_standard",
@@ -5322,8 +5536,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_command_standard",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Heroic"
+    "factionTag": "Neutral",
+    "rarity": "Heroic",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_arm_surge_halo",
@@ -5335,8 +5550,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_arm_surge_halo",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_neutral_field_rations",
@@ -5381,8 +5597,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_combat_stim",
@@ -5419,8 +5636,9 @@
         ]
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_neutral_emergency_shielding",
@@ -5453,8 +5671,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_neutral_field_chevron",
@@ -5478,9 +5697,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_battlefield_drill",
@@ -5508,9 +5728,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_vanguard_commendation",
@@ -5544,9 +5765,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_bastion_medallion",
@@ -5583,9 +5805,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_neutral_tactical_redeploy",
@@ -5613,9 +5836,10 @@
         "cards": 1
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_veteran_surge",
@@ -5647,9 +5871,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_frontline_uplift",
@@ -5707,9 +5932,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_neutral_blood_oath_rank",
@@ -5748,9 +5974,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_breach_commission",
@@ -5781,9 +6008,10 @@
         "energy": 1
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_neutral_grand_convocation",
@@ -5822,9 +6050,10 @@
         ]
       }
     ],
-    "factionTag": "neutral",
+    "factionTag": "Neutral",
     "rarity": "Heroic",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_neutral_aug_chevron_plate",
@@ -5836,8 +6065,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_neutral_chevron_plate",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_neutral_aug_veteran_edge",
@@ -5849,8 +6079,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_neutral_veteran_edge",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_neutral_aug_siphon_insignia",
@@ -5862,8 +6093,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_neutral_siphon_insignia",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_neutral_aug_drill_banner",
@@ -5875,8 +6107,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_neutral_drill_banner",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_neutral_aug_warlord_crest",
@@ -5888,8 +6121,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_neutral_warlord_crest",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_neutral_aug_apex_signet",
@@ -5901,8 +6135,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_neutral_apex_signet",
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Heroic"
+    "factionTag": "Neutral",
+    "rarity": "Heroic",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_aegis_phalanx_citation",
@@ -5939,9 +6174,10 @@
         ]
       }
     ],
-    "factionTag": "aegis",
+    "factionTag": "Aegis",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_aegis_radiant_investiture",
@@ -5953,8 +6189,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_aegis_radiant_investiture",
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_ossuary_marrow_evolution",
@@ -6012,9 +6249,10 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
+    "factionTag": "Ossuary",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_ossuary_blight_apotheosis",
@@ -6078,9 +6316,10 @@
         ]
       }
     ],
-    "factionTag": "ossuary",
+    "factionTag": "Ossuary",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderBlight"
   },
   {
     "id": "card_chrono_temporal_fast_forward",
@@ -6114,9 +6353,10 @@
         ]
       }
     ],
-    "factionTag": "chrono",
+    "factionTag": "Chrono",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_chrono_paradox_promotion",
@@ -6172,9 +6412,10 @@
         "cards": 1
       }
     ],
-    "factionTag": "chrono",
+    "factionTag": "Chrono",
     "rarity": "Rare",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_forge_anvil_tempering",
@@ -6211,10 +6452,11 @@
         ]
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Common",
-    "starsGranted": 1,
-    "exhaustsOnPlay": true
+    "embersGranted": 1,
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_forge_starforged_crest",
@@ -6226,9 +6468,10 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_forge_starforged_crest",
     "orderEffects": null,
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Rare",
-    "starCost": 1
+    "emberCost": 1,
+    "artKind": "AugmentArmor"
   },
   {
     "id": "card_eclipse_umbra_elevation",
@@ -6298,9 +6541,10 @@
         }
       }
     ],
-    "factionTag": "eclipse",
+    "factionTag": "Eclipse",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_eclipse_syzygy_mantle",
@@ -6312,8 +6556,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_eclipse_syzygy_mantle",
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_kinetic_impact_promotion",
@@ -6381,9 +6626,10 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
+    "factionTag": "Kinetic",
     "rarity": "Common",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_kinetic_overboost_rig",
@@ -6395,8 +6641,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_kinetic_overboost_rig",
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "card_forge_slag_cinder_burst",
@@ -6444,9 +6691,10 @@
         ]
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Common",
-    "starsGranted": 1
+    "embersGranted": 1,
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_forge_tempering_hammer",
@@ -6487,8 +6735,9 @@
         ]
       }
     ],
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_forge_aug_slag_furnace_coil",
@@ -6500,8 +6749,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_forge_slag_furnace_coil",
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Common"
+    "factionTag": "Forge",
+    "rarity": "Common",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_forge_solar_crucible",
@@ -6573,10 +6823,11 @@
         ]
       }
     ],
-    "factionTag": "forge",
+    "factionTag": "Forge",
     "rarity": "Heroic",
-    "starCost": 1,
-    "exhaustsOnPlay": true
+    "emberCost": 1,
+    "exhaustsOnPlay": true,
+    "artKind": "OrderShield"
   },
   {
     "id": "card_eclipse_penumbra_rend",
@@ -6621,8 +6872,9 @@
         ]
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_eclipse_lunar_channel",
@@ -6661,8 +6913,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "OrderTactical"
   },
   {
     "id": "card_eclipse_aug_twilight_prism",
@@ -6674,8 +6927,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_eclipse_twilight_prism",
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Common"
+    "factionTag": "Eclipse",
+    "rarity": "Common",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_eclipse_total_syzygy",
@@ -6747,9 +7001,10 @@
         ]
       }
     ],
-    "factionTag": "eclipse",
+    "factionTag": "Eclipse",
     "rarity": "Heroic",
-    "exhaustsOnPlay": true
+    "exhaustsOnPlay": true,
+    "artKind": "OrderSalvo"
   },
   {
     "id": "card_kinetic_slipstream_bank",
@@ -6791,8 +7046,9 @@
         "cards": 1
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "OrderShield"
   },
   {
     "id": "card_kinetic_repulsor_slam",
@@ -6847,8 +7103,9 @@
         ]
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "OrderStrike"
   },
   {
     "id": "card_kinetic_aug_momentum_coil",
@@ -6860,8 +7117,9 @@
     "deployUnitDefId": null,
     "augmentDefId": "aug_kinetic_momentum_coil",
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Common"
+    "factionTag": "Kinetic",
+    "rarity": "Common",
+    "artKind": "AugmentAura"
   },
   {
     "id": "card_kinetic_hypervelocity_blitz",
@@ -6923,8 +7181,9 @@
         "energy": 1
       }
     ],
-    "factionTag": "kinetic",
-    "rarity": "Heroic"
+    "factionTag": "Kinetic",
+    "rarity": "Heroic",
+    "artKind": "OrderChrono"
   },
   {
     "id": "card_neutral_bastion_sentinel",
@@ -6936,8 +7195,9 @@
     "deployUnitDefId": "neutral_bastion_sentinel",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_neutral_field_medic",
@@ -6949,8 +7209,9 @@
     "deployUnitDefId": "neutral_field_medic",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_neutral_shred_sapper",
@@ -6962,8 +7223,9 @@
     "deployUnitDefId": "neutral_shred_sapper",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Common"
+    "factionTag": "Neutral",
+    "rarity": "Common",
+    "artKind": null
   },
   {
     "id": "card_neutral_drill_sergeant",
@@ -6975,8 +7237,9 @@
     "deployUnitDefId": "neutral_drill_sergeant",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_neutral_mana_siphon_adept",
@@ -6988,8 +7251,9 @@
     "deployUnitDefId": "neutral_mana_siphon_adept",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_neutral_siege_ballista",
@@ -7001,8 +7265,9 @@
     "deployUnitDefId": "neutral_siege_ballista",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_neutral_aether_duelist",
@@ -7014,8 +7279,9 @@
     "deployUnitDefId": "neutral_aether_duelist",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Rare"
+    "factionTag": "Neutral",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_neutral_astral_paragon",
@@ -7027,8 +7293,9 @@
     "deployUnitDefId": "neutral_astral_paragon",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "neutral",
-    "rarity": "Heroic"
+    "factionTag": "Neutral",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_aegis_bastion_cleric",
@@ -7040,8 +7307,9 @@
     "deployUnitDefId": "aegis_bastion_cleric",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Rare"
+    "factionTag": "Aegis",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_aegis_solaris_colossus",
@@ -7053,8 +7321,9 @@
     "deployUnitDefId": "aegis_solaris_colossus",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "aegis",
-    "rarity": "Heroic"
+    "factionTag": "Aegis",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_ossuary_rot_alchemist",
@@ -7066,8 +7335,9 @@
     "deployUnitDefId": "ossuary_rot_alchemist",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Rare"
+    "factionTag": "Ossuary",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_ossuary_plague_tyrant",
@@ -7079,8 +7349,9 @@
     "deployUnitDefId": "ossuary_plague_tyrant",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "ossuary",
-    "rarity": "Heroic"
+    "factionTag": "Ossuary",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_chrono_rift_warden",
@@ -7092,8 +7363,9 @@
     "deployUnitDefId": "chrono_rift_warden",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Rare"
+    "factionTag": "Chrono",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_chrono_aeon_sentinel",
@@ -7105,8 +7377,9 @@
     "deployUnitDefId": "chrono_aeon_sentinel",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "chrono",
-    "rarity": "Heroic"
+    "factionTag": "Chrono",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_forge_slag_artificer",
@@ -7118,8 +7391,9 @@
     "deployUnitDefId": "forge_slag_artificer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Rare"
+    "factionTag": "Forge",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_forge_starfire_behemoth",
@@ -7131,8 +7405,9 @@
     "deployUnitDefId": "forge_starfire_behemoth",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "forge",
-    "rarity": "Heroic"
+    "factionTag": "Forge",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_eclipse_penumbra_lancer",
@@ -7144,8 +7419,9 @@
     "deployUnitDefId": "eclipse_penumbra_lancer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Rare"
+    "factionTag": "Eclipse",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_eclipse_celestial_seraph",
@@ -7157,8 +7433,9 @@
     "deployUnitDefId": "eclipse_celestial_seraph",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "eclipse",
-    "rarity": "Heroic"
+    "factionTag": "Eclipse",
+    "rarity": "Heroic",
+    "artKind": null
   },
   {
     "id": "card_kinetic_shock_lancer",
@@ -7170,8 +7447,9 @@
     "deployUnitDefId": "kinetic_shock_lancer",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Rare"
+    "factionTag": "Kinetic",
+    "rarity": "Rare",
+    "artKind": null
   },
   {
     "id": "card_kinetic_orbital_vanguard",
@@ -7183,7 +7461,8 @@
     "deployUnitDefId": "kinetic_orbital_vanguard",
     "augmentDefId": null,
     "orderEffects": null,
-    "factionTag": "kinetic",
-    "rarity": "Heroic"
+    "factionTag": "Kinetic",
+    "rarity": "Heroic",
+    "artKind": null
   }
 ]

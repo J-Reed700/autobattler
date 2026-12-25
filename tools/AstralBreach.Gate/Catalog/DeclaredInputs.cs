@@ -29,7 +29,8 @@ internal static class DeclaredInputs
     /// </summary>
     public static readonly ImmutableArray<StepInput> ArchitectureScan =
     [
-        .. new[] { "src", "tools", "tests" }.Select(folder => new StepInput(new DirectoryInput(folder), "the architecture tests scan every file here")),
+        .. new[] { "src", "tools", "tests", "external/PixelForge/src", "external/PixelForge/tests" }
+            .Select(folder => new StepInput(new DirectoryInput(folder), "the architecture tests scan every file here")),
     ];
 
     /// <summary>The sound golden the sfx check compares Godot's cues with lives in the Audio tests, its one writer.</summary>

@@ -9,7 +9,7 @@ namespace AstralBreach.Domain.Spatial;
 /// </summary>
 internal sealed class HexPathSearch
 {
-    private readonly IHexGridReadOnly _grid;
+    private readonly IHexNavigationGrid _grid;
     private readonly HexCoord _start;
     private readonly HexCoord _goalAnchor;
     private readonly UnitFootprint _goalFootprint;
@@ -21,7 +21,7 @@ internal sealed class HexPathSearch
     private HexCoord? _bestReached;
     private int _bestReachedDistance;
 
-    private HexPathSearch(IHexGridReadOnly grid, HexCoord start, HexCoord goalAnchor, UnitFootprint goalFootprint, int desiredRange)
+    private HexPathSearch(IHexNavigationGrid grid, HexCoord start, HexCoord goalAnchor, UnitFootprint goalFootprint, int desiredRange)
     {
         _grid = grid;
         _start = start;
@@ -37,7 +37,7 @@ internal sealed class HexPathSearch
     /// search reached when no such hex can be reached; null when the search reached no hex closer than the start.
     /// </summary>
     public static HexCoord? FirstStep(
-        IHexGridReadOnly grid,
+        IHexNavigationGrid grid,
         HexCoord start,
         HexCoord goalAnchor,
         UnitFootprint goalFootprint,

@@ -6509,8 +6509,8 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~ PanelContainer 
   grow_horizontal = 0
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#16673b047a3f5218
-event ask refused: ArgumentException
-== checkpoint 288 at frame 749: synthesized: a forced bark with a blank faction tag: refused
+event ask refused: ArgumentOutOfRangeException
+== checkpoint 288 at frame 749: synthesized: a forced bark with an undefined faction tag: refused
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
   size = (348.0000, 74.0000)

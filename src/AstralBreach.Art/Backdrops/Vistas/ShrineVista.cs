@@ -51,7 +51,7 @@ public static class ShrineVista
             model.Add(new RoundBoxShape(new Vector3(1.5f, 0.85f, 0.85f), 0.06f), altar + new Vector3(0f, 0.85f, 0f), MaterialSlot.Stone)
                  .Add(new RoundBoxShape(new Vector3(1.65f, 0.12f, 0.95f), 0.03f), altar + new Vector3(0f, 1.78f, 0f), MaterialSlot.Trim)
                  .Add(new RoundBoxShape(new Vector3(0.85f, 0.28f, 0.06f), 0.02f), altar + new Vector3(0f, 0.85f, 0.87f), MaterialSlot.Energy);
-            VistaKit.Crystals(model, altar + new Vector3(0f, 1.84f, 0f), 1.0f, 37u);
+            VistaKit.Crystals(model, altar + new Vector3(0f, 1.84f, 0f), 1.0f);
             foreach (float x in new[] { side * 14.6f, side * 9.0f })
             {
                 model.Add(new CylinderShape(0.18f, 0.65f, 0.02f), new Vector3(x, 0.65f, 1.6f), MaterialSlot.Bone)

@@ -35,14 +35,14 @@ internal sealed record MetaProfileParts(
     public static readonly CosmeticDefId Deep = new("cos_deep");
 
     public static TestContent Content => new TestContent(
-        new CommanderDefinition(Commander, 0, new UnitDefId("unit_cmd_vanguard"), "Kael", "vanguard", new CommanderBlurb("Breach Captain", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])))
+        new CommanderDefinition(Commander, 0, new UnitDefId("unit_cmd_vanguard"), "Kael", FactionTag.Aegis, new CommanderBlurb("Breach Captain", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])))
     {
         Relics = new[] { StarterRelic, BonusRelic }.ToDictionary(
             static id => id,
-            static id => new RelicDefinition(id, id.Value, "Test relic.", "vanguard")),
+            static id => new RelicDefinition(id, id.Value, "Test relic.", FactionTag.Aegis)),
         Cards = new Dictionary<CardDefId, CardDefinition>
         {
-            [StrikeCard] = new(StrikeCard, "Strike", "Test card.", "vanguard", new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None))
+            [StrikeCard] = new(StrikeCard, "Strike", "Test card.", FactionTag.Aegis, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None))
         },
         Cosmetics = new[]
         {
@@ -51,7 +51,7 @@ internal sealed record MetaProfileParts(
             TestCosmetics.InSlot(Trophy.Value, CosmeticSlot.Frame).UnlockedBy(new BattleTrophyUnlock(TrophyTier.EliteAndBoss)),
             TestCosmetics.InSlot(Deep.Value, CosmeticSlot.Mantle).UnlockedBy(new BreachDepthVictoryUnlock(BreachDepthModifiers.MaxBreachDepth))
         }.ToDictionary(static cosmetic => cosmetic.Id)
-    }.WithCommander(new CommanderDefinition(Rival, 1, new UnitDefId("unit_cmd_rival"), "Rhea", "vanguard", new CommanderBlurb("Breach Rival", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])));
+    }.WithCommander(new CommanderDefinition(Rival, 1, new UnitDefId("unit_cmd_rival"), "Rhea", FactionTag.Aegis, new CommanderBlurb("Breach Rival", "Test commander."), new StartingKit(StarterRelic, [StrikeCard])));
 
     /// <summary>A victory at breach depth 2, which unlocked and dressed the commander in a crown.</summary>
     public static RunHistoryEntry Victory => Entry(seed: 1, victory: true, actReached: RunActs.Total, breachDepth: 2);

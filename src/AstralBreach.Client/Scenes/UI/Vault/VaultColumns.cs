@@ -30,7 +30,7 @@ internal static class VaultColumns
         Color rarityColor = RelicRarityColor.For(relic.Rarity);
         PanelContainer card = VaultCard(rarityColor, CardShellState.Open, out VBoxContainer content);
 
-        OfferHeading.AddTopRow(content, art.GetCardArt(relic.ArtKey), "ANCIENT RELIC", relic.RarityBadge, rarityColor);
+        OfferHeading.AddTopRow(content, art.GetCardArt(relic.ArtKind), "ANCIENT RELIC", relic.RarityBadge, rarityColor);
         OfferHeading.AddName(content, relic.Name);
         VaultColumnBody.AddDescription(content, relic.Description);
 

@@ -67,13 +67,9 @@ public sealed class GlossaryStackState
     /// </summary>
     public void PopTo(int index)
     {
-        if (index < 0)
-        {
-            _frames.Clear();
-            return;
-        }
-
-        if (index >= _frames.Count - 1)
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, _frames.Count);
+        if (index == _frames.Count - 1)
         {
             return;
         }

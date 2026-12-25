@@ -34,10 +34,17 @@ internal sealed class LiveBattle
     /// <param name="screen">The battle screen.</param>
     /// <param name="combatLog">The combat log, which the screen made before it was built.</param>
     /// <param name="newBoard">Builds the board.</param>
+    /// <param name="newBarks">Builds the commander bark overlay.</param>
     /// <param name="signals">Tells the game what the player asked for.</param>
-    public LiveBattle(ArtLibrary art, Control screen, CombatLogPanel combatLog, Func<HexBoard3DView> newBoard, BattleSignals signals)
+    public LiveBattle(
+        ArtLibrary art,
+        Control screen,
+        CombatLogPanel combatLog,
+        Func<HexBoard3DView> newBoard,
+        Func<CommanderBarkOverlay> newBarks,
+        BattleSignals signals)
     {
-        _scene = new BattleScene(art, screen, _state, combatLog, newBoard);
+        _scene = new BattleScene(art, screen, _state, combatLog, newBoard, newBarks);
         Action<string> toast = _scene.Commands.Toast;
         var aim = new SelectionView(_state.Selection, _scene.Commands.Hand, _scene.Board);
         var juice = new JuicePlayer(toast, _scene.Board, _scene.Callout, _scene.Barks);

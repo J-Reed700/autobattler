@@ -36,12 +36,12 @@ internal static class SelfDamagePolicy
             other.InstanceId != card.InstanceId &&
             (other.Cost.Energy.IsXCost ||
              other.Cost.Energy.EffectiveCost >= ExpensiveCardCost ||
-             CanAfford(other, energyAfterGain, snapshot.Resources.Stars)));
+             CanAfford(other, energyAfterGain, snapshot.Resources.Embers)));
     }
 
     private static bool CanAfford(CardSnapshot card, double energy, int stars)
     {
-        if (!StarAffordability.Covers(stars, card.Cost.StarCost))
+        if (!EmberAffordability.Covers(stars, card.Cost.EmberCost))
         {
             return false;
         }

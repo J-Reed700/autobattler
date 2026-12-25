@@ -144,7 +144,7 @@ public sealed class ActTransitionMapperTests
         RelicDossierModel dossier = ActTransitionMapper.Dossier(hive, claimedRelicId: null);
 
         Assert.Equal(
-            new RelicDossierModel(hive.Id, "BOSS RELIC", hive.Name, hive.Description, CardArtResolver.ResolveRelicKey(hive.Name, hive.Description), RelicDossierState.Offered),
+            new RelicDossierModel(hive.Id, "BOSS RELIC", hive.Name, hive.Description, hive.ArtKind!.Value, RelicDossierState.Offered),
             dossier);
     }
 

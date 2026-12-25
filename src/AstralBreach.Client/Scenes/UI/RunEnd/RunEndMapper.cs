@@ -30,7 +30,16 @@ internal static class RunEndMapper
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(fatalLog);
         ArgumentNullException.ThrowIfNull(standing);
-        bool victory = run.Phase == RunPhase.Victory;
+        bool victory = run.Phase switch
+        {
+            RunPhase.Victory => true,
+            RunPhase.Defeat => false,
+            RunPhase.MapNavigation or RunPhase.InBattle or RunPhase.BattleReward or RunPhase.ForgeCamp
+                or RunPhase.VoidMarket or RunPhase.AnomalyShrine or RunPhase.ActTransition
+                or RunPhase.TreasureVault or RunPhase.ArmoryRelay =>
+                throw new InvalidOperationException($"Run end screen cannot map active phase {run.Phase}."),
+            _ => throw new ArgumentOutOfRangeException(nameof(run), run.Phase, "Unsupported run phase.")
+        };
         RunEndTone accent = victory ? RunEndTone.AccentBrass : RunEndTone.EnemyAccent;
         BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(run.Settings.BreachDepth);
 

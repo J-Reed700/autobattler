@@ -18,7 +18,7 @@ public sealed class BoardUnitQueriesTests
         _units.StandAt(_unit, between);
 
         Assert.True(_units.TryLocate(_unit.Id, out UnitLocation location));
-        Assert.Equal(new UnitLocation(between, _unit.Position), location);
+        Assert.Equal(new UnitLocation(between, _unit.Position, _unit.Footprint), location);
     }
 
     [Fact]
@@ -28,7 +28,7 @@ public sealed class BoardUnitQueriesTests
         _units.Remove(_unit.Id, BoardGeometry.Standard.FloorOf(fell), isHighValue: false);
 
         Assert.True(_units.TryLocate(_unit.Id, out UnitLocation location));
-        Assert.Equal(new UnitLocation(BoardGeometry.Standard.FloorOf(fell), fell), location);
+        Assert.Equal(new UnitLocation(BoardGeometry.Standard.FloorOf(fell), fell, UnitFootprint.Single), location);
     }
 
     [Fact]
@@ -61,7 +61,7 @@ public sealed class BoardUnitQueriesTests
         units.Remove(_unit.Id, fell, isHighValue: false);
 
         Assert.True(units.TryLocate(_unit.Id, out UnitLocation location));
-        Assert.Equal(new UnitLocation(fell, ColossalBoard.FarCorner), location);
+        Assert.Equal(new UnitLocation(fell, ColossalBoard.FarCorner, UnitFootprint.Single), location);
     }
 
     [Fact]

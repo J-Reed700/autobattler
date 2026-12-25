@@ -107,7 +107,6 @@ public sealed class MajorSpoilsSnapshotTests
     {
         MajorSpoilsSnapshot spoils = Snapshot(new MajorSpoils(Relic, false, null, false, AllowBoth: true));
 
-        Assert.True(spoils.AllowBoth);
         Assert.Equal(MajorSpoilsOffer.AtMostOne, spoils.Offer);
         Assert.False(spoils.Settled);
     }

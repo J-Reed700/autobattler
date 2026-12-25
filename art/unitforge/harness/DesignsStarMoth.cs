@@ -31,7 +31,7 @@ public static partial class Designs
             .Style(MaterialSlot.Gunmetal, TwoTone.Of("#3c3450", 0.05f, 0.05f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0c0a14")))
             .Style(MaterialSlot.Lava, Ember("#ff7a1a"))
-            .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#c45aff"), energyRamp), 0f, 1f,
+            .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#c45aff"), energyRamp), 0f,
                 true))
             .Glow(Rgb.FromHex("#d47aff"))
             .Backdropped(Rgb.FromHex("#231236"))

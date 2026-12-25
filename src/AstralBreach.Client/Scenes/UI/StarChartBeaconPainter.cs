@@ -13,7 +13,7 @@ internal static class StarChartBeaconPainter
     {
         Vector2 origin = StarChartLayoutSolver.GetEmbarkationAnchor(canvasSize);
         canvas.DrawArc(new CanvasArc(origin, 22f, 0f, Mathf.Tau, 32), StarChartTheme.WithAlpha(ink, 0.42f), 1.4f, true);
-        canvas.DrawArc(new CanvasArc(origin, 16f, 0f, Mathf.Tau, 28), StarChartTheme.EmbarkBrassRing, 1.3f, true);
+        canvas.DrawArc(new CanvasArc(origin, 16f, 0f, Mathf.Tau, 28), StarChartPalette.EmbarkBrassRing, 1.3f, true);
         DrawCardinalTicks(canvas, origin, 22f, 28f, StarChartTheme.WithAlpha(ink, 0.48f));
         canvas.DrawString(font, origin + new Vector2(-36f, 34f), "EMBARK", HorizontalAlignment.Center, 72f, 9, StarChartTheme.WithAlpha(ink, 0.72f));
     }
@@ -50,14 +50,14 @@ internal static class StarChartBeaconPainter
             return;
         }
 
-        Color crimson = StarChartTheme.BossSanctumCrimson;
+        Color crimson = StarChartPalette.BossSanctumCrimson;
         for (int r = 0; r < 3; r++)
         {
             canvas.DrawCircle(center, 66f + r * 20f, StarChartTheme.WithAlpha(crimson, 0.08f - r * 0.02f), true, -1f, true);
         }
 
         float spin = pulseTime * 0.16f;
-        DrawArcRing(canvas, center, 68f, spin, 8, StarChartTheme.BossSanctumBrassRing);
+        DrawArcRing(canvas, center, 68f, spin, 8, StarChartPalette.BossSanctumBrassRing);
         DrawArcRing(canvas, center, 86f, -spin * 0.7f, 12, StarChartTheme.WithAlpha(crimson, 0.42f));
         DrawCardinalTicks(canvas, center, 66f, 92f, StarChartTheme.WithAlpha(crimson, 0.46f));
     }

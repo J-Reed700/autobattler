@@ -1,8 +1,9 @@
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Policies;
 
-/// <summary>Checks whether an attacker's basic Kinetic hit can finish an in-range target after Armor.</summary>
+/// <summary>Checks whether an attacker's basic Kinetic hit can finish an in-range target after Armor and Overload.</summary>
 internal static class LethalConfirm
 {
     public static bool CanKillWithBasicAttack(PositionedUnit actor, PositionedUnit target)
@@ -13,7 +14,6 @@ internal static class LethalConfirm
             return false;
         }
 
-        int expectedKinetic = Math.Max(1, attack - target.Unit.Stats.Armor);
-        return expectedKinetic >= LethalDamage.For(target.Unit);
+        return target.Unit.PreviewDamage(attack, DamageType.Kinetic) >= LethalDamage.For(target.Unit);
     }
 }

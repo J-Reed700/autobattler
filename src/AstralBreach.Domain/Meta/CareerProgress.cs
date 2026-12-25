@@ -20,8 +20,8 @@ public sealed record CareerProgress(
         other is not null &&
         Streaks == other.Streaks &&
         Records == other.Records &&
-        DictionariesEqual(Commanders, other.Commanders) &&
-        DictionariesEqual(Modes, other.Modes);
+        DictionaryEquality.AreEqual(Commanders, other.Commanders) &&
+        DictionaryEquality.AreEqual(Modes, other.Modes);
 
     public override int GetHashCode()
     {
@@ -42,9 +42,4 @@ public sealed record CareerProgress(
 
         return hash.ToHashCode();
     }
-
-    private static bool DictionariesEqual<TKey, TValue>(IReadOnlyDictionary<TKey, TValue> left, IReadOnlyDictionary<TKey, TValue> right)
-        where TKey : notnull =>
-        left.Count == right.Count &&
-        left.All(pair => right.TryGetValue(pair.Key, out TValue? value) && EqualityComparer<TValue>.Default.Equals(pair.Value, value));
 }

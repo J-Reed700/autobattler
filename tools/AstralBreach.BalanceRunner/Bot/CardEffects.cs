@@ -73,7 +73,7 @@ internal static class CardEffects
     public static (int Base, double FluxRatio, int PerStar) DamagePerStar(CardDefinition card) =>
         StarScaledHits(card)
             .Select(amount => amount.Base is FluxScaledAmount flux
-                ? ((int Base, double FluxRatio, int PerStar)?)(flux.Base, flux.FluxRatio, amount.BonusPerStar)
+                ? ((int Base, double FluxRatio, int PerStar)?)(flux.Base, flux.FluxRatio, amount.BonusPerEmber)
                 : throw new InvalidOperationException($"Card {card.Id} star-scaled hit uses {amount.Base.GetType().Name} instead of FluxScaledAmount."))
             .FirstOrDefault() ?? throw Missing(card, "hit that grows with the stars spent");
 
@@ -96,11 +96,11 @@ internal static class CardEffects
             .Where(step => step.Targets is TSelector)
             .SelectMany(step => step.Actions.OfType<TAction>().Select(action => ((TSelector)step.Targets, action)));
 
-    private static IEnumerable<PlusPerStarAmount> StarScaledHits(CardDefinition card) =>
+    private static IEnumerable<PlusPerEmberAmount> StarScaledHits(CardDefinition card) =>
         card.Play.OrderEffectParts()
             .OfType<DamageAction>()
             .Select(action => action.Amount)
-            .OfType<PlusPerStarAmount>()
+            .OfType<PlusPerEmberAmount>()
             .Where(amount => amount.Base is FluxScaledAmount);
 
     private static bool RefundsKillOnTarget(CardDefinition card) =>

@@ -64,6 +64,9 @@ internal static class StarChartLayoutSolver
         int lanesPerFloor,
         Vector2 canvasSize)
     {
+        ArgumentNullException.ThrowIfNull(nodes);
+        ArgumentOutOfRangeException.ThrowIfNegative(totalFloors);
+        ArgumentOutOfRangeException.ThrowIfNegative(lanesPerFloor);
         var result = new Dictionary<MapNodeId, Vector2>(nodes.Count);
         if (canvasSize.X <= 20f || canvasSize.Y <= 20f || nodes.Count == 0)
         {

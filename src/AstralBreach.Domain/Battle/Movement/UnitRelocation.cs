@@ -38,7 +38,7 @@ internal sealed class UnitRelocation(
 
     private HexCoord? ChooseDensestEnemyRow(Unit target)
     {
-        List<PositionedUnit> enemies = roster.GetPositionedAlive(target.Faction.Opposing());
+        List<PositionedUnit> enemies = roster.GetPlacedAlive(target.Faction.Opposing());
         HexCoord current = roster.PositionOfPlaced(target);
         UnitFootprint footprint = target.Definition.Profile.Footprint;
 
@@ -63,7 +63,7 @@ internal sealed class UnitRelocation(
 
     private HexCoord? ChooseFurthestFromEnemies(Unit target)
     {
-        List<PositionedUnit> enemies = roster.GetPositionedAlive(target.Faction.Opposing());
+        List<PositionedUnit> enemies = roster.GetPlacedAlive(target.Faction.Opposing());
         HexCoord current = roster.PositionOfPlaced(target);
         UnitFootprint footprint = target.Definition.Profile.Footprint;
 

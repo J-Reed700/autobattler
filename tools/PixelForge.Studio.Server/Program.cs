@@ -197,10 +197,24 @@ public static class Program
 
     private static int ParsePort(string[] args, int fallback)
     {
-        string? raw = ParseFlagValue(args, "--port");
-        return int.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out int port) && port > 0
-            ? port
-            : fallback;
+        int flagIndex = Array.FindIndex(args, static a => string.Equals(a, "--port", StringComparison.OrdinalIgnoreCase));
+        if (flagIndex < 0)
+        {
+            return fallback;
+        }
+
+        if (flagIndex + 1 >= args.Length)
+        {
+            throw new ArgumentException("Flag '--port' requires an integer value between 1 and 65535.", nameof(args));
+        }
+
+        string raw = args[flagIndex + 1];
+        if (!int.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out int port) || port < 1 || port > 65535)
+        {
+            throw new ArgumentException($"Invalid '--port' value '{raw}': expected an integer between 1 and 65535.", nameof(args));
+        }
+
+        return port;
     }
 
     private static string? ParseFlagValue(string[] args, string flag)

@@ -11,7 +11,7 @@ public sealed class DeckAggregateTests
             new CardDefId(id),
             id,
             "Test card",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(cost),
             new CardPlay(
                 cardType,
@@ -175,5 +175,19 @@ public sealed class DeckAggregateTests
         Assert.Throws<InvalidOperationException>(() => deck.MoveFromHandToDiscard(card.Id));
         Assert.Throws<InvalidOperationException>(() => deck.MoveFromHandToExhausted(card.Id));
         Assert.Throws<InvalidOperationException>(() => deck.MoveFromHandToDeployed(card.Id, new UnitId(1)));
+    }
+
+    [Fact]
+    public void ConstructorRejectsNullAndDuplicateCardIdsAndDrawRejectsNegativeCount()
+    {
+        var rng = new DeterministicRng(31);
+        var cardA = CardInstance.Unmodified(new CardInstanceId(1), MakeDef("a", CardType.Order));
+        var cardB = CardInstance.Unmodified(new CardInstanceId(1), MakeDef("b", CardType.Order));
+
+        Assert.Throws<ArgumentNullException>(() => new DeckAggregate([null!], rng));
+        Assert.Throws<ArgumentException>(() => new DeckAggregate([cardA, cardB], rng));
+
+        var deck = new DeckAggregate([cardA], rng);
+        Assert.Throws<ArgumentOutOfRangeException>(() => deck.Draw(-1, rng));
     }
 }

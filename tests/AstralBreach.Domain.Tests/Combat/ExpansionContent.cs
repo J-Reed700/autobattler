@@ -97,7 +97,7 @@ internal static class ExpansionContent
             "Heavy forged armor plate.",
             null,
             new TriggerAttachment(
-                Slot: ArmamentSlot.Armor,
+                Slot: ArmamentSlot.Plating,
                 StatBonuses: new StatModifier { MaxHp = 35, Attack = 6, Armor = 4 },
                 Thorns: 5,
                 Shield: 20))

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using AstralBreach.Audio.Cues;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Presentation.Audio;
@@ -15,7 +16,8 @@ namespace AstralBreach.Client.Diagnostics;
 internal static class SfxProductionStartCheck
 {
     // Enough past the cooldown that the replay cannot land inside it on a slow or busy machine.
-    private const int CooldownMarginMs = 50;
+    private const int CooldownMarginMs = 100;
+    private const int MaxCooldownProbeAttempts = 3;
 
     // A float pitch drawn from a double; looser than any rounding, tighter than any real overshoot.
     private const double PitchTolerance = 1e-6;
@@ -36,13 +38,15 @@ internal static class SfxProductionStartCheck
         AudioServer.Lock();
         try
         {
+            VerifyCooldownDrop(manager, voices, cue);
+            var elapsed = Stopwatch.StartNew();
+            while (elapsed.ElapsedMilliseconds < waitMs)
+            {
+                Thread.Sleep(Math.Max(1, waitMs - (int)elapsed.ElapsedMilliseconds));
+            }
+
             SfxManagerPlays.Play(manager, cue.Id);
-            RequireSounding(voices, 1, $"after one {cue.OverrideName}");
-            SfxManagerPlays.Play(manager, cue.Id);
-            RequireSounding(voices, 1, $"after replaying {cue.OverrideName} at once, inside its {cue.CooldownMs} ms cooldown");
-            Thread.Sleep(waitMs);
-            SfxManagerPlays.Play(manager, cue.Id);
-            RequireSounding(voices, 2, $"after replaying {cue.OverrideName} {waitMs} ms later");
+            RequireSounding(voices, 2, $"after replaying {cue.OverrideName} {elapsed.ElapsedMilliseconds} ms later");
             foreach (AudioStreamPlayer voice in voices.Where(v => v.Playing))
             {
                 RequirePlays(voice, cue, expectedStreams);
@@ -56,6 +60,34 @@ internal static class SfxProductionStartCheck
 
         return $"the game's start, clock and pitch seed: {voices.Length} voices; {cue.OverrideName} replayed at once is " +
             $"dropped and {waitMs} ms later plays again, with its stream and volume and a pitch inside ±{cue.PitchJitter}";
+    }
+
+    // Retry only when OS preemption stretched the pair of calls past the cue's own cooldown window.
+    private static void VerifyCooldownDrop(SfxManager manager, AudioStreamPlayer[] voices, SfxCue cue)
+    {
+        for (int attempt = 1; attempt <= MaxCooldownProbeAttempts; attempt++)
+        {
+            SfxCheckManagers.StopAll(voices);
+            var gap = Stopwatch.StartNew();
+            SfxManagerPlays.Play(manager, cue.Id);
+            RequireSounding(voices, 1, $"after one {cue.OverrideName}");
+            SfxManagerPlays.Play(manager, cue.Id);
+            bool insideWindow = gap.ElapsedMilliseconds < cue.CooldownMs;
+            int sounding = voices.Count(voice => voice.Playing);
+            if (sounding == 1)
+            {
+                return;
+            }
+
+            if (insideWindow || attempt == MaxCooldownProbeAttempts)
+            {
+                Require(
+                    sounding == 1,
+                    $"{sounding} voices play after replaying {cue.OverrideName} at {gap.ElapsedMilliseconds} ms (cooldown {cue.CooldownMs} ms), not 1.");
+            }
+
+            Thread.Sleep(cue.CooldownMs + CooldownMarginMs);
+        }
     }
 
     private static void RequireSounding(AudioStreamPlayer[] voices, int expected, string when)

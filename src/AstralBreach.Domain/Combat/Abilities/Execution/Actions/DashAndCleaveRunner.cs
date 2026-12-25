@@ -53,6 +53,5 @@ internal sealed class DashAndCleaveRunner : ActionRunner<DashAndCleaveAction>
             stop,
             action.KnockbackDistance,
             run.Evaluate(action.Damage, knocked),
-            action.CollisionStatus?.Status,
-            action.CollisionStatus?.Stacks ?? 0);
+            action.CollisionStatus);
 }

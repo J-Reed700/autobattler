@@ -25,7 +25,7 @@ internal sealed class RunDto
     public required MapNodeId? CurrentNodeId { get; init; }
     public required IReadOnlyList<MapNodeId> VisitedNodeIds { get; init; }
     public required RunPhase Phase { get; init; }
-    public required IReadOnlyList<RunCardDto> Deck { get; init; }
+    public required IReadOnlyList<RunCardDto?> Deck { get; init; }
     public required IReadOnlyList<RelicDefId> Relics { get; init; }
     public required BattleRewardDto? PendingReward { get; init; }
     public required ShopDto? ActiveShop { get; init; }

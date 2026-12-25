@@ -17,7 +17,7 @@ internal sealed class MarketGearOffers
         ArgumentNullException.ThrowIfNull(body);
         ArgumentNullException.ThrowIfNull(buy);
         _buy = buy;
-        _tile = new MarketEmblemOfferTile(art, "GEAR", AstralPalette.TextSecondary, CardArtResolver.ResolveGearKey);
+        _tile = new MarketEmblemOfferTile(art, "GEAR", AstralPalette.TextSecondary);
 
         // Section 2: Cybernetic Gear Offers
         body.AddChild(MarketSectionHeader.Create("CYBERNETIC GEAR"));

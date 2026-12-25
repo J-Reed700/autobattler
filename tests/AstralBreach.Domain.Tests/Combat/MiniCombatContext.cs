@@ -3,6 +3,7 @@ using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -23,7 +24,7 @@ internal sealed class MiniCombatContext : IBattleCombatContext
     private readonly DeterministicRng _rng = new(1);
 
     public int CurrentTick { get; set; } = 1;
-    public int Stars { get; private set; }
+    public int Embers { get; private set; }
     public BattlePolarity Polarity { get; private set; } = BattlePolarity.Solar;
     public int Conduit { get; private set; }
     public IHexGridReadOnly Grid => _grid;
@@ -142,20 +143,28 @@ internal sealed class MiniCombatContext : IBattleCombatContext
     public void CleanseUnitStatuses(UnitId targetId) =>
         GetUnit(targetId).CleanseNegativeStatuses();
 
-    public void AddStars(int amount) => Stars += Math.Max(0, amount);
-
-    public bool TrySpendStars(int amount)
+    public void AddEmbers(int amount)
     {
-        if (amount < 0 || !StarAffordability.Covers(Stars, amount))
+        ArgumentOutOfRangeException.ThrowIfNegative(amount);
+        Embers += amount;
+    }
+
+    public bool TrySpendEmbers(int amount)
+    {
+        if (amount < 0 || !EmberAffordability.Covers(Embers, amount))
         {
             return false;
         }
 
-        Stars -= amount;
+        Embers -= amount;
         return true;
     }
 
-    public void AddConduit(int amount) => Conduit += Math.Max(0, amount);
+    public void AddConduit(int amount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(amount);
+        Conduit += amount;
+    }
 
     public void ShiftPolarity(int bonusConduit)
     {
@@ -171,7 +180,7 @@ internal sealed class MiniCombatContext : IBattleCombatContext
         return false;
     }
 
-    public void KnockbackUnit(UnitId? sourceId, UnitId targetId, HexCoord awayFromHex, int distance, int collisionDamage, StatusType? collisionStatus = null, int collisionStatusStacks = 0) =>
+    public void KnockbackUnit(UnitId? sourceId, UnitId targetId, HexCoord awayFromHex, int distance, int collisionDamage, StatusDose? collisionStatus) =>
         KnockbackCalls.Add((sourceId, targetId));
 
     public bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => throw MovesNoUnits();

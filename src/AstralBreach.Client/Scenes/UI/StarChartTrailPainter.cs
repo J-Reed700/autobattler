@@ -39,11 +39,11 @@ internal static class StarChartTrailPainter
     public static void DrawReachableEdge(ICanvas canvas, Vector2 from, Vector2 to, bool dimmed, uint seed, float pulseTime)
     {
         float alpha = dimmed ? 0.42f : 1.0f;
-        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartTheme.TrailReachableGlow, 0.36f * alpha), 6.2f, seed);
-        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartTheme.TrailReachableStroke, 0.96f * alpha), 2.5f, seed);
+        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartPalette.TrailReachableGlow, 0.36f * alpha), 6.2f, seed);
+        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartPalette.TrailReachableStroke, 0.96f * alpha), 2.5f, seed);
         if (!dimmed)
         {
-            DrawWarpMotes(canvas, from, to, StarChartTheme.TrailReachableMote, seed, pulseTime);
+            DrawWarpMotes(canvas, from, to, StarChartPalette.TrailReachableMote, seed, pulseTime);
         }
     }
 
@@ -89,21 +89,21 @@ internal static class StarChartTrailPainter
     private static void DrawTraversedEdge(ICanvas canvas, Vector2 from, Vector2 to, bool hasHover, uint seed)
     {
         float a = hasHover ? 0.45f : 0.92f;
-        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartTheme.TrailTraversedGlow, 0.24f * a), 5.0f, seed);
-        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartTheme.TrailTraversedStroke, a), 2.5f, seed);
+        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartPalette.TrailTraversedGlow, 0.24f * a), 5.0f, seed);
+        DrawSolidCurve(canvas, from, to, StarChartTheme.WithAlpha(StarChartPalette.TrailTraversedStroke, a), 2.5f, seed);
         (Vector2 c1, Vector2 c2) = StarChartTrailMath.GetBezierControls(from, to, seed);
-        Color brass = StarChartTheme.WithAlpha(StarChartTheme.TrailTraversedWaxDot, a);
+        Color brass = StarChartTheme.WithAlpha(StarChartPalette.TrailTraversedWaxDot, a);
         canvas.DrawCircle(StarChartTrailMath.EvalBezier(from, c1, c2, to, 0.34f), 2.4f, brass, true, -1f, true);
         canvas.DrawCircle(StarChartTrailMath.EvalBezier(from, c1, c2, to, 0.66f), 2.4f, brass, true, -1f, true);
     }
 
     private static void DrawPreviewEdge(ICanvas canvas, StarChartEdgeView edge, Vector2 from, Vector2 to, uint seed, float pulseTime)
     {
-        DrawSolidCurve(canvas, from, to, StarChartTheme.TrailPreviewGlow, 5.8f, seed);
-        DrawSolidCurve(canvas, from, to, StarChartTheme.TrailPreviewStroke, 2.6f, seed);
+        DrawSolidCurve(canvas, from, to, StarChartPalette.TrailPreviewGlow, 5.8f, seed);
+        DrawSolidCurve(canvas, from, to, StarChartPalette.TrailPreviewStroke, 2.6f, seed);
         if (edge.IsImmediateReachable)
         {
-            DrawWarpMotes(canvas, from, to, StarChartTheme.TrailPreviewMote, seed, pulseTime);
+            DrawWarpMotes(canvas, from, to, StarChartPalette.TrailPreviewMote, seed, pulseTime);
         }
     }
 

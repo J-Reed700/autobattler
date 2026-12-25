@@ -28,9 +28,9 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, TwoTone.Of("#cfd8e2", 0.12f, 0.04f))
             .Style(MaterialSlot.Trim, TwoTone.Of("#d8a948", 0.11f, 0.05f))
             .Style(MaterialSlot.Gunmetal, TwoTone.Of("#4a5262", 0.09f, 0.05f))
-            .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#3ce4f8"), cyan), 0f, 1f,
+            .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#3ce4f8"), cyan), 0f,
                 true))
-            .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#88f6ff"), cyan), 0f, 1f,
+            .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#88f6ff"), cyan), 0f,
                 true))
             .Style(MaterialSlot.Stone, Hardlight.Style)
             .Scaled(1.0f * tier.Size());

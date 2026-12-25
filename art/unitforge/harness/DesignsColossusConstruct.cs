@@ -41,7 +41,7 @@ public static partial class Designs
             .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#3e3a3a")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#120e12")))
             .Style(MaterialSlot.Lava, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#df540c"),
-                new RampStyle(4, 0.35f, 0.05f, 10f, 1.2f)), 0f, 1f, true))
+                new RampStyle(4, 0.35f, 0.05f, 10f, 1.2f)), 0f, true))
             .Style(MaterialSlot.Energy, Kit.Ember("#ff8a2a"))
             .Glow(Rgb.FromHex("#ff8a2a"))
             .Backdropped(Rgb.FromHex("#2a140c"))

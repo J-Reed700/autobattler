@@ -14,7 +14,8 @@ public sealed record FactionLook(BodyColors Body, Rgb Energy, Rgb Backdrop)
         UnitFaction.Eclipse => Of("#5e4a8e #e8d8b0 #f0c050 #3a1e5a #3c3450 #f0d8c8", "#d47aff", "#1e1032"),
         UnitFaction.Kinetic => Of("#a8423e #c8ccd4 #ee9a3a #3a3c48 #484c58 #d8c8b8", "#ff6a3a", "#2a1014"),
         UnitFaction.Void => Of("#5c4870 #8a7a9c #d0405e #2a1e36 #3a3242 #b8a8c8", "#ff3a8a", "#160a1a"),
-        _ => Of("#6e7480 #b0aca0 #d0a048 #4a5060 #40444c #d0c0a8", "#7ac8ff", "#141a24"),
+        UnitFaction.Neutral => Of("#6e7480 #b0aca0 #d0a048 #4a5060 #40444c #d0c0a8", "#7ac8ff", "#141a24"),
+        _ => throw new ArgumentOutOfRangeException(nameof(faction), faction, "Unsupported unit faction."),
     };
 
     private static FactionLook Of(string body, string energy, string backdrop) =>

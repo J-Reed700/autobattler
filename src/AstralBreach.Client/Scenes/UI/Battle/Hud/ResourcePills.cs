@@ -34,13 +34,13 @@ internal sealed class ResourcePills
         _embers = new ResourcePill(EmberText.Pill(0), AstralPalette.ForgeMoltenGold, DossierGlossaryIds.Ember, state);
         _row.AddChild(_embers.Panel);
 
-        _polarity = new ResourcePill("☀ SOLAR · CONDUIT +0", AstralPalette.SolarAmber, "polarity", state);
+        _polarity = new ResourcePill("☀ SOLAR · CONDUIT +0", AstralPalette.SolarAmber, DossierGlossaryIds.Polarity, state);
         _row.AddChild(_polarity.Panel);
     }
 
     public void Show(ResourceReadings readings)
     {
-        _embers.Show(readings.Stars);
+        _embers.Show(readings.Embers);
         _polarity.Show(readings.Polarity);
         _rule.Visible = readings.AnyShown;
         _row.Visible = readings.AnyShown;

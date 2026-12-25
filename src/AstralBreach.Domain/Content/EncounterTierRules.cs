@@ -55,32 +55,37 @@ public static class EncounterTierRules
     /// <exception cref="ArgumentOutOfRangeException">
     /// The tier is a skirmish, which features no enemy, or a figure the tier's art reads is out of its range.
     /// </exception>
-    public static PromotionStage FeaturedStage(EncounterTier tier, int actNumber, int breachDepth, SectorModifier modifier) => tier switch
-    {
-        EncounterTier.Skirmish => throw new ArgumentOutOfRangeException(nameof(tier), tier, "A skirmish features no enemy."),
-        EncounterTier.Elite => SectorModifierRules.For(modifier).IsApex ? ApexEliteBearerStage(actNumber) : PromotionStage.Base,
-        EncounterTier.Boss => BossStage(breachDepth, modifier),
-        _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Undefined encounter tier.")
-    };
-
-    // The doctrine bearer of an elite fought in an apex sector, by act: promoted once early on, and to Apex later.
-    private static PromotionStage ApexEliteBearerStage(int actNumber) => actNumber switch
-    {
-        1 or 2 => PromotionStage.Veteran,
-        3 or 4 or 5 => PromotionStage.Apex,
-        _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no elite art stage.")
-    };
-
-    private static PromotionStage BossStage(int breachDepth, SectorModifier modifier)
+    public static PromotionStage FeaturedStage(EncounterTier tier, int actNumber, int breachDepth, SectorModifier modifier)
     {
         if (!BreachDepthModifiers.IsBreachDepth(breachDepth))
         {
             throw new ArgumentOutOfRangeException(nameof(breachDepth), breachDepth, $"{breachDepth} is not a breach depth; {BreachDepthModifiers.PlayedRange}.");
         }
 
+        if (actNumber is < 1 or > 5)
+        {
+            throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} is outside playable acts 1 to 5.");
+        }
+
+        bool isApex = SectorModifierRules.For(modifier).IsApex;
+        return tier switch
+        {
+            EncounterTier.Skirmish => throw new ArgumentOutOfRangeException(nameof(tier), tier, "A skirmish features no enemy."),
+            EncounterTier.Elite => isApex ? ApexEliteBearerStage(actNumber) : PromotionStage.Base,
+            EncounterTier.Boss => BossStage(breachDepth, isApex),
+            _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Undefined encounter tier.")
+        };
+    }
+
+    // The doctrine bearer of an elite fought in an apex sector, by validated act (1..5): promoted once early on, and to Apex later.
+    private static PromotionStage ApexEliteBearerStage(int actNumber) =>
+        actNumber <= 2 ? PromotionStage.Veteran : PromotionStage.Apex;
+
+    private static PromotionStage BossStage(int breachDepth, bool isApex)
+    {
         PromotionStage atDepth = breachDepth < VeteranBossMinDepth ? PromotionStage.Base
             : breachDepth < ApexBossMinDepth ? PromotionStage.Veteran
             : PromotionStage.Apex;
-        return SectorModifierRules.For(modifier).IsApex ? atDepth.PromotedOnceUpToApex() : atDepth;
+        return isApex ? atDepth.PromotedOnceUpToApex() : atDepth;
     }
 }

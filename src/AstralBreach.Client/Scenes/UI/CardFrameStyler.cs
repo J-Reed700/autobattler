@@ -13,22 +13,16 @@ internal static class CardFrameStyler
 {
     public static StyleBoxFlat CreateCardShellStyle(
         Color typeColor,
+        Color bodyColor,
         bool isSelected,
         bool isHovered,
-        bool isAffordable,
         bool isHeroic,
         HeroicCardCosmetic cosmetic)
     {
         ArgumentNullException.ThrowIfNull(cosmetic);
-        Color bg = isSelected
-            ? AstralPalette.SurfaceElevated
-            : isAffordable
-                ? (isHovered ? AstralPalette.SurfaceElevated : new Color(0.068f, 0.080f, 0.104f, 0.98f))
-                : AstralPalette.SurfaceInset;
-
         Color border = ResolveShellBorder(typeColor, isSelected, isHovered, isHeroic, cosmetic);
         int shadow = isSelected ? 16 : isHovered ? 12 : (isHeroic && cosmetic.HasStyle ? 10 : 7);
-        StyleBoxFlat style = AstralUiKit.MakeTacticalPanel(bg, border, cornerRadius: 4, borderWidth: 1, shadowSize: shadow);
+        StyleBoxFlat style = AstralUiKit.MakeTacticalPanel(bodyColor, border, cornerRadius: 4, borderWidth: 1, shadowSize: shadow);
         style.ContentMarginLeft = 1f;
         style.ContentMarginRight = 1f;
         style.ContentMarginTop = 1f;
@@ -50,7 +44,7 @@ internal static class CardFrameStyler
 
     public static StyleBoxFlat CreateEnergyGemStyle(bool hasEnoughEnergy)
     {
-        Color bg = hasEnoughEnergy ? AstralPalette.AccentBrass : new Color(0.227f, 0.094f, 0.118f, 1.0f);
+        Color bg = hasEnoughEnergy ? AstralPalette.AccentBrass : AstralPalette.EnergyGemShortBg;
         Color rim = hasEnoughEnergy ? AstralPalette.AccentBrassBright : AstralPalette.EnemyAccent;
 
         return new StyleBoxFlat
@@ -65,7 +59,7 @@ internal static class CardFrameStyler
             CornerRadiusTopRight = 14,
             CornerRadiusBottomLeft = 14,
             CornerRadiusBottomRight = 14,
-            ShadowColor = new Color(0f, 0f, 0f, 0.45f),
+            ShadowColor = AstralPalette.ShadowSoft,
             ShadowSize = 4,
             ShadowOffset = new Vector2(0f, 1f),
             ContentMarginLeft = 3f,
@@ -85,13 +79,11 @@ internal static class CardFrameStyler
     {
         ArgumentNullException.ThrowIfNull(frame);
         ArgumentNullException.ThrowIfNull(cosmetic);
-        Texture2D tex = art.ResolveCardArtwork(
+        Texture2D tex = art.ResolveCardArtwork(new CardArtSubject(
             card.Profile.CardType,
             card.Payload.DeployUnitDefId,
-            CardSlot.Of(card),
-            card.Profile.Name,
-            card.Profile.Description,
-            card.Loadout.StartingStage);
+            card.Profile.ArtKind,
+            card.Loadout.StartingStage));
 
         portraitRect.Texture = ArtLibrary.WideVariant(tex);
         portraitFrame.Visible = true;

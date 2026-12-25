@@ -23,7 +23,7 @@ internal static class ForgeAscendTributeCard
             CustomMinimumSize = new Vector2(0, 88)
         };
         card.AddThemeStyleboxOverride("panel", AstralUiKit.MakeAccentCardStyle(
-            AstralPalette.AccentBrass, false, AstralPalette.SurfaceElevated, 3));
+            false, AstralPalette.SurfaceElevated, 3));
 
         var pad = new MarginContainer();
         pad.AddThemeConstantOverride("margin_left", 12);

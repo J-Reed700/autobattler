@@ -20,8 +20,8 @@ internal sealed class AugmentTargeting(IContentCatalog catalog, UnitBaseStats ba
         UnitSnapshot bearer = augment.Attachment.Slot switch
         {
             ArmamentSlot.Weapon => WeaponBearer(augment, view),
-            ArmamentSlot.Armor => ArmorBearer(view),
-            ArmamentSlot.Aura => AuraBearer(view),
+            ArmamentSlot.Plating => ArmorBearer(view),
+            ArmamentSlot.Module => AuraBearer(view),
             ArmamentSlot.Augment => GenericBearer(view),
             _ => throw new InvalidOperationException($"Augment {augment.Id} fills a slot the bot has no bearer for.")
         };

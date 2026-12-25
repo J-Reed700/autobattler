@@ -97,15 +97,14 @@ public sealed record RuleFigures(
             RunScoreTuning.BlitzCommanderBonus,
             RunScoreTuning.VaultTycoonThreshold,
             RunScoreTuning.VaultTycoonBonus),
+        RunScoreFeats.All,
         [.. RunScoreTuning.GradeThresholds.Select(static band => new ScoreGradeBandFigure(band.Grade, band.MinScore))],
         [.. BreachDepthModifiers.All.Select(static depth => new DepthScoreMultiplierFigure(depth.Depth, depth.ScoreMultiplierPercent))]);
 
     private static BreachFigures BreachFiguresNow()
     {
         BreachDepthModifiers deepest = BreachDepthModifiers.ForDepth(BreachDepthModifiers.MaxBreachDepth);
-        const int shallowest = BreachDepthModifiers.MinBreachDepth;
-        int eliteBossDepth = Enumerable.Range(shallowest, BreachDepthModifiers.MaxBreachDepth - shallowest + 1)
-            .First(depth => BreachDepthModifiers.ForDepth(depth).ActiveRules.Contains(BreachDepthRuleKind.AstralSingularity));
+        int eliteBossDepth = BreachDepthModifiers.AstralSingularityDepth;
         BreachEnemyModifiers eliteBoss = BreachDepthModifiers.ForDepth(eliteBossDepth).Enemies;
         return new BreachFigures(
             BreachDepthModifiers.MinBreachDepth,

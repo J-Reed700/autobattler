@@ -91,7 +91,7 @@ public sealed class CardDefinitionTests
         new CardDefId("card_order"),
         "Order",
         "Desc",
-        FactionTags.Neutral,
+        FactionTag.Neutral,
         new CardCost(1),
         new CardPlay(CardType.Order, CardTargetRule.AnyEnemy),
         rarity);
@@ -100,7 +100,7 @@ public sealed class CardDefinitionTests
         new CardDefId("card_unit"),
         "Unit",
         "Desc",
-        FactionTags.Neutral,
+        FactionTag.Neutral,
         new CardCost(1),
         new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: unit),
         rarity);

@@ -17,9 +17,6 @@ public static class HeavyBody
     private const float ArmThickness = 0.112f;
     private const float HandUnit = 1f;
 
-    public static void Build(ModelBuilder model, UnitArtProfile profile) =>
-        BuildDetailed(model, profile, UnitArtCatalog.For(string.Empty, profile), [], []);
-
     public static void BuildDetailed(
         ModelBuilder model,
         UnitArtProfile profile,
@@ -35,20 +32,21 @@ public static class HeavyBody
         float girth = 1f + (0.20f * profile.Bulk);
         MechPose pose = (Math.Abs(recipe.PoseVariant) % 3) switch
         {
+            0 => MechPose.Sentinel,
             1 => MechPose.Striding,
             2 => MechPose.SiegeBraced,
-            _ => MechPose.Sentinel,
+            _ => throw new InvalidOperationException($"Unexpected pose variant {recipe.PoseVariant}."),
         };
         MechSkeleton skeleton = MechSkeleton.Solve(girth, pose);
         SurfacePattern? pattern = UnitArtCatalog.ToSurfacePattern(recipe.Pattern);
         SculptBuilder torso = skeleton.TorsoFrame(model);
 
         AddLegs(model, torso, skeleton, girth);
-        AddHull(torso, skeleton, girth, pattern);
+        AddHull(torso, girth, pattern);
         AddPauldrons(torso, girth, pattern);
-        AddArms(model, torso, skeleton);
-        HeadBuilder.Build(model, profile.Loadout.Head, skeleton.Head, new Vector3(0.175f, 0.165f, 0.175f), profile.Seed, sculptVisor: false);
-        AddWeapons(model, profile, skeleton, torso, girth);
+        AddArms(model, skeleton);
+        HeadBuilder.Build(model, profile.Loadout.Head, skeleton.Head, new Vector3(0.175f, 0.165f, 0.175f), profile.Seed, EyeDetail.RecessedForStamp);
+        AddWeapons(model, profile, skeleton, torso);
 
         BackKind back = profile.Loadout.Back == BackKind.None ? BackKind.Reactor : profile.Loadout.Back;
         BackGear.Build(model, back, skeleton.DorsalSocket, 0.38f * girth);
@@ -58,7 +56,6 @@ public static class HeavyBody
 
     private static void AddLegs(ModelBuilder model, SculptBuilder torso, MechSkeleton skeleton, float girth)
     {
-        new SculptBuilder(model).NewGroup();
         LimbBuilder.Leg(model, skeleton.RightLeg, 0.132f);
         LimbBuilder.Leg(model, skeleton.LeftLeg, 0.132f);
         torso.NewGroup()
@@ -67,7 +64,7 @@ public static class HeavyBody
              .Torus(new Vector3(0f, -0.02f, 0f), 0.16f * girth, 0.024f, MaterialSlot.Trim);
     }
 
-    private static void AddHull(SculptBuilder torso, MechSkeleton skeleton, float girth, SurfacePattern? pattern)
+    private static void AddHull(SculptBuilder torso, float girth, SurfacePattern? pattern)
     {
         float zDepth = 0.21f * girth;
         torso.NewGroup().WithPattern(pattern)
@@ -77,7 +74,6 @@ public static class HeavyBody
              .BevelBox(new Vector3(0f, 0.30f, zDepth * 1.18f), new Vector3(0.055f, 0.15f, 0.035f), 0.012f, MaterialSlot.Trim)
              .Crystal(new Vector3(0f, 0.38f, (zDepth * 1.24f) + 0.02f), new Vector3(0.065f, 0.088f, 0.04f), MaterialSlot.Energy)
              .BevelBox(new Vector3(0f, 0.56f, -0.05f), new Vector3(0.22f * girth, 0.065f, 0.16f), 0.025f, MaterialSlot.Plate);
-        _ = skeleton;
     }
 
     private static void AddPauldrons(SculptBuilder torso, float girth, SurfacePattern? pattern)
@@ -90,14 +86,13 @@ public static class HeavyBody
              .Pair(new BevelBoxShape(new Vector3(0.165f, 0.026f, 0.195f), 0.01f), new Vector3(0.50f * girth, 0.42f, 0f), MaterialSlot.Trim, Rotations.AboutZ(-16f));
     }
 
-    private static void AddArms(ModelBuilder model, SculptBuilder torso, MechSkeleton skeleton)
+    private static void AddArms(ModelBuilder model, MechSkeleton skeleton)
     {
         LimbBuilder.Arm(model, skeleton.RightArm, ArmThickness);
         LimbBuilder.Arm(model, skeleton.LeftArm, ArmThickness);
-        _ = torso;
     }
 
-    private static void AddWeapons(ModelBuilder model, UnitArtProfile profile, MechSkeleton skeleton, SculptBuilder torso, float girth)
+    private static void AddWeapons(ModelBuilder model, UnitArtProfile profile, MechSkeleton skeleton, SculptBuilder torso)
     {
         WeaponKind weapon = profile.Loadout.MainHand;
         if (weapon == WeaponKind.ShoulderCannon)
@@ -119,7 +114,6 @@ public static class HeavyBody
         }
 
         WeaponMount.OffHand(model, profile.Loadout.OffHand, skeleton.LeftArm, torso.FrameRotation, ArmThickness);
-        _ = girth;
     }
 
     private static void CollectStampsAndJoints(

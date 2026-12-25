@@ -11,9 +11,9 @@ public sealed class RiftBleedHandler : IStatusEffectHandler
 
     public StatusType Status => StatusType.RiftBleed;
 
-    public void OnTick(IBattleCombatContext context, Unit unit, int tick) { }
+    public void OnTick(IStatusCombatContext context, Unit unit, int tick) { }
 
-    public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent)
+    public void OnDomainEvent(IStatusCombatContext context, IDomainEvent domainEvent)
     {
         UnitId? afflictedId = domainEvent switch
         {

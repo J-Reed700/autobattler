@@ -14,11 +14,21 @@ internal static class StatModifierText
     public static void AppendCore(List<string> parts, StatModifier bonuses)
     {
         ArgumentNullException.ThrowIfNull(parts);
-        ArgumentNullException.ThrowIfNull(bonuses);
         AddInt(parts, bonuses.MaxHp, "HP");
         AddInt(parts, bonuses.Attack, "ATK");
         AddInt(parts, bonuses.Flux, "FLX");
         AddInt(parts, bonuses.Armor, "ARM");
+    }
+
+    /// <summary>Appends non-zero secondary combat stats from <paramref name="bonuses"/> in dossier order.</summary>
+    public static void AppendSecondary(List<string> parts, StatModifier bonuses)
+    {
+        ArgumentNullException.ThrowIfNull(parts);
+        AddDecimal(parts, bonuses.Haste, "HST");
+        AddPercent(parts, bonuses.CritChance, "CRIT");
+        AddPercent(parts, bonuses.Leech, "LEECH");
+        AddDecimal(parts, bonuses.ManaRegen, "MANA/s");
+        AddInt(parts, bonuses.Range, "RNG");
     }
 
     public static void AddInt(List<string> parts, int value, string suffix)

@@ -2,6 +2,7 @@ using System.Globalization;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.RunEnd;
 
@@ -17,10 +18,11 @@ internal static class RunEndDebriefs
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(depth);
         string hull = HullReadoutText.For(run.Commander.CurrentHp, run.Commander.MaxHp);
+        string sectors = VictorySectorsText(run.Progress);
         string commendation =
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"Commander {run.Commander.Definition.Name} completed all {run.Progress.TotalActs} sectors at {BreachDepthText.Named(depth)}, ") +
+                $"Commander {run.Commander.Definition.Name} {sectors} at {BreachDepthText.Named(depth)}, ") +
             string.Create(
                 CultureInfo.InvariantCulture,
                 $"surviving with {hull} HP across {run.Progress.BattlesWon} engagements and {run.Progress.ElitesDefeated} elite eliminations.");
@@ -30,6 +32,21 @@ internal static class RunEndDebriefs
             commendation,
             BreachDepthText.ActiveModifiers(depth));
     }
+
+    private static string VictorySectorsText(RunProgressSnapshot progress) => progress.VictoryTier switch
+    {
+        RunVictoryTier.Standard => string.Create(
+            CultureInfo.InvariantCulture,
+            $"completed {progress.ActNumber} of {progress.TotalActs} sectors"),
+        RunVictoryTier.Mythic => string.Create(
+            CultureInfo.InvariantCulture,
+            $"cleared {progress.ActNumber} of {progress.TotalActs} sectors through the Mythic Breach"),
+        RunVictoryTier.VoidAscendant => string.Create(
+            CultureInfo.InvariantCulture,
+            $"completed all {progress.TotalActs} sectors"),
+        RunVictoryTier.None => throw new InvalidOperationException("A victory run snapshot must carry a non-None VictoryTier."),
+        _ => throw new ArgumentOutOfRangeException(nameof(progress), progress.VictoryTier, "Unknown run victory tier.")
+    };
 
     /// <summary>
     /// A lost run's post-mortem: <paramref name="fatalSummary"/>, or where the commander fell when it is blank, and the

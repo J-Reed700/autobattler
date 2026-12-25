@@ -66,6 +66,10 @@ internal sealed class ArchitectureScan
             .Concat(LayerRules.InfrastructureDependency(tree))
             .Concat(LayerRules.ArtDependency(tree))
             .Concat(RenderingRules.TextureFilterPolicy(tree))
+            .Concat(RenderingRules.HardcodedClientColor(tree))
+            .Concat(FailLoudlyRules.EmptyCatchBlock(tree))
+            .Concat(FailLoudlyRules.EnumIntegerCast(tree))
+            .Concat(FailLoudlyRules.RequiredInitCount(tree))
             .Concat(CycleRules.DomainNamespaceCycles(tree))
             .Concat(DomainModuleRules.DomainModuleOrder(tree));
 

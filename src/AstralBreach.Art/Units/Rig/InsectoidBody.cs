@@ -13,9 +13,6 @@ namespace AstralBreach.Art.Units.Rig;
 /// </summary>
 public static class InsectoidBody
 {
-    public static void Build(ModelBuilder model, UnitArtProfile profile, InsectRole role) =>
-        BuildDetailed(model, profile, role, UnitArtCatalog.For(string.Empty, profile), [], []);
-
     public static void BuildDetailed(
         ModelBuilder model,
         UnitArtProfile profile,
@@ -32,9 +29,10 @@ public static class InsectoidBody
         float abdomenMult = role == InsectRole.Brood ? 1.42f : role == InsectRole.Spitter ? 1.22f : 1f;
         ArachnidPose pose = (Math.Abs(recipe.PoseVariant) % 3) switch
         {
+            0 => ArachnidPose.Prowl,
             1 => ArachnidPose.Rearing,
             2 => ArachnidPose.BroodHunched,
-            _ => ArachnidPose.Prowl,
+            _ => throw new InvalidOperationException($"Unexpected pose variant {recipe.PoseVariant}."),
         };
         ArachnidSkeleton skeleton = ArachnidSkeleton.Solve(abdomenMult, pose);
         SurfacePattern? pattern = UnitArtCatalog.ToSurfacePattern(recipe.Pattern);

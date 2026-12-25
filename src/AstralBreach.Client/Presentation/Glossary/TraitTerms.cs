@@ -38,7 +38,7 @@ internal static class TraitTerms
 
     private static GlossaryTerm Term(UnitTrait trait, string title, string pattern, ImmutableArray<string> relatedIds) =>
         GlossaryTerm.Of(
-            id: $"trait_{trait.ToString().ToLowerInvariant()}",
+            id: DossierGlossaryIds.Trait(trait),
             title: title,
             kind: GlossaryKind.Trait,
             badge: new GlossaryBadge(Badge, AstralPalette.ForTrait(trait)),

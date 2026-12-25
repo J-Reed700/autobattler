@@ -105,7 +105,7 @@ public sealed class MultiHexCombatTests
         Unit ally = battle.TrySummonUnitNear(StrikerDefId, Faction.Enemy, HexCoord.FromOffset(5, 5))!;
         int hpBefore = boss.CurrentHp;
 
-        battle.KnockbackUnit(battle.PlayerCommanderId, boss.Id, HexCoord.FromOffset(4, 3), distance: 3, collisionDamage: 50);
+        battle.KnockbackUnit(battle.PlayerCommanderId, boss.Id, HexCoord.FromOffset(4, 3), distance: 3, collisionDamage: 50, collisionStatus: null);
         Assert.Equal(bossAnchor, battle.Grid.GetUnitPosition(boss.Id));
         Assert.Equal(hpBefore, boss.CurrentHp);
 

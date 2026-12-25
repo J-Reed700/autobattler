@@ -7,8 +7,8 @@ namespace AstralBreach.Client.Scenes.UI.CardFace;
 internal sealed class CardFooterRow
 {
     private readonly Label _footerLabel;
-    private readonly PanelContainer _starsGrantedBadge;
-    private readonly Label _starsGrantedLabel;
+    private readonly PanelContainer _embersGrantedBadge;
+    private readonly Label _embersGrantedLabel;
 
     /// <summary>Builds the row at the end of <paramref name="parent"/>, with the Ember granted tag hidden.</summary>
     public CardFooterRow(Container parent)
@@ -33,16 +33,16 @@ internal sealed class CardFooterRow
         AstralUiKit.StyleMonoLabel(_footerLabel, 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
         footerRow.AddChild(_footerLabel);
 
-        _starsGrantedBadge = CreateStarsGrantedBadge();
-        footerRow.AddChild(_starsGrantedBadge);
-        _starsGrantedLabel = new Label
+        _embersGrantedBadge = CreateEmbersGrantedBadge();
+        footerRow.AddChild(_embersGrantedBadge);
+        _embersGrantedLabel = new Label
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
-        AstralUiKit.StyleMonoLabel(_starsGrantedLabel, 9, AstralPalette.ForgeMoltenGold, bold: true);
-        _starsGrantedBadge.AddChild(_starsGrantedLabel);
+        AstralUiKit.StyleMonoLabel(_embersGrantedLabel, 9, AstralPalette.ForgeMoltenGold, bold: true);
+        _embersGrantedBadge.AddChild(_embersGrantedLabel);
     }
 
     /// <summary>Shows <paramref name="footer"/>. A card that grants no Stars hides the tag and leaves it as it was.</summary>
@@ -51,27 +51,27 @@ internal sealed class CardFooterRow
         _footerLabel.Text = footer.Cue.Text;
         _footerLabel.AddThemeColorOverride("font_color", footer.Cue.Ink);
 
-        _starsGrantedBadge.Visible = footer.StarsGranted is not null;
-        if (footer.StarsGranted is string starsGranted)
+        _embersGrantedBadge.Visible = footer.EmbersGranted is not null;
+        if (footer.EmbersGranted is string embersGranted)
         {
-            _starsGrantedLabel.Text = starsGranted;
+            _embersGrantedLabel.Text = embersGranted;
         }
     }
 
-    private static PanelContainer CreateStarsGrantedBadge()
+    private static PanelContainer CreateEmbersGrantedBadge()
     {
-        var starsGrantedBadge = new PanelContainer
+        var embersGrantedBadge = new PanelContainer
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
             Visible = false
         };
-        StyleBoxFlat starsGrantedStyle = AstralUiKit.MakePillStyle(AstralPalette.ForgeMoltenGold, 0.22f, 2);
-        starsGrantedStyle.ContentMarginLeft = 4.0f;
-        starsGrantedStyle.ContentMarginRight = 4.0f;
-        starsGrantedStyle.ContentMarginTop = 1.0f;
-        starsGrantedStyle.ContentMarginBottom = 1.0f;
-        starsGrantedBadge.AddThemeStyleboxOverride("panel", starsGrantedStyle);
-        return starsGrantedBadge;
+        StyleBoxFlat embersGrantedStyle = AstralUiKit.MakePillStyle(AstralPalette.ForgeMoltenGold, 0.22f, 2);
+        embersGrantedStyle.ContentMarginLeft = 4.0f;
+        embersGrantedStyle.ContentMarginRight = 4.0f;
+        embersGrantedStyle.ContentMarginTop = 1.0f;
+        embersGrantedStyle.ContentMarginBottom = 1.0f;
+        embersGrantedBadge.AddThemeStyleboxOverride("panel", embersGrantedStyle);
+        return embersGrantedBadge;
     }
 }

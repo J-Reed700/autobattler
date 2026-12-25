@@ -17,6 +17,6 @@ internal sealed class LowestHealthChooser : TargetChooser<LowestHealthSelector>
         }
 
         IReadOnlyList<Unit> pool = CommanderScreening.FilterUnits(run.Context.SourceUnit, run.Battle.GetAliveUnits(side));
-        return IfAlive(pool.OrderBy(unit => unit.CurrentHp + unit.Shield).ThenBy(unit => unit.Id).FirstOrDefault());
+        return IfAlive(UnitQueries.LowestHealth(pool));
     }
 }

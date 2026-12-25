@@ -12,7 +12,7 @@ internal sealed class ActMapDto
     public required int TotalFloors { get; init; }
     public required int LanesPerFloor { get; init; }
     public required MapNodeId BossNodeId { get; init; }
-    public required IReadOnlyList<MapNodeDto> Nodes { get; init; }
+    public required IReadOnlyList<MapNodeDto?> Nodes { get; init; }
 
     public static ActMapDto FromDomain(ActMap map)
     {

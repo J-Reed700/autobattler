@@ -41,11 +41,15 @@ internal sealed class BattleStage
         Control app = MainRoot.Build(scene);
         _sfx = new SfxManager(() => StandInDisplay, _ => new RecordedSfx(recording)) { Name = "SfxManager" };
         app.AddChild(_sfx);
-        Screen = new BattleScreen(art) { Name = "BattleScreen", NewBoard = overlay.NewBoard };
+        Screen = new BattleScreen(art)
+        {
+            Name = "BattleScreen",
+            NewBoard = overlay.NewBoard,
+            NewBarks = () => new CommanderBarkOverlay(art, new Random(BarkSeedValue))
+        };
         Screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         Screen.Visible = false;
         app.AddChild(Screen);
-        BarkSeed.Plant(Screen, BarkSeedValue);
         Listen(events);
         Input = new BattleInput(Screen);
     }

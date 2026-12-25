@@ -26,35 +26,22 @@ public static class SilhouetteHooks
         SculptBuilder torso = skeleton.TorsoFrame(model).NewGroup();
         switch (hook)
         {
-            case SilhouetteHook.AsymmetricPauldron:
-                torso.TaperedBox(new Vector3(w * 1.18f, 0.18f * h, -0.02f * h), new Vector3(0.11f, 0.12f, 0.13f) * h, 0.55f, 0.025f * h, MaterialSlot.Trim, Rotations.AboutZ(-28f));
-                break;
-            case SilhouetteHook.TwinBanners:
-                AttachBanners(torso, w, h);
-                break;
-            case SilhouetteHook.ShoulderSpikes:
-                torso.Pair(new QuadraticBezierShape(Vector3.Zero, new Vector3(0.08f, 0.11f, -0.02f) * h, new Vector3(0.16f, 0.22f, -0.08f) * h, 0.032f * h, 0.008f * h), new Vector3(w * 0.95f, 0.15f * h, -0.02f * h), MaterialSlot.Bone);
-                break;
-            case SilhouetteHook.HighCollar:
-                torso.CutHollowSphere(new Vector3(0f, 0.14f * h, -0.05f * h), 0.16f * h, 0.04f * h, 0.024f * h, MaterialSlot.Trim, Rotations.AboutX(24f));
-                break;
-            case SilhouetteHook.SplitCape:
-                torso.Pair(new TaperedBoxShape(new Vector3(0.08f, 0.34f, 0.015f) * h, 0.6f, 0.01f * h), new Vector3(0.11f * h, -0.18f * h, -0.18f * h), MaterialSlot.Cloth, Rotations.Euler(14f, 0f, -12f));
-                break;
-            case SilhouetteHook.DorsalCannons:
-                torso.Pair(new CylinderShape(0.036f * h, 0.15f * h, 0.01f * h), new Vector3(0.11f * h, 0.22f * h, -0.12f * h), MaterialSlot.Gunmetal, Rotations.AboutX(52f))
-                     .Pair(new SphereShape(0.028f * h), new Vector3(0.11f * h, 0.31f * h, -0.02f * h), MaterialSlot.Energy);
-                break;
-            case SilhouetteHook.ArcaneMantle:
-                torso.CutHollowSphere(new Vector3(0f, 0.18f * h, -0.10f * h), 0.22f * h, 0.02f * h, 0.022f * h, MaterialSlot.Energy, Rotations.AboutX(78f));
-                break;
-            case SilhouetteHook.CrescentCrest:
-                torso.BezierTube(new Vector3(-0.18f, 0.28f, -0.14f) * h, new Vector3(0f, 0.42f, -0.16f) * h, new Vector3(0.18f, 0.28f, -0.14f) * h, 0.018f * h, 0.018f * h, MaterialSlot.Trim);
-                break;
-            default:
-                break;
+            case SilhouetteHook.AsymmetricPauldron: torso.TaperedBox(new Vector3(w * 1.18f, 0.18f * h, -0.02f * h), new Vector3(0.11f, 0.12f, 0.13f) * h, 0.55f, 0.025f * h, MaterialSlot.Trim, Rotations.AboutZ(-28f)); break;
+            case SilhouetteHook.TwinBanners: AttachBanners(torso, w, h); break;
+            case SilhouetteHook.ShoulderSpikes: torso.Pair(new QuadraticBezierShape(Vector3.Zero, new Vector3(0.08f, 0.11f, -0.02f) * h, new Vector3(0.16f, 0.22f, -0.08f) * h, 0.032f * h, 0.008f * h), new Vector3(w * 0.95f, 0.15f * h, -0.02f * h), MaterialSlot.Bone); break;
+            case SilhouetteHook.HighCollar: torso.CutHollowSphere(new Vector3(0f, 0.14f * h, -0.05f * h), 0.16f * h, 0.04f * h, 0.024f * h, MaterialSlot.Trim, Rotations.AboutX(24f)); break;
+            case SilhouetteHook.SplitCape: torso.Pair(new TaperedBoxShape(new Vector3(0.08f, 0.34f, 0.015f) * h, 0.6f, 0.01f * h), new Vector3(0.11f * h, -0.18f * h, -0.18f * h), MaterialSlot.Cloth, Rotations.Euler(14f, 0f, -12f)); break;
+            case SilhouetteHook.DorsalCannons: AttachDorsalCannons(torso, h); break;
+            case SilhouetteHook.ArcaneMantle: torso.CutHollowSphere(new Vector3(0f, 0.18f * h, -0.10f * h), 0.22f * h, 0.02f * h, 0.022f * h, MaterialSlot.Energy, Rotations.AboutX(78f)); break;
+            case SilhouetteHook.CrescentCrest: torso.BezierTube(new Vector3(-0.18f, 0.28f, -0.14f) * h, new Vector3(0f, 0.42f, -0.16f) * h, new Vector3(0.18f, 0.28f, -0.14f) * h, 0.018f * h, 0.018f * h, MaterialSlot.Trim); break;
+            case SilhouetteHook.None: break;
+            default: throw new ArgumentOutOfRangeException(nameof(hook), hook, "Unsupported silhouette hook.");
         }
     }
+
+    private static void AttachDorsalCannons(SculptBuilder torso, float h) =>
+        torso.Pair(new CylinderShape(0.036f * h, 0.15f * h, 0.01f * h), new Vector3(0.11f * h, 0.22f * h, -0.12f * h), MaterialSlot.Gunmetal, Rotations.AboutX(52f))
+             .Pair(new SphereShape(0.028f * h), new Vector3(0.11f * h, 0.31f * h, -0.02f * h), MaterialSlot.Energy);
 
     public static void AttachMech(SculptBuilder torso, float girth, SilhouetteHook hook)
     {
@@ -78,8 +65,10 @@ public static class SilhouetteHooks
             case SilhouetteHook.ArcaneMantle or SilhouetteHook.CrescentCrest:
                 s.BezierTube(new Vector3(-0.34f * girth, 0.74f, -0.16f), new Vector3(0f, 0.94f, -0.20f), new Vector3(0.34f * girth, 0.74f, -0.16f), 0.028f, 0.028f, MaterialSlot.Energy);
                 break;
-            default:
+            case SilhouetteHook.None or SilhouetteHook.AsymmetricPauldron or SilhouetteHook.SplitCape:
                 break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(hook), hook, "Unsupported silhouette hook.");
         }
     }
 

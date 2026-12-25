@@ -7,10 +7,10 @@ namespace AstralBreach.Client.Scenes.UI.Vault;
 /// <param name="RarityBadge">The rarity badge, e.g. "RARE".</param>
 /// <param name="Name">The relic's name.</param>
 /// <param name="Description">The relic's description, with its glossary terms.</param>
-/// <param name="ArtKey">The key of the card art its emblem shows.</param>
+/// <param name="ArtKind">The diorama art kind its emblem shows.</param>
 internal sealed record VaultRelicModel(
     RelicRarity Rarity,
     string RarityBadge,
     string Name,
     string Description,
-    string ArtKey);
+    CardArtKind ArtKind);

@@ -1,3 +1,4 @@
+using AstralBreach.Application.Rules;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
@@ -26,7 +27,7 @@ internal sealed class TelemetryCells
     public TelemetryCells(HBoxContainer row)
     {
         row.AddChild(AstralUiKit.CreateVerticalRule(RuleHeight));
-        row.AddChild(AstralUiKit.CreateTelemetryCell("ACT", "1/3", out _act, AstralPalette.TextPrimary, ValueFontSize));
+        row.AddChild(AstralUiKit.CreateTelemetryCell("ACT", $"1/{RuleFigures.Current.Run.LastAct}", out _act, AstralPalette.TextPrimary, ValueFontSize));
 
         _depthCell = AstralUiKit.CreateTelemetryCell("BREACH", string.Empty, out _depth, AstralPalette.AccentBrass, ValueFontSize);
         _depthCell.MouseFilter = Control.MouseFilterEnum.Stop;

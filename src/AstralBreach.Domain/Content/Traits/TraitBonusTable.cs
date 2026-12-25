@@ -9,23 +9,42 @@ namespace AstralBreach.Domain.Content.Traits;
 /// </summary>
 public sealed class TraitBonusTable
 {
-    public required AegisBonuses Aegis { get; init; }
+    internal TraitBonusTable(
+        BastionTraitBonuses bastion,
+        ArcaneTraitBonuses arcane,
+        PredatorTraitBonuses predator)
+    {
+        ArgumentNullException.ThrowIfNull(bastion);
+        ArgumentNullException.ThrowIfNull(arcane);
+        ArgumentNullException.ThrowIfNull(predator);
+        Aegis = bastion.Aegis ?? throw new ArgumentNullException(nameof(bastion), "Aegis bonuses are required.");
+        Forge = bastion.Forge ?? throw new ArgumentNullException(nameof(bastion), "Forge bonuses are required.");
+        Kinetic = bastion.Kinetic ?? throw new ArgumentNullException(nameof(bastion), "Kinetic bonuses are required.");
+        Flux = arcane.Flux ?? throw new ArgumentNullException(nameof(arcane), "Flux bonuses are required.");
+        Chrono = arcane.Chrono ?? throw new ArgumentNullException(nameof(arcane), "Chrono bonuses are required.");
+        Eclipse = arcane.Eclipse ?? throw new ArgumentNullException(nameof(arcane), "Eclipse bonuses are required.");
+        Swarm = predator.Swarm ?? throw new ArgumentNullException(nameof(predator), "Swarm bonuses are required.");
+        Blight = predator.Blight ?? throw new ArgumentNullException(nameof(predator), "Blight bonuses are required.");
+        Reaper = predator.Reaper ?? throw new ArgumentNullException(nameof(predator), "Reaper bonuses are required.");
+    }
 
-    public required FluxBonuses Flux { get; init; }
+    public AegisBonuses Aegis { get; }
 
-    public required SwarmBonuses Swarm { get; init; }
+    public FluxBonuses Flux { get; }
 
-    public required BlightBonuses Blight { get; init; }
+    public SwarmBonuses Swarm { get; }
 
-    public required ChronoBonuses Chrono { get; init; }
+    public BlightBonuses Blight { get; }
 
-    public required ReaperBonuses Reaper { get; init; }
+    public ChronoBonuses Chrono { get; }
 
-    public required ForgeBonuses Forge { get; init; }
+    public ReaperBonuses Reaper { get; }
 
-    public required EclipseBonuses Eclipse { get; init; }
+    public ForgeBonuses Forge { get; }
 
-    public required KineticBonuses Kinetic { get; init; }
+    public EclipseBonuses Eclipse { get; }
+
+    public KineticBonuses Kinetic { get; }
 
     /// <summary>The table of <paramref name="side"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="side"/> is neither the player nor the enemy.</exception>
@@ -35,4 +54,10 @@ public sealed class TraitBonusTable
         Faction.Enemy => EnemyTraitBonuses.Table,
         _ => throw new ArgumentOutOfRangeException(nameof(side), side, "A unit fights for the player or the enemy."),
     };
+
+    internal sealed record BastionTraitBonuses(AegisBonuses Aegis, ForgeBonuses Forge, KineticBonuses Kinetic);
+
+    internal sealed record ArcaneTraitBonuses(FluxBonuses Flux, ChronoBonuses Chrono, EclipseBonuses Eclipse);
+
+    internal sealed record PredatorTraitBonuses(SwarmBonuses Swarm, BlightBonuses Blight, ReaperBonuses Reaper);
 }

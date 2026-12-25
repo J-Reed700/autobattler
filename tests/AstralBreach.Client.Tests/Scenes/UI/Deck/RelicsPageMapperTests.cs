@@ -20,8 +20,8 @@ public sealed class RelicsPageMapperTests
 
         Assert.Equal(
             [
-                new RelicCardModel(RelicRarity.Rare, $"{reaper.Name} [Rare]\n{reaper.Description}", "RARE RELIC", "neutral", reaper.Name, reaper.Description),
-                new RelicCardModel(RelicRarity.Starter, $"{core.Name} [Starter]\n{core.Description}", "STARTER RELIC", "aegis", core.Name, core.Description)
+                new RelicCardModel(RelicRarity.Rare, $"{reaper.Name} [Rare]\n{reaper.Description}", "RARE RELIC", FactionTag.Neutral, reaper.Name, reaper.Description, reaper.ArtKind!.Value),
+                new RelicCardModel(RelicRarity.Starter, $"{core.Name} [Starter]\n{core.Description}", "STARTER RELIC", FactionTag.Aegis, core.Name, core.Description, core.ArtKind!.Value)
             ],
             cards);
     }

@@ -7,12 +7,12 @@ namespace AstralBreach.Client.Scenes.UI.ActTransition;
 /// <param name="RarityLabel">The rarity line, e.g. "RARE RELIC".</param>
 /// <param name="Name">The relic's name.</param>
 /// <param name="Description">The relic's description, with its glossary terms.</param>
-/// <param name="ArtKey">The key of the card art its emblem shows.</param>
+/// <param name="ArtKind">The diorama art kind its emblem shows.</param>
 /// <param name="State">Whether the relic can be claimed, is the one claimed, or no longer can be.</param>
 internal sealed record RelicDossierModel(
     RelicDefId Id,
     string RarityLabel,
     string Name,
     string Description,
-    string ArtKey,
+    CardArtKind ArtKind,
     RelicDossierState State);

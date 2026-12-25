@@ -14,6 +14,10 @@ internal sealed class VersionedSaveFile
     public const string SchemaVersionPropertyName = "schemaVersion";
 
     private static readonly JsonSerializerOptions JsonOptions = SaveJsonOptions.Create();
+    private static readonly JsonDocumentOptions DocumentOptions = new()
+    {
+        AllowDuplicateProperties = false
+    };
 
     private readonly string _filePath;
     private readonly int _currentSchemaVersion;
@@ -115,7 +119,7 @@ internal sealed class VersionedSaveFile
     {
         try
         {
-            using JsonDocument document = JsonDocument.Parse(json);
+            using JsonDocument document = JsonDocument.Parse(json, DocumentOptions);
             JsonElement root = document.RootElement;
             if (root.ValueKind != JsonValueKind.Object)
             {

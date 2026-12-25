@@ -16,14 +16,20 @@ public static class StarField
     {
         ArgumentNullException.ThrowIfNull(canvas);
         ArgumentNullException.ThrowIfNull(theme);
-        Rgba32 faint = theme.Gradient[5].ToRgba32();
-        Rgba32 bright = theme.Star.ToRgba32();
         int horizon = (int)(canvas.Height * 0.72f);
         if (horizon <= 0)
         {
             return;
         }
 
+        Rgba32 faint = theme.Gradient[5].ToRgba32();
+        Rgba32 bright = theme.Star.ToRgba32();
+        ScatterSpecks(canvas, horizon, seed, faint, bright);
+        ScatterCrosses(canvas, horizon, seed, bright, theme.Gradient[4].ToRgba32());
+    }
+
+    private static void ScatterSpecks(PixelCanvas canvas, int horizon, uint seed, Rgba32 faint, Rgba32 bright)
+    {
         for (int y = 0; y < horizon; y++)
         {
             float thinning = 1f - (y / (float)horizon);
@@ -40,7 +46,10 @@ public static class StarField
                 }
             }
         }
+    }
 
+    private static void ScatterCrosses(PixelCanvas canvas, int horizon, uint seed, Rgba32 bright, Rgba32 arm)
+    {
         if (canvas.Width < 7 || horizon < 6)
         {
             return;
@@ -50,7 +59,7 @@ public static class StarField
         {
             int x = 3 + (int)(ValueNoise.Hash(i, 7, seed) * (canvas.Width - 6));
             int y = 3 + (int)(ValueNoise.Hash(i, 13, seed) * (horizon * 0.8f));
-            Cross(canvas, x, y, bright, theme.Gradient[4].ToRgba32());
+            Cross(canvas, x, y, bright, arm);
         }
     }
 

@@ -21,4 +21,16 @@ public sealed class GlossaryStackStateTests
 
         Assert.Equal(["shield"], stack.Frames.Select(frame => frame.KeywordId));
     }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void PopToRejectsOutOfRangeIndices(int index)
+    {
+        var stack = new GlossaryStackState();
+        stack.Push("shield", 1);
+        stack.Push("stasis", 2);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => stack.PopTo(index));
+    }
 }

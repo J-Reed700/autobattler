@@ -115,7 +115,7 @@ public sealed class RarerDropsCallersTests
         }).WithStockedShelves(EdgeCaseRun.Commander.FactionTag);
 
     private static RelicDefinition Relic(string id, RelicRarity rarity) =>
-        new(new RelicDefId(id), id, "A relic for tests.", FactionTags.Neutral, Trigger: null, rarity);
+        new(new RelicDefId(id), id, "A relic for tests.", FactionTag.Neutral, Trigger: null, rarity);
 
     private static ItemDefinition Item(string id, ItemRarity rarity) => new(new ItemDefId(id), id, "An item for tests.", rarity);
 }

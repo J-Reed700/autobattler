@@ -7,6 +7,6 @@ namespace AstralBreach.Domain.Combat.Statuses;
 public interface IStatusEffectHandler
 {
     StatusType Status { get; }
-    void OnTick(IBattleCombatContext context, Unit unit, int tick);
-    void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent);
+    void OnTick(IStatusCombatContext context, Unit unit, int tick);
+    void OnDomainEvent(IStatusCombatContext context, IDomainEvent domainEvent);
 }

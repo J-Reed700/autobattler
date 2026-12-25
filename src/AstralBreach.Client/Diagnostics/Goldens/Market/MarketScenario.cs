@@ -13,8 +13,9 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Market;
 /// The market golden's script. The first visit opens, cancels, toggles and uses the deck picker, buys a schematic, a
 /// gear module and the Merchant's Cipher, and restocks, which prices a relic out of reach. The second spends the salvage
 /// until the schematics, the purge, the restock and the restocked gear are out of reach. Two more leave with the picker
-/// open, by the button and by the smoke test's hook, and the next shows the made states, which leave the picker open.
-/// The last spends the salvage with the picker still open, so the purge a pick then asks for is refused.
+/// open, by the button and by the smoke test's hook, and the next shows the made states, where reaching the minimum
+/// deck size closes the picker. The last opens the picker and spends salvage until the purge is out of reach, which
+/// closes it automatically.
 /// </summary>
 internal sealed class MarketScenario
 {
@@ -115,21 +116,20 @@ internal sealed class MarketScenario
         () => _pointer.Reveal(Body(), PurgeToggle(), "scrolled down to the purge tray"),
         () => _pointer.Click(PurgeToggle(), "PURGE CARD: the picker shows the enchanted card"),
         () => _steps.Show(MarketSnapshots.ExactlyEnough(Snapshot()), "made: salvage exactly the price of the purge, the restock and an offer of each kind"),
-        () => _steps.Show(MarketSnapshots.DeckAtMinimum(Snapshot()), "made: the deck at its minimum size, the picker still open"),
+        () => _steps.Show(MarketSnapshots.DeckAtMinimum(Snapshot()), "made: the deck at its minimum size, which closes the picker"),
         () => _steps.Show(MarketSnapshots.NoGear(Snapshot()), "made: a market with no gear on offer"),
         () => _steps.Show(MarketSnapshots.NoShop(Snapshot()), "made: no market in the snapshot"));
 
     private IEnumerable<GoldenCue> RefusedPurge() => RoomSteps.InOrder(
-        () => _steps.Enter("entered a sixth time: the picker still open, as the made states left it"),
+        () => _steps.Enter("entered a sixth time: the picker starts closed"),
+        () => _pointer.Reveal(Body(), PurgeToggle(), "scrolled down to the purge tray"),
+        () => _pointer.Click(PurgeToggle(), "PURGE CARD: the picker opens"),
         () => _pointer.Reveal(Body(), RelicOffer(0), "scrolled to the relics"),
         () => _pointer.Click(RelicOffer(0), "ACQUIRE the first relic"),
         () => _pointer.Click(RelicOffer(1), "ACQUIRE the Merchant's Cipher"),
         () => _pointer.Reveal(Body(), ItemOffer(0), "scrolled up to the gear"),
         () => _pointer.Click(ItemOffer(0), "ACQUIRE the first gear module"),
-        () => _pointer.Click(ItemOffer(1), "ACQUIRE the second: the purge out of reach, the picker still open"),
-        () => _pointer.Reveal(Body(), Picker(), "scrolled down to the picker"),
-        () => _pointer.Reveal(Picker(), PickerCard(0), "the picker scrolled to its first card"),
-        () => _pointer.Click(PickerCard(0), "a deck card picked with the purge out of reach: refused, the picker closed"));
+        () => _pointer.Click(ItemOffer(1), "ACQUIRE the second: the purge out of reach, which closes the picker"));
 
     private RunSnapshot UpgradedOfferAndEnchantedCard()
     {

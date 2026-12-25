@@ -9,7 +9,9 @@ public static class BadgeText
 {
     /// <summary>The badge for <paramref name="value"/>: its name in capitals, e.g. "UNIT" or "RARE".</summary>
     public static string For<TValue>(TValue value)
-        where TValue : struct, Enum => value.ToString().ToUpperInvariant();
+        where TValue : struct, Enum => Enum.IsDefined(value)
+            ? value.ToString().ToUpperInvariant()
+            : throw new ArgumentOutOfRangeException(nameof(value), value, $"Undefined {typeof(TValue).Name} value.");
 
     /// <summary>The player-facing badge for an armament <paramref name="slot"/>: Weapon, Plating, Module, or Augment.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="slot"/> is not a defined armament slot.</exception>
@@ -17,8 +19,8 @@ public static class BadgeText
     {
         ArmamentSlot.Augment => "AUGMENT",
         ArmamentSlot.Weapon => "WEAPON",
-        ArmamentSlot.Armor => "PLATING",
-        ArmamentSlot.Aura => "MODULE",
+        ArmamentSlot.Plating => "PLATING",
+        ArmamentSlot.Module => "MODULE",
         _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, "Not an armament slot.")
     };
 

@@ -63,7 +63,7 @@ internal sealed class ProceedButtonRow
         ActTransitionKind.Standard => (AstralUiKit.CreatePrimaryButton("ADVANCE TO NEXT ACT", minHeight: 48f, fontSize: 15), 340f),
         ActTransitionKind.BreachThreshold => (AstralUiKit.CreatePrimaryButton("DESCEND INTO MYTHIC BREACH", minHeight: 48f, fontSize: 15), 320f),
         ActTransitionKind.VoidPortal => (
-            AstralUiKit.CreateActionButton("ENTER THE VOID PORTAL", ActTransitionPalette.VoidPortalMagenta, minHeight: 48f, fontSize: 15, primary: true),
+            AstralUiKit.CreateTintedPrimaryButton("ENTER THE VOID PORTAL", ActTransitionPalette.VoidPortalMagenta, minHeight: 48f, fontSize: 15),
             320f),
         _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown act transition kind.")
     };

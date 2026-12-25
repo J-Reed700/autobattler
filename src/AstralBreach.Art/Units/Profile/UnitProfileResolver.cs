@@ -8,6 +8,7 @@ public static class UnitProfileResolver
     private const string CommanderPrefix = "commander_";
     private const string BossPrefix = "boss_";
     private static readonly ImmutableArray<string> HeroWords = ["sovereign", "archon", "valkyrie"];
+    private static readonly ImmutableArray<HeadKind> DefaultHeadPool = [HeadKind.Visor, HeadKind.Crested, HeadKind.Horned];
 
     public static UnitArtProfile Resolve(string unitDefId)
     {
@@ -37,7 +38,7 @@ public static class UnitProfileResolver
     private static UnitLoadout ResolveLoadout(string id, BodyPlan plan, uint seed)
     {
         WeaponKind weapon = UnitKeywords.Weapons.Match(id) ?? DefaultWeapon(plan, seed);
-        HeadKind head = UnitKeywords.Heads.Match(id) ?? (HeadKind)(StableHash.Of(seed, 2) % 3);
+        HeadKind head = UnitKeywords.Heads.Match(id) ?? DefaultHeadPool[(int)(StableHash.Of(seed, 2) % (uint)DefaultHeadPool.Length)];
         return new UnitLoadout(
             MainHand: weapon,
             OffHand: UnitKeywords.OffHands.Match(id) ?? OffHandKind.None,
@@ -53,15 +54,18 @@ public static class UnitProfileResolver
         {
             0 => WeaponKind.Hammer,
             1 => WeaponKind.Greatsword,
-            _ => WeaponKind.Gauntlets,
+            2 => WeaponKind.Gauntlets,
+            _ => throw new InvalidOperationException("Unexpected weapon modulo value."),
         },
         BodyPlan.Flyer or BodyPlan.Structure => WeaponKind.None,
-        _ => (StableHash.Of(seed, 3) % 3) switch
+        BodyPlan.Humanoid => (StableHash.Of(seed, 3) % 3) switch
         {
             0 => WeaponKind.Sword,
             1 => WeaponKind.Carbine,
-            _ => WeaponKind.Lance,
+            2 => WeaponKind.Lance,
+            _ => throw new InvalidOperationException("Unexpected weapon modulo value."),
         },
+        _ => throw new ArgumentOutOfRangeException(nameof(plan), plan, "Unsupported body plan."),
     };
 
     /// <summary>Named heroes ("seraphina_solar_vanguard") and apex units get a little extra presence.</summary>

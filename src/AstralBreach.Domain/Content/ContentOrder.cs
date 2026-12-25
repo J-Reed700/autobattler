@@ -10,4 +10,16 @@ public static class ContentOrder
 {
     public static ImmutableArray<T> ById<T>(IEnumerable<T> definitions, Func<T, string> idValue) =>
         [.. definitions.OrderBy(idValue, StringComparer.Ordinal)];
+
+    /// <summary>Orders commanders by their declared <see cref="CommanderDefinition.RosterOrder"/>, then ordinally by ID.</summary>
+    public static ImmutableArray<CommanderDefinition> CommandersByRoster(IEnumerable<CommanderDefinition> commanders)
+    {
+        ArgumentNullException.ThrowIfNull(commanders);
+        return
+        [
+            .. commanders
+                .OrderBy(static commander => commander.RosterOrder)
+                .ThenBy(static commander => commander.Id.Value, StringComparer.Ordinal)
+        ];
+    }
 }

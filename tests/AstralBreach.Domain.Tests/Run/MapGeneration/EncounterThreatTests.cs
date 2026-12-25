@@ -145,7 +145,7 @@ public sealed class EncounterThreatTests
             new BankEnergyStep(1),
             new DrawCardsStep(1),
             new GainConduitStep(1),
-            new GainStarsStep(1),
+            new GainEmbersStep(1),
             new GrantEnergyStep(1),
             new PayCommanderHealthStep(1),
             new ShiftPolarityStep(1)

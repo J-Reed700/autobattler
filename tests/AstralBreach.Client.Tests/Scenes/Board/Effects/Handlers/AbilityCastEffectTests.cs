@@ -67,7 +67,7 @@ public sealed class AbilityCastEffectTests
     [Fact]
     public void ABioCasterFiresABoltInItsWeaponsColor()
     {
-        _units.Stand(_caster.AsDefinition("bone_drone"));
+        _units.Stand(_caster.AsDefinition("bone_drone").WithWeaponVfx(WeaponVfxKind.BlightBio));
         _units.Stand(_distant);
 
         BoltCue bolt = Assert.IsType<BoltCue>(Show(_distant)[^2]);

@@ -84,7 +84,7 @@ public sealed class DamageDealtEffectTests
     [Fact]
     public void ABioWeaponsHitBurstsAsSpores()
     {
-        _units.Stand(_source.AsDefinition("bone_drone"));
+        _units.Stand(_source.AsDefinition("bone_drone").WithWeaponVfx(WeaponVfxKind.BlightBio));
         Vector3 hit = Above(_units.Stand(_victim), 0.75f);
 
         List<IBoardCue> cues = EffectCues.Of(_effect, Damage(Landed(5) with { DamageType = DamageType.Flux }), _units);
@@ -96,7 +96,7 @@ public sealed class DamageDealtEffectTests
     [Fact]
     public void ABioWeaponWithNoStandeeBurstsPlain()
     {
-        UnitSnapshot drone = _source.AsDefinition("bone_drone");
+        UnitSnapshot drone = _source.AsDefinition("bone_drone").WithWeaponVfx(WeaponVfxKind.BlightBio);
         _units.Stand(_victim);
         DamageDealtEvent hit = Damage(Landed(5) with { DamageType = DamageType.Flux });
 

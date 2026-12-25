@@ -54,7 +54,7 @@ internal sealed class ContentAssigner
                 node.AssignEncounter(_bosses.IsEmpty ? null : _bosses[_rng.NextInt(_bosses.Length)]);
                 break;
             case MapNodeType.AnomalyShrine:
-                node.AssignEvent(_events.Count > 0 ? _events.Next() : null);
+                node.AssignEvent(_events.Next());
                 break;
             case MapNodeType.ForgeCamp or MapNodeType.VoidMarket or MapNodeType.ArmoryRelay or MapNodeType.TreasureVault:
                 break;

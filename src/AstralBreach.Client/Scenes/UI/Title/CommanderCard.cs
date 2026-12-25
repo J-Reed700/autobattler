@@ -47,7 +47,7 @@ internal sealed class CommanderCard
     {
         Panel.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeAccentCardStyle(_factionColor, selected));
+            AstralUiKit.MakeAccentCardStyle(selected));
         _selectButton.Text = CommanderCardMapper.SelectText(selected);
         AstralUiKit.ApplySegmentedState(_selectButton, selected, AstralPalette.AccentBrass);
     }

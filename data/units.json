@@ -105,8 +105,7 @@
     "innateTriggerIds": [
       "vaelis_pulse_aegis"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "aegis_bulwark",
@@ -180,7 +179,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "flux_battery",
@@ -257,7 +257,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "railgunner",
@@ -316,7 +317,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "phase_stalker",
@@ -374,7 +376,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "bone_drone",
@@ -402,7 +405,8 @@
       "moveTicks": 10
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "hardlight_pylon",
@@ -431,7 +435,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "pylon_pulse_shield"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "mana_relay",
@@ -460,7 +465,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "relay_pulse_mana"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "breach_trooper",
@@ -510,7 +516,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "plasma_marksman",
@@ -567,7 +574,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "void_assassin",
@@ -624,7 +632,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "obsidian_warden",
@@ -723,7 +732,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "BossBeam"
   },
   {
     "id": "commander_ossuary",
@@ -806,8 +816,7 @@
     "innateTriggerIds": [
       "ossuary_pulse_blight"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "chitin_reaver",
@@ -865,7 +874,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "plague_harvester",
@@ -947,7 +957,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "blight_spitter",
@@ -1005,7 +1016,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "ossuary_behemoth",
@@ -1101,7 +1113,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "nanite_wisp",
@@ -1165,7 +1178,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "soul_furnace",
@@ -1195,7 +1209,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "soul_furnace_death_trigger"
-    ]
+    ],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "chrono_warden",
@@ -1277,7 +1292,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "arc_sentinel",
@@ -1354,7 +1370,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "rift_hound",
@@ -1381,7 +1398,8 @@
       "moveTicks": 10
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "enemy_swarm_mite",
@@ -1409,7 +1427,8 @@
       "moveTicks": 10
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "aegis_corruptor",
@@ -1480,7 +1499,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "void_inquisitor",
@@ -1539,7 +1559,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "singularity_core",
@@ -1715,7 +1736,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "BossBeam"
   },
   {
     "id": "seraphina_solar_vanguard",
@@ -1809,7 +1831,8 @@
     },
     "innateTriggerIds": [
       "innate_seraphina_radiance"
-    ]
+    ],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "vex9_rift_phantom",
@@ -1883,7 +1906,8 @@
     },
     "innateTriggerIds": [
       "innate_vex9_phantom_harvest"
-    ]
+    ],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "morthos_ossuary_sovereign",
@@ -1946,7 +1970,8 @@
     },
     "innateTriggerIds": [
       "innate_morthos_necropolis"
-    ]
+    ],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "chronos4_temporal_archon",
@@ -2027,7 +2052,8 @@
     },
     "innateTriggerIds": [
       "innate_chronos4_dilation"
-    ]
+    ],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "aether_extractor",
@@ -2059,7 +2085,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_aether_extractor_pulse"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "flux_siphon",
@@ -2140,7 +2167,8 @@
     },
     "innateTriggerIds": [
       "innate_flux_siphon_cast"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "void_leech",
@@ -2202,7 +2230,8 @@
     },
     "innateTriggerIds": [
       "innate_void_leech_cast"
-    ]
+    ],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "slag_juggernaut",
@@ -2283,7 +2312,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "arc_conductor",
@@ -2354,7 +2384,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "forge_colossus",
@@ -2506,7 +2537,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "horizon_wraith",
@@ -2580,7 +2612,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "commander_vexia",
@@ -2655,8 +2688,7 @@
     "innateTriggerIds": [
       "vexia_pulse_chrono"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Chrono"
   },
   {
     "id": "temporal_executioner",
@@ -2732,7 +2764,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "chrono_lancer",
@@ -2797,7 +2830,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "rift_obelisk",
@@ -2827,7 +2861,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "obelisk_pulse_reap"
-    ]
+    ],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "aegis_siege_mortar",
@@ -2893,7 +2928,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "aegis_paladin_mech",
@@ -2983,7 +3019,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "aegis_overdrive_spire",
@@ -3013,7 +3050,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "ion_amplifier_pulse_buff"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "ossuary_brood_mother",
@@ -3075,7 +3113,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "ossuary_acid_stalker",
@@ -3147,7 +3186,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "ossuary_mire_totem",
@@ -3176,7 +3216,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "venom_totem_pulse_blight"
-    ]
+    ],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "chrono_sniper",
@@ -3247,7 +3288,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "chrono_vanguard",
@@ -3318,7 +3360,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "chrono_rift_weaver",
@@ -3411,7 +3454,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "chrono_sovereign_valkyrie",
@@ -3514,7 +3558,8 @@
     },
     "innateTriggerIds": [
       "nyx0_kill_tempo"
-    ]
+    ],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "neutral_scrap_golem",
@@ -3595,7 +3640,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_command_turret",
@@ -3625,7 +3671,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "gauss_turret_pulse_volley"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "commander_solarius",
@@ -3665,8 +3712,8 @@
           "shieldBonus": 10
         },
         {
-          "kind": "gainStars",
-          "stars": 1
+          "kind": "gainEmbers",
+          "embers": 1
         },
         {
           "kind": "targeted",
@@ -3696,8 +3743,7 @@
     "innateTriggerIds": [
       "solarius_pulse_forge"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_colossus_construct",
@@ -3772,7 +3818,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_anvil_smith",
@@ -3805,8 +3852,8 @@
       "description": "Gain 1 Ember and grant adjacent allies 10 (+35% Flux) Shield and +1 Attack.",
       "effects": [
         {
-          "kind": "gainStars",
-          "stars": 1
+          "kind": "gainEmbers",
+          "embers": 1
         },
         {
           "kind": "targeted",
@@ -3854,7 +3901,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_ember_drone",
@@ -3884,7 +3932,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_ember_drone_star"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_bastion_knight",
@@ -3925,13 +3974,13 @@
             {
               "kind": "grantShield",
               "amount": {
-                "kind": "plusPerStar",
+                "kind": "plusPerEmber",
                 "base": {
                   "kind": "fluxScaled",
                   "base": 20,
                   "fluxRatio": 0.0
                 },
-                "bonusPerStar": 5
+                "bonusPerEmber": 5
               }
             }
           ]
@@ -3963,7 +4012,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_star_cannon",
@@ -4021,12 +4071,13 @@
           ]
         },
         {
-          "kind": "gainStars",
-          "stars": 1
+          "kind": "gainEmbers",
+          "embers": 1
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_world_anvil",
@@ -4055,7 +4106,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_world_anvil_pulse"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_solar_titan",
@@ -4100,13 +4152,13 @@
               "kind": "damage",
               "damageType": "Flux",
               "amount": {
-                "kind": "plusPerStar",
+                "kind": "plusPerEmber",
                 "base": {
                   "kind": "fluxScaled",
                   "base": 8,
                   "fluxRatio": 0.0
                 },
-                "bonusPerStar": 3
+                "bonusPerEmber": 3
               }
             }
           ]
@@ -4128,12 +4180,13 @@
           ]
         },
         {
-          "kind": "gainStars",
-          "stars": 1
+          "kind": "gainEmbers",
+          "embers": 1
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "commander_selene",
@@ -4231,8 +4284,7 @@
     "innateTriggerIds": [
       "selene_pulse_conduit"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_sun_acolyte",
@@ -4323,7 +4375,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_moon_sentinel",
@@ -4430,7 +4483,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_star_moth",
@@ -4460,7 +4514,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_star_moth_burn"
-    ]
+    ],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_pyromancer",
@@ -4524,7 +4579,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_lunar_obelisk",
@@ -4553,7 +4609,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_lunar_obelisk_pulse"
-    ]
+    ],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_astral_oracle",
@@ -4707,7 +4764,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "commander_varek",
@@ -4780,8 +4838,7 @@
     "innateTriggerIds": [
       "varek_pulse_momentum"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_ram_trooper",
@@ -4851,7 +4908,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_grav_lancer",
@@ -4923,7 +4981,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_impact_warden",
@@ -5021,7 +5080,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_thruster_drone",
@@ -5049,7 +5109,8 @@
       "moveTicks": 12
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_apex_valkyrie",
@@ -5169,7 +5230,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "enemy_scrap_turret",
@@ -5198,7 +5260,8 @@
       "moveTicks": 0
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_kinetic_breacher",
@@ -5269,7 +5332,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "enemy_starforged_praetorian",
@@ -5337,7 +5401,8 @@
     },
     "innateTriggerIds": [
       "innate_praetorian_bulwark"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "boss_scrapyard_sovereign",
@@ -5459,7 +5524,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "boss_eclipse_archon",
@@ -5571,7 +5637,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "boss_apex_leviathan",
@@ -5772,7 +5839,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "forge_sunblade_duelist",
@@ -5804,7 +5872,7 @@
     "activeAbility": {
       "id": "ab_forge_sunblade_lunge",
       "name": "Starlight Lunge",
-      "description": "Strike the target for 14 (+40% Flux) Kinetic damage, gain +1 \u2739 Ember, and gain 12 Shield.",
+      "description": "Strike the target for 14 (+40% Flux) Kinetic damage, gain +1 ✹ Ember, and gain 12 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -5824,8 +5892,8 @@
           ]
         },
         {
-          "kind": "gainStars",
-          "stars": 1
+          "kind": "gainEmbers",
+          "embers": 1
         },
         {
           "kind": "targeted",
@@ -5846,8 +5914,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_cinder_artificer",
@@ -5916,8 +5983,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_crucible_engineer",
@@ -5982,8 +6048,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_hyperion_dreadnought",
@@ -6015,7 +6080,7 @@
     "activeAbility": {
       "id": "ab_forge_hyperion_verdict",
       "name": "Solar Anvil Verdict",
-      "description": "Meteor-blast all enemies for 12 (+50% Flux, +4 per \u2739 Ember) Flux damage without consuming Embers, Temper your Sovereign Colossus (+6 Attack, +16 Max HP, +16 Shield), and gain 28 Shield.",
+      "description": "Meteor-blast all enemies for 12 (+50% Flux, +4 per ✹ Ember) Flux damage without consuming Embers, Temper your Sovereign Colossus (+6 Attack, +16 Max HP, +16 Shield), and gain 28 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -6028,13 +6093,13 @@
               "kind": "damage",
               "damageType": "Flux",
               "amount": {
-                "kind": "plusPerStar",
+                "kind": "plusPerEmber",
                 "base": {
                   "kind": "fluxScaled",
                   "base": 12,
                   "fluxRatio": 0.5
                 },
-                "bonusPerStar": 4
+                "bonusPerEmber": 4
               }
             }
           ]
@@ -6065,8 +6130,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_anvil_foundry_banner",
@@ -6097,7 +6161,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_forge_foundry"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_starlight_beacon",
@@ -6129,7 +6194,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_forge_beacon"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "eclipse_penumbra_stalker",
@@ -6219,8 +6285,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_dawn_templar",
@@ -6281,8 +6346,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_ember_chantress",
@@ -6356,8 +6420,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_aphelion_archon",
@@ -6427,8 +6490,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_twin_moon_totem",
@@ -6459,7 +6521,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_eclipse_totem"
-    ]
+    ],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_helios_prism",
@@ -6491,7 +6554,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_eclipse_prism"
-    ]
+    ],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "kinetic_vector_interceptor",
@@ -6563,8 +6627,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_gravity_anchor",
@@ -6668,8 +6731,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_recoil_gunner",
@@ -6749,8 +6811,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_mach9_juggernaut",
@@ -6871,8 +6932,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_repulsor_pylon",
@@ -6904,7 +6964,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_kinetic_pylon"
-    ]
+    ],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_slipstream_beacon",
@@ -6936,7 +6997,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_kinetic_beacon"
-    ]
+    ],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "chrono_paradox_blade",
@@ -7016,8 +7078,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Chrono"
   },
   {
     "id": "chrono_chronarch_weaver",
@@ -7098,8 +7159,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Chrono"
   },
   {
     "id": "chrono_dilation_spire",
@@ -7130,7 +7190,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_chrono_dilation"
-    ]
+    ],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "ossuary_spore_carrier",
@@ -7199,8 +7260,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +0.15 Haste",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "ossuary_blight_ravager",
@@ -7276,8 +7336,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "ossuary_brood_hive",
@@ -7309,7 +7368,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_ossuary_hive"
-    ]
+    ],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "aegis_bulwark_bearer",
@@ -7375,8 +7435,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "aegis_arc_dragoon",
@@ -7455,8 +7514,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "aegis_bastion_relay",
@@ -7487,7 +7545,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_aegis_relay"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_scrap_brawler",
@@ -7557,8 +7616,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_flux_mechanic",
@@ -7635,8 +7693,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_void_ronin",
@@ -7700,8 +7757,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_tactician_standard",
@@ -7732,7 +7788,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_banner_tactician"
-    ]
+    ],
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "enemy_scrap_mender_drone",
@@ -7788,7 +7845,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_blight_spitter",
@@ -7868,7 +7926,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "enemy_scrap_golem",
@@ -7946,7 +8005,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_rift_phantom",
@@ -8008,7 +8068,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "enemy_kinetic_mortar",
@@ -8068,7 +8129,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "enemy_aegis_bastion_knight",
@@ -8136,7 +8198,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "enemy_blight_hive_totem",
@@ -8183,7 +8246,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "enemy_chitin_scuttler",
@@ -8213,7 +8277,8 @@
       "moveTicks": 9
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "boss_chitin_brood_queen",
@@ -8309,7 +8374,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "enemy_chrono_stasis_weaver",
@@ -8376,7 +8442,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "enemy_forge_tesla_pylon",
@@ -8444,7 +8511,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_kinetic_railgun_sniper",
@@ -8510,7 +8578,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "enemy_eclipse_dawn_oracle",
@@ -8598,7 +8667,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "enemy_hardlight_arc_sentinel",
@@ -8658,7 +8728,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "enemy_slag_casting_furnace",
@@ -8720,7 +8791,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_slag_cinder_drone",
@@ -8750,7 +8822,8 @@
       "moveTicks": 11
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_chrono_slip_stalker",
@@ -8824,7 +8897,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "boss_kinetic_dreadnought",
@@ -8968,7 +9042,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "enemy_horizon_gravity_obelisk",
@@ -9050,7 +9125,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "enemy_rift_ravager",
@@ -9124,7 +9200,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "enemy_plague_reaper",
@@ -9187,7 +9264,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "enemy_chrono_temporal_acolyte",
@@ -9243,7 +9321,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "enemy_singularity_bulwark",
@@ -9303,7 +9382,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "enemy_eclipse_penumbra_sentinel",
@@ -9356,7 +9436,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "enemy_horizon_rift_weaver",
@@ -9403,7 +9484,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "enemy_horizon_void_wisp",
@@ -9433,7 +9515,8 @@
       "moveTicks": 10
     },
     "activeAbility": null,
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "boss_void_harvester",
@@ -9631,7 +9714,8 @@
           }
         ]
       }
-    ]
+    ],
+    "weaponVfx": "BossBeam"
   },
   {
     "id": "boss_sol_maw",
@@ -9992,7 +10076,8 @@
           ]
         }
       }
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "boss_malakor",
@@ -10321,7 +10406,8 @@
           ]
         }
       }
-    ]
+    ],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "boss_charybdis",
@@ -10693,7 +10779,8 @@
           ]
         }
       }
-    ]
+    ],
+    "weaponVfx": "BossBeam"
   },
   {
     "id": "mythic_clutch_egg",
@@ -10725,7 +10812,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_mythic_clutch_egg_hatch"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "mythic_ember_whelp",
@@ -10758,7 +10846,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_mythic_ember_whelp_scorch"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "mythic_dragonspawn",
@@ -10840,7 +10929,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "mythic_wyrmkin",
@@ -10931,7 +11021,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "mythic_risen_ghoul",
@@ -10964,7 +11055,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_mythic_risen_ghoul_rot"
-    ]
+    ],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "mythic_ritual_acolyte",
@@ -11022,7 +11114,8 @@
     },
     "innateTriggerIds": [
       "innate_mythic_ritual_acolyte_ward_shatter"
-    ]
+    ],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "mythic_blight_cultist",
@@ -11088,7 +11181,8 @@
     },
     "innateTriggerIds": [
       "innate_mythic_blight_cultist_martyrdom"
-    ]
+    ],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "mythic_flesh_abomination",
@@ -11121,7 +11215,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_mythic_flesh_abomination_rupture"
-    ]
+    ],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "mythic_abyssal_tendril",
@@ -11191,7 +11286,8 @@
     },
     "innateTriggerIds": [
       "innate_mythic_abyssal_tendril_feedback"
-    ]
+    ],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "mythic_tide_spawn",
@@ -11224,7 +11320,8 @@
     "activeAbility": null,
     "innateTriggerIds": [
       "innate_mythic_tide_spawn_rend"
-    ]
+    ],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "mythic_deep_caller",
@@ -11288,7 +11385,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "neutral_bastion_sentinel",
@@ -11362,8 +11460,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_field_medic",
@@ -11443,8 +11540,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_shred_sapper",
@@ -11522,8 +11618,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_drill_sergeant",
@@ -11593,8 +11688,7 @@
     "innateTriggerIds": [
       "innate_drill_sergeant_promote"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_mana_siphon_adept",
@@ -11660,8 +11754,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_siege_ballista",
@@ -11724,8 +11817,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +25 Max HP",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_aether_duelist",
@@ -11789,8 +11881,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +15% Execute Threshold",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "neutral_astral_paragon",
@@ -11889,8 +11980,7 @@
     "innateTriggerIds": [
       "innate_astral_paragon_pulse"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "aegis_bastion_cleric",
@@ -11971,8 +12061,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "aegis_solaris_colossus",
@@ -12049,8 +12138,7 @@
       "innate_solaris_colossus_thorns",
       "innate_solaris_colossus_fortify"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Hardlight"
   },
   {
     "id": "ossuary_rot_alchemist",
@@ -12146,8 +12234,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "ossuary_plague_tyrant",
@@ -12245,8 +12332,7 @@
     "innateTriggerIds": [
       "innate_plague_tyrant_miasma"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "chrono_rift_warden",
@@ -12322,8 +12408,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Chrono"
   },
   {
     "id": "chrono_aeon_sentinel",
@@ -12418,8 +12503,7 @@
     "innateTriggerIds": [
       "innate_aeon_sentinel_tempo"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Chrono"
   },
   {
     "id": "forge_slag_artificer",
@@ -12454,8 +12538,8 @@
       "description": "Gain 1 Ember, deal 22 (+55% Flux) Flux damage with 3 Plasma Burn and 1 Overload to enemies within radius 1 of target, and shield self for 28 (+45% Flux).",
       "effects": [
         {
-          "kind": "gainStars",
-          "stars": 1
+          "kind": "gainEmbers",
+          "embers": 1
         },
         {
           "kind": "targeted",
@@ -12511,8 +12595,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Forge"
   },
   {
     "id": "forge_starfire_behemoth",
@@ -12547,8 +12630,8 @@
       "description": "Gain 1 Ember, deal 18 (+45% Flux, +4 per Ember) Flux damage and 3 Plasma Burn to enemies within radius 1 of target, and gain 22 (+40% Flux) Shield and +1 Armor.",
       "effects": [
         {
-          "kind": "gainStars",
-          "stars": 1
+          "kind": "gainEmbers",
+          "embers": 1
         },
         {
           "kind": "targeted",
@@ -12569,13 +12652,13 @@
               "kind": "damage",
               "damageType": "Flux",
               "amount": {
-                "kind": "plusPerStar",
+                "kind": "plusPerEmber",
                 "base": {
                   "kind": "fluxScaled",
                   "base": 18,
                   "fluxRatio": 0.45
                 },
-                "bonusPerStar": 4
+                "bonusPerEmber": 4
               }
             }
           ],
@@ -12614,8 +12697,7 @@
     "innateTriggerIds": [
       "innate_starfire_behemoth_forge"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +6 Thorns",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Forge"
   },
   {
     "id": "eclipse_penumbra_lancer",
@@ -12711,8 +12793,7 @@
       ]
     },
     "innateTriggerIds": [],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "eclipse_celestial_seraph",
@@ -12860,8 +12941,7 @@
     "innateTriggerIds": [
       "innate_celestial_seraph_conduit"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Eclipse"
   },
   {
     "id": "kinetic_shock_lancer",
@@ -12931,8 +13011,7 @@
     "innateTriggerIds": [
       "innate_shock_lancer_shift"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "kinetic_orbital_vanguard",
@@ -13018,8 +13097,7 @@
     "innateTriggerIds": [
       "innate_orbital_vanguard_momentum"
     ],
-    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
-    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
+    "weaponVfx": "Kinetic"
   },
   {
     "id": "enemy_ironclad_bulwark",
@@ -13093,7 +13171,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_ironclad_welder",
@@ -13154,7 +13233,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_ironclad_ram",
@@ -13233,7 +13313,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_ironclad_mortar",
@@ -13302,7 +13383,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_ironclad_centurion",
@@ -13370,7 +13452,8 @@
     },
     "innateTriggerIds": [
       "innate_ironclad_centurion_thorns"
-    ]
+    ],
+    "weaponVfx": "Forge"
   },
   {
     "id": "enemy_blight_acolyte",
@@ -13428,7 +13511,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "enemy_blight_stalker",
@@ -13497,7 +13581,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "enemy_blight_censor",
@@ -13566,7 +13651,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "enemy_blight_harbinger",
@@ -13646,7 +13732,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "enemy_blight_archon",
@@ -13735,7 +13822,8 @@
     },
     "innateTriggerIds": [
       "innate_blight_archon_miasma"
-    ]
+    ],
+    "weaponVfx": "BlightBio"
   },
   {
     "id": "enemy_vector_skirmisher",
@@ -13795,7 +13883,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "enemy_vector_blinker",
@@ -13871,7 +13960,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "enemy_vector_lancer",
@@ -13931,7 +14021,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "enemy_vector_sniper",
@@ -13994,7 +14085,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "enemy_vector_executioner",
@@ -14063,7 +14155,8 @@
     },
     "innateTriggerIds": [
       "innate_vector_executioner_shift"
-    ]
+    ],
+    "weaponVfx": "Chrono"
   },
   {
     "id": "enemy_brood_spark",
@@ -14121,7 +14214,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "enemy_brood_conduit",
@@ -14198,7 +14292,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "enemy_brood_mantis",
@@ -14274,7 +14369,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "enemy_brood_matron",
@@ -14347,7 +14443,8 @@
     },
     "innateTriggerIds": [
       "innate_brood_matron_pulse"
-    ]
+    ],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "enemy_brood_overmind",
@@ -14438,7 +14535,8 @@
     },
     "innateTriggerIds": [
       "innate_brood_overmind_surge"
-    ]
+    ],
+    "weaponVfx": "OssuaryBio"
   },
   {
     "id": "enemy_null_zealot",
@@ -14494,7 +14592,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "enemy_null_warden",
@@ -14573,7 +14672,8 @@
     },
     "innateTriggerIds": [
       "innate_null_warden_thorns"
-    ]
+    ],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "enemy_null_siphon",
@@ -14638,7 +14738,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "enemy_null_reaver",
@@ -14702,7 +14803,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "enemy_null_inquisitor",
@@ -14770,7 +14872,8 @@
     },
     "innateTriggerIds": [
       "innate_null_inquisitor_edict"
-    ]
+    ],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "nether_void_stalker",
@@ -14835,7 +14938,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "nether_eye_watcher",
@@ -14902,7 +15006,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "nether_maw_hound",
@@ -14984,7 +15089,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "nether_rift_acolyte",
@@ -15068,7 +15174,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "nether_shard_sentinel",
@@ -15158,7 +15265,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyBeam"
   },
   {
     "id": "nether_abyssal_hulker",
@@ -15234,7 +15342,8 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "weaponVfx": "EnemyNeedle"
   },
   {
     "id": "boss_ocularis_unseen",
@@ -15535,7 +15644,8 @@
           ]
         }
       }
-    ]
+    ],
+    "weaponVfx": "BossBeam"
   },
   {
     "id": "boss_yogg_vael",
@@ -15895,7 +16005,8 @@
           ]
         }
       }
-    ]
+    ],
+    "weaponVfx": "BossBeam"
   },
   {
     "id": "boss_khathun_architect",
@@ -16214,6 +16325,7 @@
           ]
         }
       }
-    ]
+    ],
+    "weaponVfx": "BossBeam"
   }
 ]

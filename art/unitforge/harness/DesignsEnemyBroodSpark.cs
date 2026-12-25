@@ -48,9 +48,9 @@ public static partial class Designs
             .Style(MaterialSlot.Trim, TwoTone.Of("#6848a8", 0.10f, 0.05f))
             .Style(MaterialSlot.Cloth, TwoTone.Of("#162c38", 0.09f, 0.04f))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#a446ff"), violetRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#a446ff"), violetRamp), 0f, true))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#3ce8ff"), cyanRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#3ce8ff"), cyanRamp), 0f, true))
             .Glow(Rgb.FromHex("#3ce8ff"))
             .Backdropped(Rgb.FromHex("#0b1824"));
     }

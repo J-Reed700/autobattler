@@ -34,7 +34,7 @@ public static partial class Designs
             .Style(MaterialSlot.Bone, TwoTone.Of("#e2d4b8", 0.09f, 0.04f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0e0812")))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#ff7a1a"), fireRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#ff7a1a"), fireRamp), 0f, true))
             .Style(MaterialSlot.Lava, Ember("#ffd25a"))
             .Glow(Rgb.FromHex("#ff8c1a"))
             .Backdropped(Rgb.FromHex("#241010"))

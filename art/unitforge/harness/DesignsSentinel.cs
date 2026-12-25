@@ -32,7 +32,7 @@ public static partial class Designs
             .Bones(1.04f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.1f, 1.1f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#3ee8ff"), new RampStyle(6,
-                0.4f, 0.06f, 10f, 1.1f)), 0f, 1f, true))
+                0.4f, 0.06f, 10f, 1.1f)), 0f, true))
             .Style(MaterialSlot.Bone, SurfaceStyle.Metal(Rgb.FromHex("#8d97a8")))
             .Style(MaterialSlot.Stone, Hardlight.Style)
             .Scaled(tier.Size());

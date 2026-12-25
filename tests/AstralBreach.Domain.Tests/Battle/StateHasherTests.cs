@@ -82,7 +82,7 @@ public sealed class StateHasherTests
             new CardDefId("card_hash_test"),
             "Hash Card",
             "",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 0),
             new CardPlay(CardType.Order, CardTargetRule.None, ExhaustsOnPlay: true));
         var augment = new TriggerDefinition(AugmentId, "Hash Augment", "", null, new TriggerAttachment());

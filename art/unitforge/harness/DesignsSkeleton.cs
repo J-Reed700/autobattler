@@ -22,7 +22,7 @@ public static partial class Designs
             .Tilt("neck", -16f)
             .Style(MaterialSlot.Bone, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#c6b896"), new RampStyle(5, 0.22f, 0.08f, 4f, 1f)),
-                0.04f, 6f, false))
+                0.04f, false))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#1a1c22")))
             .Style(MaterialSlot.Hide, SurfaceStyle.Satin(Rgb.FromHex("#5a3a2a")))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Satin(Rgb.FromHex("#2f4a2c")))
@@ -33,7 +33,7 @@ public static partial class Designs
             .Style(MaterialSlot.Gold, Dulled("#d9a441", 0.14f))
             .Glow(Rgb.FromHex("#8cff6a"))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#3fbf3a"), new RampStyle(6, 0.4f, 0.02f, 10f, 1f)), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#3fbf3a"), new RampStyle(6, 0.4f, 0.02f, 10f, 1f)), 0f, true))
             .Backdropped(Rgb.FromHex("#0e2226"))
             .Scaled(tier.Size());
         TokenStance.Square(u, knees: 12f);

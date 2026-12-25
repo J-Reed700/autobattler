@@ -11,7 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Parts;
 internal static class CosmeticCard
 {
     // Greys and fades a locked cosmetic's card.
-    private static readonly Color LockedTint = new(0.68f, 0.70f, 0.76f, 0.72f);
+    private static readonly Color LockedTint = AstralPalette.CosmeticLockedTint;
 
     /// <summary>
     /// Adds <paramref name="cosmetic"/>'s card to <paramref name="grid"/>; its button calls <paramref name="dress"/> with

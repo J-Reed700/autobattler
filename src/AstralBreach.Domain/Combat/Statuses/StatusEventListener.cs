@@ -8,10 +8,10 @@ namespace AstralBreach.Domain.Combat.Statuses;
 /// </summary>
 public sealed class StatusEventListener : IDomainEventListener
 {
-    private readonly IBattleCombatContext _context;
+    private readonly IStatusCombatContext _context;
     private readonly IReadOnlyList<IStatusEffectHandler> _handlers;
 
-    public StatusEventListener(IBattleCombatContext context, IReadOnlyList<IStatusEffectHandler> handlers)
+    public StatusEventListener(IStatusCombatContext context, IReadOnlyList<IStatusEffectHandler> handlers)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _handlers = handlers ?? throw new ArgumentNullException(nameof(handlers));

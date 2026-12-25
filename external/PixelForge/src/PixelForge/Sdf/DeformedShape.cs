@@ -13,6 +13,11 @@ public sealed record DeformedShape : ISdfShape
     public DeformedShape(ISdfShape inner, DeformKind kind, float amount)
     {
         Inner = inner ?? throw new ArgumentNullException(nameof(inner));
+        if (!Enum.IsDefined(kind))
+        {
+            throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported deform kind.");
+        }
+
         Kind = kind;
         Amount = amount;
         float r = inner.BoundingRadius;
@@ -34,23 +39,34 @@ public sealed record DeformedShape : ISdfShape
     public ISdfShape MirroredX() => Kind switch
     {
         DeformKind.BendZ or DeformKind.TwistY => new DeformedShape(Inner.MirroredX(), Kind, -Amount),
-        _ => new DeformedShape(Inner.MirroredX(), Kind, Amount),
+        DeformKind.BendX => new DeformedShape(Inner.MirroredX(), Kind, Amount),
+        _ => throw new InvalidOperationException($"Unsupported deform kind '{Kind}'."),
     };
 
     private Vector3 Warp(Vector3 p) => Kind switch
     {
-        DeformKind.BendX => Bend(p.X, p.Y, p.Z, Amount, out float x1, out float y1) ? new Vector3(x1, y1, p.Z) : p,
-        DeformKind.BendZ => Bend(p.Z, p.Y, p.X, Amount, out float z1, out float y2) ? new Vector3(p.X, y2, z1) : p,
+        DeformKind.BendX => BendX(p, Amount),
+        DeformKind.BendZ => BendZ(p, Amount),
         DeformKind.TwistY => Twist(p, Amount),
-        _ => p,
+        _ => throw new InvalidOperationException($"Unsupported deform kind '{Kind}'."),
     };
 
-    private static bool Bend(float axis, float y, float _, float k, out float outAxis, out float outY)
+    private static Vector3 BendX(Vector3 p, float k)
+    {
+        (float x, float y) = Bend(p.X, p.Y, k);
+        return new Vector3(x, y, p.Z);
+    }
+
+    private static Vector3 BendZ(Vector3 p, float k)
+    {
+        (float z, float y) = Bend(p.Z, p.Y, k);
+        return new Vector3(p.X, y, z);
+    }
+
+    private static (float Axis, float Y) Bend(float axis, float y, float k)
     {
         (float s, float c) = MathF.SinCos(k * axis);
-        outAxis = (c * axis) - (s * y);
-        outY = (s * axis) + (c * y);
-        return true;
+        return ((c * axis) - (s * y), (s * axis) + (c * y));
     }
 
     private static Vector3 Twist(Vector3 p, float k)

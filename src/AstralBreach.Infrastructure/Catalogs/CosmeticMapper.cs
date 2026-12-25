@@ -20,8 +20,8 @@ internal static class CosmeticMapper
 
     private static HeroCosmeticDefinition ToDefinition(CosmeticDto cosmetic, EntryFields fields) => new(
         Id: new CosmeticDefId(cosmetic.Id),
-        Name: fields.StatedText(nameof(cosmetic.Name), cosmetic.Name),
-        Description: fields.StatedText(nameof(cosmetic.Description), cosmetic.Description),
+        Name: fields.NonBlankText(nameof(cosmetic.Name), cosmetic.Name),
+        Description: fields.NonBlankText(nameof(cosmetic.Description), cosmetic.Description),
         Rarity: fields.Stated(nameof(cosmetic.Rarity), cosmetic.Rarity),
         Look: new CosmeticLook(
             Style: fields.Stated(nameof(cosmetic.Style), cosmetic.Style),
@@ -96,18 +96,9 @@ internal static class CosmeticMapper
     private static RunGradeUnlock MapRunGradeUnlock(UnlockDto unlock, EntryFields fields)
     {
         RejectBreachDepth(unlock, fields, UnlockKind.RunGradeAchieved);
-        if (!fields.TryStated(nameof(unlock.RequiredGrade), unlock.RequiredGrade, out RunGrade grade))
-        {
-            return new RunGradeUnlock(RunGrade.S);
-        }
-
-        if (!RunGrades.IsDefined(grade))
-        {
-            fields.ReportAt(nameof(unlock.RequiredGrade), ContentProblemKind.ValueOutOfRange, grade.ToString());
-            return new RunGradeUnlock(RunGrade.S);
-        }
-
-        return new RunGradeUnlock(grade);
+        return fields.TryStated(nameof(unlock.RequiredGrade), unlock.RequiredGrade, out RunGrade grade)
+            ? new RunGradeUnlock(grade)
+            : new RunGradeUnlock(RunGrade.S);
     }
 
     private static void RejectBreachDepth(UnlockDto unlock, EntryFields fields, UnlockKind kind)

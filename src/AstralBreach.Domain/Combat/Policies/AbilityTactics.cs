@@ -16,26 +16,42 @@ public static class AbilityTactics
 {
     public static bool ShouldCast(AbilityDefinition ability, AbilityCastContext context)
     {
-        List<TargetedStep> targeted = ExpandSteps(ability.Effects, context.Polarity).OfType<TargetedStep>().ToList();
-        if (targeted.Count == 0)
+        IReadOnlyList<EffectStep> steps = ability.Effects;
+        int targetedCount = 0;
+        bool allSelfCenteredAoE = true;
+        bool hasEnemyInSelfAoE = false;
+        bool allPureAllyRecovery = true;
+        bool hasUsefulRecovery = false;
+
+        for (int i = 0; i < steps.Count; i++)
+        {
+            if (ResolvePolarity(steps[i], context.Polarity) is not TargetedStep step)
+            {
+                continue;
+            }
+
+            targetedCount++;
+            allSelfCenteredAoE &= IsSelfCenteredEnemyAoE(step);
+            hasEnemyInSelfAoE |= allSelfCenteredAoE && HasEnemyInSelfAoE(step, context);
+            allPureAllyRecovery &= IsPureAllyRecovery(step);
+            hasUsefulRecovery |= allPureAllyRecovery && StepHasUsefulRecovery(step, context);
+        }
+
+        if (targetedCount == 0)
         {
             return true;
         }
 
-        if (targeted.All(IsSelfCenteredEnemyAoE))
+        if (allSelfCenteredAoE)
         {
-            return targeted.Any(step =>
-                step.Targets is WithinRadiusSelector wr &&
-                context.Enemies.Any(e => context.Caster.DistanceTo(e) <= wr.Radius));
+            return hasEnemyInSelfAoE;
         }
 
-        if (targeted.All(IsPureAllyRecovery))
-        {
-            return targeted.Any(step => StepHasUsefulRecovery(step, context));
-        }
-
-        return true;
+        return !allPureAllyRecovery || hasUsefulRecovery;
     }
+
+    private static bool HasEnemyInSelfAoE(TargetedStep step, AbilityCastContext context) =>
+        step.Targets is WithinRadiusSelector wr && HasEnemyWithinRadius(context, wr.Radius);
 
     public static PositionedUnit ChooseCastTarget(
         AbilityDefinition ability,
@@ -47,8 +63,14 @@ public static class AbilityTactics
             return defaultTarget;
         }
 
-        foreach (TargetedStep step in ExpandSteps(ability.Effects, context.Polarity).OfType<TargetedStep>())
+        IReadOnlyList<EffectStep> steps = ability.Effects;
+        for (int i = 0; i < steps.Count; i++)
         {
+            if (ResolvePolarity(steps[i], context.Polarity) is not TargetedStep step)
+            {
+                continue;
+            }
+
             if (step.Targets is HexLineSelector { Side: TargetSide.Enemies } line)
             {
                 return BestLineTarget(context.Caster, context.Enemies, defaultTarget, line.Reach);
@@ -65,23 +87,33 @@ public static class AbilityTactics
         return defaultTarget;
     }
 
-    private static IEnumerable<EffectStep> ExpandSteps(IReadOnlyList<EffectStep> steps, BattlePolarity polarity)
+    private static EffectStep ResolvePolarity(EffectStep current, BattlePolarity polarity)
     {
-        for (int i = 0; i < steps.Count; i++)
+        while (current is PolarityStep pol)
         {
-            EffectStep current = steps[i];
-            while (current is PolarityStep pol)
+            current = polarity switch
             {
-                current = polarity switch
-                {
-                    BattlePolarity.Solar => pol.Solar,
-                    BattlePolarity.Umbral => pol.Umbral,
-                    _ => throw new ArgumentOutOfRangeException(nameof(polarity), polarity, "Unknown battle polarity.")
-                };
-            }
-
-            yield return current;
+                BattlePolarity.Solar => pol.Solar,
+                BattlePolarity.Umbral => pol.Umbral,
+                _ => throw new ArgumentOutOfRangeException(nameof(polarity), polarity, "Unknown battle polarity.")
+            };
         }
+
+        return current;
+    }
+
+    private static bool HasEnemyWithinRadius(AbilityCastContext context, int radius)
+    {
+        IReadOnlyList<PositionedUnit> enemies = context.Enemies;
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (context.Caster.DistanceTo(enemies[i]) <= radius)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool IsSelfCenteredEnemyAoE(TargetedStep step) =>
@@ -105,7 +137,7 @@ public static class AbilityTactics
             return false;
         }
 
-        if (NeedsRecovery(context.Caster.Unit, hasHeal, hasCleanse))
+        if (CanTargetCaster(step.Targets, context) && NeedsRecovery(context.Caster.Unit, hasHeal, hasCleanse))
         {
             return true;
         }
@@ -115,14 +147,13 @@ public static class AbilityTactics
             return false;
         }
 
-        int? maxRadius = step.Targets is WithinRadiusSelector { Side: TargetSide.Allies, Center.FirstOf: [HexAnchor.SourceHex, ..] } wr
-            ? wr.Radius
-            : null;
+        int? maxRadius = MaxCasterRadius(step.Targets);
         IReadOnlyList<PositionedUnit> allies = context.Allies;
         for (int i = 0; i < allies.Count; i++)
         {
             PositionedUnit ally = allies[i];
-            if ((!maxRadius.HasValue || context.Caster.DistanceTo(ally) <= maxRadius.Value) &&
+            if (AllyMatches(step.Targets, ally) &&
+                (!maxRadius.HasValue || context.Caster.DistanceTo(ally) <= maxRadius.Value) &&
                 NeedsRecovery(ally.Unit, hasHeal, hasCleanse))
             {
                 return true;
@@ -132,6 +163,45 @@ public static class AbilityTactics
         return false;
     }
 
+    private static int? MaxCasterRadius(TargetSelector selector) => selector switch
+    {
+        WithinRadiusSelector { Side: TargetSide.Allies, Center.FirstOf: [HexAnchor.SourceHex, ..] } wr => wr.Radius,
+        AdjacentSelector { Side: TargetSide.Allies, Center.FirstOf: [HexAnchor.SourceHex, ..] } => 1,
+        _ => null
+    };
+
+    private static bool AllyMatches(TargetSelector selector, PositionedUnit ally) => selector switch
+    {
+        CommanderSelector => ally.Unit.IsCommander,
+        TargetNonCommanderAllySelector => !ally.Unit.IsCommander,
+        _ => true
+    };
+
+    private static bool CanTargetCaster(TargetSelector selector, AbilityCastContext context) => selector switch
+    {
+        SelfSelector => true,
+        TargetAllyOrSelfSelector => true,
+        CommanderSelector => context.Caster.Unit.IsCommander,
+        TargetNonCommanderAllySelector => !context.Caster.Unit.IsCommander,
+        PrimaryTargetSelector => false,
+        PrimaryTargetOrCommanderSelector => false,
+        _ => CanSidedTargetCaster(selector)
+    };
+
+    private static bool CanSidedTargetCaster(TargetSelector selector) => selector switch
+    {
+        AdjacentSelector s => s.Center.FirstOf.Count == 0 || s.Center.FirstOf[0] != HexAnchor.SourceHex,
+        HexLineSelector => false,
+        AllSelector => true,
+        LowestHealthSelector => true,
+        LowestHealthRatioSelector => true,
+        NearestFirstSelector => true,
+        TargetOrLowestHealthSelector => true,
+        TargetOrMostStacksSelector => true,
+        WithinRadiusSelector => true,
+        _ => throw new ArgumentOutOfRangeException(nameof(selector), selector, "Unhandled target selector.")
+    };
+
     private static bool NeedsRecovery(Unit unit, bool hasHeal, bool hasCleanse) =>
         (hasHeal && unit.CurrentHp < unit.Stats.MaxHp) ||
         (hasCleanse && unit.Statuses.HasNegativeStatus);
@@ -139,14 +209,26 @@ public static class AbilityTactics
     private static bool IsAllySelector(TargetSelector selector) => selector switch
     {
         SelfSelector => true,
-        WithinRadiusSelector { Side: TargetSide.Allies } => true,
-        LowestHealthSelector { Side: TargetSide.Allies } => true,
-        LowestHealthRatioSelector { Side: TargetSide.Allies } => true,
-        AllSelector { Side: TargetSide.Allies } => true,
-        NearestFirstSelector { Side: TargetSide.Allies } => true,
+        CommanderSelector => true,
         TargetAllyOrSelfSelector => true,
         TargetNonCommanderAllySelector => true,
-        _ => false
+        PrimaryTargetSelector => false,
+        PrimaryTargetOrCommanderSelector => false,
+        _ => IsSidedAllySelector(selector)
+    };
+
+    private static bool IsSidedAllySelector(TargetSelector selector) => selector switch
+    {
+        WithinRadiusSelector s => s.Side == TargetSide.Allies,
+        LowestHealthSelector s => s.Side == TargetSide.Allies,
+        LowestHealthRatioSelector s => s.Side == TargetSide.Allies,
+        AllSelector s => s.Side == TargetSide.Allies,
+        NearestFirstSelector s => s.Side == TargetSide.Allies,
+        AdjacentSelector s => s.Side == TargetSide.Allies,
+        TargetOrLowestHealthSelector s => s.Side == TargetSide.Allies,
+        TargetOrMostStacksSelector s => s.Side == TargetSide.Allies,
+        HexLineSelector s => s.Side == TargetSide.Allies,
+        _ => throw new ArgumentOutOfRangeException(nameof(selector), selector, "Unhandled target selector.")
     };
 
     private static PositionedUnit BestLineTarget(
@@ -166,21 +248,10 @@ public static class AbilityTactics
         IReadOnlyList<PositionedUnit> enemies,
         int? selectorReach)
     {
-        if (origin == end)
+        List<HexCoord> line = HexLineGeometry.Trace(origin, end, selectorReach);
+        if (line.Count == 0)
         {
             return 0;
-        }
-
-        int reach = selectorReach ?? origin.DistanceTo(end);
-        HashSet<HexCoord> line = [];
-        IReadOnlyList<HexCoord> trace = origin.GetLineTo(end);
-        for (int i = 0; i < trace.Count; i++)
-        {
-            HexCoord hex = trace[i];
-            if (hex != origin && origin.DistanceTo(hex) <= reach)
-            {
-                line.Add(hex);
-            }
         }
 
         int hits = 0;
@@ -195,7 +266,7 @@ public static class AbilityTactics
         return hits;
     }
 
-    private static bool IntersectsLine(PositionedUnit enemy, HashSet<HexCoord> line)
+    private static bool IntersectsLine(PositionedUnit enemy, List<HexCoord> line)
     {
         ImmutableArray<HexCoord> offsets = UnitFootprints.Offsets(enemy.Footprint);
         for (int i = 0; i < offsets.Length; i++)
@@ -215,7 +286,7 @@ public static class AbilityTactics
         PositionedUnit defaultTarget,
         int radius)
     {
-        IReadOnlyList<PositionedUnit> candidates = ReachPreference.InReachOrAll(enemies, caster.CanReach);
+        IReadOnlyList<PositionedUnit> candidates = ReachPreference.InReachOrAll(caster, enemies);
         return PickBestScoredTarget(caster, candidates, defaultTarget, c => CountWithinRadius(c.Pos, enemies, radius));
     }
 

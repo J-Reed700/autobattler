@@ -12,6 +12,8 @@ namespace AstralBreach.Client.Scenes.Board.Overlay;
 internal sealed class UnitTelemetryLayer : IOverlayLayer
 {
     private readonly StandeeRoster _roster;
+    private readonly Dictionary<HexCoord, int> _incomingByHex = [];
+    private readonly List<(string Text, Color Color)> _chipBuffer = [];
 
     public UnitTelemetryLayer(StandeeRoster roster)
     {
@@ -20,9 +22,11 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
 
     public void Paint(OverlayFrame frame)
     {
-        Dictionary<HexCoord, int>? incomingByHex = frame.Snapshot.Flow.Phase == BattlePhase.Command
-            ? CollectIncomingDamage(frame.Snapshot.Forecast.EnemyIntents)
-            : null;
+        bool showIncoming = frame.Snapshot.Flow.Phase == BattlePhase.Command;
+        if (showIncoming)
+        {
+            CollectIncomingDamage(frame.Snapshot.Forecast.EnemyIntents, _incomingByHex);
+        }
 
         // The roster shows every unit of the bound snapshot, so each has a standee.
         foreach (UnitSnapshot unit in frame.Snapshot.Battlefield.Units)
@@ -33,23 +37,27 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
             if (UnitHudAnchors.TryProjectHead(frame, standee, out Vector2 headPx))
             {
                 PaintTierStars(frame, unit, headPx);
-                StatusChipRow.Paint(frame, unit, headPx + new Vector2(0.0f, unit.Loadout.Stage.IsPromoted() ? -32.0f : -12.0f));
+                StatusChipRow.Paint(
+                    frame,
+                    unit,
+                    headPx + new Vector2(0.0f, unit.Loadout.Stage.IsPromoted() ? -32.0f : -12.0f),
+                    _chipBuffer);
             }
 
             // HP / Shield / Mana bars anchored at base of pedestal
             if (UnitHudAnchors.TryProjectBars(frame, standee, out Vector2 barPx))
             {
-                int incoming = unit.Faction == Faction.Player && incomingByHex is not null
-                    ? incomingByHex.GetValueOrDefault(unit.Position)
+                int incoming = unit.Faction == Faction.Player && showIncoming
+                    ? _incomingByHex.GetValueOrDefault(unit.Position)
                     : 0;
                 VitalBars.Paint(frame, unit, barPx, incoming);
             }
         }
     }
 
-    private static Dictionary<HexCoord, int> CollectIncomingDamage(IReadOnlyList<EnemyIntentSnapshot> intents)
+    private static void CollectIncomingDamage(IReadOnlyList<EnemyIntentSnapshot> intents, Dictionary<HexCoord, int> totals)
     {
-        var totals = new Dictionary<HexCoord, int>();
+        totals.Clear();
         foreach (EnemyIntentSnapshot intent in intents)
         {
             if (intent.TargetPosition is HexCoord target)
@@ -57,8 +65,6 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
                 totals[target] = totals.GetValueOrDefault(target) + intent.PredictedDamage;
             }
         }
-
-        return totals;
     }
 
     private static void PaintTierStars(OverlayFrame frame, UnitSnapshot unit, Vector2 headPx)
@@ -76,7 +82,7 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
         if (isApex)
         {
             float glowAlpha = 0.24f + (0.14f * Mathf.Sin(frame.AnimTime * 4.5f));
-            frame.Canvas.DrawRect(starRect.Grow(2.0f), new Color(starColor.R, starColor.G, starColor.B, glowAlpha));
+            frame.Canvas.DrawRect(starRect.Grow(2.0f), AstralPalette.WithAlpha(starColor, glowAlpha));
         }
 
         frame.Canvas.DrawRect(starRect, BoardPalette.TierStarsFill);

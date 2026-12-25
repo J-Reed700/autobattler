@@ -20,9 +20,10 @@ public static class SaveJsonOptions
         RespectNullableAnnotations = true,
         RespectRequiredConstructorParameters = true,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
+        AllowDuplicateProperties = false,
         Converters =
         {
-            new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false),
+            new StrictEnumConverterFactory(JsonNamingPolicy.CamelCase),
             new StronglyTypedIdConverterFactory()
         }
     };

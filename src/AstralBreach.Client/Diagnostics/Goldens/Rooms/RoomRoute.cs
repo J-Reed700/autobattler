@@ -40,7 +40,9 @@ internal static class RoomRoute
     {
         _ when type == room => 0,
         MapNodeType.Skirmish => 1,
+        MapNodeType.ForgeCamp or MapNodeType.VoidMarket or MapNodeType.AnomalyShrine
+            or MapNodeType.TreasureVault or MapNodeType.ArmoryRelay or MapNodeType.Boss => 2,
         MapNodeType.Elite => 3,
-        _ => 2,
+        _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unsupported map node type.")
     };
 }

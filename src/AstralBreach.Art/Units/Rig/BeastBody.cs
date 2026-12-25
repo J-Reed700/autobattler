@@ -9,14 +9,11 @@ namespace AstralBreach.Art.Units.Rig;
 
 /// <summary>
 /// A stalking four-legged predator on a <see cref="QuadrupedSkeleton"/> with varied stances (stalking, lunging,
-/// howling, braced), patterned hide, curved Bézier horns, dorsal spines, and glowing eye stamps.
+/// howling, braced), curved Bézier horns, dorsal spines, and a glowing tail tip.
 /// </summary>
 public static class BeastBody
 {
     private static QuadrupedPose Stalking { get; } = QuadrupedPose.Standing with { YawDegrees = 62f, Crouch = 0.35f, HeadPitchDegrees = -8f };
-
-    public static void Build(ModelBuilder model, UnitArtProfile profile) =>
-        BuildDetailed(model, profile, UnitArtCatalog.For(string.Empty, profile), [], []);
 
     public static void BuildDetailed(
         ModelBuilder model,
@@ -33,10 +30,11 @@ public static class BeastBody
         float size = 1.3f + (0.35f * profile.Bulk) + (profile.IsBoss ? 0.28f : 0f);
         QuadrupedPose pose = (Math.Abs(recipe.PoseVariant) % 4) switch
         {
+            0 => Stalking,
             1 => QuadrupedPose.Lunging,
             2 => QuadrupedPose.Howling,
             3 => QuadrupedPose.Braced,
-            _ => Stalking,
+            _ => throw new InvalidOperationException($"Unexpected pose variant {recipe.PoseVariant}."),
         };
         QuadrupedSkeleton skeleton = QuadrupedSkeleton.Solve(size, pose);
         QuadrupedSculptor.Sculpt(model, skeleton, (MaterialSlot.Hide, MaterialSlot.Armor));
@@ -44,7 +42,6 @@ public static class BeastBody
         Horns(model, skeleton, bone ? MaterialSlot.Bone : MaterialSlot.Trim);
         Spines(model, skeleton, bone ? MaterialSlot.Bone : MaterialSlot.Plate, 3 + (int)(profile.Seed % 2u));
 
-        float k = skeleton.Size;
         joints.AddRange([skeleton.Withers, skeleton.Hips, skeleton.Head, skeleton.Legs.FrontRight.Joint, skeleton.Legs.HindLeft.Thigh.Joint]);
     }
 

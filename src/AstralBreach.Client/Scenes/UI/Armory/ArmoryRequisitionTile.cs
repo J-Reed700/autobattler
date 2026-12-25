@@ -28,8 +28,7 @@ internal static class ArmoryRequisitionTile
         topRow.AddChild(CostSquare.Create(face.Cost, CostTone.Printed));
         AddBadges(topRow, face, typeColor, offer.UpgradedBadge);
 
-        CardArtSubject subject = offer.Art;
-        Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description, subject.StartingStage);
+        Texture2D cardArt = art.ResolveCardArtwork(offer.Art);
         content.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 60f, BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = face.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart };

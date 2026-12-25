@@ -14,6 +14,7 @@ internal sealed class HexSlabs
     private readonly Node3D _boardRoot;
     private readonly Mesh _slabMesh;
     private readonly Shader _hexShader;
+    private readonly HashSet<HexCoord> _colossalHexes = [];
     private BoardSpace _space;
     private ImmutableArray<HexTile> _tiles;
 
@@ -67,7 +68,7 @@ internal sealed class HexSlabs
         UnitSnapshot? hoveredColossal = hovered.HasValue && snapshot is not null
             ? snapshot.Battlefield.UnitAt(hovered.Value) is { } u && UnitFootprints.IsMultiHex(u.Footprint) ? u : null
             : null;
-        HashSet<HexCoord>? colossalHexes = CollectColossalHexes(snapshot);
+        FillColossalHexes(snapshot, _colossalHexes);
         HexCoord? commanderHex = snapshot?.CommanderUnit?.Position;
 
         foreach (HexTile tile in _tiles)
@@ -75,7 +76,7 @@ internal sealed class HexSlabs
             bool breachIncoming = snapshot is not null && snapshot.Forecast.UpcomingBreaches.Any(b => b.Position == tile.Coord);
             bool isHovered = (hovered.HasValue && hovered.Value == tile.Coord)
                 || (hoveredColossal is not null && hoveredColossal.OccupiedHexes.Contains(tile.Coord));
-            bool colossalOccupied = colossalHexes is not null && colossalHexes.Contains(tile.Coord);
+            bool colossalOccupied = _colossalHexes.Contains(tile.Coord);
             HexConsecration consecration = commanderConsecrationColor is { } color && commanderHex == tile.Coord
                 ? new HexConsecration(color, 1.0f)
                 : HexConsecration.None;
@@ -90,14 +91,14 @@ internal sealed class HexSlabs
         }
     }
 
-    private static HashSet<HexCoord>? CollectColossalHexes(BattleSnapshot? snapshot)
+    private static void FillColossalHexes(BattleSnapshot? snapshot, HashSet<HexCoord> hexes)
     {
+        hexes.Clear();
         if (snapshot is null)
         {
-            return null;
+            return;
         }
 
-        HashSet<HexCoord>? hexes = null;
         foreach (UnitSnapshot unit in snapshot.Battlefield.Units)
         {
             if (!UnitFootprints.IsMultiHex(unit.Footprint))
@@ -105,13 +106,10 @@ internal sealed class HexSlabs
                 continue;
             }
 
-            hexes ??= [];
             foreach (HexCoord hex in unit.OccupiedHexes)
             {
                 hexes.Add(hex);
             }
         }
-
-        return hexes;
     }
 }

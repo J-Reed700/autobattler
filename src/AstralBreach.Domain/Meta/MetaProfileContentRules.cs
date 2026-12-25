@@ -6,27 +6,26 @@ namespace AstralBreach.Domain.Meta;
 
 /// <summary>
 /// The restore rules that read a cosmetic's definition, so run once <see cref="MetaProfileContentReferences"/> has
-/// resolved every cosmetic id and each can be looked up: what a run may claim to have unlocked (owned, by one run only,
-/// and earned by that run's own results, as <see cref="MetaProfile.RecordRun"/> awards it), and that each worn cosmetic
-/// is made for the slot it is worn in.
+/// resolved every cosmetic id and each can be looked up: what a run may claim to have unlocked (owned and by one run
+/// only — without re-evaluating live unlock conditions so balance tuning never invalidates old saves), and that each
+/// worn cosmetic is made for the slot it is worn in.
 /// </summary>
 internal static class MetaProfileContentRules
 {
-    /// <exception cref="UnreachableStateException">A run claims a cosmetic that recording it could not have unlocked, or a commander wears one in the wrong slot.</exception>
+    /// <exception cref="UnreachableStateException">A run claims a cosmetic that is not owned or was unlocked by multiple runs, or a commander wears one in the wrong slot.</exception>
     public static void Check(
         ImmutableArray<RunHistoryEntry> recordedRuns,
         ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
         IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander,
         IContentDefinitions content)
     {
-        CheckMasteryUnlocks(recordedRuns, unlockedCosmeticIds, content);
+        CheckMasteryUnlocks(recordedRuns, unlockedCosmeticIds);
         CheckWornSlots(equippedCosmeticsByCommander, content);
     }
 
     private static void CheckMasteryUnlocks(
         ImmutableArray<RunHistoryEntry> recordedRuns,
-        ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
-        IContentDefinitions content)
+        ImmutableArray<CosmeticDefId> unlockedCosmeticIds)
     {
         HashSet<CosmeticDefId> claimed = [];
         foreach (RunHistoryEntry entry in recordedRuns)
@@ -36,9 +35,6 @@ internal static class MetaProfileContentRules
                 UnreachableStateException.ThrowUnless(
                     unlockedCosmeticIds.Contains(id),
                     $"Saved run '{entry.Identity.RunId}' unlocked cosmetic '{id.Value}', which the profile does not own.");
-                UnreachableStateException.ThrowUnless(
-                    content.Cosmetics[id].Acquisition.Unlock.IsEarnedByRun(entry.Outcome.Victory, entry.Identity.BreachDepth, entry.Score.Grade),
-                    $"Saved run '{entry.Identity.RunId}' unlocked cosmetic '{id.Value}', which that run did not earn.");
                 UnreachableStateException.ThrowUnless(
                     claimed.Add(id),
                     $"Saved profile has cosmetic '{id.Value}' unlocked by more than one run; recording a run unlocks only what is not owned.");

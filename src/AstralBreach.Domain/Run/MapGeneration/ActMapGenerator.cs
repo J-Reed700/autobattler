@@ -48,6 +48,12 @@ public sealed class ActMapGenerator : IActMapGenerator
         ArgumentNullException.ThrowIfNull(events);
         ArgumentNullException.ThrowIfNull(units);
 
+        ActMapShape shape = ActMapLayout.ForAct(actNumber).Shape;
+        if (events.Count == 0 && shape is ActMapShape.RolledStarChart or ActMapShape.VoidAscent)
+        {
+            throw new ArgumentException($"Act {actNumber} ({shape}) requires at least one anomaly event.", nameof(events));
+        }
+
         EncounterPools pools = EncounterPools.For(actNumber, encounters, units);
         IReadOnlyList<ActMapRuleViolation> lastViolations = [];
         for (int attempt = 0; attempt < MaxGenerationAttempts; attempt++)

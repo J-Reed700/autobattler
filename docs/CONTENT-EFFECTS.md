@@ -35,10 +35,10 @@ camelCase: `OrderEffects` is not `orderEffects`.
   - Some actions are **hits** (`damage`, `execute`, `burstBlight`, `detonateBlight`, `detonatePlasmaBurn`,
     `shieldBash`, `dashAndCleave`, `sacrifice`). A hit of 0 or less deals no damage, but on-hit riders still
     see it. Splash damage is not a hit.
-- An action computes its numbers with **amounts**. An amount that scales with Stars or Conduit uses the value
+- An action computes its numbers with **amounts**. An amount that scales with Embers or Conduit uses the value
   the step started with. The source's flux and tier are read when the amount is computed. An effect with no
   source unit counts flux 0 and no apex multiplier.
-- Steps that grant the player a resource (`bankEnergy`, `drawCards`, `grantEnergy`, `gainStars`,
+- Steps that grant the player a resource (`bankEnergy`, `drawCards`, `grantEnergy`, `gainEmbers`,
   `forgeConstruct`) and the `rewardOnKill` rider do nothing when the effect acts for the enemy.
 
 ## JSON rules
@@ -127,7 +127,7 @@ changes nothing makes its buff do nothing. The modifier is additive and lasts fo
 | `bankEnergy` | `energy`: int ≥ 1 | The player banks energy for the next command phase. |
 | `drawCards` | `cards`: int ≥ 1 | The player draws cards. |
 | `grantEnergy` | `energy`: int ≥ 1 | The player gains energy now. |
-| `gainStars` | `stars`: int ≥ 1 | The player gains Stars. |
+| `gainEmbers` | `embers`: int ≥ 1 | The player gains Embers. |
 | `gainConduit` | `conduit`: int ≥ 1 | The battle gains conduit. |
 | `shiftPolarity` | `bonusConduit`: int ≥ 0 | Shifts the battle's polarity, with extra conduit. |
 | `payCommanderHealth` | `health`: int ≥ 1 | The acting commander loses health as True damage from no source. |
@@ -194,7 +194,7 @@ Each selector chooses only living units.
 | `perX` | `perX`: int ≥ 0; `fluxRatio`: number ≥ 0 | `perX` × X spent + source flux × `fluxRatio` (rounded). No apex multiplier. |
 | `half` | `of`: amount; `atLeast`: int ≥ 0 | half of `of`, rounded toward zero, but never below `atLeast` |
 | `plusPerConduit` | `base`: amount; `bonusPerConduit`: int ≥ 0 | `base` + `bonusPerConduit` × Conduit at the start of the step |
-| `plusPerStar` | `base`: amount; `bonusPerStar`: int ≥ 0 | `base` + `bonusPerStar` × Stars held at the start of the step |
+| `plusPerEmber` | `base`: amount; `bonusPerEmber`: int ≥ 0 | `base` + `bonusPerEmber` × Embers held at the start of the step |
 | `plusPerForge` | `base`: amount; `bonusPerForge`: int ≥ 0 | `base` + `bonusPerForge` × the forges the acting side's living units have recorded. A side with a living Forge unit but no forges counts one. |
 | `plusPerTargetStatus` | `base`: amount; `status`; `bonusPerStack`: int ≥ 0 | `base` + `bonusPerStack` × the target's stacks of the status |
 
@@ -203,7 +203,7 @@ Each selector chooses only living units.
 | Kind | Fields | Effect on the step |
 |---|---|---|
 | `requireX` | none | The step runs only when at least 1 X was spent. |
-| `spendAllStars` | none | Spends all Stars before the step acts. Per-star amounts still count the Stars held at the start. |
+| `spendAllEmbers` | none | Spends all Embers before the step acts. Per-Ember amounts still count the Embers held at the start. |
 | `statusOnHit` | `status`; `stacks`: int ≥ 1 | Every hit also applies the stacks to a victim that survives it. |
 | `rewardOnKill` | `energy`, `cards`: int ≥ 0 | When a hit of the step killed a unit, the player gains energy and draws cards. |
 | `shiftPolarityAfter` | `bonusConduit`: int ≥ 0 | Shifts the battle's polarity after the step, with extra conduit. |

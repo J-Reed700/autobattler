@@ -39,7 +39,8 @@ public sealed record SurfacePattern(
         PatternKind.Stripes => EvaluateStripes(localPos, baseMaterial),
         PatternKind.TrimBand => EvaluateTrimBand(localPos, baseMaterial),
         PatternKind.RuneGlow => EvaluateRuneGlow(localPos, baseMaterial),
-        _ => (baseMaterial, 0),
+        PatternKind.None => (baseMaterial, 0),
+        _ => throw new InvalidOperationException($"Unsupported pattern kind '{Kind}'."),
     };
 
     private (MaterialSlot, int) EvaluatePanelLines(Vector3 p, MaterialSlot baseMaterial)

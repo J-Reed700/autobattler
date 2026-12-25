@@ -15,7 +15,9 @@ internal static class BossPhaseCardMapper
             return [];
         }
 
-        int currentPhaseNumber = unit.Condition.BossPhase?.PhaseNumber ?? 1;
+        BossPhaseSnapshot current = unit.Condition.BossPhase
+            ?? throw new InvalidOperationException($"Boss unit '{definition.Id.Value}' defines phases but its snapshot carries no BossPhase.");
+        int currentPhaseNumber = current.PhaseNumber;
         var cards = new List<DossierSubCardModel>(phases.Count);
         for (int i = 0; i < phases.Count; i++)
         {

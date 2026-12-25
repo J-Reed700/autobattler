@@ -17,4 +17,8 @@
     <ProjectReference Include="..\..\external\PixelForge\src\PixelForge\PixelForge.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="AstralBreach.Art.Tests" />
+  </ItemGroup>
+
 </Project>

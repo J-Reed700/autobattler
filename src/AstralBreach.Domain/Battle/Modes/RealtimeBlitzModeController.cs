@@ -51,18 +51,42 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
     }
 
     // Blitz has no Command Phase, so the commander never steps and placed units never move.
-    public bool CanMoveCommanderTo(BattleAggregate battle, HexCoord destination) => false;
+    public bool CanMoveCommanderTo(BattleAggregate battle, HexCoord destination)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return false;
+    }
 
-    public bool TryMoveCommander(BattleAggregate battle, HexCoord destination) => false;
+    public bool TryMoveCommander(BattleAggregate battle, HexCoord destination)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return false;
+    }
 
-    public bool CanRepositionUnitTo(BattleAggregate battle, UnitId unitId, HexCoord destination) => false;
+    public bool CanRepositionUnitTo(BattleAggregate battle, UnitId unitId, HexCoord destination)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return false;
+    }
 
-    public bool TryRepositionUnit(BattleAggregate battle, UnitId unitId, HexCoord destination) => false;
+    public bool TryRepositionUnit(BattleAggregate battle, UnitId unitId, HexCoord destination)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return false;
+    }
 
     // Blitz fights one endless clash, so no clash pulse ever starts.
-    public bool CanStartClashPulse(BattleAggregate battle) => false;
+    public bool CanStartClashPulse(BattleAggregate battle)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return false;
+    }
 
-    public bool StartClashPulse(BattleAggregate battle) => false;
+    public bool StartClashPulse(BattleAggregate battle)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return false;
+    }
 
     public void AdvanceTicks(BattleAggregate battle, int tickCount)
     {

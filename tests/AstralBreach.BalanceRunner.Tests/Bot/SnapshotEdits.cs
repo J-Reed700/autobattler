@@ -52,8 +52,8 @@ internal static class SnapshotEdits
     public static BattleSnapshot WithPosition(this BattleSnapshot snapshot, UnitSnapshot unit, HexCoord hex) =>
         snapshot.WithUnit(unit, u => u with { Position = hex });
 
-    public static BattleSnapshot WithStars(this BattleSnapshot snapshot, int stars) =>
-        snapshot with { Resources = snapshot.Resources with { Stars = stars } };
+    public static BattleSnapshot WithEmbers(this BattleSnapshot snapshot, int stars) =>
+        snapshot with { Resources = snapshot.Resources with { Embers = stars } };
 
     public static BattleSnapshot WithEnergy(this BattleSnapshot snapshot, int energy) =>
         snapshot with { Resources = snapshot.Resources with { Energy = energy, WholeEnergy = energy } };

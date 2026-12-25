@@ -10,8 +10,6 @@ internal static class RunScoreSnapshotMapper
     {
         ArgumentNullException.ThrowIfNull(breakdown);
         return new RunScoreSnapshot(
-            breakdown.BaseAndMasteryPoints,
-            breakdown.FeatPoints,
             breakdown.DepthMultiplierPercent,
             breakdown.TotalScore,
             breakdown.Grade,

@@ -28,7 +28,7 @@ internal sealed class CombatLogCapture
     private static string Quoted(string text) =>
         "\"" + text.Replace("\\", "\\\\", StringComparison.Ordinal).Replace("\"", "\\\"", StringComparison.Ordinal) + "\"";
 
-    private static string Listed(string key, IReadOnlyCollection<string> lines) =>
+    private static string Listed(string key, List<string> lines) =>
         $"{key}: {lines.Count}{string.Concat(lines.Select(line => "\n  " + line))}";
 
     private GoldenBlock KillingBlow() =>

@@ -25,7 +25,8 @@ internal sealed class BossPhaseController(
     EnemyWaves waves,
     ThreatTable threat,
     IEffectExecutor effects,
-    BattleTimeline timeline)
+    BattleTimeline timeline,
+    IDomainEventBus bus)
 {
     public void EvaluateAfterDamage(Unit target, Unit? aggressor)
     {
@@ -57,9 +58,9 @@ internal sealed class BossPhaseController(
 
     private void TriggerPhase(Unit boss, Unit? aggressor)
     {
-        BossPhaseDefinition upcoming = boss.NextPhase!;
-        Unit? orderedTarget = ResolveOrderTarget(upcoming.Transition.SquadOrder, boss, aggressor);
-        BossPhaseDefinition phase = boss.AdvancePhase();
+        BossPhaseDefinition phase = boss.NextPhase!;
+        Unit? orderedTarget = ResolveOrderTarget(phase.Transition.SquadOrder, boss, aggressor);
+        boss.AdvancePhase();
 
         if (phase.Transition.ClearThreat)
         {
@@ -78,11 +79,11 @@ internal sealed class BossPhaseController(
         }
 
         ExecuteTransitionEffects(boss, phase, orderedTarget ?? aggressor);
-        battle.EventBus.Publish(new BossPhaseShiftedEvent(
+        bus.Publish(new BossPhaseShiftedEvent(
             timeline.CurrentTick,
             boss.Id,
             boss.Definition.Id,
-            boss.ActivePhaseIndex + 1,
+            boss.CurrentPhaseNumber,
             phase.Name,
             surged.Count,
             orderedTarget?.Id));
@@ -162,7 +163,7 @@ internal sealed class BossPhaseController(
 
     private static Unit ResolveCaster(IReadOnlyList<PositionedUnit> foes) =>
         CommanderScreening.Filter(actor: null, foes)
-            .OrderBy(f => f.Unit.Stats.Mana.Max > 0 ? 0 : 1)
+            .OrderBy(f => f.Unit.UsesMana ? 0 : 1)
             .ThenByDescending(f => f.Unit.Mana)
             .ThenByDescending(f => f.Unit.Stats.Offense.Flux)
             .ThenByDescending(f => f.Unit.EffectiveAttack)

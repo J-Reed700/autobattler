@@ -18,7 +18,7 @@ public sealed class SfxStreamBank
         foreach (SfxCue cue in SfxCueTable.All)
         {
             AudioStream? recorded = SfxOverrides.TryLoad(cue.OverrideName);
-            streams[cue.Id] = recorded ?? PcmAudioStream.From(SfxRenderer.Render(cue.CreateRecipe));
+            streams[cue.Id] = recorded ?? PcmAudioWav.From(SfxRenderer.Render(cue.CreateRecipe));
         }
 
         return new SfxStreamBank(streams);

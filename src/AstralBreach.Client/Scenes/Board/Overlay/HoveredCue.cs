@@ -24,16 +24,16 @@ internal readonly record struct HoveredCue(string Text, Color Color)
         }
 
         return selection.IsFreeToDrag && hoveredUnit is { Condition.CanReposition: true }
-            ? new HoveredCue("DRAG / MOVE", AstralPalette.AccentBrass)
+            ? new HoveredCue(BoardOverlayText.DragOrMove, AstralPalette.AccentBrass)
             : null;
     }
 
     private static string TextFor(HexHighlightKind highlight, CardSnapshot? selectedCard) => highlight switch
     {
-        HexHighlightKind.Promote => "PROMOTE ★",
-        HexHighlightKind.CommanderStep => "STEP HERE",
-        HexHighlightKind.Reposition => "MOVE HERE",
-        HexHighlightKind.RepositionSwap => "SWAP",
+        HexHighlightKind.Promote => BoardOverlayText.PromoteCue,
+        HexHighlightKind.CommanderStep => BoardOverlayText.StepHereCue,
+        HexHighlightKind.Reposition => BoardOverlayText.MoveHereCue,
+        HexHighlightKind.RepositionSwap => BoardOverlayText.SwapCue,
         HexHighlightKind.ValidTarget => CardVerb(
             selectedCard ?? throw new InvalidOperationException("A hex is lit as a target while no card is selected.")),
         _ => throw new ArgumentOutOfRangeException(nameof(highlight), highlight, "Only a lit hex names a move.")
@@ -41,10 +41,10 @@ internal readonly record struct HoveredCue(string Text, Color Color)
 
     private static string CardVerb(CardSnapshot card) => card.Profile.CardType switch
     {
-        CardType.Unit => "DEPLOY",
-        CardType.Order => "CAST",
-        CardType.Banner => "ANCHOR",
-        CardType.Augment => $"EQUIP {BadgeText.ForArmamentSlot(CardSlot.OfAugment(card))}",
+        CardType.Unit => BoardOverlayText.DeployCue,
+        CardType.Order => BoardOverlayText.CastCue,
+        CardType.Banner => BoardOverlayText.AnchorCue,
+        CardType.Augment => BoardOverlayText.EquipCue(BadgeText.ForArmamentSlot(CardSlot.OfAugment(card))),
         _ => throw new ArgumentOutOfRangeException(nameof(card), card.Profile.CardType, "The card is of a type the board doesn't know.")
     };
 }

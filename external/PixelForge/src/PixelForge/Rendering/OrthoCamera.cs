@@ -19,6 +19,14 @@ public sealed record OrthoCamera
 
     public OrthoCamera(Vector3 target, float yawDegrees, float pitchDegrees, float pixelWorldSize, int width, int height)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pixelWorldSize);
+        if (!float.IsFinite(pixelWorldSize))
+        {
+            throw new ArgumentOutOfRangeException(nameof(pixelWorldSize), pixelWorldSize, "Pixel world size must be finite.");
+        }
+
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
         Target = target;
         _yawDegrees = yawDegrees;
         _pitchDegrees = pitchDegrees;

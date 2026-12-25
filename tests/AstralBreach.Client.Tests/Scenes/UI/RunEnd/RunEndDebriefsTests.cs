@@ -21,10 +21,32 @@ public sealed class RunEndDebriefsTests
             new RunEndDebriefModel(
                 true,
                 "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE",
-                $"Commander {_runs.Content.Commander.Name} completed all {RunActs.Total} sectors at Breach Depth 0 (Standard Breach), " +
+                $"Commander {_runs.Content.Commander.Name} completed 3 of {RunActs.Total} sectors at Breach Depth 0 (Standard Breach), " +
                 "surviving with 60/75 HP across 7 engagements and 2 elite eliminations.",
                 BreachDepthText.ActiveModifiers(depth)),
             debrief);
+    }
+
+    [Fact]
+    public void AMythicAndVoidVictoryReportTheirActualSectorProgress()
+    {
+        BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(0);
+
+        RunEndDebriefModel mythic = RunEndDebriefs.Commendation(_runs.Ended(RunPhase.Victory, 4), depth);
+        RunEndDebriefModel voidWin = RunEndDebriefs.Commendation(_runs.Ended(RunPhase.Victory, 5), depth);
+
+        Assert.Contains($"cleared 4 of {RunActs.Total} sectors through the Mythic Breach", mythic.Summary);
+        Assert.Contains($"completed all {RunActs.Total} sectors", voidWin.Summary);
+    }
+
+    [Fact]
+    public void AVictoryWithoutAVictoryTierThrows()
+    {
+        BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(0);
+        var invalid = _runs.Ended(RunPhase.Victory, 3);
+        invalid = invalid with { Progress = invalid.Progress with { VictoryTier = RunVictoryTier.None } };
+
+        Assert.Throws<InvalidOperationException>(() => RunEndDebriefs.Commendation(invalid, depth));
     }
 
     [Fact]

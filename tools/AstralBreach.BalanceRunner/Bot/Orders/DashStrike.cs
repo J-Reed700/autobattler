@@ -11,8 +11,6 @@ namespace AstralBreach.BalanceRunner.Bot.Orders;
 /// </summary>
 internal sealed class DashStrike : IOrderTactic
 {
-    private const int MinDashSteps = 1;
-
     public bool Takes(CardDefinition order) => CardEffects.Has<DashAndCleaveAction>(order);
 
     public TargetChoice Choose(OrderPlay play)
@@ -23,7 +21,11 @@ internal sealed class DashStrike : IOrderTactic
             return TargetChoice.Skip;
         }
 
-        int maxSteps = Math.Max(MinDashSteps, CardEffects.First<DashAndCleaveAction>(play.Order).DashDistance);
+        int maxSteps = CardEffects.First<DashAndCleaveAction>(play.Order).DashDistance;
+        if (maxSteps < 1)
+        {
+            throw new InvalidOperationException($"Card {play.Order.Id} has non-positive dash distance ({maxSteps}).");
+        }
         UnitSnapshot dasher = view.NonBannerAllies
             .OrderByDescending(u => DashScore.Of(u, maxSteps, view))
             .ThenByDescending(u => UnitRole.IsFrontliner(u) ? 2

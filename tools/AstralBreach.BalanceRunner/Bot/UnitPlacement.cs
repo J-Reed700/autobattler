@@ -37,7 +37,7 @@ internal sealed class UnitPlacement(IContentCatalog catalog, DeployHexChoice dep
             return TargetChoice.At(copy.Position);
         }
 
-        if (deployHexes.FirstOpen(IsFrontliner(unit) ? deployHexes.FrontlineColumns : deployHexes.BacklineColumns) is { } open)
+        if (deployHexes.FirstOpen(DeploysInFrontline(unit) ? deployHexes.FrontlineColumns : deployHexes.BacklineColumns) is { } open)
         {
             return TargetChoice.At(open);
         }
@@ -45,7 +45,7 @@ internal sealed class UnitPlacement(IContentCatalog catalog, DeployHexChoice dep
         return PromotionTarget(view.Allies, unitId) is { } fallback ? TargetChoice.At(fallback.Position) : TargetChoice.Skip;
     }
 
-    private static bool IsFrontliner(UnitDefinition unit) =>
+    private static bool DeploysInFrontline(UnitDefinition unit) =>
         unit.Profile.MovementArchetype is MovementArchetype.Bulwark or MovementArchetype.Vanguard or MovementArchetype.Swarm &&
         unit.BaseStats.Range < FrontlinerRangeLimit;
 

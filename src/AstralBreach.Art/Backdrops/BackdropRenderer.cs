@@ -3,6 +3,7 @@ using System.Numerics;
 using AstralBreach.Art.Backdrops.Vistas;
 using AstralBreach.Art.Units.Profile;
 using PixelForge.Celestial;
+using PixelForge.Composition;
 using PixelForge.Imaging;
 using PixelForge.Rendering;
 using PixelForge.Scenery;
@@ -60,7 +61,7 @@ public static class BackdropRenderer
         VistaScene scene = VistaModels.Build(recipe.Kind);
         var camera = new OrthoCamera(CameraTarget, 0f, CameraPitch, PixelWorldSize, NativeWidth, NativeHeight);
         (PixelCanvas far, ToneMap farTones) = SpriteRenderer.RenderWithTones(scene.Far, camera, palette, light);
-        AtmospherePass.Apply(far, farTones, palette, theme.Haze, topAmount: 0.3f, horizonAmount: 0.85f, HorizonRow, emissiveHazeScale: 0.22f);
+        AtmospherePass.Apply(far, farTones, palette, new HazeSettings(theme.Haze, TopAmount: 0.3f, HorizonAmount: 0.85f, HorizonRow, EmissiveScale: 0.22f));
         PixelCanvas near = SpriteRenderer.Render(scene.Near, camera, palette, light);
         return new PixelBackdrop(PaintSky(recipe, theme, palette, light), far, near);
     }

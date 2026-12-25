@@ -12,7 +12,8 @@ public sealed record CardProfileSnapshot(
     string Description,
     CardRarity Rarity,
     bool IsHero,
-    CardTargeting Targeting)
+    CardTargeting Targeting,
+    CardArtKind? ArtKind = null)
 {
     public CardType CardType => Targeting.CardType;
 

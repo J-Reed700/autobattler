@@ -17,9 +17,9 @@ public sealed class ActMapSnapshotTests(RealContentFixture content) : IClassFixt
 
         Assert.Equal(expected.TotalFloors, map.TotalFloors);
         Assert.Equal(expected.LanesPerFloor, map.LanesPerFloor);
-        Assert.Equal(expected.BossFloor, map.BossFloor);
-        Assert.Equal(expected.Milestones.MidActVaultFloor, map.VaultFloor);
-        Assert.Equal(expected.Milestones.PreBossForgeFloor, map.ForgeFloor);
+        Assert.Equal(expected.BossFloor, map.Layout.BossFloor);
+        Assert.Equal(expected.Milestones.MidActVaultFloor, map.Layout.VaultFloor);
+        Assert.Equal(expected.Milestones.PreBossForgeFloor, map.Layout.ForgeFloor);
         Assert.Equal(expected.SectorSpans.Length, map.Layout.SectorSpans.Count);
     }
 

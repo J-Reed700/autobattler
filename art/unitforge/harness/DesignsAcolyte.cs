@@ -24,7 +24,7 @@ public static partial class Designs
             .Bones(1.3f, 1f, "upper_arm.L", "upper_arm.R")
             .Style(MaterialSlot.Bone, new SurfaceStyle(
                 PaletteRamp.Create(Rgb.FromHex("#cfc2a2"), RampStyle.Material with { HighlightLift = 0.14f }),
-                0.06f, 6f, false))
+                0.06f, false))
             .Style(MaterialSlot.Hide, SurfaceStyle.Matte(Rgb.FromHex("#3b3346")))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Satin(Rgb.FromHex("#2c2a36")))
             .Style(MaterialSlot.Stone, SurfaceStyle.Satin(Rgb.FromHex("#4a6a78")))

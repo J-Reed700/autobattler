@@ -205,8 +205,16 @@ public sealed record MetaProfile
     }
 
     /// <summary>Empties the commander's slot. Returns this profile when the slot is empty already.</summary>
-    public MetaProfile ClearCosmetic(CommanderDefId commanderId, CosmeticSlot slot) =>
-        WornInSlot(commanderId, slot) is null ? this : WithSlot(commanderId, slot, cosmeticId: null);
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="slot"/> is not a <see cref="CosmeticSlot"/> member.</exception>
+    public MetaProfile ClearCosmetic(CommanderDefId commanderId, CosmeticSlot slot)
+    {
+        if (!Enum.IsDefined(slot))
+        {
+            throw new ArgumentOutOfRangeException(nameof(slot), slot, "Undefined cosmetic slot.");
+        }
+
+        return WornInSlot(commanderId, slot) is null ? this : WithSlot(commanderId, slot, cosmeticId: null);
+    }
 
     public IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> GetEquippedCosmetics(CommanderDefId commanderId) =>
         EquippedCosmeticsByCommander.TryGetValue(commanderId, out IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>? slots)
@@ -269,7 +277,7 @@ public sealed record MetaProfile
             EquippedCosmeticsByCommander.OrderBy(static p => p.Key.Value, StringComparer.Ordinal))
         {
             hash.Add(pair.Key);
-            foreach (KeyValuePair<CosmeticSlot, CosmeticDefId> slot in pair.Value.OrderBy(static s => (int)s.Key))
+            foreach (KeyValuePair<CosmeticSlot, CosmeticDefId> slot in pair.Value.OrderBy(static s => s.Key.ToString(), StringComparer.Ordinal))
             {
                 hash.Add(slot.Key);
                 hash.Add(slot.Value);
@@ -364,17 +372,10 @@ public sealed record MetaProfile
         return this with { EquippedCosmeticsByCommander = updatedAll };
     }
 
-    private static bool DictionariesEqual<TKey, TValue>(
-        IReadOnlyDictionary<TKey, TValue> left,
-        IReadOnlyDictionary<TKey, TValue> right)
-        where TKey : notnull =>
-        left.Count == right.Count &&
-        left.All(pair => right.TryGetValue(pair.Key, out TValue? value) && EqualityComparer<TValue>.Default.Equals(pair.Value, value));
-
     private static bool EquippedDictionariesEqual(
         IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> left,
         IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> right) =>
         left.Count == right.Count &&
         left.All(pair => right.TryGetValue(pair.Key, out IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>? slots) &&
-            DictionariesEqual(pair.Value, slots));
+            DictionaryEquality.AreEqual(pair.Value, slots));
 }

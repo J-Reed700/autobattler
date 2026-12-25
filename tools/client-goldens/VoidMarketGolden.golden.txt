@@ -5969,11 +5969,15 @@ resource Image#91401be281918353
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #8a0d9e8ce342bc64}
 resource ImageTexture#19fa999512b40252
   image = Image#91401be281918353
-resource Image#8e7b3901651a8fd0
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #9cce710c9eee3f7a}
-resource ImageTexture#0c1dff56555026a3
-  image = Image#8e7b3901651a8fd0
-  metadata/pixelforge_strip = ImageTexture#19fa999512b40252
+resource Image#59df401a9e0e79e5
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #867d9bb61c0c5e1f}
+resource Image#647e0adb03587b46
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #fe8efee8796396fa}
+resource ImageTexture#aeba4da860bd3f0f
+  image = Image#647e0adb03587b46
+resource ImageTexture#5f98039206ba970a
+  image = Image#59df401a9e0e79e5
+  metadata/pixelforge_strip = ImageTexture#aeba4da860bd3f0f
 resource Image#1a27953ac99a805c
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #2d2b25181bfb9aa9}
 resource Image#d5fb334db1fc2913
@@ -7082,7 +7086,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#0c1dff56555026a3
+  texture = ImageTexture#5f98039206ba970a
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -7300,13 +7304,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "167 ◈"
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #c652218ef6dac40c over 306 blocks
+-- checkpoint 50 at frame 51: #f3d969a1b5fc7794 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 51 at frame 52: #56b44c5b9e62671b over 306 blocks
+-- checkpoint 51 at frame 52: #dc48a81d4435f04c over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 52 at frame 53: #5f9dde115ab01aef over 306 blocks
+-- checkpoint 52 at frame 53: #cb3b9b9dc3f3ec07 over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 53 at frame 54: #aad8e9684a04bb44 over 306 blocks
+-- checkpoint 53 at frame 54: #a195a6b5ab9dafba over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 54 at frame 55: scrolled down to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -7364,7 +7368,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 55 at frame 56: #1432008697c20804 over 306 blocks
+-- checkpoint 55 at frame 56: #ea8d07c300a5aefb over 306 blocks
 == checkpoint 56 at frame 57: a LOCKED relic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8907, 0.0000)
@@ -7405,7 +7409,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 57 at frame 58: #91df3f69e6b52d34 over 306 blocks
+-- checkpoint 57 at frame 58: #f831d7d14897c7a0 over 306 blocks
 event LeaveShopRequested()
 == checkpoint 58 at frame 59: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -11275,7 +11279,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#0c1dff56555026a3
+  texture = ImageTexture#5f98039206ba970a
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[3]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -11320,7 +11324,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "58 ◈"
   vertical_alignment = 1
--- checkpoint 85 at frame 86: #508f3a0df0a0ac4b over 306 blocks
+-- checkpoint 85 at frame 86: #4ff04a310acc5617 over 306 blocks
 == checkpoint 86 at frame 87: RESTOCK out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7436, 0.0000)
@@ -11361,7 +11365,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 87 at frame 88: #9ec169ddf1a8938a over 306 blocks
+-- checkpoint 87 at frame 88: #7c73570e31bbfc4b over 306 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 88 at frame 89: scrolled down to the gear
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -11419,7 +11423,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ V
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 89 at frame 90: #66d2d893df16f40f over 306 blocks
+-- checkpoint 89 at frame 90: #466a0142db44bdc9 over 306 blocks
 == checkpoint 90 at frame 91: a LOCKED gear module, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7194, 0.0000)
@@ -11460,7 +11464,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 91 at frame 92: #5ba2bdab2da79768 over 306 blocks
+-- checkpoint 91 at frame 92: #003f4aff1724e36d over 306 blocks
 event LeaveShopRequested()
 == checkpoint 92 at frame 93: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -15158,19 +15162,6 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
 == checkpoint 112 at frame 113: made: an upgraded schematic below its printed cost, and an enchanted deck card
-resource StyleBoxFlat#8eb74a7b1d615c7a
-  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
-  border_width_left = 1
-  border_width_top = 1
-  border_width_right = 1
-  border_width_bottom = 1
-  border_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
-  corner_detail = 4
-  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5677, 0.0000)
   size = (1520.0000, 900.0000)
@@ -15210,21 +15201,12 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (32.0000, 32.0000)
-  minimum_size = (32.0000, 32.0000)
-  custom_minimum_size = (32.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#8eb74a7b1d615c7a
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (1.0000, 7.0000)
   size = (30.0000, 18.0000)
   minimum_size = (8.0000, 18.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
   text = "2"
@@ -15355,7 +15337,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 114 at frame 115: #2a22013fe5b107c8 over 306 blocks
+-- checkpoint 114 at frame 115: #2be95116f5bba848 over 306 blocks
 == checkpoint 115 at frame 116: PURGE CARD: the picker shows the enchanted card
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5446, 0.0000)
@@ -15817,15 +15799,6 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RESTOCK — 60 ◈"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (32.0000, 32.0000)
-  minimum_size = (32.0000, 32.0000)
-  custom_minimum_size = (32.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#0cd5c76b1dfc9e43
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (1.0000, 7.0000)
   size = (30.0000, 18.0000)
@@ -16037,7 +16010,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   text = text[25] #6e8ec21550496daa
   icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
-== checkpoint 117 at frame 118: made: the deck at its minimum size, the picker still open
+== checkpoint 117 at frame 118: made: the deck at its minimum size, which closes the picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5289, 0.0000)
   size = (1520.0000, 900.0000)
@@ -16157,6 +16130,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "401 ◈"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -302.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (830.0000, 1022.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (1124.0000, 0.0000)
   size = (180.0000, 30.0000)
@@ -16395,7 +16375,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "DECK AT MINIMUM"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~ PanelContainer visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~ PanelContainer hidden
   position = (0.0000, 1040.0000)
   size = (1304.0000, 266.0000)
   minimum_size = (664.0000, 266.0000)
@@ -16427,8 +16407,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~ GridContainer visible
-  position = (0.0000, 0.0000)
-  size = (1270.0000, 70.0000)
+  position = (0.0000, -25.0000)
+  size = (1264.0000, 226.0000)
   minimum_size = (630.0000, 70.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -16437,7 +16417,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   columns = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (312.0000, 70.0000)
+  size = (157.0000, 70.0000)
   minimum_size = (157.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16459,8 +16439,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
-  position = (320.0000, 0.0000)
-  size = (312.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (157.0000, 70.0000)
   minimum_size = (157.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16482,8 +16462,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   icon = ImageTexture#734e5c9741c266ff
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
-  position = (640.0000, 0.0000)
-  size = (311.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (146.0000, 70.0000)
   minimum_size = (146.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16505,8 +16485,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   icon = ImageTexture#a76805641ff65ed2
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
-  position = (959.0000, 0.0000)
-  size = (311.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (146.0000, 70.0000)
   minimum_size = (146.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16575,10 +16555,19 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
+  position = (24.0000, 18.0000)
+  size = (1310.0000, 720.0000)
+  minimum_size = (836.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 143
+  horizontal_scroll_mode = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, -302.0000)
-  size = (1304.0000, 1147.0000)
-  minimum_size = (830.0000, 1147.0000)
+  position = (0.0000, -143.0000)
+  size = (1304.0000, 863.0000)
+  minimum_size = (830.0000, 863.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -16657,8 +16646,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "PURGE CARD — 60 ◈"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~ PanelContainer visible
-  position = (0.0000, 881.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~ PanelContainer hidden
+  position = (0.0000, 1040.0000)
   size = (1304.0000, 266.0000)
   minimum_size = (749.0000, 266.0000)
   custom_minimum_size = (0.0000, 260.0000)
@@ -16689,7 +16678,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~ GridContainer visible
-  position = (0.0000, 0.0000)
+  position = (0.0000, -25.0000)
   size = (1264.0000, 226.0000)
   minimum_size = (709.0000, 226.0000)
   layout_mode = 2
@@ -16697,101 +16686,9 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 8
   columns = 4
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~ Button visible
-  position = (0.0000, 0.0000)
-  size = (310.0000, 70.0000)
-  minimum_size = (157.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy an armored frontline Champion that shields itself and blasts adjacent enemies."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#734e5c9741c266ff
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
-  position = (318.0000, 0.0000)
-  size = (310.0000, 70.0000)
-  minimum_size = (157.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy an armored frontline Champion that shields itself and blasts adjacent enemies."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#734e5c9741c266ff
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
-  position = (636.0000, 0.0000)
-  size = (310.0000, 70.0000)
-  minimum_size = (146.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy a ranged Skirmisher that surges adjacent allies with Mana and inflicts Overload."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[24] #14884081dbc76468
-  icon = ImageTexture#a76805641ff65ed2
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
-  position = (954.0000, 0.0000)
-  size = (310.0000, 70.0000)
-  minimum_size = (146.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy a ranged Skirmisher that surges adjacent allies with Mana and inflicts Overload."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[24] #14884081dbc76468
-  icon = ImageTexture#a76805641ff65ed2
-  expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[4]~ Button visible
-  position = (0.0000, 78.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (179.0000, 70.0000)
   minimum_size = (179.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16813,8 +16710,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   icon = ImageTexture#6e48e1787d5903ed
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[5]~ Button visible
-  position = (318.0000, 78.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (158.0000, 70.0000)
   minimum_size = (158.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16834,8 +16731,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #007823443820d207
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[6]~ Button visible
-  position = (636.0000, 78.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (164.0000, 70.0000)
   minimum_size = (164.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16857,8 +16754,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   icon = ImageTexture#6d98d692c412cdfe
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
-  position = (954.0000, 78.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (184.0000, 70.0000)
   minimum_size = (184.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16878,8 +16775,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[30] #d12d42b5a67445fb
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[8]~ Button visible
-  position = (0.0000, 156.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (164.0000, 70.0000)
   minimum_size = (164.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16901,8 +16798,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   icon = ImageTexture#6eb2ca316b6cef16
   expand_icon = true
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
-  position = (318.0000, 156.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (155.0000, 70.0000)
   minimum_size = (155.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16922,8 +16819,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[29] #013e4366de7a9c0b
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[10]~ Button visible
-  position = (636.0000, 156.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (139.0000, 70.0000)
   minimum_size = (139.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -16943,8 +16840,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #d585b3d884426fd1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[11]~ Button visible
-  position = (954.0000, 156.0000)
-  size = (310.0000, 70.0000)
+  position = (0.0000, 0.0000)
+  size = (157.0000, 70.0000)
   minimum_size = (157.0000, 70.0000)
   custom_minimum_size = (0.0000, 70.0000)
   layout_mode = 2
@@ -17045,7 +16942,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (879.0000, 180.0000)
+  minimum_size = (645.0000, 180.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -17056,7 +16953,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visible
   position = (40.0000, 24.0000)
   size = (1360.0000, 852.0000)
-  minimum_size = (799.0000, 132.0000)
+  minimum_size = (565.0000, 132.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -17064,7 +16961,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visibl
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (1358.0000, 850.0000)
-  minimum_size = (797.0000, 130.0000)
+  minimum_size = (563.0000, 130.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -17072,7 +16969,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer vi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
   position = (0.0000, 92.0000)
   size = (1358.0000, 758.0000)
-  minimum_size = (797.0000, 38.0000)
+  minimum_size = (496.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -17083,15 +16980,15 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginConta
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (749.0000, 0.0000)
+  minimum_size = (448.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1310.0000, 633.0000)
-  minimum_size = (749.0000, 633.0000)
+  size = (1310.0000, 349.0000)
+  minimum_size = (448.0000, 349.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -17305,347 +17202,6 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UNAVAILABLE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~ PanelContainer visible
-  position = (0.0000, 367.0000)
-  size = (1310.0000, 266.0000)
-  minimum_size = (749.0000, 266.0000)
-  custom_minimum_size = (0.0000, 260.0000)
-  layout_mode = 2
-  theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (1308.0000, 264.0000)
-  minimum_size = (747.0000, 264.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_right = 16
-  theme_override_constants/margin_bottom = 12
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~ VBoxContainer visible
-  position = (16.0000, 12.0000)
-  size = (1276.0000, 240.0000)
-  minimum_size = (715.0000, 240.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 10
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (1276.0000, 30.0000)
-  minimum_size = (391.0000, 30.0000)
-  layout_mode = 2
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
-  position = (0.0000, 7.0000)
-  size = (1176.0000, 16.0000)
-  minimum_size = (291.0000, 16.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 11
-  text = "SELECT A CARD TO PERMANENTLY PURGE"
-  vertical_alignment = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
-  position = (1180.0000, 0.0000)
-  size = (96.0000, 30.0000)
-  minimum_size = (96.0000, 30.0000)
-  custom_minimum_size = (96.0000, 30.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = "CANCEL"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~ ScrollContainer visible
-  position = (0.0000, 40.0000)
-  size = (1276.0000, 200.0000)
-  minimum_size = (715.0000, 200.0000)
-  custom_minimum_size = (0.0000, 200.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  horizontal_scroll_mode = 0
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~ GridContainer visible
-  position = (0.0000, 0.0000)
-  size = (1270.0000, 226.0000)
-  minimum_size = (709.0000, 226.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/h_separation = 8
-  theme_override_constants/v_separation = 8
-  columns = 4
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~ Button visible
-  position = (0.0000, 0.0000)
-  size = (312.0000, 70.0000)
-  minimum_size = (157.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy an armored frontline Champion that shields itself and blasts adjacent enemies."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#734e5c9741c266ff
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
-  position = (320.0000, 0.0000)
-  size = (312.0000, 70.0000)
-  minimum_size = (157.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy an armored frontline Champion that shields itself and blasts adjacent enemies."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[25] #6e8ec21550496daa
-  icon = ImageTexture#734e5c9741c266ff
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
-  position = (640.0000, 0.0000)
-  size = (311.0000, 70.0000)
-  minimum_size = (146.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy a ranged Skirmisher that surges adjacent allies with Mana and inflicts Overload."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[24] #14884081dbc76468
-  icon = ImageTexture#a76805641ff65ed2
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
-  position = (959.0000, 0.0000)
-  size = (311.0000, 70.0000)
-  minimum_size = (146.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy a ranged Skirmisher that surges adjacent allies with Mana and inflicts Overload."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[24] #14884081dbc76468
-  icon = ImageTexture#a76805641ff65ed2
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[4]~ Button visible
-  position = (0.0000, 78.0000)
-  size = (312.0000, 70.0000)
-  minimum_size = (179.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy a long-range Vanguard whose active beam pierces a hex line with Plasma Burn."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[29] #f6e38fc1e5859d7b
-  icon = ImageTexture#6e48e1787d5903ed
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[5]~ Button visible
-  position = (320.0000, 78.0000)
-  size = (312.0000, 70.0000)
-  minimum_size = (158.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Grant target ally 26 Shield and draw 1 card."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[26] #007823443820d207
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[6]~ Button visible
-  position = (640.0000, 78.0000)
-  size = (311.0000, 70.0000)
-  minimum_size = (164.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy a fast, reforming Swarm organism that returns to your discard pile on death."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[27] #2c17e39719c519a9
-  icon = ImageTexture#6d98d692c412cdfe
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
-  position = (959.0000, 78.0000)
-  size = (311.0000, 70.0000)
-  minimum_size = (184.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[30] #d12d42b5a67445fb
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[8]~ Button visible
-  position = (0.0000, 156.0000)
-  size = (312.0000, 70.0000)
-  minimum_size = (164.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Deploy an immobile Banner that grants 12 Shield to adjacent allies each Clash Pulse."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[29] #df38b47549a639c9
-  icon = ImageTexture#6eb2ca316b6cef16
-  expand_icon = true
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
-  position = (320.0000, 156.0000)
-  size = (312.0000, 70.0000)
-  minimum_size = (155.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[29] #013e4366de7a9c0b
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[10]~ Button visible
-  position = (640.0000, 156.0000)
-  size = (311.0000, 70.0000)
-  minimum_size = (139.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[23] #d585b3d884426fd1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[11]~ Button visible
-  position = (959.0000, 156.0000)
-  size = (311.0000, 70.0000)
-  minimum_size = (157.0000, 70.0000)
-  custom_minimum_size = (0.0000, 70.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  tooltip_text = "Teleport your Commander to any open hex, gain 16 Shield, and draw 1 card."
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 12
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = text[26] #b8b4fcfaf8b16094
 gone /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~
 gone /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
@@ -17824,7 +17380,7 @@ gone /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 gone /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[2]~
 gone /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[2]~/[0]~
 gone /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[4]~/[0]~/[1]~/[1]~/[0]~/[1]~/[0]~/[2]~/[1]~
-== checkpoint 120 at frame 121: entered a sixth time: the picker still open, as the made states left it
+== checkpoint 120 at frame 121: entered a sixth time: the picker starts closed
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5048, 0.0000)
   size = (1520.0000, 900.0000)
@@ -17912,8 +17468,8 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
   horizontal_scroll_mode = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1304.0000, 1306.0000)
-  minimum_size = (830.0000, 1306.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (830.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -20326,6 +19882,118 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "PURGE CARD — 60 ◈"
+-- checkpoint 121 at frame 122: #46a8b74b9f762f18 over 306 blocks
+event unhandled input: WheelDown release at (720.0000, 495.0000)
+-- checkpoint 122 at frame 123: #81ff18501856515b over 306 blocks
+event unhandled input: WheelDown release at (720.0000, 495.0000)
+-- checkpoint 123 at frame 124: #48b9d8963d1e5e45 over 306 blocks
+event unhandled input: WheelDown release at (720.0000, 495.0000)
+-- checkpoint 124 at frame 125: #7e284287d51e4c78 over 306 blocks
+event unhandled input: WheelDown release at (720.0000, 495.0000)
+== checkpoint 125 at frame 126: scrolled down to the purge tray
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.4635, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.4635
+  offset_right = 35.5365
+  mouse_filter = 2
+  texture = ImageTexture#dd241cd9d8633438
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-50.7124, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -50.7124
+  offset_right = 29.2876
+  mouse_filter = 2
+  texture = ImageTexture#cf114ca16531e4fc
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-63.2102, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -63.2102
+  offset_right = 16.7898
+  mouse_filter = 2
+  texture = ImageTexture#e55a204e44be0507
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
+  position = (24.0000, 18.0000)
+  size = (1310.0000, 720.0000)
+  minimum_size = (836.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 302
+  horizontal_scroll_mode = 0
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -302.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (830.0000, 1022.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
+-- checkpoint 126 at frame 127: #183e00a679d147c9 over 306 blocks
+== checkpoint 127 at frame 128: PURGE CARD: the picker opens
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.4465, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.4465
+  offset_right = 35.5535
+  mouse_filter = 2
+  texture = ImageTexture#dd241cd9d8633438
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-50.6716, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -50.6716
+  offset_right = 29.3284
+  mouse_filter = 2
+  texture = ImageTexture#cf114ca16531e4fc
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-63.1219, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -63.1219
+  offset_right = 16.8781
+  mouse_filter = 2
+  texture = ImageTexture#e55a204e44be0507
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -302.0000)
+  size = (1304.0000, 1306.0000)
+  minimum_size = (830.0000, 1306.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~ PanelContainer visible
   position = (0.0000, 1040.0000)
   size = (1304.0000, 266.0000)
@@ -20333,65 +20001,6 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (1302.0000, 264.0000)
-  minimum_size = (747.0000, 264.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 16
-  theme_override_constants/margin_top = 12
-  theme_override_constants/margin_right = 16
-  theme_override_constants/margin_bottom = 12
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~ VBoxContainer visible
-  position = (16.0000, 12.0000)
-  size = (1270.0000, 240.0000)
-  minimum_size = (715.0000, 240.0000)
-  layout_mode = 2
-  theme_override_constants/separation = 10
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (1270.0000, 30.0000)
-  minimum_size = (391.0000, 30.0000)
-  layout_mode = 2
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ Label visible
-  position = (0.0000, 7.0000)
-  size = (1170.0000, 16.0000)
-  minimum_size = (291.0000, 16.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
-  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
-  theme_override_font_sizes/font_size = 11
-  text = "SELECT A CARD TO PERMANENTLY PURGE"
-  vertical_alignment = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
-  position = (1174.0000, 0.0000)
-  size = (96.0000, 30.0000)
-  minimum_size = (96.0000, 30.0000)
-  custom_minimum_size = (96.0000, 30.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
-  theme_override_fonts/font = FontVariation#c9193cea38ef198b
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
-  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
-  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
-  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
-  text = "CANCEL"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~ ScrollContainer visible
-  position = (0.0000, 40.0000)
-  size = (1270.0000, 200.0000)
-  minimum_size = (715.0000, 200.0000)
-  custom_minimum_size = (0.0000, 200.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  horizontal_scroll_mode = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (1264.0000, 226.0000)
@@ -20667,109 +20276,85 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[26] #b8b4fcfaf8b16094
--- checkpoint 121 at frame 122: #a367c3e9d5566584 over 306 blocks
-event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 122 at frame 123: #0d64f3ca1f0a1f80 over 306 blocks
-event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 123 at frame 124: #de8b7b9c5a58a711 over 306 blocks
-event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 124 at frame 125: #2539872911f1a753 over 306 blocks
-event unhandled input: WheelDown release at (720.0000, 495.0000)
-== checkpoint 125 at frame 126: scrolled to the relics
+== checkpoint 128 at frame 129: scrolled to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.4635, 0.0000)
+  position = (-44.4379, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -44.4635
-  offset_right = 35.5365
+  offset_left = -44.4379
+  offset_right = 35.5621
   mouse_filter = 2
   texture = ImageTexture#dd241cd9d8633438
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.7124, 0.0000)
+  position = (-50.6510, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -50.7124
-  offset_right = 29.2876
+  offset_left = -50.6510
+  offset_right = 29.3490
   mouse_filter = 2
   texture = ImageTexture#cf114ca16531e4fc
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-63.2102, 0.0000)
+  position = (-63.0772, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -63.2102
-  offset_right = 16.7898
+  offset_left = -63.0772
+  offset_right = 16.9228
   mouse_filter = 2
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
-  position = (24.0000, 18.0000)
-  size = (1310.0000, 720.0000)
-  minimum_size = (836.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  scroll_vertical = 360
-  horizontal_scroll_mode = 0
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, -360.0000)
-  size = (1304.0000, 1306.0000)
-  minimum_size = (830.0000, 1306.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 18
--- checkpoint 126 at frame 127: #b6e287d10baf9690 over 306 blocks
+-- checkpoint 129 at frame 130: #d99463242d64535b over 306 blocks
 event BuyRelicRequested(0)
-event unhandled input: Left release at (331.0000, 769.0000)
-== checkpoint 127 at frame 128: ACQUIRE the first relic
+event unhandled input: Left release at (331.0000, 827.0000)
+== checkpoint 130 at frame 131: ACQUIRE the first relic
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.4465, 0.0000)
+  position = (-44.4206, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -44.4465
-  offset_right = 35.5535
+  offset_left = -44.4206
+  offset_right = 35.5794
   mouse_filter = 2
   texture = ImageTexture#dd241cd9d8633438
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.6716, 0.0000)
+  position = (-50.6094, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -50.6716
-  offset_right = 29.3284
+  offset_left = -50.6094
+  offset_right = 29.3906
   mouse_filter = 2
   texture = ImageTexture#cf114ca16531e4fc
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-63.1219, 0.0000)
+  position = (-62.9870, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -63.1219
-  offset_right = 16.8781
+  offset_left = -62.9870
+  offset_right = 17.0130
   mouse_filter = 2
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
@@ -20839,45 +20424,45 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 128 at frame 129: #4d9cff4d9f19c475 over 306 blocks
+-- checkpoint 131 at frame 132: #4755f9e76b0687a4 over 306 blocks
 event BuyRelicRequested(1)
-event unhandled input: Left release at (820.0000, 769.0000)
-== checkpoint 129 at frame 130: ACQUIRE the Merchant's Cipher
+event unhandled input: Left release at (820.0000, 827.0000)
+== checkpoint 132 at frame 133: ACQUIRE the Merchant's Cipher
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.4293, 0.0000)
+  position = (-44.4030, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -44.4293
-  offset_right = 35.5707
+  offset_left = -44.4030
+  offset_right = 35.5970
   mouse_filter = 2
   texture = ImageTexture#dd241cd9d8633438
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.6303, 0.0000)
+  position = (-50.5671, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -50.6303
-  offset_right = 29.3697
+  offset_left = -50.5671
+  offset_right = 29.4329
   mouse_filter = 2
   texture = ImageTexture#cf114ca16531e4fc
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-63.0323, 0.0000)
+  position = (-62.8955, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -63.0323
-  offset_right = 16.9677
+  offset_left = -62.8955
+  offset_right = 17.1045
   mouse_filter = 2
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
@@ -20947,85 +20532,85 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
-== checkpoint 130 at frame 131: scrolled up to the gear
+== checkpoint 133 at frame 134: scrolled up to the gear
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.4206, 0.0000)
+  position = (-44.3941, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -44.4206
-  offset_right = 35.5794
+  offset_left = -44.3941
+  offset_right = 35.6059
   mouse_filter = 2
   texture = ImageTexture#dd241cd9d8633438
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.6094, 0.0000)
+  position = (-50.5458, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -50.6094
-  offset_right = 29.3906
+  offset_left = -50.5458
+  offset_right = 29.4542
   mouse_filter = 2
   texture = ImageTexture#cf114ca16531e4fc
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-62.9870, 0.0000)
+  position = (-62.8492, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -62.9870
-  offset_right = 17.0130
+  offset_left = -62.8492
+  offset_right = 17.1508
   mouse_filter = 2
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 131 at frame 132: #c00d46ecae599fc4 over 306 blocks
+-- checkpoint 134 at frame 135: #9934751f33270ef2 over 306 blocks
 event BuyItemRequested(0)
-event unhandled input: Left release at (411.5000, 545.0000)
-== checkpoint 132 at frame 133: ACQUIRE the first gear module
+event unhandled input: Left release at (411.5000, 603.0000)
+== checkpoint 135 at frame 136: ACQUIRE the first gear module
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.4030, 0.0000)
+  position = (-44.3761, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -44.4030
-  offset_right = 35.5970
+  offset_left = -44.3761
+  offset_right = 35.6239
   mouse_filter = 2
   texture = ImageTexture#dd241cd9d8633438
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.5671, 0.0000)
+  position = (-50.5027, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -50.5671
-  offset_right = 29.4329
+  offset_left = -50.5027
+  offset_right = 29.4973
   mouse_filter = 2
   texture = ImageTexture#cf114ca16531e4fc
   expand_mode = 1
   stretch_mode = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-62.8955, 0.0000)
+  position = (-62.7558, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  offset_left = -62.8955
-  offset_right = 17.1045
+  offset_left = -62.7558
+  offset_right = 17.2442
   mouse_filter = 2
   texture = ImageTexture#e55a204e44be0507
   expand_mode = 1
@@ -21110,6 +20695,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "50 ◈"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -302.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (830.0000, 1022.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ HBoxContainer visible
   position = (0.0000, 190.0000)
   size = (401.0000, 34.0000)
@@ -21430,207 +21022,6 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 133 at frame 134: #2d16497de23b0d36 over 306 blocks
-== checkpoint 134 at frame 135: ACQUIRE the second: the purge out of reach, the picker still open
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.3851, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -44.3851
-  offset_right = 35.6149
-  mouse_filter = 2
-  texture = ImageTexture#dd241cd9d8633438
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.5243, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -50.5243
-  offset_right = 29.4757
-  mouse_filter = 2
-  texture = ImageTexture#cf114ca16531e4fc
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-62.8027, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -62.8027
-  offset_right = 17.1973
-  mouse_filter = 2
-  texture = ImageTexture#e55a204e44be0507
-  expand_mode = 1
-  stretch_mode = 6
--- checkpoint 135 at frame 136: #5788f996be7df4f4 over 306 blocks
-event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 136 at frame 137: #1728b8bfa68e8824 over 306 blocks
-event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 137 at frame 138: #e810e64d5ad0ae7a over 306 blocks
-event unhandled input: WheelDown release at (720.0000, 495.0000)
-== checkpoint 138 at frame 139: scrolled down to the picker
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.3487, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -44.3487
-  offset_right = 35.6513
-  mouse_filter = 2
-  texture = ImageTexture#dd241cd9d8633438
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.4369, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -50.4369
-  offset_right = 29.5631
-  mouse_filter = 2
-  texture = ImageTexture#cf114ca16531e4fc
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-62.6133, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -62.6133
-  offset_right = 17.3867
-  mouse_filter = 2
-  texture = ImageTexture#e55a204e44be0507
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
-  position = (24.0000, 18.0000)
-  size = (1310.0000, 720.0000)
-  minimum_size = (836.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  scroll_vertical = 586
-  horizontal_scroll_mode = 0
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, -586.0000)
-  size = (1304.0000, 1306.0000)
-  minimum_size = (830.0000, 1306.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 18
-== checkpoint 139 at frame 140: the picker scrolled to its first card
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.3394, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -44.3394
-  offset_right = 35.6606
-  mouse_filter = 2
-  texture = ImageTexture#dd241cd9d8633438
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.4147, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -50.4147
-  offset_right = 29.5853
-  mouse_filter = 2
-  texture = ImageTexture#cf114ca16531e4fc
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-62.5651, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -62.5651
-  offset_right = 17.4349
-  mouse_filter = 2
-  texture = ImageTexture#e55a204e44be0507
-  expand_mode = 1
-  stretch_mode = 6
--- checkpoint 140 at frame 141: #7d414f2fcea5bbea over 306 blocks
-event RemoveCardRequested(1)
-== checkpoint 141 at frame 142: a deck card picked with the purge out of reach: refused, the picker closed
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-44.3207, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -44.3207
-  offset_right = 35.6793
-  mouse_filter = 2
-  texture = ImageTexture#dd241cd9d8633438
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-50.3698, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -50.3698
-  offset_right = 29.6302
-  mouse_filter = 2
-  texture = ImageTexture#cf114ca16531e4fc
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-62.4679, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -62.4679
-  offset_right = 17.5321
-  mouse_filter = 2
-  texture = ImageTexture#e55a204e44be0507
-  expand_mode = 1
-  stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
-  position = (24.0000, 18.0000)
-  size = (1310.0000, 720.0000)
-  minimum_size = (836.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  scroll_vertical = 302
-  horizontal_scroll_mode = 0
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, -302.0000)
-  size = (1304.0000, 1022.0000)
-  minimum_size = (830.0000, 1022.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~ PanelContainer hidden
   position = (0.0000, 1040.0000)
   size = (1304.0000, 266.0000)
@@ -21638,3 +21029,310 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (157.0000, 70.0000)
+  minimum_size = (157.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Deploy an armored frontline Champion that shields itself and blasts adjacent enemies."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[25] #6e8ec21550496daa
+  icon = ImageTexture#734e5c9741c266ff
+  expand_icon = true
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (157.0000, 70.0000)
+  minimum_size = (157.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Deploy an armored frontline Champion that shields itself and blasts adjacent enemies."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[25] #6e8ec21550496daa
+  icon = ImageTexture#734e5c9741c266ff
+  expand_icon = true
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[2]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (146.0000, 70.0000)
+  minimum_size = (146.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Deploy a ranged Skirmisher that surges adjacent allies with Mana and inflicts Overload."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[24] #14884081dbc76468
+  icon = ImageTexture#a76805641ff65ed2
+  expand_icon = true
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (146.0000, 70.0000)
+  minimum_size = (146.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Deploy a ranged Skirmisher that surges adjacent allies with Mana and inflicts Overload."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[24] #14884081dbc76468
+  icon = ImageTexture#a76805641ff65ed2
+  expand_icon = true
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[4]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (179.0000, 70.0000)
+  minimum_size = (179.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Deploy a long-range Vanguard whose active beam pierces a hex line with Plasma Burn."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[29] #f6e38fc1e5859d7b
+  icon = ImageTexture#6e48e1787d5903ed
+  expand_icon = true
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[5]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (158.0000, 70.0000)
+  minimum_size = (158.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Grant target ally 26 Shield and draw 1 card."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[26] #007823443820d207
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[6]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (164.0000, 70.0000)
+  minimum_size = (164.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Deploy a fast, reforming Swarm organism that returns to your discard pile on death."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[27] #2c17e39719c519a9
+  icon = ImageTexture#6d98d692c412cdfe
+  expand_icon = true
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[7]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (184.0000, 70.0000)
+  minimum_size = (184.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Grant 18 Mana to all allied units and draw 1 card."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[30] #d12d42b5a67445fb
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[8]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (164.0000, 70.0000)
+  minimum_size = (164.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Deploy an immobile Banner that grants 12 Shield to adjacent allies each Clash Pulse."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[29] #df38b47549a639c9
+  icon = ImageTexture#6eb2ca316b6cef16
+  expand_icon = true
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[9]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (155.0000, 70.0000)
+  minimum_size = (155.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Attach to an ally: whenever it casts an ability, grant 15 Shield to adjacent allies."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[29] #013e4366de7a9c0b
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[10]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (139.0000, 70.0000)
+  minimum_size = (139.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Grant 24 (+50% Flux) Shield and +2 Armor to all allied units within radius 1 of the target hex."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[23] #d585b3d884426fd1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[11]~ Button visible
+  position = (0.0000, 0.0000)
+  size = (157.0000, 70.0000)
+  minimum_size = (157.0000, 70.0000)
+  custom_minimum_size = (0.0000, 70.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  tooltip_text = "Teleport your Commander to any open hex, gain 16 Shield, and draw 1 card."
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = text[26] #b8b4fcfaf8b16094
+-- checkpoint 136 at frame 137: #88292ad9adcf42cd over 306 blocks
+== checkpoint 137 at frame 138: ACQUIRE the second: the purge out of reach, which closes the picker
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.3579, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.3579
+  offset_right = 35.6421
+  mouse_filter = 2
+  texture = ImageTexture#dd241cd9d8633438
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-50.4590, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -50.4590
+  offset_right = 29.5410
+  mouse_filter = 2
+  texture = ImageTexture#cf114ca16531e4fc
+  expand_mode = 1
+  stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-62.6611, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -62.6611
+  offset_right = 17.3389
+  mouse_filter = 2
+  texture = ImageTexture#e55a204e44be0507
+  expand_mode = 1
+  stretch_mode = 6

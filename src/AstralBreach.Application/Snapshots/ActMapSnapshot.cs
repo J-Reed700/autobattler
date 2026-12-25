@@ -21,16 +21,8 @@ public sealed record ActMapSnapshot(
 
     public int LanesPerFloor => Layout.LanesPerFloor;
 
-    public int BossFloor => Layout.BossFloor;
-
-    public int? VaultFloor => Layout.VaultFloor;
-
-    public int? ForgeFloor => Layout.ForgeFloor;
-
     public MapNodeSnapshot GetNode(MapNodeId id) =>
         _nodesById.TryGetValue(id, out MapNodeSnapshot? node)
             ? node
             : throw new KeyNotFoundException($"Map node '{id}' was not found in Act {ActNumber}.");
-
-    public MapNodeSnapshot? TryGetNode(MapNodeId id) => _nodesById.GetValueOrDefault(id);
 }

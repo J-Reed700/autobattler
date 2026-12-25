@@ -5,9 +5,9 @@ using AstralBreach.Architecture.Tests.Scanning.Model;
 namespace AstralBreach.Architecture.Tests.Rules;
 
 /// <summary>
-/// The parsed sources: every <c>*.cs</c> under <c>src/</c>, <c>tools/</c> and <c>tests/</c>, skipping
-/// <c>bin/</c>, <c>obj/</c> and <c>.godot/</c> (generated). The generic size and state rules apply to all
-/// of them; the layer rules select their own layer with <see cref="FilesUnder"/>.
+/// The parsed sources: every <c>*.cs</c> under <c>src/</c>, <c>tools/</c>, <c>tests/</c>, <c>external/PixelForge/src/</c>
+/// and <c>external/PixelForge/tests/</c>, skipping <c>bin/</c>, <c>obj/</c> and <c>.godot/</c> (generated). The generic size
+/// and state rules apply to all of them; the layer rules select their own layer with <see cref="FilesUnder"/>.
 /// </summary>
 internal sealed class SourceTree
 {
@@ -19,6 +19,8 @@ internal sealed class SourceTree
     public const string ArtRoot = "src/AstralBreach.Art/";
     public const string TestsRoot = "tests/";
     public const string ArchitectureTestsRoot = "tests/AstralBreach.Architecture.Tests/";
+    public const string PixelForgeRoot = "external/PixelForge/src/";
+    public const string PixelForgeTestsRoot = "external/PixelForge/tests/";
 
     /// <summary>
     /// The client's composition roots, the only client files that may reference Infrastructure: the game's, the

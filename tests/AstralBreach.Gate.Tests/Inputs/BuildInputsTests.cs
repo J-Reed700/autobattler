@@ -61,4 +61,18 @@ public sealed class BuildInputsTests
 
         Assert.Equal(inputs.Length, inputs.Select(input => input.Spec).Distinct().Count());
     }
+
+    [Fact]
+    public void SharedBuildFilesInTheProjectFolderItselfAreRead()
+    {
+        MemorySnapshot snapshot = MemorySnapshot.Of(
+            (Domain, "<Project />"),
+            ("src/Domain/Directory.Build.props", """<Project><ItemGroup><AdditionalFiles Include="$(MSBuildThisFileDirectory)..\..\shared\rules.txt" /></ItemGroup></Project>"""),
+            ("shared/rules.txt", "rule"));
+
+        ImmutableArray<InputSpec> specs = [.. new BuildInputs(snapshot, []).ToBuild(Domain).Select(input => input.Spec)];
+
+        Assert.Contains(new BuildFilesInput("src/Domain"), specs);
+        Assert.Contains(new FileInput("shared/rules.txt"), specs);
+    }
 }

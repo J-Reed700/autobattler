@@ -20,7 +20,7 @@ public sealed class KineticShiftTests
             new CardDefId("card_test_vector_swap"),
             "Vector Swap",
             "Swap ally with Commander and buff both.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(
                 CardType.Order,
@@ -74,7 +74,7 @@ public sealed class KineticShiftTests
             new CardDefId("card_test_shockwave"),
             "Shockwave Pulse",
             "Knock enemy back 2 hexes with 20 collision damage.",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 1),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.KnockTargetBack(collisionDamage: 20, distance: 2)]));
 

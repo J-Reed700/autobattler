@@ -3,7 +3,7 @@
 == checkpoint 1 at frame 2: built: the overlay hidden
 resource StyleBoxFlat#9daeffbe4cb6bb28
   bg_color = rgba(0.0120, 0.0150, 0.0220, 0.7800)
-resource StyleBoxFlat#e47104b880bf70fe
+resource StyleBoxFlat#7f219c3dc00d22b3
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 1
   border_width_top = 1
@@ -14,7 +14,8 @@ resource StyleBoxFlat#e47104b880bf70fe
   corner_radius_top_right = 4
   corner_radius_bottom_right = 4
   corner_radius_bottom_left = 4
-  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5200)
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 8
   shadow_offset = (0.0000, 3.0000)
 resource FontFile#acd9ab5f92756a64
@@ -108,7 +109,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer hidd
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (24.0000, 12.0000)
@@ -185,13 +186,13 @@ node /GlossaryStackGolden/[1]Text RichTextLabel (GlossaryRichText) visible
   scroll_active = false
   meta_underlined = false
 node /GlossaryStackGolden/[2]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #0cb67e3d30b4faf6 over 38 blocks
--- checkpoint 3 at frame 4: #ceaa4b58a0f8cd2d over 38 blocks
--- checkpoint 4 at frame 6: #f2ee510c41aea5b7 over 38 blocks
--- checkpoint 5 at frame 10: #43fc50ac6236dc7a over 38 blocks
--- checkpoint 6 at frame 18: #43fc50ac6236dc7a over 38 blocks
--- checkpoint 7 at frame 34: #43fc50ac6236dc7a over 38 blocks
--- checkpoint 8 at frame 66: #43fc50ac6236dc7a over 38 blocks
+-- checkpoint 2 at frame 3: #04b4c5d3b8982012 over 38 blocks
+-- checkpoint 3 at frame 4: #af8c7682dcbdf4d7 over 38 blocks
+-- checkpoint 4 at frame 6: #b8fd839b36b27e58 over 38 blocks
+-- checkpoint 5 at frame 10: #8e462be48606db07 over 38 blocks
+-- checkpoint 6 at frame 18: #8e462be48606db07 over 38 blocks
+-- checkpoint 7 at frame 34: #8e462be48606db07 over 38 blocks
+-- checkpoint 8 at frame 66: #8e462be48606db07 over 38 blocks
 == checkpoint 9 at frame 67: plasma_burn opened on a closed overlay
 resource StyleBoxFlat#9c2e7838b86611a8
   bg_color = rgba(0.0590, 0.0680, 0.0880, 0.9600)
@@ -280,7 +281,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer hidd
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (300.0000, 34.0000)
@@ -586,13 +587,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Overload"
--- checkpoint 10 at frame 68: #f9c4b873fd2db4c9 over 35 blocks
--- checkpoint 11 at frame 69: #7beaca0952f3208d over 35 blocks
--- checkpoint 12 at frame 71: #89c6235610c20a36 over 35 blocks
--- checkpoint 13 at frame 75: #8ff22fddb04348e3 over 35 blocks
--- checkpoint 14 at frame 83: #8ff22fddb04348e3 over 35 blocks
--- checkpoint 15 at frame 99: #8ff22fddb04348e3 over 35 blocks
--- checkpoint 16 at frame 131: #8ff22fddb04348e3 over 35 blocks
+-- checkpoint 10 at frame 68: #71e98e7dde511c75 over 35 blocks
+-- checkpoint 11 at frame 69: #4af4e2e876d59f7a over 35 blocks
+-- checkpoint 12 at frame 71: #d31d0151fc5ceca7 over 35 blocks
+-- checkpoint 13 at frame 75: #1a81bd3a0405dfbf over 35 blocks
+-- checkpoint 14 at frame 83: #1a81bd3a0405dfbf over 35 blocks
+-- checkpoint 15 at frame 99: #1a81bd3a0405dfbf over 35 blocks
+-- checkpoint 16 at frame 131: #1a81bd3a0405dfbf over 35 blocks
 == checkpoint 17 at frame 132: rift_bleed opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -709,13 +710,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[2]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 18 at frame 133: #af4be2b320991105 over 37 blocks
--- checkpoint 19 at frame 134: #0cb743a5ca185b40 over 37 blocks
--- checkpoint 20 at frame 136: #b87b703fc6e908b3 over 37 blocks
--- checkpoint 21 at frame 140: #eb36bacb74ee5dd3 over 37 blocks
--- checkpoint 22 at frame 148: #eb36bacb74ee5dd3 over 37 blocks
--- checkpoint 23 at frame 164: #eb36bacb74ee5dd3 over 37 blocks
--- checkpoint 24 at frame 196: #eb36bacb74ee5dd3 over 37 blocks
+-- checkpoint 18 at frame 133: #078a9197c6ea4d71 over 37 blocks
+-- checkpoint 19 at frame 134: #76d814dabfe08cfe over 37 blocks
+-- checkpoint 20 at frame 136: #bd9628ea1f00af80 over 37 blocks
+-- checkpoint 21 at frame 140: #166cf5de2526b286 over 37 blocks
+-- checkpoint 22 at frame 148: #166cf5de2526b286 over 37 blocks
+-- checkpoint 23 at frame 164: #166cf5de2526b286 over 37 blocks
+-- checkpoint 24 at frame 196: #166cf5de2526b286 over 37 blocks
 == checkpoint 25 at frame 197: stasis opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -867,13 +868,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Chrono Trait"
--- checkpoint 26 at frame 198: #62e4faf737bcbf4c over 36 blocks
--- checkpoint 27 at frame 199: #60bfcfd4b0d1e8a5 over 36 blocks
--- checkpoint 28 at frame 201: #214d8f8de2308666 over 36 blocks
--- checkpoint 29 at frame 205: #d3bad143658aa689 over 36 blocks
--- checkpoint 30 at frame 213: #d3bad143658aa689 over 36 blocks
--- checkpoint 31 at frame 229: #d3bad143658aa689 over 36 blocks
--- checkpoint 32 at frame 261: #d3bad143658aa689 over 36 blocks
+-- checkpoint 26 at frame 198: #48646b5ce2c966ab over 36 blocks
+-- checkpoint 27 at frame 199: #166752a3adf6a967 over 36 blocks
+-- checkpoint 28 at frame 201: #73e8eb3400aefb62 over 36 blocks
+-- checkpoint 29 at frame 205: #cbaef884b7176310 over 36 blocks
+-- checkpoint 30 at frame 213: #cbaef884b7176310 over 36 blocks
+-- checkpoint 31 at frame 229: #cbaef884b7176310 over 36 blocks
+-- checkpoint 32 at frame 261: #cbaef884b7176310 over 36 blocks
 == checkpoint 33 at frame 262: freeze opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -1007,13 +1008,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Mana"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 34 at frame 263: #fc3e7bad32457553 over 36 blocks
--- checkpoint 35 at frame 264: #4ec6cba9e99f9c36 over 36 blocks
--- checkpoint 36 at frame 266: #55880565d8c75aa6 over 36 blocks
--- checkpoint 37 at frame 270: #2399aa6b6a442b6b over 36 blocks
--- checkpoint 38 at frame 278: #2399aa6b6a442b6b over 36 blocks
--- checkpoint 39 at frame 294: #2399aa6b6a442b6b over 36 blocks
--- checkpoint 40 at frame 326: #2399aa6b6a442b6b over 36 blocks
+-- checkpoint 34 at frame 263: #c3254f26d1456dc1 over 36 blocks
+-- checkpoint 35 at frame 264: #c4e23eb88acf1911 over 36 blocks
+-- checkpoint 36 at frame 266: #41328c5d64d49eae over 36 blocks
+-- checkpoint 37 at frame 270: #e5f316aa65c9af67 over 36 blocks
+-- checkpoint 38 at frame 278: #e5f316aa65c9af67 over 36 blocks
+-- checkpoint 39 at frame 294: #e5f316aa65c9af67 over 36 blocks
+-- checkpoint 40 at frame 326: #e5f316aa65c9af67 over 36 blocks
 == checkpoint 41 at frame 327: overload opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -1233,13 +1234,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Plasma Burn"
--- checkpoint 42 at frame 328: #aab9d309bd77ae93 over 37 blocks
--- checkpoint 43 at frame 329: #5398ccd3b3f31971 over 37 blocks
--- checkpoint 44 at frame 331: #68c2e86a172cdc0c over 37 blocks
--- checkpoint 45 at frame 335: #f771cc2d834575fa over 37 blocks
--- checkpoint 46 at frame 343: #f771cc2d834575fa over 37 blocks
--- checkpoint 47 at frame 359: #f771cc2d834575fa over 37 blocks
--- checkpoint 48 at frame 391: #f771cc2d834575fa over 37 blocks
+-- checkpoint 42 at frame 328: #b394cea684b515d7 over 37 blocks
+-- checkpoint 43 at frame 329: #4d1df7869e6e9898 over 37 blocks
+-- checkpoint 44 at frame 331: #2c4ec1afe2da736e over 37 blocks
+-- checkpoint 45 at frame 335: #75e1fc73ddfe6359 over 37 blocks
+-- checkpoint 46 at frame 343: #75e1fc73ddfe6359 over 37 blocks
+-- checkpoint 47 at frame 359: #75e1fc73ddfe6359 over 37 blocks
+-- checkpoint 48 at frame 391: #75e1fc73ddfe6359 over 37 blocks
 == checkpoint 49 at frame 392: blight opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 304.5000)
@@ -1478,13 +1479,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Blight Trait"
--- checkpoint 50 at frame 393: #e888bac3ba425b1c over 37 blocks
--- checkpoint 51 at frame 394: #6e7be9310f7aa33b over 37 blocks
--- checkpoint 52 at frame 396: #0ab1c1b217747c4d over 37 blocks
--- checkpoint 53 at frame 400: #7de254e7bc799425 over 37 blocks
--- checkpoint 54 at frame 408: #7de254e7bc799425 over 37 blocks
--- checkpoint 55 at frame 424: #7de254e7bc799425 over 37 blocks
--- checkpoint 56 at frame 456: #7de254e7bc799425 over 37 blocks
+-- checkpoint 50 at frame 393: #c1faeed1c26ec9f8 over 37 blocks
+-- checkpoint 51 at frame 394: #735ea93443f37bf6 over 37 blocks
+-- checkpoint 52 at frame 396: #5af8cdb95814de53 over 37 blocks
+-- checkpoint 53 at frame 400: #38bfd0640076629a over 37 blocks
+-- checkpoint 54 at frame 408: #38bfd0640076629a over 37 blocks
+-- checkpoint 55 at frame 424: #38bfd0640076629a over 37 blocks
+-- checkpoint 56 at frame 456: #38bfd0640076629a over 37 blocks
 == checkpoint 57 at frame 457: fracture opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -1732,13 +1733,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Legendary Hero"
--- checkpoint 58 at frame 458: #ee110ad371e73146 over 36 blocks
--- checkpoint 59 at frame 459: #1b9b11104e866920 over 36 blocks
--- checkpoint 60 at frame 461: #03124be8dece20e4 over 36 blocks
--- checkpoint 61 at frame 465: #0ddca4624dee532c over 36 blocks
--- checkpoint 62 at frame 473: #0ddca4624dee532c over 36 blocks
--- checkpoint 63 at frame 489: #0ddca4624dee532c over 36 blocks
--- checkpoint 64 at frame 521: #0ddca4624dee532c over 36 blocks
+-- checkpoint 58 at frame 458: #bfbbac8186c8c9f9 over 36 blocks
+-- checkpoint 59 at frame 459: #d0b39ad8efbc65fa over 36 blocks
+-- checkpoint 60 at frame 461: #753e90f7b46466bd over 36 blocks
+-- checkpoint 61 at frame 465: #ef83585bfebb70e4 over 36 blocks
+-- checkpoint 62 at frame 473: #ef83585bfebb70e4 over 36 blocks
+-- checkpoint 63 at frame 489: #ef83585bfebb70e4 over 36 blocks
+-- checkpoint 64 at frame 521: #ef83585bfebb70e4 over 36 blocks
 == checkpoint 65 at frame 522: reforming opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -1959,13 +1960,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Deploy"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 66 at frame 523: #4c79e2f13b5abec2 over 37 blocks
--- checkpoint 67 at frame 524: #6e05fbec261cbfdd over 37 blocks
--- checkpoint 68 at frame 526: #5fef35ecbcdc0503 over 37 blocks
--- checkpoint 69 at frame 530: #53bc52f756644641 over 37 blocks
--- checkpoint 70 at frame 538: #53bc52f756644641 over 37 blocks
--- checkpoint 71 at frame 554: #53bc52f756644641 over 37 blocks
--- checkpoint 72 at frame 586: #53bc52f756644641 over 37 blocks
+-- checkpoint 66 at frame 523: #6c0423845d589d11 over 37 blocks
+-- checkpoint 67 at frame 524: #1c384ea8509a61e0 over 37 blocks
+-- checkpoint 68 at frame 526: #bf07de44e8fd2560 over 37 blocks
+-- checkpoint 69 at frame 530: #81c76aea54c2c155 over 37 blocks
+-- checkpoint 70 at frame 538: #81c76aea54c2c155 over 37 blocks
+-- checkpoint 71 at frame 554: #81c76aea54c2c155 over 37 blocks
+-- checkpoint 72 at frame 586: #81c76aea54c2c155 over 37 blocks
 == checkpoint 73 at frame 587: exhaust opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -2098,13 +2099,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Command Phase"
--- checkpoint 74 at frame 588: #a01a0611ff6b7dfc over 40 blocks
--- checkpoint 75 at frame 589: #e0bfc6c9cee35fcc over 40 blocks
--- checkpoint 76 at frame 591: #b4eb6c84e876417b over 40 blocks
--- checkpoint 77 at frame 595: #9cbe472dc96131da over 40 blocks
--- checkpoint 78 at frame 603: #9cbe472dc96131da over 40 blocks
--- checkpoint 79 at frame 619: #9cbe472dc96131da over 40 blocks
--- checkpoint 80 at frame 651: #9cbe472dc96131da over 40 blocks
+-- checkpoint 74 at frame 588: #7be48acb69fc9566 over 40 blocks
+-- checkpoint 75 at frame 589: #2e754f27cf9edfcb over 40 blocks
+-- checkpoint 76 at frame 591: #b4f7ce6a9e78d3d7 over 40 blocks
+-- checkpoint 77 at frame 595: #c8565b0731d913ba over 40 blocks
+-- checkpoint 78 at frame 603: #c8565b0731d913ba over 40 blocks
+-- checkpoint 79 at frame 619: #c8565b0731d913ba over 40 blocks
+-- checkpoint 80 at frame 651: #c8565b0731d913ba over 40 blocks
 == checkpoint 81 at frame 652: promote opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 273.5000)
@@ -2400,13 +2401,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Haste"
--- checkpoint 82 at frame 653: #d52e9035e72cb23a over 37 blocks
--- checkpoint 83 at frame 654: #ec509703f61fffca over 37 blocks
--- checkpoint 84 at frame 656: #8a024138d62d87c0 over 37 blocks
--- checkpoint 85 at frame 660: #f8f3203dbff7883e over 37 blocks
--- checkpoint 86 at frame 668: #f8f3203dbff7883e over 37 blocks
--- checkpoint 87 at frame 684: #f8f3203dbff7883e over 37 blocks
--- checkpoint 88 at frame 716: #f8f3203dbff7883e over 37 blocks
+-- checkpoint 82 at frame 653: #43c621e55a1fc219 over 37 blocks
+-- checkpoint 83 at frame 654: #b87d1866640dc097 over 37 blocks
+-- checkpoint 84 at frame 656: #c65b9abafa5d700e over 37 blocks
+-- checkpoint 85 at frame 660: #4378c5a9f4a84dce over 37 blocks
+-- checkpoint 86 at frame 668: #4378c5a9f4a84dce over 37 blocks
+-- checkpoint 87 at frame 684: #4378c5a9f4a84dce over 37 blocks
+-- checkpoint 88 at frame 716: #4378c5a9f4a84dce over 37 blocks
 == checkpoint 89 at frame 717: temper opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -2648,13 +2649,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[5]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[6]~
--- checkpoint 90 at frame 718: #7703a6f41d9a5f68 over 38 blocks
--- checkpoint 91 at frame 719: #a0b73a525d9a34b9 over 38 blocks
--- checkpoint 92 at frame 721: #8d24ed774abfa0c4 over 38 blocks
--- checkpoint 93 at frame 725: #eab2ae6dff8b2f19 over 38 blocks
--- checkpoint 94 at frame 733: #eab2ae6dff8b2f19 over 38 blocks
--- checkpoint 95 at frame 749: #eab2ae6dff8b2f19 over 38 blocks
--- checkpoint 96 at frame 781: #eab2ae6dff8b2f19 over 38 blocks
+-- checkpoint 90 at frame 718: #39071c2416a99704 over 38 blocks
+-- checkpoint 91 at frame 719: #203e69a335087659 over 38 blocks
+-- checkpoint 92 at frame 721: #88dbea2c86cb1f79 over 38 blocks
+-- checkpoint 93 at frame 725: #44600dca7c6e785e over 38 blocks
+-- checkpoint 94 at frame 733: #44600dca7c6e785e over 38 blocks
+-- checkpoint 95 at frame 749: #44600dca7c6e785e over 38 blocks
+-- checkpoint 96 at frame 781: #44600dca7c6e785e over 38 blocks
 == checkpoint 97 at frame 782: taunt opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -2912,13 +2913,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Shield"
--- checkpoint 98 at frame 783: #ed2fac39d442937e over 37 blocks
--- checkpoint 99 at frame 784: #150cf54c3e11fa23 over 37 blocks
--- checkpoint 100 at frame 786: #e274f54b0699e781 over 37 blocks
--- checkpoint 101 at frame 790: #2f59889cdd150878 over 37 blocks
--- checkpoint 102 at frame 798: #2f59889cdd150878 over 37 blocks
--- checkpoint 103 at frame 814: #2f59889cdd150878 over 37 blocks
--- checkpoint 104 at frame 846: #2f59889cdd150878 over 37 blocks
+-- checkpoint 98 at frame 783: #f1cfdbd5d14aeb40 over 37 blocks
+-- checkpoint 99 at frame 784: #9829daefe156511c over 37 blocks
+-- checkpoint 100 at frame 786: #ce3c44fb29822582 over 37 blocks
+-- checkpoint 101 at frame 790: #cae6446ab3a83c0c over 37 blocks
+-- checkpoint 102 at frame 798: #cae6446ab3a83c0c over 37 blocks
+-- checkpoint 103 at frame 814: #cae6446ab3a83c0c over 37 blocks
+-- checkpoint 104 at frame 846: #cae6446ab3a83c0c over 37 blocks
 == checkpoint 105 at frame 847: guard opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 17.0000)
@@ -3003,13 +3004,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Taunt"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 106 at frame 848: #4fc8d9831d26069a over 36 blocks
--- checkpoint 107 at frame 849: #8f3d78d8369e1bc0 over 36 blocks
--- checkpoint 108 at frame 851: #c6fbbe001be2cda6 over 36 blocks
--- checkpoint 109 at frame 855: #a2c8f88457350aa4 over 36 blocks
--- checkpoint 110 at frame 863: #a2c8f88457350aa4 over 36 blocks
--- checkpoint 111 at frame 879: #a2c8f88457350aa4 over 36 blocks
--- checkpoint 112 at frame 911: #a2c8f88457350aa4 over 36 blocks
+-- checkpoint 106 at frame 848: #cffee23886e223e4 over 36 blocks
+-- checkpoint 107 at frame 849: #2e871eae90451669 over 36 blocks
+-- checkpoint 108 at frame 851: #00ff1b5bed142c56 over 36 blocks
+-- checkpoint 109 at frame 855: #1f42f28599f45fff over 36 blocks
+-- checkpoint 110 at frame 863: #1f42f28599f45fff over 36 blocks
+-- checkpoint 111 at frame 879: #1f42f28599f45fff over 36 blocks
+-- checkpoint 112 at frame 911: #1f42f28599f45fff over 36 blocks
 == checkpoint 113 at frame 912: threat opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 288.5000)
@@ -3230,13 +3231,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Bulwark"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 114 at frame 913: #47b19beb95724911 over 36 blocks
--- checkpoint 115 at frame 914: #618ff53244c5f5df over 36 blocks
--- checkpoint 116 at frame 916: #ce5e25707103375d over 36 blocks
--- checkpoint 117 at frame 920: #f471c62e3f574627 over 36 blocks
--- checkpoint 118 at frame 928: #f471c62e3f574627 over 36 blocks
--- checkpoint 119 at frame 944: #f471c62e3f574627 over 36 blocks
--- checkpoint 120 at frame 976: #f471c62e3f574627 over 36 blocks
+-- checkpoint 114 at frame 913: #cac96f15e530b95f over 36 blocks
+-- checkpoint 115 at frame 914: #31e821e3dd81b2ca over 36 blocks
+-- checkpoint 116 at frame 916: #9d19cb7f3cce1e8e over 36 blocks
+-- checkpoint 117 at frame 920: #2dbed68226f9ba21 over 36 blocks
+-- checkpoint 118 at frame 928: #2dbed68226f9ba21 over 36 blocks
+-- checkpoint 119 at frame 944: #2dbed68226f9ba21 over 36 blocks
+-- checkpoint 120 at frame 976: #2dbed68226f9ba21 over 36 blocks
 == checkpoint 121 at frame 977: shield opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -3456,13 +3457,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Aegis Trait"
--- checkpoint 122 at frame 978: #e5e031e9f9d237b4 over 36 blocks
--- checkpoint 123 at frame 979: #6b005c7a6f9d5b9a over 36 blocks
--- checkpoint 124 at frame 981: #2742f62cd9ac6d4c over 36 blocks
--- checkpoint 125 at frame 985: #1fb878fbfaa6f821 over 36 blocks
--- checkpoint 126 at frame 993: #1fb878fbfaa6f821 over 36 blocks
--- checkpoint 127 at frame 1009: #1fb878fbfaa6f821 over 36 blocks
--- checkpoint 128 at frame 1041: #1fb878fbfaa6f821 over 36 blocks
+-- checkpoint 122 at frame 978: #4b53518def383498 over 36 blocks
+-- checkpoint 123 at frame 979: #27fa0c93cdc7fd8a over 36 blocks
+-- checkpoint 124 at frame 981: #2535e8296521d858 over 36 blocks
+-- checkpoint 125 at frame 985: #16571e88bd74db54 over 36 blocks
+-- checkpoint 126 at frame 993: #16571e88bd74db54 over 36 blocks
+-- checkpoint 127 at frame 1009: #16571e88bd74db54 over 36 blocks
+-- checkpoint 128 at frame 1041: #16571e88bd74db54 over 36 blocks
 == checkpoint 129 at frame 1042: thorns opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -3595,13 +3596,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Bulwark"
--- checkpoint 130 at frame 1043: #f08ba4adbbe0073f over 36 blocks
--- checkpoint 131 at frame 1044: #a01cbf35f546af44 over 36 blocks
--- checkpoint 132 at frame 1046: #a5d053a0b97d9065 over 36 blocks
--- checkpoint 133 at frame 1050: #477c43edd0dc1d6a over 36 blocks
--- checkpoint 134 at frame 1058: #477c43edd0dc1d6a over 36 blocks
--- checkpoint 135 at frame 1074: #477c43edd0dc1d6a over 36 blocks
--- checkpoint 136 at frame 1106: #477c43edd0dc1d6a over 36 blocks
+-- checkpoint 130 at frame 1043: #1a2c939dafa2fb40 over 36 blocks
+-- checkpoint 131 at frame 1044: #87b1b73e064b6365 over 36 blocks
+-- checkpoint 132 at frame 1046: #1854cceef75a81ee over 36 blocks
+-- checkpoint 133 at frame 1050: #c38256e596df891d over 36 blocks
+-- checkpoint 134 at frame 1058: #c38256e596df891d over 36 blocks
+-- checkpoint 135 at frame 1074: #c38256e596df891d over 36 blocks
+-- checkpoint 136 at frame 1106: #c38256e596df891d over 36 blocks
 == checkpoint 137 at frame 1107: execute opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -3734,13 +3735,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Reaper Trait"
--- checkpoint 138 at frame 1108: #b56bc4b3aa264728 over 37 blocks
--- checkpoint 139 at frame 1109: #8d5e1cedb0fb926d over 37 blocks
--- checkpoint 140 at frame 1111: #380d2b2a5c6a0b5b over 37 blocks
--- checkpoint 141 at frame 1115: #74e5d36287591371 over 37 blocks
--- checkpoint 142 at frame 1123: #74e5d36287591371 over 37 blocks
--- checkpoint 143 at frame 1139: #74e5d36287591371 over 37 blocks
--- checkpoint 144 at frame 1171: #74e5d36287591371 over 37 blocks
+-- checkpoint 138 at frame 1108: #0876b4f2a45e1de3 over 37 blocks
+-- checkpoint 139 at frame 1109: #72900daa4b425ad2 over 37 blocks
+-- checkpoint 140 at frame 1111: #7eb18c2746647316 over 37 blocks
+-- checkpoint 141 at frame 1115: #49eba74d353dd140 over 37 blocks
+-- checkpoint 142 at frame 1123: #49eba74d353dd140 over 37 blocks
+-- checkpoint 143 at frame 1139: #49eba74d353dd140 over 37 blocks
+-- checkpoint 144 at frame 1171: #49eba74d353dd140 over 37 blocks
 == checkpoint 145 at frame 1172: command_phase opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 312.5000)
@@ -3979,13 +3980,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Deploy"
--- checkpoint 146 at frame 1173: #14ec30f8b294221d over 37 blocks
--- checkpoint 147 at frame 1174: #235b31a25f61f8e2 over 37 blocks
--- checkpoint 148 at frame 1176: #86dae5db8c84f66f over 37 blocks
--- checkpoint 149 at frame 1180: #85f0836af895a68e over 37 blocks
--- checkpoint 150 at frame 1188: #85f0836af895a68e over 37 blocks
--- checkpoint 151 at frame 1204: #85f0836af895a68e over 37 blocks
--- checkpoint 152 at frame 1236: #85f0836af895a68e over 37 blocks
+-- checkpoint 146 at frame 1173: #b316d48e16cc09b3 over 37 blocks
+-- checkpoint 147 at frame 1174: #c8c1611607892f39 over 37 blocks
+-- checkpoint 148 at frame 1176: #6bb0dfd6d69b1501 over 37 blocks
+-- checkpoint 149 at frame 1180: #be80c5bbc788b0aa over 37 blocks
+-- checkpoint 150 at frame 1188: #be80c5bbc788b0aa over 37 blocks
+-- checkpoint 151 at frame 1204: #be80c5bbc788b0aa over 37 blocks
+-- checkpoint 152 at frame 1236: #be80c5bbc788b0aa over 37 blocks
 == checkpoint 153 at frame 1237: banked_energy opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -4186,13 +4187,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "X-Cost"
--- checkpoint 154 at frame 1238: #2698afb590dec63b over 35 blocks
--- checkpoint 155 at frame 1239: #6337b3c08ce16e2a over 35 blocks
--- checkpoint 156 at frame 1241: #c211b98a64b0a872 over 35 blocks
--- checkpoint 157 at frame 1245: #28265814635ebc35 over 35 blocks
--- checkpoint 158 at frame 1253: #28265814635ebc35 over 35 blocks
--- checkpoint 159 at frame 1269: #28265814635ebc35 over 35 blocks
--- checkpoint 160 at frame 1301: #28265814635ebc35 over 35 blocks
+-- checkpoint 154 at frame 1238: #c68311378f66f49f over 35 blocks
+-- checkpoint 155 at frame 1239: #e0413f790448c565 over 35 blocks
+-- checkpoint 156 at frame 1241: #fcc214d32017dd48 over 35 blocks
+-- checkpoint 157 at frame 1245: #ce009516820ff6d8 over 35 blocks
+-- checkpoint 158 at frame 1253: #ce009516820ff6d8 over 35 blocks
+-- checkpoint 159 at frame 1269: #ce009516820ff6d8 over 35 blocks
+-- checkpoint 160 at frame 1301: #ce009516820ff6d8 over 35 blocks
 == checkpoint 161 at frame 1302: x_cost opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -4376,13 +4377,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Banked Energy"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[2]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 162 at frame 1303: #51df434788994d96 over 36 blocks
--- checkpoint 163 at frame 1304: #7006acc134a47492 over 36 blocks
--- checkpoint 164 at frame 1306: #f73c7a366674b413 over 36 blocks
--- checkpoint 165 at frame 1310: #ae64a7222dddcc61 over 36 blocks
--- checkpoint 166 at frame 1318: #ae64a7222dddcc61 over 36 blocks
--- checkpoint 167 at frame 1334: #ae64a7222dddcc61 over 36 blocks
--- checkpoint 168 at frame 1366: #ae64a7222dddcc61 over 36 blocks
+-- checkpoint 162 at frame 1303: #98a0b16c7c099d0b over 36 blocks
+-- checkpoint 163 at frame 1304: #e48c93352541722f over 36 blocks
+-- checkpoint 164 at frame 1306: #479d31bda898185e over 36 blocks
+-- checkpoint 165 at frame 1310: #0a29255def0e4d9e over 36 blocks
+-- checkpoint 166 at frame 1318: #0a29255def0e4d9e over 36 blocks
+-- checkpoint 167 at frame 1334: #0a29255def0e4d9e over 36 blocks
+-- checkpoint 168 at frame 1366: #0a29255def0e4d9e over 36 blocks
 == checkpoint 169 at frame 1367: legendary_hero opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -4515,13 +4516,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Deploy"
--- checkpoint 170 at frame 1368: #3fac7f2b46ee4357 over 37 blocks
--- checkpoint 171 at frame 1369: #31ed202a20fd4494 over 37 blocks
--- checkpoint 172 at frame 1371: #4252c547420bc359 over 37 blocks
--- checkpoint 173 at frame 1375: #cf5555b96f01fc1b over 37 blocks
--- checkpoint 174 at frame 1383: #cf5555b96f01fc1b over 37 blocks
--- checkpoint 175 at frame 1399: #cf5555b96f01fc1b over 37 blocks
--- checkpoint 176 at frame 1431: #cf5555b96f01fc1b over 37 blocks
+-- checkpoint 170 at frame 1368: #5788ae76fd355122 over 37 blocks
+-- checkpoint 171 at frame 1369: #eeb20fe8430c88c7 over 37 blocks
+-- checkpoint 172 at frame 1371: #30e4fa04f89c643e over 37 blocks
+-- checkpoint 173 at frame 1375: #2b480ef74d2325bd over 37 blocks
+-- checkpoint 174 at frame 1383: #2b480ef74d2325bd over 37 blocks
+-- checkpoint 175 at frame 1399: #2b480ef74d2325bd over 37 blocks
+-- checkpoint 176 at frame 1431: #2b480ef74d2325bd over 37 blocks
 == checkpoint 177 at frame 1432: augment opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -4673,13 +4674,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Energy"
--- checkpoint 178 at frame 1433: #8542450c860df861 over 36 blocks
--- checkpoint 179 at frame 1434: #c2f788ebdb403ada over 36 blocks
--- checkpoint 180 at frame 1436: #e3f8892101745149 over 36 blocks
--- checkpoint 181 at frame 1440: #cc796704bc4f428a over 36 blocks
--- checkpoint 182 at frame 1448: #cc796704bc4f428a over 36 blocks
--- checkpoint 183 at frame 1464: #cc796704bc4f428a over 36 blocks
--- checkpoint 184 at frame 1496: #cc796704bc4f428a over 36 blocks
+-- checkpoint 178 at frame 1433: #90da7a591a75b24e over 36 blocks
+-- checkpoint 179 at frame 1434: #0bc9ef4df418e76e over 36 blocks
+-- checkpoint 180 at frame 1436: #f51118d2586e1cd5 over 36 blocks
+-- checkpoint 181 at frame 1440: #ee6086cf03198a63 over 36 blocks
+-- checkpoint 182 at frame 1448: #ee6086cf03198a63 over 36 blocks
+-- checkpoint 183 at frame 1464: #ee6086cf03198a63 over 36 blocks
+-- checkpoint 184 at frame 1496: #ee6086cf03198a63 over 36 blocks
 == checkpoint 185 at frame 1497: enchantment opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -4813,13 +4814,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Leech"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 186 at frame 1498: #5ac10513f86cad2a over 38 blocks
--- checkpoint 187 at frame 1499: #fdf177e3b1cc3ab3 over 38 blocks
--- checkpoint 188 at frame 1501: #70f88e74e1ec913d over 38 blocks
--- checkpoint 189 at frame 1505: #3ecc3ebbd95e838c over 38 blocks
--- checkpoint 190 at frame 1513: #3ecc3ebbd95e838c over 38 blocks
--- checkpoint 191 at frame 1529: #3ecc3ebbd95e838c over 38 blocks
--- checkpoint 192 at frame 1561: #3ecc3ebbd95e838c over 38 blocks
+-- checkpoint 186 at frame 1498: #2dafb41572194d8d over 38 blocks
+-- checkpoint 187 at frame 1499: #a66460569833e8a1 over 38 blocks
+-- checkpoint 188 at frame 1501: #7fb708dd4be4c635 over 38 blocks
+-- checkpoint 189 at frame 1505: #32d07b5d201780ae over 38 blocks
+-- checkpoint 190 at frame 1513: #32d07b5d201780ae over 38 blocks
+-- checkpoint 191 at frame 1529: #32d07b5d201780ae over 38 blocks
+-- checkpoint 192 at frame 1561: #32d07b5d201780ae over 38 blocks
 == checkpoint 193 at frame 1562: clash_pulse opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 305.5000)
@@ -5077,13 +5078,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Phase Stalker"
--- checkpoint 194 at frame 1563: #8d609d0dc8fbc544 over 37 blocks
--- checkpoint 195 at frame 1564: #028127350f3ab769 over 37 blocks
--- checkpoint 196 at frame 1566: #210d3a97a6c921d1 over 37 blocks
--- checkpoint 197 at frame 1570: #d42b1f928561c1c0 over 37 blocks
--- checkpoint 198 at frame 1578: #d42b1f928561c1c0 over 37 blocks
--- checkpoint 199 at frame 1594: #d42b1f928561c1c0 over 37 blocks
--- checkpoint 200 at frame 1626: #d42b1f928561c1c0 over 37 blocks
+-- checkpoint 194 at frame 1563: #b017366ea282478f over 37 blocks
+-- checkpoint 195 at frame 1564: #523ed5fd80ff2bd5 over 37 blocks
+-- checkpoint 196 at frame 1566: #6adee1233d94a1c7 over 37 blocks
+-- checkpoint 197 at frame 1570: #20066f4d3b791829 over 37 blocks
+-- checkpoint 198 at frame 1578: #20066f4d3b791829 over 37 blocks
+-- checkpoint 199 at frame 1594: #20066f4d3b791829 over 37 blocks
+-- checkpoint 200 at frame 1626: #20066f4d3b791829 over 37 blocks
 == checkpoint 201 at frame 1627: deploy opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -5323,13 +5324,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Anchor"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 202 at frame 1628: #f7bd2cc1f6af3127 over 36 blocks
--- checkpoint 203 at frame 1629: #d897f3756960a1fe over 36 blocks
--- checkpoint 204 at frame 1631: #2ef004e6ef88e462 over 36 blocks
--- checkpoint 205 at frame 1635: #7493afc40f148424 over 36 blocks
--- checkpoint 206 at frame 1643: #7493afc40f148424 over 36 blocks
--- checkpoint 207 at frame 1659: #7493afc40f148424 over 36 blocks
--- checkpoint 208 at frame 1691: #7493afc40f148424 over 36 blocks
+-- checkpoint 202 at frame 1628: #0a3e78b9925eb6d7 over 36 blocks
+-- checkpoint 203 at frame 1629: #9693bc0dbb00c009 over 36 blocks
+-- checkpoint 204 at frame 1631: #da9e07ffbdb2ff1e over 36 blocks
+-- checkpoint 205 at frame 1635: #790cfa1660233b5c over 36 blocks
+-- checkpoint 206 at frame 1643: #790cfa1660233b5c over 36 blocks
+-- checkpoint 207 at frame 1659: #790cfa1660233b5c over 36 blocks
+-- checkpoint 208 at frame 1691: #790cfa1660233b5c over 36 blocks
 == checkpoint 209 at frame 1692: doctrine opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -5550,13 +5551,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Clash Pulse"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 210 at frame 1693: #facd9b1bd2818a9b over 38 blocks
--- checkpoint 211 at frame 1694: #b91a9a29b8f36b5a over 38 blocks
--- checkpoint 212 at frame 1696: #324f8473d4329cef over 38 blocks
--- checkpoint 213 at frame 1700: #30ae2792f9ca2d34 over 38 blocks
--- checkpoint 214 at frame 1708: #30ae2792f9ca2d34 over 38 blocks
--- checkpoint 215 at frame 1724: #30ae2792f9ca2d34 over 38 blocks
--- checkpoint 216 at frame 1756: #30ae2792f9ca2d34 over 38 blocks
+-- checkpoint 210 at frame 1693: #70f4b94ec16f4cd3 over 38 blocks
+-- checkpoint 211 at frame 1694: #7330497d324d7d08 over 38 blocks
+-- checkpoint 212 at frame 1696: #ea1676978655176d over 38 blocks
+-- checkpoint 213 at frame 1700: #dae7339f42b703c0 over 38 blocks
+-- checkpoint 214 at frame 1708: #dae7339f42b703c0 over 38 blocks
+-- checkpoint 215 at frame 1724: #dae7339f42b703c0 over 38 blocks
+-- checkpoint 216 at frame 1756: #dae7339f42b703c0 over 38 blocks
 == checkpoint 217 at frame 1757: breach_depth opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 312.5000)
@@ -5814,13 +5815,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Clash Pulse"
--- checkpoint 218 at frame 1758: #ced454d09c0dcfdd over 36 blocks
--- checkpoint 219 at frame 1759: #79f1e6ebec1a0ff3 over 36 blocks
--- checkpoint 220 at frame 1761: #4a15b2e21155a16b over 36 blocks
--- checkpoint 221 at frame 1765: #525a0c1c823fc068 over 36 blocks
--- checkpoint 222 at frame 1773: #525a0c1c823fc068 over 36 blocks
--- checkpoint 223 at frame 1789: #525a0c1c823fc068 over 36 blocks
--- checkpoint 224 at frame 1821: #525a0c1c823fc068 over 36 blocks
+-- checkpoint 218 at frame 1758: #5dad18f19853b512 over 36 blocks
+-- checkpoint 219 at frame 1759: #7e133672b15b34b4 over 36 blocks
+-- checkpoint 220 at frame 1761: #e1cf0c0cc65a09f3 over 36 blocks
+-- checkpoint 221 at frame 1765: #44f1c0f324ef809b over 36 blocks
+-- checkpoint 222 at frame 1773: #44f1c0f324ef809b over 36 blocks
+-- checkpoint 223 at frame 1789: #44f1c0f324ef809b over 36 blocks
+-- checkpoint 224 at frame 1821: #44f1c0f324ef809b over 36 blocks
 == checkpoint 225 at frame 1822: void_market opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -6023,13 +6024,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Enchantment"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 226 at frame 1823: #f715473cec4984c6 over 37 blocks
--- checkpoint 227 at frame 1824: #51561e51409f4899 over 37 blocks
--- checkpoint 228 at frame 1826: #69ec47eb2851dfcc over 37 blocks
--- checkpoint 229 at frame 1830: #bd363f8b2f84e992 over 37 blocks
--- checkpoint 230 at frame 1838: #bd363f8b2f84e992 over 37 blocks
--- checkpoint 231 at frame 1854: #bd363f8b2f84e992 over 37 blocks
--- checkpoint 232 at frame 1886: #bd363f8b2f84e992 over 37 blocks
+-- checkpoint 226 at frame 1823: #7d65ef67f8c2dd41 over 37 blocks
+-- checkpoint 227 at frame 1824: #6226fa2635d8dfd3 over 37 blocks
+-- checkpoint 228 at frame 1826: #1f2b1c2163b2b63b over 37 blocks
+-- checkpoint 229 at frame 1830: #0ca2e44c29a10b13 over 37 blocks
+-- checkpoint 230 at frame 1838: #0ca2e44c29a10b13 over 37 blocks
+-- checkpoint 231 at frame 1854: #0ca2e44c29a10b13 over 37 blocks
+-- checkpoint 232 at frame 1886: #0ca2e44c29a10b13 over 37 blocks
 == checkpoint 233 at frame 1887: elite opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -6181,13 +6182,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Salvage"
--- checkpoint 234 at frame 1888: #22e15ce9a808c4f3 over 38 blocks
--- checkpoint 235 at frame 1889: #99ec6ec08bbebd38 over 38 blocks
--- checkpoint 236 at frame 1891: #7cfe3690ca71e5fd over 38 blocks
--- checkpoint 237 at frame 1895: #cf56cfefc9a1f939 over 38 blocks
--- checkpoint 238 at frame 1903: #cf56cfefc9a1f939 over 38 blocks
--- checkpoint 239 at frame 1919: #cf56cfefc9a1f939 over 38 blocks
--- checkpoint 240 at frame 1951: #cf56cfefc9a1f939 over 38 blocks
+-- checkpoint 234 at frame 1888: #a5b809929c22c494 over 38 blocks
+-- checkpoint 235 at frame 1889: #db79f7deb9d4b9b1 over 38 blocks
+-- checkpoint 236 at frame 1891: #d5b15cd0069ee6ef over 38 blocks
+-- checkpoint 237 at frame 1895: #4e9de4554c6115ce over 38 blocks
+-- checkpoint 238 at frame 1903: #4e9de4554c6115ce over 38 blocks
+-- checkpoint 239 at frame 1919: #4e9de4554c6115ce over 38 blocks
+-- checkpoint 240 at frame 1951: #4e9de4554c6115ce over 38 blocks
 == checkpoint 241 at frame 1952: boss opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 289.5000)
@@ -6415,13 +6416,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Breach Depth"
--- checkpoint 242 at frame 1953: #d2f23ad07e0f7453 over 38 blocks
--- checkpoint 243 at frame 1954: #9f01de00021bf1c5 over 38 blocks
--- checkpoint 244 at frame 1956: #d8a6881898332837 over 38 blocks
--- checkpoint 245 at frame 1960: #60627f29c429ad38 over 38 blocks
--- checkpoint 246 at frame 1968: #60627f29c429ad38 over 38 blocks
--- checkpoint 247 at frame 1984: #60627f29c429ad38 over 38 blocks
--- checkpoint 248 at frame 2016: #60627f29c429ad38 over 38 blocks
+-- checkpoint 242 at frame 1953: #291d2c5e5da1f87a over 38 blocks
+-- checkpoint 243 at frame 1954: #9b6cfe2029c761ca over 38 blocks
+-- checkpoint 244 at frame 1956: #b2333e064abebf88 over 38 blocks
+-- checkpoint 245 at frame 1960: #3ea0621294ab5306 over 38 blocks
+-- checkpoint 246 at frame 1968: #3ea0621294ab5306 over 38 blocks
+-- checkpoint 247 at frame 1984: #3ea0621294ab5306 over 38 blocks
+-- checkpoint 248 at frame 2016: #3ea0621294ab5306 over 38 blocks
 == checkpoint 249 at frame 2017: polarity opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 305.5000)
@@ -6679,13 +6680,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Eclipse Trait"
--- checkpoint 250 at frame 2018: #ecd2c8f4ca5cb8f1 over 38 blocks
--- checkpoint 251 at frame 2019: #d4ec522843a6e8d0 over 38 blocks
--- checkpoint 252 at frame 2021: #1d5581c345cf950b over 38 blocks
--- checkpoint 253 at frame 2025: #421b6da4dea6e2d5 over 38 blocks
--- checkpoint 254 at frame 2033: #421b6da4dea6e2d5 over 38 blocks
--- checkpoint 255 at frame 2049: #421b6da4dea6e2d5 over 38 blocks
--- checkpoint 256 at frame 2081: #421b6da4dea6e2d5 over 38 blocks
+-- checkpoint 250 at frame 2018: #21b179f0c6152e4b over 38 blocks
+-- checkpoint 251 at frame 2019: #3372f905e8830810 over 38 blocks
+-- checkpoint 252 at frame 2021: #7562dc20b09e66aa over 38 blocks
+-- checkpoint 253 at frame 2025: #c9efe54dea5a41c1 over 38 blocks
+-- checkpoint 254 at frame 2033: #c9efe54dea5a41c1 over 38 blocks
+-- checkpoint 255 at frame 2049: #c9efe54dea5a41c1 over 38 blocks
+-- checkpoint 256 at frame 2081: #c9efe54dea5a41c1 over 38 blocks
 == checkpoint 257 at frame 2082: solar opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -6837,13 +6838,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Plasma Burn"
--- checkpoint 258 at frame 2083: #26e44b0e5b5c6ffa over 38 blocks
--- checkpoint 259 at frame 2084: #3fe16bef7e0a75c1 over 38 blocks
--- checkpoint 260 at frame 2086: #85e97cd3e63f0afa over 38 blocks
--- checkpoint 261 at frame 2090: #bc5f22cacb31119c over 38 blocks
--- checkpoint 262 at frame 2098: #bc5f22cacb31119c over 38 blocks
--- checkpoint 263 at frame 2114: #bc5f22cacb31119c over 38 blocks
--- checkpoint 264 at frame 2146: #bc5f22cacb31119c over 38 blocks
+-- checkpoint 258 at frame 2083: #f435e1b14a3b568d over 38 blocks
+-- checkpoint 259 at frame 2084: #d689cbf423c12794 over 38 blocks
+-- checkpoint 260 at frame 2086: #5217297152423c84 over 38 blocks
+-- checkpoint 261 at frame 2090: #c1e48a10df3e0e35 over 38 blocks
+-- checkpoint 262 at frame 2098: #c1e48a10df3e0e35 over 38 blocks
+-- checkpoint 263 at frame 2114: #c1e48a10df3e0e35 over 38 blocks
+-- checkpoint 264 at frame 2146: #c1e48a10df3e0e35 over 38 blocks
 == checkpoint 265 at frame 2147: umbral opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -7066,13 +7067,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Eclipse Trait"
--- checkpoint 266 at frame 2148: #dd72eff315c36f30 over 38 blocks
--- checkpoint 267 at frame 2149: #2417316ffcf2df33 over 38 blocks
--- checkpoint 268 at frame 2151: #796ca9d6595e5c73 over 38 blocks
--- checkpoint 269 at frame 2155: #91cc03e36205f91d over 38 blocks
--- checkpoint 270 at frame 2163: #91cc03e36205f91d over 38 blocks
--- checkpoint 271 at frame 2179: #91cc03e36205f91d over 38 blocks
--- checkpoint 272 at frame 2211: #91cc03e36205f91d over 38 blocks
+-- checkpoint 266 at frame 2148: #7c9ea13eff3208ec over 38 blocks
+-- checkpoint 267 at frame 2149: #f42ad2ce35362069 over 38 blocks
+-- checkpoint 268 at frame 2151: #e8ee8c5cfc3624a9 over 38 blocks
+-- checkpoint 269 at frame 2155: #eef92ea6b9e62fb2 over 38 blocks
+-- checkpoint 270 at frame 2163: #eef92ea6b9e62fb2 over 38 blocks
+-- checkpoint 271 at frame 2179: #eef92ea6b9e62fb2 over 38 blocks
+-- checkpoint 272 at frame 2211: #eef92ea6b9e62fb2 over 38 blocks
 == checkpoint 273 at frame 2212: polarity_shift opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -7273,13 +7274,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Conduit"
--- checkpoint 274 at frame 2213: #49dec3c94bc8ffca over 37 blocks
--- checkpoint 275 at frame 2214: #a0373b945a3a9429 over 37 blocks
--- checkpoint 276 at frame 2216: #5b7ae1d841b303e8 over 37 blocks
--- checkpoint 277 at frame 2220: #c79cd77d86ad7ec0 over 37 blocks
--- checkpoint 278 at frame 2228: #c79cd77d86ad7ec0 over 37 blocks
--- checkpoint 279 at frame 2244: #c79cd77d86ad7ec0 over 37 blocks
--- checkpoint 280 at frame 2276: #c79cd77d86ad7ec0 over 37 blocks
+-- checkpoint 274 at frame 2213: #4a27d2d56dce9448 over 37 blocks
+-- checkpoint 275 at frame 2214: #01f89810fd54633d over 37 blocks
+-- checkpoint 276 at frame 2216: #135da6f3637d9960 over 37 blocks
+-- checkpoint 277 at frame 2220: #093d34f1a8929ad2 over 37 blocks
+-- checkpoint 278 at frame 2228: #093d34f1a8929ad2 over 37 blocks
+-- checkpoint 279 at frame 2244: #093d34f1a8929ad2 over 37 blocks
+-- checkpoint 280 at frame 2276: #093d34f1a8929ad2 over 37 blocks
 == checkpoint 281 at frame 2277: hex_shift opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -7519,13 +7520,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Shield"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 282 at frame 2278: #14e2d0e53b54e4f3 over 36 blocks
--- checkpoint 283 at frame 2279: #682bd8392866f8d2 over 36 blocks
--- checkpoint 284 at frame 2281: #7d755678f21ea6bb over 36 blocks
--- checkpoint 285 at frame 2285: #729fa42c373df837 over 36 blocks
--- checkpoint 286 at frame 2293: #729fa42c373df837 over 36 blocks
--- checkpoint 287 at frame 2309: #729fa42c373df837 over 36 blocks
--- checkpoint 288 at frame 2341: #729fa42c373df837 over 36 blocks
+-- checkpoint 282 at frame 2278: #68059e74c21961f3 over 36 blocks
+-- checkpoint 283 at frame 2279: #fce1daeb863aa553 over 36 blocks
+-- checkpoint 284 at frame 2281: #ec8209dab32858bc over 36 blocks
+-- checkpoint 285 at frame 2285: #6444f5703f73562c over 36 blocks
+-- checkpoint 286 at frame 2293: #6444f5703f73562c over 36 blocks
+-- checkpoint 287 at frame 2309: #6444f5703f73562c over 36 blocks
+-- checkpoint 288 at frame 2341: #6444f5703f73562c over 36 blocks
 == checkpoint 289 at frame 2342: knockback opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -7621,13 +7622,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Hex-Shift"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 290 at frame 2343: #1bd48ed7c6fb65ff over 38 blocks
--- checkpoint 291 at frame 2344: #eda0f31fc6b950c1 over 38 blocks
--- checkpoint 292 at frame 2346: #dc3c323b1fd54f8d over 38 blocks
--- checkpoint 293 at frame 2350: #03f3f286c57a0053 over 38 blocks
--- checkpoint 294 at frame 2358: #03f3f286c57a0053 over 38 blocks
--- checkpoint 295 at frame 2374: #03f3f286c57a0053 over 38 blocks
--- checkpoint 296 at frame 2406: #03f3f286c57a0053 over 38 blocks
+-- checkpoint 290 at frame 2343: #c2d016e782201d03 over 38 blocks
+-- checkpoint 291 at frame 2344: #4b4fbc40b25615fc over 38 blocks
+-- checkpoint 292 at frame 2346: #03f9c9061b681f96 over 38 blocks
+-- checkpoint 293 at frame 2350: #8ec6688f5b41dd00 over 38 blocks
+-- checkpoint 294 at frame 2358: #8ec6688f5b41dd00 over 38 blocks
+-- checkpoint 295 at frame 2374: #8ec6688f5b41dd00 over 38 blocks
+-- checkpoint 296 at frame 2406: #8ec6688f5b41dd00 over 38 blocks
 == checkpoint 297 at frame 2407: armament opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -7798,13 +7799,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Forge Trait"
--- checkpoint 298 at frame 2408: #1be6456d3d45e3a7 over 37 blocks
--- checkpoint 299 at frame 2409: #aee333281237f736 over 37 blocks
--- checkpoint 300 at frame 2411: #e84ecca5d8305be8 over 37 blocks
--- checkpoint 301 at frame 2415: #681ca57e06e03174 over 37 blocks
--- checkpoint 302 at frame 2423: #681ca57e06e03174 over 37 blocks
--- checkpoint 303 at frame 2439: #681ca57e06e03174 over 37 blocks
--- checkpoint 304 at frame 2471: #681ca57e06e03174 over 37 blocks
+-- checkpoint 298 at frame 2408: #28aa74c7a6e72a7a over 37 blocks
+-- checkpoint 299 at frame 2409: #cee9b46399315486 over 37 blocks
+-- checkpoint 300 at frame 2411: #4265d02f1acaed24 over 37 blocks
+-- checkpoint 301 at frame 2415: #ee70cc3392cd7b7c over 37 blocks
+-- checkpoint 302 at frame 2423: #ee70cc3392cd7b7c over 37 blocks
+-- checkpoint 303 at frame 2439: #ee70cc3392cd7b7c over 37 blocks
+-- checkpoint 304 at frame 2471: #ee70cc3392cd7b7c over 37 blocks
 == checkpoint 305 at frame 2472: weapon opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -8044,13 +8045,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Forge Trait"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 306 at frame 2473: #3d7203d6b1b6b0b6 over 38 blocks
--- checkpoint 307 at frame 2474: #9e6aaa573a8ba0f1 over 38 blocks
--- checkpoint 308 at frame 2476: #fec0e3bb92949bdc over 38 blocks
--- checkpoint 309 at frame 2480: #e8f1bcec10cc0092 over 38 blocks
--- checkpoint 310 at frame 2488: #e8f1bcec10cc0092 over 38 blocks
--- checkpoint 311 at frame 2504: #e8f1bcec10cc0092 over 38 blocks
--- checkpoint 312 at frame 2536: #e8f1bcec10cc0092 over 38 blocks
+-- checkpoint 306 at frame 2473: #674e648fb4bb3737 over 38 blocks
+-- checkpoint 307 at frame 2474: #3c2062b69e238de6 over 38 blocks
+-- checkpoint 308 at frame 2476: #fc537b94d69dd740 over 38 blocks
+-- checkpoint 309 at frame 2480: #8170bb1d81b627b0 over 38 blocks
+-- checkpoint 310 at frame 2488: #8170bb1d81b627b0 over 38 blocks
+-- checkpoint 311 at frame 2504: #8170bb1d81b627b0 over 38 blocks
+-- checkpoint 312 at frame 2536: #8170bb1d81b627b0 over 38 blocks
 == checkpoint 313 at frame 2537: plating opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -8202,13 +8203,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Forge Trait"
--- checkpoint 314 at frame 2538: #b35fb23a77fa7d89 over 38 blocks
--- checkpoint 315 at frame 2539: #695f2d6e4aef9bab over 38 blocks
--- checkpoint 316 at frame 2541: #994970365d8a34bd over 38 blocks
--- checkpoint 317 at frame 2545: #120b83a05666febe over 38 blocks
--- checkpoint 318 at frame 2553: #120b83a05666febe over 38 blocks
--- checkpoint 319 at frame 2569: #120b83a05666febe over 38 blocks
--- checkpoint 320 at frame 2601: #120b83a05666febe over 38 blocks
+-- checkpoint 314 at frame 2538: #f6d8ad7d488d13ad over 38 blocks
+-- checkpoint 315 at frame 2539: #0a0cceef2c328b88 over 38 blocks
+-- checkpoint 316 at frame 2541: #cb124825de2f63d4 over 38 blocks
+-- checkpoint 317 at frame 2545: #be684180bf823cd0 over 38 blocks
+-- checkpoint 318 at frame 2553: #be684180bf823cd0 over 38 blocks
+-- checkpoint 319 at frame 2569: #be684180bf823cd0 over 38 blocks
+-- checkpoint 320 at frame 2601: #be684180bf823cd0 over 38 blocks
 == checkpoint 321 at frame 2602: module opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 17.0000)
@@ -8311,13 +8312,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Forge Trait"
--- checkpoint 322 at frame 2603: #e6f84873e7f3d9d4 over 36 blocks
--- checkpoint 323 at frame 2604: #bb4d1a3a2317138b over 36 blocks
--- checkpoint 324 at frame 2606: #c4608d92c4bb825f over 36 blocks
--- checkpoint 325 at frame 2610: #8f056b2837899327 over 36 blocks
--- checkpoint 326 at frame 2618: #8f056b2837899327 over 36 blocks
--- checkpoint 327 at frame 2634: #8f056b2837899327 over 36 blocks
--- checkpoint 328 at frame 2666: #8f056b2837899327 over 36 blocks
+-- checkpoint 322 at frame 2603: #410c3fe69cabc0a6 over 36 blocks
+-- checkpoint 323 at frame 2604: #89e1756b973bc8a8 over 36 blocks
+-- checkpoint 324 at frame 2606: #109c674e1ae2b639 over 36 blocks
+-- checkpoint 325 at frame 2610: #667a3b506deacb1d over 36 blocks
+-- checkpoint 326 at frame 2618: #667a3b506deacb1d over 36 blocks
+-- checkpoint 327 at frame 2634: #667a3b506deacb1d over 36 blocks
+-- checkpoint 328 at frame 2666: #667a3b506deacb1d over 36 blocks
 == checkpoint 329 at frame 2667: ascension opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -8539,13 +8540,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Enchantment"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 330 at frame 2668: #af71861ea606ada1 over 37 blocks
--- checkpoint 331 at frame 2669: #2d985ecc9310ea00 over 37 blocks
--- checkpoint 332 at frame 2671: #d612b0b052bb3d04 over 37 blocks
--- checkpoint 333 at frame 2675: #1490b37cca681e7e over 37 blocks
--- checkpoint 334 at frame 2683: #1490b37cca681e7e over 37 blocks
--- checkpoint 335 at frame 2699: #1490b37cca681e7e over 37 blocks
--- checkpoint 336 at frame 2731: #1490b37cca681e7e over 37 blocks
+-- checkpoint 330 at frame 2668: #af5e00cb08a15c45 over 37 blocks
+-- checkpoint 331 at frame 2669: #008068e89e707705 over 37 blocks
+-- checkpoint 332 at frame 2671: #c2501caa95c10f41 over 37 blocks
+-- checkpoint 333 at frame 2675: #a3630a41de313b66 over 37 blocks
+-- checkpoint 334 at frame 2683: #a3630a41de313b66 over 37 blocks
+-- checkpoint 335 at frame 2699: #a3630a41de313b66 over 37 blocks
+-- checkpoint 336 at frame 2731: #a3630a41de313b66 over 37 blocks
 == checkpoint 337 at frame 2732: flux opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -8793,13 +8794,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Flux Trait"
--- checkpoint 338 at frame 2733: #b77791c484146970 over 36 blocks
--- checkpoint 339 at frame 2734: #907c3c09d60142d0 over 36 blocks
--- checkpoint 340 at frame 2736: #c7b3d603aee71b04 over 36 blocks
--- checkpoint 341 at frame 2740: #623daac00b090f0c over 36 blocks
--- checkpoint 342 at frame 2748: #623daac00b090f0c over 36 blocks
--- checkpoint 343 at frame 2764: #623daac00b090f0c over 36 blocks
--- checkpoint 344 at frame 2796: #623daac00b090f0c over 36 blocks
+-- checkpoint 338 at frame 2733: #64eae355654bf32e over 36 blocks
+-- checkpoint 339 at frame 2734: #01428271dbaeec8d over 36 blocks
+-- checkpoint 340 at frame 2736: #0bbe6f5442f3de98 over 36 blocks
+-- checkpoint 341 at frame 2740: #6570c89a8a9e8627 over 36 blocks
+-- checkpoint 342 at frame 2748: #6570c89a8a9e8627 over 36 blocks
+-- checkpoint 343 at frame 2764: #6570c89a8a9e8627 over 36 blocks
+-- checkpoint 344 at frame 2796: #6570c89a8a9e8627 over 36 blocks
 == checkpoint 345 at frame 2797: kinetic opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -8914,13 +8915,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "True Damage"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 346 at frame 2798: #80f649558c2316d5 over 37 blocks
--- checkpoint 347 at frame 2799: #94940d985ef05cd9 over 37 blocks
--- checkpoint 348 at frame 2801: #531a195c0b087fbe over 37 blocks
--- checkpoint 349 at frame 2805: #ada453831aae57d7 over 37 blocks
--- checkpoint 350 at frame 2813: #ada453831aae57d7 over 37 blocks
--- checkpoint 351 at frame 2829: #ada453831aae57d7 over 37 blocks
--- checkpoint 352 at frame 2861: #ada453831aae57d7 over 37 blocks
+-- checkpoint 346 at frame 2798: #26ea3546ffd9f7cf over 37 blocks
+-- checkpoint 347 at frame 2799: #9338e937cb51a696 over 37 blocks
+-- checkpoint 348 at frame 2801: #5c1c5d5a1916096b over 37 blocks
+-- checkpoint 349 at frame 2805: #5328124aa44da7af over 37 blocks
+-- checkpoint 350 at frame 2813: #5328124aa44da7af over 37 blocks
+-- checkpoint 351 at frame 2829: #5328124aa44da7af over 37 blocks
+-- checkpoint 352 at frame 2861: #5328124aa44da7af over 37 blocks
 == checkpoint 353 at frame 2862: true_damage opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -9053,13 +9054,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Execute"
--- checkpoint 354 at frame 2863: #601bcfd8992d34db over 38 blocks
--- checkpoint 355 at frame 2864: #9dcf6bdefe1c4a07 over 38 blocks
--- checkpoint 356 at frame 2866: #c611e71a6185591e over 38 blocks
--- checkpoint 357 at frame 2870: #4b18a006a3ed47de over 38 blocks
--- checkpoint 358 at frame 2878: #4b18a006a3ed47de over 38 blocks
--- checkpoint 359 at frame 2894: #4b18a006a3ed47de over 38 blocks
--- checkpoint 360 at frame 2926: #4b18a006a3ed47de over 38 blocks
+-- checkpoint 354 at frame 2863: #db6607c2bc6ad70a over 38 blocks
+-- checkpoint 355 at frame 2864: #a218f5ba9f878ecb over 38 blocks
+-- checkpoint 356 at frame 2866: #c63da503c909a73a over 38 blocks
+-- checkpoint 357 at frame 2870: #af27a92882ade930 over 38 blocks
+-- checkpoint 358 at frame 2878: #af27a92882ade930 over 38 blocks
+-- checkpoint 359 at frame 2894: #af27a92882ade930 over 38 blocks
+-- checkpoint 360 at frame 2926: #af27a92882ade930 over 38 blocks
 == checkpoint 361 at frame 2927: armor opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -9230,13 +9231,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Plating"
--- checkpoint 362 at frame 2928: #17e9e21d137d8c04 over 37 blocks
--- checkpoint 363 at frame 2929: #e2efc9bdb8124658 over 37 blocks
--- checkpoint 364 at frame 2931: #8eba0ac91f1b3e35 over 37 blocks
--- checkpoint 365 at frame 2935: #948d76885048a09c over 37 blocks
--- checkpoint 366 at frame 2943: #948d76885048a09c over 37 blocks
--- checkpoint 367 at frame 2959: #948d76885048a09c over 37 blocks
--- checkpoint 368 at frame 2991: #948d76885048a09c over 37 blocks
+-- checkpoint 362 at frame 2928: #a6fb174dcffdf294 over 37 blocks
+-- checkpoint 363 at frame 2929: #22ee1f02351e1291 over 37 blocks
+-- checkpoint 364 at frame 2931: #f4afac396beabe1f over 37 blocks
+-- checkpoint 365 at frame 2935: #4474d4e3440b6cc4 over 37 blocks
+-- checkpoint 366 at frame 2943: #4474d4e3440b6cc4 over 37 blocks
+-- checkpoint 367 at frame 2959: #4474d4e3440b6cc4 over 37 blocks
+-- checkpoint 368 at frame 2991: #4474d4e3440b6cc4 over 37 blocks
 == checkpoint 369 at frame 2992: haste opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -9476,13 +9477,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Chrono Trait"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 370 at frame 2993: #2080721761ad9be8 over 36 blocks
--- checkpoint 371 at frame 2994: #d4ab54e4fd39a984 over 36 blocks
--- checkpoint 372 at frame 2996: #220303c10c51472c over 36 blocks
--- checkpoint 373 at frame 3000: #4997d03998eb5d35 over 36 blocks
--- checkpoint 374 at frame 3008: #4997d03998eb5d35 over 36 blocks
--- checkpoint 375 at frame 3024: #4997d03998eb5d35 over 36 blocks
--- checkpoint 376 at frame 3056: #4997d03998eb5d35 over 36 blocks
+-- checkpoint 370 at frame 2993: #7582266e9600b1d0 over 36 blocks
+-- checkpoint 371 at frame 2994: #bcdfb6b4f8616d66 over 36 blocks
+-- checkpoint 372 at frame 2996: #c01caa19af9507e1 over 36 blocks
+-- checkpoint 373 at frame 3000: #1107f0b9fe21bf4e over 36 blocks
+-- checkpoint 374 at frame 3008: #1107f0b9fe21bf4e over 36 blocks
+-- checkpoint 375 at frame 3024: #1107f0b9fe21bf4e over 36 blocks
+-- checkpoint 376 at frame 3056: #1107f0b9fe21bf4e over 36 blocks
 == checkpoint 377 at frame 3057: leech opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -9703,13 +9704,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Enchantment"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 378 at frame 3058: #1f13120f12caf8fa over 37 blocks
--- checkpoint 379 at frame 3059: #5387be6f6156b6e5 over 37 blocks
--- checkpoint 380 at frame 3061: #1d1588693edc84b2 over 37 blocks
--- checkpoint 381 at frame 3065: #489c9509feac4a16 over 37 blocks
--- checkpoint 382 at frame 3073: #489c9509feac4a16 over 37 blocks
--- checkpoint 383 at frame 3089: #489c9509feac4a16 over 37 blocks
--- checkpoint 384 at frame 3121: #489c9509feac4a16 over 37 blocks
+-- checkpoint 378 at frame 3058: #ebe32c1aef6cefd2 over 37 blocks
+-- checkpoint 379 at frame 3059: #9b3be5f8a63d510a over 37 blocks
+-- checkpoint 380 at frame 3061: #1631ef4ed2940185 over 37 blocks
+-- checkpoint 381 at frame 3065: #dc03abbc77a71a3a over 37 blocks
+-- checkpoint 382 at frame 3073: #dc03abbc77a71a3a over 37 blocks
+-- checkpoint 383 at frame 3089: #dc03abbc77a71a3a over 37 blocks
+-- checkpoint 384 at frame 3121: #dc03abbc77a71a3a over 37 blocks
 == checkpoint 385 at frame 3122: mana opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -9861,13 +9862,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Flux Trait"
--- checkpoint 386 at frame 3123: #97fa2732b39322cc over 36 blocks
--- checkpoint 387 at frame 3124: #c8a9942686ec1a54 over 36 blocks
--- checkpoint 388 at frame 3126: #318d2a9eca9825c2 over 36 blocks
--- checkpoint 389 at frame 3130: #24d3c6d05b625027 over 36 blocks
--- checkpoint 390 at frame 3138: #24d3c6d05b625027 over 36 blocks
--- checkpoint 391 at frame 3154: #24d3c6d05b625027 over 36 blocks
--- checkpoint 392 at frame 3186: #24d3c6d05b625027 over 36 blocks
+-- checkpoint 386 at frame 3123: #9bc17ecbed433929 over 36 blocks
+-- checkpoint 387 at frame 3124: #62a6b28bd715908a over 36 blocks
+-- checkpoint 388 at frame 3126: #f8e873807f2e808e over 36 blocks
+-- checkpoint 389 at frame 3130: #2a77744165bed68d over 36 blocks
+-- checkpoint 390 at frame 3138: #2a77744165bed68d over 36 blocks
+-- checkpoint 391 at frame 3154: #2a77744165bed68d over 36 blocks
+-- checkpoint 392 at frame 3186: #2a77744165bed68d over 36 blocks
 == checkpoint 393 at frame 3187: crit opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -10001,13 +10002,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Kinetic"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 394 at frame 3188: #6b6a6a690b1f5363 over 37 blocks
--- checkpoint 395 at frame 3189: #b44002b23f690b12 over 37 blocks
--- checkpoint 396 at frame 3191: #29a962bd86f2bcb9 over 37 blocks
--- checkpoint 397 at frame 3195: #b1090c35ca2dd0a2 over 37 blocks
--- checkpoint 398 at frame 3203: #b1090c35ca2dd0a2 over 37 blocks
--- checkpoint 399 at frame 3219: #b1090c35ca2dd0a2 over 37 blocks
--- checkpoint 400 at frame 3251: #b1090c35ca2dd0a2 over 37 blocks
+-- checkpoint 394 at frame 3188: #20503612481cc1df over 37 blocks
+-- checkpoint 395 at frame 3189: #a59c46574f5359d9 over 37 blocks
+-- checkpoint 396 at frame 3191: #f4eb62e5e0e07959 over 37 blocks
+-- checkpoint 397 at frame 3195: #88faebaf290255fb over 37 blocks
+-- checkpoint 398 at frame 3203: #88faebaf290255fb over 37 blocks
+-- checkpoint 399 at frame 3219: #88faebaf290255fb over 37 blocks
+-- checkpoint 400 at frame 3251: #88faebaf290255fb over 37 blocks
 == checkpoint 401 at frame 3252: energy opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 312.5000)
@@ -10255,13 +10256,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Clash Pulse"
--- checkpoint 402 at frame 3253: #bccb7bd27a479819 over 36 blocks
--- checkpoint 403 at frame 3254: #b673b9c020e0429a over 36 blocks
--- checkpoint 404 at frame 3256: #8c99a0701734cf8e over 36 blocks
--- checkpoint 405 at frame 3260: #767c781603cb0de4 over 36 blocks
--- checkpoint 406 at frame 3268: #767c781603cb0de4 over 36 blocks
--- checkpoint 407 at frame 3284: #767c781603cb0de4 over 36 blocks
--- checkpoint 408 at frame 3316: #767c781603cb0de4 over 36 blocks
+-- checkpoint 402 at frame 3253: #21e49ab4146fe9a0 over 36 blocks
+-- checkpoint 403 at frame 3254: #19ff881e6669f6e9 over 36 blocks
+-- checkpoint 404 at frame 3256: #8c751e21c5e23769 over 36 blocks
+-- checkpoint 405 at frame 3260: #a4316d5f60963d3b over 36 blocks
+-- checkpoint 406 at frame 3268: #a4316d5f60963d3b over 36 blocks
+-- checkpoint 407 at frame 3284: #a4316d5f60963d3b over 36 blocks
+-- checkpoint 408 at frame 3316: #a4316d5f60963d3b over 36 blocks
 == checkpoint 409 at frame 3317: salvage opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -10482,13 +10483,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Ascension"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 410 at frame 3318: #592c5026facff2cf over 37 blocks
--- checkpoint 411 at frame 3319: #1c9853c634ef5650 over 37 blocks
--- checkpoint 412 at frame 3321: #4875a6343bd450a3 over 37 blocks
--- checkpoint 413 at frame 3325: #5293db628a47b5c3 over 37 blocks
--- checkpoint 414 at frame 3333: #5293db628a47b5c3 over 37 blocks
--- checkpoint 415 at frame 3349: #5293db628a47b5c3 over 37 blocks
--- checkpoint 416 at frame 3381: #5293db628a47b5c3 over 37 blocks
+-- checkpoint 410 at frame 3318: #8543ce276f86171f over 37 blocks
+-- checkpoint 411 at frame 3319: #482b5f88df6680ed over 37 blocks
+-- checkpoint 412 at frame 3321: #2cd409c5cb11d4ce over 37 blocks
+-- checkpoint 413 at frame 3325: #0cc0d3636e962caf over 37 blocks
+-- checkpoint 414 at frame 3333: #0cc0d3636e962caf over 37 blocks
+-- checkpoint 415 at frame 3349: #0cc0d3636e962caf over 37 blocks
+-- checkpoint 416 at frame 3381: #0cc0d3636e962caf over 37 blocks
 == checkpoint 417 at frame 3382: ember opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -10727,13 +10728,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Energy"
--- checkpoint 418 at frame 3383: #4a72bd745e13435c over 38 blocks
--- checkpoint 419 at frame 3384: #77232f46578a728d over 38 blocks
--- checkpoint 420 at frame 3386: #a49f766a654906c3 over 38 blocks
--- checkpoint 421 at frame 3390: #acc45426381649b7 over 38 blocks
--- checkpoint 422 at frame 3398: #acc45426381649b7 over 38 blocks
--- checkpoint 423 at frame 3414: #acc45426381649b7 over 38 blocks
--- checkpoint 424 at frame 3446: #acc45426381649b7 over 38 blocks
+-- checkpoint 418 at frame 3383: #21cad8af91a0d631 over 38 blocks
+-- checkpoint 419 at frame 3384: #ddeddb019216bdcc over 38 blocks
+-- checkpoint 420 at frame 3386: #e75f26df23b0a663 over 38 blocks
+-- checkpoint 421 at frame 3390: #d4fc9674ba9d9153 over 38 blocks
+-- checkpoint 422 at frame 3398: #d4fc9674ba9d9153 over 38 blocks
+-- checkpoint 423 at frame 3414: #d4fc9674ba9d9153 over 38 blocks
+-- checkpoint 424 at frame 3446: #d4fc9674ba9d9153 over 38 blocks
 == checkpoint 425 at frame 3447: conduit opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 313.5000)
@@ -10991,13 +10992,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Eclipse Trait"
--- checkpoint 426 at frame 3448: #28e58efb30d377ba over 36 blocks
--- checkpoint 427 at frame 3449: #483f744c10f5b361 over 36 blocks
--- checkpoint 428 at frame 3451: #3d39d8d94fb8f079 over 36 blocks
--- checkpoint 429 at frame 3455: #704502581cb710c8 over 36 blocks
--- checkpoint 430 at frame 3463: #704502581cb710c8 over 36 blocks
--- checkpoint 431 at frame 3479: #704502581cb710c8 over 36 blocks
--- checkpoint 432 at frame 3511: #704502581cb710c8 over 36 blocks
+-- checkpoint 426 at frame 3448: #6b24001fcbf38793 over 36 blocks
+-- checkpoint 427 at frame 3449: #0f07a29e62479ccb over 36 blocks
+-- checkpoint 428 at frame 3451: #b4307cafa886f34c over 36 blocks
+-- checkpoint 429 at frame 3455: #8ad1ddeebe48358d over 36 blocks
+-- checkpoint 430 at frame 3463: #8ad1ddeebe48358d over 36 blocks
+-- checkpoint 431 at frame 3479: #8ad1ddeebe48358d over 36 blocks
+-- checkpoint 432 at frame 3511: #8ad1ddeebe48358d over 36 blocks
 == checkpoint 433 at frame 3512: phase_stalker opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 312.5000)
@@ -11228,13 +11229,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Reaper Trait"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 434 at frame 3513: #892a12c5c4ada6d3 over 36 blocks
--- checkpoint 435 at frame 3514: #e6ea1c2faacde5bb over 36 blocks
--- checkpoint 436 at frame 3516: #b66bd4543b7420ca over 36 blocks
--- checkpoint 437 at frame 3520: #94e5ed0d88a9ce93 over 36 blocks
--- checkpoint 438 at frame 3528: #94e5ed0d88a9ce93 over 36 blocks
--- checkpoint 439 at frame 3544: #94e5ed0d88a9ce93 over 36 blocks
--- checkpoint 440 at frame 3576: #94e5ed0d88a9ce93 over 36 blocks
+-- checkpoint 434 at frame 3513: #8994a6a4c4036ec6 over 36 blocks
+-- checkpoint 435 at frame 3514: #83dc4538145e84ab over 36 blocks
+-- checkpoint 436 at frame 3516: #89fc05d2e789ddff over 36 blocks
+-- checkpoint 437 at frame 3520: #4a7589c203e489de over 36 blocks
+-- checkpoint 438 at frame 3528: #4a7589c203e489de over 36 blocks
+-- checkpoint 439 at frame 3544: #4a7589c203e489de over 36 blocks
+-- checkpoint 440 at frame 3576: #4a7589c203e489de over 36 blocks
 == checkpoint 441 at frame 3577: skirmisher opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -11454,13 +11455,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Haste"
--- checkpoint 442 at frame 3578: #4daf2a9651845f5e over 38 blocks
--- checkpoint 443 at frame 3579: #de4be1a07b41ff91 over 38 blocks
--- checkpoint 444 at frame 3581: #06ccc908698e9202 over 38 blocks
--- checkpoint 445 at frame 3585: #d1e4d3ee3648e0d4 over 38 blocks
--- checkpoint 446 at frame 3593: #d1e4d3ee3648e0d4 over 38 blocks
--- checkpoint 447 at frame 3609: #d1e4d3ee3648e0d4 over 38 blocks
--- checkpoint 448 at frame 3641: #d1e4d3ee3648e0d4 over 38 blocks
+-- checkpoint 442 at frame 3578: #e0376ad32d3bf8c7 over 38 blocks
+-- checkpoint 443 at frame 3579: #b3bf99e0b7fc385c over 38 blocks
+-- checkpoint 444 at frame 3581: #c02c8b18e5d6fa76 over 38 blocks
+-- checkpoint 445 at frame 3585: #977fb4a6509cd63d over 38 blocks
+-- checkpoint 446 at frame 3593: #977fb4a6509cd63d over 38 blocks
+-- checkpoint 447 at frame 3609: #977fb4a6509cd63d over 38 blocks
+-- checkpoint 448 at frame 3641: #977fb4a6509cd63d over 38 blocks
 == checkpoint 449 at frame 3642: bulwark opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 312.5000)
@@ -11718,13 +11719,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Aegis Trait"
--- checkpoint 450 at frame 3643: #1bd4ae842fbf8e01 over 36 blocks
--- checkpoint 451 at frame 3644: #467e8d6973aacdc7 over 36 blocks
--- checkpoint 452 at frame 3646: #b9e1543fc4c7ff39 over 36 blocks
--- checkpoint 453 at frame 3650: #aa48b1dda9cc27cf over 36 blocks
--- checkpoint 454 at frame 3658: #aa48b1dda9cc27cf over 36 blocks
--- checkpoint 455 at frame 3674: #aa48b1dda9cc27cf over 36 blocks
--- checkpoint 456 at frame 3706: #aa48b1dda9cc27cf over 36 blocks
+-- checkpoint 450 at frame 3643: #016c8947e8e09e20 over 36 blocks
+-- checkpoint 451 at frame 3644: #fcf79d9ae4d925f0 over 36 blocks
+-- checkpoint 452 at frame 3646: #589d56255f76bd14 over 36 blocks
+-- checkpoint 453 at frame 3650: #7dea09fd58d8f0d0 over 36 blocks
+-- checkpoint 454 at frame 3658: #7dea09fd58d8f0d0 over 36 blocks
+-- checkpoint 455 at frame 3674: #7dea09fd58d8f0d0 over 36 blocks
+-- checkpoint 456 at frame 3706: #7dea09fd58d8f0d0 over 36 blocks
 == checkpoint 457 at frame 3707: vanguard opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -11946,13 +11947,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Deploy"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 458 at frame 3708: #db70809f9429b8cb over 36 blocks
--- checkpoint 459 at frame 3709: #83ba2327dd5c10a9 over 36 blocks
--- checkpoint 460 at frame 3711: #b0a7fc5fef773acb over 36 blocks
--- checkpoint 461 at frame 3715: #153e8c2b8194939c over 36 blocks
--- checkpoint 462 at frame 3723: #153e8c2b8194939c over 36 blocks
--- checkpoint 463 at frame 3739: #153e8c2b8194939c over 36 blocks
--- checkpoint 464 at frame 3771: #153e8c2b8194939c over 36 blocks
+-- checkpoint 458 at frame 3708: #eb68a65794aaa7d2 over 36 blocks
+-- checkpoint 459 at frame 3709: #b0f042309cda3d8a over 36 blocks
+-- checkpoint 460 at frame 3711: #d83d04ea23924d69 over 36 blocks
+-- checkpoint 461 at frame 3715: #084b9e0384f579bd over 36 blocks
+-- checkpoint 462 at frame 3723: #084b9e0384f579bd over 36 blocks
+-- checkpoint 463 at frame 3739: #084b9e0384f579bd over 36 blocks
+-- checkpoint 464 at frame 3771: #084b9e0384f579bd over 36 blocks
 == checkpoint 465 at frame 3772: anchor opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -12085,13 +12086,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Taunt"
--- checkpoint 466 at frame 3773: #7a6c577b49188d30 over 36 blocks
--- checkpoint 467 at frame 3774: #2e13d2c25d2d08d2 over 36 blocks
--- checkpoint 468 at frame 3776: #9873655f6155d022 over 36 blocks
--- checkpoint 469 at frame 3780: #e45e5ec47adc3081 over 36 blocks
--- checkpoint 470 at frame 3788: #e45e5ec47adc3081 over 36 blocks
--- checkpoint 471 at frame 3804: #e45e5ec47adc3081 over 36 blocks
--- checkpoint 472 at frame 3836: #e45e5ec47adc3081 over 36 blocks
+-- checkpoint 466 at frame 3773: #617efa44f80d6ef8 over 36 blocks
+-- checkpoint 467 at frame 3774: #b2788197e7c7ba38 over 36 blocks
+-- checkpoint 468 at frame 3776: #430b44ec9230ef25 over 36 blocks
+-- checkpoint 469 at frame 3780: #370480ae6b2d15e7 over 36 blocks
+-- checkpoint 470 at frame 3788: #370480ae6b2d15e7 over 36 blocks
+-- checkpoint 471 at frame 3804: #370480ae6b2d15e7 over 36 blocks
+-- checkpoint 472 at frame 3836: #370480ae6b2d15e7 over 36 blocks
 == checkpoint 473 at frame 3837: trait_aegis opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -12233,13 +12234,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Bulwark"
--- checkpoint 474 at frame 3838: #3dcdb6e8d6d600ad over 36 blocks
--- checkpoint 475 at frame 3839: #a6d149a9f5e164a5 over 36 blocks
--- checkpoint 476 at frame 3841: #73445c16c91d22f0 over 36 blocks
--- checkpoint 477 at frame 3845: #1b07bb7741509443 over 36 blocks
--- checkpoint 478 at frame 3853: #1b07bb7741509443 over 36 blocks
--- checkpoint 479 at frame 3869: #1b07bb7741509443 over 36 blocks
--- checkpoint 480 at frame 3901: #1b07bb7741509443 over 36 blocks
+-- checkpoint 474 at frame 3838: #d0d4d5ccd955dbce over 36 blocks
+-- checkpoint 475 at frame 3839: #e1459b260f3d201b over 36 blocks
+-- checkpoint 476 at frame 3841: #8898be4a6fabf694 over 36 blocks
+-- checkpoint 477 at frame 3845: #51df4c2d5e4df79a over 36 blocks
+-- checkpoint 478 at frame 3853: #51df4c2d5e4df79a over 36 blocks
+-- checkpoint 479 at frame 3869: #51df4c2d5e4df79a over 36 blocks
+-- checkpoint 480 at frame 3901: #51df4c2d5e4df79a over 36 blocks
 == checkpoint 481 at frame 3902: trait_flux opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -12360,13 +12361,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Overload"
--- checkpoint 482 at frame 3903: #a9b64560c57cac84 over 36 blocks
--- checkpoint 483 at frame 3904: #8be166c68cb444f6 over 36 blocks
--- checkpoint 484 at frame 3906: #f45c59603f8ee9f6 over 36 blocks
--- checkpoint 485 at frame 3910: #a9bdff17f39e1456 over 36 blocks
--- checkpoint 486 at frame 3918: #a9bdff17f39e1456 over 36 blocks
--- checkpoint 487 at frame 3934: #a9bdff17f39e1456 over 36 blocks
--- checkpoint 488 at frame 3966: #a9bdff17f39e1456 over 36 blocks
+-- checkpoint 482 at frame 3903: #b65f0e6931cebb5e over 36 blocks
+-- checkpoint 483 at frame 3904: #f8516d175d5d4dbc over 36 blocks
+-- checkpoint 484 at frame 3906: #77ffeb798b35a52f over 36 blocks
+-- checkpoint 485 at frame 3910: #307b7559873b394d over 36 blocks
+-- checkpoint 486 at frame 3918: #307b7559873b394d over 36 blocks
+-- checkpoint 487 at frame 3934: #307b7559873b394d over 36 blocks
+-- checkpoint 488 at frame 3966: #307b7559873b394d over 36 blocks
 == checkpoint 489 at frame 3967: trait_swarm opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -12487,13 +12488,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Fracture"
--- checkpoint 490 at frame 3968: #b6d8ae658307ceda over 36 blocks
--- checkpoint 491 at frame 3969: #76ae2c9403a3922e over 36 blocks
--- checkpoint 492 at frame 3971: #86221268b559162c over 36 blocks
--- checkpoint 493 at frame 3975: #a27889dc9ecaaae6 over 36 blocks
--- checkpoint 494 at frame 3983: #a27889dc9ecaaae6 over 36 blocks
--- checkpoint 495 at frame 3999: #a27889dc9ecaaae6 over 36 blocks
--- checkpoint 496 at frame 4031: #a27889dc9ecaaae6 over 36 blocks
+-- checkpoint 490 at frame 3968: #1bd631894de40751 over 36 blocks
+-- checkpoint 491 at frame 3969: #81a7bf90a98c1f5a over 36 blocks
+-- checkpoint 492 at frame 3971: #1a8b3bac05e7e5d1 over 36 blocks
+-- checkpoint 493 at frame 3975: #bf2231fb9b5d6499 over 36 blocks
+-- checkpoint 494 at frame 3983: #bf2231fb9b5d6499 over 36 blocks
+-- checkpoint 495 at frame 3999: #bf2231fb9b5d6499 over 36 blocks
+-- checkpoint 496 at frame 4031: #bf2231fb9b5d6499 over 36 blocks
 == checkpoint 497 at frame 4032: trait_blight opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -12614,13 +12615,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Plasma Burn"
--- checkpoint 498 at frame 4033: #2ba4c0da3c1611d6 over 37 blocks
--- checkpoint 499 at frame 4034: #094fbefc933eb18e over 37 blocks
--- checkpoint 500 at frame 4036: #71bb686a2b12ba2c over 37 blocks
--- checkpoint 501 at frame 4040: #61290e668dccb941 over 37 blocks
--- checkpoint 502 at frame 4048: #61290e668dccb941 over 37 blocks
--- checkpoint 503 at frame 4064: #61290e668dccb941 over 37 blocks
--- checkpoint 504 at frame 4096: #61290e668dccb941 over 37 blocks
+-- checkpoint 498 at frame 4033: #48ba79c877e708d3 over 37 blocks
+-- checkpoint 499 at frame 4034: #1b467750594b034f over 37 blocks
+-- checkpoint 500 at frame 4036: #f22524e225125260 over 37 blocks
+-- checkpoint 501 at frame 4040: #d917e5510d3af63e over 37 blocks
+-- checkpoint 502 at frame 4048: #d917e5510d3af63e over 37 blocks
+-- checkpoint 503 at frame 4064: #d917e5510d3af63e over 37 blocks
+-- checkpoint 504 at frame 4096: #d917e5510d3af63e over 37 blocks
 == checkpoint 505 at frame 4097: trait_chrono opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -12760,13 +12761,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Freeze / Frozen"
--- checkpoint 506 at frame 4098: #553c72a83c86b7b5 over 36 blocks
--- checkpoint 507 at frame 4099: #11df8b233adc5ba4 over 36 blocks
--- checkpoint 508 at frame 4101: #6d6524057e36590a over 36 blocks
--- checkpoint 509 at frame 4105: #a880a68020f784d3 over 36 blocks
--- checkpoint 510 at frame 4113: #a880a68020f784d3 over 36 blocks
--- checkpoint 511 at frame 4129: #a880a68020f784d3 over 36 blocks
--- checkpoint 512 at frame 4161: #a880a68020f784d3 over 36 blocks
+-- checkpoint 506 at frame 4098: #cc91ba6851ce85a0 over 36 blocks
+-- checkpoint 507 at frame 4099: #5abc88a8deef809f over 36 blocks
+-- checkpoint 508 at frame 4101: #0335d5eb8c081777 over 36 blocks
+-- checkpoint 509 at frame 4105: #e7a40f5817a5b68e over 36 blocks
+-- checkpoint 510 at frame 4113: #e7a40f5817a5b68e over 36 blocks
+-- checkpoint 511 at frame 4129: #e7a40f5817a5b68e over 36 blocks
+-- checkpoint 512 at frame 4161: #e7a40f5817a5b68e over 36 blocks
 == checkpoint 513 at frame 4162: trait_reaper opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 17.0000)
@@ -12858,13 +12859,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Rift Bleed"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 514 at frame 4163: #6f3c770ed9cd74f0 over 37 blocks
--- checkpoint 515 at frame 4164: #e9d5bb9e341a9ac9 over 37 blocks
--- checkpoint 516 at frame 4166: #adabe967485f0564 over 37 blocks
--- checkpoint 517 at frame 4170: #c84ac5771dcdaa0f over 37 blocks
--- checkpoint 518 at frame 4178: #c84ac5771dcdaa0f over 37 blocks
--- checkpoint 519 at frame 4194: #c84ac5771dcdaa0f over 37 blocks
--- checkpoint 520 at frame 4226: #c84ac5771dcdaa0f over 37 blocks
+-- checkpoint 514 at frame 4163: #29191e2ab8d55506 over 37 blocks
+-- checkpoint 515 at frame 4164: #b4625a1eff95eda5 over 37 blocks
+-- checkpoint 516 at frame 4166: #382a8e20b1bf8213 over 37 blocks
+-- checkpoint 517 at frame 4170: #4878900d36fc2581 over 37 blocks
+-- checkpoint 518 at frame 4178: #4878900d36fc2581 over 37 blocks
+-- checkpoint 519 at frame 4194: #4878900d36fc2581 over 37 blocks
+-- checkpoint 520 at frame 4226: #4878900d36fc2581 over 37 blocks
 == checkpoint 521 at frame 4227: trait_forge opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 320.5000)
@@ -13091,13 +13092,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Shield"
--- checkpoint 522 at frame 4228: #3346c7abd9da1a9d over 38 blocks
--- checkpoint 523 at frame 4229: #54b9bfe14bdcc29f over 38 blocks
--- checkpoint 524 at frame 4231: #8d18843bb6ea1534 over 38 blocks
--- checkpoint 525 at frame 4235: #a25946a8d15db618 over 38 blocks
--- checkpoint 526 at frame 4243: #a25946a8d15db618 over 38 blocks
--- checkpoint 527 at frame 4259: #a25946a8d15db618 over 38 blocks
--- checkpoint 528 at frame 4291: #a25946a8d15db618 over 38 blocks
+-- checkpoint 522 at frame 4228: #9e585231511b3037 over 38 blocks
+-- checkpoint 523 at frame 4229: #c11a8b7e900ad636 over 38 blocks
+-- checkpoint 524 at frame 4231: #6d42adba6bc1e0f9 over 38 blocks
+-- checkpoint 525 at frame 4235: #4a677acd60615522 over 38 blocks
+-- checkpoint 526 at frame 4243: #4a677acd60615522 over 38 blocks
+-- checkpoint 527 at frame 4259: #4a677acd60615522 over 38 blocks
+-- checkpoint 528 at frame 4291: #4a677acd60615522 over 38 blocks
 == checkpoint 529 at frame 4292: trait_eclipse opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -13343,13 +13344,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Polarity Shift"
--- checkpoint 530 at frame 4293: #7581b5d3c571ad06 over 37 blocks
--- checkpoint 531 at frame 4294: #81607bd2a91e83f8 over 37 blocks
--- checkpoint 532 at frame 4296: #486ce4df81b4bcbd over 37 blocks
--- checkpoint 533 at frame 4300: #4c9ef35739ac6ec2 over 37 blocks
--- checkpoint 534 at frame 4308: #4c9ef35739ac6ec2 over 37 blocks
--- checkpoint 535 at frame 4324: #4c9ef35739ac6ec2 over 37 blocks
--- checkpoint 536 at frame 4356: #4c9ef35739ac6ec2 over 37 blocks
+-- checkpoint 530 at frame 4293: #30937da6d186f080 over 37 blocks
+-- checkpoint 531 at frame 4294: #172e227db88d2777 over 37 blocks
+-- checkpoint 532 at frame 4296: #d3616319a5eca26c over 37 blocks
+-- checkpoint 533 at frame 4300: #65396f7d9e326109 over 37 blocks
+-- checkpoint 534 at frame 4308: #65396f7d9e326109 over 37 blocks
+-- checkpoint 535 at frame 4324: #65396f7d9e326109 over 37 blocks
+-- checkpoint 536 at frame 4356: #65396f7d9e326109 over 37 blocks
 == checkpoint 537 at frame 4357: trait_kinetic opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -13490,13 +13491,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Shield"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 538 at frame 4358: #62e4faf737bcbf4c over 36 blocks
--- checkpoint 539 at frame 4359: #60bfcfd4b0d1e8a5 over 36 blocks
--- checkpoint 540 at frame 4361: #214d8f8de2308666 over 36 blocks
--- checkpoint 541 at frame 4365: #d3bad143658aa689 over 36 blocks
--- checkpoint 542 at frame 4373: #d3bad143658aa689 over 36 blocks
--- checkpoint 543 at frame 4389: #d3bad143658aa689 over 36 blocks
--- checkpoint 544 at frame 4421: #d3bad143658aa689 over 36 blocks
+-- checkpoint 538 at frame 4358: #48646b5ce2c966ab over 36 blocks
+-- checkpoint 539 at frame 4359: #166752a3adf6a967 over 36 blocks
+-- checkpoint 540 at frame 4361: #73e8eb3400aefb62 over 36 blocks
+-- checkpoint 541 at frame 4365: #cbaef884b7176310 over 36 blocks
+-- checkpoint 542 at frame 4373: #cbaef884b7176310 over 36 blocks
+-- checkpoint 543 at frame 4389: #cbaef884b7176310 over 36 blocks
+-- checkpoint 544 at frame 4421: #cbaef884b7176310 over 36 blocks
 == checkpoint 545 at frame 4422: freeze stacked
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -13639,13 +13640,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Mana"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 546 at frame 4423: #9d6037de5cd497f9 over 62 blocks
--- checkpoint 547 at frame 4424: #2db73c9657239336 over 62 blocks
--- checkpoint 548 at frame 4426: #7265434990884c48 over 62 blocks
--- checkpoint 549 at frame 4430: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 550 at frame 4438: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 551 at frame 4454: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 552 at frame 4486: #e30ebd13ba0fe868 over 62 blocks
+-- checkpoint 546 at frame 4423: #8972f23e6d76e683 over 62 blocks
+-- checkpoint 547 at frame 4424: #99017b685f2c2174 over 62 blocks
+-- checkpoint 548 at frame 4426: #c7ff2c954028fedc over 62 blocks
+-- checkpoint 549 at frame 4430: #d40a7b208d297604 over 62 blocks
+-- checkpoint 550 at frame 4438: #d40a7b208d297604 over 62 blocks
+-- checkpoint 551 at frame 4454: #d40a7b208d297604 over 62 blocks
+-- checkpoint 552 at frame 4486: #d40a7b208d297604 over 62 blocks
 == checkpoint 553 at frame 4487: plasma_burn stacked
 resource StyleBoxFlat#6c18b414e87a23d9
   content_margin_left = 9.0000
@@ -13708,7 +13709,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (521.0000, 36.0000)
@@ -14288,13 +14289,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Overload"
--- checkpoint 554 at frame 4488: #3ad3f802bf2fb24c over 84 blocks
--- checkpoint 555 at frame 4489: #47a884233e48a00e over 84 blocks
--- checkpoint 556 at frame 4491: #8dad9abf8d718d29 over 84 blocks
--- checkpoint 557 at frame 4495: #6f926cd356eb9adf over 84 blocks
--- checkpoint 558 at frame 4503: #6f926cd356eb9adf over 84 blocks
--- checkpoint 559 at frame 4519: #6f926cd356eb9adf over 84 blocks
--- checkpoint 560 at frame 4551: #6f926cd356eb9adf over 84 blocks
+-- checkpoint 554 at frame 4488: #15d984c42d163646 over 84 blocks
+-- checkpoint 555 at frame 4489: #30086c53babef53d over 84 blocks
+-- checkpoint 556 at frame 4491: #504fe452186370a6 over 84 blocks
+-- checkpoint 557 at frame 4495: #ce312339f9b8902e over 84 blocks
+-- checkpoint 558 at frame 4503: #ce312339f9b8902e over 84 blocks
+-- checkpoint 559 at frame 4519: #ce312339f9b8902e over 84 blocks
+-- checkpoint 560 at frame 4551: #ce312339f9b8902e over 84 blocks
 == checkpoint 561 at frame 4552: rift_bleed stacked
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
   position = (-90.0000, -54.0000)
@@ -14307,7 +14308,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (618.0000, 36.0000)
@@ -14888,13 +14889,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Plasma Burn"
--- checkpoint 562 at frame 4553: #113dfdce8e1207b9 over 107 blocks
--- checkpoint 563 at frame 4554: #55c2d9eb33d8172c over 107 blocks
--- checkpoint 564 at frame 4556: #4fdcc28fad43a7eb over 107 blocks
--- checkpoint 565 at frame 4560: #5c57ee1ffdf538b9 over 107 blocks
--- checkpoint 566 at frame 4568: #5c57ee1ffdf538b9 over 107 blocks
--- checkpoint 567 at frame 4584: #5c57ee1ffdf538b9 over 107 blocks
--- checkpoint 568 at frame 4616: #5c57ee1ffdf538b9 over 107 blocks
+-- checkpoint 562 at frame 4553: #c2636ab349586d8c over 107 blocks
+-- checkpoint 563 at frame 4554: #fcad5a41dde053bf over 107 blocks
+-- checkpoint 564 at frame 4556: #297d010209d58d66 over 107 blocks
+-- checkpoint 565 at frame 4560: #4c0271fa2a01716f over 107 blocks
+-- checkpoint 566 at frame 4568: #4c0271fa2a01716f over 107 blocks
+-- checkpoint 567 at frame 4584: #4c0271fa2a01716f over 107 blocks
+-- checkpoint 568 at frame 4616: #4c0271fa2a01716f over 107 blocks
 == checkpoint 569 at frame 4617: shield stacked
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
   position = (-125.5000, -54.0000)
@@ -14907,7 +14908,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (689.0000, 36.0000)
@@ -15465,13 +15466,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[3]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Aegis Trait"
--- checkpoint 570 at frame 4618: #33fa3cb43f44b51e over 111 blocks
--- checkpoint 571 at frame 4619: #97811592eba12d93 over 111 blocks
--- checkpoint 572 at frame 4621: #e63d9d6538cabbb0 over 111 blocks
--- checkpoint 573 at frame 4625: #8bd42c3ddccaca2f over 111 blocks
--- checkpoint 574 at frame 4633: #8bd42c3ddccaca2f over 111 blocks
--- checkpoint 575 at frame 4649: #8bd42c3ddccaca2f over 111 blocks
--- checkpoint 576 at frame 4681: #8bd42c3ddccaca2f over 111 blocks
+-- checkpoint 570 at frame 4618: #dff6a79d1994c7c1 over 111 blocks
+-- checkpoint 571 at frame 4619: #0fef53a2e6660c1d over 111 blocks
+-- checkpoint 572 at frame 4621: #61f6e68583791395 over 111 blocks
+-- checkpoint 573 at frame 4625: #b347f9a0b9532c2f over 111 blocks
+-- checkpoint 574 at frame 4633: #b347f9a0b9532c2f over 111 blocks
+-- checkpoint 575 at frame 4649: #b347f9a0b9532c2f over 111 blocks
+-- checkpoint 576 at frame 4681: #b347f9a0b9532c2f over 111 blocks
 == checkpoint 577 at frame 4682: armor stacked
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
   position = (-157.5000, -54.0000)
@@ -15484,7 +15485,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (753.0000, 36.0000)
@@ -16207,13 +16208,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[3]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~/[5]~/[2]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 578 at frame 4683: #a4bd6522d5f6ba78 over 111 blocks
--- checkpoint 579 at frame 4684: #0a469c92ec23d064 over 111 blocks
--- checkpoint 580 at frame 4686: #eb9c1fa9eab3b9ee over 111 blocks
--- checkpoint 581 at frame 4690: #c43ff25a6227382b over 111 blocks
--- checkpoint 582 at frame 4698: #c43ff25a6227382b over 111 blocks
--- checkpoint 583 at frame 4714: #c43ff25a6227382b over 111 blocks
--- checkpoint 584 at frame 4746: #c43ff25a6227382b over 111 blocks
+-- checkpoint 578 at frame 4683: #71a7b3d40828caa0 over 111 blocks
+-- checkpoint 579 at frame 4684: #c12707fd1e542d2f over 111 blocks
+-- checkpoint 580 at frame 4686: #f0e80945c7f6430f over 111 blocks
+-- checkpoint 581 at frame 4690: #dbbfd349d4bc3b8b over 111 blocks
+-- checkpoint 582 at frame 4698: #dbbfd349d4bc3b8b over 111 blocks
+-- checkpoint 583 at frame 4714: #dbbfd349d4bc3b8b over 111 blocks
+-- checkpoint 584 at frame 4746: #dbbfd349d4bc3b8b over 111 blocks
 == checkpoint 585 at frame 4747: thorns stacked
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
   position = (-193.0000, -54.0000)
@@ -16226,7 +16227,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (824.0000, 36.0000)
@@ -16934,7 +16935,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (753.0000, 36.0000)
@@ -17656,7 +17657,7 @@ gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~/[5]~/[4]~
 event unhandled input: "Escape"
--- checkpoint 587 at frame 4749: #5c57ee1ffdf538b9 over 107 blocks
+-- checkpoint 587 at frame 4749: #4c0271fa2a01716f over 107 blocks
 event unhandled input: "Escape"
 == checkpoint 588 at frame 4750: Escape: the top card popped
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
@@ -17670,7 +17671,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (689.0000, 36.0000)
@@ -18346,7 +18347,7 @@ gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[3]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[3]~/[0]~/[2]~/[0]~/[5]~/[4]~
 event unhandled input: motion to (24.0000, 24.0000)
 event unhandled input: Right press at (24.0000, 24.0000)
--- checkpoint 589 at frame 4751: #6f926cd356eb9adf over 84 blocks
+-- checkpoint 589 at frame 4751: #ce312339f9b8902e over 84 blocks
 event unhandled input: Right release at (24.0000, 24.0000)
 == checkpoint 590 at frame 4752: a right click on the scrim: the top card popped
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
@@ -18360,7 +18361,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (618.0000, 36.0000)
@@ -18656,7 +18657,7 @@ gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[3]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[3]~/[0]~/[2]~/[0]~/[5]~/[2]~
 event unhandled input: motion to (24.0000, 24.0000)
 event unhandled input: Left press at (24.0000, 24.0000)
--- checkpoint 591 at frame 4753: #6f926cd356eb9adf over 84 blocks
+-- checkpoint 591 at frame 4753: #ce312339f9b8902e over 84 blocks
 event unhandled input: Left release at (24.0000, 24.0000)
 == checkpoint 592 at frame 4754: a click on the scrim: the top card popped
 == checkpoint 593 at frame 4755: closed all at once
@@ -18679,7 +18680,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer hidd
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (618.0000, 36.0000)
@@ -18770,13 +18771,13 @@ gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~/[5]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~/[5]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~/[5]~/[1]~
--- checkpoint 594 at frame 4756: #3ae81aad165dc92a over 36 blocks
--- checkpoint 595 at frame 4757: #3ec14e4785cd33d4 over 36 blocks
--- checkpoint 596 at frame 4759: #00e0fad411915211 over 36 blocks
--- checkpoint 597 at frame 4763: #83efa64b9a2b1414 over 36 blocks
--- checkpoint 598 at frame 4771: #83efa64b9a2b1414 over 36 blocks
--- checkpoint 599 at frame 4787: #83efa64b9a2b1414 over 36 blocks
--- checkpoint 600 at frame 4819: #83efa64b9a2b1414 over 36 blocks
+-- checkpoint 594 at frame 4756: #89effff5ca5340ce over 36 blocks
+-- checkpoint 595 at frame 4757: #53d4f796e972bfd0 over 36 blocks
+-- checkpoint 596 at frame 4759: #1bd075600f2fd81e over 36 blocks
+-- checkpoint 597 at frame 4763: #d205231a7978f0c9 over 36 blocks
+-- checkpoint 598 at frame 4771: #d205231a7978f0c9 over 36 blocks
+-- checkpoint 599 at frame 4787: #d205231a7978f0c9 over 36 blocks
+-- checkpoint 600 at frame 4819: #d205231a7978f0c9 over 36 blocks
 == checkpoint 601 at frame 4820: freeze opened for its related chips
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack Control (GlossaryStackOverlay) visible
   position = (0.0000, 0.0000)
@@ -18811,7 +18812,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer hidd
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (440.0000, 243.0000)
@@ -19056,15 +19057,15 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Mana"
--- checkpoint 602 at frame 4821: #a0ba1a63ed5869a0 over 36 blocks
+-- checkpoint 602 at frame 4821: #150b91d8af7f4b76 over 36 blocks
 event unhandled input: Left release at (548.0000, 542.5000)
--- checkpoint 603 at frame 4822: #9c975c1bfac00ba1 over 61 blocks
--- checkpoint 604 at frame 4823: #ffd6e7acad5d790c over 61 blocks
--- checkpoint 605 at frame 4825: #91dd3e07dee94405 over 61 blocks
--- checkpoint 606 at frame 4829: #490fc10c3b3eaeaa over 61 blocks
--- checkpoint 607 at frame 4837: #490fc10c3b3eaeaa over 61 blocks
--- checkpoint 608 at frame 4853: #490fc10c3b3eaeaa over 61 blocks
--- checkpoint 609 at frame 4885: #490fc10c3b3eaeaa over 61 blocks
+-- checkpoint 603 at frame 4822: #7956b0e5df3cf89f over 61 blocks
+-- checkpoint 604 at frame 4823: #903b1402d69b4771 over 61 blocks
+-- checkpoint 605 at frame 4825: #5e099df47f2c1034 over 61 blocks
+-- checkpoint 606 at frame 4829: #ac9102db5a6a139e over 61 blocks
+-- checkpoint 607 at frame 4837: #ac9102db5a6a139e over 61 blocks
+-- checkpoint 608 at frame 4853: #ac9102db5a6a139e over 61 blocks
+-- checkpoint 609 at frame 4885: #ac9102db5a6a139e over 61 blocks
 == checkpoint 610 at frame 4886: the related chip stasis clicked: it opens on top
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 348.5000)
@@ -19091,7 +19092,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (488.0000, 36.0000)
@@ -19652,15 +19653,15 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Chrono Trait"
--- checkpoint 611 at frame 4887: #3db61c51e71de227 over 61 blocks
+-- checkpoint 611 at frame 4887: #03e9b160e73e7bf8 over 61 blocks
 event unhandled input: Left release at (546.5000, 313.5000)
--- checkpoint 612 at frame 4888: #064bc92038a3c4ff over 36 blocks
--- checkpoint 613 at frame 4889: #064bc92038a3c4ff over 36 blocks
--- checkpoint 614 at frame 4891: #064bc92038a3c4ff over 36 blocks
--- checkpoint 615 at frame 4895: #064bc92038a3c4ff over 36 blocks
--- checkpoint 616 at frame 4903: #064bc92038a3c4ff over 36 blocks
--- checkpoint 617 at frame 4919: #064bc92038a3c4ff over 36 blocks
--- checkpoint 618 at frame 4951: #064bc92038a3c4ff over 36 blocks
+-- checkpoint 612 at frame 4888: #98dad01626342df1 over 36 blocks
+-- checkpoint 613 at frame 4889: #98dad01626342df1 over 36 blocks
+-- checkpoint 614 at frame 4891: #98dad01626342df1 over 36 blocks
+-- checkpoint 615 at frame 4895: #98dad01626342df1 over 36 blocks
+-- checkpoint 616 at frame 4903: #98dad01626342df1 over 36 blocks
+-- checkpoint 617 at frame 4919: #98dad01626342df1 over 36 blocks
+-- checkpoint 618 at frame 4951: #98dad01626342df1 over 36 blocks
 == checkpoint 619 at frame 4952: the freeze breadcrumb clicked: back to freeze
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 328.5000)
@@ -19687,7 +19688,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer hidd
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (488.0000, 36.0000)
@@ -19914,21 +19915,21 @@ gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~/[5]~/[1]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~/[5]~/[2]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 620 at frame 4953: #bd6d6ce3c553a62f over 36 blocks
--- checkpoint 621 at frame 4954: #f7078fbc91ae909e over 36 blocks
--- checkpoint 622 at frame 4956: #e8b31ac84b1ae745 over 36 blocks
--- checkpoint 623 at frame 4960: #064bc92038a3c4ff over 36 blocks
--- checkpoint 624 at frame 4968: #064bc92038a3c4ff over 36 blocks
--- checkpoint 625 at frame 4984: #064bc92038a3c4ff over 36 blocks
--- checkpoint 626 at frame 5016: #064bc92038a3c4ff over 36 blocks
+-- checkpoint 620 at frame 4953: #d448370c82c7cdf3 over 36 blocks
+-- checkpoint 621 at frame 4954: #1c1d506938661bd0 over 36 blocks
+-- checkpoint 622 at frame 4956: #13e66d4e53f4d0c4 over 36 blocks
+-- checkpoint 623 at frame 4960: #98dad01626342df1 over 36 blocks
+-- checkpoint 624 at frame 4968: #98dad01626342df1 over 36 blocks
+-- checkpoint 625 at frame 4984: #98dad01626342df1 over 36 blocks
+-- checkpoint 626 at frame 5016: #98dad01626342df1 over 36 blocks
 == checkpoint 627 at frame 5017: 'Frozen' asked for by its title or alias
--- checkpoint 628 at frame 5018: #9d6037de5cd497f9 over 62 blocks
--- checkpoint 629 at frame 5019: #2db73c9657239336 over 62 blocks
--- checkpoint 630 at frame 5021: #7265434990884c48 over 62 blocks
--- checkpoint 631 at frame 5025: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 632 at frame 5033: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 633 at frame 5049: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 634 at frame 5081: #e30ebd13ba0fe868 over 62 blocks
+-- checkpoint 628 at frame 5018: #8972f23e6d76e683 over 62 blocks
+-- checkpoint 629 at frame 5019: #99017b685f2c2174 over 62 blocks
+-- checkpoint 630 at frame 5021: #c7ff2c954028fedc over 62 blocks
+-- checkpoint 631 at frame 5025: #d40a7b208d297604 over 62 blocks
+-- checkpoint 632 at frame 5033: #d40a7b208d297604 over 62 blocks
+-- checkpoint 633 at frame 5049: #d40a7b208d297604 over 62 blocks
+-- checkpoint 634 at frame 5081: #d40a7b208d297604 over 62 blocks
 == checkpoint 635 at frame 5082: 'Plasma Burn' asked for by its title or alias
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 348.5000)
@@ -19955,7 +19956,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (521.0000, 36.0000)
@@ -20535,21 +20536,21 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Overload"
--- checkpoint 636 at frame 5083: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 637 at frame 5084: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 638 at frame 5086: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 639 at frame 5090: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 640 at frame 5098: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 641 at frame 5114: #e30ebd13ba0fe868 over 62 blocks
--- checkpoint 642 at frame 5146: #e30ebd13ba0fe868 over 62 blocks
+-- checkpoint 636 at frame 5083: #d40a7b208d297604 over 62 blocks
+-- checkpoint 637 at frame 5084: #d40a7b208d297604 over 62 blocks
+-- checkpoint 638 at frame 5086: #d40a7b208d297604 over 62 blocks
+-- checkpoint 639 at frame 5090: #d40a7b208d297604 over 62 blocks
+-- checkpoint 640 at frame 5098: #d40a7b208d297604 over 62 blocks
+-- checkpoint 641 at frame 5114: #d40a7b208d297604 over 62 blocks
+-- checkpoint 642 at frame 5146: #d40a7b208d297604 over 62 blocks
 == checkpoint 643 at frame 5147: 'plasma burn' asked for by its title or alias
--- checkpoint 644 at frame 5148: #3ad3f802bf2fb24c over 84 blocks
--- checkpoint 645 at frame 5149: #47a884233e48a00e over 84 blocks
--- checkpoint 646 at frame 5151: #8dad9abf8d718d29 over 84 blocks
--- checkpoint 647 at frame 5155: #6f926cd356eb9adf over 84 blocks
--- checkpoint 648 at frame 5163: #6f926cd356eb9adf over 84 blocks
--- checkpoint 649 at frame 5179: #6f926cd356eb9adf over 84 blocks
--- checkpoint 650 at frame 5211: #6f926cd356eb9adf over 84 blocks
+-- checkpoint 644 at frame 5148: #15d984c42d163646 over 84 blocks
+-- checkpoint 645 at frame 5149: #30086c53babef53d over 84 blocks
+-- checkpoint 646 at frame 5151: #504fe452186370a6 over 84 blocks
+-- checkpoint 647 at frame 5155: #ce312339f9b8902e over 84 blocks
+-- checkpoint 648 at frame 5163: #ce312339f9b8902e over 84 blocks
+-- checkpoint 649 at frame 5179: #ce312339f9b8902e over 84 blocks
+-- checkpoint 650 at frame 5211: #ce312339f9b8902e over 84 blocks
 == checkpoint 651 at frame 5212: ' Rift Bleed ' asked for by its title or alias
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
   position = (-90.0000, -54.0000)
@@ -20562,7 +20563,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (618.0000, 36.0000)
@@ -21143,13 +21144,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[2]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Plasma Burn"
--- checkpoint 652 at frame 5213: #ece03c2af79ed909 over 108 blocks
--- checkpoint 653 at frame 5214: #6dfb6f36c468c5d5 over 108 blocks
--- checkpoint 654 at frame 5216: #5e00050eca4c8076 over 108 blocks
--- checkpoint 655 at frame 5220: #ba2334cc3dc58290 over 108 blocks
--- checkpoint 656 at frame 5228: #ba2334cc3dc58290 over 108 blocks
--- checkpoint 657 at frame 5244: #ba2334cc3dc58290 over 108 blocks
--- checkpoint 658 at frame 5276: #ba2334cc3dc58290 over 108 blocks
+-- checkpoint 652 at frame 5213: #0ed5b7924e7185a8 over 108 blocks
+-- checkpoint 653 at frame 5214: #c8a56126ac2cdaba over 108 blocks
+-- checkpoint 654 at frame 5216: #e519357a799d6087 over 108 blocks
+-- checkpoint 655 at frame 5220: #9f0edbfea2e497d2 over 108 blocks
+-- checkpoint 656 at frame 5228: #9f0edbfea2e497d2 over 108 blocks
+-- checkpoint 657 at frame 5244: #9f0edbfea2e497d2 over 108 blocks
+-- checkpoint 658 at frame 5276: #9f0edbfea2e497d2 over 108 blocks
 == checkpoint 659 at frame 5277: 'Flux' asked for by its title or alias
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visible
   position = (-119.0000, -54.0000)
@@ -21162,7 +21163,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer visi
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (676.0000, 36.0000)
@@ -21759,7 +21760,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~ PanelContainer hidd
   offset_bottom = -16.0000
   grow_horizontal = 2
   grow_vertical = 0
-  theme_override_styles/panel = StyleBoxFlat#e47104b880bf70fe
+  theme_override_styles/panel = StyleBoxFlat#7f219c3dc00d22b3
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (676.0000, 36.0000)

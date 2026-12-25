@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs.Effects;
@@ -16,14 +17,25 @@ internal static class CardMapper
             .Select(entry => ToDefinition(entry.Entry, entry.Fields, load.Effects))
             .ToDictionary(card => card.Id);
 
-    private static CardDefinition ToDefinition(CardDto card, EntryFields fields, EffectJsonReader effects) => new(
-        new CardDefId(card.Id),
-        fields.StatedText(nameof(card.Name), card.Name),
-        fields.StatedText(nameof(card.Description), card.Description),
-        FactionTag: fields.NonBlankText(nameof(card.FactionTag), card.FactionTag),
-        Cost: new CardCost(Energy: fields.Stated(nameof(card.EnergyCost), card.EnergyCost), IsXCost: card.IsXCost, Stars: card.StarCost),
-        Play: Play(card, fields, effects),
-        Rarity: fields.Stated(nameof(card.Rarity), card.Rarity));
+    private static CardDefinition ToDefinition(CardDto card, EntryFields fields, EffectJsonReader effects)
+    {
+        if (!card.ArtKindStated)
+        {
+            fields.ReportAt(nameof(card.ArtKind), ContentProblemKind.MissingField, string.Empty);
+        }
+
+        return new CardDefinition(
+            new CardDefId(card.Id),
+            fields.NonBlankText(nameof(card.Name), card.Name),
+            fields.NonBlankText(nameof(card.Description), card.Description),
+            FactionTag: fields.Stated(nameof(card.FactionTag), card.FactionTag),
+            Cost: new CardCost(Energy: fields.Stated(nameof(card.EnergyCost), card.EnergyCost), IsXCost: card.IsXCost, Ember: card.EmberCost),
+            Play: Play(card, fields, effects),
+            Rarity: fields.Stated(nameof(card.Rarity), card.Rarity))
+        {
+            ArtKind = card.ArtKind
+        };
+    }
 
     private static CardPlay Play(CardDto card, EntryFields fields, EffectJsonReader effects) => new(
         CardType: fields.Stated(nameof(card.CardType), card.CardType),
@@ -38,7 +50,7 @@ internal static class CardMapper
             id => new AugmentDefId(id)),
         OrderEffects: effects.ReadOptionalSteps(card.OrderEffects, fields.At(nameof(card.OrderEffects)), minCount: 1),
         ExhaustsOnPlay: card.ExhaustsOnPlay,
-        StarsGranted: card.StarsGranted);
+        EmbersGranted: card.EmbersGranted);
 
     private sealed class CardDto : ContentEntry
     {
@@ -79,11 +91,25 @@ internal static class CardMapper
         [JsonConverter(typeof(EffectJsonConverter))]
         public JsonElement OrderEffects { get; init; }
 
-        public string? FactionTag { get; init; }
+        public FactionTag? FactionTag { get; init; }
         public CardRarity? Rarity { get; init; }
         public bool IsXCost { get; init; }
         public bool ExhaustsOnPlay { get; init; }
-        public int StarCost { get; init; }
-        public int StarsGranted { get; init; }
+        public int EmberCost { get; init; }
+        public int EmbersGranted { get; init; }
+
+        // Stated on every card, as null for Unit and Banner cards which display their unit's portrait.
+        public CardArtKind? ArtKind
+        {
+            get;
+            init
+            {
+                field = value;
+                ArtKindStated = true;
+            }
+        }
+
+        [JsonIgnore]
+        public bool ArtKindStated { get; private init; }
     }
 }

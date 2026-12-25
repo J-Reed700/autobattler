@@ -26,6 +26,7 @@ internal static class PixelArtTexture
     private static Image BuildImage(PixelCanvas canvas, int upscale)
     {
         ArgumentNullException.ThrowIfNull(canvas);
+        ArgumentOutOfRangeException.ThrowIfLessThan(upscale, 1);
         PixelCanvas scaled = upscale > 1 ? canvas.Upscale(upscale) : canvas;
         return Image.CreateFromData(scaled.Width, scaled.Height, false, Image.Format.Rgba8, scaled.ToRgbaBytes());
     }

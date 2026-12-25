@@ -28,26 +28,16 @@ public sealed class StarChartLayoutSolverTests
         }
     }
 
-    private static StarChartNodeView Node(int id, int floor, MapNodeType type) => new()
-    {
-        Id = new MapNodeId(id),
-        Floor = floor,
-        Lane = 0,
-        NodeType = type,
-        Sector = SectorModifierRules.For(SectorModifier.None),
-        JitterX = 0f,
-        JitterY = 0f,
-        IsVisited = false,
-        IsCurrent = false,
-        IsReachable = false,
-        IsInLiveSubgraph = true,
-        NextNodeIds = [],
-        Headline = "Test",
-        Detail = "Details",
-        StatusText = "LOCKED",
-        StatusColor = Colors.White,
-        Featured = null,
-        BossPact = null,
-        SquadUnitDefIds = [],
-    };
+    [Theory]
+    [InlineData(-1, 2)]
+    [InlineData(2, -1)]
+    public void ComputePositionsRejectsNegativeGridDimensions(int totalFloors, int lanesPerFloor) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            StarChartLayoutSolver.ComputePositions([], totalFloors, lanesPerFloor, new Vector2(1280f, 720f)));
+
+    private static StarChartNodeView Node(int id, int floor, MapNodeType type) => new(
+        new StarChartNodePlacement(new MapNodeId(id), floor, Lane: 0, JitterX: 0f, JitterY: 0f),
+        new StarChartNodeRoute(IsVisited: false, IsCurrent: false, IsReachable: false, IsInLiveSubgraph: true, NextNodeIds: []),
+        new StarChartNodeCopy("Test", "Details", "LOCKED", Colors.White),
+        new StarChartNodeEncounter(type, SectorModifierRules.For(SectorModifier.None), BossDisplayName: null, BossUnitDefId: null, Featured: null, BossPact: null, SquadUnitDefIds: []));
 }

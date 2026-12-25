@@ -89,51 +89,44 @@ public sealed class PipelineUpgradeTests
     [Fact]
     public void CelShaderRendersThreeEmissiveBandsAndSmoothsIsolatedEmissivePixel()
     {
-        ScenePalette basePalette = TestPalette.Create();
-        var styles = new Dictionary<MaterialSlot, SurfaceStyle>();
-        foreach (MaterialSlot slot in Enum.GetValues<MaterialSlot>())
-        {
-            styles[slot] = basePalette[slot];
-        }
-
-        styles[MaterialSlot.Plate] = SurfaceStyle.Metal(Rgb.FromHex("#9aa8b8"));
-        var palette = new ScenePalette(styles, Rgb.FromHex("#0c0a14"));
+        ScenePalette palette = CreateMetalAndGoldPalette();
         LightRig light = LightRig.Portrait(Rgb.FromHex("#5ff2ff"));
         Vector3 forward = Vector3.Normalize(new Vector3(0f, 0f, -1f));
-        Vector3 toViewer = -forward;
+        Vector3 half = Vector3.Normalize(light.ToKey - forward);
 
         var buffer = new GBuffer(6, 5);
-        Vector3 half = Vector3.Normalize(light.ToKey + toViewer);
-
-        // 3 emissive facings across 2x1+ patches -> 3 distinct ramp tones
         float[] dots = [0.95f, 0.95f, 0.60f, 0.60f, 0.15f, 0.15f];
         for (int x = 0; x < 6; x++)
         {
-            float nz = dots[x];
-            float nx = MathF.Sqrt(MathF.Max(0f, 1f - (nz * nz)));
-            buffer[x, 0] = new GBufferTexel(true, 1f, Vector3.Zero, new Vector3(nx, 0f, nz), MaterialSlot.Energy, 1f, 1f);
+            buffer[x, 0] = Texel(FacingNormal(dots[x]), MaterialSlot.Energy);
         }
 
-        // Single isolated high emissive pixel surrounded by mid emissive pixels -> must snap cleanly
         for (int y = 2; y <= 4; y++)
         {
             for (int x = 0; x <= 2; x++)
             {
-                float nz = (x == 1 && y == 3) ? 0.95f : 0.60f;
-                float nx = MathF.Sqrt(MathF.Max(0f, 1f - (nz * nz)));
-                buffer[x, y] = new GBufferTexel(true, 1f, Vector3.Zero, new Vector3(nx, 0f, nz), MaterialSlot.Energy, 1f, 1f);
+                buffer[x, y] = Texel(FacingNormal((x == 1 && y == 3) ? 0.95f : 0.60f), MaterialSlot.Energy);
             }
         }
 
-        // Single isolated metallic glint candidate -> must be suppressed to Surface
-        buffer[5, 4] = new GBufferTexel(true, 1f, Vector3.Zero, half, MaterialSlot.Plate, 1f, 1f);
-
+        buffer[5, 4] = Texel(half, MaterialSlot.Plate);
         ToneMap tones = new CelShader(palette, light, forward).Shade(buffer);
         Assert.True(tones[0, 0].Tone > tones[2, 0].Tone);
         Assert.True(tones[2, 0].Tone > tones[4, 0].Tone);
         Assert.Equal(tones[0, 2].Tone, tones[1, 3].Tone);
         Assert.Equal(ToneKind.Surface, tones[5, 4].Kind);
     }
+
+    private static ScenePalette CreateMetalAndGoldPalette() =>
+        TestPalette.Create().With(new Dictionary<MaterialSlot, SurfaceStyle>
+        {
+            [MaterialSlot.Plate] = SurfaceStyle.Metal(Rgb.FromHex("#9aa8b8")),
+        });
+
+    private static Vector3 FacingNormal(float nz) => new(MathF.Sqrt(MathF.Max(0f, 1f - (nz * nz))), 0f, nz);
+
+    private static GBufferTexel Texel(Vector3 normal, MaterialSlot material, float depth = 1f) =>
+        new(true, depth, new SurfaceSample(Vector3.Zero, normal, material), new TexelLighting(1f, 1f));
 
     [Fact]
     public void CelShaderEmitsInternalDepthJumpRimWhenEnabled()
@@ -148,7 +141,7 @@ public sealed class PipelineUpgradeTests
             for (int x = 0; x < 4; x++)
             {
                 float depth = x <= 1 ? 1.0f : 3.0f;
-                buffer[x, y] = new GBufferTexel(true, depth, new Vector3(x, y, -depth), light.ToRim, MaterialSlot.Armor, 1f, 1f);
+                buffer[x, y] = new GBufferTexel(true, depth, new SurfaceSample(new Vector3(x, y, -depth), light.ToRim, MaterialSlot.Armor), new TexelLighting(1f, 1f));
             }
         }
 

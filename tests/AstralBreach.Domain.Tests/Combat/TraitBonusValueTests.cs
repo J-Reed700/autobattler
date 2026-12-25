@@ -14,11 +14,9 @@ public sealed class TraitBonusValueTests
     private const int StrongestTier = 2;
 
     [Theory]
-    [InlineData(Faction.Player, -1, 1.0, 0)]
     [InlineData(Faction.Player, 0, 1.0, 0)]
     [InlineData(Faction.Player, 1, 1.25, 0)]
     [InlineData(Faction.Player, 2, 1.60, 12)]
-    [InlineData(Faction.Player, 3, 1.60, 12)]
     [InlineData(Faction.Enemy, 0, 1.0, 0)]
     [InlineData(Faction.Enemy, 1, 1.20, 0)]
     [InlineData(Faction.Enemy, 2, 1.40, 8)]
@@ -30,11 +28,9 @@ public sealed class TraitBonusValueTests
     }
 
     [Theory]
-    [InlineData(Faction.Player, -1, 1.0, 1.0)]
     [InlineData(Faction.Player, 0, 1.0, 1.0)]
     [InlineData(Faction.Player, 1, 1.30, 1.15)]
     [InlineData(Faction.Player, 2, 1.65, 1.35)]
-    [InlineData(Faction.Player, 3, 1.65, 1.35)]
     [InlineData(Faction.Enemy, 0, 1.0, 1.0)]
     [InlineData(Faction.Enemy, 1, 1.25, 1.12)]
     [InlineData(Faction.Enemy, 2, 1.50, 1.25)]
@@ -46,11 +42,9 @@ public sealed class TraitBonusValueTests
     }
 
     [Theory]
-    [InlineData(Faction.Player, -1, 0, 0)]
     [InlineData(Faction.Player, 0, 0, 0)]
     [InlineData(Faction.Player, 1, 4, 2)]
     [InlineData(Faction.Player, 2, 10, 4)]
-    [InlineData(Faction.Player, 3, 10, 4)]
     [InlineData(Faction.Enemy, 0, 0, 0)]
     [InlineData(Faction.Enemy, 1, 3, 1)]
     [InlineData(Faction.Enemy, 2, 6, 2)]
@@ -62,11 +56,9 @@ public sealed class TraitBonusValueTests
     }
 
     [Theory]
-    [InlineData(Faction.Player, -1, 0)]
     [InlineData(Faction.Player, 0, 0)]
     [InlineData(Faction.Player, 1, 3)]
     [InlineData(Faction.Player, 2, 5)]
-    [InlineData(Faction.Player, 3, 5)]
     [InlineData(Faction.Enemy, 0, 0)]
     [InlineData(Faction.Enemy, 1, 3)]
     [InlineData(Faction.Enemy, 2, 5)]
@@ -74,11 +66,9 @@ public sealed class TraitBonusValueTests
         Assert.Equal(damagePerStack, WithTier(side, UnitTrait.Blight, tier).BlightDotPerStack);
 
     [Theory]
-    [InlineData(Faction.Player, -1, 1.0, 0)]
     [InlineData(Faction.Player, 0, 1.0, 0)]
     [InlineData(Faction.Player, 1, 1.15, 0)]
     [InlineData(Faction.Player, 2, 1.30, 2)]
-    [InlineData(Faction.Player, 3, 1.30, 2)]
     [InlineData(Faction.Enemy, 0, 1.0, 0)]
     [InlineData(Faction.Enemy, 1, 1.12, 0)]
     [InlineData(Faction.Enemy, 2, 1.24, 1)]
@@ -100,11 +90,9 @@ public sealed class TraitBonusValueTests
     }
 
     [Theory]
-    [InlineData(Faction.Player, -1, 0.0, 0.0)]
     [InlineData(Faction.Player, 0, 0.0, 0.0)]
     [InlineData(Faction.Player, 1, 0.20, 0.25)]
     [InlineData(Faction.Player, 2, 0.40, 0.50)]
-    [InlineData(Faction.Player, 3, 0.40, 0.50)]
     [InlineData(Faction.Enemy, 0, 0.0, 0.0)]
     [InlineData(Faction.Enemy, 1, 0.15, 0.20)]
     [InlineData(Faction.Enemy, 2, 0.30, 0.35)]
@@ -116,11 +104,9 @@ public sealed class TraitBonusValueTests
     }
 
     [Theory]
-    [InlineData(Faction.Player, -1, 0, 0, 0, 1.0)]
     [InlineData(Faction.Player, 0, 0, 0, 0, 1.0)]
     [InlineData(Faction.Player, 1, 8, 1, 0, 1.0)]
     [InlineData(Faction.Player, 2, 14, 2, 0, 1.25)]
-    [InlineData(Faction.Player, 3, 14, 2, 0, 1.25)]
     [InlineData(Faction.Enemy, 0, 0, 0, 0, 1.0)]
     [InlineData(Faction.Enemy, 1, 0, 0, 5, 1.0)]
     [InlineData(Faction.Enemy, 2, 0, 0, 8, 1.12)]
@@ -129,7 +115,7 @@ public sealed class TraitBonusValueTests
     {
         TraitSynergies synergies = WithTier(side, UnitTrait.Forge, tier);
         Assert.Equal(armamentShield, synergies.ForgeArmamentShield);
-        Assert.Equal(stars, synergies.ForgePulseStars);
+        Assert.Equal(stars, synergies.ForgePulseEmbers);
         Assert.Equal(forgeUnitShield, synergies.ForgePulseShield);
         Assert.Equal(offense, synergies.ForgeOffenseMultiplier);
     }
@@ -141,11 +127,9 @@ public sealed class TraitBonusValueTests
         Assert.Equal(fromUnitTier, WithTier(side, UnitTrait.Forge, StrongestTier).ForgeOffenseFromUnitTier);
 
     [Theory]
-    [InlineData(Faction.Player, -1, 0, 0, 0)]
     [InlineData(Faction.Player, 0, 0, 0, 0)]
     [InlineData(Faction.Player, 1, 4, 0, 0)]
     [InlineData(Faction.Player, 2, 8, 2, 12)]
-    [InlineData(Faction.Player, 3, 8, 2, 12)]
     [InlineData(Faction.Enemy, 0, 0, 0, 0)]
     [InlineData(Faction.Enemy, 1, 0, 1, 6)]
     [InlineData(Faction.Enemy, 2, 0, 2, 12)]
@@ -158,11 +142,9 @@ public sealed class TraitBonusValueTests
     }
 
     [Theory]
-    [InlineData(Faction.Player, -1, 0, 0, 1.0)]
     [InlineData(Faction.Player, 0, 0, 0, 1.0)]
     [InlineData(Faction.Player, 1, 6, 1, 1.0)]
     [InlineData(Faction.Player, 2, 12, 2, 1.50)]
-    [InlineData(Faction.Player, 3, 12, 2, 1.50)]
     [InlineData(Faction.Enemy, 0, 0, 0, 1.0)]
     [InlineData(Faction.Enemy, 1, 5, 1, 1.0)]
     [InlineData(Faction.Enemy, 2, 10, 2, 1.30)]
@@ -172,6 +154,22 @@ public sealed class TraitBonusValueTests
         Assert.Equal(shield, synergies.KineticShiftShield);
         Assert.Equal(attack, synergies.KineticShiftAttack);
         Assert.Equal(collision, synergies.KineticCollisionMultiplier);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(3)]
+    public void OutOfRangeTraitTierThrowsArgumentOutOfRangeException(int tier)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Aegis, tier).ShieldMultiplier);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Flux, tier).ManaRegenMultiplier);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Swarm, tier).SwarmAttackBonus);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Blight, tier).BlightDotPerStack);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Chrono, tier).HasteMultiplier);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Reaper, tier).BonusCritChance);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Forge, tier).ForgeArmamentShield);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Eclipse, tier).EclipseShiftConduit);
+        Assert.Throws<ArgumentOutOfRangeException>(() => WithTier(Faction.Player, UnitTrait.Kinetic, tier).KineticShiftShield);
     }
 
     [Fact]

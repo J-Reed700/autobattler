@@ -46,7 +46,6 @@ public sealed class SpoilsHeadingTests
     private static MajorSpoilsSnapshot Spoils(MajorSpoilsOffer offer, bool settled) => new(
         new ClaimableRewardSnapshot<RelicDefId>(new RelicDefId("void_reaper"), Claimed: false, Forfeited: false),
         new ClaimableRewardSnapshot<ItemDefId>(new ItemDefId("item_executioners_edge"), Claimed: false, Forfeited: false),
-        AllowBoth: offer == MajorSpoilsOffer.Both,
         offer,
         settled);
 }

@@ -12,6 +12,9 @@ internal static class CardFaceText
     /// <summary>The cue of a card the player lacks the Energy for.</summary>
     public const string NoEnergy = "NO ENERGY";
 
+    /// <summary>The cue of a card whose health cost would fell the commander.</summary>
+    public const string HullTooLow = "HULL TOO LOW";
+
     /// <summary>The cue of a legendary hero's card, played once.</summary>
     public const string HeroOnce = "HERO · ONCE";
 

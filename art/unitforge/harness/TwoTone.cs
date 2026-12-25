@@ -13,5 +13,5 @@ public static class TwoTone
 
     /// <summary>A matte surface whose shaded tone sits <paramref name="drop"/> below <paramref name="hex"/> in lightness and its lit tone <paramref name="lift"/> above.</summary>
     public static SurfaceStyle Of(string hex, float drop, float lift, float chroma = 1f) =>
-        new(PaletteRamp.Create(Rgb.FromHex(hex), new RampStyle(Steps: 2, ShadowDrop: drop, HighlightLift: lift, HueShiftDegrees: 0f, ChromaScale: chroma)), 0f, 1f, false);
+        new(PaletteRamp.Create(Rgb.FromHex(hex), new RampStyle(Steps: 2, ShadowDrop: drop, HighlightLift: lift, HueShiftDegrees: 0f, ChromaScale: chroma)), 0f, false);
 }

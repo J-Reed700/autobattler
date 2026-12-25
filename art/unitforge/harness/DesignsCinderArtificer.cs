@@ -54,10 +54,10 @@ public static partial class Designs
         .Style(MaterialSlot.Armor, SurfaceStyle.Metal(Rgb.FromHex("#98603c")))
         .Style(MaterialSlot.Trim, new SurfaceStyle(
             PaletteRamp.Create(Rgb.FromHex("#eca838"), RampStyle.Metal with { HighlightLift = 0.12f }),
-            0f, 8f, false))
+            0f, false))
         .Style(MaterialSlot.Gold, new SurfaceStyle(
             PaletteRamp.Create(Rgb.FromHex("#f2bc46"), RampStyle.Metal with { HighlightLift = 0.14f }),
-            0f, 8f, false))
+            0f, false))
         .Style(MaterialSlot.Lava, Kit.Ember("#ff7a18"))
         .Style(MaterialSlot.Energy, Kit.Ember("#ffa034"))
         .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#14100e")))

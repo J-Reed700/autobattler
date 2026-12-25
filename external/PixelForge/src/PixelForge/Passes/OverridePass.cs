@@ -53,34 +53,35 @@ public static class OverridePass
 
         foreach (RgbaOverrideLayer layer in overrides.RgbaLayers)
         {
-            if (!layer.Visible || layer.Pixels.IsDefaultOrEmpty)
+            ApplyRgbaLayer(sprite, layer, anchorOffset);
+        }
+    }
+
+    private static void ApplyRgbaLayer(PixelCanvas sprite, RgbaOverrideLayer layer, (int Dx, int Dy) anchorOffset)
+    {
+        if (!layer.Visible || layer.Pixels.IsDefaultOrEmpty)
+        {
+            return;
+        }
+
+        if (!float.IsFinite(layer.Opacity) || layer.Opacity is < 0f or > 1f)
+        {
+            throw new ArgumentOutOfRangeException(nameof(layer), layer.Opacity, $"Override layer '{layer.Id}' opacity must be in [0, 1].");
+        }
+
+        if (layer.Opacity == 0f)
+        {
+            return;
+        }
+
+        foreach (RgbaOverridePixel pixel in layer.Pixels)
+        {
+            int x = pixel.X + anchorOffset.Dx;
+            int y = pixel.Y + anchorOffset.Dy;
+            byte effectiveAlpha = ToByte((pixel.Color.A / 255f) * layer.Opacity);
+            if (effectiveAlpha > 0 && sprite.Contains(x, y))
             {
-                continue;
-            }
-
-            float opacity = Math.Clamp(layer.Opacity, 0f, 1f);
-            if (opacity <= 0f)
-            {
-                continue;
-            }
-
-            foreach (RgbaOverridePixel pixel in layer.Pixels)
-            {
-                int x = pixel.X + anchorOffset.Dx;
-                int y = pixel.Y + anchorOffset.Dy;
-                if (!sprite.Contains(x, y))
-                {
-                    continue;
-                }
-
-                byte effectiveAlpha = ToByte((pixel.Color.A / 255f) * opacity);
-                if (effectiveAlpha == 0)
-                {
-                    continue;
-                }
-
-                Rgba32 src = pixel.Color with { A = effectiveAlpha };
-                sprite[x, y] = Composite(src, sprite[x, y], layer.BlendMode);
+                sprite[x, y] = Composite(pixel.Color with { A = effectiveAlpha }, sprite[x, y], layer.BlendMode);
             }
         }
     }
@@ -100,41 +101,35 @@ public static class OverridePass
 
         switch (op.Op)
         {
-            case SemanticOpKind.Erase:
-                tones[x, y] = ToneTexel.Empty;
-                break;
+            case SemanticOpKind.Erase: tones[x, y] = ToneTexel.Empty; break;
+            case SemanticOpKind.Set: ApplySetOp(tones, palette, op, x, y); break;
+            case SemanticOpKind.Delta: ApplyDeltaOp(tones, palette, op, x, y); break;
+            default: throw new ArgumentOutOfRangeException(nameof(op), op.Op, "Unsupported semantic override operation.");
+        }
+    }
 
-            case SemanticOpKind.Set:
-                if (op.Kind == ToneKind.Empty || op.Material == MaterialSlot.None)
-                {
-                    tones[x, y] = ToneTexel.Empty;
-                    return;
-                }
+    private static void ApplySetOp(ToneMap tones, ScenePalette palette, SemanticOverrideOp op, int x, int y)
+    {
+        if (op.Kind == ToneKind.Empty || op.Material == MaterialSlot.None)
+        {
+            tones[x, y] = ToneTexel.Empty;
+            return;
+        }
 
-                if (!palette.TryGet(op.Material, out SurfaceStyle? style))
-                {
-                    return;
-                }
+        if (palette.TryGet(op.Material, out SurfaceStyle? style))
+        {
+            tones[x, y] = new ToneTexel(op.Kind, op.Material, Math.Clamp(op.Tone, 0, style.Ramp.Count - 1));
+        }
+    }
 
-                int clampedTone = Math.Clamp(op.Tone, 0, style.Ramp.Count - 1);
-                tones[x, y] = new ToneTexel(op.Kind, op.Material, clampedTone);
-                break;
-
-            case SemanticOpKind.Delta:
-                ToneTexel current = tones[x, y];
-                if (current.Kind == ToneKind.Empty || current.Material == MaterialSlot.None)
-                {
-                    return;
-                }
-
-                if (!palette.TryGet(current.Material, out SurfaceStyle? currentStyle))
-                {
-                    return;
-                }
-
-                int nextTone = Math.Clamp(current.Tone + op.ToneDelta, 0, currentStyle.Ramp.Count - 1);
-                tones[x, y] = current with { Tone = nextTone };
-                break;
+    private static void ApplyDeltaOp(ToneMap tones, ScenePalette palette, SemanticOverrideOp op, int x, int y)
+    {
+        ToneTexel current = tones[x, y];
+        if (current.Kind != ToneKind.Empty
+            && current.Material != MaterialSlot.None
+            && palette.TryGet(current.Material, out SurfaceStyle? currentStyle))
+        {
+            tones[x, y] = current with { Tone = Math.Clamp(current.Tone + op.ToneDelta, 0, currentStyle.Ramp.Count - 1) };
         }
     }
 
@@ -162,9 +157,10 @@ public static class OverridePass
 
         (float br, float bg, float bb) = mode switch
         {
+            RgbaBlendMode.Normal => (sr, sg, sb),
             RgbaBlendMode.Multiply => (sr * dr, sg * dg, sb * db),
             RgbaBlendMode.Add => (MathF.Min(1f, sr + dr), MathF.Min(1f, sg + dg), MathF.Min(1f, sb + db)),
-            _ => (sr, sg, sb),
+            _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, "Unsupported RGBA blend mode."),
         };
 
         float invOut = 1f / outA;

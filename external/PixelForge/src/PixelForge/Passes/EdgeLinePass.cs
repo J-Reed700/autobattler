@@ -1,4 +1,5 @@
 using System.Numerics;
+using PixelForge.Imaging;
 using PixelForge.Rendering;
 using PixelForge.Shading;
 
@@ -52,21 +53,9 @@ public sealed class EdgeLinePass(float depthJump, float creaseCosine)
                 continue;
             }
 
-            if (IsSeam(self, other))
+            if (IsSeam(self, other) || IsConcaveCrease(self, other, tone.Tone, source.At(x + dx, y + dy).Tone, ref convex))
             {
                 return tone with { Kind = ToneKind.InnerLine, Tone = 0 };
-            }
-
-            float standoff = Vector3.Dot(other.Position - self.Position, self.Normal);
-            if (Vector3.Dot(self.Normal, other.Normal) < creaseCosine && MathF.Abs(standoff) <= depthJump)
-            {
-                // Symmetric in both normals, so the sign can't flip on pixels sitting exactly on the edge.
-                bool foldsAway = Vector3.Dot(self.Normal - other.Normal, other.Position - self.Position) < 0f;
-                convex |= foldsAway;
-                if (!foldsAway && tone.Tone <= source.At(x + dx, y + dy).Tone)
-                {
-                    return tone with { Kind = ToneKind.InnerLine, Tone = 0 };
-                }
             }
         }
 
@@ -77,6 +66,20 @@ public sealed class EdgeLinePass(float depthJump, float creaseCosine)
 
         int maxTone = palette is not null ? palette[tone.Material].Ramp.Count - 1 : int.MaxValue;
         return tone with { Tone = Math.Min(tone.Tone + 1, maxTone) };
+    }
+
+    private bool IsConcaveCrease(GBufferTexel self, GBufferTexel other, int selfTone, int otherTone, ref bool convex)
+    {
+        float standoff = Vector3.Dot(other.Position - self.Position, self.Normal);
+        if (Vector3.Dot(self.Normal, other.Normal) >= creaseCosine || MathF.Abs(standoff) > depthJump)
+        {
+            return false;
+        }
+
+        // Symmetric in both normals, so the sign can't flip on pixels sitting exactly on the edge.
+        bool foldsAway = Vector3.Dot(self.Normal - other.Normal, other.Position - self.Position) < 0f;
+        convex |= foldsAway;
+        return !foldsAway && selfTone <= otherTone;
     }
 
     private bool IsSeam(GBufferTexel self, GBufferTexel other)

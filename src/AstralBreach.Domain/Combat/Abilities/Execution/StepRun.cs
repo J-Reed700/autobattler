@@ -22,7 +22,7 @@ internal sealed class StepRun
         Context = context;
         _riders = riders;
         _kinds = kinds;
-        StartStars = context.Battle.Stars;
+        StartEmbers = context.Battle.Embers;
         StartConduit = context.Battle.Conduit;
     }
 
@@ -30,7 +30,7 @@ internal sealed class StepRun
 
     public IBattleCombatContext Battle => Context.Battle;
 
-    public int StartStars { get; }
+    public int StartEmbers { get; }
 
     public int StartConduit { get; }
 

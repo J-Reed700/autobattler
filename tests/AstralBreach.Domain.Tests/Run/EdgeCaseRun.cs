@@ -21,7 +21,7 @@ internal static class EdgeCaseRun
         0,
         new UnitDefId("unit_cmd_guard"),
         "Guard",
-        "vanguard",
+        FactionTag.Aegis,
         new CommanderBlurb("Tester", "Test commander."),
         new StartingKit(StarterRelicId, [UnitCardId, OrderCardId, UnitCardId, OrderCardId, UnitCardId, OrderCardId]));
 
@@ -36,16 +36,16 @@ internal static class EdgeCaseRun
     /// <summary>The starter deck's two cards.</summary>
     public static IReadOnlyList<CardDefinition> Cards { get; } =
     [
-        new(UnitCardId, "Trooper", "Unit", FactionTag: "vanguard", new CardCost(1),
+        new(UnitCardId, "Trooper", "Unit", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_trooper")), Rarity: CardRarity.Starter),
-        new(OrderCardId, "Strike", "Order", FactionTag: "vanguard", new CardCost(1),
+        new(OrderCardId, "Strike", "Order", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Starter),
     ];
 
     /// <summary>The commander's starting relic.</summary>
     public static IReadOnlyList<RelicDefinition> Relics { get; } =
     [
-        new(StarterRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: "vanguard"),
+        new(StarterRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: FactionTag.Aegis),
     ];
 
     /// <summary>Content of the commander's unit, its relic and <paramref name="cards"/>, on <paramref name="map"/>.</summary>
@@ -56,9 +56,9 @@ internal static class EdgeCaseRun
         TestRuns.Start(Commander, map, seed, content);
 
     public static CardDefinition UnitCard(string id, CardRarity rarity = CardRarity.Common) =>
-        new(new CardDefId(id), id, "Unit", FactionTag: "vanguard", new CardCost(1), new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_" + id)), Rarity: rarity);
+        new(new CardDefId(id), id, "Unit", FactionTag: FactionTag.Aegis, new CardCost(1), new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_" + id)), Rarity: rarity);
 
-    public static CardDefinition OrderCard(string id, CardRarity rarity, string factionTag = "vanguard") =>
+    public static CardDefinition OrderCard(string id, CardRarity rarity, FactionTag factionTag = FactionTag.Aegis) =>
         new(new CardDefId(id), id, "Order", FactionTag: factionTag, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: rarity);
 
     /// <summary>An act map whose first room is <paramref name="firstRoom"/> and whose second is the boss.</summary>

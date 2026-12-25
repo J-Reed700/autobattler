@@ -6,7 +6,7 @@ namespace AstralBreach.Gate.Running;
 internal sealed class CommandExecutor(CommandLines commands) : IStepExecutor
 {
     public Task<ProcessResult> RestoreAsync(string log, CancellationToken cancellation) =>
-        ProcessRunner.RunAsync(commands.Restore(), log, cancellation);
+        ProcessRunner.RunSequenceAsync([commands.Restore(), commands.Restore(GateProjects.PixelForgeTests)], log, cancellation);
 
     public Task<ProcessResult> BuildAsync(BuildTarget target, string log, CancellationToken cancellation) =>
         ProcessRunner.RunAsync(commands.Build(target), log, cancellation);

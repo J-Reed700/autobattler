@@ -6,6 +6,6 @@ namespace AstralBreach.Client.Scenes.UI.Leaderboard;
 internal sealed record LeaderboardMatrixRowModel(
     CommanderDefId CommanderId,
     string CommanderName,
-    string FactionTag,
+    FactionTag FactionTag,
     IReadOnlyList<bool> ClearedDepths,
     int ClearedCount);

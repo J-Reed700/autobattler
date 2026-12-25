@@ -71,7 +71,7 @@ public sealed class EnergyPacingTests
             new RelicDefId("cryo_capacitor"),
             "Cryo-Capacitor",
             "Carry unspent Energy and +2 Max Energy.",
-            Modifiers: new RelicPassiveModifiers(new RelicCommandModifiers(BonusMaxEnergy: 2, PreserveUnspentEnergy: true)), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(new RelicCommandModifiers(BonusMaxEnergy: 2, PreserveUnspentEnergy: true)), FactionTag: FactionTag.Neutral);
 
         BattleAggregate battle = SystemsBattle.Create(new() { Relics = [cryoRelic] });
 
@@ -107,7 +107,7 @@ public sealed class EnergyPacingTests
             new CardDefId("card_aether_extractor"),
             "Aether Extractor",
             "Deploy Aether Extractor",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(Energy: 2),
             new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, DeployUnitDefId: AetherExtractorId));
 

@@ -14,7 +14,7 @@ internal static class CatalogDeckCards
 {
     /// <summary>The card in the deck at its printed cost, with no upgrade, enchantment or gear, and none to take.</summary>
     public static RunCardSnapshot DeckCard(this IContentCatalog catalog, int runCardId, CardDefinition card) =>
-        new(new RunCardId(runCardId), card, IsHero(catalog, card), RunSnapshots.PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 0));
+        new(new RunCardId(runCardId), card, IsHero(catalog, card), RunSnapshots.PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 0), DeployedStats(catalog, card, upgradeLevel: 0));
 
     /// <summary>The card at its printed cost, able to take an upgrade that lowers that cost by 1 Energy.</summary>
     public static RunCardSnapshot Upgradable(this IContentCatalog catalog, int runCardId, CardDefinition card) => new(
@@ -23,11 +23,17 @@ internal static class CatalogDeckCards
         IsHero(catalog, card),
         RunSnapshots.PrintedCost(card),
         Forge(card, new CardUpgradeSnapshot(Level: 1, new EnergyCostSnapshot(card.Cost.Energy - 1, IsXCost: false, XBonus: 0))),
-        Loadout(card, upgradeLevel: 0));
+        Loadout(card, upgradeLevel: 0),
+        DeployedStats(catalog, card, upgradeLevel: 0));
 
     /// <summary>The card once upgraded, able to take no further upgrade.</summary>
     public static RunCardSnapshot Upgraded(this IContentCatalog catalog, int runCardId, CardDefinition card) =>
-        new(new RunCardId(runCardId), card, IsHero(catalog, card), RunSnapshots.PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1));
+        new(new RunCardId(runCardId), card, IsHero(catalog, card), RunSnapshots.PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1), DeployedStats(catalog, card, upgradeLevel: 1));
+
+    private static UnitStats? DeployedStats(IContentCatalog catalog, CardDefinition card, int upgradeLevel) =>
+        card.Play.DeployUnitDefId is { } unitId && catalog.Units.TryGetValue(unitId, out UnitDefinition? unit)
+            ? unit.BaseStats.WithCardUpgradeBonus(upgradeLevel)
+            : null;
 
     /// <summary><paramref name="card"/> after the forge has raised its permanent starting tier to <paramref name="startingTier"/>.</summary>
     public static RunCardSnapshot Ascended(this RunCardSnapshot card, int startingTier) =>

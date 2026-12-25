@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -40,7 +41,7 @@ internal static class AuraParticles
             BlendMode = BaseMaterial3D.BlendModeEnum.Add,
             BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles,
             AlbedoTexture = GlowTexture(),
-            AlbedoColor = new Color(paint.Secondary.R * 1.95f, paint.Secondary.G * 1.95f, paint.Secondary.B * 1.95f, 0.82f)
+            AlbedoColor = AstralPalette.ScaleRgb(paint.Secondary, 1.95f, 0.82f)
         };
         return new GpuParticles3D
         {
@@ -77,8 +78,8 @@ internal static class AuraParticles
     {
         var gradient = new Gradient();
         gradient.SetColor(0, Colors.White);
-        gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
-        gradient.AddPoint(GlowShoulder, new Color(1.0f, 1.0f, 1.0f, 0.42f));
+        gradient.SetColor(1, BoardPalette.TransparentWhite);
+        gradient.AddPoint(GlowShoulder, BoardPalette.AuraGlowShoulder);
         return new GradientTexture2D
         {
             Width = 32,
@@ -93,8 +94,8 @@ internal static class AuraParticles
     private static GradientTexture1D LifetimeRamp()
     {
         var gradient = new Gradient();
-        gradient.SetColor(0, new Color(1.0f, 1.0f, 1.0f, 0.0f));
-        gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
+        gradient.SetColor(0, BoardPalette.TransparentWhite);
+        gradient.SetColor(1, BoardPalette.TransparentWhite);
         gradient.AddPoint(0.18f, Colors.White);
         gradient.AddPoint(0.72f, Colors.White);
         return new GradientTexture1D { Width = 64, Gradient = gradient };

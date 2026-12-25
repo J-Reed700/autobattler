@@ -43,8 +43,7 @@ internal static class BulwarkCommanderDefense
             return null;
         }
 
-        IEnumerable<PositionedUnit> close = enemies.Where(e => IsCloseAttacker(leader, e, threat));
-        if (PickTopAttacker(close, actor, leader, threat) is { } closeAttacker)
+        if (PickTopAttacker(enemies, actor, leader, threat, closeOnly: true) is { } closeAttacker)
         {
             return new TargetSelection(closeAttacker, TargetReason.CommanderDefense);
         }
@@ -54,7 +53,7 @@ internal static class BulwarkCommanderDefense
             return null;
         }
 
-        return PickTopAttacker(enemies, actor, leader, threat) is { } distantAttacker
+        return PickTopAttacker(enemies, actor, leader, threat, closeOnly: false) is { } distantAttacker
             ? new TargetSelection(distantAttacker, TargetReason.CommanderDefense)
             : null;
     }
@@ -87,15 +86,35 @@ internal static class BulwarkCommanderDefense
     }
 
     private static PositionedUnit? PickTopAttacker(
-        IEnumerable<PositionedUnit> candidates,
+        IReadOnlyList<PositionedUnit> candidates,
         PositionedUnit actor,
         PositionedUnit leader,
-        IReadOnlyThreatTable threat)
+        IReadOnlyThreatTable threat,
+        bool closeOnly)
     {
         Faction faction = leader.Unit.Faction;
-        return ThreatRanking.SelectTop(
-            candidates,
-            candidate => threat.CommanderThreatOf(faction, candidate.Unit.Id),
-            candidate => (leader.DistanceTo(candidate), actor.DistanceTo(candidate), candidate.Unit.Id))?.Item;
+        PositionedUnit? best = null;
+        double bestThreat = double.NegativeInfinity;
+        (int LeaderDist, int ActorDist, UnitId Id) bestTie = default;
+
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            PositionedUnit candidate = candidates[i];
+            double score = threat.CommanderThreatOf(faction, candidate.Unit.Id);
+            if (score <= 0.0 || (closeOnly && leader.DistanceTo(candidate) > BulwarkMovementPolicy.VipThreatRadius))
+            {
+                continue;
+            }
+
+            var tie = (leader.DistanceTo(candidate), actor.DistanceTo(candidate), candidate.Unit.Id);
+            if (!best.HasValue || ThreatRanking.IsBetter(score, tie, bestThreat, bestTie))
+            {
+                best = candidate;
+                bestThreat = score;
+                bestTie = tie;
+            }
+        }
+
+        return best;
     }
 }

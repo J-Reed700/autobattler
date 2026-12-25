@@ -27,13 +27,17 @@ internal static class RunSnapshotBuilder
     private static RoomOutcomeSnapshot? LastOutcome(RoomOutcome? outcome) =>
         outcome is null ? null : new RoomOutcomeSnapshot(outcome.Kind, outcome.Salvage, outcome.ResultText);
 
-    private static RunCommanderSnapshot Commander(RunAggregate run) => new(
-        run.Commander,
-        run.CurrentHp,
-        run.MaxHp,
-        [.. run.CommanderEquippedItemIds],
-        new ForgeRestSnapshot(
-            ForgeRest.MaxHpPercent, ForgeRest.Heal(run.MaxHp), ForgeRest.HpAfter(run.CurrentHp, run.MaxHp)));
+    private static RunCommanderSnapshot Commander(RunAggregate run)
+    {
+        int hpAfter = ForgeRest.HpAfter(run.CurrentHp, run.MaxHp);
+        return new(
+            run.Commander,
+            run.CurrentHp,
+            run.MaxHp,
+            [.. run.CommanderEquippedItemIds],
+            new ForgeRestSnapshot(
+                ForgeRest.MaxHpPercent, ForgeRest.Heal(run.MaxHp), hpAfter, hpAfter - run.CurrentHp));
+    }
 
     private static RunInventorySnapshot Inventory(RunAggregate run, IContentCatalog catalog) => new(
         Salvage: run.Salvage,
@@ -48,6 +52,15 @@ internal static class RunSnapshotBuilder
         CardDefinition cardDef = catalog.GetCard(entry.CardDefId);
         CardEnchantmentDefinition? enchantment = entry.EnchantmentId.HasValue
             ? catalog.GetEnchantment(entry.EnchantmentId.Value)
+            : null;
+
+        UnitStats? deployedStats = cardDef.Play.DeployUnitDefId is { } unitId
+            ? DeployedUnitStats.For(
+                catalog.GetUnit(unitId),
+                entry.StartingTier,
+                entry.UpgradeLevel,
+                enchantment,
+                entry.EquippedItemIds.Select(catalog.GetItem))
             : null;
 
         return new RunCardSnapshot(
@@ -65,7 +78,8 @@ internal static class RunSnapshotBuilder
                 Enchantment: enchantment,
                 Gear: new RunCardGearSnapshot(
                     CanCarryItems: RunCardKinds.CanCarryItems(cardDef),
-                    EquippedItemIds: [.. entry.EquippedItemIds])));
+                    EquippedItemIds: [.. entry.EquippedItemIds])),
+            DeployedStats: deployedStats);
     }
 
     private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(
@@ -73,7 +87,7 @@ internal static class RunSnapshotBuilder
         ActiveEvent: run.ActiveEventId is { } eventId
             ? new AnomalyEventSnapshot(
                 catalog.GetAnomalyEvent(eventId),
-                [.. run.OpenShrineChoices().Select(static c => new AnomalyChoiceSnapshot(c.Index, c.Choice, c.Refusal))])
+                [.. run.OpenShrineChoices().Select(static c => new AnomalyChoiceSnapshot(c.Index, c.Choice, c.Refusal, c.SalvageAffordable))])
             : null,
         PendingActTransition: run.PendingActTransition is { } transition ? RunPhaseStateMapper.ToSnapshot(transition) : null,
         VictoryCosmeticReward: run.VictoryCosmeticReward,

@@ -2208,8 +2208,8 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       },
       {
         "kind": "targeted",
@@ -2239,8 +2239,8 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 2
+        "kind": "gainEmbers",
+        "embers": 2
       },
       {
         "kind": "targeted",
@@ -2270,8 +2270,8 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       },
       {
         "kind": "targeted",
@@ -2310,8 +2310,8 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       },
       {
         "kind": "targeted",
@@ -2401,7 +2401,7 @@
     "id": "aug_arm_gilded_plate",
     "name": "Gilded Plate",
     "description": "Plating: +18 Max HP, +2 Armor, +3 Thorns, and 8 Shield on equip.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 18,
     "bonusArmor": 2,
     "bonusThorns": 3,
@@ -2414,7 +2414,7 @@
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 22,
     "bonusFlux": 6,
     "effects": [
@@ -2592,7 +2592,7 @@
     "eventKind": "PolarityShifted",
     "priority": "Augment",
     "scope": "Any",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 16,
     "bonusFlux": 3,
     "bonusArmor": 2,
@@ -2725,84 +2725,6 @@
     ]
   },
   {
-    "id": "innate_repulsor_pulse",
-    "name": "Repulsor Wave",
-    "description": "At the start of each Clash Pulse, knock back enemies within radius 2 for 7 collision damage (6 Kinetic base) and grant 8 Shield to adjacent allies.",
-    "eventKind": "PulseStarted",
-    "priority": "Innate",
-    "scope": "Any",
-    "slotCategory": "Augment",
-    "effects": [
-      {
-        "kind": "targeted",
-        "targets": {
-          "kind": "withinRadius",
-          "side": "Enemies",
-          "center": {
-            "firstOf": [
-              "TargetHex",
-              "SourceHex"
-            ]
-          },
-          "radius": 2
-        },
-        "actions": [
-          {
-            "kind": "knockback",
-            "awayFrom": {
-              "firstOf": [
-                "TargetHex",
-                "SourceHex"
-              ]
-            },
-            "distance": 1,
-            "collisionDamage": {
-              "kind": "fluxScaled",
-              "base": 7,
-              "fluxRatio": 0.0
-            }
-          },
-          {
-            "kind": "damage",
-            "damageType": "Kinetic",
-            "amount": {
-              "kind": "half",
-              "of": {
-                "kind": "fluxScaled",
-                "base": 7,
-                "fluxRatio": 0.0
-              },
-              "atLeast": 6
-            }
-          }
-        ]
-      },
-      {
-        "kind": "targeted",
-        "targets": {
-          "kind": "adjacent",
-          "side": "Allies",
-          "center": {
-            "firstOf": [
-              "SourceHex",
-              "TargetHex"
-            ]
-          }
-        },
-        "actions": [
-          {
-            "kind": "grantShield",
-            "amount": {
-              "kind": "fluxScaled",
-              "base": 8,
-              "fluxRatio": 0.0
-            }
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "aug_arm_piston_gauntlets",
     "name": "Piston Gauntlets",
     "description": "Weapon: +4 Attack, +1 Armor. Whenever this unit Hex-Shifts, deal 5 Kinetic damage to adjacent enemies.",
@@ -2847,7 +2769,7 @@
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 24,
     "bonusArmor": 3,
     "bonusThorns": 3,
@@ -2884,7 +2806,7 @@
     "id": "aug_arm_aegis_carapace",
     "name": "Aegis Carapace",
     "description": "Plating: +24 Max HP, +3 Armor, +3 Thorns, and grant 14 Shield on attach.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 24,
     "bonusArmor": 3,
     "bonusThorns": 3,
@@ -2897,7 +2819,7 @@
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 24,
     "bonusArmor": 2,
     "effects": [
@@ -2983,7 +2905,7 @@
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusFlux": 10,
     "effects": [
       {
@@ -3177,15 +3099,15 @@
   {
     "id": "aug_arm_crucible_sledge",
     "name": "Crucible Sledge",
-    "description": "Weapon: +8 Attack, +15 Max HP. Each Clash Pulse generates +1 \u2739 Ember.",
+    "description": "Weapon: +8 Attack, +15 Max HP. Each Clash Pulse generates +1 ✹ Ember.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
     "slotCategory": "Weapon",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       }
     ],
     "bonusMaxHp": 15,
@@ -3195,7 +3117,7 @@
     "id": "aug_arm_bastion_rivets",
     "name": "Slag-Iron Rivets",
     "description": "Plating: +28 Max HP, +3 Armor, +6 Thorns. Grants 16 Shield when equipped.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 28,
     "bonusArmor": 3,
     "bonusThorns": 6,
@@ -3208,7 +3130,7 @@
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "effects": [
       {
         "kind": "forgeConstruct",
@@ -3255,7 +3177,7 @@
     "eventKind": "PolarityShifted",
     "priority": "Augment",
     "scope": "Any",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "effects": [
       {
         "kind": "targeted",
@@ -3284,7 +3206,7 @@
     "eventKind": "PolarityShifted",
     "priority": "Augment",
     "scope": "Any",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "effects": [
       {
         "kind": "gainConduit",
@@ -3330,7 +3252,7 @@
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "effects": [
       {
         "kind": "targeted",
@@ -3357,7 +3279,7 @@
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "effects": [
       {
         "kind": "targeted",
@@ -3424,7 +3346,7 @@
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "effects": [
       {
         "kind": "targeted",
@@ -3476,7 +3398,7 @@
     "eventKind": "UnitDied",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "effects": [
       {
         "kind": "targeted",
@@ -3514,7 +3436,7 @@
     "eventKind": "ShieldGained",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "effects": [
       {
         "kind": "targeted",
@@ -3567,7 +3489,7 @@
     "id": "aug_arm_titan_plating",
     "name": "Titan Blast-Plating",
     "description": "Plating: +48 Max HP, +5 Armor, +8 Thorns, and grant 24 Shield on attach.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 48,
     "bonusArmor": 5,
     "bonusThorns": 8,
@@ -3577,7 +3499,7 @@
     "id": "aug_arm_command_standard",
     "name": "Field Officer Standard",
     "description": "Module: +16 Max HP, +5 Attack, +5 Flux. Grants 18 Shield and promotes target 1 Tier on equip.",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 16,
     "bonusAttack": 5,
     "bonusFlux": 5,
@@ -3591,7 +3513,7 @@
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "effects": [
       {
         "kind": "targeted",
@@ -3619,15 +3541,15 @@
   {
     "id": "innate_banner_forge_foundry",
     "name": "Foundry Bellows",
-    "description": "Each Clash Pulse, generates +1 \u2739 Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
+    "description": "Each Clash Pulse, generates +1 ✹ Ember and Tempers your Sovereign Colossus (+3 Attack, +8 Max HP, +8 Shield).",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       },
       {
         "kind": "forgeConstruct",
@@ -4281,15 +4203,15 @@
   {
     "id": "item_trig_star_core",
     "name": "Star-Core Matrix",
-    "description": "Each Clash Pulse, grants +1 \u2739 Ember.",
+    "description": "Each Clash Pulse, grants +1 ✹ Ember.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       }
     ]
   },
@@ -4409,15 +4331,15 @@
   {
     "id": "ench_trig_star_tempered",
     "name": "Ember-Bound Pulse",
-    "description": "Each Clash Pulse, grants +1 \u2739 Ember.",
+    "description": "Each Clash Pulse, grants +1 ✹ Ember.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
     "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       }
     ]
   },
@@ -5381,7 +5303,7 @@
     "id": "aug_neutral_chevron_plate",
     "name": "Chevron Plate",
     "description": "Plating: +14 Max HP, +2 Armor. Promotes target 1 Tier on attach.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 14,
     "bonusArmor": 2,
     "promotesTargetOnAttach": true
@@ -5413,7 +5335,7 @@
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 12,
     "bonusAttack": 3,
     "promotesTargetOnAttach": true,
@@ -5447,7 +5369,7 @@
     "id": "aug_neutral_warlord_crest",
     "name": "Warlord Crest",
     "description": "Plating: +24 Max HP, +3 Armor, +6 Thorns, +20 Shield on attach. Promotes target 1 Tier on attach.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 24,
     "bonusArmor": 3,
     "bonusThorns": 6,
@@ -5470,7 +5392,7 @@
     "id": "aug_aegis_radiant_investiture",
     "name": "Radiant Investiture",
     "description": "Plating: +18 Max HP, +3 Armor, +24 Shield on attach. Promotes target 1 Tier on attach.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 18,
     "bonusArmor": 3,
     "grantShieldOnAttach": 24,
@@ -5480,7 +5402,7 @@
     "id": "aug_forge_starforged_crest",
     "name": "Starforged Crest",
     "description": "Plating: +22 Max HP, +4 Attack, +3 Armor, +22 Shield on attach. Promotes target 1 Tier on attach.",
-    "slotCategory": "Armor",
+    "slotCategory": "Plating",
     "bonusMaxHp": 22,
     "bonusAttack": 4,
     "bonusArmor": 3,
@@ -5491,7 +5413,7 @@
     "id": "aug_eclipse_syzygy_mantle",
     "name": "Syzygy Mantle",
     "description": "Module: +14 Max HP, +5 Flux, +16 Shield on attach. Promotes target 1 Tier on attach.",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 14,
     "bonusFlux": 5,
     "grantShieldOnAttach": 16,
@@ -5514,7 +5436,7 @@
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 12,
     "bonusArmor": 2,
     "effects": [
@@ -5555,7 +5477,7 @@
     "eventKind": "AbilityCast",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 10,
     "bonusFlux": 5,
     "effects": [
@@ -5591,7 +5513,7 @@
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "scope": "Owner",
-    "slotCategory": "Aura",
+    "slotCategory": "Module",
     "bonusMaxHp": 12,
     "bonusHaste": 0.1,
     "effects": [
@@ -5853,8 +5775,8 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "kind": "gainStars",
-        "stars": 1
+        "kind": "gainEmbers",
+        "embers": 1
       },
       {
         "kind": "targeted",

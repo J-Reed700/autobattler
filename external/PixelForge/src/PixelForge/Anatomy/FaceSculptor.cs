@@ -16,7 +16,7 @@ public static class FaceSculptor
         HumanSkeleton skeleton,
         MaterialSlot skin,
         MaterialSlot brows,
-        bool sculptFeatures = true)
+        EyeDetail eyes)
     {
         ArgumentNullException.ThrowIfNull(model);
         ArgumentNullException.ThrowIfNull(skeleton);
@@ -29,9 +29,15 @@ public static class FaceSculptor
             .Ellipsoid(new Vector3(0f, 0.02f, 0.085f) * h, new Vector3(0.075f, 0.02f, 0.03f) * h, skin, null, 0.02f * h)
             .Add(new RoundConeShape(new Vector3(0f, 0f, 0.105f) * h, new Vector3(0f, -0.045f, 0.125f) * h, 0.008f * h, 0.016f * h), Vector3.Zero, skin, null, 0.015f * h)
             .Pair(new EllipsoidShape(new Vector3(0.015f, 0.03f, 0.02f) * h), new Vector3(0.095f, -0.01f, 0f) * h, skin, null, 0.01f * h);
-        if (sculptFeatures)
+        switch (eyes)
         {
-            Features(head, h, brows);
+            case EyeDetail.Sculpted3D:
+                Features(head, h, brows);
+                break;
+            case EyeDetail.RecessedForStamp:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(eyes), eyes, "Unsupported eye detail.");
         }
     }
 

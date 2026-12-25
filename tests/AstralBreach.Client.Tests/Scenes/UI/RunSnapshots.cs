@@ -12,12 +12,16 @@ namespace AstralBreach.Client.Tests.Scenes.UI;
 internal static class RunSnapshots
 {
     /// <summary>The commander at <paramref name="currentHp"/> of <paramref name="maxHp"/>, carrying no gear.</summary>
-    public static RunCommanderSnapshot Commander(CommanderDefinition commander, int currentHp, int maxHp) => new(
-        commander,
-        currentHp,
-        maxHp,
-        EquippedItemIds: [],
-        new ForgeRestSnapshot(ForgeRest.MaxHpPercent, ForgeRest.Heal(maxHp), ForgeRest.HpAfter(currentHp, maxHp)));
+    public static RunCommanderSnapshot Commander(CommanderDefinition commander, int currentHp, int maxHp)
+    {
+        int hpAfter = ForgeRest.HpAfter(currentHp, maxHp);
+        return new(
+            commander,
+            currentHp,
+            maxHp,
+            EquippedItemIds: [],
+            new ForgeRestSnapshot(ForgeRest.MaxHpPercent, ForgeRest.Heal(maxHp), hpAfter, hpAfter - currentHp));
+    }
 
     /// <summary>What the run owns: the given deck, relics and stash, with as many gear slots a unit as the run gives.</summary>
     public static RunInventorySnapshot Inventory(

@@ -21,4 +21,14 @@ public sealed class UnitVitalsTests
         Assert.Equal(0.0f, UnitVitals.ShieldRatio(unit));
         Assert.Equal(0.0f, UnitVitals.HpRatio(unit));
     }
+
+    [Fact]
+    public void ManaRatioTracksFillClampedBetweenZeroAndOne()
+    {
+        var unit = StandeeUnits.Of(Faction.Player).Shielded(0, 20);
+        Assert.Equal(0.0f, UnitVitals.ManaRatio(unit with { Stats = unit.Stats with { MaxMana = 0 }, Condition = unit.Condition with { Mana = 5.0 } }));
+        Assert.Equal(0.5f, UnitVitals.ManaRatio(unit with { Stats = unit.Stats with { MaxMana = 10 }, Condition = unit.Condition with { Mana = 5.0 } }));
+        Assert.Equal(1.0f, UnitVitals.ManaRatio(unit with { Stats = unit.Stats with { MaxMana = 10 }, Condition = unit.Condition with { Mana = 25.0 } }));
+        Assert.Equal(0.0f, UnitVitals.ManaRatio(unit with { Stats = unit.Stats with { MaxMana = 10 }, Condition = unit.Condition with { Mana = -2.0 } }));
+    }
 }

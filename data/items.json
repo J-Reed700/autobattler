@@ -16,7 +16,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "item_overclocked_injector",
@@ -35,7 +36,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_thorns_carapace",
@@ -54,7 +56,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 6,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentArmor"
   },
   {
     "id": "item_mana_prism",
@@ -73,7 +76,8 @@
     "startingManaPercent": 0.5,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_aegis_core",
@@ -92,7 +96,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentArmor"
   },
   {
     "id": "item_flux_amplifier",
@@ -111,7 +116,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_executioners_edge",
@@ -130,7 +136,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.18,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "item_blight_reactor",
@@ -149,7 +156,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": "item_trig_blight_reactor"
+    "grantedAugmentId": "item_trig_blight_reactor",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_energy_harvester_rig",
@@ -168,7 +176,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": "item_trig_energy_harvester"
+    "grantedAugmentId": "item_trig_energy_harvester",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_phase_cloak",
@@ -187,7 +196,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": "item_trig_phase_cloak"
+    "grantedAugmentId": "item_trig_phase_cloak",
+    "artKind": "AugmentArmor"
   },
   {
     "id": "item_stasis_emitter",
@@ -206,7 +216,8 @@
     "startingManaPercent": 0.0,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": "item_trig_stasis_emitter"
+    "grantedAugmentId": "item_trig_stasis_emitter",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_chrono_greaves",
@@ -225,16 +236,18 @@
     "startingManaPercent": 0.3,
     "thornsDamage": 0,
     "executeThresholdPercent": 0.0,
-    "grantedAugmentId": null
+    "grantedAugmentId": null,
+    "artKind": "AugmentArmor"
   },
   {
     "id": "item_starlight_cell",
     "name": "Starlight Power Cell",
-    "description": "+20 Max HP, +7 Attack. Generates +1 \u2739 Ember each Clash Pulse.",
+    "description": "+20 Max HP, +7 Attack. Generates +1 ✹ Ember each Clash Pulse.",
     "rarity": "Common",
     "bonusMaxHp": 20,
     "bonusAttack": 7,
-    "grantedAugmentId": "item_trig_star_core"
+    "grantedAugmentId": "item_trig_star_core",
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_shock_ram_greaves",
@@ -243,7 +256,8 @@
     "rarity": "Common",
     "bonusAttack": 6,
     "bonusHaste": 0.2,
-    "grantedAugmentId": "item_trig_shock_ram"
+    "grantedAugmentId": "item_trig_shock_ram",
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "item_dual_phase_prism",
@@ -253,7 +267,8 @@
     "bonusFlux": 10,
     "bonusArmor": 2,
     "grantedAugmentId": "item_trig_eclipse_prism",
-    "bonusManaRegen": 2.0
+    "bonusManaRegen": 2.0,
+    "artKind": "AugmentAura"
   },
   {
     "id": "item_siphon_rig",
@@ -262,7 +277,8 @@
     "rarity": "Common",
     "bonusMaxHp": 24,
     "bonusAttack": 5,
-    "bonusLeech": 0.18
+    "bonusLeech": 0.18,
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "item_volatile_capacitor",
@@ -271,7 +287,8 @@
     "rarity": "Rare",
     "bonusFlux": 16,
     "bonusCritChance": 0.15,
-    "bonusManaRegen": 3.0
+    "bonusManaRegen": 3.0,
+    "artKind": "AugmentFlux"
   },
   {
     "id": "item_bulwark_exoskeleton",
@@ -281,7 +298,8 @@
     "bonusMaxHp": 45,
     "bonusArmor": 5,
     "startingShield": 30,
-    "thornsDamage": 8
+    "thornsDamage": 8,
+    "artKind": "AugmentArmor"
   },
   {
     "id": "item_apex_warhead",
@@ -291,7 +309,8 @@
     "bonusAttack": 14,
     "bonusFlux": 10,
     "bonusCritChance": 0.25,
-    "executeThresholdPercent": 0.2
+    "executeThresholdPercent": 0.2,
+    "artKind": "AugmentWeapon"
   },
   {
     "id": "item_omni_stabilizer",
@@ -302,6 +321,7 @@
     "bonusHaste": 0.25,
     "bonusManaRegen": 4.0,
     "startingShield": 25,
-    "startingManaPercent": 0.4
+    "startingManaPercent": 0.4,
+    "artKind": "AugmentAura"
   }
 ]

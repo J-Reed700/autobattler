@@ -24,8 +24,8 @@ public sealed class ScenarioLookupTests
     {
         CommanderRoster roster = CommanderRoster.Resolve(ShippedContent.Catalog);
 
-        Assert.Equal(6, roster.ForCardFaction("Neutral").Length);
-        Assert.Equal("vaelis", roster.AuditCommanderFor(FactionTags.Neutral).Id.Value);
+        Assert.Equal(6, roster.ForCardFaction(FactionTag.Neutral).Length);
+        Assert.Equal("vaelis", roster.AuditCommanderFor(FactionTag.Neutral).Id.Value);
     }
 
     [Fact]
@@ -35,17 +35,20 @@ public sealed class ScenarioLookupTests
         CommanderDefinition kaelen = roster.Commanders.Single(c => c.Id.Value == "kaelen");
 
         Assert.Equal(["kaelen"], roster.ForCardFaction(kaelen.FactionTag).Select(c => c.Id.Value));
-        Assert.Equal("kaelen", roster.AuditCommanderFor(kaelen.FactionTag.ToUpperInvariant()).Id.Value);
+        Assert.Equal("kaelen", roster.AuditCommanderFor(kaelen.FactionTag).Id.Value);
     }
 
     [Fact]
     public void AFactionNoCommanderFightsForIsRejected()
     {
-        CommanderRoster roster = CommanderRoster.Resolve(ShippedContent.Catalog);
+        CommanderDefinition kaelen = ShippedContent.Catalog.GetCommander(new CommanderDefId("kaelen"));
+        var catalog = new ModifiedCatalog(ShippedContent.Catalog, [], [kaelen with { FactionTag = FactionTag.Neutral }]);
+        CommanderRoster roster = CommanderRoster.Resolve(catalog);
 
-        KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => roster.ForCardFaction("no_such_faction"));
+        KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => roster.ForCardFaction(kaelen.FactionTag));
 
-        Assert.Contains("no_such_faction", error.Message, StringComparison.Ordinal);
+        Assert.Contains(kaelen.FactionTag.ToString(), error.Message, StringComparison.Ordinal);
+        Assert.Throws<ArgumentOutOfRangeException>(() => roster.ForCardFaction((FactionTag)99));
     }
 
     [Fact]
@@ -105,14 +108,14 @@ public sealed class ScenarioLookupTests
     {
         CommanderDefinition vaelis = ShippedContent.Catalog.GetCommander(new CommanderDefId("vaelis"));
         CommanderDefinition kaelen = ShippedContent.Catalog.GetCommander(new CommanderDefId("kaelen"));
-        CommanderDefinition kaelenInVaelisFaction = kaelen with { FactionTag = vaelis.FactionTag.ToUpperInvariant() };
+        CommanderDefinition kaelenInVaelisFaction = kaelen with { FactionTag = vaelis.FactionTag };
         var catalog = new ModifiedCatalog(ShippedContent.Catalog, [], [kaelenInVaelisFaction]);
 
         InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => CommanderRoster.Resolve(catalog));
 
         Assert.Contains("'vaelis'", error.Message, StringComparison.Ordinal);
         Assert.Contains("'kaelen'", error.Message, StringComparison.Ordinal);
-        Assert.Contains(vaelis.FactionTag, error.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(vaelis.FactionTag.ToString(), error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

@@ -40,6 +40,9 @@ public readonly record struct UnitStats(
     /// <summary>Whether the leech is in its range, from 0 to 0.95, as a stat change keeps it.</summary>
     public bool IsLeechInRange => Leech is >= 0.0 and <= MaxLeech;
 
+    /// <summary>Whether the unit has a mana pool that fills toward an active cast.</summary>
+    public bool HasManaPool => Mana.HasPool;
+
     public UnitStats WithPromotionBonus() => this with
     {
         MaxHp = (int)Math.Round(MaxHp * PromotionMaxHpMultiplier),
@@ -52,9 +55,11 @@ public readonly record struct UnitStats(
         Armor = Armor + PromotionArmor
     };
 
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="upgradeLevel"/> is not a valid card upgrade level.</exception>
     public UnitStats WithCardUpgradeBonus(int upgradeLevel)
     {
-        if (upgradeLevel <= 0)
+        CardUpgradeLevel.Require(upgradeLevel, nameof(upgradeLevel));
+        if (upgradeLevel == 0)
         {
             return this;
         }

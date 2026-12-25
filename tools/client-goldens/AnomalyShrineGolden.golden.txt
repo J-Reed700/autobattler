@@ -2289,15 +2289,6 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 15
   text = "Pack Scrap Into the Coral (+14 Max HP, +14 HP, Lose 50 Salvage)"
   autowrap_mode = 3
-node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
-  position = (166.0000, 0.0000)
-  size = (99.0000, 16.0000)
-  minimum_size = (99.0000, 16.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 11
-  text = "-50 ◈ SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (584.0000, 1.0000)
   size = (136.0000, 38.0000)
@@ -2367,7 +2358,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 26 at frame 27: #9ec6998fe48ad0b5 over 68 blocks
+-- checkpoint 26 at frame 27: #30a598e7f1b6c282 over 68 blocks
 == checkpoint 27 at frame 28: a click on its card, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -2408,7 +2399,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 28 at frame 29: #0418c2ebe976c9e9 over 68 blocks
+-- checkpoint 28 at frame 29: #b418d8fbaf333fea over 68 blocks
 == checkpoint 29 at frame 30: its disabled NEED button, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)

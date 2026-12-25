@@ -15,10 +15,10 @@ public sealed class SectorPreviewMapperTests
 
     private static SectorThreatSnapshot Threat(
         SectorModifier modifier = SectorModifier.None,
-        double hp = 1.0,
-        double atk = 1.0,
+        int hpBonusPercent = 0,
+        int atkBonusPercent = 0,
         int waves = 1) =>
-        new(SectorModifierRules.For(modifier), hp, atk, waves, Featured: null);
+        new(SectorModifierRules.For(modifier), new EnemyScalingSnapshot(hpBonusPercent, atkBonusPercent), waves, Featured: null);
 
     private static MapNodeSnapshot Fighting(EncounterDefinition encounter, SectorThreatSnapshot? threat = null) =>
         Node(1, 0) with
@@ -79,15 +79,14 @@ public sealed class SectorPreviewMapperTests
     }
 
     [Theory]
-    [InlineData(1.25, 0.9, "Danger +25% HP / -10% ATK.")]
-    [InlineData(0.8, 1.2, "Danger -20% HP / +20% ATK.")]
-    [InlineData(1.0, 1.0, "Danger +0% HP / +0% ATK.")]
-    [InlineData(1.004, 0.996, "Danger +0% HP / +0% ATK.")]
-    public void TheDangerIsTheSectorsScalingOfTheEnemiesAsSignedPercentages(double hp, double attack, string expected)
+    [InlineData(25, -10, "Danger +25% HP / -10% ATK.")]
+    [InlineData(-20, 20, "Danger -20% HP / +20% ATK.")]
+    [InlineData(0, 0, "Danger +0% HP / +0% ATK.")]
+    public void TheDangerIsTheSectorsScalingOfTheEnemiesAsSignedPercentages(int hpBonusPercent, int atkBonusPercent, string expected)
     {
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
 
-        SectorPreview preview = Preview(Fighting(encounter, Threat(hp: hp, atk: attack)));
+        SectorPreview preview = Preview(Fighting(encounter, Threat(hpBonusPercent: hpBonusPercent, atkBonusPercent: atkBonusPercent)));
 
         Assert.EndsWith(expected, preview.Detail);
     }

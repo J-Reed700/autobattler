@@ -29,7 +29,7 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, TwoTone.Of("#c4b68c", 0.10f, 0.05f))
             .Style(MaterialSlot.Trim, TwoTone.Of("#e0b452", 0.10f, 0.05f))
             .Style(MaterialSlot.Stone, TwoTone.Of("#495556", 0.10f, 0.04f))
-            .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#5fffd0"), mint), 0f, 1f,
+            .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#5fffd0"), mint), 0f,
                 true))
             .Glow(Rgb.FromHex("#5fffd0"))
             .Backdropped(Rgb.FromHex("#0f262b"))

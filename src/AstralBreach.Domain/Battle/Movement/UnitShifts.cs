@@ -9,8 +9,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Movement;
 
 /// <summary>
-/// Reports a unit shifted by an ability or an effect rather than by its own move, and gives the unit its own side's
-/// Kinetic synergy shield and attack for it, a few times each pulse.
+/// Reports a unit shifted on the board (a normal step, dash, swap, pull, or knockback), and gives the unit its own
+/// side's Kinetic synergy shield and attack for it, up to <see cref="MaxBuffsPerUnitPerPulse"/> times each pulse.
 /// </summary>
 internal sealed class UnitShifts(
     BattleRoster roster,

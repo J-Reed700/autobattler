@@ -21,12 +21,12 @@ internal static class EncounterMapper
 
     private static EncounterDefinition ToDefinition(EncounterDto encounter, EntryFields fields) => new(
         Id: new EncounterDefId(encounter.Id),
-        Name: fields.StatedText(nameof(encounter.Name), encounter.Name),
+        Name: fields.NonBlankText(nameof(encounter.Name), encounter.Name),
         Spawns: fields.StatedObjects(nameof(encounter.Spawns), encounter.Spawns, Spawn, UnloadedSpawn),
         Tier: fields.Stated(nameof(encounter.Tier), encounter.Tier),
         ActNumber: fields.Stated(nameof(encounter.ActNumber), encounter.ActNumber),
         DoctrineId: fields.OptionalId(nameof(encounter.DoctrineId), encounter.DoctrineId, id => new DoctrineDefId(id)),
-        BoardLayout: encounter.BoardLayout ?? BattlefieldLayout.Standard7x6);
+        BoardLayout: encounter.BoardLayout);
 
     private static EnemySpawnSpec Spawn(EnemySpawnDto spawn, EntryFields fields) => new(
         UnitDefId: fields.Id(nameof(spawn.UnitDefId), spawn.UnitDefId, id => new UnitDefId(id)),
@@ -34,7 +34,7 @@ internal static class EncounterMapper
         Row: fields.Stated(nameof(spawn.Row), spawn.Row),
         SpawnPulse: fields.Stated(nameof(spawn.SpawnPulse), spawn.SpawnPulse),
         IsDoctrineBearer: spawn.IsDoctrineBearer,
-        StartingTier: spawn.StartingTier ?? PromotionTiers.Base);
+        StartingTier: spawn.StartingTier);
 
     private sealed class EncounterDto : ContentEntry
     {
@@ -43,7 +43,7 @@ internal static class EncounterMapper
         public EncounterTier? Tier { get; init; }
         public int? ActNumber { get; init; }
         public string? DoctrineId { get; init; }
-        public BattlefieldLayout? BoardLayout { get; init; }
+        public BattlefieldLayout BoardLayout { get; init; } = BattlefieldLayout.Standard7x6;
     }
 
     private sealed class EnemySpawnDto : KeyCheckedObject
@@ -53,6 +53,6 @@ internal static class EncounterMapper
         public int? Row { get; init; }
         public int? SpawnPulse { get; init; }
         public bool IsDoctrineBearer { get; init; }
-        public int? StartingTier { get; init; }
+        public int StartingTier { get; init; } = PromotionTiers.Base;
     }
 }

@@ -25,7 +25,9 @@ internal sealed class BoardSacrifice
     public IEnumerable<GoldenCue> Play()
     {
         BattleSnapshot snapshot = _stage.Snapshot;
-        CardSnapshot handCard = snapshot.Deck.Hand.FirstOrDefault() ?? throw new InvalidOperationException("The hand holds no card to aim.");
+        CardSnapshot handCard = snapshot.Deck.Hand.Count > 0
+            ? snapshot.Deck.Hand[0]
+            : throw new InvalidOperationException("The hand holds no card to aim.");
         CardTargeting sacrifice = _stage.Catalog.Cards[SacrificeCard].Play.Targeting();
         HexCoord commander = BoardHexes.Commander(snapshot).Position;
         HexCoord ally = BoardHexes.Ally(snapshot, "ally").Position;

@@ -58,9 +58,9 @@ public static partial class Designs
             .Style(MaterialSlot.Trim, Dulled("#b89444", 0.12f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#09070f")))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#2ef09c"), emeraldRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#2ef09c"), emeraldRamp), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#a452ff"), violetRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#a452ff"), violetRamp), 0f, true))
             .Glow(Rgb.FromHex("#2ef09c"))
             .Backdropped(Rgb.FromHex("#120c1e"));
     }

@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using Godot;
 
@@ -84,7 +85,7 @@ internal sealed class SparkVfx : IBoardVfx
 
         float ratio = Mathf.Clamp(_lifetime / _maxLifetime, 0.0f, 1.0f);
         _mesh.Scale = Vector3.One * (_baseScale * (0.25f + (0.75f * ratio)));
-        _material.AlbedoColor = new Color(_color.R, _color.G, _color.B, ratio);
+        _material.AlbedoColor = AstralPalette.WithAlpha(_color, ratio);
     }
 
     public void Free() => _mesh.QueueFree();

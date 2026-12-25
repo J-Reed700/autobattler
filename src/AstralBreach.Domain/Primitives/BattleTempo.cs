@@ -6,5 +6,14 @@ public static class BattleTempo
     public const int TicksPerSecond = 20;
 
     /// <summary>The whole ticks nearest <paramref name="seconds"/>.</summary>
-    public static int Ticks(double seconds) => (int)Math.Round(seconds * TicksPerSecond);
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="seconds"/> is negative or not finite.</exception>
+    public static int Ticks(double seconds)
+    {
+        if (!double.IsFinite(seconds) || seconds < 0.0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(seconds), seconds, "Duration in seconds must be finite and non-negative.");
+        }
+
+        return (int)Math.Round(seconds * TicksPerSecond);
+    }
 }

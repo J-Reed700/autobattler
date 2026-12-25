@@ -103,7 +103,7 @@ public sealed class UnitItemTests
             new CardDefId("card_aegis_bulwark"),
             "Aegis Bulwark",
             "Deploy Bulwark",
-            FactionTags.Neutral,
+            FactionTag.Neutral,
             new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId));
 

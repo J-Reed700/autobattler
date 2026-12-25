@@ -1,4 +1,5 @@
 using System.Numerics;
+using PixelForge.Composition;
 using PixelForge.Imaging;
 using PixelForge.Palette;
 using PixelForge.Passes;
@@ -79,7 +80,7 @@ public sealed class CanvasAndPassTests
         var camera = new OrthoCamera(Vector3.Zero, 0f, 0f, 0.1f, 64, 64);
         (PixelCanvas canvas, ToneMap tones) = SpriteRenderer.RenderWithTones(model, camera, palette, light);
         var haze = new Rgb(0f, 0f, 0f);
-        AtmospherePass.Apply(canvas, tones, palette, haze, topAmount: 1f, horizonAmount: 1f, horizonRow: 64, emissiveHazeScale: 0f);
+        AtmospherePass.Apply(canvas, tones, palette, new HazeSettings(haze, TopAmount: 1f, HorizonAmount: 1f, HorizonRow: 64, EmissiveScale: 0f));
 
         Assert.Equal(new Rgba32(0, 0, 0, 255), canvas[20, 32]);
         Assert.True(canvas[44, 32].R > 100);

@@ -44,12 +44,13 @@ public sealed class EnemyIntentOrderTests
     {
         var rng = new DeterministicRng(23UL);
         EncounterDefinition encounter = _catalog.GetEncounter(TestHelpers.SkirmishEncounterId);
+        UnitDefinition vaelis = _catalog.GetUnit(TestHelpers.CommanderVaelisId);
         return new BattleAggregate(
             new BattleServices(new BattlefieldGrid(encounter.BoardLayout), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
             new BattleSetup(
                 encounter,
                 new BattleSector(1, 0, BreachDepth: 0, SectorModifier.None),
-                new BattleCommander(_catalog.GetUnit(TestHelpers.CommanderVaelisId), 100, null, []),
+                new BattleCommander(vaelis, vaelis.BaseStats.MaxHp, null, []),
                 Relics: [],
                 _catalog.Units,
                 _catalog.Augments));

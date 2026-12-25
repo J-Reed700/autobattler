@@ -24,6 +24,7 @@ internal static class StepCatalog
         ("test-test-support", GateProjects.TestSupportTests),
         ("test-balance-runner", GateProjects.BalanceRunnerTests),
         ("test-gate", GateProjects.GateTests),
+        ("test-pixelforge", GateProjects.PixelForgeTests),
     ];
 
     public static ImmutableArray<Step> Build(RepositorySnapshot snapshot, ImmutableArray<GoldenScene> scenes)

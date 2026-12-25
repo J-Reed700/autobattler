@@ -17,8 +17,8 @@ public sealed class BadgeTextTests
     [Theory]
     [InlineData(ArmamentSlot.Augment, "AUGMENT")]
     [InlineData(ArmamentSlot.Weapon, "WEAPON")]
-    [InlineData(ArmamentSlot.Armor, "PLATING")]
-    [InlineData(ArmamentSlot.Aura, "MODULE")]
+    [InlineData(ArmamentSlot.Plating, "PLATING")]
+    [InlineData(ArmamentSlot.Module, "MODULE")]
     public void AnArmamentSlotUsesItsPlayerFacingBadge(ArmamentSlot slot, string badge) =>
         Assert.Equal(badge, BadgeText.ForArmamentSlot(slot));
 
@@ -39,6 +39,10 @@ public sealed class BadgeTextTests
     [Fact]
     public void ARarityThatIsNoneOfThemIsRefused() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => BadgeText.ForCardRarity((CardRarity)99));
+
+    [Fact]
+    public void AnUndefinedEnumValueIsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => BadgeText.For((CardType)99));
 
     [Fact]
     public void AnUpgradeBadgeCountsTheUpgrades()

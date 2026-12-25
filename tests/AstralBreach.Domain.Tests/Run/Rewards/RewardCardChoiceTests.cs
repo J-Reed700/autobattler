@@ -41,13 +41,13 @@ public sealed class RewardCardChoiceTests
                 new CardDefId($"order_{i}"),
                 $"Order {i}",
                 "Order",
-                FactionTag: "vanguard",
+                FactionTag: FactionTag.Aegis,
                 new CardCost(1),
                 new CardPlay(CardType.Order, CardTargetRule.AnyEnemy),
                 Rarity: CardRarity.Common));
         }
 
-        pool.Add(new CardDefinition(new CardDefId("sole_unit"), "Sole Unit", "Unit", FactionTag: "vanguard", new CardCost(1),
+        pool.Add(new CardDefinition(new CardDefId("sole_unit"), "Sole Unit", "Unit", FactionTag: FactionTag.Aegis, new CardCost(1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_sole")), Rarity: CardRarity.Common));
         return pool;
     }

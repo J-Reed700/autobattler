@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -200,5 +201,35 @@ public sealed class UnitEntityTests
         var deepest = new Unit(new UnitId(2), new UnitDefinitionBuilder().Build(), Faction.Player);
         deepest.AddStatusStacks(StatusType.Stasis, StatusContainer.StasisFreezeThreshold - 1);
         Assert.Equal(1.0 - StatusContainer.StasisDeepestSlow, deepest.Statuses.StasisSlowFactor, precision: 9);
+    }
+
+    [Fact]
+    public void ZeroBaseAttackHasZeroEffectiveAttackAndPreviewDamageMatchesApplyDamage()
+    {
+        var pacifist = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithAttack(0).Build(), Faction.Player);
+        Assert.Equal(0, pacifist.EffectiveAttack);
+
+        var target = new Unit(new UnitId(2), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(5).Build(), Faction.Enemy);
+        target.AddStatusStacks(StatusType.Overload, 1);
+
+        int preview = target.PreviewDamage(25, DamageType.Kinetic);
+        DamageResult applied = target.ApplyDamage(25, DamageType.Kinetic);
+
+        Assert.Equal(applied.FinalAmount, preview);
+        Assert.Equal(24, preview);
+    }
+
+    [Fact]
+    public void LethalConfirmAccountsForOverloadOnTarget()
+    {
+        var attacker = new PositionedUnit(
+            new Unit(new UnitId(1), new UnitDefinitionBuilder().WithAttack(25).WithRange(1).Build(), Faction.Player),
+            HexCoord.FromOffset(0, 0));
+        var targetUnit = new Unit(new UnitId(2), new UnitDefinitionBuilder().WithMaxHp(24).WithArmor(5).Build(), Faction.Enemy);
+        var target = new PositionedUnit(targetUnit, HexCoord.FromOffset(1, 0));
+
+        Assert.False(LethalConfirm.CanKillWithBasicAttack(attacker, target));
+        targetUnit.AddStatusStacks(StatusType.Overload, 1);
+        Assert.True(LethalConfirm.CanKillWithBasicAttack(attacker, target));
     }
 }

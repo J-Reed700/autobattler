@@ -36,9 +36,9 @@ internal sealed class AugmentAttachments(
         effects.GrantShield(target.Id, target.Id, augment.Attachment.Shield);
         effects.GrantShield(target.Id, target.Id, synergies.For(target.Faction).ForgeArmamentShield);
 
-        if (augment.Attachment.PromotesTarget)
+        if (augment.Attachment.PromotesTarget && !promotions.TryPromote(target.Id))
         {
-            promotions.TryPromote(target.Id);
+            throw new InvalidOperationException($"Unit {target.Id.Value} could not be promoted while attaching augment '{augmentDefId}'.");
         }
 
         bus.Publish(new AugmentAttachedEvent(timeline.CurrentTick, target.Id, augmentDefId));

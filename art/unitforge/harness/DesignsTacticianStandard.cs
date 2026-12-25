@@ -35,9 +35,9 @@ public static partial class Designs
             .Style(MaterialSlot.Stone, TwoTone.Of("#565a62", 0.09f, 0.04f))
             .Glow(Rgb.FromHex("#7ac8ff"))
             .Style(MaterialSlot.Energy, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#7ac8ff"), holoRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#7ac8ff"), holoRamp), 0f, true))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
-                PaletteRamp.Create(Rgb.FromHex("#a8ecff"), holoRamp), 0f, 1f, true))
+                PaletteRamp.Create(Rgb.FromHex("#a8ecff"), holoRamp), 0f, true))
             .Backdropped(Rgb.FromHex("#161a22"))
             .Scaled(1.10f * tier.Size());
 

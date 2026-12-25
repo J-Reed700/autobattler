@@ -54,7 +54,6 @@ internal sealed class DeckStage
     /// <summary>GameApp's answer to the armory's operations: the drawer is redrawn once the run has taken the operation.</summary>
     public void RedrawWhenTaken(RunOperationResult result)
     {
-        ArgumentNullException.ThrowIfNull(result);
         if (result.Succeeded)
         {
             Open();

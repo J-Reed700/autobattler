@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Vfx;
 using Godot;
 
@@ -26,8 +27,8 @@ internal sealed class FloatingTextLayer : IOverlayLayer
             }
 
             float alpha = text.Opacity;
-            Color shadow = new(0.0f, 0.0f, 0.0f, alpha * 0.9f);
-            Color col = new(text.Color.R, text.Color.G, text.Color.B, alpha);
+            Color shadow = AstralPalette.WithAlpha(Colors.Black, alpha * 0.9f);
+            Color col = AstralPalette.WithAlpha(text.Color, alpha);
             ShadowedText.Draw(frame, px + new Vector2(-TextWidth * 0.5f, 0.0f), text.Text, TextWidth, text.FontSize, col, shadow);
         }
     }

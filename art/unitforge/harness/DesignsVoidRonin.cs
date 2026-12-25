@@ -36,7 +36,7 @@ public static partial class Designs
             .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#e2589c"),
                 new RampStyle(Steps: 4, ShadowDrop: 0.36f, HighlightLift: 0.18f, HueShiftDegrees: 10f,
                     ChromaScale: 1.15f)),
-                0.5f, 20f, false))
+                0.5f, false))
             .Style(MaterialSlot.Energy, Ember("#ff3a8a"))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#09060f")))
             .Backdropped(Rgb.FromHex("#1a0f26"))

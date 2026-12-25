@@ -55,8 +55,11 @@ public static class ReinforcementWaves
     /// <summary>The waves a battle against <paramref name="spawns"/> brings at a breach whose enemies <paramref name="enemies"/> describes.</summary>
     public static int Total(IEnumerable<EnemySpawnSpec> spawns, BreachEnemyModifiers enemies) => Total(Of(spawns, enemies));
 
-    private static EnemySpawnSpec Hastened(EnemySpawnSpec spawn, int pulseReduction) =>
-        pulseReduction > 0 && spawn.SpawnPulse >= FirstHastenedPulse
+    private static EnemySpawnSpec Hastened(EnemySpawnSpec spawn, int pulseReduction)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(pulseReduction);
+        return pulseReduction > 0 && spawn.SpawnPulse >= FirstHastenedPulse
             ? spawn with { SpawnPulse = Math.Max(EarliestHastenedArrival, spawn.SpawnPulse - pulseReduction) }
             : spawn;
+    }
 }

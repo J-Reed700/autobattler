@@ -6,8 +6,8 @@ using Godot;
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
-/// Shared tactical artwork helpers for full-bleed card banners, shader-clipped medallion badges,
-/// and glowing Hull HP bars across cards, shops, rewards, vaults, and room headers.
+/// Shared tactical artwork helpers for full-bleed card banners and shader-clipped medallion badges
+/// across cards, shops, rewards, vaults, and room headers.
 /// </summary>
 public static class CardBannerBuilder
 {
@@ -80,7 +80,13 @@ public static class CardBannerBuilder
         mat.Shader = ClientShaders.CardArtBanner;
         mat.SetShaderParameter("accent_color", accentColor);
         mat.SetShaderParameter("fade_color", fadeColor);
-        mat.SetShaderParameter("desaturate", brightness == BannerBrightness.Dimmed ? 0.72f : 0.0f);
+        float desaturate = brightness switch
+        {
+            BannerBrightness.Lit => 0.0f,
+            BannerBrightness.Dimmed => 0.72f,
+            _ => throw new ArgumentOutOfRangeException(nameof(brightness), brightness, "Unsupported banner brightness.")
+        };
+        mat.SetShaderParameter("desaturate", desaturate);
         mat.SetShaderParameter("foil_strength", 0.0f);
         rect.Material = mat;
     }

@@ -85,4 +85,72 @@ public sealed class SnapshotTests
             changes.Changes);
         Assert.Equal(repository.Git.Run("rev-parse", ChangeSet.Trunk).Trim(), changes.BaseCommit);
     }
+
+    [Fact]
+    public void AChangeSetFallsBackToOriginMainWhenLocalMainIsMissing()
+    {
+        using var repository = ScratchRepository.Create();
+        repository.Write("base.txt", "base");
+        repository.Commit("start");
+        string remoteCommit = repository.Git.Run("rev-parse", "HEAD").Trim();
+        repository.Git.Run("update-ref", $"refs/remotes/{ChangeSet.RemoteTrunk}", remoteCommit);
+        repository.Git.Run("checkout", "--quiet", "-b", "feature");
+        repository.Git.Run("branch", "-D", ChangeSet.Trunk);
+        repository.Write("added.txt", "new");
+        repository.Commit("feature commit");
+
+        ChangeSet changes = ChangeSet.Of(repository.Git);
+
+        Assert.Equal(remoteCommit, changes.BaseCommit);
+        Assert.Equal<PathChange>([new("added.txt", ChangeKind.Added)], changes.Changes);
+    }
+
+    [Fact]
+    public void AChangeSetUsesOriginMainWhenLocalMainIsBehindOriginMain()
+    {
+        using var repository = ScratchRepository.Create();
+        repository.Write("old.txt", "old");
+        repository.Commit("old main");
+        repository.Git.Run("checkout", "--quiet", "-b", "feature");
+        repository.Write("upstream.txt", "upstream");
+        repository.Commit("origin main commit");
+        string remoteCommit = repository.Git.Run("rev-parse", "HEAD").Trim();
+        repository.Git.Run("update-ref", $"refs/remotes/{ChangeSet.RemoteTrunk}", remoteCommit);
+        repository.Write("mine.txt", "mine");
+        repository.Commit("feature commit");
+
+        ChangeSet changes = ChangeSet.Of(repository.Git);
+
+        Assert.Equal(remoteCommit, changes.BaseCommit);
+        Assert.Equal<PathChange>([new("mine.txt", ChangeKind.Added)], changes.Changes);
+    }
+
+    [Fact]
+    public void AChangeSetUsesOriginMainWhenLocalMainEqualsHead()
+    {
+        using var repository = ScratchRepository.Create();
+        repository.Write("base.txt", "base");
+        repository.Commit("base");
+        string remoteCommit = repository.Git.Run("rev-parse", "HEAD").Trim();
+        repository.Git.Run("update-ref", $"refs/remotes/{ChangeSet.RemoteTrunk}", remoteCommit);
+        repository.Write("on-main.txt", "direct");
+        repository.Commit("direct commit on main");
+
+        ChangeSet changes = ChangeSet.Of(repository.Git);
+
+        Assert.Equal(remoteCommit, changes.BaseCommit);
+        Assert.Equal<PathChange>([new("on-main.txt", ChangeKind.Added)], changes.Changes);
+    }
+
+    [Fact]
+    public void AChangeSetThrowsWhenNeitherMainNorOriginMainExists()
+    {
+        using var repository = ScratchRepository.Create();
+        repository.Write("a.txt", "a");
+        repository.Commit("start");
+        repository.Git.Run("checkout", "--quiet", "-b", "feature");
+        repository.Git.Run("branch", "-D", ChangeSet.Trunk);
+
+        Assert.Throws<GateException>(() => ChangeSet.Of(repository.Git));
+    }
 }

@@ -20,7 +20,8 @@ public sealed record SerpentSkeleton(
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(scale);
         ArgumentNullException.ThrowIfNull(pose);
         Quaternion facing = Rotations.AboutY(pose.YawDegrees);
-        int count = Math.Max(6, pose.Segments);
+        ArgumentOutOfRangeException.ThrowIfLessThan(pose.Segments, 6);
+        int count = pose.Segments;
         var builder = ImmutableArray.CreateBuilder<SpineStation>(count + 1);
         for (int i = 0; i <= count; i++)
         {
@@ -43,8 +44,6 @@ public sealed record SerpentSkeleton(
     }
 
     public Vector3 MawSocket => HeadPosition + Vector3.Transform(new Vector3(0.02f, -0.10f, 0.18f) * Scale, HeadRotation);
-
-    public SculptBuilder BodyFrame(ModelBuilder model) => new(model, Vector3.Zero, Facing);
 
     public SculptBuilder HeadFrame(ModelBuilder model) => new(model, HeadPosition, HeadRotation);
 

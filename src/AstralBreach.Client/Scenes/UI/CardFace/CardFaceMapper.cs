@@ -18,13 +18,13 @@ internal static class CardFaceMapper
         Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, armamentSlot);
         return new CardFaceLook(
             Frame(typeColor, card.Cost.IsAffordable, card.Profile.IsHero, isSelected, isHovered),
-            new CardHeaderLook(CostGem(card.Cost), StarCost(card.Cost), TypeTag(card, armamentSlot, typeColor)),
+            new CardHeaderLook(CostGem(card.Cost), EmberCost(card.Cost), TypeTag(card, armamentSlot, typeColor)),
             new CardBodyLook(
                 CardNameText.WithUpgrade(card.Profile.Name, card.Loadout.UpgradeLevel),
                 LoadoutLine(card.Loadout),
                 Description(card),
                 CardDescriptionSize.For(card.Profile.Description)),
-            new CardFooterLook(Cue(card), StarsGranted(card.Payload)));
+            new CardFooterLook(Cue(card), EmbersGranted(card.Payload)));
     }
 
     private static CardFrameLook Frame(Color typeColor, bool isAffordable, bool isHero, bool isSelected, bool isHovered) => new(
@@ -53,11 +53,11 @@ internal static class CardFaceMapper
             cost.HasEnoughEnergy);
     }
 
-    private static CardStarCost? StarCost(CardCostSnapshot cost) => cost.StarCost > 0
-        ? new CardStarCost(
-            EmberText.Cost(cost.StarCost),
-            cost.HasEnoughStars ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent,
-            cost.HasEnoughStars ? CardFacePalette.StarCostFill : CardFacePalette.StarCostShortFill)
+    private static CardEmberCost? EmberCost(CardCostSnapshot cost) => cost.EmberCost > 0
+        ? new CardEmberCost(
+            EmberText.Cost(cost.EmberCost),
+            cost.HasEnoughEmbers ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent,
+            cost.HasEnoughEmbers ? CardFacePalette.EmberCostFill : CardFacePalette.EmberCostShortFill)
         : null;
 
     // An augment's slot (AUGMENT/WEAPON/PLATING/MODULE) tags it in place of its type; no other card has one.
@@ -98,7 +98,14 @@ internal static class CardFaceMapper
 
         if (!card.Cost.IsAffordable)
         {
-            return new CardLine(card.Cost.HasEnoughEnergy ? EmberText.Need : CardFaceText.NoEnergy, AstralPalette.EnemyAccent);
+            string cue = card.Cost.Refusal switch
+            {
+                BattleCommandError.NotEnoughEnergy or BattleCommandError.XCostNeedsEnergy => CardFaceText.NoEnergy,
+                BattleCommandError.NotEnoughEmber => EmberText.Need,
+                BattleCommandError.CommanderHpTooLow => CardFaceText.HullTooLow,
+                _ => throw new ArgumentOutOfRangeException(nameof(card), card.Cost.Refusal, "Unexpected card cost refusal.")
+            };
+            return new CardLine(cue, AstralPalette.EnemyAccent);
         }
 
         if (card.Payload.IsLegendaryHero)
@@ -111,10 +118,11 @@ internal static class CardFaceMapper
             CardType.Unit when card.Payload.IsReforming => new CardLine(CardFaceText.Reforming, AstralPalette.HpGreen),
             CardType.Unit => new CardLine(CardFaceText.PromoteOrDeploy, AstralPalette.TextDim),
             CardType.Banner => new CardLine(CardFaceText.BannerOnce, AstralPalette.TextDim),
-            _ => new CardLine(CardTargetRuleText.Cue(card.Profile.TargetRule), AstralPalette.TextDim)
+            CardType.Order or CardType.Augment => new CardLine(CardTargetRuleText.Cue(card.Profile.TargetRule), AstralPalette.TextDim),
+            _ => throw new ArgumentOutOfRangeException(nameof(card), card.Profile.CardType, "Unsupported card type.")
         };
     }
 
-    private static string? StarsGranted(CardPayloadSnapshot payload) =>
-        payload.StarsGranted > 0 ? EmberText.Granted(payload.StarsGranted) : null;
+    private static string? EmbersGranted(CardPayloadSnapshot payload) =>
+        payload.EmbersGranted > 0 ? EmberText.Granted(payload.EmbersGranted) : null;
 }

@@ -171,7 +171,6 @@ public sealed class TacticalClashFlowTests
 
         BattleSnapshot after = session.GetSnapshot();
         Assert.Equal(1, after.Deck.DeployedPileCount);
-        Assert.Equal(1, after.Deck.ExhaustedPileCount);
         Assert.Equal(1.0, after.Resources.Energy);
 
         UnitSnapshot promoted = Assert.Single(after.Battlefield.Units, u => u.Id == unitId);

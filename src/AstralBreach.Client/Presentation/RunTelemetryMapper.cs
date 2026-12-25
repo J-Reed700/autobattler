@@ -29,7 +29,8 @@ public static class RunTelemetryMapper
     /// <summary>The breach depth reading for <paramref name="breachDepth"/>; null at depth 0, which shows none.</summary>
     public static RunDepthReading? Depth(int breachDepth)
     {
-        if (breachDepth <= 0)
+        ArgumentOutOfRangeException.ThrowIfNegative(breachDepth);
+        if (breachDepth == 0)
         {
             return null;
         }

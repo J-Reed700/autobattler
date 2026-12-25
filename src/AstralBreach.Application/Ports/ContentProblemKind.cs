@@ -160,12 +160,6 @@ public enum ContentProblemKind
     ThinShopShelf = 33,
 
     /// <summary>
-    /// An anomaly event leaves blank a text the map shows: its description, which the preview shows, or a choice's result,
-    /// which the toast shows. It lies at that text; the value is the event's title or the choice's label.
-    /// </summary>
-    BlankAnomalyText = 34,
-
-    /// <summary>
     /// Two units define active abilities with the same id; it lies at the later unit's ability id, and the value is
     /// that id.
     /// </summary>
@@ -212,5 +206,18 @@ public enum ContentProblemKind
     /// A commander's starter deck holds a Unit, Banner or Augment card whose rarity is not <see cref="Domain.Primitives.CardRarity.Starter"/>;
     /// it lies at the starter deck slot, and the value names the card and its rarity.
     /// </summary>
-    StarterDeckCardNotStarter = 45
+    StarterDeckCardNotStarter = 45,
+
+    /// <summary>
+    /// A commander's <c>unitDefId</c> names a unit whose class is not <see cref="Domain.Primitives.UnitClass.Commander"/>
+    /// or whose footprint is not <see cref="Domain.Primitives.UnitFootprint.Single"/>.
+    /// </summary>
+    InvalidCommanderUnit = 46,
+
+    /// <summary>
+    /// A Unit or Banner card's <c>deployUnitDefId</c> names a unit whose footprint is not
+    /// <see cref="Domain.Primitives.UnitFootprint.Single"/> or whose class is
+    /// <see cref="Domain.Primitives.UnitClass.Boss"/> or <see cref="Domain.Primitives.UnitClass.Commander"/>.
+    /// </summary>
+    InvalidDeployUnit = 47
 }

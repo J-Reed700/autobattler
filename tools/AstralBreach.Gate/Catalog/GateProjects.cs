@@ -16,6 +16,7 @@ internal static class GateProjects
     public const string TestSupportTests = "tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj";
     public const string BalanceRunnerTests = "tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj";
     public const string GateTests = "tests/AstralBreach.Gate.Tests/AstralBreach.Gate.Tests.csproj";
+    public const string PixelForgeTests = "external/PixelForge/tests/PixelForge.Tests/PixelForge.Tests.csproj";
 
     /// <summary>The solution the gate restores in one pass before it builds anything with restore turned off.</summary>
     public const string Solution = "AstralBreach.slnx";

@@ -19,6 +19,11 @@ internal static class BoardPalette
     public static readonly Color EmberGlow = new(0.48f, 0.86f, 1.0f, 0.72f);
     public static readonly Color EmberSprite = new(0.58f, 0.90f, 1.0f, 0.55f);
     public static readonly Color MonolithBody = new(0.045f, 0.055f, 0.095f, 1.0f);
+    public static readonly Color PedestalObsidian = new(0.055f, 0.065f, 0.105f, 1.0f);
+    public static readonly Color CriticalFlash = new(1.0f, 0.88f, 0.35f, 1.0f);
+    public static readonly Color TransparentWhite = new(1.0f, 1.0f, 1.0f, 0.0f);
+    public static readonly Color EmberGlowShoulder = new(1.0f, 1.0f, 1.0f, 0.35f);
+    public static readonly Color AuraGlowShoulder = new(1.0f, 1.0f, 1.0f, 0.42f);
     public static readonly Color StandeeContactShadow = new(0.01f, 0.01f, 0.02f, 0.62f);
 
     // Hex slabs by starting zone: the slab's face, then its glowing edge

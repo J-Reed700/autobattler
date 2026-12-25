@@ -30,7 +30,7 @@ public sealed class CommanderCardMapperTests
         Assert.Equal(
             new CommanderIdentityModel(
                 new UnitDefId("commander_vaelis"),
-                "aegis",
+                FactionTag.Aegis,
                 "Vaelis, The Aegis-Conduit",
                 "Hardlight Bastion & Orbital Mechs",
                 CommanderCosmeticLook.Empty),
@@ -88,7 +88,7 @@ public sealed class CommanderCardMapperTests
         99,
         new UnitDefId(unit),
         "Stranger",
-        "void",
+        FactionTag.Eclipse,
         new CommanderBlurb("Envoy of Nowhere", "Not in the catalog."),
         new StartingKit(new RelicDefId(relic), []));
 }

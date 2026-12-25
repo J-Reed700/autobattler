@@ -42,8 +42,8 @@ internal static class MapScenarios
             [.. Enumerable.Range(RunActs.First, RunActs.Total)],
             [.. RunSeeds, .. Seeds(GameContentSeeds), .. RareBranchSeeds]);
 
-        yield return Shape("one encounter a tier", EveryAct(skirmishes: 1), [Event("event_a")]);
-        yield return Shape("no events", EveryAct(skirmishes: 2), []);
+        yield return Shape("one encounter a tier", EveryAct(skirmishes: 1), [Event("event_a")], [.. Enumerable.Range(RunActs.First, RunActs.Total)]);
+        yield return Shape("no events", EveryAct(skirmishes: 2), [], [RunActs.MythicFinal]);
     }
 
     // Each act stocks elites and a boss, and skirmishes only when its map has skirmish floors.
@@ -69,8 +69,9 @@ internal static class MapScenarios
     private static MapScenario Shape(
         string name,
         IReadOnlyList<EncounterDefinition> encounters,
-        IReadOnlyList<AnomalyEventDefinition> events) =>
-        new(name, encounters, events, ImmutableDictionary<UnitDefId, UnitDefinition>.Empty, [.. Enumerable.Range(RunActs.First, RunActs.Total)], Seeds(ShapeSeeds));
+        IReadOnlyList<AnomalyEventDefinition> events,
+        ImmutableArray<int> acts) =>
+        new(name, encounters, events, ImmutableDictionary<UnitDefId, UnitDefinition>.Empty, acts, Seeds(ShapeSeeds));
 
     private static ImmutableArray<ulong> Seeds(int count) => [.. Enumerable.Range(1, count).Select(static seed => (ulong)seed)];
 

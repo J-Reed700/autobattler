@@ -10,13 +10,22 @@ namespace PixelForge.Rendering;
 public readonly record struct GBufferTexel(
     bool Hit,
     float Depth,
-    Vector3 Position,
-    Vector3 Normal,
-    MaterialSlot Material,
-    float Occlusion,
-    float Shadow,
-    int GroupId = 0,
-    int ToneBias = 0)
+    SurfaceSample Surface,
+    TexelLighting Lighting)
 {
+    public Vector3 Position => Surface.Position;
+
+    public Vector3 Normal => Surface.Normal;
+
+    public MaterialSlot Material => Surface.Material;
+
+    public float Occlusion => Lighting.Occlusion;
+
+    public float Shadow => Lighting.Shadow;
+
+    public int GroupId => Surface.GroupId;
+
+    public int ToneBias => Surface.ToneBias;
+
     public static GBufferTexel Miss => default;
 }

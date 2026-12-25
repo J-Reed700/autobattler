@@ -14,7 +14,7 @@ internal sealed class ReachFirstTargetingPolicy(ITargetingPolicy role) : ITarget
         PositionedUnit actor = context.Actor;
         return role.SelectTarget(new TargetingContext(
             actor,
-            ReachPreference.InReachOrAll(context.Enemies, actor.CanReach),
+            ReachPreference.InReachOrAll(actor, context.Enemies),
             context.Allies,
             context.Threat));
     }

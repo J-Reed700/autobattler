@@ -14,7 +14,13 @@ internal sealed class UnitDiedEffect : BoardEventEffect<UnitDiedEvent>
     {
         Vector3 floor = batch.Units.Space.FloorOf(ev.LastPosition);
         CommanderVfxAccent? accent = batch.CommanderAccentFor(ev.UnitId);
-        Color ringColor = accent?.Primary ?? (ev.Faction == Faction.Player ? AstralPalette.HpRed : AstralPalette.FluxViolet);
+        Color factionColor = ev.Faction switch
+        {
+            Faction.Player => AstralPalette.HpRed,
+            Faction.Enemy => AstralPalette.FluxViolet,
+            _ => throw new ArgumentOutOfRangeException(nameof(ev), ev.Faction, "Unsupported faction.")
+        };
+        Color ringColor = accent?.Primary ?? factionColor;
         Color sparkColor = accent?.Secondary ?? ringColor;
         Color flashColor = accent is { } a ? AstralPalette.HpRed.Lerp(a.Primary, 0.45f) : ringColor;
 

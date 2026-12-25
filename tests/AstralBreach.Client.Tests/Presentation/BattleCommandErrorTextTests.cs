@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Tests.Presentation;
 public sealed class BattleCommandErrorTextTests
 {
     private static readonly PlayCardCommand PlayOnHex = new(new CardInstanceId(12), new HexCoord(2, 1));
-    private static readonly CardCostSnapshot Cost = new(new EnergyCostSnapshot(EffectiveCost: 3, IsXCost: false, XBonus: 0), StarCost: 2, HasEnoughEnergy: false, HasEnoughStars: false, CanPayHealthCost: true);
+    private static readonly CardCostSnapshot Cost = new(new EnergyCostSnapshot(EffectiveCost: 3, IsXCost: false, XBonus: 0), EmberCost: 2, HasEnoughEnergy: false, HasEnoughEmbers: false, CanPayHealthCost: true, BattleCommandError.NotEnoughEnergy);
 
     // 1.56 Energy reads 1.5: the player is shown Energy floored to tenths, not rounded up.
     private static readonly PlayerResourcesSnapshot Resources = new(
@@ -18,7 +18,7 @@ public sealed class BattleCommandErrorTextTests
         MaxEnergy: 5,
         BankedEnergy: 0,
         PreserveUnspentEnergy: false,
-        Stars: 1,
+        Embers: 1,
         Conduit: 0);
 
     // Rejections the screen never shows have no text.
@@ -31,7 +31,7 @@ public sealed class BattleCommandErrorTextTests
     [InlineData(BattleCommandError.CardNotInHand, "Card Card#12 is not in hand.")]
     [InlineData(BattleCommandError.XCostNeedsEnergy, "X-Cost card requires at least 1 Energy.")]
     [InlineData(BattleCommandError.NotEnoughEnergy, "Not enough Energy (need 3, have 1.5).")]
-    [InlineData(BattleCommandError.NotEnoughStars, "Not enough Ember (need 2, have 1).")]
+    [InlineData(BattleCommandError.NotEnoughEmber, "Not enough Ember (need 2, have 1).")]
     [InlineData(BattleCommandError.CommanderHpTooLow, "Commander HP too low to pay self-damage cost.")]
     [InlineData(BattleCommandError.UnitCardNeedsTargetHex, "Unit card requires a target hex and unit definition.")]
     [InlineData(BattleCommandError.HexHeldByOtherUnit, "Target hex is occupied by a non-matching unit.")]

@@ -47,7 +47,9 @@ public sealed class ToneResolver
             ToneKind.Rim => ramp[ramp.Count - 2].Lerp(_light.RimColor, 0.5f),
             ToneKind.InnerLine => GetLineColors(texel.Material, ramp).InnerFor(texel.Tone),
             ToneKind.Outline => GetLineColors(texel.Material, ramp).OutlineFor(texel.Tone),
-            _ => ramp[texel.Tone],
+            ToneKind.Surface or ToneKind.Glow => ramp[texel.Tone],
+            ToneKind.Empty => throw new InvalidOperationException("Cannot resolve color for an empty texel."),
+            _ => throw new ArgumentOutOfRangeException(nameof(texel), texel.Kind, "Unsupported tone kind."),
         };
     }
 
@@ -73,7 +75,7 @@ public sealed class ToneResolver
     {
         Oklch lch = Oklch.FromRgb(baseColor);
         float lightness = float.Lerp(lch.L, _inkLch.L, lPull);
-        float deltaHue = ((_inkLch.H - lch.H + 540f) % 360f) - 180f;
+        float deltaHue = Oklch.ShortestHueDelta(lch.H, _inkLch.H);
         float hue = (lch.H + (deltaHue * huePull) + 360f) % 360f;
         float chroma = lch.C * chromaKeep;
         return new Oklch(lightness, chroma, hue).ToRgb();

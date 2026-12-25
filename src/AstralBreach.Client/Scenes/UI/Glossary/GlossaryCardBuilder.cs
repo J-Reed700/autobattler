@@ -124,7 +124,7 @@ internal static class GlossaryCardBuilder
         bodyCol.AddChild(richBody);
     }
 
-    private static Control BuildCardHeader(GlossaryEntry entry, bool isTop, Action onPop)
+    private static PanelContainer BuildCardHeader(GlossaryEntry entry, bool isTop, Action onPop)
     {
         var headerPanel = new PanelContainer
         {
@@ -191,7 +191,7 @@ internal static class GlossaryCardBuilder
         bodyCol.AddChild(new ColorRect
         {
             CustomMinimumSize = new Vector2(0.0f, 1.0f),
-            Color = new Color(AstralPalette.PanelBorder.R, AstralPalette.PanelBorder.G, AstralPalette.PanelBorder.B, 0.35f),
+            Color = AstralPalette.WithAlpha(AstralPalette.PanelBorder, 0.35f),
             MouseFilter = Control.MouseFilterEnum.Ignore
         });
 

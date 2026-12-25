@@ -13,9 +13,6 @@ namespace AstralBreach.Art.Units.Rig;
 /// </summary>
 public static class SerpentBody
 {
-    public static void Build(ModelBuilder model, UnitArtProfile profile) =>
-        BuildDetailed(model, profile, UnitArtCatalog.For(string.Empty, profile), [], []);
-
     public static void BuildDetailed(
         ModelBuilder model,
         UnitArtProfile profile,
@@ -32,13 +29,15 @@ public static class SerpentBody
         bool machine = profile.Faction is UnitFaction.Kinetic or UnitFaction.Forge or UnitFaction.Aegis;
         SerpentPose pose = (Math.Abs(recipe.PoseVariant) % 3) switch
         {
+            0 => SerpentPose.CoiledRear,
             1 => SerpentPose.StrikeArch,
             2 => SerpentPose.HoverCoil,
-            _ => SerpentPose.CoiledRear,
+            _ => throw new InvalidOperationException($"Unexpected pose variant {recipe.PoseVariant}."),
         };
         SerpentSkeleton skeleton = SerpentSkeleton.Solve(s, pose);
         SurfacePattern pattern = machine ? SurfacePattern.PanelLines(1.1f) : SurfacePattern.Scales(1.0f);
-        SculptBuilder body = skeleton.BodyFrame(model).NewGroup().WithPattern(pattern);
+        // Spine stations are already transformed into world space by SerpentSkeleton.Solve.
+        SculptBuilder body = new SculptBuilder(model).NewGroup().WithPattern(pattern);
 
         for (int i = 1; i < skeleton.Stations.Length; i++)
         {
@@ -77,11 +76,11 @@ public static class SerpentBody
         Vector3 neck = skeleton.Stations[^2].Position;
         var sHead = new SculptBuilder(model).NewGroup();
         sHead.Tube(neck, skeleton.HeadPosition, 0.17f * s, 0.15f * s, machine ? MaterialSlot.Armor : MaterialSlot.Hide, 0.05f * s)
-             .Tube(skeleton.HeadPosition, skeleton.HeadPosition + (new Vector3(0.04f, 0.02f, 0.34f) * s), 0.14f * s, 0.07f * s, skull)
-             .Tube(skeleton.HeadPosition + (new Vector3(0f, -0.12f, 0.02f) * s), skeleton.HeadPosition + (new Vector3(0.03f, -0.3f, 0.26f) * s), 0.09f * s, 0.045f * s, MaterialSlot.Gunmetal)
              .Sphere(skeleton.MawSocket, 0.085f * s, MaterialSlot.Energy);
 
         skeleton.HeadFrame(model).NewGroup()
+            .Tube(Vector3.Zero, new Vector3(0.04f, 0.02f, 0.34f) * s, 0.14f * s, 0.07f * s, skull)
+            .Tube(new Vector3(0f, -0.12f, 0.02f) * s, new Vector3(0.03f, -0.3f, 0.26f) * s, 0.09f * s, 0.045f * s, MaterialSlot.Gunmetal)
             .Pair(new SphereShape(0.035f * s), new Vector3(0.1f, 0.06f, 0.17f) * s, MaterialSlot.Energy)
             .Pair(new QuadraticBezierShape(Vector3.Zero, new Vector3(0.08f, 0.16f, -0.12f) * s, new Vector3(0.16f, 0.28f, -0.32f) * s, 0.048f * s, 0.008f * s), new Vector3(0.09f, 0.1f, -0.02f) * s, MaterialSlot.Trim)
             .BezierTube(new Vector3(0f, 0.12f, 0f) * s, new Vector3(0f, 0.22f, -0.10f) * s, new Vector3(0f, 0.34f, -0.26f) * s, 0.048f * s, 0.008f * s, MaterialSlot.Trim)

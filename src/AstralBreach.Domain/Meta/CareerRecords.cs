@@ -12,6 +12,18 @@ public sealed record CareerRecords(
 {
     public static CareerRecords Empty { get; } = new(null, null, null, null, null, null, null);
 
+    /// <summary>Every milestone slot in display order, including those not yet set.</summary>
+    public IReadOnlyList<CareerMilestone?> AllMilestones =>
+    [
+        HighestScore,
+        DeepestVictory,
+        MostElites,
+        CleanestVictory,
+        LeanestVictory,
+        BiggestRelicHoard,
+        HighestSalvage
+    ];
+
     /// <summary>Returns updated lifetime milestones after recording <paramref name="entry"/>.</summary>
     public CareerRecords WithRun(RunHistoryEntry entry)
     {

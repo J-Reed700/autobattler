@@ -167,9 +167,12 @@ internal sealed class JsonFields
     {
         if (IsObject && !_kindUnknown)
         {
-            foreach (JsonProperty property in _element.EnumerateObject().Where(property => !_read.Contains(property.Name)))
+            foreach (string name in _element.EnumerateObject()
+                .Select(property => property.Name)
+                .Where(name => !_read.Contains(name))
+                .Distinct(StringComparer.Ordinal))
             {
-                Report(ContentProblemKind.UnknownField, At(property.Name), property.Name);
+                Report(ContentProblemKind.UnknownField, At(name), name);
             }
         }
 
@@ -199,7 +202,9 @@ internal sealed class JsonFields
 
     /// <summary>The location of the field <paramref name="name"/> of the object at <paramref name="location"/>.</summary>
     public static string PathOf(string location, string name) =>
-        $"{location}.{char.ToUpper(name[0], CultureInfo.InvariantCulture)}{name[1..]}";
+        name.Length == 0
+            ? $"{location}.\"\""
+            : $"{location}.{char.ToUpper(name[0], CultureInfo.InvariantCulture)}{name[1..]}";
 
     private bool IsObject => _element.ValueKind == JsonValueKind.Object;
 
